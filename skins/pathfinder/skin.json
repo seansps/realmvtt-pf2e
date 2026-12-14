@@ -1,6 +1,6 @@
 {
   "name": "Pathfinder",
-  "description": "Iron chrome, crimson sheet headers and gray parchment, styled for Pathfinder Second Edition.",
+  "description": "Iron chrome, crimson sheet headers and gray parchment, styled for Pathfinder First and Second Edition.",
   "colorScheme": "dark",
   "palette": {
     "colors": {
@@ -784,6 +784,69 @@
           "background": "rgba(0,0,0,0)"
         }
       }
+    },
+    "vehicles": {
+      "frames": {
+        "window": {
+          "texture": {
+            "src": "frames/crimson.png",
+            "scale": 2
+          },
+          "background": "#5e0000",
+          "border": "#000000",
+          "radius": 5,
+          "shadow": "rgba(0,0,0,0.9)"
+        },
+        "windowHeader": {
+          "background": "rgba(0,0,0,0)",
+          "textColor": "#f4ece0"
+        },
+        "tabList": {
+          "background": "rgba(0,0,0,0)"
+        }
+      }
+    },
+    "traps": {
+      "frames": {
+        "window": {
+          "texture": {
+            "src": "frames/crimson.png",
+            "scale": 2
+          },
+          "background": "#5e0000",
+          "border": "#000000",
+          "radius": 5,
+          "shadow": "rgba(0,0,0,0.9)"
+        },
+        "windowHeader": {
+          "background": "rgba(0,0,0,0)",
+          "textColor": "#f4ece0"
+        },
+        "tabList": {
+          "background": "rgba(0,0,0,0)"
+        }
+      }
+    },
+    "haunts": {
+      "frames": {
+        "window": {
+          "texture": {
+            "src": "frames/crimson.png",
+            "scale": 2
+          },
+          "background": "#5e0000",
+          "border": "#000000",
+          "radius": 5,
+          "shadow": "rgba(0,0,0,0.9)"
+        },
+        "windowHeader": {
+          "background": "rgba(0,0,0,0)",
+          "textColor": "#f4ece0"
+        },
+        "tabList": {
+          "background": "rgba(0,0,0,0)"
+        }
+      }
     }
   },
   "scrollbar": {
@@ -862,7 +925,16 @@
         "exploration",
         "downtime",
         "skill",
-        "general"
+        "general",
+        "standard action",
+        "move action",
+        "swift action",
+        "immediate action",
+        "full-round action",
+        "free action",
+        "ex",
+        "su",
+        "sp"
       ],
       "range": [
         "range *",
@@ -1005,7 +1077,9 @@
       ],
       "attack": [
         "roll_attack*",
-        "*_strike"
+        "*_strike",
+        "confirm_critical*",
+        "roll_full_attack*"
       ],
       "plain": [
         "apply_damage",
@@ -1098,6 +1172,27 @@
       "Roll_Attack": {
         "icon": "d20",
         "label": "Attack"
+      },
+      "Confirm_Critical": {
+        "icon": "d20",
+        "label": "Confirm"
+      },
+      "Roll_Full_Attack": {
+        "icon": "d20",
+        "label": "Full Attack"
+      },
+      "Roll_Concentration": {
+        "icon": "IconBrain",
+        "label": "Concentration"
+      },
+      "Roll_Negative_Damage": {
+        "icon": "void"
+      },
+      "Roll_Positive_Damage": {
+        "icon": "vitality"
+      },
+      "Roll_Nonlethal_Damage": {
+        "icon": "bludgeoning"
       }
     }
   },
