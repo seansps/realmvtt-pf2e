@@ -587,10 +587,10 @@ function findChosenFeature(record, slug) {
 // line. "variable" when it depends on another choice.
 function getFeatureTradition(feature) {
   for (const modifier of feature?.data?.modifiers || []) {
-    const match = `${modifier.data?.option || ""}`.match(
+    const match = `${modifier?.data?.option || ""}`.match(
       /^feature:bloodline:tradition:(arcane|divine|occult|primal)$/i,
     );
-    if (modifier.data?.type === "rollOption" && match) {
+    if (modifier?.data?.type === "rollOption" && match) {
       return capitalize(match[1].toLowerCase());
     }
   }

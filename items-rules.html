@@ -8,7 +8,13 @@
 
     const valuesToSet = {};
 
+    // Only rows that are really there and still hide the box. Writing every
+    // index on every change could re-create rows as empty
+    // { fields: { itemOnly } } entries with no data, which broke the item's
+    // equip and attune handlers.
     modifiers.forEach((modifier, index) => {
+      if (!modifier?.data) return;
+      if (modifier?.fields?.itemOnly?.hidden === false) return;
       valuesToSet[`${dataPrefix}.modifiers.${index}.fields.itemOnly.hidden`] =
         false;
     });

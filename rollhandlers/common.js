@@ -3573,15 +3573,15 @@ function getEffectsAndModifiersForToken(
     // (parent:granter:slug:crossblooded-evolution)
     const featureTraits = getGranterTraits(feature, traitsSet);
     modifiers.forEach((modifier) => {
-      const ruleType = modifier.data?.type || "";
-      const bonusPenaltyType = modifier.data?.modifierType || "";
+      const ruleType = modifier?.data?.type || "";
+      const bonusPenaltyType = modifier?.data?.modifierType || "";
       const isPenalty =
         ruleType.toLowerCase().includes("penalty") &&
         ruleType.toLowerCase() !== "ignorerangepenalty";
-      let value = modifier.data?.value || "";
+      let value = modifier?.data?.value || "";
 
       // Check for predicate value in modifier data first
-      const predicate = modifier.data?.predicate || "";
+      const predicate = modifier?.data?.predicate || "";
       let active = true; // Default to active
 
       if (predicate) {
@@ -3596,7 +3596,7 @@ function getEffectsAndModifiersForToken(
         active = predicatePassed;
       } else {
         // No predicate - use modifier's active field if set, otherwise default to true
-        active = modifier.data?.active !== false;
+        active = modifier?.data?.active !== false;
       }
 
       // Degree of success adjustments are always active by default unless predicate is false
@@ -3614,10 +3614,10 @@ function getEffectsAndModifiersForToken(
         "check:outcome:critical-success",
       );
       const criticalOnly =
-        modifier.data?.critical === true || criticalAtom.positive;
+        modifier?.data?.critical === true || criticalAtom.positive;
       const notOnCritical = criticalAtom.negated && !criticalOnly;
       if (
-        modifier.data?.critical === true &&
+        modifier?.data?.critical === true &&
         context.outcome !== "critical-success"
       ) {
         active = false;
@@ -3628,8 +3628,8 @@ function getEffectsAndModifiersForToken(
       // (a rollNote's outcome is the degrees its note shows on instead)
       const failureFlag =
         ruleType !== "rollNote" &&
-        (modifier.data?.outcome === "failure" ||
-          modifier.data?.failureOnly === true);
+        (modifier?.data?.outcome === "failure" ||
+          modifier?.data?.failureOnly === true);
       const failureOnly =
         failureFlag ||
         getPredicateAtomPolarity(predicate, "check:outcome:failure").positive;
@@ -3638,7 +3638,7 @@ function getEffectsAndModifiersForToken(
       }
 
       // Override valueType to string if the value contains non-numerical content that needs replacements
-      let valueType = modifier.data?.valueType;
+      let valueType = modifier?.data?.valueType;
       if (valueType === "number" && typeof value === "string") {
         // Check if value starts with a non-numerical character (excluding minus sign and whitespace),
         // or holds an @ token after a sign or number ("-@actor.conditions.cursebound.value")
@@ -3652,7 +3652,7 @@ function getEffectsAndModifiersForToken(
       }
 
       if (valueType === "number") {
-        value = parseFloat(modifier.data?.value);
+        value = parseFloat(modifier?.data?.value);
         if (isNaN(value)) {
           value = 0;
         }
@@ -3660,7 +3660,7 @@ function getEffectsAndModifiersForToken(
           value = -value;
         }
       } else if (valueType === "field") {
-        const fieldToUse = modifier.data?.value || "";
+        const fieldToUse = modifier?.data?.value || "";
         if (fieldToUse) {
           value = target?.data?.[fieldToUse] || "";
         }
@@ -3689,26 +3689,26 @@ function getEffectsAndModifiersForToken(
       // If this is adjustDegreeOfSuccess, set value to the object
       if (ruleType === "adjustDegreeOfSuccess") {
         value = {
-          all: modifier.data?.adjustment?.all || "none",
-          success: modifier.data?.adjustment?.success || "none",
-          failure: modifier.data?.adjustment?.failure || "none",
-          criticalFailure: modifier.data?.adjustment?.criticalFailure || "none",
+          all: modifier?.data?.adjustment?.all || "none",
+          success: modifier?.data?.adjustment?.success || "none",
+          failure: modifier?.data?.adjustment?.failure || "none",
+          criticalFailure: modifier?.data?.adjustment?.criticalFailure || "none",
         };
       }
 
       // If this is activeEffect, set value to the effectValue
       if (ruleType === "activeEffect") {
-        value = modifier.data?.effectValue || "";
+        value = modifier?.data?.effectValue || "";
       }
 
       // If this is rollOption, the value is the option string to add as a trait
       if (ruleType === "rollOption") {
-        value = modifier.data?.option || "";
+        value = modifier?.data?.option || "";
       }
 
       // A rollNote's value is its text, as written
       if (ruleType === "rollNote") {
-        value = String(modifier.data?.value ?? "");
+        value = String(modifier?.data?.value ?? "");
       }
 
       // Only relevant if it has a value (activeEffect and rollOption can have
@@ -3721,7 +3721,7 @@ function getEffectsAndModifiersForToken(
         VALUELESS_MODIFIER_TYPES.has(ruleType)
       ) {
         // Check if this only applies to equipped item and mark it with ID if so
-        const itemOnly = modifier.data?.itemOnly || false;
+        const itemOnly = modifier?.data?.itemOnly || false;
         const resultObj = {
           name: feature?.name || "Feature",
           value: value,
@@ -3729,14 +3729,14 @@ function getEffectsAndModifiersForToken(
           active: active,
           type: bonusPenaltyType,
           modifierType: ruleType,
-          field: modifier.data?.field || "",
-          valueType: modifier.data?.valueType,
+          field: modifier?.data?.field || "",
+          valueType: modifier?.data?.valueType,
           itemId: itemOnly ? feature?._id : undefined,
           isPenalty: isPenalty,
           isEffect: false,
-          slug: modifier.data?.slug || "",
-          targetSlug: modifier.data?.targetSlug || "",
-          adjustMode: modifier.data?.adjustMode || "",
+          slug: modifier?.data?.slug || "",
+          targetSlug: modifier?.data?.targetSlug || "",
+          adjustMode: modifier?.data?.adjustMode || "",
           predicate: predicate, // Include predicate so it can be evaluated in adjustModifier processing
         };
         if (criticalOnly) {
@@ -3751,23 +3751,23 @@ function getEffectsAndModifiersForToken(
         // Resistance, weakness and immunity: the reference data's exceptions,
         // definition and doubleVs (applyDamage reads them against the
         // damage's source)
-        Object.assign(resultObj, getIWRModifierDetails(modifier.data));
+        Object.assign(resultObj, getIWRModifierDetails(modifier?.data));
         // adjustModifier: the damage type the adjusted modifier deals
         // instead (Spirit Instinct: rage damage becomes spirit)
-        if (ruleType === "adjustModifier" && modifier.data?.damageType) {
-          resultObj.damageType = String(modifier.data.damageType)
+        if (ruleType === "adjustModifier" && modifier?.data?.damageType) {
+          resultObj.damageType = String(modifier?.data?.damageType)
             .trim()
             .toLowerCase();
         }
         // A rollNote's outcomes (criticalSuccess, success, failure,
         // criticalFailure; none = every outcome)
-        if (ruleType === "rollNote" && modifier.data?.outcome) {
-          resultObj.outcome = modifier.data.outcome;
+        if (ruleType === "rollNote" && modifier?.data?.outcome) {
+          resultObj.outcome = modifier?.data?.outcome;
         }
         // The value as written when it was a formula, for consumers that
         // treat a formula differently (recoveryDC from the dying value)
-        if (typeof modifier.data?.value === "string" && modifier.data.value.includes("@")) {
-          resultObj.rawValue = modifier.data.value;
+        if (typeof modifier?.data?.value === "string" && modifier?.data?.value.includes("@")) {
+          resultObj.rawValue = modifier?.data?.value;
         }
 
         // A roll-prompt modifier whose predicate fails only on atoms this
@@ -3800,13 +3800,13 @@ function getEffectsAndModifiersForToken(
 
         // Add activeEffect-specific fields
         if (ruleType === "activeEffect") {
-          resultObj.effectField = modifier.data?.effectField || "";
-          resultObj.effectMode = modifier.data?.effectMode || "override";
+          resultObj.effectField = modifier?.data?.effectField || "";
+          resultObj.effectMode = modifier?.data?.effectMode || "override";
         }
 
         // Add rollOption-specific fields
         if (ruleType === "rollOption") {
-          resultObj.option = modifier.data?.option || "";
+          resultObj.option = modifier?.data?.option || "";
         }
 
         results.push(resultObj);
@@ -12456,9 +12456,9 @@ function hasCriticalSpecializationEffect(
   for (const feature of features) {
     const modifiers = feature.data?.modifiers || [];
     for (const modifier of modifiers) {
-      const modifierType = modifier.data?.type || "";
-      const predicateField = modifier.data?.field || "";
-      const predicate = modifier.data?.predicate || "";
+      const modifierType = modifier?.data?.type || "";
+      const predicateField = modifier?.data?.field || "";
+      const predicate = modifier?.data?.predicate || "";
 
       // Check if this is a criticalSpecialization modifier
       if (modifierType.toLowerCase() === "criticalspecialization") {
@@ -12581,9 +12581,9 @@ function hasArmorSpecializationEffect(record, item) {
   for (const feature of features) {
     const modifiers = feature.data?.modifiers || [];
     for (const modifier of modifiers) {
-      const modifierType = modifier.data?.type || "";
-      const predicate = modifier.data?.field || "";
-      const predicateField = modifier.data?.field || "";
+      const modifierType = modifier?.data?.type || "";
+      const predicate = modifier?.data?.field || "";
+      const predicateField = modifier?.data?.field || "";
 
       // Check if this is a criticalSpecialization modifier
       if (modifierType.toLowerCase() === "armorspecialization") {
