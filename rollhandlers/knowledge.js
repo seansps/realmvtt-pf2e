@@ -68,7 +68,7 @@ function getKnowledgeDC(subject, adjustment = getRarityAdjustment(subject)) {
 }
 
 // Later attempts: each a step up the scale from the first attempt's
-// adjustment, ending at incredibly hard (GM Core pg. 54, as Foundry's
+// adjustment, ending at incredibly hard (GM Core pg. 54, as the reference data's
 // createDifficultyScale)
 function getLaterAttemptDCs(baseDC, adjustment) {
   return DC_ADJUSTMENT_STEPS.filter((step) => step > adjustment).map((step) => baseDC + step);
@@ -151,7 +151,7 @@ function getIdentifySkills(item) {
 
 // The DC to identify an item with a skill: level-based with its rarity, or
 // incredibly hard in place of the rarity if it's cursed (GM Core pg. 54, as
-// Foundry's getDcRarity), then very hard (+5) with a skill outside its
+// the reference data's getDcRarity), then very hard (+5) with a skill outside its
 // tradition. Returns { dc, notes } for the GM.
 function getIdentifyDC(item, skill) {
   const cursed = getKnowledgeTraits(item).includes("cursed");

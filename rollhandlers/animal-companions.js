@@ -1,10 +1,10 @@
 // Animal companions as characters (Player Core pg. 206-211, roadmap H14), as
-// Foundry's PF2e Companion Compendia builds them: the companion's ancestry is
+// the PF2e Companion Compendia builds them: the companion's ancestry is
 // its type (bear, wolf...), its class is "Animal Companion", and its stages
 // (Mature, Nimble, Savage, Specialized) are feats, all in a data module. The
 // ruleset's part is here and where common.js calls it:
 //   - a character whose class is Animal Companion gets no Automatic Bonus
-//     Progression (isAbpCharacter; not a printed rule but Foundry's
+//     Progression (isAbpCharacter; not a printed rule but the reference data's
 //     convention, its companion class sets flags.system.disableABP) and no
 //     attribute boosts at levels 5, 10, 15 and 20 (getLevelUpGains, and the
 //     free boost fields stay hidden: getFreeBoostFieldsForLevel);

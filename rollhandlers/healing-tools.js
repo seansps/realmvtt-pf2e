@@ -479,6 +479,15 @@ function getTurnStartSelfHealing(creature) {
   return parts;
 }
 
+// Encounter end: the once-per-round marker belongs to that encounter, or a
+// creature that healed in round 1 would skip its round 1 card in the next
+function clearSelfHealRounds(tokens) {
+  for (const token of tokens || []) {
+    if (!token?._id || token.data?.selfHealRound === undefined || token.data?.selfHealRound === null) continue;
+    api.setValuesOnTokenById(token._id, token.recordType, { "data.selfHealRound": null });
+  }
+}
+
 // Turn start: a card with an Apply Healing button for each part, as only the
 // GM knows whether regeneration was deactivated. Nothing heals on its own.
 // None at full Hit Points, and once per round, as Next after Previous starts

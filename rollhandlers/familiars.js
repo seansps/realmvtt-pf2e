@@ -1,4 +1,4 @@
-// Familiars (Player Core pg. 212-215, roadmap H15), following Foundry PF2e's
+// Familiars (Player Core pg. 212-215, roadmap H15), following the reference data's
 // familiar abilities and its system.attributes.familiarAbilities rules. A
 // familiar is an NPC of type familiar; its master is picked on its sheet (or
 // the familiar on the master's Notes tab), and the two link each other.
@@ -28,7 +28,7 @@ const FAMILIAR_SPEED_ABILITIES = {
 const FAMILIAR_LAND_SPEED = 25;
 const FAST_MOVEMENT_SPEED = 40;
 
-// Feats that set the number of abilities (the highest counts), as Foundry's
+// Feats that set the number of abilities (the highest counts), as the reference data's
 // "upgrade" rules: Pet and the Familiar feat 2, Familiar Master Dedication 2,
 // Basic Witchcraft 3, Enhanced Familiar 4, Incredible Familiar 6. A
 // necromancer's undead familiar and a runesmith's glyph familiar start with

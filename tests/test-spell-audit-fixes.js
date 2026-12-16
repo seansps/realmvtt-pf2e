@@ -4,7 +4,7 @@
 // damage button formulas, effect rules' resistance exceptions and degree of
 // success adjustments, healing from spells, fast healing from effects, AC
 // against ranged attacks, and spell damage rows that apply only against some
-// targets (data.predicate). Fixtures follow the converted Foundry spells.
+// targets (data.predicate). Fixtures follow the converted reference-data spells.
 // Run: node tests/test-spell-audit-fixes.js   (or via tests/run-all.js)
 
 const fs = require("fs");
@@ -249,7 +249,7 @@ section("The spell sheet keeps long casting times");
   assert("no action icon: actions cleared and hidden", [alarm["data.actions"], alarm["fields.actions.hidden"]], ["", true]);
   assert("2 to 3 actions: twoToThreeActions", open({ time: "2 to 3", actions: "" })["data.actions"], "twoToThreeActions");
   assert("1 to 3 actions: oneToThreeActions", open({ time: "1 to 3", actions: "" })["data.actions"], "oneToThreeActions");
-  // Foundry's "1 or 2" (Heal Animal, Untamed Shift) isn't a long casting time
+  // The reference data's "1 or 2" (Heal Animal, Untamed Shift) isn't a long casting time
   const healAnimal = open({ time: "1 or 2", actions: "oneAction" });
   assert("1 or 2 actions: oneToTwoActions, icon shown", [healAnimal["data.actions"], healAnimal["fields.actions.hidden"]], ["oneToTwoActions", false]);
   assert("Free: free", open({ time: "Free", actions: "" })["data.actions"], "free");

@@ -321,7 +321,7 @@ function getCounteractButton(record, token, spellName, counteractRank, mod, data
   return `${fence}Counteract\ncounteract(${JSON.stringify(spellName)}, ${parseInt(counteractRank, 10) || 0}, ${parseInt(mod, 10) || 0}, ${JSON.stringify(caster)});\n${fence}`;
 }
 
-// The check's modifiers, as Foundry's counteract statistic: the casting
+// The check's modifiers, as the reference data's counteract statistic: the casting
 // attribute and proficiency (the entry's modifier), then bonuses and
 // penalties to checks of that attribute (frightened, stupefied) and to
 // counteract checks (field "counteract"). Nothing that applies only to

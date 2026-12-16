@@ -8,6 +8,9 @@ clearEncounterRecharges(data?.tokens);
 // Nor does a delay (delay-ready.js)
 clearEncounterDelays(data?.tokens);
 
+// Nor does the turn-start healing marker (healing-tools.js)
+clearSelfHealRounds(data?.tokens);
+
 // On Encounter End, calculate XP based on PF2e rules: the party's average
 // level and size against each enemy (gm-tools.js)
 const encounter = getEncounterThreatSummary(data?.tokens);
@@ -75,7 +78,7 @@ ${macro}`
 }
 
 // End the effects that last one encounter (stances, Panache, Rage and the
-// like), as Foundry does when an encounter ends. Realm doesn't end them
+// like), as the reference data does when an encounter ends. Realm doesn't end them
 // itself: ending an encounter only resets the combat tracker.
 {
   const removals = getEncounterEndRemovals(data?.tokens);

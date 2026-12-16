@@ -414,7 +414,7 @@ function hasFlexibleSpellcasting(record) {
 
 // Draconic bloodline (Player Core 2 pg. 150): the tradition of the chosen
 // dragon, as Archives of Nethys gives it from the dragon's Monster Core,
-// Monster Core 2 or Draconic Codex entry (Foundry's dragonBloodline choice
+// Monster Core 2 or Draconic Codex entry (the reference data's dragonBloodline choice
 // maps most of these to arcane instead). The chromatic and metallic dragons
 // were never remastered and stay arcane, as in the Core Rulebook; a dragon not
 // listed here also defaults to arcane, and the player can change it on the
@@ -1765,7 +1765,7 @@ function getSpellcastingLevelUpChanges(record, newLevel) {
 //
 // A character has one focus pool, whatever gives them focus spells. It holds
 // 1 Focus Point for each focus spell that isn't a cantrip, up to 3, as
-// Foundry PF2e counts it; a psychic's Psi Cantrips and Amps adds 2, and
+// the reference data counts it; a psychic's Psi Cantrips and Amps adds 2, and
 // Clarity of Focus and Psi Development 1 each. A Focus Pool Max typed on a
 // focus entry (data.focusPoolMaxManual) raises it, for focus spells the
 // entries don't list. data.focusPool keeps the points spent and

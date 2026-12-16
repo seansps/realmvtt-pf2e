@@ -12,10 +12,10 @@
 //     until the start of the next turn (the module's Parry effect)
 //   - Versatile with any damage type (versatile fire, versatile vitality...):
 //     a dropdown on the attack row. Versatile B, P and S keep their checkboxes
-//   - Hands: equipped held items use hands (Foundry's handsHeld). The Actions
+//   - Hands: equipped held items use hands (the reference data's handsHeld). The Actions
 //     tab shows "Hands n/2"; holding more than 2 is a note, never a block.
 //     Roll options hands-free:<n> (shields and free-hand weapons don't count)
-//     and hands-free:but-really:<n> (they do), as Foundry's. The held
+//     and hands-free:but-really:<n> (they do), as the reference data's. The held
 //     weapons: self:weapon:melee|ranged and self:weapon:hands-held:<n>
 //     (getHeldWeaponAtoms)
 //   - Capacity N and double barrel: the weapon holds N (or 2) loaded shots.
@@ -27,7 +27,7 @@
 // ---------------------------------------------------------------- Strike modifiers
 
 // Kickback and jousting, for a PC's Strike (an NPC's damage already has
-// kickback's 1, as Foundry's)
+// kickback's 1, as the reference data's)
 function getWeaponTraitModifiers(record, weapon, { isNPCAttack = false, damageDice = 0 } = {}) {
   const result = { attack: [], damage: [] };
   if (!weapon || isNPCAttack) return result;
@@ -153,7 +153,7 @@ function getHandsHeld(item) {
 }
 
 // Hands in use: held (every held item) and the free count for roll options
-// (shields and free-hand weapons don't take one, as Foundry's). changes:
+// (shields and free-hand weapons don't take one, as the reference data's). changes:
 // { [itemId]: { carried, handBtn } } not written yet
 function getHandsInUse(record, changes = {}) {
   let held = 0;
@@ -177,7 +177,7 @@ function getHandsFreeAtoms(record) {
   return [`hands-free:${hands.free}`, `hands-free:but-really:${hands.reallyFree}`];
 }
 
-// The weapons a character holds, as Foundry's self:weapon roll options:
+// The weapons a character holds, as the reference data's self:weapon roll options:
 // self:weapon:melee or self:weapon:ranged, and self:weapon:hands-held:<n>,
 // for each held weapon (Inexorable Iron: a melee weapon in two hands).
 // Unarmed attacks, shields and worn weapons aren't held (getHandsHeld).
@@ -218,7 +218,7 @@ function noteHandsInUse(record, changes = {}) {
 
 // ---------------------------------------------------------------- Loading
 
-// How many loads the weapon holds, as Foundry's ammo.capacity: 1 for a
+// How many loads the weapon holds, as the reference data's ammo.capacity: 1 for a
 // weapon fed by a magazine (repeating, or ammo with uses: a magazine, or in
 // Starfinder a battery or chem tank, whose rounds are its uses), else
 // capacity N, 2 for double barrel, else 1. The one place that says it.

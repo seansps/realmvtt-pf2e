@@ -213,7 +213,7 @@ section("G4.3 encounter atoms (Stylish Combatant, Surprise Attack)");
   campaignVariables = { pf2eEncounter: { round: 1, participants: [{ id: "tok-orc", recordId: null }] } };
   assertNotIncludes("not one of the encounter's creatures: no atom", traitsFor(swash), "encounter");
 
-  // Surprise Attack: Foundry's predicate on an offGuardTarget modifier
+  // Surprise Attack: the reference data's predicate on an offGuardTarget modifier
   const surprise = feat("Surprise Attack", [
     { type: "offGuardTarget", modifierType: "none", field: "", active: true, valueType: "string", value: "", predicate: '["encounter:round:1",{"lt":["self:participant:initiative:rank","target:participant:initiative:rank"]},{"or":["self:participant:initiative:stat:deception","self:participant:initiative:stat:stealth"]}]' },
   ]);

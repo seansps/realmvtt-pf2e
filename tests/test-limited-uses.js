@@ -140,7 +140,7 @@ section("Reading a frequency");
     { max: 2, per: "round" },
   );
   assert(
-    "a period Foundry doesn't have falls back to the text",
+    "a period the reference data doesn't have falls back to the text",
     ctx.getItemFrequency(character, action("Clue In", { max: 1, per: "PT5M" }, CLUE_IN_TEXT)),
     { max: 1, per: "PT10M" },
   );
@@ -272,7 +272,7 @@ section("Spending a use");
   ctx.useAction(withUses(clueIn(), 0, 1, "PT10M", "per 10 minutes"), "data.actions.0");
   assert("none left: nothing spent", calls, []);
   assert("a warning", notices, ["Clue In has no uses left (1 per 10 minutes)."]);
-  assertIncludes("it still posts, as in Foundry, with the warning in chat", state.messages[0], "**No uses left** (1 per 10 minutes)\n\n---");
+  assertIncludes("it still posts, as in the reference data, with the warning in chat", state.messages[0], "**No uses left** (1 per 10 minutes)\n\n---");
   reset();
   ctx.useAction(withUses(feat("Twice Daily", frequencyText("twice per day")), 2, 2, "day", "per day"), "data.feats.0");
   assertIncludes("more than one", state.messages[0], "*1 of 2 uses left per day*");
@@ -322,7 +322,7 @@ section("Uses coming back");
   assert("Refocus: and per 10 minutes", back("refocus"), ["turn", "round", "PT1M", "PT10M"]);
   assert("an hour: and per hour", back("hour"), ["turn", "round", "PT1M", "PT10M", "PT1H"]);
   assert(
-    "daily preparations: and per day, but not per 24 hours or per week (the GM's, as in Foundry)",
+    "daily preparations: and per day, but not per 24 hours or per week (the GM's, as in the reference data)",
     back("dailyPreparations"),
     ["turn", "round", "PT1M", "PT10M", "PT1H", "day"],
   );

@@ -1,5 +1,5 @@
 // Builds the Animal Companions module's records (roadmap H14 phase 2), the
-// way Foundry's PF2e Companion Compendia models companions: each companion
+// way the PF2e Companion Compendia models companions: each companion
 // type is an ancestry, "Animal Companion" is a class, and the stages and
 // specializations are feats. The ruleset's support is
 // rollhandlers/animal-companions.js.

@@ -85,7 +85,7 @@ for e in sorted(entries, key=lambda e: e["name"]):
     })
 
 # Dragon's tradition and skills come from a choice that the entry leaves blank
-# (Foundry's Companion Compendia: the tradition's trait and skill, plus
+# (the PF2e Companion Compendia: the tradition's trait and skill, plus
 # Intimidation)
 for t in types:
     if t["name"] == "Dragon Eidolon":

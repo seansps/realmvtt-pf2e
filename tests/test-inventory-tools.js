@@ -194,7 +194,7 @@ section("Bulk limits and Encumbered (Q16)");
   assert("a speedPenalty-status effect reaches the Speed lookup", mods.map((m) => [m.value, m.type]), [[-10, "status"]]);
   const untyped = { ...slowed, effects: [{ _id: "enc", name: "Encumbered", rules: [{ type: "speedPenalty", value: "10", valueType: "number" }] }] };
   const untypedMods = ctx.getEffectsAndModifiersForToken(untyped, ["speedPenalty"]);
-  assert("an untyped speedPenalty effect (Foundry's Encumbered) reaches it too", untypedMods.map((m) => m.value), [-10]);
+  assert("an untyped speedPenalty effect (the reference data's Encumbered) reaches it too", untypedMods.map((m) => m.value), [-10]);
 }
 
 process.exitCode = summary() > 0 ? 1 : 0;

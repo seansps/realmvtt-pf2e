@@ -24,7 +24,7 @@
       api.setValues(valuesToSet, (record) => {
         // Then we apply a token change effect
         if (tokenForRecord) {
-          api.addTokenChangeEffect(npc._id, tokenForRecord);
+          replaceTokenChangeEffect(npc._id, tokenForRecord, record);
         } else {
           api.showNotification(
             `No token found for Token Change Effect.`,
@@ -59,9 +59,7 @@
     // In both cases, we apply a token change effect
     const tokenForRecord = api.getToken();
     if (tokenForRecord) {
-      const effectToRemove = record?.effectIds?.find((effectId) =>
-        effectId.startsWith("token-")
-      );
+      const effectToRemove = getTokenChangeEffectId(tokenForRecord, record);
       if (effectToRemove) {
         api.removeEffectById(effectToRemove, tokenForRecord);
       }

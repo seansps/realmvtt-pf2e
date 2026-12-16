@@ -194,7 +194,7 @@ section("Hands in use (Q34)");
   assert("... in two (its hand button): 2", ctx.getHandsInUse(pc([{ ...bastard, data: { ...bastard.data, handBtn: "two" } }])).held, 2);
   assert("a free-hand weapon: held, but the hand counts as free", ctx.getHandsInUse(pc([gauntlet])), { held: 1, free: 2, reallyFree: 1 });
   assert("changes not written yet: the sword stowed", ctx.getHandsInUse(pc([longsword, shield]), { "w-Longsword": { carried: "carried" } }).held, 1);
-  assert("the roll options, as Foundry's", ctx.getHandsFreeAtoms(pc([longsword, shield])), ["hands-free:1", "hands-free:but-really:0"]);
+  assert("the roll options, as the reference data's", ctx.getHandsFreeAtoms(pc([longsword, shield])), ["hands-free:1", "hands-free:but-really:0"]);
   assert("an NPC: none", ctx.getHandsFreeAtoms({ ...pc([longsword]), recordType: "npcs" }), []);
 
   assert("2 hands: the label stays hidden, no write", ctx.getHandsValues(pc([greatsword])), {});
@@ -252,7 +252,7 @@ section("Capacity and double barrel (Q35)");
   assert("both fired: 2 rounds and 2 loaded shots used", [result.written["data.inventory.1.data.count"], result.written["data.inventory.0.data.loadedCount"]], [8, 0]);
   const heavy = { ...musket, data: { ...musket.data, expend: 3 } };
   result = strike(pc([heavy, rounds]), heavy);
-  assert("expend 3 with both barrels: 3, not 6 (Foundry's max)", result.written["data.inventory.1.data.count"], 7);
+  assert("expend 3 with both barrels: 3, not 6 (the reference data's max)", result.written["data.inventory.1.data.count"], 7);
   notifications = [];
   result = strike(pc([{ ...musket, data: { ...musket.data, loadedCount: 1 } }, rounds]), { ...musket, data: { ...musket.data, loadedCount: 1 } });
   assert("one loaded: a note, one barrel fires", [notifications, result.written["data.inventory.1.data.count"], result.written["data.inventory.0.data.loadedCount"]], [["Only one barrel is loaded: firing one."], 9, 0]);

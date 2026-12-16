@@ -1,6 +1,6 @@
 // Armor check penalty exceptions and armor traits (Player Core pg. 272-275;
-// ponderous is from Treasure Vault (Remastered) pg. 220), following Foundry
-// PF2e's character prepareSkills, prepareSaves and createPonderousPenalty.
+// ponderous is from Treasure Vault (Remastered) pg. 220), following the reference data's
+// character prepareSkills, prepareSaves and createPonderousPenalty.
 //
 //   - Check penalty: Strength- and Dexterity-based skill checks while the
 //     wearer's Strength is below the armor's, never on a check with the attack
@@ -46,7 +46,7 @@ function isAttackTraitCheck(context = {}) {
     .some((action) => action.attack && action.name.toLowerCase() === name);
 }
 
-// Whether the armor's check penalty applies to this check (Foundry's
+// Whether the armor's check penalty applies to this check (the reference data's
 // predicates): never with the attack trait; Acrobatics and Athletics unless
 // the Strength is met or the armor is flexible; Stealth unless the Strength
 // is met and the armor isn't noisy; any other check unless the Strength is
@@ -81,7 +81,7 @@ function getBulwarkModifier(record, saveType, basic = false) {
   };
 }
 
-// Ponderous: a -1 penalty to initiative, untyped (Treasure Vault, Foundry),
+// Ponderous: a -1 penalty to initiative, untyped (Treasure Vault, the reference data),
 // or the check penalty when the Strength isn't met and it's worse. An
 // initiativePenalty modifier, so the initiative roll picks it up. Null
 // without ponderous armor.
@@ -163,7 +163,7 @@ function getRaiseShieldNote(creature) {
 
 const SHIELD_DAMAGE_TYPES = { b: "bludgeoning", p: "piercing", s: "slashing" };
 
-// A shield as the weapon it Strikes with, as Foundry's
+// A shield as the weapon it Strikes with, as the reference data's
 // ShieldPF2e.generateWeapon (Attacking with a Shield, Player Core pg. 277): a
 // martial weapon in the shield group doing 1d4 bludgeoning, or its integrated
 // weapon's damage ("Integrated-1d6-S-Versatile-P"), with Shield Throw N as

@@ -1,7 +1,7 @@
 // Limited uses: actions and feats with a frequency ("once per round", "once
 // per day"). Each one's row shows the uses left, and Use or Send to Chat
-// spends one. With none left it still posts, with a warning, as Foundry PF2e
-// does (createUseActionMessage). Uses come back as Foundry recharges them
+// spends one. With none left it still posts, with a warning, as the reference data
+// does (createUseActionMessage). Uses come back as the reference data recharges them
 // (ActorPF2e.recharge):
 //   - per turn and per round at the creature's own turn, and per turn at
 //     every other creature's turn;
@@ -10,11 +10,11 @@
 //   - up to an hour when an hour passes ("1 Hour Passes" on the sheet);
 //   - those, and per day, at daily preparations.
 // A frequency per 24 hours, week, month or year is left to the GM, as in
-// Foundry. Every counter can also be changed by hand. Loaded as one of the
+// the reference data. Every counter can also be changed by hand. Loaded as one of the
 // ruleset's scripts (ruleset.config.json, otherSettings.scripts), so it
 // shares common.js's scope at runtime.
 
-// Foundry's frequency periods, shortest first
+// The reference data's frequency periods, shortest first
 const FREQUENCY_PERIODS = ["turn", "round", "PT1M", "PT10M", "PT1H", "PT24H", "day", "P1W", "P1M", "P1Y"];
 
 const FREQUENCY_LABELS = {
@@ -40,7 +40,7 @@ const RECHARGE_PERIODS = {
   dailyPreparations: ["turn", "round", "PT1M", "PT10M", "PT1H", "day"],
 };
 
-// Feats that change another one's frequency, as Foundry's ItemAlteration
+// Feats that change another one's frequency, as the reference data's ItemAlteration
 // rules do: Incredible Ferocity makes Orc Ferocity once per hour
 const FREQUENCY_ALTERATIONS = {
   "orc ferocity": { feat: "Incredible Ferocity", per: "PT1H" },
@@ -59,7 +59,7 @@ function getLimitedUseName(name) {
 }
 
 // A frequency written out, as the module's feats give it ("Frequency once
-// per 10 minutes", "twice per week"): { max, per } with Foundry's period, or
+// per 10 minutes", "twice per week"): { max, per } with the reference data's period, or
 // null
 function parseFrequencyText(description) {
   const text = `${description || ""}`.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");

@@ -43,7 +43,7 @@ function getItemTraitNames(item) {
   return getTraitNameList(item?.data?.traits || []);
 }
 
-// "wand", "scroll", or null: by the wand or scroll trait, or Foundry's item
+// "wand", "scroll", or null: by the wand or scroll trait, or the reference data's item
 // category. Other consumables are left as they are.
 function getItemSpellKind(item) {
   const traits = getItemTraitNames(item);
@@ -133,7 +133,7 @@ function entryListsSpell(entry, spell) {
 }
 
 // The character's best entry (highest DC) of one of the traditions, or one
-// that already lists the spell (Foundry's canCast: matchesTradition ||
+// that already lists the spell (the reference data's canCast: matchesTradition ||
 // isInSpellList), or null
 function getBestCastingEntry(record, traditions, spell = null) {
   const matching = getCastingEntries(record).filter(
@@ -146,7 +146,7 @@ function getBestCastingEntry(record, traditions, spell = null) {
 }
 
 // The DC and attack Trick Magic Item casts with (Player Core pg. 264), for
-// everyone, casters of another tradition too (Foundry's
+// everyone, casters of another tradition too (the reference data's
 // TrickMagicItemEntry): the level as the proficiency bonus (trained's if
 // master in the skill, expert's if legendary) and the highest of Int, Wis
 // and Cha

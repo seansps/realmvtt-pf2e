@@ -1,6 +1,6 @@
 # Animal Companions module
 
-Animal companions for the PF2e ruleset as **characters**, the way Foundry's [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) builds them (roadmap H14):
+Animal companions for the PF2e ruleset as **characters**, the way the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) builds them (roadmap H14):
 
 - **Ancestry = companion type.** Player Core's 16: ape, arboreal sapling, badger, bat, bear, bird, boar, cat, crocodile, dromaeosaur, horse, riding drake, scorpion, shark, snake, wolf. Each has its HP, size, Speed and vision. One ancestry feature carries:
   - its attribute modifiers
@@ -20,10 +20,10 @@ Animal companions for the PF2e ruleset as **characters**, the way Foundry's [PF2
 
 ## Rules notes
 
-- **Specialization skills:** "expert (or master if it was already expert from its type)" is read literally. Ambusher, Bully and Tracker make the type's own skill master. A skill that's expert from Savage or Nimble stays expert (a savage Bully's Athletics). Foundry raises those to master too.
+- **Specialization skills:** "expert (or master if it was already expert from its type)" is read literally. Ambusher, Bully and Tracker make the type's own skill master. A skill that's expert from Savage or Nimble stays expert (a savage Bully's Athletics). the reference data raises those to master too.
 - **Barding:** the class is trained in light and heavy armor, because barding is light or heavy armor in Realm's data. So the companion also counts as trained in ordinary light and heavy armor. Its item bonus to AC is capped at +3 either way.
 - **Racer:** turn on one of Racer's toggles (Land, Swim or Fly Speed) to choose which Speed gets the +10 feet.
-- **No Automatic Bonus Progression** for companions is Foundry's convention (its class sets `disableABP`), not a printed rule.
+- **No Automatic Bonus Progression** for companions is the reference data's convention (its class sets `disableABP`), not a printed rule.
 
 ## Building
 

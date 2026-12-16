@@ -163,7 +163,7 @@ function castRow(path) {
 section("Which items cast a spell, and which spell at which rank");
 {
   assert("a wand by its trait", ctx.getItemSpellKind(wand()), "wand");
-  assert("or Foundry's wand category", ctx.getItemSpellKind({ data: { itemCategory: "wand", traits: [] } }), "wand");
+  assert("or the reference data's wand category", ctx.getItemSpellKind({ data: { itemCategory: "wand", traits: [] } }), "wand");
   assert("a scroll by its trait", ctx.getItemSpellKind(scroll()), "scroll");
   assert("a potion (one use, like a wand): not one", ctx.getItemSpellKind(potion), null);
 
@@ -194,7 +194,7 @@ section("The character's matching spellcasting");
   assert("divine: its own entry", ctx.getBestCastingEntry(pc, ["divine"]).name, "Divine");
   assert("no occult entry: none (focus, innate and Scrolls and Wands don't count)", ctx.getBestCastingEntry(pc, ["occult"]), null);
   // An entry that already lists the spell counts, whatever its tradition
-  // (Foundry's canCast: isInSpellList), like a sorcerer's bloodline spells
+  // (the reference data's canCast: isInSpellList), like a sorcerer's bloodline spells
   const sorcerer = character([entry("Occult Spontaneous Spells", { tradition: "Occult", type: "spontaneous", dc: 20, spells3: [{ _id: "x", name: "Lightning Bolt", data: {} }] })]);
   assert("an entry listing the spell: it casts with that entry", ctx.getBestCastingEntry(sorcerer, ["arcane", "primal"], LIGHTNING_BOLT).name, "Occult Spontaneous Spells");
   assert("without the spell given: tradition only", ctx.getBestCastingEntry(sorcerer, ["arcane", "primal"]), null);
@@ -471,7 +471,7 @@ section("Trick Magic Item without the tradition: it just casts");
   assert("master in the skill: the trained bonus (level + 2)", ctx.getTrickMagicItemCasting(fighter, "nature", "primal").mod, 9);
   assert("legendary: the expert bonus (level + 4)", ctx.getTrickMagicItemCasting({ ...fighter, data: { ...fighter.data, nature: 4 } }, "nature", "primal").mod, 11);
   const wizard = character([entry("Arcane Prepared Spells", { dc: 22, mod: 12 })]);
-  assert("a caster of another tradition: Trick Magic Item's numbers too, not their own DC (Sean's review; Foundry's TrickMagicItemEntry)", ctx.getTrickMagicItemCasting(wizard, "religion", "divine"), { dc: 19, mod: 9, attribute: "int", tradition: "Divine" });
+  assert("a caster of another tradition: Trick Magic Item's numbers too, not their own DC (Sean's review; the reference data's TrickMagicItemEntry)", ctx.getTrickMagicItemCasting(wizard, "religion", "divine"), { dc: 19, mod: 9, attribute: "int", tradition: "Divine" });
 
   // Use casts straight away, with the tradition skill the fighter is best at
   // (Nature for primal)

@@ -43,7 +43,7 @@ const EARN_INCOME_FAILURE_CP = [
 // Income for one day of work, in copper, by the check's degree of success.
 // Experienced Professional (a Lore only): a critical failure is a failure,
 // and at expert or better a failure earns double, unless it was a critical
-// failure (Player Core pg. 254; Foundry's code skips both conditions)
+// failure (Player Core pg. 254; the reference data's code skips both conditions)
 function getEarnIncomePerDayCp(level, rank, degree, experienced = false) {
   const r = Math.min(4, parseInt(rank, 10) || 0);
   if (r < 1) return 0;
@@ -541,7 +541,7 @@ function isAquaticCreature(token) {
 // underwater, for a creature with the Underwater effect
 function getUnderwaterAttackModifiers(token, weapon) {
   if (!token || !weapon || !getTokenCondition(token, "Underwater")) return [];
-  // The underwater property rune (Foundry's item:rune:property:underwater)
+  // The underwater property rune (the reference data's item:rune:property:underwater)
   const runes = Array.isArray(weapon.data?.runes?.property) ? weapon.data.runes.property : [];
   if (runes.some((rune) => /^underwater$/i.test(String(typeof rune === "string" ? rune : rune?.name || "").trim()))) {
     return [];

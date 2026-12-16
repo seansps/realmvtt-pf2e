@@ -11,7 +11,7 @@
 //     count, and the 11th or a Use while uninvested gets a warning; nothing
 //     is blocked
 //   - Handwraps of mighty blows: their runes apply to every unarmed attack
-//     while they're worn and invested, as in Foundry (getAlteredWeapon,
+//     while they're worn and invested, as in the reference data (getAlteredWeapon,
 //     getEffectsAndModifiersForToken)
 //   - Bulk (Player Core): encumbered above 5 + Str, and no more than 10 + Str;
 //     fractions of Bulk are dropped (updateTotalBulk)
@@ -280,7 +280,7 @@ function getWornHandwraps(record) {
   );
 }
 
-// An unarmed attack with the handwraps' runes (Foundry takes their potency,
+// An unarmed attack with the handwraps' runes (the reference data takes their potency,
 // striking and property runes for every unarmed attack). The handwraps' own
 // attack and other weapons are unchanged.
 function withHandwrapsRunes(record, weapon) {

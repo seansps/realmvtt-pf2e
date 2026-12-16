@@ -235,4 +235,21 @@ section("Applying by each creature's save");
   assertIncludes("a critical hit: as before", hit.lines[0], "(critical hit increases dying by 2)");
 }
 
+section("A minimum roll (minRoll) changes the d20 the card shows");
+{
+  const send = ctx.api.sendMessage;
+  let sent = null;
+  ctx.api.sendMessage = (message, roll) => (sent = roll);
+  const check = (natural, minRoll, extra = {}) => ({
+    roll: { rollString: `1d20+9@(${natural})`, dice: [{ type: 20, value: natural }], total: natural + 9, metadata: { rollName: "Check", saveType: "reflex", skill: "athletics", dc: 20, minRoll, ...extra } },
+  });
+  for (const file of ["save.js", "skill.js", "perception.js"]) {
+    runHandler(file, check(4, 10));
+    assert(`${file}: the rollString, die and total use the minimum`, [sent.rollString, sent.dice[0].value, sent.total], ["1d20+9@(10)", 10, 19]);
+    runHandler(file, check(15, 10));
+    assert(`${file}: a roll above the minimum: as rolled`, [sent.rollString, sent.dice[0].value, sent.total], ["1d20+9@(15)", 15, 24]);
+  }
+  ctx.api.sendMessage = send;
+}
+
 process.exitCode = summary() > 0 ? 1 : 0;

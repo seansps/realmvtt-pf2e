@@ -213,6 +213,10 @@ section("Fast healing, regeneration and ferocity (Q10)");
   reset();
   ctx.runTurnStartSelfHealing(token({ curhp: 3, hitpoints: 10, hpDetails: "fast healing 2, regeneration 5 (deactivated by acid)" }, { id: "both", name: "Both", recordType: "npcs" }), 2);
   assert("both: a button for each", ["Apply_Fast_Healing", "Apply_Regeneration"].every((label) => state.messages[0].includes("```" + label)), true);
+  // Encounter end clears the marker, so round 1 of the next fight posts again
+  reset();
+  ctx.clearSelfHealRounds([troll({ selfHealRound: 1 }), token({}, { id: "fresh", recordType: "npcs" })]);
+  assert("encounter end: only the marked token is cleared", calls, [["set", "troll", { "data.selfHealRound": null }]]);
 
   // Damage at 0 HP: dead as any NPC, with a Regeneration button for the GM
   const slash = (value, type = "slashing") => ({ types: [{ die: 6, value, type }], dice: [{ type: 6, value }], total: value, metadata: { traits: [], damageCategories: [], damageType: type } });

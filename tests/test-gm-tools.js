@@ -287,4 +287,31 @@ section("Encounter builder (H21)");
   assertIncludes("... for the GM", ctx.__state.messages[0], "[gm][center]120 XP for 4 of level 3[/center][/gm]");
 }
 
+section("Shape-shift token art: a second form replaces the first");
+{
+  const calls = [];
+  const saved = { add: ctx.api.addTokenChangeEffect, remove: ctx.api.removeEffectById };
+  ctx.api.addTokenChangeEffect = (npcId, token) => calls.push(["add", npcId, token._id]);
+  ctx.api.removeEffectById = (id, token, cb) => {
+    calls.push(["remove", id, token._id]);
+    if (cb) cb();
+  };
+  const token = { _id: "tok-1", effectIds: ["frightened"] };
+  ctx.replaceTokenChangeEffect("wolf", token, { effectIds: [] });
+  assert("no earlier form: only adds", calls, [["add", "wolf", "tok-1"]]);
+
+  calls.length = 0;
+  ctx.replaceTokenChangeEffect("bear", { ...token, effectIds: ["frightened", "token-wolf"] }, { effectIds: [] });
+  assert("an earlier form on the token: removed, then the new one added", calls, [["remove", "token-wolf", "tok-1"], ["add", "bear", "tok-1"]]);
+
+  calls.length = 0;
+  ctx.replaceTokenChangeEffect("bear", token, { effectIds: ["token-wolf"] });
+  assert("... or on the record", calls, [["remove", "token-wolf", "tok-1"], ["add", "bear", "tok-1"]]);
+
+  assert("found among effect objects too", ctx.getTokenChangeEffectId({ effects: [{ _id: "token-owl" }] }, null), "token-owl");
+  assert("none: null", ctx.getTokenChangeEffectId({ effectIds: ["prone"] }, { effectIds: [] }), null);
+  ctx.api.addTokenChangeEffect = saved.add;
+  ctx.api.removeEffectById = saved.remove;
+}
+
 process.exitCode = summary() > 0 ? 1 : 0;

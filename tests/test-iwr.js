@@ -314,12 +314,12 @@ section("Fury Instinct: weapon damage only, not unarmed attacks (definition)");
   assert("NPC unarmed jaws 10 -> 10", damageDealt(fury, sourced("piercing", 10, NPC_JAWS_UNARMED)), 10);
   assert("spell bludgeoning 10 -> 10 (not a weapon)", damageDealt(fury, sourced("bludgeoning", 10, ARCANE_SPELL, { isSpell: true })), 10);
   assert("unknown source (old chat card) -> 10", damageDealt(fury, roll("slashing", 10)), 10);
-  // Foundry's own spelling: exceptions with a definition
-  const foundry = withMods([
+  // The reference data's own spelling: exceptions with a definition
+  const refData = withMods([
     { type: "resistance", field: "Physical", valueType: "number", value: "5", exceptions: '[{"definition":[{"or":["item:type:melee","item:type:weapon"]},"item:category:unarmed"],"label":"Non-weapons"}]' },
   ]);
-  assert("Foundry exceptions: weapon slashing 10 -> 5", damageDealt(foundry, sourced("slashing", 10, WEAPON)), 5);
-  assert("Foundry exceptions: fist 10 -> 10", damageDealt(foundry, sourced("bludgeoning", 10, FIST)), 10);
+  assert("Reference-data exceptions: weapon slashing 10 -> 5", damageDealt(refData, sourced("slashing", 10, WEAPON)), 5);
+  assert("Reference-data exceptions: fist 10 -> 10", damageDealt(refData, sourced("bludgeoning", 10, FIST)), 10);
 }
 
 section("Spirit Instinct: all damage from undead creatures (definition origin:mode:undead)");

@@ -1,12 +1,12 @@
 // Property runes: what each one does, as modifiers the engine already reads,
 // added to the features getFeaturesFromRunes (PF2e.js) makes for an
 // equipped weapon or worn, invested armor.
-//   - Weapon runes follow Foundry PF2e's WEAPON_PROPERTY_RUNES (runes.ts):
+//   - Weapon runes follow the reference data's WEAPON_PROPERTY_RUNES (runes.ts):
 //     extra damage (persistent, splash, critical-only, against some targets),
 //     the resistances their damage ignores, notes on the attack card, keen's
 //     critical hit on a 19, and the traits or range some runes change. A
 //     weapon rune's modifiers apply only to its own weapon (itemOnly).
-//   - Foundry leaves armor runes to the player. Their effects here follow the
+//   - The reference data leaves armor runes to the player. Their effects here follow the
 //     runes' own text: energy-resistant resistances, fortification's flat
 //     check against critical hits, and the item bonuses and lower persistent
 //     damage DCs of shadow, slick, sinister knight, quenching and stanching.
@@ -171,10 +171,10 @@ function runeSaveBonus(value, modifierType, predicate) {
   };
 }
 
-// Weapon runes, keyed as PF2e.js keys them, generated from Foundry's
+// Weapon runes, keyed as PF2e.js keys them, generated from the reference data's
 // WEAPON_PROPERTY_RUNES and its English notes. Grievous is below, as its
 // benefit depends on the weapon group's critical specialization.
-// Holy and unholy split Foundry's 1d4-or-2d4 into 1d4 plus an extra 1d4
+// Holy and unholy split the reference data's 1d4-or-2d4 into 1d4 plus an extra 1d4
 // against the opposite trait: damage of one type adds up before resistances,
 // and with no target, ticking the extra gives 2d4 rather than 1d4 + 2d4.
 const WEAPON_RUNE_EFFECTS = {
@@ -674,7 +674,7 @@ const FORTIFICATION_DCS = {
   greaterfortification: 14,
 };
 
-// Legacy runes, by name or Foundry slug, that PF2e.js keys by their
+// Legacy runes, by name or reference-data slug, that PF2e.js keys by their
 // remaster names
 const PROPERTY_RUNE_ALIASES = {
   speed: "quickstrike",
@@ -682,12 +682,12 @@ const PROPERTY_RUNE_ALIASES = {
   greaterdisrupting: "greatervitalizing",
   spellstoring: "spellreservoir",
   dancing: "animated",
-  // Kol's Oath by its name; Foundry's slug is kolssOath
+  // Kol's Oath by its name; the reference data's slug is kolssOath
   kolsoath: "kolssoath",
   greaterkolsoath: "greaterkolssoath",
 };
 
-// The key PF2e.js and these tables use for a rune on an item: from Foundry's
+// The key PF2e.js and these tables use for a rune on an item: from the reference data's
 // slug ("greaterFlaming", as the item sheet stores it), a name ("Ghost
 // Touch", as weaponRune adds it) or a legacy name ("speed")
 function getPropertyRuneKey(rune) {

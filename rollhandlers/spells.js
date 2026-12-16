@@ -476,7 +476,7 @@ function getCastingRank(record, spell, dataPathToSpell) {
 
 // The rank a spell is cast at and whether it is cast from a spell slot (a
 // prepared or spontaneous spell, not a cantrip), as the predicate context of
-// its damage and healing rolls: Foundry's @spell.level and item:spell-slot
+// its damage and healing rolls: the reference data's @spell.level and item:spell-slot
 // (Sorcerous Potency)
 function getSpellCastContext(record, spell, dataPathToSpell) {
   const path = String(dataPathToSpell || "");
@@ -500,7 +500,7 @@ function getSpellCastContext(record, spell, dataPathToSpell) {
 }
 
 // A spell's target, range or duration as text: the sheet's text, or the
-// { value } object the converter copies from Foundry's fixed heightening
+// { value } object the converter copies from the reference data's fixed heightening
 function getHeightenedText(value) {
   if (value === null || value === undefined) return "";
   if (typeof value === "object") return getHeightenedText(value.value);
@@ -554,7 +554,7 @@ function getSpellHeighteningInfo(spell, castingRank) {
   });
 
   // Every fixed rank up to the casting rank applies, lowest first, each over
-  // the last (Foundry's heightening.levels): Telekinetic Hand at 5th keeps
+  // the last (the reference data's heightening.levels): Telekinetic Hand at 5th keeps
   // 3rd's target and takes 5th's range
   const fixedLevels = [];
   heightening.forEach((heightenEntry) => {
@@ -863,7 +863,7 @@ function getSpellTargetDamage(record, rows, targets, context = {}, name = "") {
 }
 
 // Where a spell's damage or healing comes from (getDamageSource), with the
-// rank it's cast at. An overlay goes by its spell's name, as Foundry's slug
+// rank it's cast at. An overlay goes by its spell's name, as the reference data's slug
 // does: Heal (vs. Living) is heal.
 function getSpellDamageSource(record, spell, dataPathToSpell, tradition = "", castRank = null) {
   const source = getDamageSource(record, spell, tradition);

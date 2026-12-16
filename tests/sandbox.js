@@ -1,13 +1,21 @@
 // Shared sandbox setup for loading PF2e rollhandler scripts in a VM context.
 //
-// common.js is the commonScript; the per-roll-type handlers share the same
-// global scope at runtime. common.js's getEffectsAndModifiersForToken() calls
-// getFeaturesFromRunes(), which lives in PF2e.js, so we load both into one
-// context (matching how the live ruleset shares scope).
+// common.js is the commonScript; the global scripts (PF2e.js, spells.js...)
+// and the per-roll-type handlers share the same global scope at runtime, so
+// they are all loaded into one context. The list is read from
+// ruleset.config.json (otherSettings.commonScript, then otherSettings.scripts
+// in order), so a newly registered script is loaded here without a test
+// change, and a helper only the tests defined can't hide a missing one.
 const fs = require("fs");
 const vm = require("vm");
 
-const rollhandlersDir = __dirname + "/../rollhandlers";
+const rulesetDir = __dirname + "/..";
+
+function getRulesetScriptFiles() {
+  const config = JSON.parse(fs.readFileSync(rulesetDir + "/ruleset.config.json", "utf8"));
+  const other = config.settings.otherSettings;
+  return [other.commonScript, ...Object.values(other.scripts)].map((script) => script.file);
+}
 
 function createSandbox() {
   // state.lastSet captures the most recent api.setValuesOnTokenById payload so
@@ -66,17 +74,17 @@ function createSandbox() {
     isGM: true,
     record: { data: {}, fields: {}, type: "characters", _id: "test" },
     dataPath: "",
-    getNearestParentDataPath: () => "",
     __state: state,
   };
   const ctx = vm.createContext(sandbox);
 
-  for (const file of ["common.js", "PF2e.js", "spell-entries.js", "property-runes.js", "dying.js", "limited-uses.js", "maneuvers.js", "attack-log.js", "action-limits.js", "basic-saves.js", "item-spells.js", "spell-pickers.js", "concealment.js", "cover.js", "animal-companions.js", "gm-tools.js", "inventory-tools.js", "healing-tools.js", "check-tools.js", "combat-riders.js", "weapon-traits.js", "class-extras.js", "character-growth.js", "table-rules.js", "armor-traits.js", "familiars.js", "summons.js", "eidolons.js", "sustain.js", "critical-specialization.js", "exploration.js", "knowledge.js", "delay-ready.js", "item-gear.js", "challenges.js", "campaign-tools.js", "afflictions.js", "travel.js", "vehicles.js", "troops.js", "mythic.js", "relics.js", "stamina.js", "dual-class.js", "item-variants.js", "point-buy.js", "rituals.js", "gm-subsystems.js", "siege.js", "creature-builder.js", "creature-templates.js", "skill-points.js"]) {
-    const code = fs.readFileSync(rollhandlersDir + "/" + file, "utf8");
+  // getNearestParentDataPath and generateUuid come from common.js, as live
+  for (const file of getRulesetScriptFiles()) {
+    const code = fs.readFileSync(rulesetDir + "/" + file, "utf8");
     new vm.Script(code, { filename: file }).runInContext(ctx);
   }
 
   return ctx;
 }
 
-module.exports = { createSandbox };
+module.exports = { createSandbox, getRulesetScriptFiles };

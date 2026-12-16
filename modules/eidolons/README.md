@@ -1,6 +1,6 @@
 # Eidolons module
 
-Eidolons for the PF2e ruleset as **characters**, the way Foundry's [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) builds them, as the Animal Companions module does companions:
+Eidolons for the PF2e ruleset as **characters**, the way the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) builds them, as the Animal Companions module does companions:
 
 - **Ancestry = eidolon type.** The 15 remastered types: aberrant, angel, anger phantom, beast, construct, demon, devotion phantom, dragon, elemental, fey, ooze, plant, psychopomp, swarm, undead. Each has its traits, size, Speed and vision, and one ancestry feature with:
   - its fixed attributes (Con, Int, Wis, Cha)
@@ -11,7 +11,7 @@ Eidolons for the PF2e ruleset as **characters**, the way Foundry's [PF2e Compani
   Its initial, symbiosis (7th) and transcendence (17th) abilities are features of their own, with an action for those that cost actions.
 - **Class = Eidolon.** Expert in Fortitude and Will; trained in Reflex, Perception, unarmed attacks and unarmored defense. The summoner's class features that raise those are its features by level: Shared Vigilance (3rd), Eidolon Unarmed Expertise (5th), Eidolon Weapon Specialization and Eidolon Symbiosis (7th), Shared Reflexes (9th), Twin Juggernauts and Eidolon Defensive Expertise (11th), Eidolon Unarmed Mastery (13th), Shared Resolve and Greater Eidolon Specialization (15th), Eidolon Transcendence (17th, with its +1 attribute choice) and Eidolon Defensive Mastery (19th). It grants the secondary attack (1d6, agile, finesse) and asks for the primary attack's statistics.
 
-- **Evolution feats** for the eidolon itself: Impossible Magic's 40, named "<feat> (Eidolon)" so they don't clash with the summoner's own (the class book's). Add one to the eidolon when the summoner takes the matching feat. What they change on the eidolon is automated where the ruleset can (Foundry's Companion Compendia does the same):
+- **Evolution feats** for the eidolon itself: Impossible Magic's 40, named "<feat> (Eidolon)" so they don't clash with the summoner's own (the class book's). Add one to the eidolon when the summoner takes the matching feat. What they change on the eidolon is automated where the ruleset can (the reference data's Companion Compendia does the same):
   - Energy Heart and Dual Energy Heart (an energy choice: resistance of half the level, minimum 1), Energy Resistance (that resistance becomes the level)
   - Expanded Senses, Vibration Sense (senses); Alacritous Action, Amphibious Form, Burrowing Form, Airborne Form (Speeds); Hulking Size, Towering Size (size)
   - Ranged Combatant (a 1d4 magical, propulsive ranged unarmed attack, with a damage type choice), Nimble Form (agile unarmed attacks at -3 and -6), Resilient Shell (physical resistance 5, 6 at 17th), Ever-Vigilant Senses (+2 circumstance to Perception)

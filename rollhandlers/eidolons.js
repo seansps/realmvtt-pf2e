@@ -1,4 +1,4 @@
-// Eidolons as characters (Impossible Magic pg. 63-77), as Foundry's PF2e
+// Eidolons as characters (Impossible Magic pg. 63-77), as the PF2e
 // Companion Compendia builds them and the Eidolons module (modules/eidolons)
 // ships them: the eidolon's ancestry is its type (angel, beast...), its class
 // is "Eidolon". The ruleset's part is here and where the sheets and damage

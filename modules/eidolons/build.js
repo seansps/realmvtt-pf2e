@@ -1,4 +1,4 @@
-// Builds the Eidolons module's records, the way Foundry's PF2e Companion
+// Builds the Eidolons module's records, the way the PF2e Companion
 // Compendia models eidolons (as the Animal Companions module does companions):
 // each eidolon type is an ancestry, and "Eidolon" is a class. The ruleset's
 // support is rollhandlers/eidolons.js.
@@ -167,7 +167,7 @@ function unarmed(id, name, die, traits, note) {
 // --- the class -----------------------------------------------------------
 
 // Eidolon weapon specialization: 2 extra damage with expert unarmed attacks,
-// 3 with master; greater specialization doubles it (Foundry's rank-gated
+// 3 with master; greater specialization doubles it (the reference data's rank-gated
 // damage modifiers)
 // A Summoner Dedication eidolon doesn't get the summoner's class features:
 // their proficiencies and modifiers carry this predicate
@@ -433,7 +433,7 @@ function buildAncestry(type) {
 // --- the evolution feats -------------------------------------------------------
 
 // The eidolon's versions of the summoner's evolution feats (Impossible Magic
-// pg. 79-86), as Foundry's Companion Compendia has them: the summoner keeps
+// pg. 79-86), as the PF2e Companion Compendia has them: the summoner keeps
 // the class book's feat, and the eidolon gets this one, with what it changes
 // on the eidolon. Named "<feat> (Eidolon)" so the two don't clash.
 const ENERGIES = ["Acid", "Cold", "Electricity", "Fire"];

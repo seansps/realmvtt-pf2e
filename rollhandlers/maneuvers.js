@@ -1,5 +1,5 @@
 // Maneuvers and other skill actions against a target: what each degree of
-// success does, as Foundry PF2e's action macros note it, with buttons that
+// success does, as the reference data's action macros note it, with buttons that
 // apply the conditions, and the item bonus a weapon with the action's trait
 // gives. performSkillAction (common.js) rolls the action against the
 // target's DC; skill.js shows these lines with the result. Loaded as one of
@@ -106,7 +106,7 @@ const MANEUVER_OUTCOMES = {
 };
 
 // The weapon traits that let a wielded weapon's item bonus to attack rolls
-// count for an action (Foundry's action macros: getWeaponPotencyModifier)
+// count for an action (the reference data's action macros: getWeaponPotencyModifier)
 const MANEUVER_WEAPON_TRAITS = {
   trip: ["trip", "ranged-trip"],
   grapple: ["grapple"],
@@ -205,7 +205,7 @@ function withManeuverToken(creatureId, name, droppedOn, action) {
 // The conditions an Escape frees you from
 const ESCAPE_CONDITIONS = ["grabbed", "immobilized", "restrained"];
 
-// The Escape DCs a grabber's abilities list ("Escape DC 28", Foundry's
+// The Escape DCs a grabber's abilities list ("Escape DC 28", the reference data's
 // [[/act escape dc=28]], "Escapes (DC 17)", "a DC 38 check to Escape"):
 // [{ name, dc }] per ability, highest first
 function getListedEscapeDCs(grabber) {
@@ -317,7 +317,7 @@ function applyManeuverCondition(token, name, value = 1) {
 function getManeuverResultLines(maneuver, degree) {
   const outcomes = MANEUVER_OUTCOMES[getManeuverSlug(maneuver?.action)];
   if (!outcomes) return [];
-  // An action with no critical entry has its plain one (Foundry notes Tumble
+  // An action with no critical entry has its plain one (the reference data notes Tumble
   // Through's and Create a Diversion's failure on a critical failure too)
   const fallback = { 2: "1", "-1": "0" }[String(degree)];
   const outcome = outcomes[String(degree)] || (fallback ? outcomes[fallback] : undefined);

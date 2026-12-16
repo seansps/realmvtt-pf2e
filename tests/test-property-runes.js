@@ -131,23 +131,23 @@ ctx.api.getOtherTokens = () => [];
 
 // --- tests --------------------------------------------------------------------
 
-section("Rune keys: Foundry slugs, names and legacy runes");
+section("Rune keys: reference-data slugs, names and legacy runes");
 {
-  assert("Foundry slug", ctx.getPropertyRuneKey("greaterFlaming"), "greaterflaming");
+  assert("Reference-data slug", ctx.getPropertyRuneKey("greaterFlaming"), "greaterflaming");
   assert("a name, as weaponRune adds it", ctx.getPropertyRuneKey("Ghost Touch"), "ghosttouch");
   assert("speed is quickstrike", ctx.getPropertyRuneKey("speed"), "quickstrike");
   assert("disrupting is vitalizing", ctx.getPropertyRuneKey("disrupting"), "vitalizing");
   assert("greater disrupting", ctx.getPropertyRuneKey("greaterDisrupting"), "greatervitalizing");
   assert("spell-storing is spell reservoir", ctx.getPropertyRuneKey("spell-storing"), "spellreservoir");
   assert("dancing is animated", ctx.getPropertyRuneKey("dancing"), "animated");
-  assert("Kol's Oath by its name: Foundry's kolssOath", ctx.getPropertyRuneKey("Greater Kol's Oath"), "greaterkolssoath");
+  assert("Kol's Oath by its name: the reference data's kolssOath", ctx.getPropertyRuneKey("Greater Kol's Oath"), "greaterkolssoath");
   assert("rune details by any of these", [ctx.getWeaponRuneDetails("speed").displayName, ctx.getWeaponRuneDetails("Ghost Touch").displayName], ["Quickstrike", "Ghost Touch"]);
   assert("Major Rooting, as the item sheet stores it, has its details", ctx.getWeaponRuneDetails("majorRooting").displayName, "Major Rooting");
   assert("armor runes too", ctx.getArmorRuneDetails("greaterFortification").displayName, "Greater Fortification");
 
   const weaponEffects = vm.runInContext("WEAPON_RUNE_EFFECTS", ctx);
-  const foundryOnly = Object.keys(weaponEffects).filter((key) => !ctx.getWeaponRuneDetails(key).displayName);
-  assert("every weapon rune with effects has the ruleset's details, but Foundry's two energy vulnerability runes", foundryOnly, ["energyvulnerability", "greaterenergyvulnerability"]);
+  const refOnly = Object.keys(weaponEffects).filter((key) => !ctx.getWeaponRuneDetails(key).displayName);
+  assert("every weapon rune with effects has the ruleset's details, but the reference data's two energy vulnerability runes", refOnly, ["energyvulnerability", "greaterenergyvulnerability"]);
   const armorEffects = vm.runInContext("ARMOR_RUNE_EFFECTS", ctx);
   assert("every armor rune with effects has the ruleset's details", Object.keys(armorEffects).filter((key) => !ctx.getArmorRuneDetails(key).displayName), []);
   assert("58 weapon runes and 26 armor runes have effects", [Object.keys(weaponEffects).length, Object.keys(armorEffects).length], [58, 26]);

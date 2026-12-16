@@ -13,7 +13,7 @@ const ctx = createSandbox();
 let nextId = 0;
 const id = () => `t-${++nextId}`;
 
-// The module's Animal Companion class (Foundry's): 6 HP a level, trained in
+// The module's Animal Companion class (the reference data's): 6 HP a level, trained in
 // Perception, saves, unarmed attacks, unarmored defense, Acrobatics and
 // Athletics, no feat or skill-increase levels
 const COMPANION_CLASS = {

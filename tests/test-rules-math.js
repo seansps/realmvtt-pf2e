@@ -2,8 +2,8 @@
 // save DCs and spell DCs, stacking, Strike attack and damage stacking, Elite
 // and Weak HP, resilient and potency runes and investiture, shields in
 // inventory row 0, the hazard Stealth DC field, and the level -1 DC. They
-// follow Foundry's PF2e. Weaknesses and resistances stay per damage type, as
-// Foundry's PF2e applies them (tests/test-iwr.js).
+// follow the reference data. Weaknesses and resistances stay per damage type, as
+// the reference data applies them (tests/test-iwr.js).
 
 const fs = require("fs");
 const vm = require("vm");

@@ -24,6 +24,28 @@ const getNearestParentDataPath = (dataPath) => {
   return parts.length > 1 ? parts.slice(0, -1).join(".data") : "";
 };
 
+// The id of a token change effect (a shape-shift's token art) on the token or
+// its record, or null
+function getTokenChangeEffectId(token, rec) {
+  const fromIds = (list) =>
+    (Array.isArray(list) ? list : []).find((id) => typeof id === "string" && id.startsWith("token-"));
+  const fromEffects = (list) =>
+    (Array.isArray(list) ? list : []).find((effect) => typeof effect?._id === "string" && effect._id.startsWith("token-"))?._id;
+  return fromIds(token?.effectIds) || fromEffects(token?.effects) || fromIds(rec?.effectIds) || fromEffects(rec?.effects) || null;
+}
+
+// Gives the token the NPC's art, removing an earlier token change effect
+// first so a second shape-shift replaces the first instead of stacking on it
+function replaceTokenChangeEffect(npcId, token, rec) {
+  const oldEffect = getTokenChangeEffectId(token, rec);
+  const addNew = () => api.addTokenChangeEffect(npcId, token);
+  if (oldEffect) {
+    api.removeEffectById(oldEffect, token, addNew);
+  } else {
+    addNew();
+  }
+}
+
 function capitalize(string) {
   if (!string || typeof string !== "string") return "";
   return string.charAt(0).toUpperCase() + string.slice(1);
@@ -472,13 +494,13 @@ function checkForReplacements(
     value = value.replaceAll("@effect.count", String(count));
   }
 
-  // A value with @ tokens is a Foundry formula: arithmetic left once they are
+  // A value with @ tokens is a reference-data formula: arithmetic left once they are
   // replaced ("-3*2", "5+7") is worked out at the end
   const hadTokens = value.includes("@");
 
   // @actor.conditions.<slug>.value: the creature's own value of that condition
   // (Curse of Ancestral Meddling: clumsy equal to
-  // @actor.conditions.cursebound.value); 0 without it. Also Foundry's
+  // @actor.conditions.cursebound.value); 0 without it. Also the reference data's
   // .badge.value spelling and @self.condition.<slug>, the mirror of
   // @target.condition.<slug> below.
   value = value.replace(
@@ -540,7 +562,7 @@ function checkForReplacements(
 
   // @target.condition.<slug>: the single target's value of that condition
   // (Fearsome Brute: {2*@target.condition.frightened}); 0 without one
-  // Foundry spelling: @target.conditions.frightened.badge.value
+  // Reference-data spelling: @target.conditions.frightened.badge.value
   value = value.replace(
     /@target\.conditions\.([a-z-]+)\.badge\.value/g,
     "@target.condition.$1",
@@ -554,7 +576,7 @@ function checkForReplacements(
     );
   }
 
-  // Weapon damage tokens (Foundry's @weapon.system.damage.*): the number of
+  // Weapon damage tokens (the reference data's @weapon.system.damage.*): the number of
   // damage dice including striking runes, the die ("d8") and the weapon level
   if (context?.weapon && value.includes("@weapon")) {
     const weaponData = context.weapon.data || {};
@@ -645,7 +667,7 @@ function checkForReplacements(
     return String(result);
   });
 
-  // Plain arithmetic left from a formula, as in Foundry's
+  // Plain arithmetic left from a formula, as in the reference data's
   // "-@actor.level*@actor.conditions.cursebound.value" or the "5+@actor.level"
   // a ternary picked
   const trimmed = value.trim();
@@ -664,7 +686,7 @@ function checkForReplacements(
   return value;
 }
 
-// Foundry formula functions as JavaScript, for the module converter's macro
+// Reference-data formula functions as JavaScript, for the module converter's macro
 // buttons, which call them in code: `${ternary(gte(level, 18), 2, 1)}d4`
 // (Stasian Smash, Garland Spell). evaluateFormula handles the same names in
 // modifier values, which are strings, not code.
@@ -1197,7 +1219,7 @@ function collectTraitsAndProperties(
     });
   }
 
-  // The outcome of the check this lookup is for (Foundry's
+  // The outcome of the check this lookup is for (the reference data's
   // check:outcome:critical-success). Attack-time damage lookups pass
   // outcome: "critical-success" to find critical-hit-only riders.
   if (typeof context.outcome === "string" && context.outcome) {
@@ -1213,7 +1235,7 @@ function collectTraitsAndProperties(
   if (context.action && context.action.name) {
     const actionName = context.action.name.toLowerCase().replace(/\s+/g, "-");
     traits.add(`action:${actionName}`);
-    // Shove and Reposition force the target to move (Foundry's
+    // Shove and Reposition force the target to move (the reference data's
     // forced-movement): Sky's Call, Rock Dwarf
     if (FORCED_MOVEMENT_ACTIONS.has(actionName)) {
       traits.add("forced-movement");
@@ -1349,19 +1371,19 @@ function collectTraitsAndProperties(
     }
   });
 
-  // Foundry item atoms for the weapon/item/spell in context: item:slug,
+  // Reference-data item atoms for the weapon/item/spell in context: item:slug,
   // item:base (the base weapon, derived from the name without runes),
   // item:type, item:usage and item:hands-held
   const contextItem = context.weapon || context.item || context.spell;
   if (contextItem && typeof contextItem === "object") {
     getFoundryItemAtoms(contextItem).forEach((atom) => traits.add(atom));
-    // Foundry's item:deity-favored: the character's deity's favored weapon
+    // The reference data's item:deity-favored: the character's deity's favored weapon
     if (isDeityFavoredWeapon(token, contextItem)) {
       traits.add("item:deity-favored");
     }
   }
   // A spell cast from a spell slot (prepared or spontaneous, not a cantrip):
-  // Foundry's item:spell-slot (Sorcerous Potency). Spell damage and healing
+  // the reference data's item:spell-slot (Sorcerous Potency). Spell damage and healing
   // rolls pass it with the rank cast at (getSpellCastContext).
   if (context.spell && context.spellSlot === true) {
     traits.add("item:spell-slot");
@@ -1373,7 +1395,7 @@ function collectTraitsAndProperties(
   );
 
   // The source of the effect being rolled against (a spell's or ability's
-  // traits passed by save/skill macros): Foundry's origin:trait:* and
+  // traits passed by save/skill macros): the reference data's origin:trait:* and
   // origin:item:trait:*; item:trait:* and the bare trait come from the
   // context loop above
   if (context.origin?.data?.traits) {
@@ -1639,7 +1661,7 @@ function getBaseItemSlug(item) {
 }
 
 /**
- * Foundry-style item atoms for one item (weapon, armor, spell or other).
+ * Reference-data item atoms for one item (weapon, armor, spell or other).
  */
 function getFoundryItemAtoms(item) {
   const atoms = [];
@@ -1673,7 +1695,7 @@ function getFoundryItemAtoms(item) {
         ? 1
         : 0;
     if (hands) atoms.push(`item:usage:hands:${hands}`);
-    // Foundry's item:hands-held is how many hands hold it now: a staff
+    // The reference data's item:hands-held is how many hands hold it now: a staff
     // gripped in two hands holds 2 (getHandsHeld reads the two-hand button).
     // A weapon not on a sheet (a synthetic attack) goes by its usage.
     const held =
@@ -1682,7 +1704,7 @@ function getFoundryItemAtoms(item) {
   }
   const category = String(item.data?.itemCategory || "").toLowerCase();
   if (category === "unarmed") atoms.push("item:unarmed");
-  // Foundry: item:magical for any potency/property rune, the magical trait
+  // The reference data: item:magical for any potency/property rune, the magical trait
   // or a tradition trait (Arcane Cascade's arcane melee Strikes)
   const runes = item.data?.runes || {};
   const traitNames = (Array.isArray(item.data?.traits) ? item.data.traits : [])
@@ -1694,7 +1716,7 @@ function getFoundryItemAtoms(item) {
   ) {
     atoms.push("item:magical");
   }
-  // Weapon damage die (Foundry item:damage:die:faces:<n>; also compared as
+  // Weapon damage die (reference-data item:damage:die:faces:<n>; also compared as
   // {"lte":["item:damage:die:faces",6]}), a thrown melee weapon's ranged
   // Strike, and the weapon's precious materials
   const faces = getWeaponDieFaces(item);
@@ -1726,7 +1748,7 @@ function getWeaponDieFaces(item) {
 }
 
 /**
- * A melee weapon with the thrown trait used for a ranged Strike (Foundry's
+ * A melee weapon with the thrown trait used for a ranged Strike (the reference data's
  * item:thrown-melee). Such a Strike keeps item:melee; item:thrown is set too.
  */
 function isThrownMeleeStrike(item) {
@@ -1774,7 +1796,7 @@ function getDeityFavoredWeapons(record) {
 }
 
 /**
- * True when the weapon is the character's deity's favored weapon (Foundry's
+ * True when the weapon is the character's deity's favored weapon (the reference data's
  * item:deity-favored): its base weapon or name matches.
  */
 function isDeityFavoredWeapon(record, item) {
@@ -1947,7 +1969,7 @@ function getTargetAtoms(token, context) {
       `target:type:${recordType === "characters" ? "character" : "npc"}`,
     );
   }
-  // Foundry's target:negative-healing (void healing, as applyDamage decides
+  // The reference data's target:negative-healing (void healing, as applyDamage decides
   // it) and target:mode:<undead|construct|living> (ActorPF2e.modeOfBeing),
   // which property runes' damage keys off (vitalizing, deathdrinking)
   const traitNames = traitList.map((trait) =>
@@ -2027,7 +2049,7 @@ function getRollSourceContext(options = {}, statistic = "", isSpell = false) {
 }
 
 /**
- * A weapon's number of damage dice including striking runes (Foundry's
+ * A weapon's number of damage dice including striking runes (the reference data's
  * @weapon.system.damage.dice).
  */
 function getWeaponDiceCount(weapon) {
@@ -2108,7 +2130,7 @@ function getAlteredWeapon(record, weapon) {
   }
 
   // weaponDiceCount: the number of base damage dice, the highest of the
-  // weapon's and any modifier's (Foundry's dice-number upgrade; a mature
+  // weapon's and any modifier's (the reference data's dice-number upgrade; a mature
   // animal companion's 2, a specialized one's 3). Striking runes add to it.
   const diceMods = mods.filter((mod) => mod.modifierType === "weaponDiceCount");
   if (diceMods.length > 0 && altered.data.damage) {
@@ -2217,13 +2239,13 @@ function getAlteredWeapon(record, weapon) {
  * land Speed; the highest grant wins) plus speedBonus modifiers with that
  * field. Returns e.g. { climb: 25, fly: 20 }.
  */
-// Creature sizes, and Foundry's short spellings of them
+// Creature sizes, and the reference data's short spellings of them
 const CREATURE_SIZES = ["tiny", "small", "medium", "large", "huge", "gargantuan"];
 const CREATURE_SIZE_ALIASES = { sm: "small", med: "medium", lg: "large", grg: "gargantuan" };
 
 // The size a creatureSize modifier gives (value or field "small"), the last
 // one that applies; "" without one. A value of "+1" is one size larger, up
-// to Large (Foundry's CreatureSize value 1 with maximumSize lg: a mature or
+// to Large (the reference data's CreatureSize value 1 with maximumSize lg: a mature or
 // savage animal companion "grows by one size if it's Medium or smaller").
 // Those add up, counting from the size set or the ancestry's.
 function getFeatureCreatureSize(record) {
@@ -2434,7 +2456,7 @@ function getFeatureGranters(feature) {
   return list.map((slug) => toSlug(String(slug))).filter(Boolean);
 }
 
-// The traits with Foundry's granter atoms for a feature something granted:
+// The traits with the reference data's granter atoms for a feature something granted:
 // parent:granter:slug:<slug> and parent:granter:<slug> for each feature above
 // it. The same set for a feature nothing granted.
 function getGranterTraits(feature, traits) {
@@ -3582,7 +3604,7 @@ function getEffectsAndModifiersForToken(
         active = predicate ? active : true;
       }
 
-      // Critical-hit-only modifiers (data.critical, Foundry's DamageDice
+      // Critical-hit-only modifiers (data.critical, the reference data's DamageDice
       // critical: true, or a check:outcome:critical-success predicate) only
       // apply to a lookup made for a critical success
       // A negated atom ({"not":"check:outcome:critical-success"}, Unfailing
@@ -3726,7 +3748,7 @@ function getEffectsAndModifiersForToken(
         if (failureOnly) {
           resultObj.failureOnly = true;
         }
-        // Resistance, weakness and immunity: Foundry's exceptions,
+        // Resistance, weakness and immunity: the reference data's exceptions,
         // definition and doubleVs (applyDamage reads them against the
         // damage's source)
         Object.assign(resultObj, getIWRModifierDetails(modifier.data));
@@ -3965,7 +3987,7 @@ function isDiceModifierValue(value) {
 // getEffectsAndModifiersForToken lookup already does this for its own results,
 // so run it again on a list merged from several lookups: frightened (a status
 // penalty to all checks) and fatigued (a status penalty to saves) are still
-// both status penalties. As in Foundry's PF2e, the sign picks the bonus or
+// both status penalties. As in the reference data, the sign picks the bonus or
 // penalty pool, dice always stack, and persistent damage stacks apart from
 // the rest of the damage.
 function keepStrongestPerType(mods) {
@@ -4268,7 +4290,7 @@ function addDegreeAdjustment(result, adjustmentValue, modifierName) {
   });
 }
 
-// Foundry's post-roll atoms: check:total:<n>, check:total:natural:<n> (the
+// The reference data's post-roll atoms: check:total:<n>, check:total:natural:<n> (the
 // d20), check:roll:total:natural:<n> (its older spelling) and
 // check:total:delta:<n> (total minus DC). The roll knows them only once the
 // die is rolled.
@@ -5562,7 +5584,7 @@ function getDefenseDCForToken(token, defense, context = {}) {
 
 /**
  * Predicate atoms about the creature attacking this one, for AC against that
- * attack (Foundry's origin:* on a defense): origin:mark:<value> for each
+ * attack (the reference data's origin:* on a defense): origin:mark:<value> for each
  * tokenMark effect on the attacker that this creature applied (Hunt Prey on
  * the prey gives the ranger origin:mark:hunted-prey, Outwit), plus
  * origin:trait:<trait>, origin:level:<n> and origin:type:character|npc.
@@ -5927,7 +5949,7 @@ function updateAttribute({
     ac += additionalAcValue;
   }
   // AC = 10 + your Dexterity modifier. Wearing armor changes your AC.
-  // dexCap modifiers (Foundry's DexterityModifierCap: Animal Skin, Mountain
+  // dexCap modifiers (the reference data's DexterityModifierCap: Animal Skin, Mountain
   // Stance) cap it further; the lowest cap applies.
   let dexCap = bestArmor.armor.dexCap;
   getEffectsAndModifiersForToken(
@@ -5957,7 +5979,7 @@ function updateAttribute({
     record.data?.shieldRaised === "true" &&
     !shieldBroken
   ) {
-    // Foundry's "raised-shield" slug: adjustModifier can change the raised
+    // The reference data's "raised-shield" slug: adjustModifier can change the raised
     // shield's bonus (Elegant Buckler upgrades a buckler's +1 to +2)
     ac +=
       parseFloat(
@@ -6097,9 +6119,9 @@ function updateAttribute({
     undefined,
     { keepEveryModifier: true },
   );
-  // Land Speed takes bonuses with no field (or "land"/"land-speed", Foundry's
+  // Land Speed takes bonuses with no field (or "land"/"land-speed", the reference data's
   // selector); a field of fly/swim/climb/burrow targets that movement type
-  // "all-speeds" (Foundry's all-speeds) changes land Speed and every other
+  // "all-speeds" (the reference data's all-speeds) changes land Speed and every other
   // Speed (Curse of Inclement Headwinds)
   const isLandSpeedField = (field) =>
     ["", "all", "land", "land-speed", "speed", "all-speeds"].includes(
@@ -6152,7 +6174,7 @@ function updateAttribute({
     // Preserve the unit from the base speed (e.g., "feet").
     const unitMatch = baseSpeedStr.match(/\d+\s+(\w+)/);
     const unit = unitMatch ? unitMatch[1] : "feet";
-    // Other movement types (Foundry's BaseSpeed): "speed" modifiers grant one
+    // Other movement types (the reference data's BaseSpeed): "speed" modifiers grant one
     // (field fly/swim/climb/burrow, value feet or "land" for equal to land
     // Speed); speedBonus with that field adds to it
     const otherSpeeds = getOtherSpeeds(
@@ -6384,17 +6406,17 @@ function addFeatsToCharacter(record, feats, callback = undefined) {
 
 // Helper function to process query strings with actor template patterns for
 // character level and class trait. Supports both the Realm-native and the
-// original Foundry token spellings so imported content works without conversion:
+// original reference-data token spellings so imported content works without conversion:
 // - Level cap ("impulse feat of your level or lower"): {"$lte": "{actor|level}"}
-//   OR the Foundry token {"$lte": "parent:granter:level"} -> {"$lte": 3}
+//   OR the reference-data token {"$lte": "parent:granter:level"} -> {"$lte": 3}
 // - {actor|system.details.class.trait}: if the actor has a class, replaces the
 //   pattern with the class trait (e.g., "fighter"); if not, removes the filter.
 function processQueryActorTemplates(queryString, record) {
   // Resolve level tokens first. Replace the *quoted* token with a bare number so
   // the JSON stays valid and numeric comparisons work (a string RHS would make
   // every level comparison fail). The Realm-native {actor|level}, the predicate
-  // tokens self:level / actor:level (as emitted by the Foundry importer for
-  // choice queries), and the Foundry parent:granter:level token all resolve to
+  // tokens self:level / actor:level (as emitted by the reference-data importer for
+  // choice queries), and the reference-data parent:granter:level token all resolve to
   // the character's level.
   const levelTokens = [
     "{actor|level}",
@@ -6702,7 +6724,7 @@ function promptForChoices(record, choicesToMake, index, depth = 0) {
     };
 
     // What granted the features and feats added here, nearest first, for
-    // Foundry's parent:granter atoms (a bloodline Crossblooded Evolution
+    // the reference data's parent:granter atoms (a bloodline Crossblooded Evolution
     // grants skips its skill training)
     const grantedBy = [
       toSlug(currentFeature?.name || ""),
@@ -8906,7 +8928,7 @@ function onAddEditFeature(
   const newTraits = [...currentTraits];
   const newTraitsList = [...currentTraitsList];
 
-  // A trait written "-plant" is removed instead (Foundry's ActorTraits
+  // A trait written "-plant" is removed instead (the reference data's ActorTraits
   // remove: Fungus Leshy loses the plant trait), after every trait is added
   const removedTraits = [];
   traitBonus.forEach((modifier) => {
@@ -8959,7 +8981,7 @@ function onAddEditFeature(
     valuesToSet[`data.traitsList`] = newTraitsList;
   }
 
-  // Size from a feature (Foundry's CreatureSize: Ant Kholo is Small, the
+  // Size from a feature (the reference data's CreatureSize: Ant Kholo is Small, the
   // kholo ancestry Medium): the last creatureSize modifier that applies sets
   // data.size. data.computedSize is the size last set this way; when no
   // modifier applies any more, a size still equal to it goes back to the
@@ -9283,7 +9305,7 @@ function rollSave(
   // predicates read as item:trait:*, origin:trait:* and the bare trait
   const context = getRollSourceContext(options, saveType, isSpell);
 
-  // Get any additional modifiers from effects ("saving-throw" is Foundry's
+  // Get any additional modifiers from effects ("saving-throw" is the reference data's
   // selector for every save)
   const additionalMods = getEffectsAndModifiersForToken(
     record,
@@ -9464,7 +9486,7 @@ function rollSave(
   }
 }
 
-// Foundry's Note: text a roll shows with its result. rollNote modifiers:
+// The reference data's Note: text a roll shows with its result. rollNote modifiers:
 // field the roll's selector (as saveBonus, skillBonus and attackBonus fields
 // take: "will", "saving-throw", "athletics", "skill-check", "attack-roll"...),
 // value the text, outcome the degrees of success it shows on
@@ -9591,7 +9613,7 @@ function getCriticalOnlyDiceForValue(value, damageType) {
 }
 
 /**
- * Fortune and misfortune (Foundry's RollTwice): rollTwice modifiers with
+ * Fortune and misfortune (the reference data's RollTwice): rollTwice modifiers with
  * value "keep-higher"/"higher"/"fortune" or "keep-lower"/"lower"/"misfortune",
  * predicated like any other modifier, become roll prompt entries with value
  * "advantage"/"disadvantage". The prompt turns an active one into the
@@ -9803,7 +9825,7 @@ function rollSkill(
     { action: actionName, traits: additionalMetadata.traits },
     isLore ? toSlug(skillName) : skill,
   );
-  // Foundry selectors: every skill check, and every Lore check
+  // Reference-data selectors: every skill check, and every Lore check
   const skillSelectors = isPerception
     ? ["perception"]
     : [skill, "skill-check", ...(isLore ? ["lore-skill-check"] : [])];
@@ -12594,7 +12616,7 @@ function hasArmorSpecializationEffect(record, item) {
 
 function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
   // A broken weapon or shield can't be used to Strike (a broken item can't
-  // be used for its normal function; Foundry leaves it out of the Strikes)
+  // be used for its normal function; the reference data leaves it out of the Strikes)
   const isShieldStrike = weapon?.data?.type === "shield";
   const brokenStrike = getBrokenStrikeWarning(weapon);
   if (brokenStrike) {
@@ -12808,7 +12830,7 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
       ammoSelected = weapon._id;
     }
 
-    // Default to 1 if 0 or undefined; at least 2 for both barrels (Foundry's
+    // Default to 1 if 0 or undefined; at least 2 for both barrels (the reference data's
     // max(doubleBarrel ? 2 : 1, expend))
     const expend = Math.max(shotsFired, parseInt(weapon.data?.expend || "1", 10) || 1);
 
@@ -13212,7 +13234,7 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
 
   // Get other bonuses and penalties
   const seenAttackModifiers = new Set();
-  // Foundry selectors: every attack roll, every Strike, and this weapon's
+  // Reference-data selectors: every attack roll, every Strike, and this weapon's
   // base ("longsword-attack")
   const otherBonusesAndPenalties = getEffectsAndModifiersForToken(
     record,
@@ -13418,7 +13440,7 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
   // Devise a Stratagem: the first Strike against the marked creature takes
   // the investigator's d20, used up in the same write (class-extras.js), with
   // an agile or finesse weapon or unarmed attack, or a ranged one that isn't
-  // thrown (Player Core 2; Foundry's SubstituteRoll predicate)
+  // thrown (Player Core 2; the reference data's SubstituteRoll predicate)
   const stratagemWeapon = isStratagemWeapon(weapon, isMelee, hasThrownTrait);
   const stratagemD20 =
     isNPCAttack || isSpell || !stratagemWeapon ? null : getStratagemD20(record, targets?.[0], attackerToken);
@@ -13434,7 +13456,7 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
   }
 
   // Get damage modifiers
-  // Foundry selectors: all damage, Strike damage, this weapon's base
+  // Reference-data selectors: all damage, Strike damage, this weapon's base
   // ("longsword-damage") and unarmed Strikes
   const damageSelectors = [
     isMelee ? "melee" : "ranged",
@@ -13684,7 +13706,7 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
               perIncrement = penalty;
             }
           });
-          // Foundry's AdjustModifier on the "range-penalty" slug (Far Throw
+          // The reference data's AdjustModifier on the "range-penalty" slug (Far Throw
           // adds 1: -2 becomes -1 per increment)
           perIncrement = Math.max(
             0,
@@ -14260,7 +14282,7 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical) {
     });
   }
 
-  // Foundry selectors: all damage, Strike damage, this weapon's base and
+  // Reference-data selectors: all damage, Strike damage, this weapon's base and
   // unarmed Strikes
   const damageSelectors = [
     isMelee ? "melee" : "ranged",
@@ -14738,7 +14760,7 @@ function getTraitNameList(traits) {
 }
 
 // Where damage or healing comes from, carried on the roll's metadata as
-// damageSource so resistances and weaknesses can depend on it (Foundry's IWR
+// damageSource so resistances and weaknesses can depend on it (the reference data's IWR
 // definition and exceptions) and healing received can see a magical item:
 // the item (type weapon, melee for an NPC Strike, spell, consumable...; its
 // category, range, slug, traits and a spell's casting tradition) and the
@@ -14760,7 +14782,7 @@ function getDamageSource(creature, item = null, tradition = "") {
       const list = getTraitNameList(Array.isArray(traditions) ? traditions : [traditions]);
       if (list.length > 0) source.traditions = list;
     } else if (item.recordType === "npc_attacks") {
-      // Foundry's NPC Strikes are melee items, ranged ones too
+      // The reference data's NPC Strikes are melee items, ranged ones too
       source.type = "melee";
       const weaponType = String(item.data?.weaponType || "melee").toLowerCase();
       if (weaponType === "unarmed" || traits.includes("unarmed")) {
@@ -14774,7 +14796,7 @@ function getDamageSource(creature, item = null, tradition = "") {
       if (source.type === "weapon") {
         source.range = (parseInt(item.data?.range, 10) || 0) > 0 ? "ranged" : "melee";
       }
-      // Foundry's item:magical: the magical trait, a tradition trait (an
+      // The reference data's item:magical: the magical trait, a tradition trait (an
       // arcane Strike in Arcane Cascade) or a rune
       const runes = item.data?.runes || {};
       if (
@@ -14809,7 +14831,7 @@ function getDamageSource(creature, item = null, tradition = "") {
 // spell|...>, item:category:<c>, item:unarmed, item:melee|ranged,
 // item:slug:<s>, item:trait:<t> and the bare trait, a spell's tradition as
 // item:trait:<tradition>, item:magical, item:damage:type:<t>, and the
-// creature it comes from as origin:trait:<t> and Foundry's
+// creature it comes from as origin:trait:<t> and the reference data's
 // origin:mode:<living|undead|construct>
 function getDamageSourceAtoms(roll) {
   const meta = roll?.metadata || {};
@@ -14866,7 +14888,7 @@ function getDamageContextTraits(target, roll) {
   return traits;
 }
 
-// A modifier's IWR exceptions (Foundry's exceptions): a list, as JSON or
+// A modifier's IWR exceptions (the reference data's exceptions): a list, as JSON or
 // comma-separated, of words (a damage type, trait or category, as the
 // record's IWR list uses) and { definition: <predicate> } objects.
 // { words, predicates }
@@ -14900,7 +14922,7 @@ function parseIWRExceptions(raw) {
 
 // Physical resistance, weakness or immunity is to bludgeoning, piercing and
 // slashing (Fury Instinct), and energy to acid, cold, electricity, fire,
-// sonic, force, vitality and void (Foundry's ENERGY_DAMAGE_TYPES): the
+// sonic, force, vitality and void (the reference data's ENERGY_DAMAGE_TYPES): the
 // "physical" or "energy" entry becomes those types, each keeping the stronger
 // of it and an entry already there
 const PHYSICAL_DAMAGE_TYPES = ["bludgeoning", "piercing", "slashing"];
@@ -14947,7 +14969,7 @@ function renameLegacyIWR(map) {
 
 // Helper function to get Immunities, Weaknesses, and Resistances for PF2e.
 // With the damage roll, modifiers can depend on where the damage comes from
-// (their predicate, Foundry's definition and exceptions); suppressIWR
+// (their predicate, the reference data's definition and exceptions); suppressIWR
 // modifiers take entries away (Curse of the Living Death). Also returns the
 // damage types the creature is harmed by instead of healed (harmedBy) and
 // whether it has void healing (voidHealing, Dhampir).
@@ -15186,8 +15208,8 @@ function getIWR(target, armorSpecDetails = null, roll = null) {
       damageType = modifier.field.toLowerCase().trim();
     }
 
-    // Foundry's definition: the entry only covers damage that matches it,
-    // and with no damage type (or Foundry's "custom") it covers all such
+    // The reference data's definition: the entry only covers damage that matches it,
+    // and with no damage type (or the reference data's "custom") it covers all such
     // damage (Spirit Instinct: all damage from undead creatures). Unknown
     // without the damage roll.
     const definition = modifier.definition
@@ -15205,7 +15227,7 @@ function getIWR(target, armorSpecDetails = null, roll = null) {
       }
     }
 
-    // Foundry's exceptions: { definition } entries the damage matches drop
+    // The reference data's exceptions: { definition } entries the damage matches drop
     // the entry; words (a damage type, trait or category) work as they do on
     // the record's IWR list
     const exceptions = modifier.exceptions
@@ -15278,7 +15300,7 @@ function getIWR(target, armorSpecDetails = null, roll = null) {
   // Check if target has object immunities
   // Object immunities apply automatically to vehicles, or if explicitly listed in immunities
   // Vehicles and hazards have object immunities whether or not their data
-  // lists them (Foundry adds them to every hazard)
+  // lists them (the reference data adds them to every hazard)
   const isVehicle =
     target.recordType === "npcs" &&
     (target.data?.type === "vehicle" || target.data?.type === "hazard");
@@ -15377,7 +15399,7 @@ function getIWR(target, armorSpecDetails = null, roll = null) {
   };
 }
 
-// A damage roll with the damage categories Foundry's IWR types test for that
+// A damage roll with the damage categories the reference data's IWR types test for that
 // its types and materials don't carry, so weakness, resistance or immunity to
 // them applies:
 //   - "spells": damage from a spell (metadata.isSpell, or a spell
@@ -15408,7 +15430,7 @@ function withDamageCategories(roll, isSplash = false) {
   if (traits.includes("unholy")) add("unholy");
   if (meta.damageSource?.area === true) add("area-damage");
   // Splash damage applied on its own, or a hit whose damage includes splash
-  // (Foundry's damage:component:splash: a bomb's primary target)
+  // (the reference data's damage:component:splash: a bomb's primary target)
   const splash = String(meta.splashDamage ?? "").trim();
   if (isSplash || (splash && splash !== "0")) add("splash-damage");
   const changed =
@@ -15947,7 +15969,7 @@ function applyDamage(
       // base type resistance no longer double-dips the already-removed
       // precision.
       // A precision weakness counts in the main loop's highest-weakness
-      // choice for the type the precision damage is part of (Foundry's
+      // choice for the type the precision damage is part of (the reference data's
       // highestWeakness), not on top of it
       let precisionWeaknessValue = 0;
       let precisionWeaknessType = null;
@@ -16269,7 +16291,7 @@ function applyDamage(
         // Apply Weaknesses (add extra damage). Of the weaknesses that apply
         // to this damage (its type, all damage, then each of its categories:
         // cold-iron, holy, area-damage...), only the highest counts ("use
-        // only the highest applicable weakness value"; Foundry's
+        // only the highest applicable weakness value"; the reference data's
         // highestWeakness). A demon weak to cold iron 5 and holy 5 takes +5
         // from a holy cold-iron weapon, not +10.
         if (!damageIgnoresWeaknesses.includes(lowerType)) {
@@ -16939,7 +16961,7 @@ function replaceWithDamageMacro() {
 }
 
 // The math in a damage formula worked out before it's rolled, so the dice
-// parser sees plain counts ("(2)d10" would roll one die): Foundry's
+// parser sees plain counts ("(2)d10" would roll one die): the reference data's
 // ternary/gte/... (evaluateFormula) and {...} first, then each innermost
 // parenthesis or floor/ceil/min/max/abs call with only numbers in it, again
 // until nothing changes (nested ones too). Then products of
@@ -17185,7 +17207,7 @@ function maximizeDice(formula) {
  * @returns {string} - Updated description with function calls replaced
  */
 // Whether an ability's text gives it an area ("deals 8d8 bludgeoning damage
-// in a 30 ft. Cone"): about as reliable as Foundry's area-damage flag, which
+// in a 30 ft. Cone"): about as reliable as the reference data's area-damage flag, which
 // the converted data drops
 function hasAreaText(text) {
   return /\b\d+[- ](?:ft\.?|foot|feet) (?:cone|burst|line|emanation)\b/i.test(
@@ -20406,7 +20428,7 @@ function getTurnEndPersistentDamage(token) {
 
 // The DC of the flat check to recover from persistent damage (Player Core
 // pg. 450): 15, changed by the creature's persistentRecoveryDC modifiers for
-// that damage type (Foundry's pd-recovery-dc item alteration). Field: the
+// that damage type (the reference data's pd-recovery-dc item alteration). Field: the
 // damage type ("fire"), or empty for all, and the predicate sees the damage
 // type as item:damage:type:<type>. A plain value is the new DC and the lowest
 // applies (Charhide Goblin: 10 for fire); a signed value ("-5", "+2") changes
@@ -20482,7 +20504,7 @@ function getConditionGainValue(token, conditionName, value, context = {}) {
   return { value: Math.max(0, total), sources };
 }
 
-// Conditions object immunities cover (Foundry's object-immunities), which
+// Conditions object immunities cover (the reference data's object-immunities), which
 // vehicles and hazards have whether or not their data lists them
 const OBJECT_IMMUNE_CONDITIONS = ["doomed", "drained", "fatigued", "paralyzed", "sickened", "unconscious"];
 
@@ -20770,7 +20792,7 @@ function removeEffectsInOrder(effectIds, token, callback) {
 }
 
 // Realm's Previous button runs no hooks and puts nothing back, so Next after
-// Previous runs the same turn's hooks again. As Foundry does with the
+// Previous runs the same turn's hooks again. As the reference data does with the
 // combatant's roundOfLastTurn and roundOfLastTurnEnd, the token keeps the
 // round its turn-start upkeep last ran in, and the turn-end upkeep notes which
 // of those turns it has already ended. A hook that already ran for this turn
@@ -20950,11 +20972,11 @@ function clearConditionUpkeepRounds(token) {
   }
 }
 
-// Effects that last until the encounter ends: Foundry's "encounter" duration,
-// which Foundry ends with the encounter. The module converted most of them to
+// Effects that last until the encounter ends: the reference data's "encounter" duration,
+// which the reference data ends with the encounter. The module converted most of them to
 // duration -1 "rounds", which isEncounterEffect matches (Realm has no
 // encounter duration). Named here: Panache, which came through as indefinite;
-// the other module effects with an encounter duration in Foundry, so they
+// the other module effects with an encounter duration in the reference data, so they
 // still end if their module duration changes; and Rage, which ends when no
 // enemies remain, while its 1 minute never runs out in combat because Realm
 // counts minutes only when the GM advances the calendar.

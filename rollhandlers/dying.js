@@ -1,7 +1,7 @@
 // Dying, wounded and doomed (Player Core pg. 410-411, 443, 446-447): the
 // dying value a creature dies at, recovery checks, healing out of dying,
 // Heroic Recovery, nonlethal knockouts, Orc Ferocity and Administer First
-// Aid. The numbers follow Foundry PF2e's actor data: dying dies at 4 (Diehard
+// Aid. The numbers follow the reference data's actor data: dying dies at 4 (Diehard
 // raises it to 5) less the doomed value, wounded stops 1 below that, and a
 // recovery check is DC 10 (Toughness lowers it by 1) plus the dying value.
 // Loaded as one of the ruleset's scripts (ruleset.config.json,
@@ -93,7 +93,7 @@ function getDyingMaximum(creature) {
 // Stoutness lower it by 1); like Toughness, the strongest reduction applies.
 // A value from the dying value (Nine Lives Catfolk:
 // -@actor.conditions.dying.value, so the dying value isn't added) comes on
-// top of that, as in Foundry, worked out at the dying value the check is for.
+// top of that, as in the reference data, worked out at the dying value the check is for.
 function getRecoveryDCAdjustment(creature, dying = getDyingValue(creature)) {
   let adjustment = hasFeatNamed(creature, "Toughness") ? -1 : 0;
   let fromDying = 0;
@@ -413,7 +413,7 @@ function getHealingReceivedAdjustment(target, options = {}) {
   const source = options.damageSource || null;
   if (options.isSpell || source?.type === "spell") {
     context.origin = { recordType: "spells", data: { traits: ["magical", "healing"] } };
-    // Foundry's item:magical and item:type:spell for the spell, and
+    // The reference data's item:magical and item:type:spell for the spell, and
     // item:slug:<spell> (Angelic Halo: heal)
     context.item = { name: source?.slug || "", recordType: "spells", data: { traits: ["magical", "healing"] } };
     // The rank it was cast at, for @spell.rank (Angelic Halo: 2 x the rank)
@@ -617,7 +617,7 @@ function getRecoveryCheckResult(creature, degree) {
 
 // Hit Points regained from a night's rest (Player Core pg. 459): the
 // Constitution modifier (minimum 1) times the level, plus the creature's
-// restHealing modifiers (Foundry's hp.recoveryAddend; Hillock Halfling adds
+// restHealing modifiers (the reference data's hp.recoveryAddend; Hillock Halfling adds
 // the level). { amount, names } with the names of the modifiers that added.
 function getRestHealing(creature) {
   const level = parseInt(creature?.data?.level || "0", 10) || 0;

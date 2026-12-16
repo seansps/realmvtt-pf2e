@@ -71,7 +71,7 @@ section("Hero Points (Q5)");
   assertIncludes("... Ezren is at the most", state.messages.join("\n"), "Ezren already has 3 Hero Points");
   ctx.api.getSelectedTokens = () => [];
 
-  // A familiar's reroll needs its own Hero Point (Foundry: characters only)
+  // A familiar's reroll needs its own Hero Point (the reference data: characters only)
   const familiar = { _id: "fam", recordType: "npcs", name: "Familiar", data: { heroPoints: 0, master: JSON.stringify({ _id: "ezren", name: "Ezren" }) } };
   reset();
   const result = runHandler("onReroll.js", { roll: { metadata: { recordId: "fam", recordType: "npcs" } }, record: familiar });

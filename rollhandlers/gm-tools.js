@@ -25,7 +25,7 @@
 // XP for a creature by its level minus the party's (GM Core)
 const CREATURE_XP = { "-4": 10, "-3": 15, "-2": 20, "-1": 30, 0: 40, 1: 60, 2: 80, 3: 120, 4: 160 };
 
-// Proficiency without Level (GM Core pg. 85), as Foundry's
+// Proficiency without Level (GM Core pg. 85), as the reference data's
 // xpVariantCreatureDifferences
 const CREATURE_XP_WITHOUT_LEVEL = {
   "-7": 9, "-6": 12, "-5": 14, "-4": 18, "-3": 21, "-2": 26, "-1": 32, 0: 40,
@@ -33,7 +33,7 @@ const CREATURE_XP_WITHOUT_LEVEL = {
 };
 
 // Simple hazards (GM Core), with or without Proficiency without Level: the
-// variant has only a creature table, and Foundry's getHazardXp keeps this one
+// variant has only a creature table, and the reference data's getHazardXp keeps this one
 const SIMPLE_HAZARD_XP = { "-4": 2, "-3": 3, "-2": 4, "-1": 6, 0: 8, 1: 12, 2: 16, 3: 24, 4: 32 };
 
 // XP for one enemy: a creature or complex hazard by the creature table, a
@@ -392,7 +392,7 @@ function getInitiativeSkill(creature) {
 }
 
 // A hazard's Stealth modifier: data.stealth.value, as the converter copies
-// Foundry's system.attributes.stealth.value (Hidden Pit: 8, DC 18)
+// the reference data's system.attributes.stealth.value (Hidden Pit: 8, DC 18)
 function getHazardStealthMod(record) {
   const mod = parseInt(record?.data?.stealth?.value, 10);
   return Number.isFinite(mod) ? mod : 0;

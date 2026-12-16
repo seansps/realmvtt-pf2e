@@ -48,7 +48,7 @@ function getLastSaveValues(metadata, degree) {
 // The basic save a description's damage buttons are against: a spell's
 // Basic box, or the description's save button with basic: true (the module
 // converter writes rollSavingThrow('reflex', 28, { basic: true }) for
-// Foundry's @Check[reflex|dc:28|basic], and undefined for the DC of one
+// the reference data's @Check[reflex|dc:28|basic], and undefined for the DC of one
 // without a DC, like @Check[fortitude|against:spell|basic]). { saveType }
 // or null; older imports without the flag have none.
 function getDescriptionBasicSave(description, item) {

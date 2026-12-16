@@ -1,7 +1,7 @@
 // Tests for feat automation support: degree-of-success worsening, math with
 // min()/max(), number-valued resistances, AC and HP modifier fixes, persistent
-// damage that honors its predicate, critical-hit-only damage riders, Foundry
-// predicate atoms (item:base, target:*, skill ranks, armor), Foundry selectors
+// damage that honors its predicate, critical-hit-only damage riders, reference-data
+// predicate atoms (item:base, target:*, skill ranks, armor), reference-data selectors
 // as modifier fields, situational opt-in modifiers, weapon die and trait
 // alterations, weapon dice tokens, other movement Speeds, senses, Dex caps,
 // dying maximum and recovery DC modifiers, and save macro source traits.
@@ -241,7 +241,7 @@ section("critical-hit-only damage riders");
   assert("polarity: not of not", JSON.stringify(ctx.getPredicateAtomPolarity({ not: { not: "x" } }, "x")), '{"positive":true,"negated":false}');
 }
 
-section("Foundry formula functions in converted macro code");
+section("Reference-data formula functions in converted macro code");
 {
   // Stasian Smash's button: `${ternary(gte(level,18),2,1)}d4`
   assert("below 18th: 1d4", vm.runInContext("(level => `${ternary(gte(level,18),2,1)}d4`)(10)", ctx), "1d4");
@@ -333,9 +333,9 @@ section("Elemental Blast (Rage of Elements pg. 15)");
   assert("ranged blast: no Strength row", rows(ranged).length, 0);
 }
 
-// --- Foundry atoms ----------------------------------------------------------------
+// --- Reference-data atoms ----------------------------------------------------------------
 
-section("Foundry item atoms");
+section("Reference-data item atoms");
 {
   const bow = weapon("+1 Striking Flaming Longbow", { group: "bow", range: 100, usage: "held-in-one-plus-hands", runes: { potency: 1, striking: 1, property: ["Flaming"] } });
   const traits = traitsFor(pc(), { weapon: bow });
@@ -385,7 +385,7 @@ section("target atoms");
 
 // --- selectors and situational opt-ins ------------------------------------------
 
-section("Foundry selectors as fields");
+section("Reference-data selectors as fields");
 {
   const record = pc({
     feats: [
@@ -628,7 +628,7 @@ section("save macros carry the source's traits");
 
 section("smaller engine fixes");
 {
-  // Foundry's ability/proficiency types stay dropped: imported values of
+  // The reference data's ability/proficiency types stay dropped: imported values of
   // those types (e.g. "@actor.level + clamp(...)") would break rolls
   const kept = ctx.keepStrongestPerType([
     { name: "A", type: "proficiency", value: 3 },
@@ -771,7 +771,7 @@ section("engine gaps closed: backstabber slug, half Speed, condition values, ran
   ctx.api.getOtherTokens = realOther;
 }
 
-section("imported Foundry data for the closed gaps works as-is");
+section("imported reference data for the closed gaps works as-is");
 {
   const realTargets = ctx.api.getTargets;
   const realOther = ctx.api.getOtherTokens;
@@ -788,7 +788,7 @@ section("imported Foundry data for the closed gaps works as-is");
   ctx.api.getTargets = () => [{ token: { _id: "t", recordType: "npcs", effects: [], data: { ac: 15, level: 1, traits: [] } }, distance: 90 }];
   const rangeMod = capturePrompt(() => ctx.performAttackRoll(thrower, javelin, "data.inventory.0", 1)).modifiers.find((m) => m.name.startsWith("Range Increment"));
   assert("imported Far Throw: third increment is -2", rangeMod?.value, -2);
-  // Fearsome Brute's Foundry token
+  // Fearsome Brute's reference-data token
   const scared = { token: { _id: "t", recordType: "npcs", effects: [{ _id: "f", name: "Frightened", rules: [] }], effectIds: ["f", "f", "f"], data: { ac: 15, level: 1, traits: [] } }, distance: 5 };
   assert("@target.conditions.frightened.badge.value", ctx.checkForReplacements("{2*@target.conditions.frightened.badge.value}", {}, pc(), null, { targets: [scared] }), "6");
   ctx.api.getTargets = realTargets;
@@ -1012,7 +1012,7 @@ section("persistent damage recovery DC (Charhide Goblin)");
   assert("field Fire, value 10: fire DC 10", ctx.getPersistentRecoveryDC(byField, "1d6 fire"), 10);
   assert("... cold still DC 15", ctx.getPersistentRecoveryDC(byField, "2 cold"), 15);
   const byPredicate = charhide([{ type: "persistentRecoveryDC", modifierType: "none", field: "", valueType: "number", value: "10", predicate: '["item:damage:type:fire"]' }]);
-  assert("Foundry predicate item:damage:type:fire: fire DC 10", ctx.getPersistentRecoveryDC(byPredicate, "3 fire"), 10);
+  assert("Reference-data predicate item:damage:type:fire: fire DC 10", ctx.getPersistentRecoveryDC(byPredicate, "3 fire"), 10);
   assert("... bleed DC 15", ctx.getPersistentRecoveryDC(byPredicate, "1d4 bleed"), 15);
   const lower = charhide([{ type: "persistentRecoveryDC", modifierType: "none", field: "", valueType: "string", value: "-5" }]);
   assert("a signed value changes the DC: 15 - 5", ctx.getPersistentRecoveryDC(lower, "1d6 acid"), 10);
@@ -1041,11 +1041,11 @@ section("recovery DC without the dying value (Nine Lives Catfolk)");
   assert("Nine Lives, dying 2: DC 10", ctx.getRecoveryCheckDC(dying(2, [nineLives])), 10);
   assert("Nine Lives, dying 3: DC 10", ctx.getRecoveryCheckDC(dying(3, [nineLives])), 10);
   assert("... worked out at the dying value asked for", ctx.getRecoveryCheckDC(dying(1, [nineLives]), 3), 10);
-  assert("with Toughness too: DC 9 (they add up, as in Foundry)", ctx.getRecoveryCheckDC(dying(2, [nineLives, feat("Toughness", [])])), 9);
+  assert("with Toughness too: DC 9 (they add up, as in the reference data)", ctx.getRecoveryCheckDC(dying(2, [nineLives, feat("Toughness", [])])), 9);
   assertIncludes("self:condition:dying from the sheet", traitsFor(dying(2, [])), "self:condition:dying:2");
   assertNotIncludes("not dying: no atom", traitsFor(dying(0, [])), "self:condition:dying");
   const gated = feat("Nine Lives Catfolk", [{ type: "recoveryDC", modifierType: "none", field: "", valueType: "string", value: "-@actor.conditions.dying.value", predicate: '["self:condition:dying"]' }]);
-  assert("Foundry's self:condition:dying predicate passes while dying", ctx.getRecoveryCheckDC(dying(2, [gated])), 10);
+  assert("The reference data's self:condition:dying predicate passes while dying", ctx.getRecoveryCheckDC(dying(2, [gated])), 10);
 }
 
 section("overnight rest healing (Hillock Halfling)");
@@ -1263,10 +1263,10 @@ section("thrown melee Strike atom (Sneak Attack)");
   assertNotIncludes("dagger used in melee: no thrown-melee", traitsFor(pc(), { weapon: dagger("melee") }), "item:thrown-melee");
   const javelin = weapon("Javelin", { itemCategory: "simple", range: 30, traits: ["thrown"], rangeToggleBtn: "ranged" });
   assertNotIncludes("a javelin (ranged weapon) is not a thrown melee weapon", traitsFor(pc(), { weapon: javelin }), "item:thrown-melee");
-  const foundry = feat("Sneak Test", [{ type: "damageBonus", modifierType: "none", field: "strike-damage", valueType: "string", value: "1d6 precision", predicate: '[{"or":["item:trait:agile","item:trait:finesse",{"and":["item:ranged",{"not":"item:thrown-melee"}]}]}]' }]);
+  const refData = feat("Sneak Test", [{ type: "damageBonus", modifierType: "none", field: "strike-damage", valueType: "string", value: "1d6 precision", predicate: '[{"or":["item:trait:agile","item:trait:finesse",{"and":["item:ranged",{"not":"item:thrown-melee"}]}]}]' }]);
   const spear = weapon("Spear", { itemCategory: "simple", group: "spear", traits: ["thrown-20"], rangeToggleBtn: "ranged", damage: { dice: 1, die: "d6", damageType: "piercing" } });
-  assert("Foundry's predicate: a thrown spear (no agile/finesse) gets no sneak attack", lookup(pc({ feats: [foundry] }), ["damageBonus"], "strike-damage", { weapon: spear })[0]?.active, false);
-  assert("... a javelin does", lookup(pc({ feats: [foundry] }), ["damageBonus"], "strike-damage", { weapon: javelin })[0]?.active, true);
+  assert("The reference data's predicate: a thrown spear (no agile/finesse) gets no sneak attack", lookup(pc({ feats: [refData] }), ["damageBonus"], "strike-damage", { weapon: spear })[0]?.active, false);
+  assert("... a javelin does", lookup(pc({ feats: [refData] }), ["damageBonus"], "strike-damage", { weapon: javelin })[0]?.active, true);
 }
 
 section("damage type changes: rage, versatile vials, spells");
@@ -1391,7 +1391,7 @@ section("size from a heritage (Ant Kholo)");
   const small = { type: "creatureSize", modifierType: "none", field: "", active: true, valueType: "string", value: "small" };
   const ant = recalc(kholo({ heritages: heritage("Ant Kholo", [small]) }));
   assert("Ant Kholo: Small", [ant["data.size"], ant["data.computedSize"]], ["small", "small"]);
-  assert("Foundry's short spelling (sm) works", recalc(kholo({ heritages: heritage("Ant Kholo", [{ ...small, value: "sm" }]) }))["data.size"], "small");
+  assert("The reference data's short spelling (sm) works", recalc(kholo({ heritages: heritage("Ant Kholo", [{ ...small, value: "sm" }]) }))["data.size"], "small");
   const failed = recalc(kholo({ heritages: heritage("Ant Kholo", [{ ...small, predicate: '["self:effect:shrink"]' }]) }));
   assert("a failed predicate leaves the size alone", failed["data.size"], undefined);
   const plain = recalc(kholo({ heritages: heritage("Dog Kholo", []) }));
