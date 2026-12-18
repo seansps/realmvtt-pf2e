@@ -11245,6 +11245,13 @@ function getStarfinderWeaponAnimation(name = "", group = "", damage = "", isRang
     return { animationName: "air_1", sound: "air_1", hue: undefined, moveToDestination: true, stretchToDestination: false, destinationOnly: false };
   }
   if (weaponGroup === "mental") return { animationName: "bolt_1", sound: "laser_2", hue: 330, contrast: 1.0, brightness: 0.2 };
+  // Projectile weapons that aren't slug throwers: hardlight, missiles, glop
+  if (/\bhardlight\b/.test(text)) return beam("laser_2", 60, 0.6, 0.6);
+  if (/\b(reaction breacher|stellar cannon)\b/.test(text)) return explosion;
+  if (/\bcaramel cannon\b/.test(text)) {
+    return { animationName: "splash_1", sound: "water_1", hue: 30, contrast: 1.0, brightness: 0.4, moveToDestination: true, stretchToDestination: false, destinationOnly: false };
+  }
+  // Only the mundane slug throwers keep the gun look (gun_1)
   if (["projectile", "sniper"].includes(weaponGroup) || /\b(machine gun|autotarget|gyrojet|coil rifle|magnetar)\b/.test(text)) {
     if (isEnergyDamage(damage)) return null;
     return { animationName: "bullet_2", sound: "gun_1", hue: undefined, moveToDestination: true, stretchToDestination: false, destinationOnly: false };
