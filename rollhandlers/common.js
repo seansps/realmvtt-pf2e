@@ -14747,6 +14747,11 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical, options =
     damageScore = "str";
   }
 
+  // The targets, as the attack roll passes them, so target-dependent damage
+  // (Aim's mark, Hunt Prey, off-guard riders) applies from the sheet's
+  // Damage button too
+  const damageTargets = (typeof api.getTargets === "function" && api.getTargets()) || [];
+
   // Check for damageCalculation modifier
   // Don't filter by field - collect all and filter manually
   const attackType = isMelee && !isThrown ? "melee" : "ranged";
@@ -14758,7 +14763,7 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical, options =
     undefined, // Don't filter by field here
     weapon._id,
     undefined,
-    { weapon },
+    { weapon, targets: damageTargets },
   );
 
   if (damageCalculationMod.length) {
@@ -14849,7 +14854,7 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical, options =
         isMelee ? "melee" : "ranged",
         weapon._id,
         undefined,
-        { weapon },
+        { weapon, targets: damageTargets },
       );
     } else {
       damageModifiers = getEffectsAndModifiersForToken(
@@ -14858,7 +14863,7 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical, options =
         damageSelectors,
         weapon._id,
         undefined,
-        { weapon },
+        { weapon, targets: damageTargets },
       );
     }
   }
@@ -14872,7 +14877,7 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical, options =
         record,
         [...damageSelectors, damageScore].filter(Boolean),
         weapon._id,
-        { weapon },
+        { weapon, targets: damageTargets },
       );
     }
   }
@@ -14885,7 +14890,7 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical, options =
       damageScore,
       weapon._id,
       undefined,
-      { weapon },
+      { weapon, targets: damageTargets },
     );
     // Create a Set from existing damage modifiers to avoid duplicates
     const seenDamageModifiers = new Set(
