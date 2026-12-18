@@ -4745,17 +4745,33 @@ function useInventoryItem(itemDataPath) {
   const isConsumable = item.data?.type === "consumable" || hasConsumableTrait;
 
   // Output the description to Chat
-  const description = api.getValue(`${itemDataPath}.data.description`) || "";
+  const description =
+    api.getValue(`${itemDataPath}.data.description`) ||
+    item?.data?.description ||
+    "";
 
   const portrait = encodeURI(item?.portrait || "");
   const itemIcon = portrait
     ? `![${itemName}](${assetUrl}${portrait}?width=40&height=40) `
     : "";
 
+  // Compute the item's Use effects up front so standalone trailing effect link
+  // paragraphs already emitted as Apply buttons aren't duplicated as a second
+  // clickable pill on the chat card (item.data.description on the sheet stays intact)
+  const useEffects = getItemUseEffects({
+    ...item,
+    data: { ...(item?.data || {}), description },
+  });
+  const chatDescriptionHtml =
+    typeof stripStandaloneEffectLinks === "function" &&
+    typeof getEffectIdsFromList === "function"
+      ? stripStandaloneEffectLinks(description, getEffectIdsFromList(useEffects))
+      : description;
+
   // The sheet's character uses the item (its maximizeHealing modifiers, and
   // where the damage or healing comes from)
   const itemDescription = updateDamageMacros(
-    api.richTextToMarkdown(description || ""),
+    api.richTextToMarkdown(chatDescriptionHtml || ""),
     { item, creature: typeof record !== "undefined" ? record : undefined },
   );
   let markdownDescription = `
@@ -4801,7 +4817,7 @@ performDamageRollForSpellOrItem("${record._id}","${record.recordType}", "${itemD
   // Its effects (an elixir's, a mutagen's) get Apply buttons, for the user or
   // a target, as an action's do (inventory-tools.js)
   const effectMacros = getEffectMacrosFor(
-    getItemUseEffects(item),
+    useEffects,
     itemDescription,
     isMagicalSource(traits),
   );
@@ -5248,6 +5264,28 @@ function onItemEquipped() {
   onItemEquippedFor(dataPath.replace(".data.carried", ""), value);
 }
 
+// True when another equipped inventory item (besides the one being changed)
+// still provides the same equipEffect _id.
+function hasOtherEquippedItemWithEffect(rec, excludedDataPath, excludedItemId, effectId) {
+  if (!effectId) return false;
+  const inventory = rec?.data?.inventory || [];
+  const pathMatch = String(excludedDataPath || "").match(/^data\.inventory\.(\d+)$/);
+  const excludedIdx = pathMatch ? parseInt(pathMatch[1], 10) : -1;
+  return inventory.some((invItem, idx) => {
+    if (!invItem) return false;
+    if (idx === excludedIdx) return false;
+    if (excludedItemId && invItem._id === excludedItemId) return false;
+    if (invItem.data?.carried !== "equipped") return false;
+    const rawEquip = invItem.data?.equipEffect;
+    if (!rawEquip) return false;
+    try {
+      return (JSON.parse(rawEquip)?._id || "") === effectId;
+    } catch (e) {
+      return false;
+    }
+  });
+}
+
 // Shared equip/carry/drop handler. Applies/removes equip effects, recomputes
 // bulk, refreshes per-item field visibility, and re-runs the character recalc.
 // Shared by the item-row carried dropdown (onItemEquipped) and the grid
@@ -5260,13 +5298,19 @@ function onItemEquippedFor(itemDataPath, newValue) {
   const isEquipEffect = newValue === "equipped";
 
   if (equipEffect) {
-    const effect = JSON.parse(equipEffect);
-    const effectId = effect?._id || "";
+    let effectId = "";
+    try {
+      effectId = JSON.parse(equipEffect)?._id || "";
+    } catch (e) {
+      effectId = "";
+    }
     const ourToken = api.getToken();
     if (effectId && isEquipEffect && ourToken) {
       api.addEffectById(effectId, ourToken);
     } else if (effectId && !isEquipEffect && ourToken) {
-      api.removeEffectById(effectId, ourToken);
+      if (!hasOtherEquippedItemWithEffect(record, itemDataPath, item?._id, effectId)) {
+        api.removeEffectById(effectId, ourToken);
+      }
     }
   }
 
@@ -11422,8 +11466,18 @@ function useAction(action, actionDataPath = null) {
     });
   });
 
+  const actionEffects = action?.data?.effects || [];
+  const chatActionHtml =
+    typeof stripStandaloneEffectLinks === "function" &&
+    typeof getEffectIdsFromList === "function"
+      ? stripStandaloneEffectLinks(
+          action?.data?.description || "",
+          getEffectIdsFromList(actionEffects),
+        )
+      : action?.data?.description || "";
+
   const actionDescription = updateDamageMacros(
-    api.richTextToMarkdown(action?.data?.description || ""),
+    api.richTextToMarkdown(chatActionHtml || ""),
     { item: action },
   );
 
@@ -11442,7 +11496,7 @@ function useAction(action, actionDataPath = null) {
   }
 
   const effectMacros = getEffectMacrosFor(
-    action?.data?.effects || [],
+    actionEffects,
     actionDescription,
     isMagicalSource(traits),
   );

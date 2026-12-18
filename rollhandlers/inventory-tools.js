@@ -18,38 +18,153 @@
 
 // ---------------------------------------------------------------- Effects on Use
 
-// The effects a description links to (<record-link> to an effects record),
-// as the JSON getEffectMacrosFor reads
-function getItemEffectLinks(description = "") {
-  const effects = [];
-  const pattern = /recordlink="([^"]*)"/g;
-  let match;
-  while ((match = pattern.exec(`${description}`)) !== null) {
-    try {
-      const link = JSON.parse(
-        match[1]
-          .replace(/&quot;/g, '"')
-          .replace(/&#39;/g, "'")
-          .replace(/&lt;/g, "<")
-          .replace(/&gt;/g, ">")
-          .replace(/&amp;/g, "&"),
-      );
-      const value = link?.value || {};
-      const isEffect = link?.type === "effects" || value.recordType === "effects";
-      if (isEffect && value._id) {
-        effects.push(JSON.stringify({ _id: value._id, name: value.name || link.tooltip || "" }));
-      }
-    } catch (e) {
-      // Not a record link we can read
+const RECORD_LINK_TAG_RE = /<record-link\b[^>]*>[\s\S]*?<\/record-link>/gi;
+const STANDALONE_P_RE = /<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi;
+
+// Decode HTML entities inside a recordlink="..." attribute and return
+// { _id, name } when the link targets an effects record, else null.
+function parseRecordLinkEffect(rawTag) {
+  const attrMatch = String(rawTag || "").match(/\brecordlink=(?:"([^"]*)"|'([^']*)')/i);
+  if (!attrMatch) return null;
+  const encoded = attrMatch[1] !== undefined ? attrMatch[1] : attrMatch[2];
+  try {
+    const link = JSON.parse(
+      encoded
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&amp;/g, "&"),
+    );
+    const value = link?.value || {};
+    const isEffect = link?.type === "effects" || value.recordType === "effects";
+    if (isEffect && value._id) {
+      return { _id: value._id, name: value.name || link.tooltip || "" };
     }
+  } catch (e) {
+    // Not a record link we can read
+  }
+  return null;
+}
+
+// True when an HTML fragment consists solely of <record-link> tag(s) and
+// whitespace / line breaks (not inline prose like "Remove the [Fatigued] condition").
+function isStandaloneRecordLinkFragment(html) {
+  const withoutLinks = String(html || "").replace(RECORD_LINK_TAG_RE, "");
+  const remainder = withoutLinks
+    .replace(/<br\s*\/?>/gi, "")
+    .replace(/&nbsp;/gi, "")
+    .trim();
+  return remainder === "";
+}
+
+// Extract the effect IDs from an array of JSON-encoded effect refs (or objects).
+function getEffectIdsFromList(effectList = []) {
+  const ids = new Set();
+  (Array.isArray(effectList) ? effectList : []).forEach((entry) => {
+    if (!entry) return;
+    if (typeof entry === "string") {
+      try {
+        const id = JSON.parse(entry)?._id || "";
+        if (id) ids.add(id);
+      } catch (e) {
+        // Ignore malformed entry
+      }
+    } else if (typeof entry === "object" && entry._id) {
+      ids.add(entry._id);
+    }
+  });
+  return ids;
+}
+
+// Standalone effect links in a description (<p><record-link ... type="effects">...</record-link></p>,
+// or a description consisting solely of <record-link> tags), as the JSON
+// getEffectMacrosFor reads. Inline condition mentions inside sentences
+// ("Remove the Fatigued condition", "target becomes Blinded") are ignored.
+function getItemEffectLinks(description = "") {
+  const raw = `${description || ""}`;
+  if (!raw.trim()) return [];
+  const effects = [];
+  const collectFromFragment = (fragment) => {
+    if (!isStandaloneRecordLinkFragment(fragment)) return;
+    const tagRe = new RegExp(RECORD_LINK_TAG_RE.source, "gi");
+    let tagMatch;
+    while ((tagMatch = tagRe.exec(fragment)) !== null) {
+      const parsed = parseRecordLinkEffect(tagMatch[0]);
+      if (parsed) {
+        effects.push(JSON.stringify({ _id: parsed._id, name: parsed.name }));
+      }
+    }
+  };
+
+  let hadParagraph = false;
+  const pRe = new RegExp(STANDALONE_P_RE.source, "gi");
+  let pMatch;
+  while ((pMatch = pRe.exec(raw)) !== null) {
+    hadParagraph = true;
+    collectFromFragment(pMatch[1]);
+  }
+  if (!hadParagraph) {
+    collectFromFragment(raw);
   }
   return effects;
 }
 
-// An item's effects on Use: its own (useEffects), then the ones its
-// description links to, each once
+// Strip standalone <p><record-link type="effects">...</record-link></p>
+// paragraphs (or bare standalone links) whose effect _id is already emitted as
+// an Apply button on the chat card, leaving the record's stored description
+// untouched and preserving inline prose condition links.
+function stripStandaloneEffectLinks(description = "", effectIds = new Set()) {
+  const raw = `${description || ""}`;
+  if (!raw || !effectIds || effectIds.size === 0) return raw;
+
+  const stripFragment = (fragment) => {
+    if (!isStandaloneRecordLinkFragment(fragment)) return { matched: false, html: fragment };
+    let removedAny = false;
+    const remaining = fragment.replace(RECORD_LINK_TAG_RE, (tag) => {
+      const parsed = parseRecordLinkEffect(tag);
+      if (parsed && effectIds.has(parsed._id)) {
+        removedAny = true;
+        return "";
+      }
+      return tag;
+    });
+    return { matched: removedAny, html: remaining };
+  };
+
+  let hadParagraph = false;
+  const afterParagraphs = raw.replace(
+    /\n?<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi,
+    (fullMatch, inner) => {
+      hadParagraph = true;
+      const res = stripFragment(inner);
+      if (!res.matched) return fullMatch;
+      const cleaned = res.html.replace(/<br\s*\/?>/gi, "").replace(/&nbsp;/gi, "").trim();
+      if (!cleaned) return "";
+      const openTag = fullMatch.match(/^\n?<p(?:\s[^>]*)?>/i)[0];
+      return `${openTag}${res.html.trim()}</p>`;
+    },
+  );
+  if (hadParagraph) return afterParagraphs.trim();
+
+  const bare = stripFragment(raw);
+  return bare.matched ? bare.html.trim() : raw;
+}
+
+// An item's effects on Use: its own (useEffects), then standalone effect links
+// from its description, excluding its equipEffect (applied on equip) and
+// deduplicated by _id.
 function getItemUseEffects(item) {
+  let equipEffectId = "";
+  if (item?.data?.equipEffect) {
+    try {
+      equipEffectId = JSON.parse(item.data.equipEffect)?._id || "";
+    } catch (e) {
+      equipEffectId = "";
+    }
+  }
   const seen = new Set();
+  if (equipEffectId) seen.add(equipEffectId);
   return [...(item?.data?.useEffects || []), ...getItemEffectLinks(item?.data?.description)].filter(
     (effectJson) => {
       let id = "";
