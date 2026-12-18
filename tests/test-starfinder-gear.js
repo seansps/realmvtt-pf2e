@@ -85,6 +85,13 @@ section("Area Fire and Auto-Fire");
   const anim = ctx.getAreaFireAnimation(laser);
   assert("Area Fire: a laser fires 3 red bolt_3 beams with laser_1", [anim.animationName, anim.sound, anim.hue, anim.count], ["bolt_3", "laser_1", 0, 3]);
   assert("Area Fire: a weapon's own animation is kept, 3 times", ctx.getAreaFireAnimation({ name: "X", data: { animation: { animationName: "fire_1" } } }).count, 3);
+  const look = (abilityName, damage, isRanged, group = "") => {
+    const a = ctx.getAnimationFor({ abilityName, damage, isRanged, group });
+    return [a.animationName, a.sound];
+  };
+  assert("a beam rifle uses laser_2", look("Numbing Beam Rifle", "cold", true, "cryo"), ["bolt_3", "laser_2"]);
+  assert("a plasma sword slashes with laser_3", look("Plasma Sword", "fire", false, "sword"), ["slash_1", "laser_3"]);
+  assert("a Pathfinder longsword is unchanged", look("Longsword", "slashing", false, "sword"), ["slash_1", "slash_2"]);
   assert("Pathfinder pistols keep the gun look", ctx.getAnimationFor({ abilityName: "Dueling Pistol", damage: "piercing", isRanged: true }).animationName, "bullet_2");
   assert("a Pathfinder weapon's Expend is its field", ctx.getWeaponExpend(weapon([], { expend: 3 })), 3);
   const npc = { name: "Area Fire", data: { bonus: 12, areaFire: { action: "area-fire", type: "cone", value: 30 } } };

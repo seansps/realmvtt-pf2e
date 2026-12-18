@@ -11189,7 +11189,8 @@ function isEnergyDamage(damage = "") {
 
 // The look of a Starfinder weapon, from its group (character weapons) or its
 // name (NPC attacks), or null. Ranged energy weapons fire a bolt_3 beam:
-// lasers red with laser_1, plasma blue-white, cryo icy blue, shock lightning.
+// lasers red with laser_1; plasma blue-white and cryo icy blue with laser_2;
+// shock lightning. laser_3 is the energy blades' sound.
 function getStarfinderWeaponAnimation(name = "", group = "", damage = "", isRanged = false) {
   const text = `${name}`.toLowerCase();
   const weaponGroup = `${group}`.toLowerCase();
@@ -11212,10 +11213,21 @@ function getStarfinderWeaponAnimation(name = "", group = "", damage = "", isRang
     hue: undefined,
   };
   if (weaponGroup === "grenade" || /\bgrenade\b/.test(text)) return explosion;
-  if (!isRanged) return null;
+  // Energy blades (Starfinder Player Core / Tech Core): a slash with laser_3,
+  // tinted by the blade's energy
+  if (!isRanged) {
+    const blade = [
+      [/\bplasma (sword|doshko)\b/, 200, 1.0, 0.5],
+      [/\bskyfire sword\b/, 16, 1.0, 0.4],
+      [/\b(phase|void) cutlass\b/, 270, 1.0, 0.2],
+      [/\bcryopike\b/, 190, 1.0, 0.6],
+    ].find(([pattern]) => pattern.test(text));
+    if (!blade) return null;
+    return { animationName: "slash_1", sound: "laser_3", hue: blade[1], contrast: blade[2], brightness: blade[3] };
+  }
   if (weaponGroup === "laser" || /\b(laser|laserdisc|aeon)\b/.test(text)) return beam("laser_1", 0, 1.0, 0.1);
   if (weaponGroup === "plasma" || /\bplasma\b|starfall/.test(text)) return beam("laser_2", 200, 1.0, 0.5);
-  if (weaponGroup === "cryo" || /\b(cryo|numbing beam|frostmaw|zero cannon)\b/.test(text)) return beam("laser_3", 190, 1.0, 0.6);
+  if (weaponGroup === "cryo" || /\b(cryo|numbing beam|frostmaw|zero cannon)\b/.test(text)) return beam("laser_2", 190, 1.0, 0.6);
   if (weaponGroup === "shock" || /\b(arc (pistol|rifle|emitter)|volt caster|shock caster)\b/.test(text)) {
     return {
       animationName: "lightning_1",
@@ -11232,7 +11244,7 @@ function getStarfinderWeaponAnimation(name = "", group = "", damage = "", isRang
   if (weaponGroup === "sonic" || /\b(boom (pistol|shot)|screamer|dirge pistol)\b/.test(text)) {
     return { animationName: "air_1", sound: "air_1", hue: undefined, moveToDestination: true, stretchToDestination: false, destinationOnly: false };
   }
-  if (weaponGroup === "mental") return { animationName: "bolt_1", sound: "laser_3", hue: 330, contrast: 1.0, brightness: 0.2 };
+  if (weaponGroup === "mental") return { animationName: "bolt_1", sound: "laser_2", hue: 330, contrast: 1.0, brightness: 0.2 };
   if (["projectile", "sniper"].includes(weaponGroup) || /\b(machine gun|autotarget|gyrojet|coil rifle|magnetar)\b/.test(text)) {
     if (isEnergyDamage(damage)) return null;
     return { animationName: "bullet_2", sound: "gun_1", hue: undefined, moveToDestination: true, stretchToDestination: false, destinationOnly: false };
