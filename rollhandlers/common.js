@@ -12707,6 +12707,134 @@ function hasArmorSpecializationEffect(record, item) {
   return false;
 }
 
+// The ammunition a ranged or thrown attack spends: { values, needsReload,
+// ammoItem }, or null when the weapon has none left. expend: how much it
+// uses (a Strike's Expend, Area Fire's, Auto-Fire's 2 per creature).
+// Strikes and Area Fire (area-fire.js) share it.
+function getAmmoSpendValues(record, weapon, weaponDataPath, { expend = 1, requiresReload = false, isBomb = false, isThrown = false } = {}) {
+  const ammo = weapon.data?.ammo || 0;
+  if (ammo <= 0) return null;
+  const values = {};
+
+  // Deduct ammo for all weapons that are using this, as well as the item itself
+  let ammoSelected = weapon.data?.ammoSelect;
+  if (isBomb || isThrown) {
+    // In this case, we just use the weapon itself as the ammo selected
+    ammoSelected = weapon._id;
+  }
+
+
+  // Get the ammo item to check for uses system
+  let ammoItem = null;
+  let newAmmoCount = 0;
+  let newUsesValue = 0;
+  let needsReload = false; // Track if we need to reload (consumed a full shot)
+
+  if (ammoSelected) {
+    const inventory = record.data?.inventory || [];
+    ammoItem = inventory.find((item) => item._id === ammoSelected);
+  } else {
+    ammoItem = weapon;
+  }
+
+  // Calculate the new ammo count and uses value once
+  if (ammoItem) {
+    const usesMax = parseInt(ammoItem.data?.uses?.max || "0", 10);
+    const usesValue = parseInt(
+      ammoItem.data?.uses?.value || (usesMax > 0 ? usesMax : "0"),
+      10,
+    );
+
+    if (usesMax <= 1) {
+      // No uses system or single-use, just deduct count
+      newAmmoCount = Math.max(0, ammo - expend);
+      newUsesValue = 0;
+      needsReload = true; // Always need reload if no uses system
+    } else {
+      // Multi-use system
+      const newValue = usesValue - expend;
+
+      if (newValue > 0) {
+        // Still have uses left on current item
+        newAmmoCount = ammo;
+        newUsesValue = newValue;
+        needsReload = false; // Don't need reload, still have uses
+      } else if (newValue === 0) {
+        // Exactly used up this item, deduct count and reset to max
+        newAmmoCount = Math.max(0, ammo - 1);
+        newUsesValue = usesMax;
+        needsReload = true; // Need reload, consumed full item
+      } else {
+        // Went negative, deduct count and calculate carry-over
+        const countToDeduct = Math.ceil(Math.abs(newValue) / usesMax);
+        newAmmoCount = Math.max(0, ammo - countToDeduct);
+        const remainder = Math.abs(newValue) % usesMax;
+        newUsesValue = remainder > 0 ? usesMax - remainder : usesMax;
+        needsReload = true; // Need reload, consumed full item(s)
+      }
+    }
+  } else {
+    // Fallback if no ammo item found
+    newAmmoCount = Math.max(0, ammo - expend);
+    newUsesValue = 0;
+    needsReload = true;
+  }
+
+  // Apply the calculated values to all relevant items
+  if (ammoSelected) {
+    const inventory = record.data?.inventory || [];
+    inventory.forEach((item, index) => {
+      if (item._id === ammoSelected) {
+        // Update the ammo item itself
+        values[`data.inventory.${index}.data.count`] = newAmmoCount;
+        values[`data.inventory.${index}.data.ammo`] = newAmmoCount;
+        const usesMax = parseInt(item.data?.uses?.max || "0", 10);
+        if (usesMax > 1) {
+          values[`data.inventory.${index}.data.uses.value`] =
+            newUsesValue;
+        }
+      }
+      if (item.data?.ammoSelect === ammoSelected) {
+        // Update all weapons using this ammo
+        values[`data.inventory.${index}.data.ammo`] = newAmmoCount;
+        const usesMax = parseInt(ammoItem?.data?.uses?.max || "0", 10);
+        if (usesMax > 1) {
+          values[`data.inventory.${index}.data.uses.value`] =
+            newUsesValue;
+          values[`data.inventory.${index}.data.uses.max`] = usesMax;
+        }
+        // If weapon requires reloading and we consumed a shot, set loadedAmmo to false
+        if (requiresReload && needsReload) {
+          values[`data.inventory.${index}.data.loadedAmmo`] = false;
+        }
+      }
+    });
+  } else {
+    // No ammo selected, update weapon itself
+    values[`${weaponDataPath}.data.ammo`] = newAmmoCount;
+    const usesMax = parseInt(weapon.data?.uses?.max || "0", 10);
+    if (usesMax > 1) {
+      values[`${weaponDataPath}.data.uses.value`] = newUsesValue;
+    }
+  }
+
+  // If this weapon requires reloading and we consumed a shot, set loadedAmmo to false
+  if (requiresReload && needsReload) {
+    values[`${weaponDataPath}.data.loadedAmmo`] = false;
+  }
+  return { values, needsReload, ammoItem };
+}
+
+// A weapon's Expend: its Expend field, or its Expend trait (Expend 2)
+function getWeaponExpend(weapon) {
+  const field = parseInt(weapon?.data?.expend || "0", 10) || 0;
+  const trait = getTraitNameList(weapon?.data?.traits || []).reduce((best, t) => {
+    const match = String(t).trim().toLowerCase().match(/^expend[\s-]*(\d+)/);
+    return match ? Math.max(best, parseInt(match[1], 10)) : best;
+  }, 0);
+  return Math.max(field, trait);
+}
+
 function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
   // A broken weapon or shield can't be used to Strike (a broken item can't
   // be used for its normal function; the reference data leaves it out of the Strikes)
@@ -12909,122 +13037,16 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
     abilityScore = "dex";
     // Only if thrown
     addStrengthToDamage = isThrown;
-    // Check if we have enough ammo
-    const ammo = weapon.data?.ammo || 0;
-    if (ammo <= 0) {
+    // Default to 1 if 0 or undefined; at least 2 for both barrels (the reference data's
+    // max(doubleBarrel ? 2 : 1, expend)). A Starfinder weapon's Expend trait counts too.
+    const expend = Math.max(shotsFired, getWeaponExpend(weapon) || 1);
+    const spend = getAmmoSpendValues(record, weapon, weaponDataPath, { expend, requiresReload, isBomb, isThrown });
+    if (!spend) {
       api.showNotification("You are out of ammo!", "red", "Out of Ammo");
       return;
     }
-
-    // Deduct ammo for all weapons that are using this, as well as the item itself
-    let ammoSelected = weapon.data?.ammoSelect;
-    if (isBomb || isThrown) {
-      // In this case, we just use the weapon itself as the ammo selected
-      ammoSelected = weapon._id;
-    }
-
-    // Default to 1 if 0 or undefined; at least 2 for both barrels (the reference data's
-    // max(doubleBarrel ? 2 : 1, expend))
-    const expend = Math.max(shotsFired, parseInt(weapon.data?.expend || "1", 10) || 1);
-
-    // Get the ammo item to check for uses system
-    let ammoItem = null;
-    let newAmmoCount = 0;
-    let newUsesValue = 0;
-    let needsReload = false; // Track if we need to reload (consumed a full shot)
-
-    if (ammoSelected) {
-      const inventory = record.data?.inventory || [];
-      ammoItem = inventory.find((item) => item._id === ammoSelected);
-    } else {
-      ammoItem = weapon;
-    }
-
-    // Calculate the new ammo count and uses value once
-    if (ammoItem) {
-      const usesMax = parseInt(ammoItem.data?.uses?.max || "0", 10);
-      const usesValue = parseInt(
-        ammoItem.data?.uses?.value || (usesMax > 0 ? usesMax : "0"),
-        10,
-      );
-
-      if (usesMax <= 1) {
-        // No uses system or single-use, just deduct count
-        newAmmoCount = Math.max(0, ammo - expend);
-        newUsesValue = 0;
-        needsReload = true; // Always need reload if no uses system
-      } else {
-        // Multi-use system
-        const newValue = usesValue - expend;
-
-        if (newValue > 0) {
-          // Still have uses left on current item
-          newAmmoCount = ammo;
-          newUsesValue = newValue;
-          needsReload = false; // Don't need reload, still have uses
-        } else if (newValue === 0) {
-          // Exactly used up this item, deduct count and reset to max
-          newAmmoCount = Math.max(0, ammo - 1);
-          newUsesValue = usesMax;
-          needsReload = true; // Need reload, consumed full item
-        } else {
-          // Went negative, deduct count and calculate carry-over
-          const countToDeduct = Math.ceil(Math.abs(newValue) / usesMax);
-          newAmmoCount = Math.max(0, ammo - countToDeduct);
-          const remainder = Math.abs(newValue) % usesMax;
-          newUsesValue = remainder > 0 ? usesMax - remainder : usesMax;
-          needsReload = true; // Need reload, consumed full item(s)
-        }
-      }
-    } else {
-      // Fallback if no ammo item found
-      newAmmoCount = Math.max(0, ammo - expend);
-      newUsesValue = 0;
-      needsReload = true;
-    }
-
-    // Apply the calculated values to all relevant items
-    if (ammoSelected) {
-      const inventory = record.data?.inventory || [];
-      inventory.forEach((item, index) => {
-        if (item._id === ammoSelected) {
-          // Update the ammo item itself
-          valuesToSet[`data.inventory.${index}.data.count`] = newAmmoCount;
-          valuesToSet[`data.inventory.${index}.data.ammo`] = newAmmoCount;
-          const usesMax = parseInt(item.data?.uses?.max || "0", 10);
-          if (usesMax > 1) {
-            valuesToSet[`data.inventory.${index}.data.uses.value`] =
-              newUsesValue;
-          }
-        }
-        if (item.data?.ammoSelect === ammoSelected) {
-          // Update all weapons using this ammo
-          valuesToSet[`data.inventory.${index}.data.ammo`] = newAmmoCount;
-          const usesMax = parseInt(ammoItem?.data?.uses?.max || "0", 10);
-          if (usesMax > 1) {
-            valuesToSet[`data.inventory.${index}.data.uses.value`] =
-              newUsesValue;
-            valuesToSet[`data.inventory.${index}.data.uses.max`] = usesMax;
-          }
-          // If weapon requires reloading and we consumed a shot, set loadedAmmo to false
-          if (requiresReload && needsReload) {
-            valuesToSet[`data.inventory.${index}.data.loadedAmmo`] = false;
-          }
-        }
-      });
-    } else {
-      // No ammo selected, update weapon itself
-      valuesToSet[`${weaponDataPath}.data.ammo`] = newAmmoCount;
-      const usesMax = parseInt(weapon.data?.uses?.max || "0", 10);
-      if (usesMax > 1) {
-        valuesToSet[`${weaponDataPath}.data.uses.value`] = newUsesValue;
-      }
-    }
-
-    // If this weapon requires reloading and we consumed a shot, set loadedAmmo to false
-    if (requiresReload && needsReload) {
-      valuesToSet[`${weaponDataPath}.data.loadedAmmo`] = false;
-    }
+    Object.assign(valuesToSet, spend.values);
+    const { needsReload, ammoItem } = spend;
 
     // The loaded shots left in a capacity or double barrel weapon, and a
     // repeating weapon's empty magazine (weapon-traits.js)

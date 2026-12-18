@@ -32,7 +32,7 @@ Same as PF2e: `characters`, `npcs`, `actions`, `ancestry`, `backgrounds`, `class
 - Pick one form and use it everywhere. Chat-tag tooltips find the description for either.
 - All 380 traits in `packs/sf2e` have a description (`starfinderTraitDescriptions` in `rollhandlers/PF2e.js`).
 - Weapon traits drive the rules, as in Foundry: `tech`, `analog`, `area-*`, `automatic`, `grenade`, `expend-N`, `tracking-N`, `magazine-N`. Keep them on the item.
-- Expend can also go in the weapon's `data.expend` field. Area Fire reads the trait first, then the field.
+- Expend can go in the `expend-N` trait or the weapon's `data.expend` field. Strikes and Area Fire use whichever is larger.
 
 ## Equipment grades
 

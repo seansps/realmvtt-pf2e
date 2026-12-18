@@ -8,9 +8,15 @@
 //   - Auto-Fire (2 actions): a weapon with the automatic trait can also fire
 //     in a cone half its range increment long (a multiple of 5, at least 5).
 //     Expend: 2 per creature in the area.
-// No attack roll: each creature in the area attempts a basic Reflex save
-// against the attacker's class DC plus the weapon's tracking (its grade's or
-// its Tracking trait's). The card has the save button and a damage button;
+// No attack roll, so the multiple attack penalty doesn't change the DC, but it
+// has the attack trait: it is logged as an attack (attack-log.js), and a
+// Strike after it takes the penalty. Each creature in the area attempts a
+// basic Reflex save against the attacker's class DC plus the weapon's
+// tracking (its grade's or its Tracking trait's).
+// Ammunition: the same as a Strike's (getAmmoSpendValues). Area Fire spends
+// its Expend; Auto-Fire 2 per targeted creature, and with less ammo than
+// that, only half the ammo spent's worth of creatures save (Paizo's
+// clarification on the automatic trait). A grenade spends itself. The card has the save button and a damage button;
 // the damage card's Apply by Saves (basic-saves.js) then deals each creature
 // none, half, full or double damage by its save. It is area damage. A
 // critical failure takes the weapon's critical effects; the card says so,
@@ -19,9 +25,8 @@
 // "auto-fire", type: "burst"|"cone"|"line", value: feet, dc }) has one Area
 // Fire button with that DC instead of its Strikes (Foundry's NPC area attack;
 // without a dc it is 10 + the attack's bonus).
-// Not covered: placing the area on the map, and spending Auto-Fire's ammo
-// (it depends on how many creatures are in the area; per Paizo, with more
-// creatures than half the ammo spent, only that many need to save).
+// Not covered: placing the area on the map. Auto-Fire spends ammo for the
+// creatures targeted when it is used.
 
 function getAreaFireTraits(weapon) {
   return getTraitNameList(weapon?.data?.traits || []).map((t) => String(t).trim().toLowerCase());
@@ -79,8 +84,8 @@ function getWeaponAreaFire(weapon, prefer = "") {
   if (!weapon || weapon.data?.type !== "weapon") return null;
   const traits = getAreaFireTraits(weapon);
   const range = parseInt(weapon.data?.range || 0, 10) || 0;
-  // The Expend trait, or the weapon's Expend field
-  const expend = getAreaFireTraitValue(traits, "expend") || parseInt(weapon.data?.expend, 10) || 1;
+  // The weapon's Expend (its field or its Expend trait, common.js)
+  const expend = (typeof getWeaponExpend === "function" ? getWeaponExpend(weapon) : 0) || 1;
 
   const areaFire = (() => {
     if (isGrenadeWeapon(weapon)) {
@@ -124,21 +129,39 @@ function getAreaFireDC(record, weapon) {
   return classDC + getAreaFireTracking(weapon);
 }
 
-// Spend the Area Fire's Expend from the weapon's loaded shots, when it tracks
-// them. Returns the values to write and a note for the card.
-function getAreaFireAmmoValues(weapon, weaponDataPath, area) {
-  if (area.action !== "area-fire" || !weaponDataPath) return { values: {}, note: "" };
-  const loaded = parseInt(weapon?.data?.loadedCount, 10);
-  if (!Number.isFinite(loaded)) return { values: {}, note: `Expend ${area.expend}.` };
-  if (loaded < area.expend) return { values: null, note: `${weapon.name} needs ${area.expend} loaded to Area Fire (${loaded} loaded).` };
-  const left = loaded - area.expend;
-  return {
-    values: {
-      [`${weaponDataPath}.data.loadedCount`]: left,
-      [`${weaponDataPath}.data.loadedAmmo`]: left > 0,
-    },
-    note: `Expend ${area.expend} (${left} left).`,
-  };
+// The ammunition the attack spends, as a Strike spends it: { values, note },
+// or { values: null, note } when it can't fire. NPC stat-block attacks track
+// no ammunition.
+function getAreaFireAmmoValues(record, weapon, weaponDataPath, area, targetCount = 0) {
+  if (area.dc || !weaponDataPath || record?.recordType === "npcs") return { values: {}, note: "" };
+  const requiresReload = (parseInt(weapon.data?.reload, 10) || 0) > 0;
+  if (requiresReload && typeof getLoadedCount === "function" && getLoadedCount(weapon) <= 0) {
+    return { values: null, note: "You need to reload first!" };
+  }
+  const ammo = parseInt(weapon.data?.ammo || 0, 10) || 0;
+  let expend = area.expend || 1;
+  let note = `Expend ${expend}.`;
+  if (area.action === "auto-fire") {
+    if (targetCount <= 0) {
+      return { values: {}, note: "Expend 2 per creature in the area: target them before Auto-Fire to spend the ammo." };
+    }
+    expend = targetCount * 2;
+    note = `Expend ${expend} (2 per creature, ${targetCount} targeted).`;
+    if (ammo > 0 && ammo < expend) {
+      const savers = Math.floor(ammo / 2);
+      expend = Math.max(1, savers * 2);
+      note = `Only ${savers || 1} of the ${targetCount} creatures attempt the save: ${ammo} ammo left, 2 each.`;
+    }
+  }
+  const isGrenade = isGrenadeWeapon(weapon);
+  const spend = getAmmoSpendValues(record, weapon, weaponDataPath, {
+    expend,
+    requiresReload,
+    isBomb: isGrenade || `${weapon.data?.group || ""}`.toLowerCase() === "bomb",
+    isThrown: isGrenade,
+  });
+  if (!spend) return { values: null, note: "You are out of ammo!" };
+  return { values: spend.values, note };
 }
 
 // The chat card: area, save button, damage button
@@ -148,7 +171,7 @@ function getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammoNote) 
   const glyph = area.actions === 1 ? ":one-action:" : ":two-actions:";
   const shape = `${area.size}-foot ${area.shape}`;
   const expend =
-    area.action === "auto-fire" ? "Expend 2 per creature in the area." : ammoNote || `Expend ${area.expend}.`;
+    ammoNote || (area.action === "auto-fire" ? "Expend 2 per creature in the area." : `Expend ${area.expend}.`);
   const save = getSaveMacro("reflex", dc, false, true, ["attack"], true);
   const damage = `${fence}Roll_Damage\nperformAreaFireDamage('${record._id}', '${record.recordType}', '${weaponDataPath}');\n${fence}`;
   return [
@@ -168,12 +191,27 @@ function performAreaFire(record, weapon, weaponDataPath, prefer = "") {
     return;
   }
   const dc = area.dc || getAreaFireDC(record, weapon);
-  const ammo = getAreaFireAmmoValues(weapon, weaponDataPath, area);
+  const targets = (typeof api.getTargets === "function" && api.getTargets()) || [];
+  const ammo = getAreaFireAmmoValues(record, weapon, weaponDataPath, area, targets.length);
   if (ammo.values === null) {
-    api.showNotification(ammo.note, "yellow", area.label);
+    api.showNotification(ammo.note, "red", "Out of Ammo");
     return;
   }
-  const send = () => api.sendMessage(getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammo.note));
+  // It has the attack trait: log it, so a later Strike takes the penalty
+  const token = record.recordId ? record : api.getToken();
+  const turnAttack =
+    typeof getTurnAttackMetadata === "function"
+      ? getTurnAttackMetadata(token, record, {
+          kind: area.action,
+          name: area.label,
+          weaponId: weapon._id || null,
+          baseItem: typeof getBaseItemSlug === "function" ? getBaseItemSlug(weapon) : null,
+        })
+      : null;
+  const send = () => {
+    api.sendMessage(getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammo.note));
+    if (turnAttack) logTurnAttack(turnAttack);
+  };
   if (Object.keys(ammo.values).length > 0) api.setValues(ammo.values, send);
   else send();
 }
