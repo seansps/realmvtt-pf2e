@@ -137,7 +137,9 @@ function getAreaFireDC(record, weapon) {
 // or { values: null, note } when it can't fire. NPC stat-block attacks track
 // no ammunition.
 function getAreaFireAmmoValues(record, weapon, weaponDataPath, area, targetCount = 0) {
-  if (area.dc || !weaponDataPath || record?.recordType === "npcs") return { values: {}, note: "" };
+  // A stat-block attack (its own DC) tracks no ammunition; a weapon carried
+  // by a character or an NPC spends it as a Strike does
+  if (area.dc || !weaponDataPath) return { values: {}, note: "" };
   const requiresReload = (parseInt(weapon.data?.reload, 10) || 0) > 0;
   if (requiresReload && typeof getLoadedCount === "function" && getLoadedCount(weapon) <= 0) {
     return { values: null, note: "You need to reload first!" };
@@ -255,12 +257,14 @@ function performAreaFire(record, weapon, weaponDataPath, prefer = "") {
   }
   const dc = area.dc || getAreaFireDC(record, weapon);
   const targets = (typeof api.getTargets === "function" && api.getTargets()) || [];
-  // Auto-Fire spends 2 per creature in the cone: with none targeted, ask how
-  // many there are (character weapons; NPC stat blocks track no ammunition)
-  if (area.action === "auto-fire" && targets.length === 0 && weaponDataPath && record?.recordType !== "npcs" && !area.dc) {
+  // Auto-Fire spends 2 per creature in the cone: always ask how many there
+  // are, as targets can be stale (any carried weapon; stat-block attacks
+  // track no ammunition)
+  if (area.action === "auto-fire" && !area.dc) {
+    const targeted = targets.length ? ` You have ${targets.length} targeted.` : "";
     api.showPrompt(
       "Auto-Fire",
-      `How many creatures are in the ${area.size}-foot cone? Auto-Fire expends 2 per creature.`,
+      `How many creatures are in the ${area.size}-foot cone? Auto-Fire expends 2 per creature.${targeted}`,
       "Select...",
       getAutoFireCountOptions(),
       null,

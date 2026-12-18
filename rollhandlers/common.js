@@ -1568,15 +1568,23 @@ function collectTraitsAndProperties(
         const rules = effect.rules || [];
         rules.forEach((rule) => {
           if (rule.type === "tokenMark" && rule.value) {
-            // Check if this effect was applied by the current token (attacker)
+            // Check if this effect was applied by the current token (attacker).
+            // A mark applied by hand from the effects panel has no source
+            // ("null", empty, or the marked creature itself): it counts too.
+            // Only another creature's mark doesn't.
             const effectValue = targetRecord?.effectValues?.[effect?._id];
             const appliedById = effectValue?.tokenId;
+            const targetIds = [target?.token?._id, target?._id, targetRecord?.record?._id].filter(Boolean);
+            const noSource =
+              appliedById === undefined ||
+              appliedById === null ||
+              appliedById === "" ||
+              appliedById === "null" ||
+              targetIds.includes(appliedById);
 
             if (
-              (appliedById &&
-                (appliedById === tokenId || appliedById === recordId)) ||
-              appliedById === undefined ||
-              appliedById === null
+              noSource ||
+              (appliedById && (appliedById === tokenId || appliedById === recordId))
             ) {
               // This target has a mark effect applied by us - add the trait
               const markValue =

@@ -112,6 +112,11 @@ section("Area Fire and Auto-Fire");
     ctx.performAreaFire({ _id: "pc", recordType: "characters", data: { classDC: 15, inventory: [rotolaser] } }, rotolaser, "data.inventory.0", "auto-fire");
     assert("Auto-Fire with no targets asks how many creatures", /How many creatures/.test(prompted || ""), true);
     assert("3 creatures: expend 6", sent && sent["data.inventory.0.data.ammo"], 4);
+    prompted = null;
+    sent = null;
+    const npcRifle = weapon(["tech", "automatic"], { ammo: 10, range: 60 });
+    ctx.performAreaFire({ _id: "npc", recordType: "npcs", data: { inventory: [npcRifle] } }, npcRifle, "data.inventory.0", "auto-fire");
+    assert("an NPC's carried automatic weapon asks too, and spends ammo", [/How many creatures/.test(prompted || ""), sent && sent["data.inventory.0.data.ammo"]], [true, 4]);
     Object.assign(ctx.api, saved);
   }
   {
