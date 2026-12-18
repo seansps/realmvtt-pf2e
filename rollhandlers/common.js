@@ -18348,7 +18348,7 @@ function elementalBlast() {
                 "elemental-blast",
                 undefined,
                 undefined,
-                { weapon: syntheticWeapon },
+                { weapon: syntheticWeapon, targets: api.getTargets() || [] },
               );
               blastAttackMods.forEach((mod) => {
                 const modString = modToString(mod);
@@ -18365,7 +18365,7 @@ function elementalBlast() {
                 "elemental-blast",
                 undefined,
                 undefined,
-                { weapon: syntheticWeapon },
+                { weapon: syntheticWeapon, targets: api.getTargets() || [] },
               );
               allAttackMods.forEach((mod) => {
                 const modString = modToString(mod);
@@ -18386,7 +18386,7 @@ function elementalBlast() {
                 "elemental-blast",
                 undefined,
                 undefined,
-                { weapon: syntheticWeapon },
+                { weapon: syntheticWeapon, targets: api.getTargets() || [] },
               );
               blastDamageMods.forEach((mod) => {
                 const modString = modToString(mod);

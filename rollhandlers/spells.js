@@ -989,7 +989,7 @@ api.getRecord('${record.recordType}', '${record._id}', (record) => {
     "",
     undefined,
     undefined,
-    { spell, ...${JSON.stringify(castContext)} }
+    { spell, targets: api.getTargets() || [], ...${JSON.stringify(castContext)} }
   );
   // Damage only against some targets (getSpellTargetDamage)
   const targetDamage = getSpellTargetDamage(
@@ -1097,7 +1097,7 @@ api.getRecord('${record.recordType}', '${record._id}', (record) => {
     "",
     undefined,
     undefined,
-    { spell, ...${JSON.stringify(castContext)} }
+    { spell, targets: api.getTargets() || [], ...${JSON.stringify(castContext)} }
   );
 
   const healing = "${spellEffect.healingString}";
@@ -1257,7 +1257,7 @@ api.getRecord('${record.recordType}', '${record._id}', (record) => {
     "",
     undefined,
     undefined,
-    { spell }
+    { spell, targets: api.getTargets() || [] }
   );
   // A spell attack is an attack roll and a check of the casting attribute, so
   // attack bonuses (bless) and attribute penalties (stupefied, frightened) apply
@@ -1267,7 +1267,7 @@ api.getRecord('${record.recordType}', '${record._id}', (record) => {
     "${spellCastingEntry?.data?.attribute || "int"}",
     undefined,
     undefined,
-    { spell }
+    { spell, targets: api.getTargets() || [] }
   );
 
   // Get damage modifiers based on spell type
@@ -1281,7 +1281,7 @@ api.getRecord('${record.recordType}', '${record._id}', (record) => {
     "",
     undefined,
     undefined,
-    { spell, ...${JSON.stringify(castContext)} }
+    { spell, targets: api.getTargets() || [], ...${JSON.stringify(castContext)} }
   );
   
   const modifiers = [
