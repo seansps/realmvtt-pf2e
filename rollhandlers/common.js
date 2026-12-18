@@ -11829,7 +11829,9 @@ function getWeaponDamageInfo(record, weapon) {
     strikingRuneMod = {
       name: getAbpBonuses(record)
         ? "Devastating Attacks"
-        : strikingNames[strikingRune] || "Striking",
+        : getItemGradeData(weapon)
+          ? `${capitalize(getItemGradeData(weapon).grade)} Grade`
+          : strikingNames[strikingRune] || "Striking",
       value: `${strikingRune}${weapon.data.damage.die}`,
       active: true,
       type: damageType,
