@@ -14,7 +14,7 @@ Same as PF2e: `characters`, `npcs`, `actions`, `ancestry`, `backgrounds`, `class
 - Proficiency grants (class, background, feat): the targets `computers` and `piloting`, like the other skills.
 - Class DC proficiency targets use the class name in lowercase: `envoy`, `mechanic`, `mystic`, `operative`, `solarian`, `soldier`, `technomancer`, `witchwarper`.
 - Skill checks in text: the existing `rollSkillCheck('computers', dc, ...)` and `rollSkillCheck('piloting', ...)` work. Map `@Check[computers|...]` the same way `@Check[thievery|...]` is mapped.
-- Action names the sheet knows: Computers: Recall Knowledge, Access Infosphere, Decipher Writing, Hack, Operate Device. Piloting: Drive, Navigate, Plot Course, Stop, Stunt, Take Control.
+- Action names the sheet knows: Computers: Recall Knowledge, Access Infosphere, Decipher Writing, Disable a Device, Hack, Operate Device. Piloting: Drive, Navigate, Plot Course, Run Over, Stop, Stunt, Take Control.
 
 ## Money
 
@@ -26,11 +26,13 @@ Same as PF2e: `characters`, `npcs`, `actions`, `ancestry`, `backgrounds`, `class
 
 ## Traits
 
-- Use the same trait strings the PF2e conversion writes.
-- Traits with a number take the form "<Name> <value>": "Tracking 2", "Expend 2", "Mag 10", "Boost 1d6", "Area Burst 10".
-- Keep acronyms in capitals: "SRO", "LFAN".
-- All 380 traits in `packs/sf2e` have a description in the Starfinder build (`starfinderTraitDescriptions` in `rollhandlers/PF2e.js`). A trait spelled differently from its Foundry label won't find one.
-- Weapon traits drive the rules, as in Foundry: `tech`, `analog`, `area`, `automatic`, `unwieldy`, `expend-N`, `mag-N`, `tracking-N`. Keep them on the item.
+- Either form works in the Starfinder build:
+  - display names, as the PF2e conversion writes them ("Magazine 20", "Tracking 2", "Area Burst 10", "SRO");
+  - Foundry's slugs ("magazine-20", "tracking-2", "area-burst-10", "sro").
+- Pick one form and use it everywhere. Chat-tag tooltips find the description for either.
+- All 380 traits in `packs/sf2e` have a description (`starfinderTraitDescriptions` in `rollhandlers/PF2e.js`).
+- Weapon traits drive the rules, as in Foundry: `tech`, `analog`, `area-*`, `automatic`, `grenade`, `expend-N`, `tracking-N`, `magazine-N`. Keep them on the item.
+- Expend can also go in the weapon's `data.expend` field. Area Fire reads the trait first, then the field.
 
 ## Equipment grades
 
@@ -43,6 +45,12 @@ Same as PF2e: `characters`, `npcs`, `actions`, `ancestry`, `backgrounds`, `class
 - Prices: put the base (commercial) price in `data.price.value.credits`. The grade's cost is added at run time, as Foundry does. Set `data.isSpecific: true` for a specific item whose listed price already includes it.
 - Shields: write Hardness and HP the way Foundry derives them (the base plus the grade's Hardness and HP), and set `data.gradeApplied` to the same grade. Changing the grade on the sheet then adds the difference.
 - Weapon range: `data.range` in feet. Auto-Fire's cone and Area Fire's cone or line use it.
+
+## Ammunition
+
+- Ranged weapons go through the PF2e ammo check: a Strike needs ammo in the weapon row's Ammo count.
+- Leave Starfinder magazine weapons as normal ranged weapons. Players set or select their ammo on the sheet, as for PF2e bows and firearms.
+- Ammo and magazines from the equipment packs convert like PF2e ammunition.
 
 ## Spell gems
 
