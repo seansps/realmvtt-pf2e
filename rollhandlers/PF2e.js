@@ -1178,6 +1178,18 @@ function getTraitToolTip(value) {
     return formattedTraitDescriptions[value];
   }
 
+  // Reference-data slugs ("consumable", "magazine-20", "area-cone") and
+  // acronyms in any case ("sro"): look them up by their display name
+  // ("Consumable", "Magazine 20", "Area Cone", "SRO")
+  const text = String(value);
+  const display = text.replace(/[-_]+/g, " ").trim().replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  if (display !== text) {
+    const found = getTraitToolTip(display);
+    if (found !== display) return found;
+  }
+  const acronym = text.replace(/[\s\-_]+/g, "").toUpperCase();
+  if (acronym !== text && descriptions[acronym]) return descriptions[acronym];
+
   // If still no match, return the value itself
   return value;
 }

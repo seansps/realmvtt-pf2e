@@ -79,4 +79,30 @@ section("Starfinder build: languages");
   assert("no duplicate languages", new Set(values).size, values.length);
 }
 
+section("trait slugs in chat tags resolve like display names");
+{
+  const vm = require("vm");
+  const fs = require("fs");
+  const path = require("path");
+  const load = (variant) => {
+    const ctx = vm.createContext({ console });
+    ctx.api = { getSetting: () => "" };
+    for (const f of ["rollhandlers/common.js", "rollhandlers/PF2e.js"]) {
+      const code = fs.readFileSync(path.join(__dirname, "..", f), "utf8").split("__RULESET_VARIANT__").join(variant);
+      new vm.Script(code).runInContext(ctx);
+    }
+    return ctx;
+  };
+  const pf = load("pf2e");
+  const sf = load("sf2e");
+  for (const [slug, name] of [["consumable", "Consumable"], ["deadly-d8", "Deadly d8"], ["two-hand-d10", "Two Hand d10"], ["agile", "Agile"]]) {
+    assert(`Pathfinder: ${slug} reads like ${name}`, pf.getTraitToolTip(slug), pf.getTraitToolTip(name));
+  }
+  for (const [slug, name] of [["magazine-20", "Magazine 20"], ["expend-1", "Expend 1"], ["area-cone", "Area Cone"], ["tracking-2", "Tracking 2"], ["tech", "Tech"]]) {
+    assert(`Starfinder: ${slug} reads like ${name}`, sf.getTraitToolTip(slug), sf.getTraitToolTip(name));
+  }
+  assert("Starfinder: sro reads like SRO", sf.getTraitToolTip("sro"), sf.getTraitToolTip("SRO"));
+  assert("an unknown word stays itself", pf.getTraitToolTip("damage"), "damage");
+}
+
 process.exitCode = summary() > 0 ? 1 : 0;
