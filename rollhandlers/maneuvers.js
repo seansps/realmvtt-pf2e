@@ -147,7 +147,7 @@ function getManeuverWeaponModifiers(creature, actionName) {
     if (!traitsFor.some((trait) => traits.includes(trait))) return;
     // Automatic Bonus Progression: the attack potency in place of the rune,
     // as performAttackRoll uses it
-    const potency = abp ? abp.attack : parseInt(item.data?.runes?.potency || "0", 10) || 0;
+    const potency = abp ? abp.attack : getWeaponPotency(item);
     if (!best || potency > best.potency) {
       best = { item, potency, ranged: traits.includes("ranged-trip") && !traits.includes("trip") };
     }

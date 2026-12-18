@@ -1,4 +1,18 @@
 <script>
+  // A new grade: a shield's Hardness and Hit Points change with it, and the
+  // note follows (showHideFields)
+  function onItemGradeChange(value) {
+    const itemDataPath = getNearestParentDataPath(dataPath);
+    const item = itemDataPath ? api.getValue(itemDataPath) : record;
+    const dataPrefix = itemDataPath ? `${itemDataPath}.data` : "data";
+    const values = getShieldGradeValues(item, value, dataPrefix);
+    if (Object.keys(values).length === 0) {
+      showHideFields();
+      return;
+    }
+    api.setValues(values, (updated) => showHideFields(updated));
+  }
+
   function onTraitsChange(traits) {
     setTraits(traits, (recordUpdated) => {
       showHideFields(recordUpdated);
@@ -14,6 +28,17 @@
     const fieldsPath = itemDataPath ? `${itemDataPath}.fields` : "fields";
 
     const valuesToSet = {};
+
+    // Starfinder grade: shown for a tech or analog weapon, armor or shield,
+    // in either game (common.js getItemGradeData)
+    const gradeHidden = !getItemGradeData(item);
+    if ((item.fields?.gradeBox?.hidden ?? true) !== gradeHidden) {
+      valuesToSet[`${fieldsPath}.gradeBox.hidden`] = gradeHidden;
+    }
+    const gradeNote = getItemGradeNote(item);
+    if (!gradeHidden && item.data?.gradeNote !== gradeNote) {
+      valuesToSet[`${dataPrefix}.gradeNote`] = gradeNote;
+    }
 
     // Repair once the item has Hit Points (item-gear.js)
     const repairHidden = isRepairButtonHidden(item, itemDataPath);
@@ -582,6 +607,22 @@
             placeholder="0"
             minvalue="0"
           ></numberfield>
+        </div>
+      </box>
+      <!-- Starfinder grade for tech and analog weapons, armor and shields;
+           showHideFields shows it (common.js getItemGradeData) -->
+      <box field="gradeBox" hidden="true" hidewhenidentified="false" variant="card" size="xs">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <dropdown
+            size="xs"
+            field="grade"
+            label="Grade"
+            placeholder="Commercial"
+            defaultvalue="commercial"
+            onchange="onItemGradeChange(value)"
+            options='[{"label": "Commercial", "value": "commercial"}, {"label": "Tactical", "value": "tactical"}, {"label": "Advanced", "value": "advanced"}, {"label": "Superior", "value": "superior"}, {"label": "Elite", "value": "elite"}, {"label": "Ultimate", "value": "ultimate"}, {"label": "Paragon", "value": "paragon"}]'
+          ></dropdown>
+          <label field="gradeNote" size="xs" color="dimmed" textalign="left"></label>
         </div>
       </box>
     </div>

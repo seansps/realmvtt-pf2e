@@ -40,7 +40,9 @@ This repo deploys two rulesets from one set of files (ruleset-compiler `--varian
   - Hidden Pathfinder-only settings: mythic, legacy crafting, the Treasure Vault crafting options, coin weight. Hidden: the Advanced Alchemy toggle.
   - Calendar: Pact Standard (After Gap) is the default (Golarion months, Firstday..Seventhday, AR year minus 4400).
   - Traits and languages: `starfinderTraitDescriptions` and the Starfinder language list in PF2e.js. Spell gems (category `spell-gem`) cast like scrolls.
-  - Not yet: equipment grades (`data.grade` is stored but nothing reads it), area/auto-fire actions, credsticks.
+  - Equipment grades (common.js `getItemGradeData`, `getWeaponPotency`, `getWeaponStriking`, `getShieldGradeValues`): trait-driven (tech/analog), in either game. Rune reads that set attack bonus, damage dice, AC, saves and armor specialization go through these. The "non-magical" damage checks still read real runes.
+  - Area Fire and Auto-Fire (`rollhandlers/area-fire.js`): weapon row buttons, NPC `data.areaFire` attacks, DC class DC + tracking, basic Reflex with Apply by Saves, area damage, Area Fire spends its expend.
+  - Not yet: credsticks (the conversion folds them into `data.credits`), placing area templates, spending Auto-Fire's ammo, critical specialization on a critical failure (the card says to apply it).
 - **Revealing a hidden element**: put it in the shared file with `hidden="true"` (a `<box field=... hidden="true">` for a group) and add a patch that removes it. Hiding is the reverse. Patches fail the build if they stop matching, so a rename can't silently break the variant.
 - `tests/test-ruleset-variant.js` covers the constant, skills and money in both builds, and the variant definition; `tests/test-starfinder-traits.js` covers traits and languages. Check both builds compile: `node <compiler>/src/cli.js rulesets . --output /tmp/pf2e.json` and the same with `--variant sf2e`.
 

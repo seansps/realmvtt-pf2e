@@ -34,14 +34,29 @@ Same as PF2e: `characters`, `npcs`, `actions`, `ancestry`, `backgrounds`, `class
 
 ## Equipment grades
 
-- The ruleset stores but does not yet apply grades.
-- Put Foundry's `system.grade` (`commercial`, `tactical`, `advanced`, `superior`, `elite`, `ultimate`, `paragon`) in `data.grade` on weapons, armor and shields.
-- Don't turn grades into runes. Leave potency and striking at 0 for tech and analog items, as Foundry does.
+- Weapons, armor and shields with the `tech` or `analog` trait use a grade instead of runes. The ruleset applies it, matching Archives of Nethys (Player Core pg. 244, 250, 258) and Foundry:
+  - weapons: tracking (item bonus to attacks and to the Area Fire DC) and damage dice;
+  - armor: item bonus to AC and resilient bonus to saves, with no investment needed;
+  - shields: added Hardness and HP;
+  - price: the base price plus the grade's credits; level: at least the grade's level.
+- Put Foundry's `system.grade` (`commercial`, `tactical`, `advanced`, `superior`, `elite`, `ultimate`, `paragon`) in `data.grade`. Leave potency and striking at 0 for tech and analog items.
+- Prices: put the base (commercial) price in `data.price.value.credits`. The grade's cost is added at run time, as Foundry does. Set `data.isSpecific: true` for a specific item whose listed price already includes it.
+- Shields: write Hardness and HP the way Foundry derives them (the base plus the grade's Hardness and HP), and set `data.gradeApplied` to the same grade. Changing the grade on the sheet then adds the difference.
+- Weapon range: `data.range` in feet. Auto-Fire's cone and Area Fire's cone or line use it.
 
 ## Spell gems
 
 - Consumables with category `spell-gem` (`data.itemCategory`) cast like scrolls.
 - The spell goes in the same Spell field a scroll uses.
+
+## NPC area attacks
+
+- Foundry's NPC melee items with `system.action` "area-fire" or "auto-fire" become NPC attacks with `data.areaFire: { action, type, value, dc }`:
+  - `type` and `value` come from `system.area`;
+  - `dc` is 10 + `system.bonus.value`.
+- Leave `data.bonus` empty on them so the row shows the Area Fire button instead of Strikes.
+- Keep their traits and damage like any NPC attack.
+- Character weapons need nothing extra. The `area-*`, `automatic` and `grenade` traits give them the Area Fire or Auto-Fire buttons.
 
 ## Conditions
 

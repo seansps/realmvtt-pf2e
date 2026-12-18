@@ -2073,8 +2073,7 @@ function getRollSourceContext(options = {}, statistic = "", isSpell = false) {
  */
 function getWeaponDiceCount(weapon) {
   const base = parseInt(weapon?.data?.damage?.dice || "1", 10) || 1;
-  const striking = parseInt(weapon?.data?.runes?.striking || "0", 10) || 0;
-  return base + striking;
+  return base + getWeaponStriking(weapon);
 }
 
 const WEAPON_DIE_STEPS = [4, 6, 8, 10, 12];
@@ -4976,8 +4975,10 @@ function getItemFields(item) {
   }
 
   const requiresReload = (item.data?.reload || 0) > 0;
+  const areaFireButtons = getAreaFireButtonFields(item);
 
   return {
+    ...areaFireButtons,
     invested: {
       hidden:
         !hasInvestedTrait &&
@@ -5012,8 +5013,27 @@ function getItemFields(item) {
   };
 }
 
+// The weapon row's Area Fire and Auto-Fire buttons (area-fire.js). A weapon
+// with the area trait can only Area Fire, so its Strike buttons go.
+function getAreaFireButtonFields(item) {
+  const has = (prefer) =>
+    typeof getWeaponAreaFire === "function" && getWeaponAreaFire(item, prefer)?.action === prefer;
+  const areaOnly = typeof isAreaOnlyWeapon === "function" && isAreaOnlyWeapon(item);
+  return {
+    areaFireBtn: { hidden: !has("area-fire") },
+    autoFireBtn: { hidden: !has("auto-fire") },
+    rollBtn: { hidden: areaOnly },
+  };
+}
+
 // On the given, item, and valuesToSet, set the items fields as needed
 function setItemFields(item, itemDataPath, valuesToSet) {
+  // Area Fire / Auto-Fire buttons; written only when they change (a button
+  // without a stored state shows its default: these two hidden, Strike shown)
+  for (const [field, { hidden }] of Object.entries(getAreaFireButtonFields(getShieldWeapon(item) || item))) {
+    const current = item?.fields?.[field]?.hidden ?? field !== "rollBtn";
+    if (current !== hidden) valuesToSet[`${itemDataPath}.fields.${field}.hidden`] = hidden;
+  }
   // A shield's attack row shows the controls for the weapon it Strikes as
   // (armor-traits.js), with no hand choice and no ammunition (thrown, it's
   // dropped)
@@ -5287,8 +5307,12 @@ function getACForArmor(item, record) {
   // except for an animal companion, which has no ABP).
   // A character's rune armor must be invested; NPCs don't invest.
   if (!getVariantRules().automaticBonusProgression || companion) {
+    const armorGrade = getItemGradeData(item);
     const potencyRune = parseInt(item?.data?.runes?.potency || 0, 10);
-    if (
+    if (armorGrade) {
+      // A graded armor's bonus needs no investment, and replaces runes
+      ac += armorGrade.bonus || 0;
+    } else if (
       record?.recordType !== "characters" ||
       item?.data?.invested === "true" ||
       isHighQualityArmor(item)
@@ -5416,6 +5440,25 @@ function getResilientArmorBonus(record, bestArmor) {
   // NPC stat-block saves already include the rune
   if (record.recordType !== "characters") {
     return null;
+  }
+
+  // A graded armor's resilient bonus needs no investment (and ABP replaces
+  // it, as it replaces runes)
+  const armorGrade = armor ? getItemGradeData(armor) : null;
+  if (armorGrade) {
+    if (!armorGrade.resilient || getVariantRules().automaticBonusProgression) return null;
+    return [
+      {
+        value: armorGrade.resilient,
+        isPenalty: false,
+        valueType: "number",
+        name: `Armor Grade (${capitalize(armorGrade.grade)})`,
+        type: "item",
+        modifierType: "saveBonus",
+        field: "all",
+        active: true,
+      },
+    ];
   }
 
   // Rune armor requires investment (the rule getEffectsAndModifiersForToken
@@ -10173,6 +10216,7 @@ const STARFINDER_SKILL_ACTIONS = {
     { name: "Recall Knowledge" },
     { name: "Access Infosphere" },
     { name: "Decipher Writing" },
+    { name: "Disable a Device" },
     { name: "Hack" },
     { name: "Operate Device" },
   ],
@@ -10180,6 +10224,7 @@ const STARFINDER_SKILL_ACTIONS = {
     { name: "Drive" },
     { name: "Navigate" },
     { name: "Plot Course" },
+    { name: "Run Over" },
     { name: "Stop" },
     { name: "Stunt" },
     { name: "Take Control" },
@@ -12005,7 +12050,7 @@ function applyTargetOffGuardDamage(record, modifiers, weapon, target, targetIsOf
     String(typeof t === "string" ? t : t?.name || "").toLowerCase(),
   );
   if (weaponTraits.includes("backstabber")) {
-    const potency = parseInt(weapon?.data?.runes?.potency || "0", 10) || 0;
+    const potency = getWeaponPotency(weapon);
     // adjustModifier with targetSlug "backstabber" changes it (Expert
     // Backstabber: 2, or 4 with a +3 weapon)
     const backstabber = applyAdjustModifiers(
@@ -13258,7 +13303,7 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
       ? abp.attack
       : doubled
         ? doubled.potency
-        : parseInt(weapon.data?.runes?.potency || "0", 10);
+        : getWeaponPotency(weapon);
     // The potency rune is an item bonus, so it doesn't stack with other item
     // bonuses to attack; ABP's attack potency stacks with them
     if (potencyRune > 0) {
@@ -14122,7 +14167,10 @@ function performDamageRollForSpellOrItem(recordId, recordType, weaponDataPath) {
 }
 
 // Perform a damage roll with the given weapon (or ability/item)
-function performDamageRoll(record, weapon, weaponDataPath, isCritical) {
+// options.basicSave: a save type ("reflex"): each creature takes the damage by
+// its basic save (the card's Apply by Saves, basic-saves.js); options.area:
+// it is area damage (Area Fire and Auto-Fire, area-fire.js)
+function performDamageRoll(record, weapon, weaponDataPath, isCritical, options = {}) {
   // If weapon is undefined get by dataPath
   if (!weapon) {
     console.error(`Weapon not found for data path: ${weaponDataPath}`);
@@ -14741,7 +14789,8 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical) {
     criticalOnlyDice: criticalOnlyDice,
     precisionModifierIndices: precisionModifierIndices, // Track which modifiers are precision damage
     // Where the damage comes from, for resistances that depend on it
-    damageSource: getDamageSource(record, weapon),
+    damageSource: { ...getDamageSource(record, weapon), ...(options.area ? { area: true } : {}) },
+    ...(options.basicSave ? { basicSave: { saveType: options.basicSave, source: weapon.name } } : {}),
   };
 
   api.promptRoll(
@@ -15836,7 +15885,7 @@ function applyDamage(
               armorSpecDetails = {
                 group: targetArmorGroup,
                 category: targetArmorItem.data?.itemCategory || "",
-                potency: targetArmorItem.data?.runes?.potency || 0,
+                potency: getItemGradeData(targetArmorItem)?.bonus ?? (targetArmorItem.data?.runes?.potency || 0),
               };
             }
           }
@@ -18321,6 +18370,137 @@ const WIZARD_STARTING_WEALTH_CP = 1500; // 15 gp
 // amount is still copper.
 const CREDIT_CP = 10;
 
+// Starfinder equipment grades (Starfinder Player Core). A weapon, armor or
+// shield with the tech or analog trait uses its grade (data.grade) instead of
+// fundamental runes, in either game: Pathfinder items never have those traits.
+// Weapons: tracking is the item bonus to attack, dice the weapon damage dice.
+// Armor: bonus is the item bonus to AC, resilient the item bonus to saves.
+// Shields: added Hardness and Hit Points. Credits are what the grade adds to
+// the item's price; level is the item's minimum level.
+const STARFINDER_GRADES = ["commercial", "tactical", "advanced", "superior", "elite", "ultimate", "paragon"];
+const WEAPON_GRADES = {
+  commercial: { level: 0, tracking: 0, dice: 1, credits: 0 },
+  tactical: { level: 2, tracking: 1, dice: 1, credits: 350 },
+  advanced: { level: 4, tracking: 1, dice: 2, credits: 1000 },
+  superior: { level: 10, tracking: 2, dice: 2, credits: 10000 },
+  elite: { level: 12, tracking: 2, dice: 3, credits: 20000 },
+  ultimate: { level: 16, tracking: 3, dice: 3, credits: 100000 },
+  paragon: { level: 19, tracking: 3, dice: 4, credits: 400000 },
+};
+const ARMOR_GRADES = {
+  commercial: { level: 0, bonus: 0, resilient: 0, credits: 0 },
+  tactical: { level: 5, bonus: 1, resilient: 0, credits: 1600 },
+  advanced: { level: 8, bonus: 1, resilient: 1, credits: 5000 },
+  superior: { level: 11, bonus: 2, resilient: 1, credits: 14000 },
+  elite: { level: 14, bonus: 2, resilient: 2, credits: 45000 },
+  ultimate: { level: 18, bonus: 3, resilient: 2, credits: 240000 },
+  paragon: { level: 20, bonus: 3, resilient: 3, credits: 700000 },
+};
+const SHIELD_GRADES = {
+  commercial: { level: 0, hardness: 0, hp: 0, credits: 0 },
+  tactical: { level: 5, hardness: 3, hp: 46, credits: 750 },
+  advanced: { level: 8, hardness: 3, hp: 56, credits: 3000 },
+  superior: { level: 11, hardness: 3, hp: 68, credits: 9000 },
+  elite: { level: 14, hardness: 5, hp: 80, credits: 25000 },
+  // Archives of Nethys (Player Core pg. 250): 80,000. Foundry's table has 800,000.
+  ultimate: { level: 18, hardness: 6, hp: 100, credits: 80000 },
+  paragon: { level: 20, hardness: 7, hp: 120, credits: 320000 },
+};
+
+function getGradeItemTraits(item) {
+  return (item?.data?.traits || []).map((trait) =>
+    String(typeof trait === "string" ? trait : trait?.name || "").trim().toLowerCase(),
+  );
+}
+
+// The item's grade table row, or null for an item without a grade
+function getItemGradeData(item) {
+  const type = item?.data?.type;
+  const table = type === "weapon" ? WEAPON_GRADES : type === "armor" ? ARMOR_GRADES : type === "shield" ? SHIELD_GRADES : null;
+  if (!table) return null;
+  const traits = getGradeItemTraits(item);
+  if (!traits.includes("tech") && !traits.includes("analog")) return null;
+  const grade = String(item?.data?.grade || "").toLowerCase();
+  return { grade: table[grade] ? grade : "commercial", ...(table[grade] || table.commercial) };
+}
+
+// A weapon's Tracking trait value (Tracking 2 -> 2), 0 without one
+function getTrackingTraitValue(item) {
+  return getGradeItemTraits(item).reduce((best, trait) => {
+    const match = trait.match(/^tracking[\s-]*(\d+)/);
+    return match ? Math.max(best, parseInt(match[1], 10)) : best;
+  }, 0);
+}
+
+// The item bonus a weapon's potency gives to attacks: its grade's tracking (or
+// its Tracking trait) for a graded weapon, else its potency rune
+function getWeaponPotency(weapon) {
+  const grade = getItemGradeData(weapon);
+  if (grade) return Math.max(grade.tracking || 0, getTrackingTraitValue(weapon));
+  return parseInt(weapon?.data?.runes?.potency || "0", 10) || 0;
+}
+
+// Extra weapon damage dice: its grade's dice beyond the first for a graded
+// weapon, else its striking rune
+function getWeaponStriking(weapon) {
+  const grade = getItemGradeData(weapon);
+  if (grade) return Math.max(0, (grade.dice || 1) - 1);
+  return parseInt(weapon?.data?.runes?.striking || "0", 10) || 0;
+}
+
+// What the item's grade adds to its price, in copper (0 without a grade, or
+// for a specific item, whose price already includes it)
+function getItemGradePriceCp(item) {
+  const grade = getItemGradeData(item);
+  if (!grade || item?.data?.isSpecific === true || item?.data?.isSpecific === "true") return 0;
+  return (grade.credits || 0) * CREDIT_CP;
+}
+
+// One line for the item sheet: what the item's grade gives, "" without one
+function getItemGradeNote(item) {
+  const grade = getItemGradeData(item);
+  if (!grade) return "";
+  const type = item.data.type;
+  const parts =
+    type === "weapon"
+      ? [`+${grade.tracking} tracking`, `${grade.dice} damage ${grade.dice === 1 ? "die" : "dice"}`]
+      : type === "armor"
+        ? [`+${grade.bonus} AC`, `+${grade.resilient} saves`]
+        : [`+${grade.hardness} Hardness`, `+${grade.hp} HP`];
+  if (grade.level) parts.push(`item ${grade.level}`);
+  if (grade.credits) parts.push(`+${grade.credits.toLocaleString("en-US")} credits`);
+  const replaces =
+    type === "weapon" ? "potency and striking runes" : type === "armor" ? "potency and resilient runes" : "a reinforcing rune";
+  return `${capitalize(grade.grade)}: ${parts.join(", ")}. Replaces ${replaces}.`;
+}
+
+// A shield's Hardness and Hit Points move with its grade. They are stored on
+// the item (Hit Points take damage), so changing the grade adds the
+// difference from the grade last applied (data.gradeApplied, commercial when
+// unset). Returns {} for anything but a graded shield.
+function getShieldGradeValues(item, newGrade, dataPrefix = "data") {
+  if (item?.data?.type !== "shield") return {};
+  if (!getItemGradeData({ ...item, data: { ...item.data, grade: newGrade } })) return {};
+  const from = SHIELD_GRADES[item.data?.gradeApplied] || SHIELD_GRADES.commercial;
+  const to = SHIELD_GRADES[newGrade] || SHIELD_GRADES.commercial;
+  const hardnessChange = to.hardness - from.hardness;
+  const hpChange = to.hp - from.hp;
+  const max = (parseInt(item.data?.hp?.max || 0, 10) || 0) + hpChange;
+  return {
+    [`${dataPrefix}.hardness`]: (parseInt(item.data?.hardness || 0, 10) || 0) + hardnessChange,
+    [`${dataPrefix}.hp.max`]: Math.max(0, max),
+    [`${dataPrefix}.hp.value`]: Math.max(0, Math.min(max, (parseInt(item.data?.hp?.value || 0, 10) || 0) + hpChange)),
+    [`${dataPrefix}.gradeApplied`]: STARFINDER_GRADES.includes(newGrade) ? newGrade : "commercial",
+  };
+}
+
+// The item's level, raised to its grade's level
+function getItemLevelWithGrade(item) {
+  const level = parseInt(item?.data?.level || 0, 10) || 0;
+  const grade = getItemGradeData(item);
+  return grade ? Math.max(level, grade.level || 0) : level;
+}
+
 // Price of one purchase of an item (a bundle, like 10 arrows), in copper.
 // Starfinder items price in credits (and UPB), Pathfinder ones in coins;
 // either kind counts in both builds.
@@ -18331,7 +18511,8 @@ function getItemPriceCp(item) {
     (parseInt(price.gp || 0, 10) || 0) * 100 +
     (parseInt(price.sp || 0, 10) || 0) * 10 +
     (parseInt(price.cp || 0, 10) || 0) +
-    ((parseInt(price.credits || 0, 10) || 0) + (parseInt(price.upb || 0, 10) || 0)) * CREDIT_CP
+    ((parseInt(price.credits || 0, 10) || 0) + (parseInt(price.upb || 0, 10) || 0)) * CREDIT_CP +
+    getItemGradePriceCp(item)
   );
 }
 
@@ -18665,7 +18846,7 @@ function getAbpModifiers(record) {
 function getStrikingRuneForRecord(record, weapon) {
   // Doubling rings copy the other weapon's runes (item-variants.js)
   const doubled = getDoublingRingRunes(record, weapon);
-  const rune = doubled ? doubled.striking : parseInt(weapon?.data?.runes?.striking || "0", 10) || 0;
+  const rune = doubled ? doubled.striking : getWeaponStriking(weapon);
   const abp = getAbpBonuses(record);
   const isBomb = `${weapon?.data?.group || ""}`.toLowerCase() === "bomb";
   if (abp && !isBomb) {

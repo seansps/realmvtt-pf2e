@@ -43,8 +43,19 @@
       valuesToSet[`${dataPrefix}.attackEffectsLabel`] = attackEffectsString;
     }
 
+    // A stat block's Area Fire or Auto-Fire (data.areaFire, area-fire.js)
+    // has one button with its DC instead of the Strikes
+    const areaFireLabel = getNpcAreaFireLabel(action);
+    if ((action.fields?.areaFireLabel?.hidden ?? true) !== !areaFireLabel) {
+      valuesToSet[`${fieldsPath}.areaFireLabel.hidden`] = !areaFireLabel;
+    }
+    if (areaFireLabel && action.data?.areaFireLabel !== areaFireLabel) {
+      valuesToSet[`${dataPrefix}.areaFireLabel`] = areaFireLabel;
+    }
+
     // Calculate strike values with MAP
     const hasAttackBonus =
+      !areaFireLabel &&
       action.data?.bonus !== undefined &&
       action.data?.bonus !== null &&
       action.data?.bonus !== "";

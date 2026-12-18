@@ -1,0 +1,81 @@
+// Tests for Starfinder equipment grades (common.js) and Area Fire / Auto-Fire
+// (area-fire.js), checked against Archives of Nethys (Player Core pg. 244,
+// 250, 258; Area Fire and Auto-Fire actions) and Foundry's implementation.
+
+const { createSandbox } = require("./sandbox");
+const { assert, section, summary } = require("./test-helpers");
+
+const ctx = createSandbox();
+
+const weapon = (traits, extra = {}) => ({ name: "Laser Pistol", data: { type: "weapon", traits, range: 60, ...extra } });
+
+section("weapon grades");
+{
+  const tactical = weapon(["tech", "magazine-20"], { grade: "tactical", runes: { potency: 2, striking: 2 } });
+  assert("tactical: +1 tracking", ctx.getWeaponPotency(tactical), 1);
+  assert("tactical: 1 die, runes ignored", ctx.getWeaponStriking(tactical), 0);
+  assert("paragon: 4 dice", ctx.getWeaponStriking(weapon(["analog"], { grade: "paragon" })), 3);
+  assert("no grade reads as commercial", ctx.getWeaponPotency(weapon(["tech"])), 0);
+  assert("a Tracking trait counts", ctx.getWeaponPotency(weapon(["tech", "tracking-2"])), 2);
+  assert("an unknown grade reads as commercial", ctx.getItemGradeData(weapon(["tech"], { grade: "x" })).grade, "commercial");
+  const pathfinder = weapon(["deadly-d8"], { grade: "paragon", runes: { potency: 2, striking: 1 } });
+  assert("a Pathfinder weapon keeps its runes (potency)", ctx.getWeaponPotency(pathfinder), 2);
+  assert("a Pathfinder weapon keeps its runes (striking)", ctx.getWeaponStriking(pathfinder), 1);
+  assert("a Pathfinder weapon has no grade", ctx.getItemGradeData(pathfinder), null);
+  assert(
+    "advanced adds 1,000 credits to the price",
+    ctx.getItemPriceCp(weapon(["tech"], { grade: "advanced", price: { value: { credits: 50 } } })),
+    10500,
+  );
+  assert("a specific item's price already includes it", ctx.getItemGradePriceCp(weapon(["tech"], { grade: "advanced", isSpecific: true })), 0);
+  assert("superior raises the level to 10", ctx.getItemLevelWithGrade(weapon(["tech"], { grade: "superior", level: 1 })), 10);
+}
+
+section("armor and shield grades");
+{
+  const armor = { data: { type: "armor", traits: ["tech"], grade: "elite", acBonus: 3, runes: { potency: 3 } } };
+  assert("elite armor: AC 3 + 2, no investment needed", ctx.getACForArmor(armor, { recordType: "characters", data: {} }), 5);
+  assert("ultimate armor: resilient 2", ctx.getItemGradeData({ data: { ...armor.data, grade: "ultimate" } }).resilient, 2);
+  const shield = { data: { type: "shield", traits: ["tech"], hardness: 5, hp: { value: 20, max: 20 } } };
+  const toTactical = ctx.getShieldGradeValues(shield, "tactical");
+  assert("tactical shield: Hardness +3", toTactical["data.hardness"], 8);
+  assert("tactical shield: HP +46", toTactical["data.hp.max"], 66);
+  assert("current HP rises with it", toTactical["data.hp.value"], 66);
+  const back = ctx.getShieldGradeValues(
+    { data: { ...shield.data, hardness: 8, hp: { value: 66, max: 66 }, gradeApplied: "tactical" } },
+    "elite",
+  );
+  assert("tactical to elite adds the difference (base 20 + 80 HP)", [back["data.hardness"], back["data.hp.max"]], [10, 100]);
+  assert("ultimate shield costs 80,000 credits (AoN)", ctx.getItemGradePriceCp({ data: { ...shield.data, grade: "ultimate" } }), 800000);
+  assert("a Pathfinder shield isn't changed", JSON.stringify(ctx.getShieldGradeValues({ data: { type: "shield", traits: [] } }, "elite")), "{}");
+}
+
+section("Area Fire and Auto-Fire");
+{
+  const burst = ctx.getWeaponAreaFire(weapon(["tech", "area-burst-10", "expend-2"]));
+  assert("area burst: Area Fire, 2 actions", [burst.action, burst.actions], ["area-fire", 2]);
+  assert("area burst 10", [burst.shape, burst.size, burst.expend], ["burst", 10, 2]);
+  const cone = ctx.getWeaponAreaFire(weapon(["tech", "area-cone"]));
+  assert("area cone: the range increment", [cone.shape, cone.size], ["cone", 60]);
+  const auto = ctx.getWeaponAreaFire(weapon(["tech", "automatic"], { range: 70 }));
+  assert("automatic: cone of half the range, in 5s", [auto.action, auto.shape, auto.size], ["auto-fire", "cone", 35]);
+  assert("automatic: expend 2 per target", auto.expendPerTarget, 2);
+  const grenade = ctx.getWeaponAreaFire(weapon(["grenade"], { description: "<p>A 10-foot burst of fire.</p>" }));
+  assert("grenade: 1 action, its burst", [grenade.actions, grenade.size], [1, 10]);
+  assert("area weapons can only Area Fire", ctx.isAreaOnlyWeapon(weapon(["tech", "area-line"])), true);
+  assert("automatic weapons still Strike", ctx.isAreaOnlyWeapon(weapon(["tech", "automatic"])), false);
+  assert("a Pathfinder weapon can't Area Fire", ctx.getWeaponAreaFire(weapon(["deadly-d8"])), null);
+  const record = { data: { classDC: 19 } };
+  assert("DC: class DC + grade tracking", ctx.getAreaFireDC(record, weapon(["tech", "automatic"], { grade: "superior" })), 21);
+  const loaded = weapon(["tech", "area-burst-5", "expend-2"], { loadedCount: 3 });
+  const spend = ctx.getAreaFireAmmoValues(loaded, "data.inventory.0", ctx.getWeaponAreaFire(loaded));
+  assert("Area Fire spends its expend", spend.values["data.inventory.0.data.loadedCount"], 1);
+  const empty = weapon(["tech", "area-burst-5", "expend-2"], { loadedCount: 1 });
+  assert("not enough loaded: refused", ctx.getAreaFireAmmoValues(empty, "data.inventory.0", ctx.getWeaponAreaFire(empty)).values, null);
+  const npc = { name: "Area Fire", data: { bonus: 12, areaFire: { action: "area-fire", type: "cone", value: 30 } } };
+  assert("NPC area attack: DC 10 + bonus", ctx.getNpcAreaFireLabel(npc), "Area Fire DC 22");
+  assert("NPC area attack: its area", [ctx.getWeaponAreaFire(npc).shape, ctx.getWeaponAreaFire(npc).size], ["cone", 30]);
+  assert("an NPC Strike has no area button", ctx.getNpcAreaFireLabel({ data: { bonus: 12 } }), "");
+}
+
+process.exitCode = summary() > 0 ? 1 : 0;

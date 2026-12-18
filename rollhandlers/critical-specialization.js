@@ -64,7 +64,7 @@ const CRIT_SPEC_EFFECTS = {
 // attack potency with Automatic Bonus Progression) and its damage dice
 function getCriticalSpecializationContext(record, weapon) {
   const abp = getAbpBonuses(record);
-  const itemBonus = abp ? abp.attack : parseInt(weapon?.data?.runes?.potency || "0", 10) || 0;
+  const itemBonus = abp ? abp.attack : getWeaponPotency(weapon);
   const classDC = parseInt(record?.data?.classDC, 10);
   return {
     classDC: Number.isFinite(classDC) && classDC > 0 ? classDC : null,

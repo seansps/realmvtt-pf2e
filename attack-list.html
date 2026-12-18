@@ -5,6 +5,12 @@
     performAttackRoll(record, weapon, weaponDataPath, attackNumber);
   }
 
+  // Area Fire or Auto-Fire (area-fire.js)
+  function handleAreaFire(action) {
+    const weaponDataPath = getNearestParentDataPath(dataPath);
+    performAreaFire(record, api.getValue(weaponDataPath), weaponDataPath, action);
+  }
+
   function rollDamage(isCritical) {
     const weaponDataPath = getNearestParentDataPath(dataPath);
     const weapon = api.getValue(weaponDataPath);
@@ -295,6 +301,28 @@
       onclick="handleRoll(3)"
     >
     </iconbutton>
+    <!-- Area Fire / Auto-Fire, for weapons with the area, grenade or
+         automatic trait (area-fire.js) -->
+    <div>
+      <button
+        skin="attack"
+        size="xxs"
+        field="areaFireBtn"
+        label="Area Fire"
+        hidden="true"
+        onclick="handleAreaFire('area-fire')"
+      ></button>
+    </div>
+    <div>
+      <button
+        skin="attack"
+        size="xxs"
+        field="autoFireBtn"
+        label="Auto-Fire"
+        hidden="true"
+        onclick="handleAreaFire('auto-fire')"
+      ></button>
+    </div>
     <div>
       <!-- Roll Damage -->
       <button

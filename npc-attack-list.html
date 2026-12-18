@@ -5,6 +5,12 @@
     performAttackRoll(record, weapon, weaponDataPath, attackNumber);
   }
 
+  // A stat block's Area Fire or Auto-Fire (area-fire.js)
+  function handleAreaFire() {
+    const weaponDataPath = getNearestParentDataPath(dataPath);
+    performAreaFire(record, api.getValue(weaponDataPath), weaponDataPath);
+  }
+
   function rollDamage(isCritical) {
     const weaponDataPath = getNearestParentDataPath(dataPath);
     const weapon = api.getValue(weaponDataPath);
@@ -86,6 +92,17 @@
       radius="xs"
       tooltip="Roll 3rd Attack with MAP"
       onclick="handleRoll(3);"
+      color="blue"
+      hidden="true"
+    ></button>
+    <!-- Area Fire / Auto-Fire (data.areaFire), in place of the Strikes -->
+    <button
+      skin="attack"
+      field="areaFireLabel"
+      size="xxs"
+      radius="xs"
+      tooltip="Area Fire: each creature in the area attempts a basic Reflex save"
+      onclick="handleAreaFire();"
       color="blue"
       hidden="true"
     ></button>

@@ -172,8 +172,9 @@ function getSummonerGear(summoner) {
       gear.resilient = Math.max(gear.resilient, bands);
     }
     if (item.data?.type === "armor") {
-      gear.armorPotency = Math.max(gear.armorPotency, parseInt(item.data?.runes?.potency || 0, 10) || 0);
-      gear.resilient = Math.max(gear.resilient, parseInt(item.data?.runes?.resilient || 0, 10) || 0);
+      const grade = getItemGradeData(item);
+      gear.armorPotency = Math.max(gear.armorPotency, grade ? grade.bonus || 0 : parseInt(item.data?.runes?.potency || 0, 10) || 0);
+      gear.resilient = Math.max(gear.resilient, grade ? grade.resilient || 0 : parseInt(item.data?.runes?.resilient || 0, 10) || 0);
     }
   });
   const handwraps = getWornHandwraps(summoner);
