@@ -25,9 +25,9 @@
 // "auto-fire", type: "burst"|"cone"|"line", value: feet, dc }) has one Area
 // Fire button with that DC instead of its Strikes (the reference data's NPC area attack;
 // without a dc it is 10 + the attack's bonus).
-// Not covered: placing the area on the map. Auto-Fire spends ammo for the
-// creatures targeted when it is used, or asks how many are in the cone when
-// none are.
+// Not covered: placing the area on the map. Auto-Fire spends 2 ammo per
+// targeted creature (none targeted, none spent); the card says how much was
+// expended and for how many targets.
 
 function getAreaFireTraits(weapon) {
   return getTraitNameList(weapon?.data?.traits || []).map((t) => String(t).trim().toLowerCase());
@@ -154,18 +154,20 @@ function getAreaFireAmmoValues(record, weapon, weaponDataPath, area, targetCount
       ? parseInt(weapon.data?.count || 0, 10) || 0
       : parseInt(rawAmmo || 0, 10) || 0;
   const ammo = loadedMag > 0 ? loadedMag : fallbackAmmo;
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   let expend = area.expend || 1;
-  let note = `Expend ${expend}.`;
+  let note = `Expended ${expend} ammo.`;
   if (area.action === "auto-fire") {
+    // 2 per targeted creature; nothing targeted, nothing spent
     if (targetCount <= 0) {
-      return { values: {}, note: "Expend 2 per creature in the area: target them before Auto-Fire to spend the ammo." };
+      return { values: {}, note: "Expended 0 ammo: no creatures targeted (Auto-Fire expends 2 per creature)." };
     }
     expend = targetCount * 2;
-    note = `Expend ${expend} (2 per creature, ${targetCount} targeted).`;
+    note = `Expended ${expend} ammo: 2 per creature, ${plural(targetCount, "target")}.`;
     if (ammo > 0 && ammo < expend) {
-      const savers = Math.floor(ammo / 2);
-      expend = Math.max(1, savers * 2);
-      note = `Only ${savers || 1} of the ${targetCount} creatures attempt the save: ${ammo} ammo left, 2 each.`;
+      const savers = Math.max(1, Math.floor(ammo / 2));
+      expend = Math.max(1, savers * 2 > ammo ? ammo : savers * 2);
+      note = `Expended ${expend} ammo (all that was left): only ${savers} of the ${plural(targetCount, "target")} attempt${savers === 1 ? "s" : ""} the save.`;
     }
   }
   const spend = getAmmoSpendValues(record, weapon, weaponDataPath, {
@@ -257,36 +259,11 @@ function performAreaFire(record, weapon, weaponDataPath, prefer = "") {
   }
   const dc = area.dc || getAreaFireDC(record, weapon);
   const targets = (typeof api.getTargets === "function" && api.getTargets()) || [];
-  // Auto-Fire spends 2 per creature in the cone: always ask how many there
-  // are, as targets can be stale (any carried weapon; stat-block attacks
-  // track no ammunition)
-  if (area.action === "auto-fire" && !area.dc) {
-    const targeted = targets.length ? ` You have ${targets.length} targeted.` : "";
-    api.showPrompt(
-      "Auto-Fire",
-      `How many creatures are in the ${area.size}-foot cone? Auto-Fire expends 2 per creature.${targeted}`,
-      "Select...",
-      getAutoFireCountOptions(),
-      null,
-      (choice) => {
-        const count = parseInt(Array.isArray(choice) ? choice[0] : choice, 10);
-        if (count > 0) fireArea(record, weapon, weaponDataPath, area, dc, targets, count);
-      },
-      "Fire",
-      "Cancel",
-    );
-    return;
-  }
   fireArea(record, weapon, weaponDataPath, area, dc, targets, targets.length);
 }
 
-// The creature counts the Auto-Fire prompt offers
-function getAutoFireCountOptions(max = 20) {
-  return Array.from({ length: max }, (_, i) => ({ label: `${i + 1}`, value: `${i + 1}` }));
-}
-
-// Spend the ammunition and post the card. targetCount: the creatures in the
-// area (the targets, or the number given for Auto-Fire)
+// Spend the ammunition and post the card. targetCount: the targeted
+// creatures (Auto-Fire spends 2 for each)
 function fireArea(record, weapon, weaponDataPath, area, dc, targets, targetCount) {
   const ammo = getAreaFireAmmoValues(record, weapon, weaponDataPath, area, targetCount);
   if (ammo.values === null) {

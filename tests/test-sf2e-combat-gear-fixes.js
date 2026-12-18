@@ -298,7 +298,7 @@ section("2. Analog Magazine N + Projectile Ammo reload and firing (common.js)");
   const autoSpend = ctx.getAreaFireAmmoValues(pcAuto, rifleAuto, "data.inventory.0", ctx.getWeaponAreaFire(rifleAuto, "auto-fire"), 3);
   assert("Auto-Fire with 5 loaded rounds vs 3 targets spends 4, leaves 1 loaded", [
     autoSpend.values["data.inventory.0.data.loadedCount"],
-    /Only 2 of the 3/.test(autoSpend.note),
+    /only 2 of the 3 targets/.test(autoSpend.note),
   ], [1, true]);
 
   // Battery (uses.max > 1) preserves existing charge-based behavior
