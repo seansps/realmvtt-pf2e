@@ -1178,9 +1178,10 @@ function getTraitToolTip(value) {
     return formattedTraitDescriptions[value];
   }
 
-  // Reference-data slugs ("consumable", "magazine-20", "area-cone") and
-  // acronyms in any case ("sro"): look them up by their display name
-  // ("Consumable", "Magazine 20", "Area Cone", "SRO")
+  // Starfinder only: reference-data slugs ("consumable", "magazine-20",
+  // "area-cone") and acronyms in any case ("sro") are looked up by their
+  // display name ("Consumable", "Magazine 20", "Area Cone", "SRO")
+  if (!isStarfinderBuild()) return value;
   const text = String(value);
   const display = text.replace(/[-_]+/g, " ").trim().replace(/\b[a-z]/g, (c) => c.toUpperCase());
   if (display !== text) {

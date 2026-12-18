@@ -95,8 +95,9 @@ section("trait slugs in chat tags resolve like display names");
   };
   const pf = load("pf2e");
   const sf = load("sf2e");
-  for (const [slug, name] of [["consumable", "Consumable"], ["deadly-d8", "Deadly d8"], ["two-hand-d10", "Two Hand d10"], ["agile", "Agile"]]) {
-    assert(`Pathfinder: ${slug} reads like ${name}`, pf.getTraitToolTip(slug), pf.getTraitToolTip(name));
+  assert("Pathfinder: unchanged, a slug with no exact match stays itself", pf.getTraitToolTip("magazine-20"), "magazine-20");
+  for (const [slug, name] of [["consumable", "Consumable"], ["deadly-d8", "Deadly d8"], ["agile", "Agile"]]) {
+    assert(`Starfinder: ${slug} reads like ${name}`, sf.getTraitToolTip(slug), sf.getTraitToolTip(name));
   }
   for (const [slug, name] of [["magazine-20", "Magazine 20"], ["expend-1", "Expend 1"], ["area-cone", "Area Cone"], ["tracking-2", "Tracking 2"], ["tech", "Tech"]]) {
     assert(`Starfinder: ${slug} reads like ${name}`, sf.getTraitToolTip(slug), sf.getTraitToolTip(name));
