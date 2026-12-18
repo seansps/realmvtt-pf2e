@@ -72,6 +72,7 @@
       valuesToSet["data.pp"] = (record?.data?.pp || 0) + (item.data?.pp || 0);
       if (isStarfinder()) {
         valuesToSet["data.credits"] = (record?.data?.credits || 0) + (item.data?.credits || 0);
+        valuesToSet["data.upb"] = (record?.data?.upb || 0) + (item.data?.upb || 0);
       }
       const itemsToAdd = itemsInPack
         .map((item) => {
