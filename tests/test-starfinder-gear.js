@@ -129,6 +129,14 @@ section("Area Fire and Auto-Fire");
     assert("Sharpshooter feat, not an operative: its Aim can", ctx.canPredicateEverApply(sharp, new Set(["feat:sharpshooter"])), true);
     assert("unknown atoms alone never hide a modifier", ctx.canPredicateEverApply(P('["target:mark:aim","item:ranged"]'), none), true);
   }
+  {
+    const aimPred = JSON.parse('["class:operative","target:mark:aim",{"lte":["target:range-increment",1]},{"not":"item:trait:area"},{"not":"feat:devastating-aim"}]');
+    const traits = (extra) => new Set(["class:operative", "target:mark:aim", ...extra]);
+    const pc = { _id: "pc", recordType: "characters", data: { level: 1 } };
+    assert("Aim: marked target in the first range increment", ctx.evaluateEffectPredicate(aimPred, traits(["target:range-increment:1"]), pc, {}), true);
+    assert("Aim: marked target in the second range increment gets no Aim damage", ctx.evaluateEffectPredicate(aimPred, traits(["target:range-increment:2"]), pc, {}), false);
+    assert("Aim: distance unknown (adjacent or unmeasured) still counts", ctx.evaluateEffectPredicate(aimPred, traits([]), pc, {}), true);
+  }
   assert("Pathfinder pistols keep the gun look", ctx.getAnimationFor({ abilityName: "Dueling Pistol", damage: "piercing", isRanged: true }).animationName, "bullet_2");
   assert("a Pathfinder weapon's Expend is its field", ctx.getWeaponExpend(weapon([], { expend: 3 })), 3);
   const npc = { name: "Area Fire", data: { bonus: 12, areaFire: { action: "area-fire", type: "cone", value: 30 } } };
