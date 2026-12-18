@@ -12,7 +12,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a Pathfinder 2nd Edition ruleset implementation for Realm VTT. The codebase consists of HTML files with embedded JavaScript that interact with the Realm VTT API.
 
+The same files also build **Starfinder Second Edition** as a ruleset variant (`variants/sf2e`). See "Starfinder Second Edition (variant)" below before changing anything that behaves differently between the two games.
+
 **Important**: This ruleset uses the Realm VTT API (https://www.realmvtt.com/wiki/ruleset-editor-and-api). HTML and JavaScript must be written to conform to this API. Field values cannot be directly embedded into HTML - all data access must go through the API.
+
+## Starfinder Second Edition (variant)
+
+This repo deploys two rulesets from one set of files (ruleset-compiler `--variant`, see its README "Variants"):
+
+| | Pathfinder Second Edition | Starfinder Second Edition |
+|---|---|---|
+| Config | `ruleset.config.json` | `ruleset.config.json` + `variants/sf2e/variant.json` |
+| Ruleset ID | `67d4f9fbb98576ed3ca8f314` | `6b253c074b8b3612b578cbf1` |
+| Build | `rulesets .` | `rulesets . --variant sf2e` |
+| Skin | `skins/pathfinder` | `variants/sf2e/skins/starfinder` |
+| Deploy secret | `REALM_DEPLOY_TOKEN` | `REALM_DEPLOY_TOKEN_SF2E` |
+
+- **Branch in scripts with `isStarfinder()`** (top of `rollhandlers/common.js`). The compiler fills `RULESET_VARIANT` at build time. Never check the ruleset's name or ID.
+- **Prefer trait-driven rules** (grades on `tech`/`analog` items, area and automatic fire) over `isStarfinder()`, so Starfinder content imported into a Pathfinder campaign still works.
+- **Hide sheet fields** with `api.setHidden` in the existing `onload` scripts, gated on `isStarfinder()`.
+- **Label changes** (Ethnicity → Home World): `patches` in `variant.json` (exact text, must match once or the build fails). **Large differences**: a whole-file override in `files`, kept under `variants/sf2e/`.
+- **Campaign settings** Starfinder doesn't use go in `omitCampaignSettings`. An omitted setting reads as `""` from `api.getSetting`, so its off/remaster default must be the `""` behavior.
+- The Starfinder ruleset lists Pathfinder in `compatibility`, so Starfinder campaigns can import Pathfinder modules. Starfinder content ships as one module with selective import.
+- `tests/test-ruleset-variant.js` covers the constant and the variant definition. Check both builds compile: `node <compiler>/src/cli.js rulesets . --output /tmp/pf2e.json` and the same with `--variant sf2e`.
 
 ## Architecture
 

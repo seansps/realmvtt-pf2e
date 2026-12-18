@@ -1,3 +1,14 @@
+// Which ruleset this build is. The ruleset compiler replaces the token below
+// with the build's variant: "pf2e" for Pathfinder Second Edition, "sf2e" for
+// Starfinder Second Edition (variants/sf2e). An older compiler leaves the token
+// as-is, which reads as Pathfinder. Branch on isStarfinder(), never on the
+// ruleset's name.
+const RULESET_VARIANT = "__RULESET_VARIANT__";
+
+function isStarfinder() {
+  return RULESET_VARIANT === "sf2e";
+}
+
 // Generates a random UUID for adding Subskills manually to Skills during character creation
 function generateUuid() {
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {

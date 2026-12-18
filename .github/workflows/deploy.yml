@@ -1,10 +1,16 @@
-# Test every push and PR; deploy main to Realm VTT with a per-ruleset deploy token.
+# Test every push and PR; deploy main to Realm VTT with per-ruleset deploy tokens.
+#
+# This repo builds two rulesets from the same files:
+#   - Pathfinder Second Edition (the base config)
+#   - Starfinder Second Edition (variants/sf2e, compiled with --variant sf2e)
 #
 # Setup (repo Settings > Environments > "realm-deploy"):
 #   - Deployment branches: Selected branches, `main` only
 #   - Required reviewers: optional (adds a manual approval before each deploy)
-#   - Environment secret REALM_DEPLOY_TOKEN: generate it in the Realm VTT
-#     ruleset editor under Deploy
+#   - Environment secret REALM_DEPLOY_TOKEN: the Pathfinder Second Edition
+#     deploy token (Realm VTT ruleset editor > Deploy)
+#   - Environment secret REALM_DEPLOY_TOKEN_SF2E: the Starfinder Second Edition
+#     deploy token
 #
 # PRs (including forks) run the test job only; they never see the token.
 name: Test and deploy
@@ -20,8 +26,10 @@ permissions:
 
 env:
   REALM_RULESET_ID: 67d4f9fbb98576ed3ca8f314
+  REALM_SF2E_RULESET_ID: 6b253c074b8b3612b578cbf1
   # Pinned ruleset-compiler commit. Bump deliberately after reviewing changes.
-  RULESET_COMPILER_REF: 15ae2dc7a6583b7a5af33f8767251235832780dd
+  # The Starfinder build needs a commit with variant support (--variant).
+  RULESET_COMPILER_REF: 06c8fddda7103cde136a8a5e242b23c9898f74f8
 
 jobs:
   test:
@@ -44,8 +52,18 @@ jobs:
           git -C "$RUNNER_TEMP/ruleset-compiler" checkout --quiet "$RULESET_COMPILER_REF"
           npm ci --omit=dev --prefix "$RUNNER_TEMP/ruleset-compiler"
 
-      - name: Compile ruleset
+      - name: Compile Pathfinder Second Edition
         run: node "$RUNNER_TEMP/ruleset-compiler/src/cli.js" rulesets . --output "$RUNNER_TEMP/ruleset.json"
+
+      # Skipped with a warning (never a failure) while the pinned compiler
+      # predates variant support, so Pathfinder deploys are never blocked by it.
+      - name: Compile Starfinder Second Edition
+        run: |
+          if ! node "$RUNNER_TEMP/ruleset-compiler/src/cli.js" rulesets --help | grep -q -- "--variant"; then
+            echo "::warning::RULESET_COMPILER_REF has no --variant support; Starfinder Second Edition not compiled"
+            exit 0
+          fi
+          node "$RUNNER_TEMP/ruleset-compiler/src/cli.js" rulesets . --variant sf2e --output "$RUNNER_TEMP/ruleset-sf2e.json"
 
   deploy:
     needs: test
@@ -71,7 +89,7 @@ jobs:
           git -C "$RUNNER_TEMP/ruleset-compiler" checkout --quiet "$RULESET_COMPILER_REF"
           npm ci --omit=dev --prefix "$RUNNER_TEMP/ruleset-compiler"
 
-      - name: Deploy to Realm VTT
+      - name: Deploy Pathfinder Second Edition
         env:
           REALM_DEPLOY_TOKEN: ${{ secrets.REALM_DEPLOY_TOKEN }}
         # GITHUB_SHA is sent as the deploy ref and shows in Deploy history.
@@ -83,3 +101,18 @@ jobs:
             exit 1
           fi
           node "$RUNNER_TEMP/ruleset-compiler/src/cli.js" rulesets . --id "$REALM_RULESET_ID"
+
+      - name: Deploy Starfinder Second Edition
+        env:
+          REALM_DEPLOY_TOKEN: ${{ secrets.REALM_DEPLOY_TOKEN_SF2E }}
+        # Runs after the Pathfinder deploy, so a problem here never holds it back.
+        run: |
+          if ! node "$RUNNER_TEMP/ruleset-compiler/src/cli.js" rulesets --help | grep -q -- "--variant"; then
+            echo "::warning::RULESET_COMPILER_REF has no --variant support; Starfinder Second Edition not deployed"
+            exit 0
+          fi
+          if [ -z "$REALM_DEPLOY_TOKEN" ]; then
+            echo "::error::REALM_DEPLOY_TOKEN_SF2E is not set on the realm-deploy environment"
+            exit 1
+          fi
+          node "$RUNNER_TEMP/ruleset-compiler/src/cli.js" rulesets . --variant sf2e --id "$REALM_SF2E_RULESET_ID"
