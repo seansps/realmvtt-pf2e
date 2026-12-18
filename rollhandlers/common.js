@@ -13310,7 +13310,9 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
       modifiers.push({
         name: abp
           ? `Attack Potency +${potencyRune}`
-          : `Weapon Potency +${potencyRune}`,
+          : !doubled && getItemGradeData(weapon)
+            ? `Tracking +${potencyRune}`
+            : `Weapon Potency +${potencyRune}`,
         value: potencyRune,
         type: abp ? "" : "item",
         isPenalty: false,
