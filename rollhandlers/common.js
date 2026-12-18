@@ -2745,6 +2745,36 @@ function isSituationalAtom(atom, context = {}) {
 }
 
 /**
+ * False when a predicate can never hold for this character: it needs a class
+ * or feat the character doesn't have (Aim's Devastating Aim and Sharpshooter
+ * variants), or excludes one they do. Every other atom is unknown here.
+ * Such a modifier isn't offered in the roll prompt at all.
+ */
+function canPredicateEverApply(predicate, traits) {
+  const isIdentity = (atom) => /^(class|feat):/.test(atom);
+  const U = null;
+  const all = (values) => (values.includes(false) ? false : values.every((v) => v === true) ? true : U);
+  const any = (values) => (values.includes(true) ? true : values.every((v) => v === false) ? false : U);
+  const not = (v) => (v === U ? U : !v);
+  const evaluate = (node) => {
+    if (typeof node === "string") return isIdentity(node) ? traits.has(node) : U;
+    if (Array.isArray(node)) return all(node.map(evaluate));
+    if (node && typeof node === "object") {
+      const [key, child] = Object.entries(node)[0] || [];
+      const list = Array.isArray(child) ? child : [child];
+      if (key === "not") return not(evaluate(child));
+      if (key === "and") return all(list.map(evaluate));
+      if (key === "or") return any(list.map(evaluate));
+      if (key === "nand") return not(all(list.map(evaluate)));
+      if (key === "nor") return not(any(list.map(evaluate)));
+      return U;
+    }
+    return U;
+  };
+  return evaluate(predicate) !== false;
+}
+
+/**
  * Human-readable reason a situational modifier applies, e.g. "Demoralize",
  * "vs undead", "vs fear", "aquatic terrain".
  */
@@ -3364,6 +3394,17 @@ function getEffectsAndModifiersForToken(
         }
         let name = effect.name || "Effect";
         if (typeof situational === "string") name = `${name} (${situational})`;
+        // A roll-prompt rule that can never apply to this character (another
+        // class's, a feat they lack) isn't offered
+        if (
+          !active &&
+          !situational &&
+          rule.data?.predicate &&
+          SITUATIONAL_MODIFIER_TYPES.has(baseType) &&
+          !canPredicateEverApply(parseModifierPredicate(rule.data.predicate), traitsSet)
+        ) {
+          return;
+        }
         // If this is a stackable effect, add the effect per stack amount with a different name each time
         let times = 1;
         if (effect.stackable) {
@@ -3821,6 +3862,18 @@ function getEffectsAndModifiersForToken(
             resultObj.situational = label || true;
             if (label) resultObj.name = `${resultObj.name} (${label})`;
           }
+        }
+
+        // A roll-prompt modifier that can never apply to this character
+        // (another class's, a feat they lack) isn't offered
+        if (
+          !active &&
+          !resultObj.situational &&
+          predicate &&
+          SITUATIONAL_MODIFIER_TYPES.has(ruleType) &&
+          !canPredicateEverApply(parseModifierPredicate(predicate), featureTraits)
+        ) {
+          return;
         }
 
         // Add activeEffect-specific fields

@@ -114,6 +114,20 @@ section("Area Fire and Auto-Fire");
     assert("3 creatures: expend 6", sent && sent["data.inventory.0.data.ammo"], 4);
     Object.assign(ctx.api, saved);
   }
+  {
+    const P = (x) => JSON.parse(x);
+    const d4 = P('["class:operative","target:mark:aim",{"not":"item:trait:area"},{"not":"feat:devastating-aim"}]');
+    const d6 = P('["class:operative","target:mark:aim",{"not":"item:trait:area"},"feat:devastating-aim"]');
+    const sharp = P('[{"not":"class:operative"},"feat:sharpshooter","target:mark:aim",{"not":"item:trait:area"}]');
+    const op = new Set(["class:operative"]);
+    const none = new Set();
+    assert("operative: Aim d4 can apply (target unknown)", ctx.canPredicateEverApply(d4, op), true);
+    assert("operative without Devastating Aim: the d6 Aim can't", ctx.canPredicateEverApply(d6, op), false);
+    assert("operative: the Sharpshooter Aim can't", ctx.canPredicateEverApply(sharp, op), false);
+    assert("no class: no Aim applies", [d4, d6, sharp].map((p) => ctx.canPredicateEverApply(p, none)), [false, false, false]);
+    assert("Sharpshooter feat, not an operative: its Aim can", ctx.canPredicateEverApply(sharp, new Set(["feat:sharpshooter"])), true);
+    assert("unknown atoms alone never hide a modifier", ctx.canPredicateEverApply(P('["target:mark:aim","item:ranged"]'), none), true);
+  }
   assert("Pathfinder pistols keep the gun look", ctx.getAnimationFor({ abilityName: "Dueling Pistol", damage: "piercing", isRanged: true }).animationName, "bullet_2");
   assert("a Pathfinder weapon's Expend is its field", ctx.getWeaponExpend(weapon([], { expend: 3 })), 3);
   const npc = { name: "Area Fire", data: { bonus: 12, areaFire: { action: "area-fire", type: "cone", value: 30 } } };
