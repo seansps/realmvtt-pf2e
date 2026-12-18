@@ -550,7 +550,15 @@ const SKILLS = [
   { key: "stealth", label: "Stealth", ability: "dex" },
   { key: "survival", label: "Survival", ability: "wis" },
   { key: "thievery", label: "Thievery", ability: "dex" },
-];
+  // Starfinder Second Edition's skills. The compiler fills in the build's
+  // variant here (exporters don't load common.js's isStarfinder()).
+  ...("__RULESET_VARIANT__" === "sf2e"
+    ? [
+        { key: "computers", label: "Computers", ability: "int" },
+        { key: "piloting", label: "Piloting", ability: "dex" },
+      ]
+    : []),
+].sort((a, b) => a.label.localeCompare(b.label));
 
 const skillRows = [
   [

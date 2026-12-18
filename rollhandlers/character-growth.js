@@ -569,7 +569,8 @@ function getStartingWealthValues(record, option) {
   if (!wealth || !["items", "lumpSum"].includes(option)) return null;
   const gp = option === "lumpSum" ? wealth.lumpSum : wealth.currency;
   return {
-    "data.gp": (parseInt(record?.data?.gp || "0", 10) || 0) + gp,
+    // Gold in Pathfinder, the same value in credits in Starfinder
+    ...getCoinRefund(record, Math.round(gp * 100)),
     "data.startingWealth": { level, option },
     // The currency row's button goes once it's taken
     "fields.startingWealthBtn.hidden": true,

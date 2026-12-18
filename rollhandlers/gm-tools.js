@@ -566,6 +566,7 @@ const DC_HELPER_SKILLS = [
   "Perception", "Acrobatics", "Arcana", "Athletics", "Crafting", "Deception",
   "Diplomacy", "Intimidation", "Medicine", "Nature", "Occultism", "Performance",
   "Religion", "Society", "Stealth", "Survival", "Thievery",
+  ...(typeof isStarfinder === "function" && isStarfinder() ? ["Computers", "Piloting"] : []),
 ];
 
 // The party's level: the average of the characters on the scene (1 when

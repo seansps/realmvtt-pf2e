@@ -38,6 +38,9 @@
       valuesToSet["data.sp"] = (record?.data?.sp || 0) + (item.data?.sp || 0);
       valuesToSet["data.gp"] = (record?.data?.gp || 0) + (item.data?.gp || 0);
       valuesToSet["data.pp"] = (record?.data?.pp || 0) + (item.data?.pp || 0);
+      if (isStarfinder()) {
+        valuesToSet["data.credits"] = (record?.data?.credits || 0) + (item.data?.credits || 0);
+      }
       const itemsToAdd = itemsInPack
         .map((item) => {
           // If this is existing item, get the current count
@@ -140,6 +143,8 @@
   ></list>
 </div>
 
+<!-- Pathfinder coins; variants/sf2e hides them -->
+<box field="coinsBox">
 <div style="display: flex; flex-direction: row; gap: 4px; margin-top: 4px">
   <div
     style="display: flex; flex-direction: row; gap: 4px; align-items: center"
@@ -198,3 +203,13 @@
     <numberfield placeholder="0" field="pp"></numberfield>
   </div>
 </div>
+</box>
+<!-- Starfinder Second Edition credits: hidden here, shown by variants/sf2e -->
+<box field="creditsBox" hidden="true">
+  <div
+    style="display: flex; flex-direction: row; gap: 4px; margin-top: 4px; align-items: center"
+  >
+    <label variant="bold" size="xs" textalign="left" label="Credits"></label>
+    <numberfield placeholder="0" field="credits"></numberfield>
+  </div>
+</box>

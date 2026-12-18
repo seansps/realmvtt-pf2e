@@ -9,6 +9,14 @@ function isStarfinder() {
   return RULESET_VARIANT === "sf2e";
 }
 
+// Skills only Starfinder Second Edition has, with their attributes. Every
+// skill list below adds these in Starfinder builds only.
+const STARFINDER_SKILLS = { computers: "int", piloting: "dex" };
+const STARFINDER_SKILL_OPTIONS = [
+  { label: "Computers", value: "computers" },
+  { label: "Piloting", value: "piloting" },
+];
+
 // Generates a random UUID for adding Subskills manually to Skills during character creation
 function generateUuid() {
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
@@ -4369,10 +4377,12 @@ function withPostRollAdjustments(adjustments, roll) {
 }
 
 /**
- * Returns all Pathfinder 2e skills with their associated ability scores
+ * Returns all skills with their associated ability scores: Pathfinder 2e's,
+ * plus Computers and Piloting in Starfinder builds
  */
 function getPathfinderSkills() {
   return {
+    ...(isStarfinder() ? STARFINDER_SKILLS : {}),
     acrobatics: "dex",
     arcana: "int",
     athletics: "str",
@@ -4410,7 +4420,8 @@ function getAllSkillOptions() {
     { label: "Stealth", value: "stealth" },
     { label: "Survival", value: "survival" },
     { label: "Thievery", value: "thievery" },
-  ];
+    ...(isStarfinder() ? STARFINDER_SKILL_OPTIONS : []),
+  ].sort((a, b) => a.label.localeCompare(b.label));
 }
 
 // Call this function after adding a talent/feature or equipping an item
@@ -7649,6 +7660,7 @@ function updateProficiencies(record, valuesToSet) {
     stealth: 0,
     survival: 0,
     thievery: 0,
+    ...(isStarfinder() ? { computers: 0, piloting: 0 } : {}),
     lore: {},
   };
   // A granted lore skill's attribute, by lore name (Esoteric Lore: Charisma)
@@ -7671,6 +7683,7 @@ function updateProficiencies(record, valuesToSet) {
     "stealth",
     "survival",
     "thievery",
+    ...(isStarfinder() ? Object.keys(STARFINDER_SKILLS) : []),
   ];
 
   // First check Class
@@ -10152,7 +10165,29 @@ function rollSavingThrow(save, dc, options = {}) {
 // and whether they have the attack trait (so the multiple attack penalty
 // applies). Used by the sheet's "roll as" menus and action cards so the
 // roll names its action (action:demoralize) for predicates.
+// Starfinder Second Edition's Computers and Piloting actions (Player Core).
+// Run Over and the other vehicle actions roll from the Vehicle Card
+// (vehicles.js); these are the plain checks.
+const STARFINDER_SKILL_ACTIONS = {
+  computers: [
+    { name: "Recall Knowledge" },
+    { name: "Access Infosphere" },
+    { name: "Decipher Writing" },
+    { name: "Hack" },
+    { name: "Operate Device" },
+  ],
+  piloting: [
+    { name: "Drive" },
+    { name: "Navigate" },
+    { name: "Plot Course" },
+    { name: "Stop" },
+    { name: "Stunt" },
+    { name: "Take Control" },
+  ],
+};
+
 const SKILL_ACTIONS = {
+  ...(isStarfinder() ? STARFINDER_SKILL_ACTIONS : {}),
   acrobatics: [
     { name: "Balance" },
     { name: "Tumble Through", defense: "reflex" },
@@ -18281,14 +18316,22 @@ function buildLanguagesList(languages) {
 
 const WIZARD_STARTING_WEALTH_CP = 1500; // 15 gp
 
-// Price of one purchase of an item (a bundle, like 10 arrows), in copper
+// Starfinder's credits and UPB are each worth 1 sp (10 cp). Prices and
+// characters' money are in credits in Starfinder builds; internally every
+// amount is still copper.
+const CREDIT_CP = 10;
+
+// Price of one purchase of an item (a bundle, like 10 arrows), in copper.
+// Starfinder items price in credits (and UPB), Pathfinder ones in coins;
+// either kind counts in both builds.
 function getItemPriceCp(item) {
   const price = item?.data?.price?.value || {};
   return (
     (parseInt(price.pp || 0, 10) || 0) * 1000 +
     (parseInt(price.gp || 0, 10) || 0) * 100 +
     (parseInt(price.sp || 0, 10) || 0) * 10 +
-    (parseInt(price.cp || 0, 10) || 0)
+    (parseInt(price.cp || 0, 10) || 0) +
+    ((parseInt(price.credits || 0, 10) || 0) + (parseInt(price.upb || 0, 10) || 0)) * CREDIT_CP
   );
 }
 
@@ -18316,6 +18359,11 @@ function splitCp(totalCp) {
 }
 
 function formatCp(totalCp) {
+  // Starfinder: whole credits, rounded up (a 5 cp share costs 1 credit)
+  if (isStarfinder()) {
+    const credits = Math.ceil(Math.max(0, totalCp || 0) / CREDIT_CP);
+    return `${credits} ${credits === 1 ? "credit" : "credits"}`;
+  }
   const coins = splitCp(totalCp);
   const parts = [];
   if (coins.gp) parts.push(`${coins.gp} gp`);
@@ -18956,8 +19004,10 @@ const COIN_VALUES_CP = [
   ["pp", 1000],
 ];
 
-// A character's coins, in copper
+// A character's coins, in copper. Starfinder: their credits (UPB is a
+// crafting material, not money to spend)
 function getCoinsCp(record) {
+  if (isStarfinder()) return getCredits(record) * CREDIT_CP;
   return COIN_VALUES_CP.reduce(
     (total, [coin, value]) =>
       total + (parseInt(record.data?.[coin] || 0, 10) || 0) * value,
@@ -18971,6 +19021,10 @@ function getCoinsCp(record) {
 function getCoinPayment(record, amountCp) {
   let owed = Math.max(0, Math.round(amountCp || 0));
   if (getCoinsCp(record) < owed) return null;
+  if (isStarfinder()) {
+    const spent = Math.ceil(owed / CREDIT_CP);
+    return spent > 0 ? { "data.credits": getCredits(record) - spent } : {};
+  }
 
   const coins = {};
   for (const [coin] of COIN_VALUES_CP) {
@@ -18997,8 +19051,18 @@ function getCoinPayment(record, amountCp) {
   return valuesToSet;
 }
 
-// Coin changes that add an amount (salvaged materials)
+// A Starfinder character's credits
+function getCredits(record) {
+  return parseInt(record?.data?.credits || 0, 10) || 0;
+}
+
+// Coin changes that add an amount (salvaged materials). Starfinder: credits,
+// rounded down
 function getCoinRefund(record, amountCp) {
+  if (isStarfinder()) {
+    const credits = Math.floor(Math.max(0, amountCp || 0) / CREDIT_CP);
+    return credits > 0 ? { "data.credits": getCredits(record) + credits } : {};
+  }
   const add = splitCp(amountCp);
   const valuesToSet = {};
   for (const coin of ["gp", "sp", "cp"]) {

@@ -11,5 +11,164 @@
   "settings": {
     "skin": "starfinder"
   },
-  "omitCampaignSettings": ["mythicRules", "craftingRules"]
+  "omitCampaignSettings": [
+    "mythicRules",
+    "craftingRules",
+    "complexCrafting",
+    "criticalCrafting",
+    "convertingMagicItems",
+    "natureCrafting",
+    "craftingDowntimeEvents",
+    "coinWeight"
+  ],
+  "patches": [
+    {
+      "file": "characters-skills.html",
+      "find": "<box field=\"computersSkillBox\" hidden=\"true\">",
+      "replace": "<box field=\"computersSkillBox\">"
+    },
+    {
+      "file": "characters-skills.html",
+      "find": "<box field=\"pilotingSkillBox\" hidden=\"true\">",
+      "replace": "<box field=\"pilotingSkillBox\">"
+    },
+    {
+      "file": "npcs-main.html",
+      "find": "{\"label\": \"Thievery\", \"value\": \"Thievery\"}]'",
+      "replace": "{\"label\": \"Thievery\", \"value\": \"Thievery\"}, {\"label\": \"Computers\", \"value\": \"Computers\"}, {\"label\": \"Piloting\", \"value\": \"Piloting\"}]'",
+      "count": 2
+    },
+    {
+      "file": "characters-actions.html",
+      "find": "{\"label\": \"Thievery\", \"value\": \"Thievery\"}]'",
+      "replace": "{\"label\": \"Thievery\", \"value\": \"Thievery\"}, {\"label\": \"Computers\", \"value\": \"Computers\"}, {\"label\": \"Piloting\", \"value\": \"Piloting\"}]'"
+    },
+    {
+      "file": "modifier-list.html",
+      "find": "{\"label\": \"Thievery\", \"value\": \"thievery\"}]'",
+      "replace": "{\"label\": \"Thievery\", \"value\": \"thievery\"}, {\"label\": \"Computers\", \"value\": \"computers\"}, {\"label\": \"Piloting\", \"value\": \"piloting\"}]'",
+      "count": 2
+    },
+    {
+      "file": "feature-proficiency-list.html",
+      "find": "{\"label\": \"Thievery\", \"value\": \"thievery\"}]'",
+      "replace": "{\"label\": \"Thievery\", \"value\": \"thievery\"}, {\"label\": \"Computers\", \"value\": \"computers\"}, {\"label\": \"Piloting\", \"value\": \"piloting\"}]'"
+    },
+    {
+      "file": "feature-proficiency-list.html",
+      "find": "        {\"label\": \"Thievery\", \"value\": \"thievery\"},\n        {\"label\": \"Alchemist Class DC\", \"value\": \"alchemist\"},\n        {\"label\": \"Barbarian Class DC\", \"value\": \"barbarian\"},\n        {\"label\": \"Bard Class DC\", \"value\": \"bard\"},\n        {\"label\": \"Champion Class DC\", \"value\": \"champion\"},\n        {\"label\": \"Cleric Class DC\", \"value\": \"cleric\"},\n        {\"label\": \"Commander Class DC\", \"value\": \"commander\"},\n        {\"label\": \"Druid Class DC\", \"value\": \"druid\"},\n        {\"label\": \"Exemplar Class DC\", \"value\": \"exemplar\"},\n        {\"label\": \"Fighter Class DC\", \"value\": \"fighter\"},\n        {\"label\": \"Guardian Class DC\", \"value\": \"guardian\"},\n        {\"label\": \"Gunslinger Class DC\", \"value\": \"gunslinger\"},\n        {\"label\": \"Inventor Class DC\", \"value\": \"inventor\"},\n        {\"label\": \"Investigator Class DC\", \"value\": \"investigator\"},\n        {\"label\": \"Magus Class DC\", \"value\": \"magus\"},\n        {\"label\": \"Monk Class DC\", \"value\": \"monk\"},\n        {\"label\": \"Oracle Class DC\", \"value\": \"oracle\"},\n        {\"label\": \"Psychic Class DC\", \"value\": \"psychic\"},\n        {\"label\": \"Ranger Class DC\", \"value\": \"ranger\"},\n        {\"label\": \"Rogue Class DC\", \"value\": \"rogue\"},\n        {\"label\": \"Sorcerer Class DC\", \"value\": \"sorcerer\"},\n        {\"label\": \"Summoner Class DC\", \"value\": \"summoner\"},\n        {\"label\": \"Swashbuckler Class DC\", \"value\": \"swashbuckler\"},\n        {\"label\": \"Thaumaturge Class DC\", \"value\": \"thaumaturge\"},\n        {\"label\": \"Witch Class DC\", \"value\": \"witch\"},\n        {\"label\": \"Wizard Class DC\", \"value\": \"wizard\"}]'",
+      "replace": "        {\"label\": \"Thievery\", \"value\": \"thievery\"},\n        {\"label\": \"Computers\", \"value\": \"computers\"},\n        {\"label\": \"Piloting\", \"value\": \"piloting\"},\n        {\"label\": \"Envoy Class DC\", \"value\": \"envoy\"},\n        {\"label\": \"Mechanic Class DC\", \"value\": \"mechanic\"},\n        {\"label\": \"Mystic Class DC\", \"value\": \"mystic\"},\n        {\"label\": \"Operative Class DC\", \"value\": \"operative\"},\n        {\"label\": \"Solarian Class DC\", \"value\": \"solarian\"},\n        {\"label\": \"Soldier Class DC\", \"value\": \"soldier\"},\n        {\"label\": \"Technomancer Class DC\", \"value\": \"technomancer\"},\n        {\"label\": \"Witchwarper Class DC\", \"value\": \"witchwarper\"}]'"
+    },
+    {
+      "file": "ruleset.config.json",
+      "find": "            \"field\": \"thieveryMod\",\n            \"label\": \"Thievery\",\n            \"showPlus\": true\n          }",
+      "replace": "            \"field\": \"thieveryMod\",\n            \"label\": \"Thievery\",\n            \"showPlus\": true\n          },\n          {\n            \"field\": \"computersMod\",\n            \"label\": \"Computers\",\n            \"showPlus\": true\n          },\n          {\n            \"field\": \"pilotingMod\",\n            \"label\": \"Piloting\",\n            \"showPlus\": true\n          }"
+    },
+    {
+      "file": "ruleset.config.json",
+      "find": "            \"label\": \"Thievery\",\n            \"field\": \"thievery\"\n          }",
+      "replace": "            \"label\": \"Thievery\",\n            \"field\": \"thievery\"\n          },\n          {\n            \"label\": \"Computers\",\n            \"field\": \"computers\"\n          },\n          {\n            \"label\": \"Piloting\",\n            \"field\": \"piloting\"\n          }",
+      "count": 8
+    },
+    {
+      "file": "characters-crafting.html",
+      "find": "label=\"Show Advanced Alchemy (Alchemist)\"\n        field=\"showAdvancedAlchemy\"",
+      "replace": "label=\"Show Advanced Alchemy (Alchemist)\"\n        hidden=\"true\"\n        field=\"showAdvancedAlchemy\""
+    },
+    {
+      "file": "items-main.html",
+      "find": "field=\"price.value.cp\"\n            label=\"CP\"",
+      "replace": "field=\"price.value.cp\"\n            label=\"CP\"\n            hidden=\"true\""
+    },
+    {
+      "file": "items-main.html",
+      "find": "field=\"price.value.sp\"\n            label=\"SP\"",
+      "replace": "field=\"price.value.sp\"\n            label=\"SP\"\n            hidden=\"true\""
+    },
+    {
+      "file": "items-main.html",
+      "find": "field=\"price.value.gp\"\n            label=\"GP\"",
+      "replace": "field=\"price.value.gp\"\n            label=\"GP\"\n            hidden=\"true\""
+    },
+    {
+      "file": "items-main.html",
+      "find": "field=\"price.value.pp\"\n            label=\"PP\"",
+      "replace": "field=\"price.value.pp\"\n            label=\"PP\"\n            hidden=\"true\""
+    },
+    {
+      "file": "items-main.html",
+      "find": "label=\"Credits\"\n            hidden=\"true\"",
+      "replace": "label=\"Credits\""
+    },
+    {
+      "file": "items-main.html",
+      "find": "label=\"UPB\"\n            hidden=\"true\"",
+      "replace": "label=\"UPB\""
+    },
+    {
+      "file": "characters-inventory.html",
+      "find": "<box field=\"coinsBox\">",
+      "replace": "<box field=\"coinsBox\" hidden=\"true\">"
+    },
+    {
+      "file": "characters-inventory.html",
+      "find": "<box field=\"creditsBox\" hidden=\"true\">",
+      "replace": "<box field=\"creditsBox\">"
+    },
+    {
+      "file": "characters-inventory.html",
+      "find": "field=\"redistributeBtn\"",
+      "replace": "field=\"redistributeBtn\"\n          hidden=\"true\""
+    },
+    {
+      "file": "characters-inventory.html",
+      "find": "field=\"addCurrencyBtn\"",
+      "replace": "field=\"addCurrencyBtn\"\n          hidden=\"true\""
+    },
+    {
+      "file": "characters-inventory.html",
+      "find": "field=\"deductCurrencyBtn\"",
+      "replace": "field=\"deductCurrencyBtn\"\n          hidden=\"true\""
+    },
+    {
+      "file": "items-main.html",
+      "find": "<numberfield placeholder=\"0\" field=\"cp\" label=\"CP\"></numberfield>",
+      "replace": "<numberfield placeholder=\"0\" field=\"cp\" label=\"CP\" hidden=\"true\"></numberfield>"
+    },
+    {
+      "file": "items-main.html",
+      "find": "<numberfield placeholder=\"0\" field=\"sp\" label=\"SP\"></numberfield>",
+      "replace": "<numberfield placeholder=\"0\" field=\"sp\" label=\"SP\" hidden=\"true\"></numberfield>"
+    },
+    {
+      "file": "items-main.html",
+      "find": "<numberfield placeholder=\"0\" field=\"gp\" label=\"GP\"></numberfield>",
+      "replace": "<numberfield placeholder=\"0\" field=\"gp\" label=\"GP\" hidden=\"true\"></numberfield>"
+    },
+    {
+      "file": "items-main.html",
+      "find": "<numberfield placeholder=\"0\" field=\"pp\" label=\"PP\"></numberfield>",
+      "replace": "<numberfield placeholder=\"0\" field=\"pp\" label=\"PP\" hidden=\"true\"></numberfield>"
+    },
+    {
+      "file": "items-main.html",
+      "find": "field=\"credits\" label=\"Credits\" hidden=\"true\"",
+      "replace": "field=\"credits\" label=\"Credits\""
+    },
+    {
+      "file": "npcs-inventory.html",
+      "find": "<box field=\"coinsBox\">",
+      "replace": "<box field=\"coinsBox\" hidden=\"true\">"
+    },
+    {
+      "file": "npcs-inventory.html",
+      "find": "<box field=\"creditsBox\" hidden=\"true\">",
+      "replace": "<box field=\"creditsBox\">"
+    },
+    {
+      "file": "ruleset.config.json",
+      "find": "      {\n        \"default\": true,\n        \"name\": \"Calendar of Golarion\",",
+      "replace": "      {\n        \"default\": true,\n        \"name\": \"Pact Standard (After Gap)\",\n        \"months\": [\n          {\n            \"name\": \"Abadius\",\n            \"days\": 31\n          },\n          {\n            \"name\": \"Calistril\",\n            \"days\": 28\n          },\n          {\n            \"name\": \"Pharast\",\n            \"days\": 31\n          },\n          {\n            \"name\": \"Gozran\",\n            \"days\": 30\n          },\n          {\n            \"name\": \"Desnus\",\n            \"days\": 31\n          },\n          {\n            \"name\": \"Sarenith\",\n            \"days\": 30\n          },\n          {\n            \"name\": \"Erastus\",\n            \"days\": 31\n          },\n          {\n            \"name\": \"Arodus\",\n            \"days\": 31\n          },\n          {\n            \"name\": \"Rova\",\n            \"days\": 30\n          },\n          {\n            \"name\": \"Lamashan\",\n            \"days\": 31\n          },\n          {\n            \"name\": \"Neth\",\n            \"days\": 30\n          },\n          {\n            \"name\": \"Kuthona\",\n            \"days\": 31\n          }\n        ],\n        \"days\": [\n          {\n            \"name\": \"Firstday\",\n            \"shortName\": \"Fir\"\n          },\n          {\n            \"name\": \"Seconday\",\n            \"shortName\": \"Sec\"\n          },\n          {\n            \"name\": \"Thirday\",\n            \"shortName\": \"Thi\"\n          },\n          {\n            \"name\": \"Fourthday\",\n            \"shortName\": \"Fou\"\n          },\n          {\n            \"name\": \"Fifthday\",\n            \"shortName\": \"Fif\"\n          },\n          {\n            \"name\": \"Sixthday\",\n            \"shortName\": \"Six\"\n          },\n          {\n            \"name\": \"Seventhday\",\n            \"shortName\": \"Sev\"\n          }\n        ],\n        \"eraName\": \"AG\",\n        \"startYear\": 319,\n        \"leapYear\": 8,\n        \"leapMonth\": 2,\n        \"leapDayName\": \"\",\n        \"repeatDays\": false,\n        \"moons\": [\n          {\n            \"name\": \"Moon\",\n            \"cycleDays\": 29.5,\n            \"offset\": 20\n          }\n        ],\n        \"seasons\": [\n          {\n            \"name\": \"Spring\",\n            \"color\": \"#7ec850\",\n            \"startDay\": 60,\n            \"endDay\": 151\n          },\n          {\n            \"name\": \"Summer\",\n            \"color\": \"#f5a623\",\n            \"startDay\": 152,\n            \"endDay\": 243\n          },\n          {\n            \"name\": \"Fall\",\n            \"color\": \"#d4622a\",\n            \"startDay\": 244,\n            \"endDay\": 334\n          },\n          {\n            \"name\": \"Winter\",\n            \"color\": \"#6fb3d2\",\n            \"startDay\": 335,\n            \"endDay\": 59\n          }\n        ]\n      },\n      {\n        \"default\": false,\n        \"name\": \"Calendar of Golarion\","
+    }
+  ]
 }

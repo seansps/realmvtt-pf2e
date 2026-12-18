@@ -20,7 +20,11 @@
     const options = getCraftingOptions();
     const hasSalvage = (record.data?.craftingSalvage || []).length > 0;
     const labels = [
-      getCraftingRulesVersion() === "legacy" ? "Legacy" : "Remaster",
+      // Starfinder has one set of Craft rules and none of the Treasure Vault
+      // options (variants/sf2e hides those settings)
+      isStarfinder()
+        ? "Player Core"
+        : getCraftingRulesVersion() === "legacy" ? "Legacy" : "Remaster",
       options.complexCrafting ? "Complex Crafting" : "",
       options.criticalCrafting ? "Critical Crafting" : "",
       options.deconstruct ? "Deconstruct" : "",

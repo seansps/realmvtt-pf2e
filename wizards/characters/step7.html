@@ -227,11 +227,14 @@
       );
       const coins = splitCp(remaining);
 
-      const valuesToSet = {
-        "data.gp": (parseInt(latestRecord.data?.gp || 0, 10) || 0) + coins.gp,
-        "data.sp": (parseInt(latestRecord.data?.sp || 0, 10) || 0) + coins.sp,
-        "data.cp": (parseInt(latestRecord.data?.cp || 0, 10) || 0) + coins.cp,
-      };
+      // Starfinder keeps the rest as credits (getCoinRefund)
+      const valuesToSet = isStarfinder()
+        ? { ...getCoinRefund(latestRecord, remaining) }
+        : {
+            "data.gp": (parseInt(latestRecord.data?.gp || 0, 10) || 0) + coins.gp,
+            "data.sp": (parseInt(latestRecord.data?.sp || 0, 10) || 0) + coins.sp,
+            "data.cp": (parseInt(latestRecord.data?.cp || 0, 10) || 0) + coins.cp,
+          };
       if (items.length > 0) {
         valuesToSet["data.inventory"] = buildInventoryFromPurchases(
           latestRecord.data?.inventory || [],

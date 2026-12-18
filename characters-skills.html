@@ -1151,6 +1151,141 @@
           </div>
         </div>
       </div>
+      <!-- Starfinder Second Edition skills: hidden here, shown by variants/sf2e -->
+      <box field="computersSkillBox" hidden="true">
+        <div
+          style="display: flex; flex-direction: column; gap: 2px; min-width: 0"
+        >
+          <div style="display: flex; align-items: center; gap: 4px">
+            <label
+              field="computersLabel"
+              class="rvtt-sheet-label rvtt-sheet-label--accent"
+              style="margin: 0"
+              label="Computers"
+            ></label>
+            <iconbutton
+              size="sm"
+              variant="subtle"
+              options='[{"icon": "D20", "label": "Roll Computers", "value": "roll"}]'
+              field="Roll Computers"
+              onclick="performSkillCheck('computers')"
+            ></iconbutton>
+            <div style="margin-left: auto">
+              <dropdown
+                size="xs"
+                width="118px"
+                field="rollAsComputers"
+                placeholder="Roll as..."
+                options='[{"label": "No Action", "value": "none"}, {"label": "Recall Knowledge", "value": "Recall Knowledge"}, {"label": "Access Infosphere", "value": "Access Infosphere"}, {"label": "Decipher Writing", "value": "Decipher Writing"}, {"label": "Hack", "value": "Hack"}, {"label": "Operate Device", "value": "Operate Device"}]'
+              ></dropdown>
+            </div>
+          </div>
+          <div style="display: flex; gap: 4px; align-items: center">
+            <div style="flex: 0 0 52px">
+              <numberfield
+                placeholder="+0"
+                size="xs"
+                width="100%"
+                field="computersMod"
+                showsign="true"
+                textalign="center"
+                hidecontrols="true"
+              ></numberfield>
+            </div>
+            <div style="flex: 1 1 auto; min-width: 0">
+              <dropdown
+                size="xs"
+                field="computersAbility"
+                width="100%"
+                textalign="center"
+                placeholder="Intelligence"
+                defaultvalue="int"
+                onchange="onSkillAbilityChange(value, 'computers')"
+                options='[{"label": "Strength", "value": "str"}, {"label": "Dexterity", "value": "dex"}, {"label": "Constitution", "value": "con"}, {"label": "Intelligence", "value": "int"}, {"label": "Wisdom", "value": "wis"}, {"label": "Charisma", "value": "cha"}]'
+              ></dropdown>
+            </div>
+            <div style="flex: 0 0 108px">
+              <dropdown
+                size="xs"
+                field="computers"
+                width="100%"
+                textalign="center"
+                placeholder="Untrained"
+                defaultvalue="0"
+                onchange="onSkillTrainingChange(value, 'computers')"
+                options='[{"label": "Untrained", "value": "0"}, {"label": "Trained", "value": "1"}, {"label": "Expert", "value": "2"}, {"label": "Master", "value": "3"}, {"label": "Legendary", "value": "4"}]'
+              ></dropdown>
+            </div>
+          </div>
+        </div>
+      </box>
+      <box field="pilotingSkillBox" hidden="true">
+        <div
+          style="display: flex; flex-direction: column; gap: 2px; min-width: 0"
+        >
+          <div style="display: flex; align-items: center; gap: 4px">
+            <label
+              field="pilotingLabel"
+              class="rvtt-sheet-label rvtt-sheet-label--accent"
+              style="margin: 0"
+              label="Piloting"
+            ></label>
+            <iconbutton
+              size="sm"
+              variant="subtle"
+              options='[{"icon": "D20", "label": "Roll Piloting", "value": "roll"}]'
+              field="Roll Piloting"
+              onclick="performSkillCheck('piloting')"
+            ></iconbutton>
+            <div style="margin-left: auto">
+              <dropdown
+                size="xs"
+                width="118px"
+                field="rollAsPiloting"
+                placeholder="Roll as..."
+                options='[{"label": "No Action", "value": "none"}, {"label": "Drive", "value": "Drive"}, {"label": "Navigate", "value": "Navigate"}, {"label": "Plot Course", "value": "Plot Course"}, {"label": "Stop", "value": "Stop"}, {"label": "Stunt", "value": "Stunt"}, {"label": "Take Control", "value": "Take Control"}]'
+              ></dropdown>
+            </div>
+          </div>
+          <div style="display: flex; gap: 4px; align-items: center">
+            <div style="flex: 0 0 52px">
+              <numberfield
+                placeholder="+0"
+                size="xs"
+                width="100%"
+                field="pilotingMod"
+                showsign="true"
+                textalign="center"
+                hidecontrols="true"
+              ></numberfield>
+            </div>
+            <div style="flex: 1 1 auto; min-width: 0">
+              <dropdown
+                size="xs"
+                field="pilotingAbility"
+                width="100%"
+                textalign="center"
+                placeholder="Dexterity"
+                defaultvalue="dex"
+                onchange="onSkillAbilityChange(value, 'piloting')"
+                options='[{"label": "Strength", "value": "str"}, {"label": "Dexterity", "value": "dex"}, {"label": "Constitution", "value": "con"}, {"label": "Intelligence", "value": "int"}, {"label": "Wisdom", "value": "wis"}, {"label": "Charisma", "value": "cha"}]'
+              ></dropdown>
+            </div>
+            <div style="flex: 0 0 108px">
+              <dropdown
+                size="xs"
+                field="piloting"
+                width="100%"
+                textalign="center"
+                placeholder="Untrained"
+                defaultvalue="0"
+                onchange="onSkillTrainingChange(value, 'piloting')"
+                options='[{"label": "Untrained", "value": "0"}, {"label": "Trained", "value": "1"}, {"label": "Expert", "value": "2"}, {"label": "Master", "value": "3"}, {"label": "Legendary", "value": "4"}]'
+              ></dropdown>
+            </div>
+          </div>
+        </div>
+      </box>
     </div>
   </div>
 

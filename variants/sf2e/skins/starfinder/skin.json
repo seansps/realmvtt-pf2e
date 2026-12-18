@@ -1,6 +1,6 @@
 {
   "name": "Starfinder",
-  "description": "Starter Starfinder look: the Pathfinder skin's layout in navy, purple and cyan, without textures. Replace with final art.",
+  "description": "Navy chrome and sheet headers, purple tab strips and cream parchment, styled for Starfinder Second Edition.",
   "colorScheme": "dark",
   "palette": {
     "colors": {
@@ -13,8 +13,8 @@
         "#386484",
         "#2c5577",
         "#1d3c53",
-        "#152d3f",
-        "#0d1d29"
+        "#122d45",
+        "#0b1c2b"
       ],
       "dark": [
         "#e8e6dc",
@@ -43,22 +43,22 @@
     },
     "primaryShade": 7,
     "other": {
-      "windowBgColor": "#141412",
-      "windowHeaderBgColor": "#0f0f0e",
+      "windowBgColor": "#0f1b26",
+      "windowHeaderBgColor": "#0c1823",
       "windowHeaderFontColor": "#f0efe6",
       "windowHeaderButtonHoverBgColor": "rgba(255,255,255,0.1)",
       "windowBorderColor": "#000000",
       "windowDividerColor": "rgba(255,255,255,0.08)",
-      "chatCardBgColor": "#dde3e8",
+      "chatCardBgColor": "#f3ede8",
       "chatCardFontColor": "#191813",
       "chatCardBorderColor": "#6c6964",
       "chatCardDividerColor": "rgba(0,0,0,0.15)"
     }
   },
   "tokens": {
-    "accent": "#9edae6",
-    "accent-glow": "rgba(158,218,230,0.35)",
-    "accent-subtle": "rgba(158,218,230,0.12)",
+    "accent": "#c9a66b",
+    "accent-glow": "rgba(201,166,107,0.35)",
+    "accent-subtle": "rgba(201,166,107,0.12)",
     "bg": "#0e0e0d",
     "surface": "#1b1a19",
     "surface-elev": "#262523",
@@ -70,6 +70,28 @@
     "divider": "rgba(255,255,255,0.08)",
     "danger": "#c0503c",
     "success": "#7aa35a"
+  },
+  "fonts": [
+    {
+      "family": "Vollkorn",
+      "src": "fonts/Vollkorn-Regular.ttf",
+      "weight": 400
+    },
+    {
+      "family": "Vollkorn",
+      "src": "fonts/Vollkorn-SemiBold.ttf",
+      "weight": 600
+    },
+    {
+      "family": "Eczar",
+      "src": "fonts/Eczar-wght.ttf",
+      "weight": 500
+    }
+  ],
+  "fontRoles": {
+    "heading": "Vollkorn",
+    "windowTitle": "Vollkorn",
+    "modalTitle": "Eczar"
   },
   "frames": {
     "sheetCorner": {
@@ -93,33 +115,37 @@
       "shadow": "rgba(0,0,0,0.8)"
     },
     "drawerTabActive": {
-      "background": "rgba(29,60,83,0.55)",
-      "border": "#9edae6",
+      "background": "rgba(18,45,69,0.55)",
+      "border": "#c9a66b",
       "radius": 3,
-      "textColor": "#eef4f8"
+      "textColor": "#f6efe2"
     },
     "window": {
-      "background": "#141412",
+      "background": "#0f1b26",
       "border": "#000000",
       "radius": 5,
       "shadow": "rgba(0,0,0,0.9)"
     },
     "windowHeader": {
-      "background": "#0f0f0e",
+      "background": "#0c1823",
       "textColor": "#f0efe6"
     },
     "recordWindowHeader": {
-      "background": "#0f0f0e",
+      "background": "#0c1823",
       "textColor": "#f0efe6"
     },
     "windowContent": {
-      "background": "#dde3e8",
+      "texture": {
+        "src": "frames/parchment.png",
+        "scale": 2
+      },
+      "background": "#f3ede8",
       "textColor": "#191813",
       "scheme": "light",
       "tokens": {
-        "accent": "#1d3c53",
-        "accent-glow": "rgba(29,60,83,0.25)",
-        "accent-subtle": "rgba(29,60,83,0.08)",
+        "accent": "#122d45",
+        "accent-glow": "rgba(18,45,69,0.25)",
+        "accent-subtle": "rgba(18,45,69,0.08)",
         "bg": "rgba(0,0,0,0)",
         "surface": "rgba(0,0,0,0.05)",
         "surface-elev": "rgba(0,0,0,0.09)",
@@ -166,13 +192,17 @@
       ]
     },
     "recordBody": {
-      "background": "#dde3e8",
+      "texture": {
+        "src": "frames/parchment.png",
+        "scale": 2
+      },
+      "background": "#f3ede8",
       "textColor": "#191813",
       "scheme": "light",
       "tokens": {
-        "accent": "#1d3c53",
-        "accent-glow": "rgba(29,60,83,0.25)",
-        "accent-subtle": "rgba(29,60,83,0.08)",
+        "accent": "#122d45",
+        "accent-glow": "rgba(18,45,69,0.25)",
+        "accent-subtle": "rgba(18,45,69,0.08)",
         "bg": "rgba(0,0,0,0)",
         "surface": "rgba(0,0,0,0.05)",
         "surface-elev": "rgba(0,0,0,0.09)",
@@ -217,25 +247,33 @@
       ]
     },
     "tabList": {
-      "background": "#0f0f0e"
+      "background": "#0c1823"
     },
     "tab": {
       "textColor": "#e8d9c5"
     },
     "tabActive": {
-      "background": "#dde3e8",
+      "texture": {
+        "src": "frames/parchment.png",
+        "scale": 2
+      },
+      "background": "#f3ede8",
       "border": "rgba(0,0,0,0)",
       "borderWidth": 0,
       "radius": 0,
       "textColor": "#191813"
     },
     "chatCard": {
-      "background": "#dde3e8",
+      "texture": {
+        "src": "frames/parchment.png",
+        "scale": 2
+      },
+      "background": "#f3ede8",
       "textColor": "#191813",
       "scheme": "light",
       "tokens": {
-        "accent": "#1d3c53",
-        "accent-glow": "rgba(29,60,83,0.25)",
+        "accent": "#122d45",
+        "accent-glow": "rgba(18,45,69,0.25)",
         "accent-subtle": "rgba(0,0,0,0.07)",
         "bg": "rgba(0,0,0,0)",
         "surface": "rgba(0,0,0,0.05)",
@@ -284,12 +322,16 @@
       ]
     },
     "chatCardWhisper": {
-      "background": "#dde3e8",
+      "texture": {
+        "src": "frames/parchment-whisper.png",
+        "scale": 2
+      },
+      "background": "#f3ede8",
       "textColor": "#191813",
       "scheme": "light",
       "tokens": {
-        "accent": "#1d3c53",
-        "accent-glow": "rgba(29,60,83,0.25)",
+        "accent": "#122d45",
+        "accent-glow": "rgba(18,45,69,0.25)",
         "accent-subtle": "rgba(0,0,0,0.07)",
         "bg": "rgba(0,0,0,0)",
         "surface": "rgba(0,0,0,0.05)",
@@ -338,12 +380,16 @@
       ]
     },
     "chatCardPrivate": {
-      "background": "#dde3e8",
+      "texture": {
+        "src": "frames/parchment-private.png",
+        "scale": 2
+      },
+      "background": "#f3ede8",
       "textColor": "#191813",
       "scheme": "light",
       "tokens": {
-        "accent": "#1d3c53",
-        "accent-glow": "rgba(29,60,83,0.25)",
+        "accent": "#122d45",
+        "accent-glow": "rgba(18,45,69,0.25)",
         "accent-subtle": "rgba(0,0,0,0.07)",
         "bg": "rgba(0,0,0,0)",
         "surface": "rgba(0,0,0,0.05)",
@@ -392,13 +438,17 @@
       ]
     },
     "chatInput": {
-      "background": "#dde3e8",
+      "texture": {
+        "src": "frames/parchment.png",
+        "scale": 2
+      },
+      "background": "#f3ede8",
       "textColor": "#191813",
       "scheme": "light",
       "tokens": {
-        "accent": "#1d3c53",
-        "accent-glow": "rgba(29,60,83,0.25)",
-        "accent-subtle": "rgba(29,60,83,0.08)",
+        "accent": "#122d45",
+        "accent-glow": "rgba(18,45,69,0.25)",
+        "accent-subtle": "rgba(18,45,69,0.08)",
         "bg": "rgba(0,0,0,0)",
         "surface": "rgba(0,0,0,0.05)",
         "surface-elev": "rgba(0,0,0,0.09)",
@@ -451,7 +501,7 @@
       "textColor": "#eeece4"
     },
     "modal": {
-      "background": "#141412",
+      "background": "#0f1b26",
       "border": "#000000",
       "radius": 5,
       "shadow": "rgba(0,0,0,0.9)"
@@ -484,26 +534,26 @@
       "textColor": "#d8d6cc",
       "shadow": "rgba(0,0,0,0.5)",
       "hover": {
-        "border": "#9edae6",
+        "border": "#c9a66b",
         "textColor": "#ffffff"
       }
     },
     "sceneTab": {
-      "background": "#141412",
+      "background": "#0f1b26",
       "border": "#000000",
       "radius": 3,
       "textColor": "#d8d6cc",
       "hover": {
-        "border": "#9edae6",
+        "border": "#c9a66b",
         "textColor": "#ffffff"
       }
     },
     "sceneTabActive": {
-      "background": "#1d3c53",
-      "border": "#9edae6",
+      "background": "#122d45",
+      "border": "#c9a66b",
       "radius": 3,
       "textColor": "#ffffff",
-      "shadow": "rgba(29,60,83,0.6)"
+      "shadow": "rgba(18,45,69,0.6)"
     },
     "hotbar": {
       "background": "rgba(0,0,0,0)",
@@ -515,22 +565,22 @@
       "border": "#3a3833",
       "radius": 3,
       "hover": {
-        "border": "#9edae6"
+        "border": "#c9a66b"
       }
     },
     "hotbarSlotFilled": {
       "border": "#7a6a4a"
     },
     "ctRowActive": {
-      "background": "rgba(29,60,83,0.35)",
-      "border": "#9edae6",
+      "background": "rgba(18,45,69,0.35)",
+      "border": "#c9a66b",
       "radius": 3
     },
     "sceneButtonActive": {
-      "background": "#1d3c53",
-      "border": "#9edae6",
+      "background": "#122d45",
+      "border": "#c9a66b",
       "textColor": "#ffffff",
-      "shadow": "rgba(60,110,150,0.55)"
+      "shadow": "rgba(44,85,119,0.55)"
     },
     "hotbarTabs": {
       "background": "#0e0e0d",
@@ -548,7 +598,7 @@
       "textColor": "#a8a59a"
     },
     "hotbarTabActive": {
-      "background": "#1d3c53",
+      "background": "#122d45",
       "radius": 2,
       "textColor": "#ffffff"
     },
@@ -573,12 +623,16 @@
       "radius": 3
     },
     "loadingCard": {
-      "background": "#dde3e8",
+      "texture": {
+        "src": "frames/parchment.png",
+        "scale": 2
+      },
+      "background": "#f3ede8",
       "textColor": "#191813",
       "scheme": "light",
       "tokens": {
-        "accent": "#1d3c53",
-        "accent-glow": "rgba(29,60,83,0.25)",
+        "accent": "#122d45",
+        "accent-glow": "rgba(18,45,69,0.25)",
         "accent-subtle": "rgba(0,0,0,0.07)",
         "bg": "rgba(0,0,0,0)",
         "surface": "rgba(0,0,0,0.05)",
@@ -622,12 +676,16 @@
       "shadow": "rgba(0,0,0,0.6)"
     },
     "pauseCard": {
-      "background": "#dde3e8",
+      "texture": {
+        "src": "frames/parchment.png",
+        "scale": 2
+      },
+      "background": "#f3ede8",
       "textColor": "#191813",
       "scheme": "light",
       "tokens": {
-        "accent": "#1d3c53",
-        "accent-glow": "rgba(29,60,83,0.25)",
+        "accent": "#122d45",
+        "accent-glow": "rgba(18,45,69,0.25)",
         "accent-subtle": "rgba(0,0,0,0.07)",
         "bg": "rgba(0,0,0,0)",
         "surface": "rgba(0,0,0,0.05)",
@@ -671,16 +729,16 @@
       "shadow": "rgba(0,0,0,0.6)"
     },
     "loadingLogo": {
-      "textColor": "#1d3c53"
+      "textColor": "#122d45"
     },
     "pauseIcon": {
-      "background": "#1d3c53",
-      "border": "#9edae6",
+      "background": "#122d45",
+      "border": "#c9a66b",
       "textColor": "#f4ecd8",
       "radius": 3
     },
     "sceneDecal": {
-      "textColor": "#9edae6"
+      "textColor": "#c9a66b"
     }
   },
   "radius": 3,
@@ -688,92 +746,112 @@
     "characters": {
       "frames": {
         "window": {
-          "background": "#1d3c53",
+          "texture": {
+            "src": "frames/navy.png",
+            "scale": 2
+          },
+          "background": "#122d45",
           "border": "#000000",
           "radius": 5,
           "shadow": "rgba(0,0,0,0.9)"
         },
         "windowHeader": {
           "background": "rgba(0,0,0,0)",
-          "textColor": "#eef4f8"
+          "textColor": "#f4ece0"
         },
         "tabList": {
-          "background": "rgba(0,0,0,0)"
+          "background": "#4b3474"
         }
       }
     },
     "npcs": {
       "frames": {
         "window": {
-          "background": "#1d3c53",
+          "texture": {
+            "src": "frames/navy.png",
+            "scale": 2
+          },
+          "background": "#122d45",
           "border": "#000000",
           "radius": 5,
           "shadow": "rgba(0,0,0,0.9)"
         },
         "windowHeader": {
           "background": "rgba(0,0,0,0)",
-          "textColor": "#eef4f8"
+          "textColor": "#f4ece0"
         },
         "tabList": {
-          "background": "rgba(0,0,0,0)"
+          "background": "#4b3474"
         }
       }
     },
     "vehicles": {
       "frames": {
         "window": {
-          "background": "#1d3c53",
+          "texture": {
+            "src": "frames/navy.png",
+            "scale": 2
+          },
+          "background": "#122d45",
           "border": "#000000",
           "radius": 5,
           "shadow": "rgba(0,0,0,0.9)"
         },
         "windowHeader": {
           "background": "rgba(0,0,0,0)",
-          "textColor": "#eef4f8"
+          "textColor": "#f4ece0"
         },
         "tabList": {
-          "background": "rgba(0,0,0,0)"
+          "background": "#4b3474"
         }
       }
     },
     "traps": {
       "frames": {
         "window": {
-          "background": "#1d3c53",
+          "texture": {
+            "src": "frames/navy.png",
+            "scale": 2
+          },
+          "background": "#122d45",
           "border": "#000000",
           "radius": 5,
           "shadow": "rgba(0,0,0,0.9)"
         },
         "windowHeader": {
           "background": "rgba(0,0,0,0)",
-          "textColor": "#eef4f8"
+          "textColor": "#f4ece0"
         },
         "tabList": {
-          "background": "rgba(0,0,0,0)"
+          "background": "#4b3474"
         }
       }
     },
     "haunts": {
       "frames": {
         "window": {
-          "background": "#1d3c53",
+          "texture": {
+            "src": "frames/navy.png",
+            "scale": 2
+          },
+          "background": "#122d45",
           "border": "#000000",
           "radius": 5,
           "shadow": "rgba(0,0,0,0.9)"
         },
         "windowHeader": {
           "background": "rgba(0,0,0,0)",
-          "textColor": "#eef4f8"
+          "textColor": "#f4ece0"
         },
         "tabList": {
-          "background": "rgba(0,0,0,0)"
+          "background": "#4b3474"
         }
       }
     }
   },
   "scrollbar": {
-    "thumb": "rgba(29,60,83,0.75)",
-    "thumbHover": "#386484"
+    "thumb": "rgba(18,45,69,0.75)",
+    "thumbHover": "#2c5577"
   },
   "tags": {
     "base": {
@@ -785,7 +863,7 @@
     },
     "variants": {
       "action": {
-        "background": "#1d3c53"
+        "background": "#122d45"
       },
       "trait": {
         "background": "#2d4f6a"
@@ -901,75 +979,75 @@
   },
   "macroButtons": {
     "style": {
-      "background": "#d6dce2",
+      "background": "#ebe5dd",
       "border": "#7a7971",
       "radius": 3,
       "textColor": "#191813",
       "hover": {
-        "background": "#e8edf1",
-        "border": "#1d3c53",
-        "textColor": "#1d3c53",
-        "shadow": "rgba(29,60,83,0.35)"
+        "background": "#f8f4ef",
+        "border": "#122d45",
+        "textColor": "#122d45",
+        "shadow": "rgba(18,45,69,0.35)"
       }
     },
     "layout": "stacked",
     "row": true,
     "kinds": {
       "effect": {
-        "background": "#1d3c53",
-        "border": "#9edae6",
+        "background": "#122d45",
+        "border": "#c9a66b",
         "textColor": "#ffffff",
         "icon": "IconSparkles",
         "hover": {
-          "background": "#2c5577",
-          "border": "#c4ecf3",
-          "shadow": "rgba(60,110,150,0.5)"
+          "background": "#1d3c53",
+          "border": "#e0c48a",
+          "shadow": "rgba(44,85,119,0.5)"
         }
       }
     },
     "variants": {
       "effect": {
-        "background": "#1d3c53",
-        "border": "#9edae6",
+        "background": "#122d45",
+        "border": "#c9a66b",
         "textColor": "#ffffff",
         "icon": "IconSparkles",
         "hover": {
-          "background": "#2c5577",
-          "border": "#c4ecf3",
-          "shadow": "rgba(60,110,150,0.5)"
+          "background": "#1d3c53",
+          "border": "#e0c48a",
+          "shadow": "rgba(44,85,119,0.5)"
         }
       },
       "plain": {
-        "background": "#d6dce2",
+        "background": "#ebe5dd",
         "border": "#7a7971",
         "textColor": "#191813",
         "hover": {
-          "background": "#e8edf1",
-          "border": "#1d3c53",
-          "textColor": "#1d3c53",
-          "shadow": "rgba(29,60,83,0.35)"
+          "background": "#f8f4ef",
+          "border": "#122d45",
+          "textColor": "#122d45",
+          "shadow": "rgba(18,45,69,0.35)"
         }
       },
       "attack": {
         "background": "#3a2e26",
-        "border": "#9edae6",
+        "border": "#c9a66b",
         "textColor": "#f4ecd8",
         "icon": "d20",
         "hover": {
           "background": "#4d3d31",
-          "border": "#c4ecf3",
-          "shadow": "rgba(158,218,230,0.45)"
+          "border": "#e0c48a",
+          "shadow": "rgba(201,166,107,0.45)"
         }
       },
       "damage": {
         "background": "#f1e6cf",
         "border": "#8a4b3a",
-        "textColor": "#1d3c53",
+        "textColor": "#122d45",
         "icon": "IconDice5",
         "hover": {
           "background": "#f8efdc",
-          "border": "#1d3c53",
-          "shadow": "rgba(29,60,83,0.35)"
+          "border": "#122d45",
+          "shadow": "rgba(18,45,69,0.35)"
         }
       },
       "healing": {
@@ -1139,9 +1217,9 @@
         }
       },
       "damage": {
-        "background": "#1d3c53",
+        "background": "#122d45",
         "hover": {
-          "background": "#2c5577"
+          "background": "#1d3c53"
         }
       }
     }

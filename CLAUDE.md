@@ -34,7 +34,15 @@ This repo deploys two rulesets from one set of files (ruleset-compiler `--varian
 - **Label changes** (Ethnicity → Home World): `patches` in `variant.json` (exact text, must match once or the build fails). **Large differences**: a whole-file override in `files`, kept under `variants/sf2e/`.
 - **Campaign settings** Starfinder doesn't use go in `omitCampaignSettings`. An omitted setting reads as `""` from `api.getSetting`, so its off/remaster default must be the `""` behavior.
 - The Starfinder ruleset lists Pathfinder in `compatibility`, so Starfinder campaigns can import Pathfinder modules. Starfinder content ships as one module with selective import.
-- `tests/test-ruleset-variant.js` covers the constant and the variant definition. Check both builds compile: `node <compiler>/src/cli.js rulesets . --output /tmp/pf2e.json` and the same with `--variant sf2e`.
+- **What the variant changes today** (`variants/sf2e/variant.json`):
+  - Skills: Computers (Int) and Piloting (Dex). Script lists add them through `STARFINDER_SKILLS` / `STARFINDER_SKILL_ACTIONS` in common.js; sheet rows and pickers are hidden boxes or options that `patches` reveal or add (Skills tab, NPC skill pickers, modifier and proficiency targets, party sheet, skill-check effect targets in ruleset.config.json). Proficiency class DCs list the Starfinder classes instead of Pathfinder's.
+  - Money: credits and UPB (each 1 sp). `getCoinsCp`, `getCoinPayment`, `getCoinRefund` and `formatCp` work in credits; UPB is a crafting material, never spent. Items price in `data.price.value.credits` / `.upb`; characters hold `data.credits` / `data.upb`; kits `data.credits`. Coin rows, Redistribute and Add/Deduct coins are hidden.
+  - Hidden Pathfinder-only settings: mythic, legacy crafting, the Treasure Vault crafting options, coin weight. Hidden: the Advanced Alchemy toggle.
+  - Calendar: Pact Standard (After Gap) is the default (Golarion months, Firstday..Seventhday, AR year minus 4400).
+  - Traits and languages: `starfinderTraitDescriptions` and the Starfinder language list in PF2e.js. Spell gems (category `spell-gem`) cast like scrolls.
+  - Not yet: equipment grades (`data.grade` is stored but nothing reads it), area/auto-fire actions, credsticks.
+- **Revealing a hidden element**: put it in the shared file with `hidden="true"` (a `<box field=... hidden="true">` for a group) and add a patch that removes it. Hiding is the reverse. Patches fail the build if they stop matching, so a rename can't silently break the variant.
+- `tests/test-ruleset-variant.js` covers the constant, skills and money in both builds, and the variant definition; `tests/test-starfinder-traits.js` covers traits and languages. Check both builds compile: `node <compiler>/src/cli.js rulesets . --output /tmp/pf2e.json` and the same with `--variant sf2e`.
 
 ## Architecture
 

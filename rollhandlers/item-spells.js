@@ -49,7 +49,8 @@ function getItemSpellKind(item) {
   const traits = getItemTraitNames(item);
   const category = String(item?.data?.itemCategory || "").trim().toLowerCase();
   if (traits.includes("wand") || category === "wand") return "wand";
-  if (traits.includes("scroll") || category === "scroll") return "scroll";
+  // A Starfinder spell gem holds one casting, like a scroll
+  if (traits.includes("scroll") || category === "scroll" || category === "spell-gem") return "scroll";
   // Magic staves and coda instruments have the staff trait (GM Core pg. 278,
   // Treasure Vault pg. 136)
   if (traits.includes("staff")) return "staff";

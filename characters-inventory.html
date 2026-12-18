@@ -70,6 +70,9 @@
       valuesToSet["data.sp"] = (record?.data?.sp || 0) + (item.data?.sp || 0);
       valuesToSet["data.gp"] = (record?.data?.gp || 0) + (item.data?.gp || 0);
       valuesToSet["data.pp"] = (record?.data?.pp || 0) + (item.data?.pp || 0);
+      if (isStarfinder()) {
+        valuesToSet["data.credits"] = (record?.data?.credits || 0) + (item.data?.credits || 0);
+      }
       const itemsToAdd = itemsInPack
         .map((item) => {
           // If this is existing item, get the current count
@@ -610,122 +613,187 @@
         justify-content: center;
       "
     >
-      <div
-        style="
-          display: flex;
-          flex-direction: row;
-          gap: 4px;
-          align-items: center;
-        "
-      >
-        <label
-          class="rvtt-sheet-label rvtt-sheet-label--accent"
-          label="CP"
-        ></label>
+      <!-- Pathfinder coins; variants/sf2e hides them -->
+      <box field="coinsBox">
         <div
-          style="min-width: 30px; min-height: 30px; width: 30px; height: 30px"
+          style="
+            display: flex;
+            flex-direction: row;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
+          "
         >
-          <img
-            src="https://assets.realmvtt.com/icons/fantasy/copper-pieces.webp"
-            alt="Copper Pieces"
-            width="30px"
-            height="30px"
-          />
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              gap: 4px;
+              align-items: center;
+            "
+          >
+            <label
+              class="rvtt-sheet-label rvtt-sheet-label--accent"
+              label="CP"
+            ></label>
+            <div
+              style="min-width: 30px; min-height: 30px; width: 30px; height: 30px"
+            >
+              <img
+                src="https://assets.realmvtt.com/icons/fantasy/copper-pieces.webp"
+                alt="Copper Pieces"
+                width="30px"
+                height="30px"
+              />
+            </div>
+            <numberfield
+              placeholder="0"
+              field="cp"
+              width="80px"
+              onchange="updateCoinage()"
+            ></numberfield>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              gap: 4px;
+              align-items: center;
+            "
+          >
+            <label
+              class="rvtt-sheet-label rvtt-sheet-label--accent"
+              label="SP"
+            ></label>
+            <div
+              style="min-width: 30px; min-height: 30px; width: 30px; height: 30px"
+            >
+              <img
+                src="https://assets.realmvtt.com/icons/fantasy/silver-pieces.webp"
+                alt="Silver Pieces"
+                width="30px"
+                height="30px"
+              />
+            </div>
+            <numberfield
+              placeholder="0"
+              field="sp"
+              width="80px"
+              onchange="updateCoinage()"
+            ></numberfield>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              gap: 4px;
+              align-items: center;
+            "
+          >
+            <label
+              class="rvtt-sheet-label rvtt-sheet-label--accent"
+              label="GP"
+            ></label>
+            <div
+              style="min-width: 30px; min-height: 30px; width: 30px; height: 30px"
+            >
+              <img
+                src="https://assets.realmvtt.com/icons/fantasy/gold-pieces.webp"
+                alt="Gold Pieces"
+                width="30px"
+                height="30px"
+              />
+            </div>
+            <numberfield
+              placeholder="0"
+              field="gp"
+              width="80px"
+              onchange="updateCoinage()"
+            ></numberfield>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              gap: 4px;
+              align-items: center;
+            "
+          >
+            <label
+              class="rvtt-sheet-label rvtt-sheet-label--accent"
+              label="PP"
+            ></label>
+            <div
+              style="min-width: 30px; min-height: 30px; width: 30px; height: 30px"
+            >
+              <img
+                src="https://assets.realmvtt.com/icons/fantasy/platinum-pieces.webp"
+                alt="Platinum Pieces"
+                width="30px"
+                height="30px"
+              />
+            </div>
+            <numberfield
+              placeholder="0"
+              field="pp"
+              width="80px"
+              onchange="updateCoinage()"
+            ></numberfield>
+          </div>
         </div>
-        <numberfield
-          placeholder="0"
-          field="cp"
-          width="80px"
-          onchange="updateCoinage()"
-        ></numberfield>
-      </div>
-      <div
-        style="
-          display: flex;
-          flex-direction: row;
-          gap: 4px;
-          align-items: center;
-        "
-      >
-        <label
-          class="rvtt-sheet-label rvtt-sheet-label--accent"
-          label="SP"
-        ></label>
+      </box>
+      <!-- Starfinder Second Edition credits and UPB: hidden here, shown by
+           variants/sf2e. UPB is a crafting material, not spent as money. -->
+      <box field="creditsBox" hidden="true">
         <div
-          style="min-width: 30px; min-height: 30px; width: 30px; height: 30px"
+          style="
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+          "
         >
-          <img
-            src="https://assets.realmvtt.com/icons/fantasy/silver-pieces.webp"
-            alt="Silver Pieces"
-            width="30px"
-            height="30px"
-          />
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              gap: 4px;
+              align-items: center;
+            "
+          >
+            <label
+              class="rvtt-sheet-label rvtt-sheet-label--accent"
+              label="Credits"
+            ></label>
+            <numberfield
+              placeholder="0"
+              field="credits"
+              width="100px"
+              onchange="updateCoinage()"
+            ></numberfield>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              gap: 4px;
+              align-items: center;
+            "
+          >
+            <label
+              class="rvtt-sheet-label rvtt-sheet-label--accent"
+              label="UPB"
+            ></label>
+            <numberfield
+              placeholder="0"
+              field="upb"
+              width="100px"
+              onchange="updateCoinage()"
+            ></numberfield>
+          </div>
         </div>
-        <numberfield
-          placeholder="0"
-          field="sp"
-          width="80px"
-          onchange="updateCoinage()"
-        ></numberfield>
-      </div>
-      <div
-        style="
-          display: flex;
-          flex-direction: row;
-          gap: 4px;
-          align-items: center;
-        "
-      >
-        <label
-          class="rvtt-sheet-label rvtt-sheet-label--accent"
-          label="GP"
-        ></label>
-        <div
-          style="min-width: 30px; min-height: 30px; width: 30px; height: 30px"
-        >
-          <img
-            src="https://assets.realmvtt.com/icons/fantasy/gold-pieces.webp"
-            alt="Gold Pieces"
-            width="30px"
-            height="30px"
-          />
-        </div>
-        <numberfield
-          placeholder="0"
-          field="gp"
-          width="80px"
-          onchange="updateCoinage()"
-        ></numberfield>
-      </div>
-      <div
-        style="
-          display: flex;
-          flex-direction: row;
-          gap: 4px;
-          align-items: center;
-        "
-      >
-        <label
-          class="rvtt-sheet-label rvtt-sheet-label--accent"
-          label="PP"
-        ></label>
-        <div
-          style="min-width: 30px; min-height: 30px; width: 30px; height: 30px"
-        >
-          <img
-            src="https://assets.realmvtt.com/icons/fantasy/platinum-pieces.webp"
-            alt="Platinum Pieces"
-            width="30px"
-            height="30px"
-          />
-        </div>
-        <numberfield
-          placeholder="0"
-          field="pp"
-          width="80px"
-          onchange="updateCoinage()"
-        ></numberfield>
-      </div>
+      </box>
       <div
         style="
           display: flex;

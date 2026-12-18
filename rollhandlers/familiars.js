@@ -260,6 +260,7 @@ function getFamiliarSyncValues(familiar, master) {
   const defaultSkills = [
     "Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy", "Intimidation", "Medicine",
     "Nature", "Occultism", "Performance", "Religion", "Society", "Stealth", "Survival", "Thievery",
+    ...(typeof isStarfinder === "function" && isStarfinder() ? ["Computers", "Piloting"] : []),
   ];
   const isSpecial = (name) => ["acrobatics", "stealth"].includes(String(name || "").toLowerCase());
   const withMod = (name, mod) => `${name} ${mod >= 0 ? `+${mod}` : mod}`;

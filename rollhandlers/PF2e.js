@@ -811,6 +811,307 @@ const traitDescriptions = {
     "These undead are mindless rotting corpses that hunger for living flesh.",
 };
 
+// Starfinder Second Edition traits, and Starfinder wording for traits both
+// games share (Deadly scales with grade, Twin, Hefty, Aeon, Ratfolk/Ysoki).
+// Used only in the Starfinder build (isStarfinder()); Pathfinder builds see
+// traitDescriptions alone.
+const starfinderTraitDescriptions = {
+  // No reference description exists for these three
+  Elindrian:
+    "A creature with this trait is a member of the elindrian family.",
+  Midwife:
+    "A creature with this trait is a member of the midwife family.",
+  Traversal:
+    "An ability with this trait moves a creature from where it is to somewhere else.",
+  Adaptive:
+    "This armor can temporarily grow new locomotion limbs under your control, such as wings or fins. As a 3-action activity with the manipulate trait, you can gain your choice of a climb or swim Speed of 15 feet for 1 minute. If the armor has the resilient trait, you can instead gain a burrow or fly Speed of 15 feet.",
+  Aeon:
+    "These monitors are the self-styled defenders of reality. Traditional aeons have dualistic natures and forms, hold a dichotomy of interests, and communicate via a strange telepathic hodgepodge of sensory sending called envisioning. Axiomites and their creations are aeons, but don't share all the characteristics of traditional aeons. You can fit one aeon stone or spell gem into this weapon with a single Interact action. While you possess the weapon with an aeon stone in its indentation, you gain all the benefits of the aeon stone as if it were orbiting your head. While the weapon has a spell gem attached, you gain a number of bonus battery charges equal to the spell gem's item level × 5. These charges regenerate during your daily preparations. In addition, you can use the spell gem while wielding the weapon, though using the gem in this manner still destroys it. You can fit one aeon stone or spell gem into this armor with a single Interact action. While you wear armor with an aeon stone in its indentation, you gain all the benefits of the aeon stone as if it were orbiting your head and you gain its resonant power. While you wear armor with a spell gem attached, you can use the spell gem without a free hand, though using the gem in this manner still destroys it.",
+  Ancestry:
+    "You can select a standardized ancestry feat in place of an ancestry feat whenever you gain an ancestry feat if you meet its prerequisites and if it's listed among the standardized ancestry feat options for your ancestry. These feats have the uncommon trait as a reminder that they are only available if an ancestry's entry specifically lists the standardized ancestry feat as one that is available for that ancestry. The ancestry trait represents whatever ancestry your character is.",
+  Anchoring:
+    "You can use abilities with the anchoring trait only while your quantum field is activated. If you use the ability on your turn, in addition to their stated effects, they automatically Sustain your quantum field.",
+  Arc:
+    "The attack arcs to the closest enemy creature within 10 feet of the initial target. If the secondary target's AC is lower than your attack roll result, you deal electricity damage to that creature equal to 1 per weapon damage die.",
+  Archaic:
+    "This weapon is crafted using traditional methods and materials but is not suitable for striking modern armor. All weapons from the Pathfinder Roleplaying Game have the archaic trait. Weapon runes function normally with archaic weapons.",
+  Area:
+    "Weapons with this trait can only fire using the Area Fire action.",
+  Astrazoan:
+    "A creature with this trait is a member of the astrazoan ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Atraxid:
+    "A creature with this trait is a member of the atraxid ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Attuned:
+    "You can't use abilities with the attuned trait while you're unattuned. Many attuned abilities require you to be specifically graviton-attuned or photon-attuned, while others can grant additional benefits based on your current stellar attunement.",
+  Automatic:
+    "In addition to a normal Strike, you can fire this weapon using the Auto-Fire action.",
+  Bantrid:
+    "A creature with this trait is a member of the bantrid ancestry. These small, anosmatic aberrations have a column-like body mounted on an organic rolling foot-orb and have trouble remaining stationary. An ability with this trait can be used or selected only by bantrids.",
+  Barathu:
+    "A creature with this trait is a member of the barathu family.",
+  Battlement:
+    "This shield includes a weapon that can't be removed. The weapon's damage is listed alongside the trait, such as \"battlement d6 S,\" with any traits in parentheses. Unless otherwise noted in the shield's description, such a weapon is a martial weapon in the shield weapon group and requires the hand holding the shield to attack with it. You can fight normally with the included weapon if the shield is broken, but if the shield is destroyed, so is the weapon. The included weapon can be improved like other weapon and have weapon upgrades installed but starts with 0 upgrade slots.",
+  Binnaquid:
+    "A creature with this trait is a member of the binnaquid ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Biotech:
+    "Biotech augmentations include modifications to your DNA combined with implants of biological origin that integrate into your physiology. Biotech augmentations aren't magical, though many originate from (or imitate) creatures that are magical in nature.",
+  Blocking:
+    "This shield can block more than just physical damage. You can use the Shield Block reaction to block damage of the listed type or effects with the listed trait in addition to physical damage from attacks.",
+  Boost:
+    "You can boost this weapon with an Interact action to add an additional damage die of the listed size to the next damaging attack you make with the weapon until the end of your next turn. The damage from this trait increases to 2 dice for advanced-grade and superior-grade weapons, 3 dice for elite-grade and ultimate-grade weapons, and 4 dice for paragon-grade weapons. On a critical hit, roll these after doubling the weapon's damage. Multiple boosts have no effect.",
+  Borai:
+    "A creature with this trait is a member of the borai family.",
+  Breakdown:
+    "This weapon can be taken apart into multiple small pieces. While broken down, the weapon is treated as small object with light bulk. Breaking down or reassembling a breakdown weapon is a 3-action activity, which has the manipulate trait and requires two hands.",
+  Brenneri:
+    "A creature with this trait is a member of the brenneri ancestry. They are friendly otter-like humanoids who can swim and hold their breath for long periods. An ability with this trait can be used or selected only by brenneris",
+  Caster:
+    "This weapon can be modified by Casting a Spell (including a cantrip) with 2 or more actions. If you do, resolve the spell normally. Once the spell is cast, if it had the acid, cold, fire, electricity, sonic, spirit, vitality, or void trait, the weapon deals damage of that type instead of its usual damage until the end of your next turn. If the weapon has the aeon trait and a spell gem installed, this lasts 1 minute. If the spell deals more than one type of damage, choose one when you fire the weapon.",
+  Charm:
+    "A charm is Installed into a specific type of item, usually a weapon, armor, or shield, but does not occupy an upgrade slot. You can only Install one charm into an item at a time. You must be wielding or wearing an item to activate a charm attached to it.",
+  Compact:
+    "You can Raise a Shield with your compact shield as long as you have that hand free or are holding a light object that's not a weapon in that hand.",
+  Contemplative:
+    "A creature with this trait is a member of the contemplative ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Copaxi:
+    "A creature with this trait is a member of the copaxi ancestry. They are a colony of genetically identical polyps with a humanoid form and coral-like exoskeleton who can manipulate gravity. An ability with this trait can be used or selected only by copaxis.",
+  Corpsefolk:
+    "A creature with this trait is a member of the corpsefolk family.",
+  Coshyco:
+    "A creature with this trait is a member of the coshyco family.",
+  Cosmic:
+    "Creatures with this trait can survive in the harsh vacuum of space and the vast distances between planets and stars. They don't breathe while in space or in a vacuum. Creatures with this trait can use their fly Speed to Fly normally in a vacuum or zero gravity environment. Unless the creature possesses a bespoke ability (such as No Breath), they remain susceptible to effects that require breathing while in normal atmosphere.",
+  Covert:
+    "This armor can be easily concealed when not in use. You can hide the armor on your person using Conceal an Object as if it were of light Bulk and can do so while still wearing it, though it provides no item bonus to your AC while hidden. The armor can be retrieved from its hiding place with an Interact action.",
+  Critical:
+    "This weapon uses the critical weapon specialization of the listed weapon type rather than its own.",
+  Cyborg:
+    "A creature with this trait has a body that is partly machine, built from cybernetic augmentations.",
+  Cycle:
+    "Actions with the cycle trait change your current stellar attunement to its opposite state. When you take such an action with this trait, you benefit from the additional effect of your current attunement if the action had the attuned trait, but once you complete the action, your attunement changes to its counterpart (so graviton-attuned if you were photon-attuned before taking the action, or vice versa).",
+  Deadly:
+    "On a critical hit, the weapon adds a weapon damage die of the listed size. Roll this after doubling the weapon's damage. This increases to two dice for elite and ultimate grade weapons and 3 dice for paragon grade weapons. For instance, an elite nano-edge rapier deals an additional 2d8 piercing damage on a critical hit. An ability that changes the size of the weapon's normal damage dice doesn't change the size of its deadly die.",
+  Deflecting:
+    "This shield is designed to block or divert certain types of attacks or weapons. Increase the shield's Hardness against the listed type of attack by 2.",
+  Delayed:
+    "When you Area Fire this weapon, you designate the area it will affect immediately but resolve all effects of the Area Fire at the beginning of your next turn, including the primary target soldier class feature and triggering reactions for using Area Fire. Other creatures that can detect you and can discern your weapon can anticipate the delayed effect.",
+  Directive:
+    "Actions with this trait are special orders that provide benefits for your allies if they follow them. Your allies must be able to sense you to benefit from your directives. This action has the auditory or visual trait depending on how you inspire your allies.",
+  Disharmony:
+    "Actions with the disharmony trait change your current stellar attunement to being unattuned. When you take such an action with this trait, you benefit from the additional effect of your current attunement if the action had the attuned trait, but once you complete the action, you become unattuned.",
+  Dragonkin:
+    "A creature with this trait is a member of the dragonkin ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Drift:
+    "Effects with this trait draw on the Drift, the plane used for faster-than-light travel.",
+  Elebrian:
+    "A creature with this trait is a member of the elebrian ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  EntuColony:
+    "A creature with this trait is a member of the entu colony ancestry. They are telepathic fungal colonies that feed on emotion and imbue intelligence into willing hosts. An ability with this trait can be used or selected only by entu colonies.",
+  Envoy:
+    "This indicates abilities from the envoy class.",
+  Expend:
+    "Weapons with this trait use more than one round of ammunition each time they're fired. An attack with the weapon expends the listed number of rounds from its magazine.",
+  Exposed:
+    "This armor doesn't come with environmental protections. All armor from Pathfinder has the exposed trait.",
+  Fonqugon:
+    "A creature with this trait is a member of the fonqugon ancestry. They are multi-brained oozes who value intelligence and environmental stewardship. An ability with this trait can be used or selected only by fonqugons.",
+  Formian:
+    "A creature with this trait is a member of the formian ancestry. They are ant-like creatures from hive mind colonies who experience a “Call” to set out as individual beings. An ability with this trait can be used or selected only by formians.",
+  Fortifying:
+    "This shield features defensive measures that can be used to protect from more than direct attacks. While raised, a fortifying shield provides a +1 circumstance bonus to saving throws against effects with the listed trait.",
+  GapTouched:
+    "A creature with this trait has been changed by the Gap.",
+  Gfolian:
+    "A creature with this trait is a member of the g'folian ancestry. They are fire-breathing intelligent beasts known for a deep appreciation of philosophy. An ability with this trait can be used or selected only by g'folians.",
+  Gnarefuroid:
+    "A creature with this trait is a member of the gnarefuroid ancestry. Gnarefuroids are aberrant collectors of trash who thrive clinging to the station's exterior. An ability with this trait can be used or selected only by gnarefuroids.",
+  Graveknight:
+    "A creature with this trait is a member of the graveknight family.",
+  Grenade:
+    "Weapons with this trait can be thrown as a single action using the Area Fire action as though it had the area (burst) trait.",
+  Hardor:
+    "A creature with this trait is a member of the hardor ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Hefty:
+    "This shield is so heavy that raising it takes more effort. Raising a Shield with the hefty trait is a 2-action activity unless your Strength modifier equals or exceeds the number with the trait. A hefty shield grants its wielder standard cover.",
+  Holy:
+    "Effects with the holy trait are tied to powerful magical forces of benevolence and virtue. They often have stronger effects on unholy creatures. Creatures with this trait are strongly devoted to holy causes and often have weakness to unholy. If a creature with weakness to holy uses a holy item or effect, it takes damage from its weakness.",
+  Ijtikri:
+    "A creature with this trait is a member of the ijtikri ancestry. They are air-breathing squid-like aberrations with an oblong hardened head and numerous tentacular arms. An ability with this trait can be used or selected only by ijtikris.",
+  Ikeshti:
+    "A creature with this trait is a member of the ikeshti ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Implacable:
+    "This armor has built-in inertial dampeners and other contingencies that make you less susceptible to flinching, restoring a modicum of agency while incapacitated. The first time you would forgo taking an action on your turn due to being stunned or paralyzed, you can instead Step or Take Cover.",
+  Installed:
+    "Some shields aren't held but are installed as armor or weapon upgrades. You can Raise a Shield installed as an armor upgrade as normal. Shields can be installed only into weapons with the parry trait. When you use a parry weapon with a shield upgrade to get a bonus to your AC, the shield upgrade emits an inertial dampening barrier and you automatically Raise a Shield. If you use the weapon for any other purpose, the shield is no longer raised, and you no longer receive a bonus to your AC. You can't Raise a Shield installed as an upgrade in any other way. An installed weapon must be combined with another piece of gear to be used. The trait lists what type of item the weapon must be installed into. You must be wielding or wearing the item the weapon is installed into in order to attack with it. Typically, an item can have only one installed weapon. An installed weapon can't have weapon upgrades installed into it. Installed weapons function as normal weapon upgrades, except that they can be improved to higher grades like a weapon using the weapon improvements table. They can't be improved past the grade of the installed weapon. Installed weapons always have the installed trait.",
+  Izalguun:
+    "A creature with this trait is a member of the izalguun ancestry. They are large, six-limbed isolationist humanoids capable of adopting a bipedal or quadrupedal stance. An ability with this trait can be used or selected only by izalguuns.",
+  Jinsul:
+    "A creature with this trait is a member of the jinsul family.",
+  Junk:
+    "Spells with the junk trait use scrap, trash, and other debris found in any environment. While casting a junk spell requires no locus, it assumes the spellcaster always has access to discarded scraps or naturally occurring detritus. If the caster has absolutely nothing on their person or in their environment, they might be unable to cast a junk spell.",
+  Kaiju:
+    "A creature with this trait is a member of the kaiju family.",
+  Kalo:
+    "A creature with this trait is a member of the kalo ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Kasatha:
+    "A creature with this trait is a member of the kasatha ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Khizar:
+    "A creature with this trait is a member of the khizar ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Kucharn:
+    "A creature with this trait is a member of the kucharn family.",
+  Lashunta:
+    "A creature with this trait is a member of the lashunta ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  LFAN:
+    "Feats with the LFAN trait represent optional functional improvements to a raxilite's LFAN.",
+  LivingHologram:
+    "A creature with this trait is a member of the living hologram ancestry. Living holograms are rogue AIs who inhabit hardlight bodies. An ability with this trait can be used or selected only by living holograms.",
+  Madrosarai:
+    "A creature with this trait is a member of the madrosarai ancestry. They are humanoids known for calm temperaments, vibrant coloration, and a strong connection with magic. An ability with this trait can be used or selected only by madrosarais.",
+  Mag:
+    "The weapon's magazine holds the listed number of rounds. When the magazine is empty, you must reload the weapon before you can fire it again.",
+  Magitech:
+    "Magitech augmentations are a combination of cybernetic and magical components, containing elements such as mystically charged crystals, starmetal alloys, and rune-engraved microchips. Magitech augmentations are magical, but they can't be dispelled unless the effect or attack specifies that it affects augmentations.",
+  Manifestation:
+    "Feats with this trait enhance or alter your solar manifestations (flare, nimbus, and weapon), or allow you to create a new type of solar manifestation.",
+  Maraquoi:
+    "A creature with this trait is a member of the maraquoi ancestry. They are tailed simian humanoids with seven reproductive sexes who cherish family, deeply mourn the dead, and detect sound through their skin. An ability with this trait can be used or selected only by maraquois.",
+  Mecenaic:
+    "A creature with this trait is a member of the mecenaic ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Mechanic:
+    "This indicates abilities from the mechanic class.",
+  Minibot:
+    "A minibot is a small robot built to assist a creature.",
+  Mobilizing:
+    "This armor discharges a burst of compressed air or fuel to tactically reposition at the start of combat. Whenever you roll for initiative, you can Fly up to 15 feet as a free action.",
+  Moyishuu:
+    "A creature with this trait is a member of the moyishuu ancestry. They are insightful fey with colorful skin and crystalline hair who can sense, emulate, and harness emotions. An ability with this trait can be used or selected only by moyishuus.",
+  Mystic:
+    "This indicates abilities from the mystic class.",
+  Nanite:
+    "Creatures and effects with this trait are made of or use nanites, microscopic robots that work together.",
+  Necrograft:
+    "Necrografts are augmentations made from undead tissue.",
+  Novian:
+    "A creature with this trait is a member of the novian ancestry. They are tiny floating suns born from the death of a star who emit powerful gravitational fields. An ability with this trait can be used or selected only by novians.",
+  Nuar:
+    "A creature with this trait is a member of the nuar ancestry. Nuars are bovine humanoids with mysterious origins. An ability with this trait can be used or selected only by nuars.",
+  Obstructive:
+    "This armor has large shoulder pads, a powerful kinetic field, or is otherwise enormously sturdy and bulky. You provide standard cover, rather than lesser cover.",
+  Operative:
+    "This indicates abilities from the operative class.",
+  Ord:
+    "A creature with this trait is a member of the ord ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Orocoran:
+    "A creature with this trait is a member of the orocoran ancestry. They are spindly aberrations mutated by the eldritch fluids of Aucturn who yearn for a new identity. An ability with this trait can be used or selected only by orocorans.",
+  Osharu:
+    "A creature with this trait is a member of the osharu ancestry. They are sluglike humanoids that can swim and excrete sticky slime. They spend their lives amassing knowledge. An ability with this trait can be used or selected only by osharus.",
+  Pahtra:
+    "A creature with this trait is a member of the pahtra ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Phasorq:
+    "A creature with this trait is a member of the phasorq ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Powered:
+    "This melee weapon uses a battery. You can activate or deactivate a powered weapon with an Interact action or as part of drawing or stowing it. This weapon comes with a commercial battery installed and uses 1 charge per day (rather than 1 charge per attack). If you try to attack with a powered weapon that's out of charges or is deactivated, it functions as an improvised weapon.",
+  Prismeni:
+    "A creature with this trait is a member of the prismeni ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Professional:
+    "A weapon with this trait can be used as a tool for the listed skill. Add the weapon's item bonus to attack rolls as an item bonus to skill checks using the listed skill. For purposes of proficiency, you can choose to treat this martial weapon as a simple weapon or this advanced weapon as a martial weapon, up to your proficiency with the listed skill.",
+  RangedInjection:
+    "The projectiles in this weapon can be filled with a liquid, usually an injury poison, serum, or spell amp. The damage listed for the weapon is the default substance used for the weapon. Filling a single piece of ammunition with a new substance requires 6 Interact actions and uses two hands. Immediately after a successful attack with the weapon, the target is injected with the loaded contents.",
+  RangedShove:
+    "This weapon can be used to Shove with the Athletics skill at a distance up to the weapon's first range increment. The skill check takes a -2 circumstance penalty. You can add the weapon's item bonus to attack rolls as a bonus to the check.",
+  Ratfolk:
+    "A creature with this trait is a member of the ysoki ancestry. Ysoki are also known as ratfolk and are known for their ingenuity and comradery. An ability with this trait can be used or selected only by ratfolk or ysoki.",
+  Raxilite:
+    "A creature with this trait is a member of the raxilite ancestry. They are tiny, gentle, sapient plants who use biotechnological grafts called LFAN. An ability with this trait can be used or selected only by raxilites.",
+  Retractable:
+    "This shield can collapse into a smaller form attached to an armguard, gauntlet, glove, or jewelry for ease of travel and to free up hands. You can use an Interact action to deploy or retract the shield. You can't Raise a Shield if the shield is retracted. While the shield is deployed, it has the compact trait.",
+  Robot:
+    "Robots are constructs built and programmed with technology rather than created with magic.",
+  Ryphorian:
+    "A creature with this trait is a member of the ryphorian ancestry. They are trimorphic elf-like humanoids with exceptional hearing whose appearance changes with the seasons. An ability with this trait can be used or selected only by ryphorians.",
+  Safeguard:
+    "This armor is designed to keep its wearer alive for much longer in a dangerous environment. The armor's environmental protections last for a number of days equal to four times the armor's item level (minimum 4 days).",
+  Sarcesian:
+    "A creature with this trait is a member of the sarcesian ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Serum:
+    "These are pharmaceutical serums; they are technological, or perhaps hybrid in some cases, but can be crafted using a laboratory and don't incorporate significant magic. You can activate a serum with an Interact action as you drink it or feed it to another creature. You can feed a serum only to a creature that is within reach and willing or otherwise so helpless that it can't resist. You usually need only one appendage to activate a serum.",
+  ShieldBrace:
+    "This armor contains a slot for a shield to be integrated into one arm. It takes 10 minutes of work to install or remove a shield from this slot. The shield must have the compact or retractable trait and gains the installed trait as long as it's installed in your armor. A shield fitted this way doesn't take up your hand, so you can Raise a Shield with it if the hand is free or if it's holding a light object. Unlike a compact shield, you can still Raise a Shield fitted this way even if the hand is wielding a light weapon.",
+  Shirren:
+    "A creature with this trait is a member of the shirren ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Shobhad:
+    "A creature with this trait is a member of the shobhad ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Skittermander:
+    "A creature with this trait is a member of the skittermander ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Solarian:
+    "This indicates abilities from the solarian class.",
+  Soldier:
+    "This indicates abilities from the soldier class.",
+  Spectra:
+    "A creature with this trait is a member of the spectra family.",
+  Spellmail:
+    "This armor is laced with magnetic flecks of mystical metal that enhance defensive magic. When you Cast a Spell that deals damage, you gain resistance to that damage type equal to 1 + the value of the armor's resilient trait until the start of your next turn. Armor with the spellmail trait automatically have the magical trait.",
+  SpellServer:
+    "Spell servers contain a number of permanently installed spell chips listed in their description that can contain cantrips and can't be overclocked. During daily preparations, you can prepare a spell server to add charges to it for free equal to your highest level spell slot. In order to Cast a Spell from a spell server, you must also expend either a spell slot of at least the spell's rank or a number of charges from the spell server equal to the spell's rank. You don't need to expend spell slots or charges to cast a cantrip this way.",
+  SRO:
+    "A creature with this trait is a member of the SRO ancestry. Sentient Robotic Organisms are machines with souls and free wills. An ability with this trait can be used or selected only by SROs.",
+  Standardized:
+    "This armor is designed to be put on quickly and by anyone. Donning this armor is a 3-action activity with the manipulate trait.",
+  Starship:
+    "Starships are massive space-worthy objects capable of transporting creatures and cargo across great distances. Creatures with the starship trait are massive creatures that have adapted to survive in space. Hazards with this trait are triggered during starship encounters. Actions, spells, or other abilities with the starship trait are intended to be used in tactical starship combat against threats on the sensor map. Creatures and objects with the starship trait can generally only be damaged or otherwise affected by actions, creatures, and items with the starship trait.",
+  Suppressed:
+    "Creatures a soldier suppresses might receive additional conditions and other negative effects using feats with the suppressed trait; a soldier can only apply one such feat each time they use an action that confers the suppressed trait",
+  Talphi:
+    "A creature with this trait is a member of the talphi ancestry. They are small, mole-like humanoids known for their exceptional digging skills and use of glowing paints and dyes. An ability with this trait can be used or selected only by talphis.",
+  Technomancer:
+    "This indicates abilities from the technomancer class.",
+  Thought:
+    "Weapons with this trait are living creatures that can be communicated with using telepathy. When you wield this weapon and are capable of communicating with it, you can ignore any of the other traits the weapon normally has; this only applies to the other traits listed in the weapon entry, not traits the weapon or actions receive from the use of other abilities or effects. If you can communicate with this weapon, your proficiency with this weapon is equal to your proficiency with simple weapons.",
+  Tracking:
+    "This weapon has been developed with several integrated targeting, stabilizing, and homing systems. Attack rolls with this weapon gain an item bonus equal to the listed value. Area attacks with this weapon gain an item bonus equal to the listed value to the class DCs of saves.",
+  Trox:
+    "A creature with this trait is a member of the trox ancestry. They are large and sturdy arthropodal humanoids with multiple vestigial arms and a fearsome appearance that contrasts their peaceful spirituality. An ability with this trait can be used or selected only by troxes.",
+  Twin:
+    "These weapons are used as a pair. When you attack with a twin weapon, you add a circumstance bonus to the damage roll equal to the weapon's number of damage dice if you have previously attacked with a different weapon of the same type this turn. The weapons must be of the same type to benefit from this trait, but they don't need to be the same grade.",
+  Unwieldy:
+    "Weapons with this trait are large and awkward, can't be fired without cooling down first, or are otherwise difficult to use with repeated attacks. You can't use an unwieldy weapon more than once per round and can't use it to Strike as part of a reaction, such as Reactive Strike.",
+  Urog:
+    "A creature with this trait is a member of the urog ancestry. They are exacting, semiconductive, silicon-based telepathic beasts who seek perfection through learning and understanding. An ability with this trait can be used or selected only by urogs.",
+  Verthani:
+    "A creature with this trait is a member of the verthani ancestry. Verthanis are humanoids with a long history of using technology, especially cybernetic augmentations. An ability with this trait can be used or selected only by verthanis.",
+  Vesk:
+    "A creature with this trait is a member of the vesk ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Virtual:
+    "Items with the virtual trait are programs that must be installed on other computers, such as comm units. They require the Programmer feat to craft.",
+  Vlaka:
+    "A creature with this trait is a member of the vlaka ancestry. An ability with this trait can be used or selected only by members of that ancestry.",
+  Vulkarisu:
+    "Vulkarisu are intelligent, bipedal humanoids that look like a mix between a fox and a squirrel.",
+  Weaponized:
+    "This armor contains a slot for a weapon to be integrated into one arm. It takes 10 minutes of work to install or remove a weapon from this slot. The weapon must be of light Bulk or less, can't have weapon upgrades, and must be of a level no higher than the armor. The weapon stored in this slot gains the free-hand trait.",
+  Witchwarper:
+    "This indicates abilities from the witchwarper class.",
+  Worlanisi:
+    "A creature with this trait is a member of the worlanisi ancestry. They are small, incredibly lucky, four-armed telepaths with bright blue skin. An ability with this trait can be used or selected only by worlanisis.",
+  XenometricAndroid:
+    "A creature with this trait is a xenometric android.",
+  Ysoki:
+    "A creature with this trait is a member of the ysoki ancestry. Ysoki are also known as ratfolk and are known for their ingenuity and comradery. An ability with this trait can be used or selected only by ratfolk or ysoki.",
+  Zone:
+    "These actions apply an additional effect to your quantum field. You may apply the effects of a zone only to a quantum field that doesn't have a zone effect.",
+};
+
+function isStarfinderBuild() {
+  return typeof isStarfinder === "function" && isStarfinder();
+}
+
+// The trait descriptions for this build.
+function getActiveTraitDescriptions() {
+  return isStarfinderBuild()
+    ? { ...traitDescriptions, ...starfinderTraitDescriptions }
+    : traitDescriptions;
+}
+
 function getIsTraitRarity(trait) {
   return (
     trait.toLowerCase().trim().startsWith("uncommon") ||
@@ -829,9 +1130,11 @@ function getTraitToolTip(value) {
   // If no value is provided, return empty string
   if (!value) return "";
 
+  const descriptions = getActiveTraitDescriptions();
+
   // Format all trait names in the traitDescriptions object
   const formattedTraitDescriptions = {};
-  for (const [key, value] of Object.entries(traitDescriptions)) {
+  for (const [key, value] of Object.entries(descriptions)) {
     formattedTraitDescriptions[formatTraitName(key)] = value;
   }
 
@@ -848,19 +1151,26 @@ function getTraitToolTip(value) {
     const normalizedValue = normalizeTraitName(value);
 
     // Convert keys to an array and find a match
-    const keys = Object.keys(traitDescriptions);
-    return keys.find((key) => normalizedValue.startsWith(key));
+    const keys = Object.keys(descriptions);
+    if (!isStarfinderBuild()) {
+      return keys.find((key) => normalizedValue.startsWith(key));
+    }
+    // Starfinder adds short keys that prefix longer ones (Arc, Archaic), so
+    // the longest match wins ("Area Burst 10" is Area, "Tracking 2" Tracking).
+    return keys
+      .filter((key) => normalizedValue.startsWith(key))
+      .sort((a, b) => b.length - a.length)[0];
   }
 
   // First, check if the exact value exists in the original trait descriptions
-  if (traitDescriptions[value]) {
-    return traitDescriptions[value];
+  if (descriptions[value]) {
+    return descriptions[value];
   }
 
   // Try to find a trait that the value starts with (for cases like "Deadly d8" or "Two Hand d10")
   const matchingTrait = findTraitStartingWith(value);
   if (matchingTrait) {
-    return traitDescriptions[matchingTrait];
+    return descriptions[matchingTrait];
   }
 
   // If no match is found in the original descriptions, check the formatted descriptions
@@ -875,19 +1185,22 @@ function getTraitToolTip(value) {
 // Function to get all traits as options for dropdown
 function getTraitOptions() {
   // Get all trait keys from traitDescriptions
-  const traitKeys = Object.keys(traitDescriptions);
+  const starfinder = isStarfinderBuild();
+  const traitKeys = Object.keys(getActiveTraitDescriptions());
 
   // Format options similar to getLocations function
   return [
     ...traitKeys.map((trait) => ({
       value: trait,
-      label: formatTraitName(trait),
+      // Acronyms (SRO, LFAN) keep their letters together in Starfinder.
+      label: starfinder && /^[A-Z]+$/.test(trait) ? trait : formatTraitName(trait),
     })),
   ];
 }
 
 // Function to get all languages as options for dropdown
 function getLanguageOptions() {
+  if (isStarfinderBuild()) return getStarfinderLanguageOptions();
   return [
     // Common Languages
     { value: "Taldane", label: "Taldane (Common)" },
@@ -1011,6 +1324,105 @@ function getLanguageOptions() {
 
     // Secret Languages
     { value: "Wildsong", label: "Wildsong (Secret)" },
+  ];
+}
+
+// Starfinder Second Edition languages (Pact Common is the common tongue).
+function getStarfinderLanguageOptions() {
+  return [
+    // Common Languages
+    { value: "Pact Common", label: "Pact Common (Common)" },
+    { value: "Common", label: "Common (Common)" },
+    { value: "Akitonian", label: "Akitonian (Common)" },
+    { value: "Brethedan", label: "Brethedan (Common)" },
+    { value: "Castrovelian", label: "Castrovelian (Common)" },
+    { value: "Diasporan", label: "Diasporan (Common)" },
+    { value: "Draconic", label: "Draconic (Common)" },
+    { value: "Eoxian", label: "Eoxian (Common)" },
+    { value: "Kasatha", label: "Kasatha (Common)" },
+    { value: "Pahtra", label: "Pahtra (Common)" },
+    { value: "Trinary", label: "Trinary (Common)" },
+    { value: "Vercite", label: "Vercite (Common)" },
+    { value: "Vesk", label: "Vesk (Common)" },
+
+    // Uncommon Languages
+    { value: "Aballonian", label: "Aballonian (Uncommon)" },
+    { value: "Acsie", label: "Acsie (Uncommon)" },
+    { value: "Aklo", label: "Aklo (Uncommon)" },
+    { value: "Alghollthu", label: "Alghollthu (Uncommon)" },
+    { value: "Arboreal", label: "Arboreal (Uncommon)" },
+    { value: "Atraxid", label: "Atraxid (Uncommon)" },
+    { value: "Azlanti", label: "Azlanti (Uncommon)" },
+    { value: "Bantridi", label: "Bantridi (Uncommon)" },
+    { value: "Binnaquid", label: "Binnaquid (Uncommon)" },
+    { value: "Brenneri", label: "Brenneri (Uncommon)" },
+    { value: "Chthonian", label: "Chthonian (Uncommon)" },
+    { value: "Copaxi", label: "Copaxi (Uncommon)" },
+    { value: "Coshyco", label: "Coshyco (Uncommon)" },
+    { value: "Daemonic", label: "Daemonic (Uncommon)" },
+    { value: "Diabolic", label: "Diabolic (Uncommon)" },
+    { value: "Dorjosh", label: "Dorjosh (Uncommon)" },
+    { value: "Dwarven", label: "Dwarven (Uncommon)" },
+    { value: "Elven", label: "Elven (Uncommon)" },
+    { value: "Embri", label: "Embri (Uncommon)" },
+    { value: "Empyrean", label: "Empyrean (Uncommon)" },
+    { value: "Entu", label: "Entu (Uncommon)" },
+    { value: "Fey", label: "Fey (Uncommon)" },
+    { value: "First One", label: "First One (Uncommon)" },
+    { value: "Formian", label: "Formian (Uncommon)" },
+    { value: "Garaggakal", label: "Garaggakal (Uncommon)" },
+    { value: "G'folian", label: "G'folian (Uncommon)" },
+    { value: "Gnarefuroid", label: "Gnarefuroid (Uncommon)" },
+    { value: "Gnomish", label: "Gnomish (Uncommon)" },
+    { value: "Goblin", label: "Goblin (Uncommon)" },
+    { value: "Halfling", label: "Halfling (Uncommon)" },
+    { value: "Izalguun", label: "Izalguun (Uncommon)" },
+    { value: "Jinsul", label: "Jinsul (Uncommon)" },
+    { value: "Jotun", label: "Jotun (Uncommon)" },
+    { value: "Kalo", label: "Kalo (Uncommon)" },
+    { value: "Khizar", label: "Khizar (Uncommon)" },
+    { value: "Kothama", label: "Kothama (Uncommon)" },
+    { value: "Krethiskarian", label: "Krethiskarian (Uncommon)" },
+    { value: "Kucharn", label: "Kucharn (Uncommon)" },
+    { value: "Kuxoran", label: "Kuxoran (Uncommon)" },
+    { value: "Lashunta", label: "Lashunta (Uncommon)" },
+    { value: "Lazelan", label: "Lazelan (Uncommon)" },
+    { value: "Madrosarai", label: "Madrosarai (Uncommon)" },
+    { value: "Maraquoi", label: "Maraquoi (Uncommon)" },
+    { value: "Maratan", label: "Maratan (Uncommon)" },
+    { value: "Morandomandranan", label: "Morandomandranan (Uncommon)" },
+    { value: "Muan", label: "Muan (Uncommon)" },
+    { value: "Nchaki", label: "Nchaki (Uncommon)" },
+    { value: "Necril", label: "Necril (Uncommon)" },
+    { value: "Orbian", label: "Orbian (Uncommon)" },
+    { value: "Orcish", label: "Orcish (Uncommon)" },
+    { value: "Osharu", label: "Osharu (Uncommon)" },
+    { value: "Petran", label: "Petran (Uncommon)" },
+    { value: "Prelurian", label: "Prelurian (Uncommon)" },
+    { value: "Primacy", label: "Primacy (Uncommon)" },
+    { value: "Pyric", label: "Pyric (Uncommon)" },
+    { value: "Raxi", label: "Raxi (Uncommon)" },
+    { value: "Requian", label: "Requian (Uncommon)" },
+    { value: "Rodnarthian", label: "Rodnarthian (Uncommon)" },
+    { value: "Sarcesian", label: "Sarcesian (Uncommon)" },
+    { value: "Sarcesian (signed)", label: "Sarcesian (signed) (Uncommon)" },
+    { value: "Shadowtongue", label: "Shadowtongue (Uncommon)" },
+    { value: "Shirren", label: "Shirren (Uncommon)" },
+    { value: "Shobhad", label: "Shobhad (Uncommon)" },
+    { value: "Starsong", label: "Starsong (Uncommon)" },
+    { value: "Sussuran", label: "Sussuran (Uncommon)" },
+    { value: "Szandite", label: "Szandite (Uncommon)" },
+    { value: "Talican", label: "Talican (Uncommon)" },
+    { value: "Talphirian", label: "Talphirian (Uncommon)" },
+    { value: "Thalassic", label: "Thalassic (Uncommon)" },
+    { value: "Triaxian", label: "Triaxian (Uncommon)" },
+    { value: "Urog", label: "Urog (Uncommon)" },
+    { value: "Utopian", label: "Utopian (Uncommon)" },
+    { value: "Vlaka", label: "Vlaka (Uncommon)" },
+    { value: "Vulkari", label: "Vulkari (Uncommon)" },
+    { value: "Worlanisi", label: "Worlanisi (Uncommon)" },
+    { value: "Xofirthian", label: "Xofirthian (Uncommon)" },
+    { value: "Ysoki", label: "Ysoki (Uncommon)" },
   ];
 }
 
