@@ -1284,4 +1284,49 @@ section("A remastered oracle's mystery adds its spells to the repertoire");
   assert("the legacy oracle: only its cantrip", [oracle(5, "flames", false).repertoire.repCantrips, extras(oracle(5, "flames", false))], [6, {}]);
 }
 
+section("Starfinder casters (Archives of Nethys Spells per Day tables)");
+{
+  // Mystic and witchwarper: 3 slots of a new rank, then 4; technomancer: 2,
+  // then 3. A new rank r at level 2r - 1; one 10th-rank slot at 19th.
+  const aon = (first, rest) => (rank, level) =>
+    rank === 10 ? (level >= 19 ? 1 : 0) : level < 2 * rank - 1 ? 0 : level === 2 * rank - 1 ? first : rest;
+  const sf = (name, data = {}) => ({
+    ...classRecord(name, true, { publication: { remaster: true, title: "Starfinder Player Core" } }),
+  });
+  for (const [name, table] of [["Mystic", aon(3, 4)], ["Witchwarper", aon(3, 4)], ["Technomancer", aon(2, 3)]]) {
+    const mismatches = [];
+    for (const level of LEVELS) {
+      const spec = ctx.getWantedSpellcastingEntries(character(sf(name), level), level)[0];
+      for (let rank = 1; rank <= 10; rank++) {
+        if (spec.counts[`numSpells${rank}`] !== table(rank, level)) mismatches.push(`L${level} r${rank}`);
+      }
+    }
+    assert(`${name} slots match the table`, mismatches, []);
+  }
+  const mystic = (level, flags = {}) =>
+    ctx.getWantedSpellcastingEntries(character(sf("Mystic"), level, { flags }), level);
+  const m1 = mystic(1, { connection: "healing" })[0];
+  assert("mystic: spontaneous Wisdom", [m1.type, m1.attribute], ["spontaneous", "wis"]);
+  assert("mystic: 5 cantrips, 3 1st-rank spells known", [m1.repertoire.repCantrips, m1.repertoire.rep1], [5, 3]);
+  assert("mystic 3rd: 3 2nd-rank spells known", mystic(3)[0].repertoire.rep2, 3);
+  assert("mystic 19th: 2 10th-rank spells known", mystic(19)[0].repertoire.rep10, 2);
+  for (const [connection, tradition] of [["akashic", "Occult"], ["elemental", "Primal"], ["healing", "Divine"], ["rhythm", "Primal"], ["shadow", "Divine"]]) {
+    assert(`mystic ${connection}: ${tradition}`, mystic(1, { connection })[0].tradition, tradition);
+  }
+  assert("mystic without a connection: tradition unset", mystic(1)[0].tradition, null);
+  assert("mystic focus entry: Epiphany Spells", mystic(1, { connection: "shadow" }).find((e) => e.focus)?.name, "Epiphany Spells");
+
+  const warper = (key, paradox) =>
+    ctx.getWantedSpellcastingEntries(character(sf("Witchwarper"), 1, { keyAbility: key, flags: { paradox } }), 1);
+  for (const [paradox, tradition] of [["analyst", "Arcane"], ["anomaly", "Arcane"], ["gap-influenced", "Occult"], ["precog", "Occult"]]) {
+    assert(`witchwarper ${paradox}: ${tradition}`, warper("cha", paradox)[0].tradition, tradition);
+  }
+  assert("witchwarper casts with the chosen key attribute", [warper("cha", "precog")[0].attribute, warper("int", "precog")[0].attribute], ["cha", "int"]);
+  assert("witchwarper's warp spells use it too", warper("int", "analyst").find((e) => e.focus)?.attribute, "int");
+
+  const techno = ctx.getWantedSpellcastingEntries(character(sf("Technomancer"), 1), 1);
+  assert("technomancer: prepared arcane Intelligence, 5 cantrips", [techno[0].type, techno[0].tradition, techno[0].attribute, techno[0].counts.numCantrips], ["prepared", "Arcane", "int", 5]);
+  assert("technomancer focus entry: Magic Hacks", techno.find((e) => e.focus)?.name, "Magic Hacks");
+}
+
 process.exitCode = summary();

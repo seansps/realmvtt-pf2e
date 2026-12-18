@@ -52,6 +52,25 @@ Same as PF2e: `characters`, `npcs`, `actions`, `ancestry`, `backgrounds`, `class
 - Leave Starfinder magazine weapons as normal ranged weapons. Players set or select their ammo on the sheet, as for PF2e bows and firearms.
 - Ammo and magazines from the equipment packs convert like PF2e ammunition.
 
+## Spellcasting classes
+
+The sheet builds spell entries and slot counts from the class (`CLASS_SPELLCASTING` in `rollhandlers/spell-entries.js`), matched by class name. The class names must stay exactly **Mystic**, **Technomancer** and **Witchwarper**.
+
+- **Mystic:** spontaneous, Wisdom, 3/4 slots.
+- **Witchwarper:** spontaneous, key attribute (Charisma or Intelligence), 3/4 slots.
+- **Technomancer:** prepared arcane, Intelligence, 2/3 slots, a spell database.
+
+Traditions come from class choices. Give each choice feature `data.flag` set to Foundry's ChoiceSet flag:
+
+| Choice | `data.flag` | Option names (stored as slugs) |
+|---|---|---|
+| Connection | `connection` | Akashic, Elemental, Healing, Rhythm, Shadow |
+| Paradox | `paradox` | Analyst, Anomaly, Gap Influenced, Precog |
+| Programming Language | `programmingLanguage` | DPS++, FORTRUN, ServoShell, Viper |
+
+- Keep the option names as above. The sheet maps their slugs to traditions; a `Tradition` line in the description also works.
+- Focus entries are named Epiphany Spells (mystic), Magic Hacks (technomancer) and Warp Spells (witchwarper). Focus spells need the `focus` trait or category, as in PF2e.
+
 ## Spell gems
 
 - Consumables with category `spell-gem` (`data.itemCategory`) cast like scrolls.

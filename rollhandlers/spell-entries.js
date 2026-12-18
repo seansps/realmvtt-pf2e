@@ -223,6 +223,36 @@ function getSpellSlotCount(table, rank, level) {
 // `legacy` holds what the pre-remaster book does differently. A tradition
 // given as { flag } comes from the class choice stored in that flag.
 const CLASS_SPELLCASTING = {
+  // Starfinder Player Core / Tech Core casters (Archives of Nethys). The
+  // mystic and witchwarper learn a spell for each slot (their connection or
+  // paradox spell is the first of each new rank, counted in the slot's), with
+  // 4 chosen cantrips plus their connection's or paradox's: 5. A 10th-rank
+  // slot at 19th (Transcendence, Quantum Thesis, Administrator Privileges).
+  mystic: {
+    type: "spontaneous",
+    tradition: { flag: "connection" },
+    attribute: "wis",
+    cantrips: 5,
+    table: "FULL4",
+  },
+  // Charisma or Intelligence, as chosen for the key attribute
+  witchwarper: {
+    type: "spontaneous",
+    tradition: { flag: "paradox" },
+    attribute: "key",
+    cantrips: 5,
+    table: "FULL4",
+  },
+  // The spell database: 10 cantrips and five 1st-rank spells, plus the
+  // programming language's 1st-rank spell (Spell Cache), two more each level
+  technomancer: {
+    type: "prepared",
+    tradition: "Arcane",
+    attribute: "int",
+    cantrips: 5,
+    table: "FULL3",
+    spellbook: { book: "your spell database", cantrips: 10, spells: 6, perLevel: 2 },
+  },
   // The muse adds a 1st-rank spell to the repertoire
   bard: {
     type: "spontaneous",
@@ -473,6 +503,20 @@ const DRAGON_TRADITIONS = {
 // dragon eidolon have no fixed tradition. A tradition given as { legacy }
 // holds for that edition of the class only.
 const SUBCLASS_TRADITIONS = {
+  // Starfinder: the mystic's connection and the witchwarper's paradox
+  connection: {
+    akashic: "Occult",
+    elemental: "Primal",
+    healing: "Divine",
+    rhythm: "Primal",
+    shadow: "Divine",
+  },
+  paradox: {
+    analyst: "Arcane",
+    anomaly: "Arcane",
+    "gap-influenced": "Occult",
+    precog: "Occult",
+  },
   bloodline: {
     aberrant: "Occult",
     aesir: "Divine",
@@ -588,7 +632,7 @@ function findChosenFeature(record, slug) {
 function getFeatureTradition(feature) {
   for (const modifier of feature?.data?.modifiers || []) {
     const match = `${modifier?.data?.option || ""}`.match(
-      /^feature:bloodline:tradition:(arcane|divine|occult|primal)$/i,
+      /^feature:(?:bloodline|connection|paradox):tradition:(arcane|divine|occult|primal)$/i,
     );
     if (modifier?.data?.type === "rollOption" && match) {
       return capitalize(match[1].toLowerCase());
@@ -615,7 +659,7 @@ function getSubclassTradition(record, flag, nestedFlag, edition = "remaster") {
   if (!tradition) {
     const name = `${value}`
       .replace(/^bloodline-/, "")
-      .replace(/-(bloodline|eidolon|patron)$/, "");
+      .replace(/-(bloodline|eidolon|patron|connection|paradox)$/, "");
     tradition = lookUp(SUBCLASS_TRADITIONS[flag], name);
     if (tradition && typeof tradition === "object") {
       tradition = tradition[edition] || null;
@@ -995,6 +1039,10 @@ const FOCUS_SPELLCASTING = {
   sorcerer: { name: "Bloodline Spells" },
   summoner: { name: "Link Spells" },
   witch: { name: "Hex Spells" },
+  // Starfinder
+  mystic: { name: "Epiphany Spells" },
+  technomancer: { name: "Magic Hacks" },
+  witchwarper: { name: "Warp Spells" },
   // Once a school with school spells is chosen
   wizard: { name: "School Spells", school: true },
 };
@@ -1031,7 +1079,9 @@ function getFocusSpellcastingSpecs(record, classObj = record.data?.classes?.[0])
       name: (edition === "legacy" && focus.legacyName) || focus.name,
       type: "focus",
       tradition: tradition || null,
-      attribute: focus.attribute || casting.attribute,
+      attribute:
+        focus.attribute ||
+        (casting.attribute === "key" ? getKeySpellcastingAttribute(record) : casting.attribute),
       counts: {},
       repertoire: null,
       training: 0,
