@@ -161,13 +161,70 @@ function getRaiseShieldNote(creature) {
   return `Hefty ${hefty}: raising it takes 2 actions (Strength ${strength >= 0 ? "+" : ""}${strength}, under +${hefty}).`;
 }
 
-const SHIELD_DAMAGE_TYPES = { b: "bludgeoning", p: "piercing", s: "slashing" };
+const SHIELD_DAMAGE_TYPES = {
+  b: "bludgeoning",
+  p: "piercing",
+  s: "slashing",
+  bludgeoning: "bludgeoning",
+  piercing: "piercing",
+  slashing: "slashing",
+  acid: "acid",
+  cold: "cold",
+  electricity: "electricity",
+  fire: "fire",
+  force: "force",
+  mental: "mental",
+  poison: "poison",
+  sonic: "sonic",
+  spirit: "spirit",
+  vitality: "vitality",
+  void: "void",
+};
+
+// Parse trailing weapon traits on a Battlement trait ("Battlement 1d8 P
+// Unwieldy", "battlement-1d4-acid-twin", "Battlement 1d6 S Versatile P")
+function parseBattlementTraits(rawTraits) {
+  const tokens = String(rawTraits || "")
+    .trim()
+    .split(/[-\s]+/)
+    .filter(Boolean);
+  const out = [];
+  const cap = (w) => (w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : "");
+  for (let i = 0; i < tokens.length; i++) {
+    const low = tokens[i].toLowerCase();
+    const next = (tokens[i + 1] || "").toLowerCase();
+    const next2 = (tokens[i + 2] || "").toLowerCase();
+    if (low === "versatile" && next) {
+      out.push(`Versatile-${next.length === 1 ? next.toUpperCase() : cap(next)}`);
+      i++;
+    } else if (low === "free" && next === "hand") {
+      out.push("Free-Hand");
+      i++;
+    } else if (low === "two" && next === "hand" && next2) {
+      out.push(`Two-Hand-${next2.toLowerCase()}`);
+      i += 2;
+    } else if (low === "ranged" && (next === "shove" || next === "trip")) {
+      out.push(`Ranged ${cap(next)}`);
+      i++;
+    } else if (
+      ["deadly", "fatal", "jousting", "thrown", "volley", "expend", "magazine", "tracking"].includes(low) &&
+      next
+    ) {
+      out.push(`${cap(low)}-${next.toLowerCase()}`);
+      i++;
+    } else {
+      out.push(cap(low));
+    }
+  }
+  return out;
+}
 
 // A shield as the weapon it Strikes with, as the reference data's
 // ShieldPF2e.generateWeapon (Attacking with a Shield, Player Core pg. 277): a
 // martial weapon in the shield group doing 1d4 bludgeoning, or its integrated
-// weapon's damage ("Integrated-1d6-S-Versatile-P"), with Shield Throw N as
-// Thrown N. Built when it's used, so nothing is written to the inventory; it
+// or battlement weapon's damage ("Integrated-1d6-S-Versatile-P",
+// "Battlement 1d8 P Unwieldy", "Battlement 1d4 Acid Twin"), with Shield Throw N
+// as Thrown N. Built when it's used, so nothing is written to the inventory; it
 // keeps the shield's _id and data (its versatile choice, thrown toggle and
 // count). Null for anything but a shield.
 function getShieldWeapon(item) {
@@ -178,6 +235,7 @@ function getShieldWeapon(item) {
     const name = `${trait}`.trim();
     const lower = name.toLowerCase();
     const integrated = lower.match(/^integrated[-\s](\d+)d(\d+)[-\s]([bps])(?:[-\s]versatile[-\s]([bps]))?$/);
+    const battlement = lower.match(/^battlement[-\s](\d+)d(\d+)[-\s]([a-z]+)(?:[-\s](.+))?$/);
     const shieldThrow = lower.match(/^shield[-\s]throw[-\s](\d+)$/);
     if (integrated) {
       damage = {
@@ -186,6 +244,15 @@ function getShieldWeapon(item) {
         damageType: SHIELD_DAMAGE_TYPES[integrated[3]],
       };
       if (integrated[4]) traits.push(`Versatile-${integrated[4].toUpperCase()}`);
+    } else if (battlement && SHIELD_DAMAGE_TYPES[battlement[3]]) {
+      damage = {
+        dice: parseInt(battlement[1], 10),
+        die: `d${battlement[2]}`,
+        damageType: SHIELD_DAMAGE_TYPES[battlement[3]],
+      };
+      if (battlement[4]) {
+        traits.push(...parseBattlementTraits(battlement[4]));
+      }
     } else if (shieldThrow) {
       traits.push(`Thrown-${shieldThrow[1]}`);
     } else if (!/^hefty[-\s]*\d+$/.test(lower)) {

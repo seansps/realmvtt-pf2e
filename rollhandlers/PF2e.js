@@ -1376,6 +1376,7 @@ function getStarfinderLanguageOptions() {
     { value: "Diabolic", label: "Diabolic (Uncommon)" },
     { value: "Dorjosh", label: "Dorjosh (Uncommon)" },
     { value: "Dwarven", label: "Dwarven (Uncommon)" },
+    { value: "Elindrian", label: "Elindrian (Uncommon)" },
     { value: "Elven", label: "Elven (Uncommon)" },
     { value: "Embri", label: "Embri (Uncommon)" },
     { value: "Empyrean", label: "Empyrean (Uncommon)" },
@@ -2601,6 +2602,9 @@ function getArmorSpecializationDetails(armorGroup) {
   const group = (armorGroup || "").toLowerCase();
 
   const specializations = {
+    ceramic:
+      "Ceramic armor insulates you against energy attacks. You gain resistance to acid, cold, electricity, and fire damage equal to 1 + the armor's item bonus to AC from upgrades or potency runes for medium armor, or 2 + that value for heavy armor.",
+
     chain:
       "The armor is so flexible it can bend with a critical hit and absorb some of the blow. Reduce the damage from critical hits by either 4 + the value of the armor's potency rune for medium armor, or 6 + the value of the armor's potency rune for heavy armor. This can't reduce the damage to less than the damage rolled for the hit before doubling for a critical hit.",
 
@@ -2615,6 +2619,9 @@ function getArmorSpecializationDetails(armorGroup) {
 
     plate:
       "The sturdy plate provides no purchase for a cutting edge. You gain resistance to slashing damage equal to 1 + the value of the armor's potency rune for medium armor, or 2 + the value of the armor's potency rune for heavy armor.",
+
+    polymer:
+      "Polymer armor disperses blasts across its flexible layers. You gain resistance to area damage equal to 1 + the armor's item bonus to AC from upgrades or potency runes for medium armor, or 2 + that value for heavy armor.",
 
     skeletal:
       "Armor made from the bone or exoskeleton of creatures as diverse as bears, insects, and coral, skeletal armor protects vital points from precision damage. You gain resistance to precision damage equal to 3 + the value of the armor's potency rune for medium armor, or 5 + the value of the armor's potency rune for heavy armor.",

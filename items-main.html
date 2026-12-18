@@ -246,16 +246,26 @@
       valuesToSet[`${fieldsPath}.equipmentCategory.hidden`] = true;
     }
 
-    // Show/hide scroll properties when category is "scroll"
-    if (
-      (item.data?.itemCategory === "Scroll" ||
-        item.data?.itemCategory === "Wand") &&
-      item.fields?.scrollProperties?.hidden !== false
-    ) {
+    // Show/hide scroll properties for Scrolls, Wands, and Starfinder Spell Gems
+    const itemCategoryLower = String(item.data?.itemCategory || "")
+      .trim()
+      .toLowerCase();
+    const itemTraitsLower = Array.isArray(item.data?.traits)
+      ? item.data.traits.map((trait) => String(trait || "").trim().toLowerCase())
+      : [];
+    const isSpellContainer =
+      itemCategoryLower === "scroll" ||
+      itemCategoryLower === "wand" ||
+      itemCategoryLower === "spell-gem" ||
+      itemCategoryLower === "spell gem" ||
+      itemTraitsLower.includes("scroll") ||
+      itemTraitsLower.includes("wand") ||
+      itemTraitsLower.includes("spell-gem") ||
+      itemTraitsLower.includes("spell gem");
+    if (isSpellContainer && item.fields?.scrollProperties?.hidden !== false) {
       valuesToSet[`${fieldsPath}.scrollProperties.hidden`] = false;
     } else if (
-      item.data?.itemCategory !== "Scroll" &&
-      item.data?.itemCategory !== "Wand" &&
+      !isSpellContainer &&
       item.fields?.scrollProperties?.hidden !== true
     ) {
       valuesToSet[`${fieldsPath}.scrollProperties.hidden`] = true;

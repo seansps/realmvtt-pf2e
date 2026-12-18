@@ -1559,7 +1559,7 @@ function collectTraitsAndProperties(
   ) {
     const ourToken = api.getToken();
     const tokenId = ourToken?._id;
-    const recordId = token?.record?._id;
+    const recordId = token?.record?._id || token?._id;
     for (const target of context.targets) {
       const targetRecord = target?.token;
       const targetEffects = targetRecord?.effects || [];
@@ -3000,6 +3000,7 @@ function adjustValueByMode(current, adjust, mode) {
   const cur = getAdjustAmount(current);
   const adj = getAdjustAmount(adjust);
   const typed = (amount, suffix) => (suffix ? `${amount}${suffix}` : amount);
+  if (mode === "suppress") return 0;
   if (mode === "override") return adj && !adj.suffix && cur?.suffix ? typed(adj.amount, cur.suffix) : adjust;
   if (mode === "upgrade" || mode === "downgrade") {
     if (!cur || !adj) return adj ? typed(adj.amount, adj.suffix || cur?.suffix || "") : adjust;
@@ -3015,8 +3016,10 @@ function adjustValueByMode(current, adjust, mode) {
   return current;
 }
 
-function applyAdjustModifiers(record, currentValue, targetSlug, weapon = null) {
+function applyAdjustModifiers(record, currentValue, targetSlug, weapon = null, extraContext = {}) {
   if (!targetSlug) return currentValue;
+
+  const context = { ...(weapon ? { weapon } : {}), ...(extraContext || {}) };
 
   // Get all adjustModifier modifiers
   const adjustModifiers = getEffectsAndModifiersForToken(
@@ -3025,7 +3028,7 @@ function applyAdjustModifiers(record, currentValue, targetSlug, weapon = null) {
     undefined,
     weapon?._id,
     undefined,
-    weapon ? { weapon } : {},
+    context,
   );
 
   let adjustedValue = currentValue;
@@ -3332,7 +3335,10 @@ function getEffectsAndModifiersForToken(
         }
         if (tokenPenalty) value = asPenaltyValue(value);
       }
-      if (value !== 0 && (valueType === "number" || valueType === "string")) {
+      if (
+        (value !== 0 || ruleType === "adjustModifier") &&
+        (valueType === "number" || valueType === "string")
+      ) {
         // A roll-prompt rule whose predicate fails only on atoms this roll
         // can't know (the action, target, effect source or terrain) is
         // offered as an opt-in, as a feature modifier's is (Safe Passage's
@@ -3736,6 +3742,7 @@ function getEffectsAndModifiersForToken(
         value !== 0 ||
         ruleType === "activeEffect" ||
         ruleType === "rollOption" ||
+        ruleType === "adjustModifier" ||
         VALUELESS_MODIFIER_TYPES.has(ruleType)
       ) {
         // Check if this only applies to equipped item and mark it with ID if so
@@ -4821,7 +4828,7 @@ performDamageRollForSpellOrItem("${record._id}","${record.recordType}", "${itemD
     const isThrown = item?.data?.traits?.some((trait) =>
       trait.toLowerCase().startsWith("thrown"),
     );
-    const isBomb = item?.data?.group?.toLowerCase() === "bomb";
+    const isBomb = isSelfConsumingWeapon(item);
 
     const count = parseFloat(itemCount || "0");
     const currentUses = parseFloat(item.data?.uses?.value || "0");
@@ -4937,7 +4944,7 @@ function getItemFields(item) {
   const isThrown = traits
     .map((trait) => trait.toLowerCase())
     .some((trait) => trait.startsWith("thrown"));
-  const isBomb = item.data?.group?.toLowerCase() === "bomb";
+  const isBomb = isSelfConsumingWeapon(item);
   const isMelee = (item.data?.range || 0) === 0; // Melee shown only melee icon
   const hasVersatilePiercingProperty = traits.some((trait) => {
     const lower = trait.toLowerCase();
@@ -5060,7 +5067,7 @@ function setItemFields(item, itemDataPath, valuesToSet) {
   const isThrown = traits
     .map((trait) => trait.toLowerCase())
     .some((trait) => trait.startsWith("thrown"));
-  const isBomb = item.data?.group?.toLowerCase() === "bomb";
+  const isBomb = isSelfConsumingWeapon(item);
   const isMelee = (item.data?.range || 0) === 0; // Melee shown only melee icon
   const hasVersatilePiercingProperty = traits.some((trait) => {
     const lower = trait.toLowerCase();
@@ -5173,7 +5180,7 @@ function setItemFields(item, itemDataPath, valuesToSet) {
     valuesToSet[`${itemDataPath}.fields.ammoSelect.hidden`] = false;
   }
 
-  if (isThrown && !isShield && item.data?.count !== item.data?.ammo) {
+  if ((isThrown || isBomb) && !isShield && item.data?.count !== undefined && item.data?.count !== item.data?.ammo) {
     valuesToSet[`${itemDataPath}.data.ammo`] = item.data?.count;
   }
 
@@ -12542,8 +12549,34 @@ function hasCriticalSpecializationEffect(
   record,
   item,
   targetIsOffGuard = false,
+  target = null,
 ) {
   const features = collectFeatures(record);
+
+  const buildCritSpecContext = () => {
+    const context = { weapon: item, item: item };
+    const targetToken = target?.token || target || null;
+    const mergedEffects = [
+      ...(Array.isArray(targetToken?.effects) ? targetToken.effects : []),
+    ];
+    if (
+      targetIsOffGuard &&
+      !mergedEffects.some((e) => toSlug(String(e?.name || "")) === "off-guard")
+    ) {
+      mergedEffects.push({ name: "Off-Guard" });
+    }
+    if (targetToken || mergedEffects.length > 0) {
+      const effectiveToken = targetToken
+        ? { ...targetToken, effects: mergedEffects }
+        : { effects: mergedEffects };
+      context.target =
+        target?.distance !== undefined
+          ? { ...effectiveToken, distance: target.distance }
+          : effectiveToken;
+      context.targets = [{ token: effectiveToken, distance: target?.distance }];
+    }
+    return context;
+  };
 
   // Check all features for criticalSpecialization modifiers
   for (const feature of features) {
@@ -12559,6 +12592,7 @@ function hasCriticalSpecializationEffect(
         // If the predicate is just a category or group that matches the item, return true
         if (
           predicateField &&
+          !predicate &&
           (predicateField.toLowerCase() === item.data?.group?.toLowerCase() ||
             predicateField.toLowerCase() ===
               item.data?.itemCategory?.toLowerCase())
@@ -12568,56 +12602,47 @@ function hasCriticalSpecializationEffect(
 
         // Check if we have a predicate to evaluate
         if (predicate) {
-          // Build context for predicate evaluation
-          const context = { weapon: item, item: item };
-
-          // Add target conditions if target is off-guard
-          if (targetIsOffGuard) {
-            // Create a mock target with off-guard effect for trait collection
-            context.target = {
-              effects: [{ name: "Off-Guard" }],
-            };
-          }
+          // Build context for predicate evaluation (including real target effects/marks)
+          const context = buildCritSpecContext();
 
           // Collect traits for evaluation
           const traits = collectTraitsAndProperties(record, context);
 
           // Try to parse as JSON predicate (new format)
           const parsedPredicate = parseModifierPredicate(predicate);
+          let predicatePassed = false;
           if (isNonEmptyPredicate(parsedPredicate)) {
             // Evaluate using the new JSON predicate system
-            const predicateResult = evaluateEffectPredicate(
+            predicatePassed = evaluateEffectPredicate(
               parsedPredicate,
               traits,
               record,
               context,
             );
-
-            if (predicateResult) {
-              return true;
-            }
           } else {
             // Fall back to old string-based evaluation
+            predicatePassed = evaluatePredicate(
+              predicate,
+              record,
+              item,
+              targetIsOffGuard,
+              traits,
+            );
+          }
+          if (predicatePassed) {
             if (
-              evaluatePredicate(
-                predicate,
-                record,
-                item,
-                targetIsOffGuard,
-                traits,
-              )
+              !predicateField ||
+              predicateField.toLowerCase() === item.data?.group?.toLowerCase() ||
+              predicateField.toLowerCase() ===
+                item.data?.itemCategory?.toLowerCase() ||
+              evaluatePredicate(predicateField, record, item, targetIsOffGuard, traits)
             ) {
               return true;
             }
           }
         } else if (predicateField) {
           // Build context for predicate evaluation
-          const context = { weapon: item, item: item };
-          if (targetIsOffGuard) {
-            context.target = {
-              effects: [{ name: "Off-Guard" }],
-            };
-          }
+          const context = buildCritSpecContext();
 
           // Collect traits for evaluation
           const traits = collectTraitsAndProperties(record, context);
@@ -12649,11 +12674,11 @@ function hasCriticalSpecializationEffect(
  * Checks if the character has a armor specialization effect for the given item.
  * Armor specialization requires:
  * - A feature with a "armorSpecialization" modifier
- * - The modifier's field predicate must evaluate to true
+ * - The modifier's predicate (if any) and field (if any) must evaluate to true
  *
  * @param {Object} record - The character record
  * @param {Object} item - The item (typically armor) that is equipped
- * @returns {boolean} - True if critical specialization effect applies
+ * @returns {boolean} - True if armor specialization effect applies
  */
 function hasArmorSpecializationEffect(record, item) {
   const features = collectFeatures(record);
@@ -12670,34 +12695,45 @@ function hasArmorSpecializationEffect(record, item) {
   const context = { item: item, armor: item };
   const traits = collectTraitsAndProperties(record, context);
 
-  // Check all features for criticalSpecialization modifiers
+  const evalArmorPred = (rawPred) => {
+    if (!rawPred) return true;
+    const trimmed = typeof rawPred === "string" ? rawPred.trim() : "";
+    if (typeof rawPred !== "string" || trimmed.startsWith("[") || trimmed.startsWith("{")) {
+      const parsed = parseModifierPredicate(rawPred);
+      if (isNonEmptyPredicate(parsed)) {
+        return evaluateEffectPredicate(parsed, traits, record, context);
+      }
+    }
+    return evaluatePredicate(rawPred, record, item, false, traits);
+  };
+
+  // Check all features for armorSpecialization modifiers
   for (const feature of features) {
     const modifiers = feature.data?.modifiers || [];
     for (const modifier of modifiers) {
       const modifierType = modifier?.data?.type || "";
-      const predicate = modifier?.data?.field || "";
+      const predicate = modifier?.data?.predicate || "";
       const predicateField = modifier?.data?.field || "";
 
-      // Check if this is a criticalSpecialization modifier
+      // Check if this is an armorSpecialization modifier
       if (modifierType.toLowerCase() === "armorspecialization") {
-        // Evaluate the predicate
-        // If the predicate is just a category or group that matches the item, return true
+        // First evaluate any modifier predicate (e.g. ["class:soldier"])
+        if (predicate && !evalArmorPred(predicate)) {
+          continue;
+        }
+
+        // Then match field (category/group name, predicate string, or empty for all)
+        if (!predicateField) {
+          return true;
+        }
         if (
-          predicateField &&
-          (predicateField.toLowerCase() === item.data?.group?.toLowerCase() ||
-            predicateField.toLowerCase() ===
-              item.data?.itemCategory?.toLowerCase())
+          predicateField.toLowerCase() === item.data?.group?.toLowerCase() ||
+          predicateField.toLowerCase() ===
+            item.data?.itemCategory?.toLowerCase()
         ) {
           return true;
-        } else if (
-          // Otherwise evaluate the predicate
-          ((predicate || predicateField) &&
-            evaluatePredicate(predicate, record, item, false, traits)) ||
-          evaluatePredicate(predicateField, record, item, false, traits)
-        ) {
-          return true;
-        } else if (!predicate) {
-          // If we don't have a predicate just assume it's for all weapons
+        }
+        if (evalArmorPred(predicateField)) {
           return true;
         }
       }
@@ -12707,22 +12743,119 @@ function hasArmorSpecializationEffect(record, item) {
   return false;
 }
 
+// Bombs and Starfinder grenades consume themselves from data.count
+function isSelfConsumingWeapon(item) {
+  if (!item) return false;
+  const group = String(item.data?.group || "").toLowerCase();
+  if (group === "bomb" || group === "grenade") return true;
+  return getTraitNameList(item.data?.traits || []).includes("grenade");
+}
+
+// A weapon's Magazine N trait capacity ("Magazine 20", "magazine-20"), or 0
+function getWeaponMagazineCapacity(weapon) {
+  return getTraitNameList(weapon?.data?.traits || []).reduce((best, t) => {
+    const match = String(t).trim().toLowerCase().match(/^magazine[\s-]*(\d+)$/);
+    return match ? Math.max(best, parseInt(match[1], 10)) : best;
+  }, 0);
+}
+
+// Reload an analog/projectile Magazine N weapon from single-use ammo
+// (uses.max <= 1, e.g. 10-round Projectile Ammo stacks), loading up to
+// Math.min(magazineCap - currentLoaded, ammo.data.count) rounds. Returns null
+// when the weapon does not use single-use Magazine N reloading (Batteries,
+// Chem Tanks, PF2e bows/firearms).
+function getMagazineReloadValues(record, weapon, weaponDataPath) {
+  const magazineCap = getWeaponMagazineCapacity(weapon);
+  if (magazineCap <= 0 || !weapon || !weaponDataPath) return null;
+  const ammoSelected = weapon.data?.ammoSelect;
+  if (!ammoSelected) return null;
+  const inventory = record?.data?.inventory || [];
+  const ammoItem = inventory.find((item) => item._id === ammoSelected);
+  if (!ammoItem) return null;
+  const usesMax = parseInt(ammoItem.data?.uses?.max || "0", 10);
+  if (usesMax > 1) return null;
+
+  const rawLoaded = weapon.data?.loadedCount;
+  const currentLoaded =
+    weapon.data?.loadedAmmo === false
+      ? 0
+      : Math.min(magazineCap, Math.max(0, parseInt(rawLoaded, 10) || 0));
+  const space = Math.max(0, magazineCap - currentLoaded);
+  if (space <= 0) {
+    return { values: null, full: true, message: `${weapon.name} is fully loaded.` };
+  }
+
+  const available = Math.max(0, parseInt(ammoItem.data?.count || "0", 10) || 0);
+  if (available <= 0) {
+    return { values: null, empty: true, message: "You are out of ammo!" };
+  }
+
+  const toLoad = Math.min(space, available);
+  const newLoaded = currentLoaded + toLoad;
+  const newAmmoCount = Math.max(0, available - toLoad);
+  const values = {
+    [`${weaponDataPath}.data.loadedCount`]: newLoaded,
+    [`${weaponDataPath}.data.loadedMax`]: magazineCap,
+    [`${weaponDataPath}.data.loadedAmmo`]: newLoaded > 0,
+    [`${weaponDataPath}.fields.loadedCount.hidden`]: false,
+    [`${weaponDataPath}.fields.loadedAmmo.hidden`]: true,
+    [`${weaponDataPath}.data.ammo`]: newAmmoCount,
+  };
+  inventory.forEach((item, index) => {
+    if (item._id === ammoSelected) {
+      values[`data.inventory.${index}.data.count`] = newAmmoCount;
+      values[`data.inventory.${index}.data.ammo`] = newAmmoCount;
+    }
+    if (item.data?.ammoSelect === ammoSelected) {
+      values[`data.inventory.${index}.data.ammo`] = newAmmoCount;
+    }
+  });
+  return {
+    values,
+    loaded: toLoad,
+    loadedCount: newLoaded,
+    remainingAmmo: newAmmoCount,
+    message: `Reloading ${weapon.name} (${newLoaded}/${magazineCap} loaded)`,
+  };
+}
+
+// Reload handler for Magazine N weapons with single-use ammo; returns true if handled
+function reloadMagazineWeapon(record, weapon, weaponDataPath) {
+  const result = getMagazineReloadValues(record, weapon, weaponDataPath);
+  if (!result) return false;
+  if (!result.values) {
+    api.showNotification(
+      result.message,
+      result.empty ? "red" : "yellow",
+      result.empty ? "Out of Ammo" : "Reload",
+    );
+    return true;
+  }
+  api.setValues(result.values);
+  api.sendMessage(`**[center]${result.message}[/center]**`);
+  return true;
+}
+
 // The ammunition a ranged or thrown attack spends: { values, needsReload,
 // ammoItem }, or null when the weapon has none left. expend: how much it
 // uses (a Strike's Expend, Area Fire's, Auto-Fire's 2 per creature).
 // Strikes and Area Fire (area-fire.js) share it.
 function getAmmoSpendValues(record, weapon, weaponDataPath, { expend = 1, requiresReload = false, isBomb = false, isThrown = false } = {}) {
-  const ammo = weapon.data?.ammo || 0;
-  if (ammo <= 0) return null;
+  const selfConsuming = isBomb || isSelfConsumingWeapon(weapon);
+  const rawAmmo = weapon.data?.ammo;
+  const ammo =
+    (selfConsuming || isThrown) &&
+    (rawAmmo === undefined || rawAmmo === null || rawAmmo === "")
+      ? parseInt(weapon.data?.count || "0", 10) || 0
+      : parseInt(rawAmmo || "0", 10) || 0;
   const values = {};
 
   // Deduct ammo for all weapons that are using this, as well as the item itself
   let ammoSelected = weapon.data?.ammoSelect;
-  if (isBomb || isThrown) {
+  if (selfConsuming || isThrown) {
     // In this case, we just use the weapon itself as the ammo selected
     ammoSelected = weapon._id;
   }
-
 
   // Get the ammo item to check for uses system
   let ammoItem = null;
@@ -12737,6 +12870,60 @@ function getAmmoSpendValues(record, weapon, weaponDataPath, { expend = 1, requir
     ammoItem = weapon;
   }
 
+  const magazineCap =
+    !selfConsuming && !isThrown ? getWeaponMagazineCapacity(weapon) : 0;
+  const ammoUsesMax = parseInt(ammoItem?.data?.uses?.max || "0", 10);
+
+  // Analog / single-use Magazine N weapons (e.g. Projectile Ammo with uses.max <= 1):
+  // load up to magazineCap rounds into weapon.data.loadedCount instead of forcing a
+  // reload after every single shot. Batteries / Chem Tanks (uses.max > 1) and
+  // PF2e bows/firearms (magazineCap === 0) stay on the standard path below.
+  if (magazineCap > 0 && ammoUsesMax <= 1 && ammoSelected && ammoItem && ammoItem !== weapon) {
+    const currentLoaded = Math.min(
+      magazineCap,
+      Math.max(0, parseInt(weapon.data?.loadedCount, 10) || 0),
+    );
+    const availableStack = Math.max(
+      0,
+      parseInt(ammoItem.data?.count ?? ammo, 10) || 0,
+    );
+    if (currentLoaded <= 0 && availableStack <= 0) return null;
+
+    if (currentLoaded > 0) {
+      const newLoaded = Math.max(0, currentLoaded - expend);
+      needsReload = newLoaded <= 0;
+      values[`${weaponDataPath}.data.loadedCount`] = newLoaded;
+      values[`${weaponDataPath}.data.loadedMax`] = magazineCap;
+      values[`${weaponDataPath}.data.loadedAmmo`] = newLoaded > 0;
+      return { values, needsReload, ammoItem };
+    }
+
+    // Magazine counter not pre-loaded yet: load up to magazineCap rounds from stack, then spend expend
+    const loadedBatch = Math.min(magazineCap, availableStack);
+    const newLoaded = Math.max(0, loadedBatch - expend);
+    newAmmoCount = Math.max(0, availableStack - loadedBatch);
+    needsReload = newLoaded <= 0;
+    values[`${weaponDataPath}.data.loadedCount`] = newLoaded;
+    values[`${weaponDataPath}.data.loadedMax`] = magazineCap;
+    values[`${weaponDataPath}.data.loadedAmmo`] = newLoaded > 0;
+    values[`${weaponDataPath}.fields.loadedCount.hidden`] = false;
+    values[`${weaponDataPath}.fields.loadedAmmo.hidden`] = true;
+    values[`${weaponDataPath}.data.ammo`] = newAmmoCount;
+    const inventory = record.data?.inventory || [];
+    inventory.forEach((item, index) => {
+      if (item._id === ammoSelected) {
+        values[`data.inventory.${index}.data.count`] = newAmmoCount;
+        values[`data.inventory.${index}.data.ammo`] = newAmmoCount;
+      }
+      if (item.data?.ammoSelect === ammoSelected) {
+        values[`data.inventory.${index}.data.ammo`] = newAmmoCount;
+      }
+    });
+    return { values, needsReload, ammoItem };
+  }
+
+  if (ammo <= 0) return null;
+
   // Calculate the new ammo count and uses value once
   if (ammoItem) {
     const usesMax = parseInt(ammoItem.data?.uses?.max || "0", 10);
@@ -12749,7 +12936,7 @@ function getAmmoSpendValues(record, weapon, weaponDataPath, { expend = 1, requir
       // No uses system or single-use, just deduct count
       newAmmoCount = Math.max(0, ammo - expend);
       newUsesValue = 0;
-      needsReload = true; // Always need reload if no uses system
+      needsReload = magazineCap > 0 ? newAmmoCount <= 0 : true;
     } else {
       // Multi-use system
       const newValue = usesValue - expend;
@@ -12777,14 +12964,16 @@ function getAmmoSpendValues(record, weapon, weaponDataPath, { expend = 1, requir
     // Fallback if no ammo item found
     newAmmoCount = Math.max(0, ammo - expend);
     newUsesValue = 0;
-    needsReload = true;
+    needsReload = magazineCap > 0 ? newAmmoCount <= 0 : true;
   }
 
   // Apply the calculated values to all relevant items
   if (ammoSelected) {
     const inventory = record.data?.inventory || [];
+    let matchedSelfInInventory = false;
     inventory.forEach((item, index) => {
       if (item._id === ammoSelected) {
+        matchedSelfInInventory = true;
         // Update the ammo item itself
         values[`data.inventory.${index}.data.count`] = newAmmoCount;
         values[`data.inventory.${index}.data.ammo`] = newAmmoCount;
@@ -12809,9 +12998,16 @@ function getAmmoSpendValues(record, weapon, weaponDataPath, { expend = 1, requir
         }
       }
     });
+    if (!matchedSelfInInventory && (selfConsuming || isThrown)) {
+      values[`${weaponDataPath}.data.ammo`] = newAmmoCount;
+      values[`${weaponDataPath}.data.count`] = newAmmoCount;
+    }
   } else {
     // No ammo selected, update weapon itself
     values[`${weaponDataPath}.data.ammo`] = newAmmoCount;
+    if (selfConsuming || isThrown) {
+      values[`${weaponDataPath}.data.count`] = newAmmoCount;
+    }
     const usesMax = parseInt(weapon.data?.uses?.max || "0", 10);
     if (usesMax > 1) {
       values[`${weaponDataPath}.data.uses.value`] = newUsesValue;
@@ -13011,8 +13207,8 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
     isPropulsive = true;
   }
 
-  // Bombs and thrown weapons don't use ammo select
-  const isBomb = !isNPCAttack && weapon?.data?.group?.toLowerCase() === "bomb";
+  // Bombs, grenades, and thrown weapons don't use ammo select
+  const isBomb = !isNPCAttack && isSelfConsumingWeapon(weapon);
 
   // A ranged unarmed attack (an eidolon's Ranged Combatant, a spit or
   // spine) uses Dexterity as any ranged attack does, but no ammunition
@@ -13847,19 +14043,29 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
           });
         }
 
-        // Check for volley penalty (attacks within volley range take -2 penalty)
+        // Check for volley penalty (attacks within volley range take -2 penalty;
+        // adjustModifier on "volley" can reduce or suppress it, e.g. Operative Sniper)
         if (
           volleyRange > 0 &&
           targetDistance > 0 &&
           targetDistance <= volleyRange
         ) {
-          targetModifiers.push({
-            name: `Volley (within ${volleyRange} ft)`,
-            value: -2,
-            valueType: "number",
-            isPenalty: true,
-            active: true,
-          });
+          const volleyPenalty = applyAdjustModifiers(
+            record,
+            -2,
+            "volley",
+            weapon,
+            { targets: [target] },
+          );
+          if (volleyPenalty < 0) {
+            targetModifiers.push({
+              name: `Volley (within ${volleyRange} ft)`,
+              value: volleyPenalty,
+              valueType: "number",
+              isPenalty: true,
+              active: true,
+            });
+          }
         }
       }
 
@@ -13972,6 +14178,7 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
         record,
         weapon,
         targetIsOffGuard,
+        target,
       );
 
       const diceRoll = "1d20";
@@ -14042,7 +14249,10 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
         animation,
         precisionModifierIndices: precisionModifierIndices, // Track which modifiers are precision damage
         // Where the damage comes from, for resistances that depend on it
-        damageSource: getDamageSource(record, weapon),
+        damageSource: getDamageSource(record, weapon, "", {
+          originToken: ourToken,
+          isAttack: true,
+        }),
         // A monster Strike's riders (Grab, Knockdown, Push) and Debilitating
         // Strike's debilitations (combat-riders.js)
         strikeRiders: getStrikeRiders(weapon),
@@ -14146,7 +14356,10 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
       animation,
       precisionModifierIndices: precisionModifierIndices, // Track which modifiers are precision damage
       // Where the damage comes from, for resistances that depend on it
-      damageSource: getDamageSource(record, weapon),
+      damageSource: getDamageSource(record, weapon, "", {
+        originToken: ourToken,
+        isAttack: true,
+      }),
       // A monster Strike's riders (combat-riders.js)
       strikeRiders: getStrikeRiders(weapon),
       // Loaded shots left, an empty magazine (weapon-traits.js)
@@ -14815,7 +15028,15 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical, options =
     criticalOnlyDice: criticalOnlyDice,
     precisionModifierIndices: precisionModifierIndices, // Track which modifiers are precision damage
     // Where the damage comes from, for resistances that depend on it
-    damageSource: { ...getDamageSource(record, weapon), ...(options.area ? { area: true } : {}) },
+    damageSource: {
+      ...getDamageSource(record, weapon, "", {
+        originToken: api.getToken(),
+        isAttack:
+          !isSpell ||
+          traits.some((t) => String(t).toLowerCase().trim() === "attack"),
+      }),
+      ...(options.area ? { area: true } : {}),
+    },
     ...(options.basicSave ? { basicSave: { saveType: options.basicSave, source: weapon.name } } : {}),
   };
 
@@ -14888,8 +15109,9 @@ function getTraitNameList(traits) {
 // traits of the creature it comes from. Fury Instinct resists weapons but not
 // unarmed attacks, Spirit Instinct the attacks of undead creatures,
 // Superstition Instinct spells of two traditions.
-function getDamageSource(creature, item = null, tradition = "") {
+function getDamageSource(creature, item = null, tradition = "", options = {}) {
   const source = {};
+  const actionTraits = new Set(getTraitNameList(options?.actionTraits || []));
   if (item && typeof item === "object") {
     const traits = getTraitNameList(item.data?.traits);
     const slug = toSlug(String(item.name || ""));
@@ -14902,6 +15124,7 @@ function getDamageSource(creature, item = null, tradition = "") {
         : item.data?.traditions || item.data?.spellLists || [];
       const list = getTraitNameList(Array.isArray(traditions) ? traditions : [traditions]);
       if (list.length > 0) source.traditions = list;
+      if (traits.includes("attack")) actionTraits.add("attack");
     } else if (item.recordType === "npc_attacks") {
       // The reference data's NPC Strikes are melee items, ranged ones too
       source.type = "melee";
@@ -14910,12 +15133,14 @@ function getDamageSource(creature, item = null, tradition = "") {
         source.category = "unarmed";
       }
       source.range = weaponType === "ranged" ? "ranged" : "melee";
+      actionTraits.add("attack");
     } else if (item.recordType === "items") {
       source.type = String(item.data?.type || "equipment").toLowerCase();
       const category = String(item.data?.itemCategory || "").toLowerCase();
       if (category) source.category = category;
       if (source.type === "weapon") {
         source.range = (parseInt(item.data?.range, 10) || 0) > 0 ? "ranged" : "melee";
+        actionTraits.add("attack");
       }
       // The reference data's item:magical: the magical trait, a tradition trait (an
       // arcane Strike in Arcane Cascade) or a rune
@@ -14933,6 +15158,7 @@ function getDamageSource(creature, item = null, tradition = "") {
     } else if (item.recordType) {
       // actions -> action, feats -> feat
       source.type = String(item.recordType).replace(/s$/, "");
+      traits.forEach((t) => actionTraits.add(t));
     }
     if (traits.length > 0) source.traits = traits;
     // A spell or ability with an area deals area damage (a swarm's weakness)
@@ -14940,9 +15166,36 @@ function getDamageSource(creature, item = null, tradition = "") {
       source.area = true;
     }
   }
-  if (creature) {
-    const data = creature.data || creature.record?.data || {};
+  if (options?.isAttack === true) actionTraits.add("attack");
+  if (actionTraits.size > 0) source.originActionTraits = [...actionTraits];
+
+  const originToken = options?.originToken || null;
+  if (creature || originToken) {
+    const data =
+      creature?.data ||
+      creature?.record?.data ||
+      originToken?.data ||
+      originToken?.record?.data ||
+      {};
     source.originTraits = getTraitNameList(data.traits);
+    const activeToken =
+      originToken ||
+      (Array.isArray(creature?.effects) ? creature : null) ||
+      (() => {
+        if (typeof api?.getToken !== "function") return null;
+        const tok = api.getToken();
+        if (!tok || !creature?._id) return null;
+        return tok._id === creature._id || tok.recordId === creature._id || tok.record?._id === creature._id
+          ? tok
+          : null;
+      })();
+    const originEffects = Array.isArray(activeToken?.effects) ? activeToken.effects : [];
+    const originConditions = [];
+    originEffects.forEach((effect) => {
+      const slug = toSlug(String(effect?.name || ""));
+      if (slug && !originConditions.includes(slug)) originConditions.push(slug);
+    });
+    if (originConditions.length > 0) source.originConditions = originConditions;
   }
   return source;
 }
@@ -14952,7 +15205,8 @@ function getDamageSource(creature, item = null, tradition = "") {
 // spell|...>, item:category:<c>, item:unarmed, item:melee|ranged,
 // item:slug:<s>, item:trait:<t> and the bare trait, a spell's tradition as
 // item:trait:<tradition>, item:magical, item:damage:type:<t>, and the
-// creature it comes from as origin:trait:<t> and the reference data's
+// creature it comes from as origin:trait:<t>, origin:condition:<c>,
+// origin:action:trait:<t>, and the reference data's
 // origin:mode:<living|undead|construct>
 function getDamageSourceAtoms(roll) {
   const meta = roll?.metadata || {};
@@ -14967,11 +15221,12 @@ function getDamageSourceAtoms(roll) {
   }
   if (source.range) atoms.add(`item:${source.range}`);
   if (source.slug) atoms.add(`item:slug:${source.slug}`);
-  [
+  const combinedTraits = [
     ...getTraitNameList(meta.traits),
     ...getTraitNameList(source.traits),
     ...getTraitNameList(source.traditions),
-  ].forEach((trait) => {
+  ];
+  combinedTraits.forEach((trait) => {
     atoms.add(`item:trait:${trait}`);
     atoms.add(trait);
   });
@@ -14996,6 +15251,27 @@ function getDamageSourceAtoms(roll) {
         : "living";
     atoms.add(`origin:mode:${mode}`);
   }
+  const originConditions = Array.isArray(source.originConditions)
+    ? source.originConditions
+    : Array.isArray(meta.originToken?.effects)
+      ? meta.originToken.effects.map((e) => toSlug(String(e?.name || ""))).filter(Boolean)
+      : [];
+  originConditions.forEach((cond) => {
+    const slug = toSlug(String(cond || ""));
+    if (slug) {
+      atoms.add(`origin:condition:${slug}`);
+      atoms.add(`origin:effect:${slug}`);
+    }
+  });
+  const originActionTraits = new Set(getTraitNameList(source.originActionTraits || []));
+  if (
+    source.type === "weapon" ||
+    source.type === "melee" ||
+    combinedTraits.includes("attack")
+  ) {
+    originActionTraits.add("attack");
+  }
+  originActionTraits.forEach((trait) => atoms.add(`origin:action:trait:${trait}`));
   return atoms;
 }
 
@@ -15181,7 +15457,35 @@ function getIWR(target, armorSpecDetails = null, roll = null) {
     }
 
     // Add resistance based on armor group
-    if (group === "composite" && resistanceValue > 0) {
+    if (group === "ceramic" && resistanceValue > 0) {
+      // Ceramic (Starfinder): acid, cold, electricity, and fire resistance
+      ["acid", "cold", "electricity", "fire"].forEach((energyType) => {
+        if (
+          !resistancesMap[energyType] ||
+          resistanceValue > resistancesMap[energyType].value
+        ) {
+          resistancesMap[energyType] = {
+            type: energyType,
+            value: resistanceValue,
+            doubleVs: null,
+            exceptions: null,
+          };
+        }
+      });
+    } else if (group === "polymer" && resistanceValue > 0) {
+      // Polymer (Starfinder): area-damage resistance
+      if (
+        !resistancesMap["area-damage"] ||
+        resistanceValue > resistancesMap["area-damage"].value
+      ) {
+        resistancesMap["area-damage"] = {
+          type: "area-damage",
+          value: resistanceValue,
+          doubleVs: null,
+          exceptions: null,
+        };
+      }
+    } else if (group === "composite" && resistanceValue > 0) {
       // Composite: piercing resistance
       if (
         !resistancesMap["piercing"] ||
@@ -17378,7 +17682,9 @@ function updateDamageMacros(description, context = {}) {
   // Where the damage or healing comes from (item, its traits, the creature).
   // An ability whose text gives an area ("in a 30 ft. Cone") deals area
   // damage: the converted NPC data keeps the area only in the text
-  const damageSource = getDamageSource(creature, item, context.tradition || "");
+  const damageSource = getDamageSource(creature, item, context.tradition || "", {
+    originToken: typeof api?.getToken === "function" ? api.getToken() : null,
+  });
   if (!damageSource.area && hasAreaText(description)) damageSource.area = true;
 
   const minimalContext = JSON.stringify({
@@ -18428,7 +18734,7 @@ const SHIELD_GRADES = {
   advanced: { level: 8, hardness: 3, hp: 56, credits: 3000 },
   superior: { level: 11, hardness: 3, hp: 68, credits: 9000 },
   elite: { level: 14, hardness: 5, hp: 80, credits: 25000 },
-  // Archives of Nethys (Player Core pg. 250): 80,000. Foundry's table has 800,000.
+  // Archives of Nethys (Player Core pg. 250): 80,000. The reference data's table has 800,000.
   ultimate: { level: 18, hardness: 6, hp: 100, credits: 80000 },
   paragon: { level: 20, hardness: 7, hp: 120, credits: 320000 },
 };
@@ -18874,7 +19180,7 @@ function getStrikingRuneForRecord(record, weapon) {
   const doubled = getDoublingRingRunes(record, weapon);
   const rune = doubled ? doubled.striking : getWeaponStriking(weapon);
   const abp = getAbpBonuses(record);
-  const isBomb = `${weapon?.data?.group || ""}`.toLowerCase() === "bomb";
+  const isBomb = isSelfConsumingWeapon(weapon);
   if (abp && !isBomb) {
     return Math.max(rune, abp.devastatingDice - 1);
   }

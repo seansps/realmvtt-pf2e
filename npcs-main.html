@@ -2510,6 +2510,45 @@
             placeholder="Enter damage..."
           ></stringfield>
         </div>
+        <!-- Vehicle Abilities and Weapons -->
+        <div
+          style="
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 8px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              width: 100%;
+            "
+          >
+            <div style="width: 100%; margin-right: 4px">
+              <divider
+                color="primary"
+                width="100%"
+                label="ABILITIES"
+                textalign="center"
+              ></divider>
+            </div>
+            <iconbutton
+              size="sm"
+              variant="default"
+              hideonlocked="true"
+              options='[{"icon": "IconPlus", "label": "Add Ability", "value": "addAction"}]'
+              onclick="onAddAction('action');"
+              field="addVehicleActionBtn"
+            ></iconbutton>
+          </div>
+          <div style="display: flex; flex-direction: row; align-items: center">
+            <list listtype="npc_actions_list" field="actions"></list>
+          </div>
+        </div>
       </box>
 
       <!-- Hazard Properties -->

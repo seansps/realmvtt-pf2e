@@ -514,6 +514,8 @@ const damageMetadata = {
   precisionModifierIndices: precisionModifierIndices, // Track which modifiers are precision damage
   isVitalityDual: isVitalityDual,
   damageType: damageType,
+  tokenId: tokenId,
+  tokenName: tokenName,
   // Where the damage comes from, for resistances that depend on it
   damageSource: data?.roll?.metadata?.damageSource,
 };

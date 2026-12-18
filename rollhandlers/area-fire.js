@@ -1,6 +1,6 @@
 // Area Fire and Auto-Fire (Starfinder Player Core), global script AreaFire.
 //
-// Trait-driven, like Foundry's, so Starfinder weapons work in either game:
+// Trait-driven, as in the reference data, so Starfinder weapons work in either game:
 //   - Area Fire (2 actions): a weapon with the area trait (Area Burst 10,
 //     Area Cone, Area Line) can only fire this way; a grenade throws as
 //     Area Fire for 1 action, as a 5-foot burst unless its text names one.
@@ -23,7 +23,7 @@
 // and the GM applies critical specialization.
 // NPC stat blocks: an attack with data.areaFire ({ action: "area-fire" or
 // "auto-fire", type: "burst"|"cone"|"line", value: feet, dc }) has one Area
-// Fire button with that DC instead of its Strikes (Foundry's NPC area attack;
+// Fire button with that DC instead of its Strikes (the reference data's NPC area attack;
 // without a dc it is 10 + the attack's bonus).
 // Not covered: placing the area on the map. Auto-Fire spends ammo for the
 // creatures targeted when it is used.
@@ -33,6 +33,7 @@ function getAreaFireTraits(weapon) {
 }
 
 function isGrenadeWeapon(weapon) {
+  if (`${weapon?.data?.group || ""}`.trim().toLowerCase() === "grenade") return true;
   const traits = getAreaFireTraits(weapon);
   return traits.includes("grenade") || getBaseItemSlug(weapon) === "grenade";
 }
@@ -138,7 +139,16 @@ function getAreaFireAmmoValues(record, weapon, weaponDataPath, area, targetCount
   if (requiresReload && typeof getLoadedCount === "function" && getLoadedCount(weapon) <= 0) {
     return { values: null, note: "You need to reload first!" };
   }
-  const ammo = parseInt(weapon.data?.ammo || 0, 10) || 0;
+  const isGrenade = isGrenadeWeapon(weapon);
+  const magCap =
+    typeof getWeaponMagazineCapacity === "function" ? getWeaponMagazineCapacity(weapon) : 0;
+  const loadedMag = magCap > 0 ? Math.max(0, parseInt(weapon.data?.loadedCount, 10) || 0) : 0;
+  const rawAmmo = weapon.data?.ammo;
+  const fallbackAmmo =
+    isGrenade && (rawAmmo === undefined || rawAmmo === null || rawAmmo === "")
+      ? parseInt(weapon.data?.count || 0, 10) || 0
+      : parseInt(rawAmmo || 0, 10) || 0;
+  const ammo = loadedMag > 0 ? loadedMag : fallbackAmmo;
   let expend = area.expend || 1;
   let note = `Expend ${expend}.`;
   if (area.action === "auto-fire") {
@@ -153,7 +163,6 @@ function getAreaFireAmmoValues(record, weapon, weaponDataPath, area, targetCount
       note = `Only ${savers || 1} of the ${targetCount} creatures attempt the save: ${ammo} ammo left, 2 each.`;
     }
   }
-  const isGrenade = isGrenadeWeapon(weapon);
   const spend = getAmmoSpendValues(record, weapon, weaponDataPath, {
     expend,
     requiresReload,
@@ -164,8 +173,26 @@ function getAreaFireAmmoValues(record, weapon, weaponDataPath, area, targetCount
   return { values: spend.values, note };
 }
 
+// Roll notes from features/effects matching Area Fire or Auto-Fire
+// (e.g. Soldier Suppressing Fire, Bombard)
+function getAreaFireRollNotes(record, weapon, area, targets = []) {
+  if (!record || typeof getRollNotes !== "function") return [];
+  const fields =
+    area?.action === "auto-fire"
+      ? ["auto-fire-damage", "auto-fire", "ranged", "attack-roll"]
+      : ["area-fire-damage", "area-fire", "ranged", "attack-roll"];
+  const context = { weapon, item: weapon, ...(targets.length ? { targets } : {}) };
+  const seen = new Set();
+  return getRollNotes(record, fields, weapon?._id, context).filter((note) => {
+    const key = `${note.name}|${note.text}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 // The chat card: area, save button, damage button
-function getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammoNote) {
+function getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammoNote, notes = null) {
   const fence = "```";
   // Chat cards draw action icons from :one-action: / :two-actions: (common.js)
   const glyph = area.actions === 1 ? ":one-action:" : ":two-actions:";
@@ -174,10 +201,13 @@ function getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammoNote) 
     ammoNote || (area.action === "auto-fire" ? "Expend 2 per creature in the area." : `Expend ${area.expend}.`);
   const save = getSaveMacro("reflex", dc, false, true, ["attack"], true);
   const damage = `${fence}Roll_Damage\nperformAreaFireDamage('${record._id}', '${record.recordType}', '${weaponDataPath}');\n${fence}`;
+  const resolvedNotes = Array.isArray(notes) ? notes : getAreaFireRollNotes(record, weapon, area);
+  const noteLines = resolvedNotes.map((n) => `**${n.name}:** ${n.text}`);
   return [
     `**${area.label}** ${glyph} **${weapon.name}**`,
     `Each creature in a ${shape} attempts a basic Reflex save, DC ${dc}. No attack roll. This is area damage; a critical failure takes the weapon's critical effects.`,
     expend,
+    ...noteLines,
     save,
     damage,
   ].join("\n");
@@ -208,8 +238,9 @@ function performAreaFire(record, weapon, weaponDataPath, prefer = "") {
           baseItem: typeof getBaseItemSlug === "function" ? getBaseItemSlug(weapon) : null,
         })
       : null;
+  const notes = getAreaFireRollNotes(record, weapon, area, targets);
   const send = () => {
-    api.sendMessage(getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammo.note));
+    api.sendMessage(getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammo.note, notes));
     if (turnAttack) logTurnAttack(turnAttack);
   };
   if (Object.keys(ammo.values).length > 0) api.setValues(ammo.values, send);

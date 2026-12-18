@@ -45,10 +45,31 @@ function getSummonSpellText(spell) {
 }
 
 // What the spell summons, from its text: the traits ("a creature that has the
-// animal trait", "a common celestial, fiend, or monitor of level -1"), or, when
-// it names one creature ("You summon a Phantasmal Minion."), that name
+// animal trait", "a common celestial, fiend, or monitor of level -1", or
+// required trait pairs like Summon Robot's construct + tech), or, when it names
+// one creature ("You summon a Phantasmal Minion.", "You summon an Animated Tech
+// Armor to fight for you."), that name
 function getSummonFilter(spell) {
   const text = getSummonSpellText(spell);
+  const requiredTraits = [];
+  const addRequired = (word) => {
+    const clean = `${word || ""}`.trim();
+    if (/^[a-z-]+$/.test(clean) && !SUMMON_TRAIT_STOPWORDS.includes(clean) && !requiredTraits.includes(clean)) {
+      requiredTraits.push(clean);
+    }
+  };
+  for (const match of text.matchAll(/\b(?:has|with) the ([a-z-]+)\s+and\s+([a-z-]+) traits?\b/g)) {
+    addRequired(match[1]);
+    addRequired(match[2]);
+  }
+  for (const match of text.matchAll(/\bsummon an? (?:common )?([a-z-]+) (?:that has|with) the ([a-z-]+) trait\b/g)) {
+    if (!SUMMON_TRAIT_STOPWORDS.includes(match[1])) {
+      addRequired(match[1]);
+      addRequired(match[2]);
+    }
+  }
+  if (requiredTraits.length > 1) return { traits: requiredTraits, matchAllTraits: true, names: [] };
+
   const traits = [];
   const add = (phrase) => {
     phrase
@@ -61,15 +82,33 @@ function getSummonFilter(spell) {
   };
   for (const match of text.matchAll(/\b(?:has|with) the ([a-z ,-]+?) traits?\b/g)) add(match[1]);
   for (const match of text.matchAll(/\bsummon an? (?:common )?([a-z ,-]+?) (?:of level|whose level)/g)) add(match[1]);
+  // Summon Robot summons technological constructs, excluding humanoids, undead,
+  // animals, oozes, fey, hazards and vehicles that also carry the tech trait
+  if (/^summon robot\b/i.test(`${spell?.name || ""}`.trim()) && traits.includes("tech")) {
+    const robotTraits = traits.includes("construct") ? traits : ["construct", ...traits];
+    return { traits: robotTraits, matchAllTraits: true, names: [] };
+  }
   if (traits.length) return { traits, names: [] };
-  const named = text.match(/\byou summon an? ([a-z][a-z' -]*?)\s*\./);
-  return { traits: [], names: named ? [named[1].trim()] : [] };
+  const named = text.match(
+    /\byou summon an? (?:common\s+)?([a-z][a-z' -]*?)(?:\s+to\s+(?:fight|serve|assist|aid|defend|protect|guard|carry)\b|\s+that\b|\s+whose\b|\s+of\s+level\b|\s*[,.;])/
+  );
+  const candidate = named ? named[1].trim() : "";
+  return {
+    traits: [],
+    names: candidate && !SUMMON_TRAIT_STOPWORDS.includes(candidate) ? [candidate] : [],
+  };
 }
 
 // "plant or fungus", "celestial, fiend, or monitor"
 function joinWithOr(words) {
   if (words.length < 3) return words.join(" or ");
   return `${words.slice(0, -1).join(", ")}, or ${words[words.length - 1]}`;
+}
+
+// "construct and tech"
+function joinWithAnd(words) {
+  if (words.length < 3) return words.join(" and ");
+  return `${words.slice(0, -1).join(", ")}, and ${words[words.length - 1]}`;
 }
 
 function escapeSummonRegex(text) {
@@ -94,15 +133,28 @@ function getSummonNameVariants(names) {
 }
 
 // The records query for the picker. Traits live under data, where $regex is
-// allowed; names need $in (see getSummonNameVariants).
+// allowed; names need $in (see getSummonNameVariants) and skip the summon-trait
+// level table because named summons conjure a specific statblock (e.g., Animate
+// Armor -> Animated Tech Armor).
 function getSummonQuery(filter, maxLevel) {
-  const query = { "data.level": { $lte: maxLevel } };
   if (filter.traits.length) {
-    query["data.traits"] = { $regex: `^(${filter.traits.map(escapeSummonRegex).join("|")})$`, $options: "i" };
-  } else if (filter.names.length) {
-    query.name = { $in: getSummonNameVariants(filter.names) };
+    if (filter.matchAllTraits && filter.traits.length > 1) {
+      return {
+        "data.level": { $lte: maxLevel },
+        $and: filter.traits.map((trait) => ({
+          "data.traits": { $regex: `^${escapeSummonRegex(trait)}$`, $options: "i" },
+        })),
+      };
+    }
+    return {
+      "data.level": { $lte: maxLevel },
+      "data.traits": { $regex: `^(${filter.traits.map(escapeSummonRegex).join("|")})$`, $options: "i" },
+    };
   }
-  return query;
+  if (filter.names.length) {
+    return { name: { $in: getSummonNameVariants(filter.names) } };
+  }
+  return { "data.level": { $lte: maxLevel } };
 }
 
 function getCreatureRarity(creature) {
@@ -110,12 +162,32 @@ function getCreatureRarity(creature) {
   return ["unique", "rare", "uncommon"].find((rarity) => traits.includes(rarity)) || "common";
 }
 
+// Client-side guard excluding hazards and vehicles and verifying trait/name
+// filters (including multi-trait AND filters such as Summon Robot).
+function matchesSummonFilter(creature, filter = null) {
+  const npcType = `${creature?.data?.type || ""}`.trim().toLowerCase();
+  if (npcType === "hazard" || npcType === "vehicle") return false;
+  if (!filter) return true;
+  if (filter.traits?.length) {
+    const creatureTraits = (creature?.data?.traits || []).map((trait) => `${trait || ""}`.trim().toLowerCase());
+    return filter.matchAllTraits
+      ? filter.traits.every((trait) => creatureTraits.includes(`${trait}`.toLowerCase()))
+      : filter.traits.some((trait) => creatureTraits.includes(`${trait}`.toLowerCase()));
+  }
+  if (filter.names?.length) {
+    const name = `${creature?.name || ""}`.trim().toLowerCase();
+    return filter.names.some((wanted) => `${wanted}`.trim().toLowerCase() === name);
+  }
+  return true;
+}
+
 // The picker's options: one per creature (the same creature in two sources
 // once), highest level first, with its rarity when it isn't common
-function getSummonOptions(creatures) {
+function getSummonOptions(creatures, filter = null) {
   const seen = new Set();
   return (creatures || [])
     .filter((creature) => {
+      if (!matchesSummonFilter(creature, filter)) return false;
       const key = `${`${creature?.name || ""}`.toLowerCase()}|${creature?.data?.level}`;
       if (!creature?._id || seen.has(key)) return false;
       seen.add(key);
@@ -154,16 +226,27 @@ function showSummonPicker(info) {
     api.showNotification(`${info?.spellName || "This spell"} doesn't say what it summons; pick a creature of level ${maxLevel} or lower.`, "yellow", "Summon");
     return;
   }
+  const isNamed = !filter.traits.length && filter.names.length > 0;
   api.getRecordsByQuery("npcs", getSummonQuery(filter, maxLevel), (creatures) => {
-    const options = getSummonOptions(creatures);
-    const what = joinWithOr(filter.traits.length ? filter.traits : filter.names);
+    const options = getSummonOptions(creatures, filter);
+    const what = filter.traits.length
+      ? filter.matchAllTraits
+        ? joinWithAnd(filter.traits)
+        : joinWithOr(filter.traits)
+      : joinWithOr(filter.names);
     if (!options.length) {
-      api.showNotification(`No ${what} creature of level ${maxLevel} or lower in this campaign.`, "yellow", "Summon");
+      api.showNotification(
+        isNamed
+          ? `No ${what} in this campaign.`
+          : `No ${what} creature of level ${maxLevel} or lower in this campaign.`,
+        "yellow",
+        "Summon",
+      );
       return;
     }
     api.showPrompt(
       info.spellName,
-      `A ${what} creature of level ${maxLevel} or lower.`,
+      isNamed ? `Summon ${what}.` : `A ${what} creature of level ${maxLevel} or lower.`,
       "Choose a creature...",
       options,
       null,

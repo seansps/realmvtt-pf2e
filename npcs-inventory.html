@@ -204,12 +204,20 @@
   </div>
 </div>
 </box>
-<!-- Starfinder Second Edition credits: hidden here, shown by variants/sf2e -->
+<!-- Starfinder Second Edition credits and UPB: hidden here, shown by variants/sf2e -->
 <box field="creditsBox" hidden="true">
   <div
-    style="display: flex; flex-direction: row; gap: 4px; margin-top: 4px; align-items: center"
+    style="display: flex; flex-direction: row; gap: 12px; margin-top: 4px; align-items: center; flex-wrap: wrap"
   >
-    <label variant="bold" size="xs" textalign="left" label="Credits"></label>
-    <numberfield placeholder="0" field="credits"></numberfield>
+    <div style="display: flex; flex-direction: row; gap: 4px; align-items: center">
+      <label variant="bold" size="xs" textalign="left" label="Credits"></label>
+      <numberfield placeholder="0" field="credits"></numberfield>
+    </div>
+    <box field="upbBox" hidden="true">
+      <div style="display: flex; flex-direction: row; gap: 4px; align-items: center">
+        <label variant="bold" size="xs" textalign="left" label="UPB"></label>
+        <numberfield placeholder="0" field="upb"></numberfield>
+      </div>
+    </box>
   </div>
 </box>

@@ -433,12 +433,25 @@ function addSpellcastingEntry(record) {
   });
 }
 
+// Resolve the enclosing spellcasting entry's data path from a spell or
+// overlay path (e.g. `data.spells.0.data.spells1.0` or
+// `data.spells.0.data.spells1.0.data.overlays.0` -> `data.spells.0`).
+function getSpellCastingEntryDataPath(dataPathToSpell) {
+  const path = String(dataPathToSpell || "");
+  if (!path) return "";
+  const baseSpellPath = path.replace(/\.data\.overlays\.\d+$/, "");
+  const parent = getNearestParentDataPath(baseSpellPath);
+  if (parent) return parent;
+  const match = baseSpellPath.match(/^(data\.spells\.\d+)\b/);
+  return match ? match[1] : "";
+}
+
 function getCastingRank(record, spell, dataPathToSpell) {
   // A signature spell cast at a chosen rank (check-tools.js)
   const chosenRank = parseInt(spell?.castRank, 10);
   if (chosenRank > 0) return chosenRank;
 
-  const pathParts = dataPathToSpell.split(".");
+  const pathParts = String(dataPathToSpell || "").split(".");
 
   // Find which spell list this is in (cantrips, spells1, spells2, etc.)
   // Path structure is like: data.spells.1.spells4.4
@@ -453,7 +466,7 @@ function getCastingRank(record, spell, dataPathToSpell) {
 
   // Determine the rank we're casting at
   let castingRank = spell?.data?.level || 1;
-  const spellCastingEntryDataPath = getNearestParentDataPath(dataPathToSpell);
+  const spellCastingEntryDataPath = getSpellCastingEntryDataPath(dataPathToSpell);
   const spellCastingEntry = api.getValueOnRecord(
     record,
     spellCastingEntryDataPath
@@ -481,11 +494,7 @@ function getCastingRank(record, spell, dataPathToSpell) {
 function getSpellCastContext(record, spell, dataPathToSpell) {
   const path = String(dataPathToSpell || "");
   if (!path) return {};
-  let entryPath = getNearestParentDataPath(path);
-  // An overlay's parent is its spell; the entry is one more up
-  if (/\.data\.overlays\.\d+$/.test(path)) {
-    entryPath = getNearestParentDataPath(entryPath);
-  }
+  const entryPath = getSpellCastingEntryDataPath(path);
   const entry = api.getValueOnRecord(record, entryPath);
   const isCantrip =
     /\.cantrips\.\d+/.test(path) ||
@@ -593,10 +602,11 @@ function calculateSpellDamage(record, spell, dataPathToSpell) {
   const castingRank = getCastingRank(record, spell, dataPathToSpell);
 
   // Get the spellcasting entry to determine attribute modifier
-  // Navigate up from spell path (e.g., data.spells.0.cantrips.0) to get spellcasting entry
-  const spellListPath = getNearestParentDataPath(dataPathToSpell); // e.g., data.spells.0.cantrips
-  const spellcastingEntryPath = getNearestParentDataPath(spellListPath); // e.g., data.spells.0
-  const spellcastingEntry = api.getValue(spellcastingEntryPath);
+  // Navigate up from spell or overlay path to get the enclosing spellcasting entry
+  const spellcastingEntryPath = getSpellCastingEntryDataPath(dataPathToSpell);
+  const spellcastingEntry =
+    api.getValueOnRecord(record, spellcastingEntryPath) ||
+    api.getValue(spellcastingEntryPath);
 
   let attributeMod = 0;
   if (spellcastingEntry) {
@@ -1606,17 +1616,8 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
     });
   });
 
-  // We'll need to mark the spell as cast unless it was a catrip / focus / innate / or spontaneus spell
-  let dataPathToSpellCastingEntry = getNearestParentDataPath(dataPathToSpell);
-
-  // For overlay spells, we need to navigate up one more level to reach the spellcasting entry
-  // Overlay path: data.spells.0.data.spells1.0.data.overlays.3 -> data.spells.0.data.spells1.0 -> data.spells.0
-  // Regular spell path: data.spells.0.data.spells1.0 -> data.spells.0
-  if (isOverlay) {
-    dataPathToSpellCastingEntry = getNearestParentDataPath(
-      dataPathToSpellCastingEntry
-    );
-  }
+  // Resolve the enclosing spellcasting entry for both regular spells and overlays
+  const dataPathToSpellCastingEntry = getSpellCastingEntryDataPath(dataPathToSpell);
 
   let spellCastingEntry = api.getValueOnRecord(
     record,
@@ -1645,13 +1646,14 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
   const isFocus = type === "focus";
   const isInnate = type === "innate" || type === "item";
 
-  if (!isSpontaneous && !isFocus && !isInnate && !isCantrip) {
+  // An overlay is part of a cast already made, so it spends no slot, focus point, or use
+  if (!isOverlay && !isSpontaneous && !isFocus && !isInnate && !isCantrip) {
     valuesToSet[`${dataPathToSpell}.data.used`] = true;
     valuesToSet[`${dataPathToSpell}.fields.nameUsedBox.hidden`] = false;
     valuesToSet[`${dataPathToSpell}.fields.nameBox.hidden`] = true;
   }
 
-  if (spellCastingEntry.data?.type === "focus" && !isCantrip) {
+  if (!isOverlay && spellCastingEntry.data?.type === "focus" && !isCantrip) {
     // A character spends from their one focus pool (spell-entries.js), an NPC
     // from the entry's own
     const isCharacter = record.recordType === "characters";
@@ -1679,7 +1681,7 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
     }
   }
 
-  if (isSpontaneous && !isCantrip) {
+  if (!isOverlay && isSpontaneous && !isCantrip) {
     // Spontaneous spells use the `useSpellsX` field to track
     const usedSpells =
       spellCastingEntry.data?.[`usedSpells${castingRank}`] || 0;
@@ -1697,7 +1699,7 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
     ] = newUsedSpells;
   }
 
-  if (isInnate && !isCantrip && !itemSpellCast) {
+  if (!isOverlay && isInnate && !isCantrip && !itemSpellCast) {
     const spellUses = spell?.data?.uses || 0;
 
     if (spellUses <= 0) {
@@ -1893,6 +1895,13 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
           overlayActionIcon = ":reaction:";
         }
 
+        // Preserve an explicitly chosen rank (such as a signature spell's rank)
+        // when casting an overlay from this card.
+        const chosenCastRank = parseInt(spell?.castRank, 10) || 0;
+        const overlaySpellExpr =
+          chosenCastRank > 0
+            ? `{ ...overlaySpell, castRank: ${chosenCastRank} }`
+            : "overlaySpell";
         // Sanitize overlay name: replace spaces with underscores, remove special characters
         const overlayMacroName = overlayName
           .replace(/\s+/g, "_")
@@ -1908,7 +1917,7 @@ api.getRecord('${record.recordType}', '${record._id}', (updatedRecord) => {
     console.warn('Overlay spell not found');
   }
   else {
-    castSpell(updatedRecord, overlaySpell, '${overlayDataPath}', true);
+    castSpell(updatedRecord, ${overlaySpellExpr}, '${overlayDataPath}', true);
   }
 });
 \`\`\``;
@@ -1929,14 +1938,16 @@ api.getRecord('${record.recordType}', '${record._id}', (updatedRecord) => {
   // Send the message
   api.sendMessage(message, undefined, [], tags);
 
-  // Update values (then a used-up scroll goes; item-spells.js)
-  api.setValuesOnRecord(
-    record,
-    valuesToSet,
-    itemSpellCast?.use?.bulk
-      ? () => finishItemSpellCast(record, itemSpellCast.use)
-      : undefined
-  );
+  // Update values when anything changed (then a used-up scroll goes; item-spells.js)
+  if (Object.keys(valuesToSet).length > 0 || itemSpellCast?.use?.bulk) {
+    api.setValuesOnRecord(
+      record,
+      valuesToSet,
+      itemSpellCast?.use?.bulk
+        ? () => finishItemSpellCast(record, itemSpellCast.use)
+        : undefined
+    );
+  }
 
   // Stupefied, grabbed (manipulate) and deafened (auditory): the flat check
   // to cast, rolled now; a failure is reported (check-tools.js)

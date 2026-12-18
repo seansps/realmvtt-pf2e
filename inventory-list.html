@@ -3,10 +3,15 @@
     const itemDataPath = getNearestParentDataPath(dataPath);
     const item = api.getValue(itemDataPath);
     const isAmmo = item?.data?.itemCategory?.toLowerCase() === "ammo";
-    const isThrown = item?.data?.traits?.some((trait) =>
-      trait.toLowerCase().startsWith("thrown")
+    const traits = Array.isArray(item?.data?.traits) ? item.data.traits : [];
+    const isThrown = traits.some((trait) =>
+      String(trait || "").trim().toLowerCase().startsWith("thrown")
     );
-    const isBomb = item?.data?.group?.toLowerCase() === "bomb";
+    const group = String(item?.data?.group || "").trim().toLowerCase();
+    const isBomb = group === "bomb";
+    const isGrenade =
+      group === "grenade" ||
+      traits.some((trait) => String(trait || "").trim().toLowerCase() === "grenade");
 
     const totalBulk = updateTotalBulk(record, false);
     let valuesToSet = {
@@ -17,7 +22,7 @@
       api.sendMessage(encumbrance);
     }
 
-    // Determine if any ammo values need adjusting (if it's ammo, a thrown weapon, or a bomb)
+    // Determine if any ammo values need adjusting (if it's ammo, a thrown weapon, a bomb, or a grenade)
     if (isAmmo) {
       const inventory = record?.data?.inventory || [];
       inventory.forEach((inventoryItem, index) => {
@@ -25,7 +30,7 @@
           valuesToSet[`data.inventory.${index}.data.ammo`] = value;
         }
       });
-    } else if (isThrown || isBomb) {
+    } else if (isThrown || isBomb || isGrenade) {
       valuesToSet[`${itemDataPath}.data.ammo`] = value;
     }
 

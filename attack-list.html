@@ -129,15 +129,20 @@
     let ammoSelected = weapon?.data?.ammoSelect;
     const newAmmoCount = weapon?.data?.ammo;
 
-    // Bombs and thrown weapons don't use ammo select
-    const isBomb = weapon?.data?.group?.toLowerCase() === "bomb";
-    const isThrown = weapon?.data?.traits?.some((trait) =>
-      trait.toLowerCase().startsWith("thrown"),
+    // Bombs, grenades, and thrown weapons don't use ammo select
+    const group = String(weapon?.data?.group || "").trim().toLowerCase();
+    const traits = Array.isArray(weapon?.data?.traits) ? weapon.data.traits : [];
+    const isBomb = group === "bomb";
+    const isGrenade =
+      group === "grenade" ||
+      traits.some((trait) => String(trait || "").trim().toLowerCase() === "grenade");
+    const isThrown = traits.some((trait) =>
+      String(trait || "").trim().toLowerCase().startsWith("thrown"),
     );
 
     // If we need ammo select, and we don't have it, return
-    if (!ammoSelected && !isBomb && !isThrown) return;
-    else if (isBomb || isThrown) {
+    if (!ammoSelected && !isBomb && !isGrenade && !isThrown) return;
+    else if (isBomb || isGrenade || isThrown) {
       // In this case, we just use the weapon itself as the ammo selected
       ammoSelected = weapon._id;
     }
