@@ -11180,12 +11180,73 @@ function isOffGuardDueToFlanking({
   return false;
 }
 
+// Damage that isn't physical: energy, mental, poison and the rest
+function isEnergyDamage(damage = "") {
+  return /\b(fire|cold|acid|electric|electricity|lightning|sonic|thunder|mental|psychic|poison|force|void|vitality|radiant|necrotic|spirit)\b/i.test(
+    `${damage}`,
+  );
+}
+
+// The look of a Starfinder weapon, from its group (character weapons) or its
+// name (NPC attacks), or null. Ranged energy weapons fire a bolt_3 beam:
+// lasers red with laser_1, plasma blue-white, cryo icy blue, shock lightning.
+function getStarfinderWeaponAnimation(name = "", group = "", damage = "", isRanged = false) {
+  const text = `${name}`.toLowerCase();
+  const weaponGroup = `${group}`.toLowerCase();
+  const beam = (sound, hue, contrast, brightness) => ({
+    animationName: "bolt_3",
+    sound,
+    hue,
+    contrast,
+    brightness,
+    moveToDestination: true,
+    stretchToDestination: false,
+    destinationOnly: false,
+  });
+  const explosion = {
+    animationName: "explosion_1",
+    sound: "explosive_1",
+    moveToDestination: false,
+    stretchToDestination: false,
+    destinationOnly: true,
+    hue: undefined,
+  };
+  if (weaponGroup === "grenade" || /\bgrenade\b/.test(text)) return explosion;
+  if (!isRanged) return null;
+  if (weaponGroup === "laser" || /\b(laser|laserdisc|aeon)\b/.test(text)) return beam("laser_1", 0, 1.0, 0.1);
+  if (weaponGroup === "plasma" || /\bplasma\b|starfall/.test(text)) return beam("laser_2", 200, 1.0, 0.5);
+  if (weaponGroup === "cryo" || /\b(cryo|numbing beam|frostmaw|zero cannon)\b/.test(text)) return beam("laser_3", 190, 1.0, 0.6);
+  if (weaponGroup === "shock" || /\b(arc (pistol|rifle|emitter)|volt caster|shock caster)\b/.test(text)) {
+    return {
+      animationName: "lightning_1",
+      sound: "lightning_1",
+      hue: 244,
+      opacity: 0.5,
+      contrast: 1.0,
+      brightness: 0.5,
+      moveToDestination: true,
+      stretchToDestination: true,
+      destinationOnly: false,
+    };
+  }
+  if (weaponGroup === "sonic" || /\b(boom (pistol|shot)|screamer|dirge pistol)\b/.test(text)) {
+    return { animationName: "air_1", sound: "air_1", hue: undefined, moveToDestination: true, stretchToDestination: false, destinationOnly: false };
+  }
+  if (weaponGroup === "mental") return { animationName: "bolt_1", sound: "laser_3", hue: 330, contrast: 1.0, brightness: 0.2 };
+  if (["projectile", "sniper"].includes(weaponGroup) || /\b(machine gun|autotarget|gyrojet|coil rifle|magnetar)\b/.test(text)) {
+    if (isEnergyDamage(damage)) return null;
+    return { animationName: "bullet_2", sound: "gun_1", hue: undefined, moveToDestination: true, stretchToDestination: false, destinationOnly: false };
+  }
+  return null;
+}
+
 // Automatically determine an animation based on the attack or spell damage and ranged/melee
 function getAnimationFor({
   abilityName,
   damage = "",
   healing = "",
   isRanged = false,
+  group = "",
 }) {
   if (!abilityName) return null;
 
@@ -11331,6 +11392,9 @@ function getAnimationFor({
   } else if (abilityName.toLowerCase().includes("whip")) {
     animation.animationName = "slash_1";
     animation.sound = "whip_1";
+  } else if (isEnergyDamage(damage) && /pistol|rifle|shotgun|revolver|carbine|cannon/i.test(abilityName)) {
+    // A Starfinder energy gun (Arc Pistol, Numbing Beam Rifle): its damage
+    // type's look above, refined by getStarfinderWeaponAnimation below
   } else if (abilityName.toLowerCase().includes("pistol")) {
     animation.animationName = "bullet_2";
     animation.sound = "gun_1";
@@ -11374,6 +11438,11 @@ function getAnimationFor({
     animation.stretchToDestination = false;
     animation.destinationOnly = true;
   }
+
+  // Starfinder weapon groups and names (laser, plasma, shock, cryo, sonic,
+  // projectile, grenade)
+  const starfinder = damage ? getStarfinderWeaponAnimation(abilityName, group, damage, isRanged) : null;
+  if (starfinder) Object.assign(animation, starfinder);
 
   if (!damage && !healing) {
     if (abilityName.match(/\bshield\b/i)) {

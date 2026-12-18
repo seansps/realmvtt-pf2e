@@ -648,6 +648,7 @@ if (animation && animation.animationName) {
     abilityName: attack,
     damage,
     isRanged,
+    group: weaponGroup,
   });
   if (defaultAnimation && defaultAnimation.animationName) {
     if (isRanged && targetId) {

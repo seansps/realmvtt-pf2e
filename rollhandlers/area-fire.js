@@ -191,6 +191,36 @@ function getAreaFireRollNotes(record, weapon, area, targets = []) {
   });
 }
 
+// The weapon's animation at each targeted creature, 3 times over (a volley):
+// its own animation if it has one, else the detected one (getAnimationFor)
+function getAreaFireAnimation(weapon) {
+  const own = weapon?.data?.animation;
+  if (own?.animationName) return { ...own, count: 3 };
+  const types = [
+    weapon?.data?.damage?.damageType,
+    ...(Array.isArray(weapon?.data?.damageRolls) ? weapon.data.damageRolls.map((roll) => roll?.data?.type) : []),
+  ].filter(Boolean);
+  const detected =
+    typeof getAnimationFor === "function"
+      ? getAnimationFor({
+          abilityName: weapon?.name || "",
+          damage: types.join(" ") || "untyped",
+          isRanged: true,
+          group: weapon?.data?.group || "",
+        })
+      : null;
+  return detected?.animationName ? { ...detected, count: 3 } : null;
+}
+
+function playAreaFireAnimation(token, weapon, targets = []) {
+  const animation = getAreaFireAnimation(weapon);
+  if (!animation || !token?._id || typeof api.playAnimation !== "function") return;
+  targets
+    .map((target) => target?.token || target)
+    .filter((target) => target?._id)
+    .forEach((target) => api.playAnimation(animation, token._id, target._id));
+}
+
 // The chat card: area, save button, damage button
 function getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammoNote, notes = null) {
   const fence = "```";
@@ -242,6 +272,7 @@ function performAreaFire(record, weapon, weaponDataPath, prefer = "") {
   const send = () => {
     api.sendMessage(getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammo.note, notes));
     if (turnAttack) logTurnAttack(turnAttack);
+    playAreaFireAnimation(token, weapon, targets);
   };
   if (Object.keys(ammo.values).length > 0) api.setValues(ammo.values, send);
   else send();
