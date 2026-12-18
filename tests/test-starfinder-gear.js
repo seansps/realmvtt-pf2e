@@ -96,6 +96,24 @@ section("Area Fire and Auto-Fire");
   assert("a stellar cannon fires missiles", look("Stellar Cannon", "piercing", true, "projectile"), ["explosion_1", "explosive_1"]);
   assert("a caramel cannon isn't a gun", look("Caramel Cannon", "slashing", true, "projectile")[1] !== "gun_1", true);
   assert("a Pathfinder longsword is unchanged", look("Longsword", "slashing", false, "sword"), ["slash_1", "slash_2"]);
+  assert("a grenade launcher isn't a grenade", ctx.isGrenadeWeapon({ name: "Grenade Launcher (Commercial)", data: { type: "weapon", group: "grenade", traits: ["tech"] } }), false);
+  assert("Auto-Fire offers 1 to 20 creatures", [ctx.getAutoFireCountOptions().length, ctx.getAutoFireCountOptions()[0].value], [20, "1"]);
+  {
+    let prompted = null;
+    let sent = null;
+    const saved = { getTargets: ctx.api.getTargets, showPrompt: ctx.api.showPrompt, sendMessage: ctx.api.sendMessage, setValues: ctx.api.setValues, getToken: ctx.api.getToken, showNotification: ctx.api.showNotification };
+    ctx.api.getTargets = () => [];
+    ctx.api.showPrompt = (title, label, ph, options, def, cb) => { prompted = label; cb("3"); };
+    ctx.api.setValues = (values, cb) => { sent = values; cb && cb(); };
+    ctx.api.sendMessage = () => {};
+    ctx.api.getToken = () => null;
+    ctx.api.showNotification = () => {};
+    const rotolaser = weapon(["tech", "automatic"], { ammo: 10, range: 60 });
+    ctx.performAreaFire({ _id: "pc", recordType: "characters", data: { classDC: 15, inventory: [rotolaser] } }, rotolaser, "data.inventory.0", "auto-fire");
+    assert("Auto-Fire with no targets asks how many creatures", /How many creatures/.test(prompted || ""), true);
+    assert("3 creatures: expend 6", sent && sent["data.inventory.0.data.ammo"], 4);
+    Object.assign(ctx.api, saved);
+  }
   assert("Pathfinder pistols keep the gun look", ctx.getAnimationFor({ abilityName: "Dueling Pistol", damage: "piercing", isRanged: true }).animationName, "bullet_2");
   assert("a Pathfinder weapon's Expend is its field", ctx.getWeaponExpend(weapon([], { expend: 3 })), 3);
   const npc = { name: "Area Fire", data: { bonus: 12, areaFire: { action: "area-fire", type: "cone", value: 30 } } };

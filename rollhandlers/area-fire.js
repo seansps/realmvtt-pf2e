@@ -26,13 +26,16 @@
 // Fire button with that DC instead of its Strikes (the reference data's NPC area attack;
 // without a dc it is 10 + the attack's bonus).
 // Not covered: placing the area on the map. Auto-Fire spends ammo for the
-// creatures targeted when it is used.
+// creatures targeted when it is used, or asks how many are in the cone when
+// none are.
 
 function getAreaFireTraits(weapon) {
   return getTraitNameList(weapon?.data?.traits || []).map((t) => String(t).trim().toLowerCase());
 }
 
 function isGrenadeWeapon(weapon) {
+  // A grenade launcher (grenade group) fires grenades but isn't one
+  if (getBaseItemSlug(weapon) === "grenade-launcher" || /\bgrenade launcher\b/i.test(`${weapon?.name || ""}`)) return false;
   if (`${weapon?.data?.group || ""}`.trim().toLowerCase() === "grenade") return true;
   const traits = getAreaFireTraits(weapon);
   return traits.includes("grenade") || getBaseItemSlug(weapon) === "grenade";
@@ -252,7 +255,36 @@ function performAreaFire(record, weapon, weaponDataPath, prefer = "") {
   }
   const dc = area.dc || getAreaFireDC(record, weapon);
   const targets = (typeof api.getTargets === "function" && api.getTargets()) || [];
-  const ammo = getAreaFireAmmoValues(record, weapon, weaponDataPath, area, targets.length);
+  // Auto-Fire spends 2 per creature in the cone: with none targeted, ask how
+  // many there are (character weapons; NPC stat blocks track no ammunition)
+  if (area.action === "auto-fire" && targets.length === 0 && weaponDataPath && record?.recordType !== "npcs" && !area.dc) {
+    api.showPrompt(
+      "Auto-Fire",
+      `How many creatures are in the ${area.size}-foot cone? Auto-Fire expends 2 per creature.`,
+      "Select...",
+      getAutoFireCountOptions(),
+      null,
+      (choice) => {
+        const count = parseInt(Array.isArray(choice) ? choice[0] : choice, 10);
+        if (count > 0) fireArea(record, weapon, weaponDataPath, area, dc, targets, count);
+      },
+      "Fire",
+      "Cancel",
+    );
+    return;
+  }
+  fireArea(record, weapon, weaponDataPath, area, dc, targets, targets.length);
+}
+
+// The creature counts the Auto-Fire prompt offers
+function getAutoFireCountOptions(max = 20) {
+  return Array.from({ length: max }, (_, i) => ({ label: `${i + 1}`, value: `${i + 1}` }));
+}
+
+// Spend the ammunition and post the card. targetCount: the creatures in the
+// area (the targets, or the number given for Auto-Fire)
+function fireArea(record, weapon, weaponDataPath, area, dc, targets, targetCount) {
+  const ammo = getAreaFireAmmoValues(record, weapon, weaponDataPath, area, targetCount);
   if (ammo.values === null) {
     api.showNotification(ammo.note, "red", "Out of Ammo");
     return;
