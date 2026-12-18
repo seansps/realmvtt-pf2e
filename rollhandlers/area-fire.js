@@ -79,7 +79,8 @@ function getWeaponAreaFire(weapon, prefer = "") {
   if (!weapon || weapon.data?.type !== "weapon") return null;
   const traits = getAreaFireTraits(weapon);
   const range = parseInt(weapon.data?.range || 0, 10) || 0;
-  const expend = getAreaFireTraitValue(traits, "expend") || 1;
+  // The Expend trait, or the weapon's Expend field
+  const expend = getAreaFireTraitValue(traits, "expend") || parseInt(weapon.data?.expend, 10) || 1;
 
   const areaFire = (() => {
     if (isGrenadeWeapon(weapon)) {
