@@ -144,7 +144,8 @@ function getAreaFireAmmoValues(weapon, weaponDataPath, area) {
 // The chat card: area, save button, damage button
 function getAreaFireMessage(record, weapon, weaponDataPath, area, dc, ammoNote) {
   const fence = "```";
-  const glyph = area.actions === 1 ? "[one-action]" : "[two-actions]";
+  // Chat cards draw action icons from :one-action: / :two-actions: (common.js)
+  const glyph = area.actions === 1 ? ":one-action:" : ":two-actions:";
   const shape = `${area.size}-foot ${area.shape}`;
   const expend =
     area.action === "auto-fire" ? "Expend 2 per creature in the area." : ammoNote || `Expend ${area.expend}.`;

@@ -76,6 +76,8 @@ section("Area Fire and Auto-Fire");
   assert("NPC area attack: DC 10 + bonus", ctx.getNpcAreaFireLabel(npc), "Area Fire DC 22");
   assert("NPC area attack: its area", [ctx.getWeaponAreaFire(npc).shape, ctx.getWeaponAreaFire(npc).size], ["cone", 30]);
   assert("an NPC Strike has no area button", ctx.getNpcAreaFireLabel({ data: { bonus: 12 } }), "");
+  const card = ctx.getAreaFireMessage({ _id: "r1", recordType: "characters" }, weapon(["tech", "automatic"]), "data.inventory.0", auto, 19, "");
+  assert("the card uses the chat action icon", card.includes(":two-actions:") && !card.includes("[two-actions]"), true);
 }
 
 process.exitCode = summary() > 0 ? 1 : 0;
