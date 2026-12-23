@@ -591,7 +591,7 @@ The campaign setting `secretChecks` (off by default; GM Core lets a GM roll secr
 
 ## Animations
 
-An attack, spell or ability with no animation set gets one from `getAnimationFor` (common.js). Weapons keep the looks in this ruleset; everything else comes from `rollhandlers/fx-picker.js`, which is shared with the other rulesets (5e, Level Up, PF1e, PF2e, 4e, Draw Steel, Shadowdark): change it in all of them. Play a picked animation with `fxPlay`, not `api.playAnimation`.
+An attack, spell or ability with no animation set gets one from `getAnimationFor` (common.js). Weapons keep the looks in this ruleset; everything else comes from `rollhandlers/fx-picker.js`, which is shared with the other rulesets (5e, Level Up, PF1e, PF2e, 4e, Draw Steel, Shadowdark): change it in all of them. Play a picked animation with `fxPlay`, not `api.playAnimation`. `castSpell` sends the spell's traits, which decide most looks: what a spell is made of (water, earth, air, wood, metal, void) when its damage is physical, and what it does when it deals none (`FX_TRAIT_CUES`, then words in its name, `FX_WORD_CUES`). `isSelfSpell` finds spells on their caster: no range and no target written. A weapon or natural attack keeps its own look and energy damage colors it (`getWeaponAnimationFor`).
 
 ## Realm VTT API Reference
 
