@@ -1766,6 +1766,13 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
       healing: isHealing,
       isRanged: isRangedSpell(range),
       isSpell: true,
+      shape: { burst: "area", cone: "cone", emanation: "emanation", line: "line" }[area?.type] || "",
+      scale: Math.min(2.5, Math.max(0.25, (parseInt(area?.value, 10) || 20) / 20)),
+      attack: !!spell?.data?.defense?.passive?.statistic,
+      hostile: !!(spell?.data?.defense?.passive?.statistic || spell?.data?.defense?.save?.statistic),
+      self: /^self$/i.test(`${range || ""}`.trim()),
+      school: getSpellLookSchool(spell?.data?.traits),
+      source: [spell?.data?.traditions || []].flat().join(" "),
     });
 
   let hasAttackMacro = false;
@@ -1957,6 +1964,6 @@ api.getRecord('${record.recordType}', '${record._id}', (updatedRecord) => {
 
   // Play animation only if not using attack macro (macro handles animation)
   if (animation && tokenId && !hasAttackMacro) {
-    api.playAnimation(animation, tokenId, targetId);
+    fxPlay(animation, tokenId, animation.fx ? targets : [targetId]);
   }
 }

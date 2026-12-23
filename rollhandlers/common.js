@@ -11320,8 +11320,53 @@ function getStarfinderWeaponAnimation(name = "", group = "", damage = "", isRang
   return null;
 }
 
+// How a spell with no school (the remaster dropped them) looks, from its traits
+function getSpellLookSchool(traits = []) {
+  const looks = [
+    ["illusion", "illusion"],
+    ["summon", "conjuration"],
+    ["incarnate", "conjuration"],
+    ["emotion", "enchantment"],
+    ["charm", "enchantment"],
+    ["mental", "enchantment"],
+    ["sleep", "enchantment"],
+    ["void", "necromancy"],
+    ["death", "necromancy"],
+    ["curse", "necromancy"],
+    ["polymorph", "transmutation"],
+    ["morph", "transmutation"],
+    ["detection", "divination"],
+    ["prediction", "divination"],
+    ["revelation", "divination"],
+    ["scrying", "divination"],
+  ];
+  const has = (Array.isArray(traits) ? traits : []).map((trait) => `${trait}`.toLowerCase());
+  const schools = ["abjuration", "conjuration", "divination", "enchantment", "evocation", "illusion", "necromancy", "transmutation"];
+  return schools.find((school) => has.includes(school)) || (looks.find(([trait]) => has.includes(trait)) || [])[1] || "";
+}
+
+// An animation for a Strike, spell or area weapon that has none set. Weapons
+// and unarmed attacks keep the looks below; everything else is fxPick's
+// (fx-picker.js), which also takes shape, scale, attack, hostile, school,
+// source and self.
+function getAnimationFor(options) {
+  const { abilityName, damage = "", healing = "", isRanged = false, isSpell = false, group = "" } = options;
+  if (!abilityName) return null;
+  return fxFor(
+    {
+      ...options,
+      name: abilityName,
+      damage,
+      healing: !!healing,
+      ranged: isRanged,
+      weapon: !isSpell && (!!group || !!getStarfinderWeaponAnimation(abilityName, group, damage, isRanged)),
+    },
+    () => getWeaponAnimationFor(options),
+  );
+}
+
 // Automatically determine an animation based on the attack or spell damage and ranged/melee
-function getAnimationFor({
+function getWeaponAnimationFor({
   abilityName,
   damage = "",
   healing = "",

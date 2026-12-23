@@ -589,6 +589,10 @@ The campaign setting `secretChecks` (off by default; GM Core lets a GM roll secr
 - Lists (traits, features, etc.) typically have both array and object representations
 - Always check for existing data before initializing defaults
 
+## Animations
+
+An attack, spell or ability with no animation set gets one from `getAnimationFor` (common.js). Weapons keep the looks in this ruleset; everything else comes from `rollhandlers/fx-picker.js`, which is shared with the other rulesets (5e, Level Up, PF1e, PF2e, 4e, Draw Steel, Shadowdark): change it in all of them. Play a picked animation with `fxPlay`, not `api.playAnimation`.
+
 ## Realm VTT API Reference
 
 See the `realm-vtt-api` skill for the API surface (data management, dice rolling, token management), the roll-type and metadata rules, and recipes for adding character options, calculations, and UI components.

@@ -632,6 +632,10 @@ message = `
 
 api.sendMessage(message, modifiedRoll, [], [...tags]);
 
+// Whether it landed, when the card says so; an animation picked for the attack
+// shows its impact only on a hit
+let outcome = "";
+if (noteDegree !== null && noteDegree !== undefined) outcome = noteDegree >= 1 ? "hit" : "miss";
 if (animation && animation.animationName) {
   if (
     (animation.moveToDestination ||
@@ -642,20 +646,17 @@ if (animation && animation.animationName) {
     // These require a target token to be set
     return;
   }
-  api.playAnimation(animation, tokenId, targetId);
+  fxPlay(fxOutcome(animation, outcome), tokenId, [targetId]);
 } else if (animation === undefined && damage) {
   const defaultAnimation = getAnimationFor({
     abilityName: attack,
     damage,
     isRanged,
     group: weaponGroup,
+    isSpell: !!data?.roll?.metadata?.isSpell,
+    attack: true,
+    hostile: true,
   });
-  if (defaultAnimation && defaultAnimation.animationName) {
-    if (isRanged && targetId) {
-      // Only play the animation for ranged attacks if we have a target token
-      api.playAnimation(defaultAnimation, tokenId, targetId);
-    } else if (!isRanged && tokenId) {
-      api.playAnimation(defaultAnimation, tokenId, targetId);
-    }
-  }
+  // A ranged attack needs a target to fly to
+  if (targetId || !isRanged) fxPlay(fxOutcome(defaultAnimation, outcome), tokenId, [targetId]);
 }

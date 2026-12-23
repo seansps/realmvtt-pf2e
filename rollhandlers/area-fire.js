@@ -225,7 +225,7 @@ function playAreaFireAnimation(token, weapon, targets = []) {
   targets
     .map((target) => target?.token || target)
     .filter((target) => target?._id)
-    .forEach((target) => api.playAnimation(animation, token._id, target._id));
+    .forEach((target) => fxPlay(animation, token._id, [target]));
 }
 
 // The chat card: area, save button, damage button
