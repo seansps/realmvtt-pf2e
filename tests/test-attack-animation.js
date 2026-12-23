@@ -44,4 +44,29 @@ assert.deepEqual(play, { from: "me", to: "foe", ...chosen }, "a chosen animation
 assert.equal(attack(14, { ...sword, animation: { animationName: "" } }).length, 0, "None stays silent");
 assert.equal(attack(14, { attack: "Longbow", damage: "1d8 piercing", isRanged: true, targetId: undefined }).length, 0, "an arrow needs a target");
 
+// Mundane and creature attacks keep their weapon's look; energy only colors it
+const pick = (attackName, damage, isRanged = false) => make().getAnimationFor({ abilityName: attackName, damage, isRanged, attack: true, hostile: true });
+const name = (...args) => pick(...args).animationName;
+assert.equal(name("Claw", "1d8 slashing"), "claws_1");
+assert.equal(name("Claws (True Form Only)", "1d8 slashing"), "claws_1");
+assert.equal(name("Bite", "2d6 piercing + 1d6 fire"), "pierce_1", "a fiery bite is still a bite");
+assert.equal(pick("Bite", "2d6 piercing + 1d6 fire").hue, 16);
+assert.equal(name("Fist", "1d6 bludgeoning + 1d6 cold"), "bludgeon_1");
+assert.equal(name("Slam", "2d6 fire"), "bludgeon_1");
+assert.equal(name("Longbow", "1d8 piercing + 1d6 cold", true), "arrow_1");
+assert.equal(name("Chakram", "1d8 slashing", true), "arrow_2", "a thrown blade isn't a magic missile");
+assert.equal(name("Blunderbuss", "1d8 piercing", true), "bullet_2");
+assert.equal(name("Blowgun", "1 piercing", true), "arrow_2");
+assert.equal(name("Sword Pistol", "1d6 piercing"), "pierce_1", "no shot fired in melee");
+assert.equal(name("Spear", "1d8 piercing + 1d6 electricity"), "pierce_1");
+assert.equal(name("Ghostly Claw", "3d6 void"), "claws_1");
+
+// Most spells on their caster say so by having no range or target
+const { isSelfSpell } = make();
+assert.equal(isSelfSpell({ data: {} }, ""), true);
+assert.equal(isSelfSpell({ data: { target: "1 creature" } }, "30 feet"), false);
+assert.equal(isSelfSpell({ data: { target: "1 creature" } }, ""), false);
+assert.equal(isSelfSpell({ data: { damage: [{ data: { formula: "1d6", type: "piercing" } }] } }, ""), false);
+assert.equal(isSelfSpell({ data: { damage: [{ data: { formula: "1d8", kinds: ["healing"] } }] } }, ""), true);
+
 console.log("attack animation tests: ok");

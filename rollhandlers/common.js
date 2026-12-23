@@ -11359,11 +11359,41 @@ function getAnimationFor(options) {
       damage,
       healing: !!healing,
       ranged: isRanged,
-      weapon: !isSpell && (!!group || !!getStarfinderWeaponAnimation(abilityName, group, damage, isRanged)),
+      weapon:
+        !isSpell &&
+        (!!group ||
+          !!getStarfinderWeaponAnimation(abilityName, group, damage, isRanged) ||
+          (!isRanged && (isClawAttack(abilityName) || !!getBlowByName(abilityName)))),
     },
     () => getWeaponAnimationFor(options),
   );
 }
+
+// What a weapon or natural attack looks like by its name, for one that deals only
+// energy damage (a ghost's claw, a plasma sword)
+function getBlowByName(name) {
+  const text = `${name || ""}`.toLowerCase();
+  if (/\b(\w*sword|\w*axe|\w*blade|knife|sickle|scythe|saber|scimitar|cutlass|glaive|katana)\b/.test(text)) return "slashing";
+  if (/\b(rapier|\w*spear|lance|pike|dagger|trident|horns?|tusks?|gore|sting|stinger|beak|bite|jaws|fangs?|mandibles)\b/.test(text)) return "piercing";
+  if (/\b(\w*hammer|\w*mace|club|\w*staff|flail|maul|fists?|slam|hoof|hooves|tail|foot|wing|pseudopod|tentacles?|unarmed)\b/.test(text)) return "bludgeoning";
+  return "";
+}
+
+const isClawAttack = (name) => /\b(claws?|talons?|nails|rend)\b/i.test(`${name || ""}`);
+
+// How energy colors a weapon that deals it along with its own damage
+const WEAPON_TINTS = [
+  [/fire/, { hue: 16, contrast: 1.0, brightness: 0.6 }],
+  [/cold/, { hue: 180, contrast: 1.0, brightness: 0.5 }],
+  [/acid/, { hue: 100, contrast: 1.0, brightness: 0.8 }],
+  [/lightning|electric/, { hue: 244, contrast: 1.0, brightness: 0.5 }],
+  [/poison/, { hue: 128, contrast: 1.0, brightness: 0.1 }],
+  [/necrotic|void/, { hue: 272, contrast: 1.0, brightness: 0.1 }],
+  [/radiant|vitality|spirit/, { hue: 50, contrast: 1.0, brightness: 0.8 }],
+  [/thunder|sonic/, { hue: 244, contrast: 1.0, brightness: 0.8 }],
+  [/force/, { hue: 284, contrast: 1.0, brightness: 0.2 }],
+  [/psychic|mental/, { hue: 330, contrast: 1.0, brightness: 0.2 }],
+];
 
 // Automatically determine an animation based on the attack or spell damage and ranged/melee
 function getWeaponAnimationFor({
@@ -11415,8 +11445,36 @@ function getWeaponAnimationFor({
     return animation;
   }
 
+  // A weapon that also deals energy damage is still a weapon: a flaming spear is a
+  // spear colored by fire. Only pure energy takes the energy's own look.
+  const gun = isRanged && (group === "firearm" || /\b((?!blow)\w*gun|blunderbuss|pepperbox|derringer|carbine|\w*pistol|\w*rifle|musket|arquebus|shotgun|revolver)\b/i.test(abilityName));
+  const bow = ["bow", "crossbow"].includes(group) || (/\b\w*bow\b/i.test(abilityName) && !/\b(elbow|rainbow)\b/i.test(abilityName));
+  const blow =
+    ["piercing", "bludgeoning", "slashing"].find((type) => damage.includes(type)) ||
+    (damage && !isRanged ? getBlowByName(abilityName) : "");
+
   // Based on the damage, set the animation name and props
-  if (damage.includes("fire")) {
+  if (blow || (damage && isClawAttack(abilityName) && !isRanged)) {
+    if (gun) {
+      animation.animationName = "bullet_2";
+      animation.sound = "gun_1";
+    } else if (isClawAttack(abilityName) && !isRanged) {
+      animation.animationName = "claws_1";
+      animation.scale = 0.5;
+      animation.opacity = 0.66;
+      animation.sound = "slash_1";
+    } else if (blow === "bludgeoning") {
+      animation.animationName = isRanged ? "bullet_1" : "bludgeon_1";
+      animation.sound = isRanged ? "bolt_1" : "bludgeon_1";
+    } else if (isRanged) {
+      animation.animationName = bow ? "arrow_1" : "arrow_2";
+      animation.sound = "arrow_1";
+    } else {
+      animation.animationName = blow === "piercing" ? "pierce_1" : "slash_1";
+      animation.sound = "slash_1";
+    }
+    Object.assign(animation, (WEAPON_TINTS.find(([type]) => type.test(damage)) || [])[1]);
+  } else if (damage.includes("fire")) {
     animation.animationName = "fire_1";
     animation.sound = "bolt_2";
     animation.hue = undefined;
@@ -11478,36 +11536,12 @@ function getWeaponAnimationFor({
     animation.hue = 330;
     animation.contrast = 1.0;
     animation.brightness = 0.2;
-  } else if (damage.includes("piercing")) {
-    animation.sound = isRanged ? "arrow_1" : "slash_1";
-    // If this is a ranged bow use arrow_1 animationName
-    if (
-      (isRanged &&
-        (abilityName.toLowerCase().match(/\bbow\b/i) ||
-          abilityName.toLowerCase().match(/\bcrossbow\b/i))) ||
-      abilityName.toLowerCase().match(/\longbow\b/i) ||
-      abilityName.toLowerCase().match(/\bshortbow\b/i)
-    ) {
-      animation.animationName = "arrow_1";
-    } else if (isRanged) {
-      animation.animationName = "arrow_2";
-    } else if (!isRanged) {
-      animation.animationName = "pierce_1";
-    }
-  } else if (damage.includes("bludgeoning")) {
-    animation.sound = isRanged ? "bolt_1" : "bludgeon_1";
-    if (isRanged) {
-      animation.animationName = "bullet_1";
-    } else {
-      animation.animationName = "bludgeon_1";
-    }
-  } else if (damage.includes("slashing")) {
-    animation.sound = isRanged ? "bolt_1" : "slash_1";
   }
 
   // Alternatively, if the ability name includes something that indicates a metallic weapon, we use slash_2
   // or a whip, use whip_1, or guns use gun_1
   if (
+    !isRanged &&
     (abilityName.toLowerCase().includes("sword") ||
       abilityName.toLowerCase().includes("axe")) &&
     damage.includes("slashing")
@@ -11520,22 +11554,22 @@ function getWeaponAnimationFor({
   } else if (isEnergyDamage(damage) && /pistol|rifle|shotgun|revolver|carbine|cannon/i.test(abilityName)) {
     // A Starfinder energy gun (Arc Pistol, Numbing Beam Rifle): its damage
     // type's look above, refined by getStarfinderWeaponAnimation below
-  } else if (abilityName.toLowerCase().includes("pistol")) {
+  } else if (isRanged && abilityName.toLowerCase().includes("pistol")) {
     animation.animationName = "bullet_2";
     animation.sound = "gun_1";
-  } else if (abilityName.toLowerCase().includes("rifle")) {
+  } else if (isRanged && abilityName.toLowerCase().includes("rifle")) {
     animation.animationName = "bullet_2";
     animation.sound = "gun_1";
-  } else if (abilityName.toLowerCase().includes("arquebus")) {
+  } else if (isRanged && abilityName.toLowerCase().includes("arquebus")) {
     animation.animationName = "bullet_2";
     animation.sound = "gun_1";
-  } else if (abilityName.toLowerCase().includes("musket")) {
+  } else if (isRanged && abilityName.toLowerCase().includes("musket")) {
     animation.animationName = "bullet_2";
     animation.sound = "gun_1";
-  } else if (abilityName.toLowerCase().includes("shotgun")) {
+  } else if (isRanged && abilityName.toLowerCase().includes("shotgun")) {
     animation.animationName = "bullet_2";
     animation.sound = "gun_1";
-  } else if (abilityName.toLowerCase().includes("revolver")) {
+  } else if (isRanged && abilityName.toLowerCase().includes("revolver")) {
     animation.animationName = "bullet_2";
     animation.sound = "gun_1";
   } else if (abilityName.toLowerCase().includes("grenade")) {

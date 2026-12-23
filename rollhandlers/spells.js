@@ -1496,6 +1496,14 @@ function isRangedSpell(range) {
   return !!text && text !== "self" && text !== "touch";
 }
 
+// A spell on its caster: most have no range or target written at all. One that
+// deals damage is on whoever is hit.
+function isSelfSpell(spell, range) {
+  const self = (text) => /^(self|you)?$/i.test(`${text || ""}`.trim());
+  const harms = (spell?.data?.damage || []).some((damage) => !damage?.data?.kinds?.includes("healing"));
+  return self(range) && self(spell?.data?.target) && !harms;
+}
+
 function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
   // A signature spell asks for its rank first, then casts again with it
   // (check-tools.js)
@@ -1766,12 +1774,15 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
       healing: isHealing,
       isRanged: isRangedSpell(range),
       isSpell: true,
-      shape: { burst: "area", cone: "cone", emanation: "emanation", line: "line" }[area?.type] || "",
-      scale: Math.min(2.5, Math.max(0.25, (parseInt(area?.value, 10) || 20) / 20)),
+      shape: { cone: "cone", emanation: "emanation", line: "line" }[area?.type] || (area?.type ? "area" : ""),
+      // A burst's or cylinder's size is its radius; a cube's or square's is its side
+      scale: Math.min(2.5, Math.max(0.25, (parseInt(area?.value, 10) || 20) / (/cube|square/.test(area?.type) ? 40 : 20))),
       attack: !!spell?.data?.defense?.passive?.statistic,
       hostile: !!(spell?.data?.defense?.passive?.statistic || spell?.data?.defense?.save?.statistic),
-      self: /^self$/i.test(`${range || ""}`.trim()),
+      self: isSelfSpell(spell, range),
       school: getSpellLookSchool(spell?.data?.traits),
+      // Here "psychic" is the class, not a kind of magic
+      traits: (spell?.data?.traits || []).filter((trait) => !/^psychic$/i.test(trait)),
       source: [spell?.data?.traditions || []].flat().join(" "),
     });
 
