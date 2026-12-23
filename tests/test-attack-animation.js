@@ -60,6 +60,10 @@ assert.equal(name("Blowgun", "1 piercing", true), "arrow_2");
 assert.equal(name("Sword Pistol", "1d6 piercing"), "pierce_1", "no shot fired in melee");
 assert.equal(name("Spear", "1d8 piercing + 1d6 electricity"), "pierce_1");
 assert.equal(name("Ghostly Claw", "3d6 void"), "claws_1");
+// Lasers and plasma scorch a spot; a flamethrower still engulfs
+const lands = (...args) => { const ctx = make(); return ctx.fxOutcome(ctx.getAnimationFor({ abilityName: args[0], damage: args[1], isRanged: true, group: args[2] || "", attack: true, hostile: true }), "hit").impactAnimationName; };
+["Laser Pistol", "Laser Rifle", "Artillery Laser", "Rotolaser"].forEach((gun) => assert.equal(lands(gun, "1d8 fire", "laser"), "sparks_1", gun));
+assert.equal(lands("Flamethrower", "1d8 fire"), "engulf_1");
 
 // Most spells on their caster say so by having no range or target
 const { isSelfSpell } = make();

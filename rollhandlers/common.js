@@ -11352,7 +11352,7 @@ function getSpellLookSchool(traits = []) {
 function getAnimationFor(options) {
   const { abilityName, damage = "", healing = "", isRanged = false, isSpell = false, group = "" } = options;
   if (!abilityName) return null;
-  return fxFor(
+  const animation = fxFor(
     {
       ...options,
       name: abilityName,
@@ -11363,10 +11363,16 @@ function getAnimationFor(options) {
         !isSpell &&
         (!!group ||
           !!getStarfinderWeaponAnimation(abilityName, group, damage, isRanged) ||
+          /laser/i.test(abilityName) ||
           (!isRanged && (isClawAttack(abilityName) || !!getBlowByName(abilityName)))),
     },
     () => getWeaponAnimationFor(options),
   );
+  // Lasers and plasma deal fire damage, but they scorch a spot: sparks, not a blaze
+  if (animation?.fx?.weapon && animation.fx.energy === "fire" && (/^laser_/.test(animation.sound) || /laser/i.test(abilityName))) {
+    animation.fx.impact = ["sparks_1", "impact-small"];
+  }
+  return animation;
 }
 
 // What a weapon or natural attack looks like by its name, for one that deals only
