@@ -232,6 +232,52 @@ for (const { book, type, record } of data) {
     if (nameKey(ability.name) === nameKey("All-Around Vision") && !(a.modifiers || []).length) (a.modifiers = [{ _id: id("vision", record._id), name: "New Modifier", unidentifiedName: "Modifier", recordType: "records", identified: true, data: { active: true, valueType: "number", type: "offGuardPrevention", modifierType: "none", field: "flanking", value: "99" } }]), note("All-Around Vision", who);
   }
 
+  // ---- Afflictions: the creature's level; "as stage 2" does what stage 2
+  // does; bleed is persistent
+  for (const ability of d.actions || []) {
+    const affliction = ability.data.affliction;
+    if (!affliction) continue;
+    if (!affliction.level && Number(d.level) > 0) (affliction.level = Number(d.level)), note("affliction levels", `${who}: ${ability.name}`);
+    for (const stage of affliction.stages || []) {
+      const said = (stage.text || "").replace(/ Damage damage\b/g, " damage");
+      if (said !== stage.text) (stage.text = said), note("damage said twice in stages", `${who}: ${ability.name}`);
+      const like = affliction.stages[(stage.text || "").match(/^as stage (\d)/i)?.[1] - 1];
+      if (like && like !== stage) {
+        const own = new Set((stage.conditions || []).map((c) => c.name));
+        const conditions = [...(stage.conditions || []), ...clone(like.conditions || []).filter((c) => !own.has(c.name))];
+        const damage = stage.damage?.length ? stage.damage : clone(like.damage || []);
+        if (conditions.length !== own.size || damage.length !== (stage.damage || []).length) (Object.assign(stage, { conditions, damage })), note('"as stage N" stages', `${who}: ${ability.name}`);
+      }
+      const damage = (stage.damage || []).map((text) => text.replace(/^(\S+) bleed$/, "$1 persistent bleed"));
+      if (JSON.stringify(damage) !== JSON.stringify(stage.damage || [])) (stage.damage = damage), note("bleed in stages", `${who}: ${ability.name}`);
+    }
+  }
+  // ---- "Regeneration 15" is read from its name; the same as fast healing
+  // too would heal twice
+  for (const ability of d.actions || []) {
+    const all = ability.data.modifiers || [];
+    const kept = /^regeneration \d/i.test(ability.name) ? all.filter((m) => m.data.type !== "fastHealing") : all;
+    if (kept.length !== all.length) (ability.data.modifiers = kept), note("regeneration offered twice", `${who}: ${ability.name}`);
+    for (const m of kept) {
+      if (!/^(?:crit)?damageBonus/i.test(m.data.type || "") || !/^\d*d?\d+(?: ?\+ ?\d+)? bleed$/.test(String(m.data.value))) continue;
+      m.data.value += "-persistent";
+      note("bleed from abilities", `${who}: ${ability.name}`);
+    }
+    // The nine spells every coven has lost their names
+    if (/ up to 5th: (?:,\s*){8}and \./.test(ability.data.description || "")) {
+      const names = ["Augury", "Charm", "Clairaudience", "Clairvoyance", "Dream Message", "Illusory Disguise", "Illusory Scene", "Scouting Eye", "Talking Corpse"];
+      const links = names.map((name) => {
+        const list = oursBy.get(`spells|${nameKey(name)}`) || [];
+        const spell = (list.find((e) => e.book.group !== "Legacy") || list[0])?.record;
+        if (!spell) return name;
+        const value = { value: { _id: spell._id, name, recordType: "spells", identified: true, unidentifiedName: name, portrait: spell.portrait }, tooltip: name, type: "spells" };
+        return `<record-link recordlink="${JSON.stringify(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">${name}</record-link>`;
+      });
+      ability.data.description = ability.data.description.replace(/ up to 5th: (?:,\s*){8}and \./, () => ` up to 5th: ${links.slice(0, 8).join(", ")}, and ${links[8]}.`);
+      note("coven spells", who);
+    }
+  }
+
   // ---- Bleed is always persistent
   for (const attack of d.attacks || []) for (const roll of attack.data.damageRolls || []) {
     if (roll.data.type !== "bleed" || roll.data.category) continue;

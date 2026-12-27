@@ -1,0 +1,1377 @@
+[
+ {
+  "id": "3e0120a7aaae152977cdb5b3",
+  "name": "Deluded Mob",
+  "why": "The modifiers change a \"surrounded-damage\" that nothing gives; the text's buttons carry the damage",
+  "ops": [
+   {
+    "remove": "data.actions[Surrounded].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Surrounded].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "a5ab1ee7572a3e261954b06d",
+  "name": "Demonbane Warrior",
+  "why": "\"+1 circumstance bonus to damage rolls against demons\"",
+  "ops": [
+   {
+    "remove": "data.actions[Demonbane].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Demonbane].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Demonbane].data.modifiers",
+    "row": {
+     "name": "Demonbane",
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "circumstance",
+     "value": 1,
+     "predicate": [
+      "target:trait:demon"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "fc2ce66eb44bfbaa5b224855",
+  "name": "Demonologist",
+  "why": "The bonus is to \"skill checks, AC, and saves\", and not against demons",
+  "ops": [
+   {
+    "set": "data.actions[Demonic Temptation].data.modifiers[0].data.predicate",
+    "to": [
+     "demonic-temptation",
+     {
+      "not": "origin:trait:demon"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Demonic Temptation].data.modifiers[1].data.predicate",
+    "to": [
+     "demonic-temptation",
+     {
+      "not": "target:trait:demon"
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Demonic Temptation].data.modifiers",
+    "row": {
+     "name": "Demonic Temptation",
+     "type": "saveBonus",
+     "field": "all",
+     "modifierType": "status",
+     "value": 1,
+     "predicate": [
+      "demonic-temptation",
+      {
+       "not": "origin:trait:demon"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "9f22210ee70c3bb1eb1ea369",
+  "name": "Departmental Chair",
+  "why": "\"the spell deals an additional 1d6 persistent bleed damage\": spell damage, and persistent",
+  "ops": [
+   {
+    "remove": "data.actions[Paper Pusher].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Paper Pusher].data.modifiers",
+    "row": {
+     "name": "Paper Pusher",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "value": "1d6 bleed-persistent",
+     "predicate": [
+      "paper-pusher"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Tongue of Flame",
+  "why": "\"the despot gains a +2 status bonus to Deception checks for 1 round\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Deception checks.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "deception",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/weapons/specific-magic-weapons/flame-tongue.webp"
+  }
+ },
+ {
+  "id": "379b4dd08719730fa73ebd8b",
+  "name": "Despot",
+  "why": "A bonus for 1 round",
+  "ops": [
+   {
+    "push": "data.actions[Tongue of Flame].data.effects",
+    "row": {
+     "name": "Tongue of Flame"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b3a426bb513e693e31c9c491",
+  "name": "Diver",
+  "why": "Low-light vision only after preparing; the +12 \"also applies to any initiative roll\"",
+  "ops": [
+   {
+    "remove": "data.actions[Adjusted Eyes].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Adjusted Eyes].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Adjusted Eyes].data.predicateValue",
+    "to": "adjusted-eyes"
+   },
+   {
+    "push": "data.actions[Adjusted Eyes].data.modifiers",
+    "row": {
+     "name": "Adjusted Eyes",
+     "type": "sense",
+     "modifierType": "none",
+     "value": "Low-Light Vision",
+     "predicate": [
+      "adjusted-eyes"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Skilled Diver].data.modifiers",
+    "row": {
+     "name": "Skilled Diver",
+     "type": "initiativeBonus",
+     "modifierType": "circumstance",
+     "value": 12,
+     "predicate": [
+      "skilled-diver"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1aaa489ce073c3ec3afb9869",
+  "name": "Driver",
+  "why": "The +10 \"also applies to any initiative roll\"; all defenses are AC and saves",
+  "ops": [
+   {
+    "push": "data.actions[Skilled Driver].data.modifiers",
+    "row": {
+     "name": "Skilled Driver",
+     "type": "initiativeBonus",
+     "modifierType": "circumstance",
+     "value": 10,
+     "predicate": [
+      "skilled-driver"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[+6 Status to All Defenses While Driving].data.modifiers",
+    "row": {
+     "name": "+6 Status to All Defenses While Driving",
+     "type": "saveBonus",
+     "field": "all",
+     "modifierType": "status",
+     "value": 6,
+     "predicate": [
+      "driving"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8ea1f9d6a7982799e087402f",
+  "name": "Drover",
+  "why": "\"a successful DC 16 Athletics check\"",
+  "ops": [
+   {
+    "button": "data.actions[Lasso].data.description",
+    "find": "DC 16 Athletics",
+    "kind": "skill",
+    "skill": "Athletics",
+    "dc": 16
+   }
+  ]
+ },
+ {
+  "id": "721a6beeefaafadadd40c59c",
+  "name": "Druid Initiate",
+  "why": "DC 17 with a spell attack of 0: the druid's spell attack is +9",
+  "ops": [
+   {
+    "set": "data.spells[0].data.mod",
+    "to": 9
+   },
+   {
+    "set": "data.spells[1].data.mod",
+    "to": 9
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Drunken Rage",
+  "why": "\"They gain 6 temporary Hit Points ... 4 additional damage with melee attacks and take a -1 penalty to AC\"",
+  "record": {
+   "description": "<p>You gain 6 temporary Hit Points, deal 4 additional damage with melee attacks, and take a -1 penalty to AC. You can't use concentrate actions except Seek.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": "6"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "melee",
+     "value": 4
+    },
+    {
+     "type": "armorClassPenalty",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/wounds/injury-face-impact-orange.webp"
+  }
+ },
+ {
+  "id": "d806263238036b3578ad73ee",
+  "name": "Drunkard",
+  "why": "The rage has its own numbers and 6 temporary Hit Points; {\"not\":\"ranged\"} is true of every Strike",
+  "ops": [
+   {
+    "remove": "data.actions[Drunken Rage].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Drunken Rage].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Drunken Rage].data.effects",
+    "to": [
+     {
+      "name": "Drunken Rage"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9f0bc11513b46dd7b91d782d",
+  "name": "Dwarf Battalion",
+  "why": "A lost letter and raw code; \"either acid, fire, or electricity damage\"; Shields Up! is one action",
+  "ops": [
+   {
+    "unlink": "data.actions[Bombing Barrage].data.description",
+    "find": "3d6 @item.flags.pf2e.rulesSelections.bombingBarrage"
+   },
+   {
+    "mend": "data.actions[Bombing Barrage].data.description",
+    "find": "he dwarf battalion draws",
+    "to": "The dwarf battalion draws",
+    "reason": "first letter lost by the conversion"
+   },
+   {
+    "mend": "data.actions[Bombing Barrage].data.description",
+    "find": "3d6 @item.flags.pf2e.rulesSelections.bombingBarrage",
+    "to": "3d6",
+    "reason": "raw code"
+   },
+   {
+    "button": "data.actions[Bombing Barrage].data.description",
+    "find": "acid",
+    "kind": "damage",
+    "formula": "3d6 acid"
+   },
+   {
+    "button": "data.actions[Bombing Barrage].data.description",
+    "find": "fire",
+    "kind": "damage",
+    "formula": "3d6 fire"
+   },
+   {
+    "button": "data.actions[Bombing Barrage].data.description",
+    "find": "electricity",
+    "kind": "damage",
+    "formula": "3d6 electricity"
+   },
+   {
+    "set": "data.actions[Shields Up!].data.type",
+    "to": "offensive"
+   },
+   {
+    "set": "data.actions[Shields Up!].data.actions",
+    "to": "oneAction"
+   }
+  ]
+ },
+ {
+  "id": "47a37f39b806d65bfe0864ef",
+  "name": "Dynamo",
+  "why": "A creature's Strike keeps its own damage type, so each configuration is a Strike of its own; \"all melee attacks\" have the reach",
+  "ops": [
+   {
+    "set": "data.actions[Extend Arms].data.modifiers[0].data.predicate",
+    "to": [
+     "extend-arms",
+     {
+      "not": "item:slug:dragon-mouth-pistol"
+     }
+    ]
+   },
+   {
+    "remove": "data.actions[Modular Prostheses].data.modifiers[5]"
+   },
+   {
+    "remove": "data.actions[Modular Prostheses].data.modifiers[4]"
+   },
+   {
+    "remove": "data.actions[Modular Prostheses].data.modifiers[3]"
+   },
+   {
+    "remove": "data.actions[Modular Prostheses].data.modifiers[2]"
+   },
+   {
+    "remove": "data.actions[Modular Prostheses].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Modular Prostheses].data.modifiers[0]"
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "2f854c0bb158719f1150518f",
+     "name": "Modular Prosthesis (Fist)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/weapons/staves/staff-simple.webp",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 20,
+      "strike1": "Strike +20",
+      "strike2": "+15 (MAP -5)",
+      "strike3": "+10 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "6843a7dd48122be00eaf6475",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8+12",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8+12 bludgeoning) damage",
+      "damage": "2d8+12 bludgeoning",
+      "damageTooltip": "Roll 2d8+12 bludgeoning damage",
+      "traits": [
+       "Free-Hand"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "4146863780d8ddf6256f500b",
+     "name": "Modular Prosthesis (Gaff Hook)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/weapons/staves/staff-simple.webp",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 20,
+      "strike1": "Strike +20",
+      "strike2": "+15 (MAP -5)",
+      "strike3": "+10 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "f4585cdd788922f81df3fa9f",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8+12",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8+12 piercing) damage",
+      "damage": "2d8+12 piercing",
+      "damageTooltip": "Roll 2d8+12 piercing damage",
+      "traits": [
+       "Grapple"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "6b969431ef8c4b1edb65c515",
+     "name": "Modular Prosthesis (Impact Driver)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/weapons/staves/staff-simple.webp",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 20,
+      "strike1": "Strike +20",
+      "strike2": "+15 (MAP -5)",
+      "strike3": "+10 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "93f0b421bbdfcda53ae1ffbd",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8+12",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8+12 bludgeoning) damage",
+      "damage": "2d8+12 bludgeoning",
+      "damageTooltip": "Roll 2d8+12 bludgeoning damage",
+      "traits": [
+       "Shove"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "f09027ff8d59544d0acd795b",
+     "name": "Modular Prosthesis (Spinning Blade)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/weapons/staves/staff-simple.webp",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 20,
+      "strike1": "Strike +20",
+      "strike2": "+15 (MAP -5)",
+      "strike3": "+10 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "532e3034bf6fa6528a41412b",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8+12",
+         "type": "slashing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8+12 slashing) damage",
+      "damage": "2d8+12 slashing",
+      "damageTooltip": "Roll 2d8+12 slashing damage",
+      "traits": [
+       "Trip"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "remove": "data.attacks[Modular Prosthesis]"
+   }
+  ]
+ },
+ {
+  "id": "3a7593498d142da5537cc0ab",
+  "name": "Eldritch Emeritus",
+  "why": "The skill is listed twice; the actions call it Intimidation",
+  "ops": [
+   {
+    "remove": "data.skills[Intimidate]"
+   }
+  ]
+ },
+ {
+  "id": "ab626b7879afadba183a0226",
+  "name": "Elven Court Guard",
+  "why": "The better degree is for the same checks: \"to Sense Motive and Seek creatures\"",
+  "ops": [
+   {
+    "set": "data.actions[Vigilance].data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:sense-motive",
+       "action:seek"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a95632a9e4410d386b57209f",
+  "name": "Equestrian Constable",
+  "why": "\"usually a war horse\"",
+  "ops": [
+   {
+    "mend": "data.actions[Trained Animal].data.description",
+    "find": "a War H or",
+    "to": "a War Horse or",
+    "reason": "cut off by the conversion"
+   },
+   {
+    "button": "data.actions[Trained Animal].data.description",
+    "find": "War Horse",
+    "kind": "link",
+    "type": "npcs",
+    "name": "War Horse"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Follow Me",
+  "why": "\"20 feet\": allies in the aura gain the bonus",
+  "record": {
+   "description": "<p>Follow Me: aura (20 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "20",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "dde14bf7cab4b660ae94c353"
+     }
+    }
+   ]
+  },
+  "from": "dde14bf7cab4b660ae94c353"
+ },
+ {
+  "id": "8880e8c79c5e45a58f48992a",
+  "name": "Exiled Revolutionary",
+  "why": "An aura of 20 feet; a DC 30 Diplomacy check",
+  "ops": [
+   {
+    "push": "data.actions[Follow Me].data.effects",
+    "row": {
+     "name": "Aura: Follow Me"
+    }
+   },
+   {
+    "button": "data.actions[It's... You!].data.description",
+    "find": "DC 30 Diplomacy",
+    "kind": "skill",
+    "skill": "Diplomacy",
+    "dc": 30
+   }
+  ]
+ },
+ {
+  "id": "2d73ff7f57fa91ac57830837",
+  "name": "Fence",
+  "why": "\"+2 circumstance bonus to Underworld Lore checks\" about an item's value, magic or theft",
+  "ops": [
+   {
+    "set": "data.actions[Fence's Eye].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Fence's Eye].data.predicateValue",
+    "to": "fences-eye"
+   },
+   {
+    "push": "data.actions[Fence's Eye].data.modifiers",
+    "row": {
+     "name": "Fence's Eye",
+     "type": "skillBonus",
+     "field": "underworld lore",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "fences-eye"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f45f7e474f76515830a30587",
+  "name": "Fiend Caller",
+  "why": "\"the higher of the fiend's Will DC or Diplomacy DC\": two rolls stood in their place",
+  "ops": [
+   {
+    "unlink": "data.actions[Fiendish Contract].data.description",
+    "find": "Legal-lore Check"
+   },
+   {
+    "unlink": "data.actions[Fiendish Contract].data.description",
+    "find": "Will DC"
+   },
+   {
+    "unlink": "data.actions[Fiendish Contract].data.description",
+    "find": "Legal-lore Check"
+   },
+   {
+    "unlink": "data.actions[Fiendish Contract].data.description",
+    "find": "Diplomacy DC"
+   },
+   {
+    "mend": "data.actions[Fiendish Contract].data.description",
+    "find": "Legal-lore Check{Will DC}",
+    "to": "Will DC",
+    "reason": "raw code"
+   },
+   {
+    "mend": "data.actions[Fiendish Contract].data.description",
+    "find": "Legal-lore Check{Diplomacy DC}",
+    "to": "Diplomacy DC",
+    "reason": "raw code"
+   }
+  ]
+ },
+ {
+  "id": "9d8d381703219bbaa7918277",
+  "name": "Fisher",
+  "why": "A bonus the GM turns on",
+  "ops": [
+   {
+    "set": "data.actions[+2 Bonus on Perception to Spot Fish].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[+2 Bonus on Perception to Spot Fish].data.predicateValue",
+    "to": "spot-fish"
+   }
+  ]
+ },
+ {
+  "id": "ba381a5dea4ab8dd3a71e585",
+  "name": "Flamboyant Thief",
+  "why": "\"While being observed\"; the +2 to Stealth is for the exit only; \"6d6 if the target is fascinated\"",
+  "ops": [
+   {
+    "set": "data.actions[Flamboyant Performance].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Flamboyant Performance].data.predicateValue",
+    "to": "flamboyant-performance"
+   },
+   {
+    "set": "data.actions[Flamboyant Performance].data.modifiers[0].data.predicate",
+    "to": [
+     "flamboyant-performance",
+     {
+      "or": [
+       "action:palm-an-object",
+       "action:steal"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Flamboyant Performance].data.modifiers[1].data.predicate",
+    "to": [
+     "flamboyant-performance",
+     {
+      "or": [
+       "action:create-a-diversion",
+       "action:feint"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Dramatic Exit].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Dramatic Exit].data.predicateValue",
+    "to": "dramatic-exit"
+   },
+   {
+    "set": "data.actions[Dramatic Exit].data.modifiers[0].data.predicate",
+    "to": [
+     "dramatic-exit",
+     {
+      "or": [
+       "action:hide",
+       "action:sneak"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Spectacular Attack].data.modifiers",
+    "row": {
+     "name": "Spectacular Attack",
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "3d6 precision",
+     "predicate": [
+      "target:condition:fascinated"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Flesh Mutation (Caustic Blood)",
+  "why": "The mutation is one of four, by 1d4: one effect gave them all",
+  "record": {
+   "description": "<p>You take 2d4 persistent acid damage that can't be removed normally, but ends when the mutation does.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "persistentDamage",
+     "value": "2d4 acid"
+    }
+   ]
+  },
+  "from": "8cdc2c2b19d70000e27d1e25"
+ },
+ {
+  "new": "effects",
+  "name": "Flesh Mutation (Sprouting Eyes)",
+  "why": "The mutation is one of four, by 1d4: one effect gave them all",
+  "record": {
+   "description": "<p>You are dazzled, but also immune to flanking.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "e89eaec9a0fe8c5bad02b7ab"
+     }
+    },
+    {
+     "type": "offGuardPrevention",
+     "field": "flanking",
+     "value": 99
+    }
+   ]
+  },
+  "from": "8cdc2c2b19d70000e27d1e25"
+ },
+ {
+  "new": "effects",
+  "name": "Flesh Mutation (Mutated Mind)",
+  "why": "The mutation is one of four, by 1d4: one effect gave them all",
+  "record": {
+   "description": "<p>You are confused. You can still recover as noted in the condition, but if you do you remain off-guard until the mutation ends.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "f4c9a19b99e411c0fac72e5a"
+     }
+    }
+   ]
+  },
+  "from": "8cdc2c2b19d70000e27d1e25"
+ },
+ {
+  "new": "effects",
+  "name": "Conduct the Experiment (Target)",
+  "why": "The extra damage is against one creature: it needs a mark",
+  "record": {
+   "description": "<p>The fleshwarper's melee Strikes deal an extra 2d8 precision damage against you until the fleshwarper critically hits you.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "conduct-the-experiment"
+    }
+   ]
+  },
+  "from": "0cb4fb2b0a0486ba6dae8cc2"
+ },
+ {
+  "id": "9d3c6baba128d21e3f185ab5",
+  "name": "Fleshwarper",
+  "why": "The experiment marks a target; each mutation has its own effect",
+  "ops": [
+   {
+    "push": "data.actions[Conduct the Experiment].data.effects",
+    "row": {
+     "name": "Conduct the Experiment (Target)"
+    }
+   },
+   {
+    "push": "data.actions[Flesh Mutation].data.effects",
+    "row": {
+     "name": "Flesh Mutation (Caustic Blood)"
+    }
+   },
+   {
+    "push": "data.actions[Flesh Mutation].data.effects",
+    "row": {
+     "name": "Flesh Mutation (Sprouting Eyes)"
+    }
+   },
+   {
+    "push": "data.actions[Flesh Mutation].data.effects",
+    "row": {
+     "name": "Flesh Mutation (Mutated Mind)"
+    }
+   },
+   {
+    "button": "data.actions[Flesh Mutation].data.description",
+    "find": "2d4 persistent acid",
+    "kind": "damage",
+    "formula": "2d4 acid",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "2f91edf66092ad33cc072011",
+  "name": "Forager",
+  "why": "A bonus the GM turns on; the better degree is for Subsist",
+  "ops": [
+   {
+    "set": "data.actions[+4 to Notice Flora and Fauna].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[+4 to Notice Flora and Fauna].data.predicateValue",
+    "to": "flora-or-fauna"
+   },
+   {
+    "set": "data.actions[Expert Subsistence].data.modifiers[0].data.predicate",
+    "to": [
+     "action:subsist"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "77a3f70e06f18a00bf3788b7",
+  "name": "Forlorn Artist",
+  "why": "A bonus the GM turns on",
+  "ops": [
+   {
+    "set": "data.actions[+2 Bonus on Perception to Notice Unusual Artwork].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[+2 Bonus on Perception to Notice Unusual Artwork].data.predicateValue",
+    "to": "notice-unusual-artwork"
+   }
+  ]
+ },
+ {
+  "id": "743c59809498b292e941d318",
+  "name": "Gambling Companion",
+  "why": "The extra damage is on the beak Strike",
+  "ops": [
+   {
+    "set": "data.actions[Distracting Trick].data.modifiers[0].data.predicate",
+    "to": [
+     "distracting-trick",
+     "item:slug:beak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fcbabe499f1b3404d541e30f",
+  "name": "Gendarme",
+  "why": "\"succeeds against a fear effect\"",
+  "ops": [
+   {
+    "set": "data.actions[Nerves of Steel].data.modifiers[0].data.predicate",
+    "to": [
+     "item:trait:fear"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Magnificent…! (Target)",
+  "why": "The bonuses are against one creature: it needs a mark",
+  "record": {
+   "description": "<p>The globetrotting scholar and the allies that heard them gain a +1 status bonus to attack and damage rolls against you.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "magnificent"
+    }
+   ]
+  },
+  "from": "f7d420ec06777ed45de272cc"
+ },
+ {
+  "id": "62d929fad9f4055cef80170c",
+  "name": "Globetrotting Scholar",
+  "why": "The scholar alone deals the extra 3d6 against that creature",
+  "ops": [
+   {
+    "push": "data.actions[Magnificent…!].data.effects",
+    "row": {
+     "name": "Magnificent…! (Target)"
+    }
+   },
+   {
+    "push": "data.actions[Magnificent…!].data.modifiers",
+    "row": {
+     "name": "Magnificent…!",
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "3d6 precision",
+     "predicate": [
+      "target:effect:magnificent-target"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cb5b7b0b3fd87a5de2c0061d",
+  "name": "Goblin Get Gang",
+  "why": "\"1d6+6 slashing plus 1d6 fire\", left as raw code; an aura of 30 feet",
+  "ops": [
+   {
+    "unlink": "data.actions[Goblins Slash and Goblins Scar!].data.description",
+    "find": "1d6[slashing],1d6 fire"
+   },
+   {
+    "unlink": "data.actions[Goblins Slash and Goblins Scar!].data.description",
+    "find": "(1d6 + 6)[slashing],1d6 fire"
+   },
+   {
+    "unlink": "data.actions[Goblins Slash and Goblins Scar!].data.description",
+    "find": "(1d6 + 9)[slashing],1d6 fire"
+   },
+   {
+    "mend": "data.actions[Goblins Slash and Goblins Scar!].data.description",
+    "find": "(1d6 + 6)[slashing],1d6 fire",
+    "to": "1d6+6 slashing plus 1d6 fire",
+    "reason": "raw code"
+   },
+   {
+    "mend": "data.actions[Goblins Slash and Goblins Scar!].data.description",
+    "find": "(1d6 + 9)[slashing],1d6 fire",
+    "to": "1d6+9 slashing plus 1d6 fire",
+    "reason": "raw code"
+   },
+   {
+    "mend": "data.actions[Goblins Slash and Goblins Scar!].data.description",
+    "find": "1d6[slashing],1d6 fire",
+    "to": "1d6 slashing plus 1d6 fire",
+    "reason": "raw code"
+   },
+   {
+    "button": "data.actions[Goblins Slash and Goblins Scar!].data.description",
+    "find": "1d6 slashing plus 1d6 fire",
+    "kind": "damage",
+    "formula": "1d6 slashing + 1d6 fire"
+   },
+   {
+    "button": "data.actions[Goblins Slash and Goblins Scar!].data.description",
+    "find": "1d6+6 slashing plus 1d6 fire",
+    "kind": "damage",
+    "formula": "1d6+6 slashing + 1d6 fire"
+   },
+   {
+    "button": "data.actions[Goblins Slash and Goblins Scar!].data.description",
+    "find": "1d6+9 slashing plus 1d6 fire",
+    "kind": "damage",
+    "formula": "1d6+9 slashing + 1d6 fire"
+   },
+   {
+    "push": "data.actions[Goblins Chant and Goblins Sing!].data.effects",
+    "row": {
+     "name": "Aura: Goblins Chant and Goblins Sing!"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Goblins Chant and Goblins Sing!",
+  "why": "\"30 feet\"",
+  "record": {
+   "description": "<p>Any creature performing a concentrate action within 30 feet must succeed at a DC 19 Will save or the action is lost.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "id": "a53a961bf24e8aebd8aff868",
+  "name": "Goblin Scavenger",
+  "why": "\"1d10 fire plus 1d10 sonic\", left as raw code",
+  "ops": [
+   {
+    "unlink": "data.actions[Fireworks Barrage].data.description",
+    "find": "1d10[fire],1d10 sonic"
+   },
+   {
+    "mend": "data.actions[Fireworks Barrage].data.description",
+    "find": "1d10[fire],1d10 sonic",
+    "to": "1d10 fire plus 1d10 sonic",
+    "reason": "damaged by the conversion"
+   },
+   {
+    "button": "data.actions[Fireworks Barrage].data.description",
+    "find": "1d10 fire plus 1d10 sonic",
+    "kind": "damage",
+    "formula": "1d10 fire + 1d10 sonic"
+   }
+  ]
+ },
+ {
+  "id": "7820284cd22e5af7e19f789b",
+  "name": "Gourd Leshy Witch",
+  "why": "DC 24 with a spell attack of 0: +16",
+  "ops": [
+   {
+    "set": "data.spells[1].data.mod",
+    "to": 16
+   },
+   {
+    "set": "data.spells[2].data.mod",
+    "to": 16
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Symbol of Loyalty",
+  "why": "\"60 feet\": allies in the aura gain the bonus",
+  "record": {
+   "description": "<p>Symbol of Loyalty: aura (60 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "c2e8b32914558d4a38590c34"
+     }
+    }
+   ]
+  },
+  "from": "c2e8b32914558d4a38590c34"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Searching Gaze",
+  "why": "\"30 feet\"",
+  "record": {
+   "description": "<p>An opponent that ends its turn within 30 feet must attempt a DC 36 Will save or become frightened 1 (frightened 2 on a critical failure).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "enemy",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "id": "e7bf0e9f5dd5028b21649c40",
+  "name": "Grand Inquisitor",
+  "why": "Auras of 60 and 30 feet",
+  "ops": [
+   {
+    "push": "data.actions[Symbol of Loyalty].data.effects",
+    "row": {
+     "name": "Aura: Symbol of Loyalty"
+    }
+   },
+   {
+    "push": "data.actions[Searching Gaze].data.effects",
+    "row": {
+     "name": "Aura: Searching Gaze"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cce66eda5e44837bcfda0e8c",
+  "name": "Grandmaster",
+  "why": "\"2 additional dice of damage, or 4 additional dice if the grandmaster spent 3 actions\"; both are unarmed Strikes",
+  "ops": [
+   {
+    "set": "data.actions[One-Millimeter Punch].data.modifiers[0].data.value",
+    "to": "2d6"
+   },
+   {
+    "set": "data.actions[One-Millimeter Punch].data.modifiers[0].data.predicate",
+    "to": [
+     "one-millimeter-punch",
+     "item:trait:unarmed"
+    ]
+   },
+   {
+    "set": "data.actions[One-Millimeter Punch].data.toggleOptions",
+    "to": [
+     {
+      "_id": "32dbc5686e6d703c477bd095",
+      "name": "3 actions",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "one-millimeter-punch:three-actions",
+       "group": "actions"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.actions[One-Millimeter Punch].data.modifiers",
+    "row": {
+     "name": "One-Millimeter Punch",
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "2d6",
+     "predicate": [
+      "one-millimeter-punch",
+      "one-millimeter-punch:three-actions",
+      "item:trait:unarmed"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Disrupt Qi].data.modifiers[0].data.predicate",
+    "to": [
+     "disrupt-qi",
+     "item:trait:unarmed",
+     "target:mode:living"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f7fcdd3452cbd8489d074cd9",
+  "name": "Gnome Philomath",
+  "why": "DC 13 with a spell attack of 0: +5",
+  "ops": [
+   {
+    "set": "data.spells[0].data.mod",
+    "to": 5
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Commanding Aura",
+  "why": "\"60 feet\"",
+  "record": {
+   "description": "<p>An ally that starts its turn within 60 feet gains 8 temporary Hit Points until the start of its next turn.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "id": "e144256fd40acd6fd723e9af",
+  "name": "Drill Sergeant",
+  "why": "An aura of 60 feet; a counteract modifier of +18, left as raw code",
+  "ops": [
+   {
+    "push": "data.actions[Commanding Aura].data.effects",
+    "row": {
+     "name": "Aura: Commanding Aura"
+    }
+   },
+   {
+    "unlink": "data.actions[Chastising Enforcement].data.description",
+    "find": "+18"
+   },
+   {
+    "mend": "data.actions[Chastising Enforcement].data.description",
+    "find": "1d20+18 #counteract (+18) counteract",
+    "to": "+18 counteract",
+    "reason": "raw roll code"
+   },
+   {
+    "button": "data.actions[Chastising Enforcement].data.description",
+    "find": "+18",
+    "kind": "roll",
+    "formula": "1d20+18"
+   }
+  ]
+ }
+]

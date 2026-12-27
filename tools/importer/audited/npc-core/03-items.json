@@ -1,0 +1,117 @@
+[
+ {
+  "id": "1b0ec12d8850350d4b393d54",
+  "name": "Digly's Oil of Sympathy (Greater)",
+  "why": "\"regains 6d10+20 Hit Points\" was left as raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "(6d10+20)[healing]{6d10+20 Hit Points}",
+    "to": "6d10+20 Hit Points",
+    "reason": "raw roll code left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "6d10+20",
+    "kind": "heal",
+    "formula": "6d10+20"
+   }
+  ]
+ },
+ {
+  "id": "8bbe6823655edad554534b83",
+  "name": "Digly's Oil of Sympathy (Lesser)",
+  "why": "\"regains 2d10+5 Hit Points\" was left as raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "(2d10+5)[healing]{2d10+5 Hit Points}",
+    "to": "2d10+5 Hit Points",
+    "reason": "raw roll code left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "2d10+5",
+    "kind": "heal",
+    "formula": "2d10+5"
+   }
+  ]
+ },
+ {
+  "id": "74ef789f492441b3763d11ec",
+  "name": "Digly's Oil of Sympathy (Major)",
+  "why": "\"regains 8d10+30 Hit Points\" was left as raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "(8d10+30)[healing]{8d10+30 Hit Points}",
+    "to": "8d10+30 Hit Points",
+    "reason": "raw roll code left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "8d10+30",
+    "kind": "heal",
+    "formula": "8d10+30"
+   }
+  ]
+ },
+ {
+  "id": "f0566c3c21625a69e143ca0f",
+  "name": "Digly's Oil of Sympathy (Minor)",
+  "why": "\"regains 1d10 Hit Points\" was left as raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "1d10[healing]{1d10 Hit Points}",
+    "to": "1d10 Hit Points",
+    "reason": "raw roll code left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "1d10",
+    "kind": "heal",
+    "formula": "1d10"
+   }
+  ]
+ },
+ {
+  "id": "f565ad4b1975b84c8a5bbe90",
+  "name": "Digly's Oil of Sympathy (Moderate)",
+  "why": "\"regains 3d10+10 Hit Points\" was left as raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "(3d10+10)[healing]{3d10+10 Hit Points}",
+    "to": "3d10+10 Hit Points",
+    "reason": "raw roll code left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "3d10+10",
+    "kind": "heal",
+    "formula": "3d10+10"
+   }
+  ]
+ },
+ {
+  "id": "00ce78aba6fc11356dab655a",
+  "name": "Sun Goggles",
+  "why": "\"+1 item bonus to saving throws against effects that could inflict the dazzled condition\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sun Goggles",
+     "type": "saveBonus",
+     "field": "all",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "inflicts:dazzled"
+     ]
+    }
+   }
+  ]
+ }
+]

@@ -84,6 +84,22 @@ function tidyText(html, name, theirs, basics, where) {
     note("temporary Hit Points buttons", name);
     return `executeDamageMacro('${dice} temp', 'healing', 'Temporary Hit Points');`;
   });
+  // Letters the scan lost ("efect", "Refex")
+  out = out.replace(/\b(ef)(ect)|\b(af)(ect)|\b(dif)(erent)|\b(dif)(cult)|\b(modif)(er)\b|\b(Re)(f)(ex)\b/gi, (all) => {
+    const whole = { efect: "effect", afect: "affect", diferent: "different", difcult: "difficult", refex: "reflex" }[all.toLowerCase()];
+    if (!whole) return all;
+    note("lost letters", name);
+    return all[0] === all[0].toUpperCase() ? whole[0].toUpperCase() + whole.slice(1) : whole;
+  }).replace(/\bdiffcult/g, () => (note("lost letters", name), "difficult")).replace(/\bmodifer/g, () => (note("lost letters", name), "modifier"));
+  // "2d6[piercing],2d6 fire" in a button
+  out = out.replace(/(DamageMacro\((['"]|&#x27;|&#39;))([^'"&]*\[[a-z]+\][^'"&]*)(\2)/g, (all, open, q, formula, close) => {
+    const fixed = formula.replace(/\[splash\]/g, "").replace(/\[([a-z]+)\],/g, " $1 + ").replace(/\[([a-z]+)\]/g, " $1");
+    note("raw types in damage buttons", name);
+    return open + fixed + close;
+  });
+  out = out.replace(/(\d)\[splash\] (\w+) Damage\b/g, (_, dice, kind) => (note("raw types in damage buttons", name), `${dice} ${kind} splash damage`));
+  // "Sickened{Sickened 1}"
+  out = out.replace(/\b([A-Z][a-z-]+)\{(\1(?: \d)?)\}/g, (all, _, said) => (note("double labels", name), said));
   // "[Fortitude Save] saving throw"
   out = out.replace(/(<record-link\b[^>]*>(?:Basic |basic )?(?:Fortitude|Reflex|Will)) (?:Save|save)(<\/record-link>\s*sav(?:e|ing throw))/g, (_, open, rest) => {
     note("labels that doubled a word", name);

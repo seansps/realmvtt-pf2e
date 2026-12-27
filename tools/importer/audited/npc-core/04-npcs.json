@@ -1,0 +1,772 @@
+[
+ {
+  "id": "dd6a96c3865bf49e02300012",
+  "name": "Aiuvarin Translator",
+  "why": "Decipher Writing is the action; the better degree is only for that action",
+  "ops": [
+   {
+    "set": "data.actions[Linguistic Mastery].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:decipher-writing",
+       "action:translate"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Linguistic Mastery].data.modifiers[1].data.predicate",
+    "to": [
+     "action:decipher-writing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c8195f7af7e130171f3bd219",
+  "name": "Artillerist",
+  "why": "\"+2 bonus to Perception if crewing a siege weapon\" and +2 to Engineering and Explosive Lore",
+  "ops": [
+   {
+    "set": "data.actions[Siege Weapons Expert].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Siege Weapons Expert].data.predicateValue",
+    "to": "siege-weapon"
+   },
+   {
+    "push": "data.actions[Siege Weapons Expert].data.modifiers",
+    "row": {
+     "name": "Siege Weapons Expert",
+     "type": "skillBonus",
+     "field": "engineering lore",
+     "modifierType": "none",
+     "value": 2,
+     "predicate": [
+      "siege-weapon"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Siege Weapons Expert].data.modifiers",
+    "row": {
+     "name": "Siege Weapons Expert",
+     "type": "skillBonus",
+     "field": "explosive lore",
+     "modifierType": "none",
+     "value": 2,
+     "predicate": [
+      "siege-weapon"
+     ]
+    }
+   },
+   {
+    "unlink": "data.actions[Bombard].data.description",
+    "find": "2d6[piercing],2d6 fire"
+   },
+   {
+    "mend": "data.actions[Bombard].data.description",
+    "find": "2d6[piercing],2d6 fire",
+    "to": "2d6 piercing plus 2d6 fire",
+    "reason": "damaged by the conversion"
+   },
+   {
+    "button": "data.actions[Bombard].data.description",
+    "find": "2d6 piercing plus 2d6 fire",
+    "kind": "damage",
+    "formula": "2d6 piercing + 2d6 fire"
+   }
+  ]
+ },
+ {
+  "id": "5eed6f70f05bf6b4d3fc4721",
+  "name": "Astronomer",
+  "why": "A counteract modifier of +9, left as raw code",
+  "ops": [
+   {
+    "unlink": "data.actions[Reject Myth].data.description",
+    "find": "+9"
+   },
+   {
+    "mend": "data.actions[Reject Myth].data.description",
+    "find": "1d20+9 #counteract (+9)",
+    "to": "+9",
+    "reason": "raw roll code"
+   },
+   {
+    "button": "data.actions[Reject Myth].data.description",
+    "find": "+9",
+    "kind": "roll",
+    "formula": "1d20+9"
+   }
+  ]
+ },
+ {
+  "id": "1cb49f70393945ec7100f8f4",
+  "name": "Bandit",
+  "why": "\"Frightened creatures are off-guard to the bandit\"; the check's own atom has no \"base\"",
+  "ops": [
+   {
+    "set": "data.actions[Bandit's Ambush].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "check:statistic:deception",
+       "check:statistic:stealth"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Dread Striker].data.modifiers",
+    "row": {
+     "name": "Dread Striker",
+     "type": "offGuardTarget",
+     "modifierType": "none",
+     "valueType": "string",
+     "predicate": [
+      "target:condition:frightened"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd73ca69487a21d107e0e238",
+  "name": "Bandit Gang",
+  "why": "\"Frequency once per round\"",
+  "ops": [
+   {
+    "set": "data.actions[Chop 'em Down!].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "round",
+     "value": 1
+    }
+   },
+   {
+    "set": "data.actions[Sudden Ambush].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "check:statistic:deception",
+       "check:statistic:stealth"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a88fb4e1b452ef889f4da936",
+  "name": "Barrister",
+  "why": "+2 circumstance bonus, +4 after a Performance in the 20 minutes before",
+  "ops": [
+   {
+    "set": "data.actions[Sway the Judge and Jury].data.modifiers[0].data.value",
+    "to": "2"
+   },
+   {
+    "set": "data.actions[Sway the Judge and Jury].data.toggleOptions",
+    "to": [
+     {
+      "_id": "f9eaaca21b9683bbf612347a",
+      "name": "Performed (DC 20)",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "sway-judge-and-jury:performed",
+       "group": "performance"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Sway the Judge and Jury].data.modifiers",
+    "row": {
+     "name": "Sway the Judge and Jury",
+     "type": "skillBonus",
+     "field": "diplomacy",
+     "fieldSkill": "diplomacy",
+     "modifierType": "circumstance",
+     "value": 4,
+     "predicate": [
+      "sway-judge-and-jury",
+      "sway-judge-and-jury:performed",
+      {
+       "or": [
+        "action:make-an-impression",
+        "action:request"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "unlink": "data.actions[Sway the Judge and Jury].data.description",
+    "find": "Performance Check (DC 20)"
+   },
+   {
+    "unlink": "data.actions[Sway the Judge and Jury].data.description",
+    "find": "Performs"
+   },
+   {
+    "mend": "data.actions[Sway the Judge and Jury].data.description",
+    "find": "Performance Check (DC 20){Performs}",
+    "to": "Performs",
+    "reason": "link doubled by the conversion"
+   },
+   {
+    "button": "data.actions[Sway the Judge and Jury].data.description",
+    "find": "Performs",
+    "kind": "skill",
+    "skill": "Performance",
+    "dc": 20
+   },
+   {
+    "unlink": "data.actions[Cite Precedent].data.description",
+    "find": "Legal-lore Check (DC 20)"
+   },
+   {
+    "mend": "data.actions[Cite Precedent].data.description",
+    "find": "Legal-lore Check (DC 20){",
+    "to": "",
+    "reason": "link doubled by the conversion"
+   },
+   {
+    "mend": "data.actions[Cite Precedent].data.description",
+    "find": "</record-link>}",
+    "to": "</record-link>",
+    "reason": "link doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "64d0ffe1dd2707bcd152de4d",
+  "name": "Bill-Band",
+  "why": "The conditions are written target:condition:hidden; +3 to the Will DC against Intimidation",
+  "ops": [
+   {
+    "set": "data.actions[Keen Eyes].data.modifiers[0].data.predicate",
+    "to": [
+     "action:seek",
+     {
+      "lte": [
+       "target:distance",
+       30
+      ]
+     },
+     {
+      "or": [
+       "target:condition:hidden",
+       "target:condition:undetected"
+      ]
+     }
+    ]
+   },
+   {
+    "remove": "data.actions[+3 Status vs. Intimidation Checks].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[+3 Status vs. Intimidation Checks].data.modifiers",
+    "row": {
+     "name": "+3 Status vs. Intimidation Checks",
+     "type": "saveDCBonus",
+     "field": "will",
+     "modifierType": "status",
+     "value": 3,
+     "predicate": [
+      {
+       "or": [
+        "action:demoralize",
+        "action:coerce"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "d7713075650649321d248482",
+  "name": "Blasphemer of Zon-Kuthon",
+  "why": "\"is stunned 1\", linked twice",
+  "ops": [
+   {
+    "unlink": "data.actions[False Blessing].data.description",
+    "find": "Stunned",
+    "nth": 2
+   },
+   {
+    "mend": "data.actions[False Blessing].data.description",
+    "find": "Stunned{",
+    "to": "",
+    "reason": "link doubled by the conversion"
+   },
+   {
+    "mend": "data.actions[False Blessing].data.description",
+    "find": "</record-link>}",
+    "to": "</record-link>",
+    "reason": "link doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "0d028af71dd2f41911ad85de",
+  "name": "Bleachling Survivor",
+  "why": "Only \"on a check with the emotion trait\"",
+  "ops": [
+   {
+    "set": "data.actions[Unflappable].data.modifiers[0].data.predicate",
+    "to": [
+     "item:trait:emotion"
+    ]
+   },
+   {
+    "set": "data.actions[Unflappable].data.modifiers[1].data.predicate",
+    "to": [
+     "item:trait:emotion"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Aura of Command",
+  "why": "\"30 feet\": the bonuses reach the guards under their command",
+  "record": {
+   "description": "<p>Aura of Command: aura (30 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "ac1402e949ed60cd013cad94"
+     }
+    }
+   ]
+  },
+  "from": "ac1402e949ed60cd013cad94"
+ },
+ {
+  "id": "704ebfe977eced8860b89ec2",
+  "name": "Captain Of The Guard",
+  "why": "An aura of 30 feet; Bravery is against fear only and takes 1 off frightened; a skill row without a value",
+  "ops": [
+   {
+    "push": "data.actions[Aura of Command].data.effects",
+    "row": {
+     "name": "Aura: Aura of Command"
+    }
+   },
+   {
+    "set": "data.actions[Bravery].data.modifiers[0].data.predicate",
+    "to": [
+     "item:trait:fear"
+    ]
+   },
+   {
+    "push": "data.actions[Bravery].data.modifiers",
+    "row": {
+     "name": "Bravery",
+     "type": "conditionGain",
+     "field": "Frightened",
+     "modifierType": "none",
+     "value": "-1"
+    }
+   },
+   {
+    "remove": "data.skills[Athletics+15]"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Champion's Aura (Champion of Rovagug)",
+  "why": "\"15 feet\": enemies take -1 to saves against fear",
+  "record": {
+   "description": "<p>Champion's Aura (Champion of Rovagug): aura (15 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "15",
+      "color": "#39c5bb",
+      "faction": "enemy",
+      "effectId": "709e67101b5780826b8311fb"
+     }
+    }
+   ]
+  },
+  "from": "709e67101b5780826b8311fb"
+ },
+ {
+  "id": "b1bfcbae48fa133edb65259d",
+  "name": "Champion of Rovagug",
+  "why": "An aura pair; \"increases the damage they take by 2d6 and deals 2d6 spirit damage\"; the extra 2 damage is spirit",
+  "ops": [
+   {
+    "push": "data.actions[Champion's Aura].data.effects",
+    "row": {
+     "name": "Aura: Champion's Aura (Champion of Rovagug)"
+    }
+   },
+   {
+    "set": "data.actions[Destructive Vengeance].data.modifiers[0].data.value",
+    "to": "2 spirit"
+   },
+   {
+    "set": "data.actions[Destructive Vengeance].data.modifiers[0].data.valueType",
+    "to": "string"
+   },
+   {
+    "push": "data.actions[Fearsome Armament].data.modifiers",
+    "row": {
+     "name": "Fearsome Armament",
+     "type": "weaponRune",
+     "modifierType": "none",
+     "value": "Fearsome",
+     "predicate": [
+      "item:slug:fearsome-greataxe"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Champion's Aura (15 ft)",
+  "why": "\"15 feet\"",
+  "record": {
+   "description": "<p>At the end of the champion's turn, each ally within 15 feet reduces its frightened value by 1.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "15",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "id": "ca3300ac415b078501a16c7e",
+  "name": "Champion of Shelyn",
+  "why": "\"If a champion's glaive Strike is a critical hit\"; Courage takes 1 off frightened; aura of 15 feet",
+  "ops": [
+   {
+    "set": "data.actions[Blessed Weapon].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:glaive",
+     "check:outcome:critical-success"
+    ]
+   },
+   {
+    "push": "data.actions[Champion's Courage].data.modifiers",
+    "row": {
+     "name": "Champion's Courage",
+     "type": "conditionGain",
+     "field": "Frightened",
+     "modifierType": "none",
+     "value": "-1"
+    }
+   },
+   {
+    "push": "data.actions[Champion's Aura].data.effects",
+    "row": {
+     "name": "Aura: Champion's Aura (15 ft)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "99c73308e3669e96658afb22",
+  "name": "Deific Champion of Iomedae",
+  "why": "\"a shield gains the moderate reinforcing rune\"; Courage takes 1 off frightened; aura of 15 feet",
+  "ops": [
+   {
+    "mend": "data.actions[Blessed Shield].data.description",
+    "find": "gains the <em></em>, giving",
+    "to": "gains the <em>moderate reinforcing rune</em>, giving",
+    "reason": "words lost by the conversion"
+   },
+   {
+    "button": "data.actions[Blessed Shield].data.description",
+    "find": "moderate reinforcing rune",
+    "kind": "link",
+    "type": "items",
+    "name": "Reinforcing Rune (Moderate)"
+   },
+   {
+    "push": "data.actions[Champion's Courage].data.modifiers",
+    "row": {
+     "name": "Champion's Courage",
+     "type": "conditionGain",
+     "field": "Frightened",
+     "modifierType": "none",
+     "value": "-1"
+    }
+   },
+   {
+    "push": "data.actions[Champion's Aura].data.effects",
+    "row": {
+     "name": "Aura: Champion's Aura (15 ft)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Evoke Pity",
+  "why": "\"a -2 circumstance penalty to damaging attacks without the nonlethal trait they make against the conspiracist for 10 minutes\"",
+  "record": {
+   "description": "<p>You take a -2 circumstance penalty to damaging attacks without the nonlethal trait that you make against the conspiracist.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackPenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "target:conspiracist",
+       {
+        "not": "item:trait:nonlethal"
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/fey/prayer-of-the-fey.webp"
+  }
+ },
+ {
+  "id": "57616d323b3531d15d2e0323",
+  "name": "Conspiracist",
+  "why": "The penalty lasts 10 minutes; a skill row without a value",
+  "ops": [
+   {
+    "push": "data.actions[Evoke Pity].data.effects",
+    "row": {
+     "name": "Evoke Pity"
+    }
+   },
+   {
+    "remove": "data.skills[3]"
+   }
+  ]
+ },
+ {
+  "id": "8b36b2e5fbae4d9c23a7cf27",
+  "name": "Court Jester",
+  "why": "Only the daggers are poisoned",
+  "ops": [
+   {
+    "set": "data.actions[Poisoned Blade].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:dagger"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Beguiling Presence",
+  "why": "\"10 feet\": the penalty is to creatures in the aura",
+  "record": {
+   "description": "<p>Beguiling Presence: aura (10 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "3c844545e861ddaf158c4ec6"
+     }
+    }
+   ]
+  },
+  "from": "3c844545e861ddaf158c4ec6"
+ },
+ {
+  "id": "8c61469b7be427ebb20a22b8",
+  "name": "Courtesan",
+  "why": "An aura of 10 feet",
+  "ops": [
+   {
+    "push": "data.actions[Beguiling Presence].data.effects",
+    "row": {
+     "name": "Aura: Beguiling Presence"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Kingpin's Presence",
+  "why": "\"30 feet\": allies in the aura gain the bonus",
+  "record": {
+   "description": "<p>Kingpin's Presence: aura (30 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "0d749a8b4fccd38e9ed40542"
+     }
+    }
+   ]
+  },
+  "from": "0d749a8b4fccd38e9ed40542"
+ },
+ {
+  "new": "effects",
+  "name": "You'll Pay for That (Target)",
+  "why": "The bonus is against one enemy: it needs a mark",
+  "record": {
+   "description": "<p>The crime kingpin issued a vendetta against you: the next damage roll of each of the kingpin's allies against you gains a +5 status bonus.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "youll-pay-for-that"
+    }
+   ]
+  },
+  "from": "69b21427332eb434770696ba"
+ },
+ {
+  "id": "9f9f1c965cb8459e193f294a",
+  "name": "Crime Kingpin",
+  "why": "An aura of 30 feet; the vendetta names one enemy; Sneak Attack is 3d6 on this creature",
+  "ops": [
+   {
+    "push": "data.actions[Kingpin's Presence].data.effects",
+    "row": {
+     "name": "Aura: Kingpin's Presence"
+    }
+   },
+   {
+    "push": "data.actions[You'll Pay for That].data.effects",
+    "row": {
+     "name": "You'll Pay for That (Target)"
+    }
+   },
+   {
+    "set": "data.actions[Sneak Attack].data.modifiers[0].data.value",
+    "to": "3d6 precision"
+   },
+   {
+    "mend": "data.actions[Sneak Attack].data.description",
+    "find": "additional 1d6 precision",
+    "to": "additional 3d6 precision",
+    "reason": "the glossary's text in place of this creature's 3d6"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Cursed Aura",
+  "why": "\"30 feet\"",
+  "record": {
+   "description": "<p>Any creature who enters or starts their turn within 30 feet must succeed at a DC 31 Will save or be doomed 1 (doomed 2 on a critical failure).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/default-icons/action.svg"
+  }
+ },
+ {
+  "id": "daccadea5dddf4e51313a999",
+  "name": "Curse Monger",
+  "why": "\"30 feet\"",
+  "ops": [
+   {
+    "push": "data.actions[Cursed Aura].data.effects",
+    "row": {
+     "name": "Aura: Cursed Aura"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d03c014bf2840434f37a3722",
+  "name": "Dedicated Druid",
+  "why": "The focus spells use the druid's spell attack, +17",
+  "ops": [
+   {
+    "set": "data.spells[1].data.mod",
+    "to": 17
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Void Tendrils",
+  "why": "\"30 feet\": healing by vitality effects falls by 15",
+  "record": {
+   "description": "<p>Void Tendrils: aura (30 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "478aaec0eebf438bb88e0176"
+     }
+    }
+   ]
+  },
+  "from": "478aaec0eebf438bb88e0176"
+ },
+ {
+  "id": "b1084941440cc858f83ca774",
+  "name": "Deific Vessel of Urgathoa",
+  "why": "\"30 feet\": a pair",
+  "ops": [
+   {
+    "push": "data.actions[Void Tendrils].data.effects",
+    "row": {
+     "name": "Aura: Void Tendrils"
+    }
+   }
+  ]
+ }
+]

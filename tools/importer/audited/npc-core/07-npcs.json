@@ -1,0 +1,1783 @@
+[
+ {
+  "id": "e959a0546ccb6ebe73b94777",
+  "name": "Mercenary Band",
+  "why": "Each amount is \"bludgeoning, piercing, or slashing\": the last two had no dice",
+  "ops": [
+   {
+    "unlink": "data.actions[Let 'em Have It!].data.description",
+    "find": "piercing"
+   },
+   {
+    "unlink": "data.actions[Let 'em Have It!].data.description",
+    "find": "slashing"
+   },
+   {
+    "unlink": "data.actions[Let 'em Have It!].data.description",
+    "find": "piercing"
+   },
+   {
+    "unlink": "data.actions[Let 'em Have It!].data.description",
+    "find": "slashing"
+   },
+   {
+    "unlink": "data.actions[Let 'em Have It!].data.description",
+    "find": "piercing"
+   },
+   {
+    "unlink": "data.actions[Let 'em Have It!].data.description",
+    "find": "slashing"
+   },
+   {
+    "button": "data.actions[Let 'em Have It!].data.description",
+    "find": "slashing",
+    "kind": "damage",
+    "formula": "4d8+6 slashing",
+    "nth": 3
+   },
+   {
+    "button": "data.actions[Let 'em Have It!].data.description",
+    "find": "piercing",
+    "kind": "damage",
+    "formula": "4d8+6 piercing",
+    "nth": 3
+   },
+   {
+    "button": "data.actions[Let 'em Have It!].data.description",
+    "find": "slashing",
+    "kind": "damage",
+    "formula": "3d8+4 slashing",
+    "nth": 2
+   },
+   {
+    "button": "data.actions[Let 'em Have It!].data.description",
+    "find": "piercing",
+    "kind": "damage",
+    "formula": "3d8+4 piercing",
+    "nth": 2
+   },
+   {
+    "button": "data.actions[Let 'em Have It!].data.description",
+    "find": "slashing",
+    "kind": "damage",
+    "formula": "1d8+2 slashing",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Let 'em Have It!].data.description",
+    "find": "piercing",
+    "kind": "damage",
+    "formula": "1d8+2 piercing",
+    "nth": 1
+   },
+   {
+    "unlink": "data.actions[Ready... Fire!].data.description",
+    "find": "bludgeoning"
+   },
+   {
+    "button": "data.actions[Ready... Fire!].data.description",
+    "find": "bludgeoning",
+    "kind": "damage",
+    "formula": "2d8+4 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "1036ba2f007931ef45748d6f",
+  "name": "Mime",
+  "why": "\"+1 circumstance bonus ... or +2 if they witness a creature critically succeed\"; the barrier is a square of wall",
+  "ops": [
+   {
+    "set": "data.actions[Skill Mimicry].data.modifiers[0].data.value",
+    "to": "1"
+   },
+   {
+    "set": "data.actions[Skill Mimicry].data.toggleOptions",
+    "to": [
+     {
+      "_id": "05e465d176d91d2885c91168",
+      "name": "Critical success seen",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "skill-mimicry:critical",
+       "group": "seen"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Skill Mimicry].data.modifiers",
+    "row": {
+     "name": "Skill Mimicry",
+     "type": "skillBonus",
+     "field": "all",
+     "fieldSkill": "all",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "skill-mimicry",
+      "skill-mimicry:critical"
+     ]
+    }
+   },
+   {
+    "mend": "data.actions[Pantomime].data.description",
+    "find": "10 ft. Square stretch of wall",
+    "to": "10-foot-by-10-foot stretch of wall",
+    "reason": "a template label in place of the words"
+   }
+  ]
+ },
+ {
+  "id": "fcbbc33b8b6d075604625070",
+  "name": "Mirror Seer",
+  "why": "The penalty is only \"without their enchanted hand mirror on their person\"",
+  "ops": [
+   {
+    "set": "data.actions[Looking Glass Magic].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Looking Glass Magic].data.predicateValue",
+    "to": "without-hand-mirror"
+   },
+   {
+    "set": "data.actions[Looking Glass Magic].data.modifiers[0].data.predicate",
+    "to": [
+     "without-hand-mirror"
+    ]
+   },
+   {
+    "set": "data.actions[Looking Glass Magic].data.modifiers[1].data.predicate",
+    "to": [
+     "without-hand-mirror"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3d446a97c7633c1962dafb70",
+  "name": "Mixed Martial Artist",
+  "why": "Each stance gives its circumstance bonus and a Strike",
+  "ops": [
+   {
+    "set": "data.actions[Stance Shift].data.toggleOptions",
+    "to": [
+     {
+      "_id": "74463d0ee22772014bc9afc8",
+      "name": "Elbow Knockout Stance",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "stance-shift:elbow-knockout-stance",
+       "group": "stance"
+      }
+     },
+     {
+      "_id": "d0e815fad7b7316f6f145e3c",
+      "name": "Secure Grapple Stance",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "stance-shift:secure-grapple-stance",
+       "group": "stance"
+      }
+     },
+     {
+      "_id": "ab525bf0e33498729583c544",
+      "name": "Thrashing Barrage Stance",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "stance-shift:thrashing-barrage-stance",
+       "group": "stance"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Stance Shift].data.modifiers[0].data.modifierType",
+    "to": "circumstance"
+   },
+   {
+    "set": "data.actions[Stance Shift].data.modifiers[1].data.modifierType",
+    "to": "circumstance"
+   },
+   {
+    "set": "data.actions[Stance Shift].data.modifiers[2].data.modifierType",
+    "to": "circumstance"
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "23608693d13082a1c22f096b",
+     "name": "Cross Elbow",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/unarmed-attacks/fist.webp",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 16,
+      "strike1": "Strike +16",
+      "strike2": "+11 (MAP -5)",
+      "strike3": "+6 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "12f4207a145578b69e0fd1df",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6+8",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6+8 bludgeoning) damage",
+      "damage": "2d6+8 bludgeoning",
+      "damageTooltip": "Roll 2d6+8 bludgeoning damage",
+      "traits": [
+       "Nonlethal",
+       "Trip",
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "514654ee96014f2da607d45d",
+     "name": "Grappling Limb",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/unarmed-attacks/fist.webp",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 16,
+      "strike1": "Strike +16",
+      "strike2": "+11 (MAP -5)",
+      "strike3": "+6 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "c3bf80f2234f4aac5a57030a",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d4+8",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d4+8 bludgeoning) damage",
+      "damage": "2d4+8 bludgeoning",
+      "damageTooltip": "Roll 2d4+8 bludgeoning damage",
+      "traits": [
+       "Grapple",
+       "Nonlethal",
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "b7690ffb68510e051924c1c3",
+     "name": "Thrashing Fist",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/unarmed-attacks/fist.webp",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 16,
+      "strike1": "Strike +16",
+      "strike2": "+11 (MAP -5)",
+      "strike3": "+6 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "babc5a9501060de5fdcc0e59",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8+8",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8+8 bludgeoning) damage",
+      "damage": "2d8+8 bludgeoning",
+      "damageTooltip": "Roll 2d8+8 bludgeoning damage",
+      "traits": [
+       "Forceful",
+       "Nonlethal",
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Hunter's Onslaught (Ally)",
+  "why": "\"allies in a 30-foot aura around the hunter gain half that bonus\"",
+  "record": {
+   "description": "<p>You gain a +4 status bonus to damage rolls against the enemy the monster hunter designated.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "damageBonus-status",
+     "field": "all",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "target:effect:hunters-onslaught-target"
+      ]
+     }
+    }
+   ]
+  },
+  "from": "c73ddc4b4a4dc9691af883cb"
+ },
+ {
+  "new": "effects",
+  "name": "Hunter's Onslaught (Target)",
+  "why": "The bonus is against the designated enemy: it needs a mark",
+  "record": {
+   "description": "<p>The monster hunter gains a +8 status bonus to damage rolls against you, and allies within 30 feet of the hunter gain half that bonus.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "hunters-onslaught"
+    }
+   ]
+  },
+  "from": "c73ddc4b4a4dc9691af883cb"
+ },
+ {
+  "id": "3605e415ab2c014368043634",
+  "name": "Monster Hunter",
+  "why": "The onslaught marks one enemy",
+  "ops": [
+   {
+    "push": "data.actions[Hunter's Onslaught].data.effects",
+    "row": {
+     "name": "Hunter's Onslaught (Target)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Kinetic Aura",
+  "why": "\"10 feet\"",
+  "record": {
+   "description": "<p>Pieces of rock and earth float within 10 feet. The aura must be active for the guardian to use impulse actions.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "id": "10b24345d925eb0b9dbde0d4",
+  "name": "Mountain Guardian",
+  "why": "\"in a cylinder 20 feet in diameter and 80 feet high\"; an aura of 10 feet",
+  "ops": [
+   {
+    "mend": "data.actions[Weight of Stone].data.description",
+    "find": "in a cylinder 10 ft. Cylinder and",
+    "to": "in a cylinder 20 feet in diameter and",
+    "reason": "a template label in place of the words"
+   },
+   {
+    "push": "data.actions[Kinetic Aura].data.effects",
+    "row": {
+     "name": "Aura: Kinetic Aura"
+    }
+   }
+  ]
+ },
+ {
+  "id": "61ec5eeec6df175a73f52604",
+  "name": "Mountaineer",
+  "why": "The bonuses are for slippery ice and avalanches: switches; \"Frequency once per day\"",
+  "ops": [
+   {
+    "set": "data.actions[Experienced Steps].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Experienced Steps].data.predicateValue",
+    "to": "slippery-ice"
+   },
+   {
+    "set": "data.actions[Experienced Steps].data.modifiers[0].data.predicate",
+    "to": [
+     "action:balance",
+     "slippery-ice"
+    ]
+   },
+   {
+    "set": "data.actions[Lost My Footing].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day",
+     "value": 1
+    }
+   },
+   {
+    "set": "data.actions[Tuck and Roll].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Tuck and Roll].data.predicateValue",
+    "to": "avalanche"
+   },
+   {
+    "set": "data.actions[Tuck and Roll].data.modifiers[0].data.predicate",
+    "to": [
+     "avalanche"
+    ]
+   },
+   {
+    "set": "data.actions[Tuck and Roll].data.modifiers[0].data.modifierType",
+    "to": "circumstance"
+   }
+  ]
+ },
+ {
+  "id": "acbef6deeaea0a3b33cc8ee9",
+  "name": "Navigator",
+  "why": "One check, linked twice",
+  "ops": [
+   {
+    "unlink": "data.actions[Chart a Course].data.description",
+    "find": "Sailing-lore Check (DC 22)"
+   },
+   {
+    "mend": "data.actions[Chart a Course].data.description",
+    "find": "Sailing-lore Check (DC 22){",
+    "to": "",
+    "reason": "link doubled by the conversion"
+   },
+   {
+    "mend": "data.actions[Chart a Course].data.description",
+    "find": "</record-link>}",
+    "to": "</record-link>",
+    "reason": "link doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Stench of Decay",
+  "why": "\"in a 5-foot emanation\"",
+  "record": {
+   "description": "<p>A living creature that enters or begins its turn within 5 feet is sickened 1.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "5",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "id": "048e767093b91f9a77ca3abf",
+  "name": "Necromancer",
+  "why": "\"a +15 attack modifier and deals 2d12 bludgeoning damage (or spirit damage if the entity is a spirit)\"; an aura of 5 feet",
+  "ops": [
+   {
+    "unlink": "data.actions[Undead, Attack!].data.description",
+    "find": "+15"
+   },
+   {
+    "mend": "data.actions[Undead, Attack!].data.description",
+    "find": "1d20+15 #attack (+15) attack",
+    "to": "+15 attack",
+    "reason": "raw roll code"
+   },
+   {
+    "button": "data.actions[Undead, Attack!].data.description",
+    "find": "+15",
+    "kind": "roll",
+    "formula": "1d20+15"
+   },
+   {
+    "unlink": "data.actions[Undead, Attack!].data.description",
+    "find": "traits:magical"
+   },
+   {
+    "mend": "data.actions[Undead, Attack!].data.description",
+    "find": "traits:magical",
+    "to": "2d12 bludgeoning",
+    "reason": "the damage was lost"
+   },
+   {
+    "button": "data.actions[Undead, Attack!].data.description",
+    "find": "2d12 bludgeoning",
+    "kind": "damage",
+    "formula": "2d12 bludgeoning"
+   },
+   {
+    "unlink": "data.actions[Undead, Attack!].data.description",
+    "find": "spirit"
+   },
+   {
+    "button": "data.actions[Undead, Attack!].data.description",
+    "find": "spirit",
+    "kind": "damage",
+    "formula": "2d12 spirit",
+    "nth": 1
+   },
+   {
+    "push": "data.actions[Stench of Decay].data.effects",
+    "row": {
+     "name": "Aura: Stench of Decay"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8ca76dfe2fde249429a2eb8b",
+  "name": "Obsessive Researcher",
+  "why": "The roll is Narrow Lore",
+  "ops": [
+   {
+    "set": "data.actions[Monomania].data.modifiers[0].data.field",
+    "to": "narrow lore"
+   },
+   {
+    "set": "data.actions[Monomania].data.modifiers[0].data.fieldAdjust",
+    "to": "narrow lore"
+   }
+  ]
+ },
+ {
+  "id": "2e10a265f061976877e6e99a",
+  "name": "Ocean Nomad",
+  "why": "\"on an Athletics check to Swim\"",
+  "ops": [
+   {
+    "set": "data.actions[Practiced Swimmer].data.modifiers[0].data.predicate",
+    "to": [
+     "action:swim"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b58d908e0006bf148751f2f1",
+  "name": "Orc Agriculturist",
+  "why": "\"a weapon poisoned this way\"",
+  "ops": [
+   {
+    "set": "data.actions[Herbal Poison].data.modifiers[0].data.predicate",
+    "to": [
+     "herbal-poison",
+     {
+      "not": "item:trait:unarmed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8b4b7f8f9268b5f838242efb",
+  "name": "Orc Gamekeeper",
+  "why": "\"rolls a success to Command an Animal\"",
+  "ops": [
+   {
+    "set": "data.actions[Insistent Command].data.modifiers[0].data.predicate",
+    "to": [
+     "action:command-an-animal"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "24d087305d1368985248d62a",
+  "name": "Orc Skullcrushers",
+  "why": "The segments and thresholds belong to the Hit Points",
+  "ops": [
+   {
+    "set": "data.hpDetails",
+    "to": "(4 segments); Thresholds 80 (3 segments), 40 (2 segments)"
+   },
+   {
+    "set": "data.acDetails",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "75e3c56bdead406a4e86b93f",
+  "name": "Pack Leader",
+  "why": "DC 20 with a spell attack of 0: +12",
+  "ops": [
+   {
+    "set": "data.spells[1].data.mod",
+    "to": 12
+   }
+  ]
+ },
+ {
+  "id": "a29c6907aa944f69a70f193d",
+  "name": "Palace Guard",
+  "why": "The bonus is to initiative with Perception",
+  "ops": [
+   {
+    "remove": "data.actions[+2 to Perception to Initiative].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[+2 to Perception to Initiative].data.modifiers",
+    "row": {
+     "name": "+2 to Perception to Initiative",
+     "type": "initiativeBonus",
+     "modifierType": "none",
+     "value": 2,
+     "predicate": [
+      "check:statistic:perception"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Threatening Aura",
+  "why": "\"60 feet\"",
+  "record": {
+   "description": "<p>Any enemy that enters or starts its turn within 60 feet must succeed at a DC 30 Will save or be stunned 1. The creature is then temporarily immune for 1 day.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#39c5bb",
+      "faction": "enemy",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "id": "066b346308f8e912929aee48",
+  "name": "Peerless Duelist",
+  "why": "\"This extra damage is already included in their dueling pistol Strike\"; an aura of 60 feet",
+  "ops": [
+   {
+    "remove": "data.actions[Ace Shooter].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Threatening Aura].data.effects",
+    "row": {
+     "name": "Aura: Threatening Aura"
+    }
+   },
+   {
+    "set": "data.actions[+3 to Initiative with Perception].data.modifiers[0].data.predicate",
+    "to": [
+     "check:statistic:perception"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bce7e473abdb50633be8dacd",
+  "name": "Razzle Dazzler",
+  "why": "The check's own atom has no \"base\"",
+  "ops": [
+   {
+    "set": "data.actions[Daunting Charisma].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "check:statistic:deception",
+       "check:statistic:performance"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ec81e23fca36b7c71dccaeb4",
+  "name": "Peerless Healer",
+  "why": "\"Treat Disease, Treat Poison, or Treat Wounds\"; Heal rolls d10s",
+  "ops": [
+   {
+    "set": "data.actions[Doctor's Hand].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:treat-wounds",
+       "action:treat-disease",
+       "action:treat-poison"
+      ]
+     }
+    ]
+   },
+   {
+    "remove": "data.actions[Healing Hands].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Healing Hands].data.modifiers",
+    "row": {
+     "name": "Healing Hands",
+     "type": "spellDieSize",
+     "modifierType": "none",
+     "value": "d10",
+     "predicate": [
+      "item:slug:heal"
+     ]
+    }
+   },
+   {
+    "unlink": "data.actions[Community Healer].data.description",
+    "find": "Treating Wounds"
+   },
+   {
+    "button": "data.actions[Community Healer].data.description",
+    "find": "Treating Wounds",
+    "kind": "link",
+    "type": "actions",
+    "name": "Treat Wounds"
+   }
+  ]
+ },
+ {
+  "id": "ef38a7e21926c8dbf33951ea",
+  "name": "Plague Doctor",
+  "why": "\"they roll d10s instead of d8s\"",
+  "ops": [
+   {
+    "remove": "data.actions[Healing Hands].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Healing Hands].data.modifiers",
+    "row": {
+     "name": "Healing Hands",
+     "type": "spellDieSize",
+     "modifierType": "none",
+     "value": "d10",
+     "predicate": [
+      "item:slug:heal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "9b3a2df23e2c30b0c42e9ce8",
+  "name": "Priest of Sarenrae",
+  "why": "\"they roll d10s instead of d8s\"",
+  "ops": [
+   {
+    "remove": "data.actions[Healing Hands].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Healing Hands].data.modifiers",
+    "row": {
+     "name": "Healing Hands",
+     "type": "spellDieSize",
+     "modifierType": "none",
+     "value": "d10",
+     "predicate": [
+      "item:slug:heal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "3d3d301438ee2ae8f9e309a9",
+  "name": "Penitent of Calistria",
+  "why": "A skill row without a name",
+  "ops": [
+   {
+    "remove": "data.skills[+6]"
+   }
+  ]
+ },
+ {
+  "id": "7c0e58cec0060c22f8028692",
+  "name": "Phalanx Formation",
+  "why": "\"+3 against physical ranged attacks\": the attack's range is origin:item:ranged",
+  "ops": [
+   {
+    "remove": "data.actions[Shields Up!].data.modifiers[2]"
+   },
+   {
+    "push": "data.actions[Shields Up!].data.modifiers",
+    "row": {
+     "name": "Shields Up!",
+     "type": "armorClassBonus",
+     "field": "ac",
+     "modifierType": "circumstance",
+     "value": 3,
+     "predicate": [
+      "shields-up",
+      "origin:item:ranged"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8d9ec6038be7b0868a4ae594",
+  "name": "Physician",
+  "why": "A bonus the GM turns on; \"Treat Disease, Treat Poison, or Treat Wounds\"",
+  "ops": [
+   {
+    "set": "data.actions[+2 Bonus on Perception to Notice Ailments].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[+2 Bonus on Perception to Notice Ailments].data.predicateValue",
+    "to": "notice-ailments"
+   },
+   {
+    "set": "data.actions[Doctor's Hand].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:treat-wounds",
+       "action:treat-disease",
+       "action:treat-poison"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c6b83f60c222b300b9e708b7",
+  "name": "Pirate",
+  "why": "Bravery is against fear only and takes 1 off frightened; \"one extra damage die\" when boarding",
+  "ops": [
+   {
+    "set": "data.actions[Bravery].data.modifiers[0].data.predicate",
+    "to": [
+     "item:trait:fear"
+    ]
+   },
+   {
+    "push": "data.actions[Bravery].data.modifiers",
+    "row": {
+     "name": "Bravery",
+     "type": "conditionGain",
+     "field": "Frightened",
+     "modifierType": "none",
+     "value": "-1"
+    }
+   },
+   {
+    "set": "data.actions[Boarding Action].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Boarding Action].data.predicateValue",
+    "to": "boarding-action"
+   },
+   {
+    "push": "data.actions[Boarding Action].data.modifiers",
+    "row": {
+     "name": "Boarding Action",
+     "type": "damageBonus",
+     "field": "melee",
+     "modifierType": "none",
+     "value": "1d6",
+     "predicate": [
+      "boarding-action",
+      "item:slug:cutlass"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Boarding Action].data.modifiers",
+    "row": {
+     "name": "Boarding Action",
+     "type": "damageBonus",
+     "field": "melee",
+     "modifierType": "none",
+     "value": "1d4",
+     "predicate": [
+      "boarding-action",
+      {
+       "not": "item:slug:cutlass"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "9d8a132b0647d975c08642ba",
+  "name": "Ship Captain",
+  "why": "Bravery is against fear only and takes 1 off frightened",
+  "ops": [
+   {
+    "set": "data.actions[Bravery].data.modifiers[0].data.predicate",
+    "to": [
+     "item:trait:fear"
+    ]
+   },
+   {
+    "push": "data.actions[Bravery].data.modifiers",
+    "row": {
+     "name": "Bravery",
+     "type": "conditionGain",
+     "field": "Frightened",
+     "modifierType": "none",
+     "value": "-1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "09d86a431ffe8b5ecff5aa99",
+  "name": "Puppet",
+  "why": "The six puppets' Strikes are at +15; the extras belong to one puppet each",
+  "ops": [
+   {
+    "remove": "data.actions[Puppet Type].data.modifiers[3]"
+   },
+   {
+    "set": "data.actions[Puppet Type].data.modifiers[2].data.predicate",
+    "to": [
+     "item:slug:fiend-strike",
+     "target:trait:holy"
+    ]
+   },
+   {
+    "set": "data.actions[Puppet Type].data.modifiers[1].data.predicate",
+    "to": [
+     "item:slug:swift-strike",
+     "another-puppet-hit"
+    ]
+   },
+   {
+    "set": "data.actions[Puppet Type].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Puppet Type].data.predicateValue",
+    "to": "puppet-type"
+   },
+   {
+    "set": "data.actions[Puppet Type].data.modifiers[0].data.predicate",
+    "to": [
+     "puppet-type:strong"
+    ]
+   },
+   {
+    "set": "data.actions[Puppet Type].data.toggleOptions",
+    "to": [
+     {
+      "_id": "8faee3823dc448d6e76ecae8",
+      "name": "Strong Puppet: +1 AC for 1 round",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "puppet-type:strong",
+       "group": "state"
+      }
+     },
+     {
+      "_id": "01a4312e05bbfe463560e7fc",
+      "name": "Swift Puppet: another puppet hit the target",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "another-puppet-hit",
+       "group": "state"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "e8d7ed7bda25ca56ea1994e1",
+     "name": "Smart Strike",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/ranged.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 15,
+      "strike1": "Strike +15",
+      "strike2": "+10 (MAP -5)",
+      "strike3": "+5 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "5d515be0d7593c0d8bfed557",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6",
+         "type": "mental",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6 mental) damage",
+      "damage": "2d6 mental",
+      "damageTooltip": "Roll 2d6 mental damage",
+      "traits": [
+       "Range-30"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "4f6734e183e4c55284cf3298",
+     "name": "Strong Strike",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 15,
+      "strike1": "Strike +15",
+      "strike2": "+10 (MAP -5)",
+      "strike3": "+5 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "05aa744d68f2feb0e275d057",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8",
+         "type": "slashing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8 slashing) damage",
+      "damage": "2d8 slashing",
+      "damageTooltip": "Roll 2d8 slashing damage",
+      "traits": [],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "e21005d8741e5932056d6f65",
+     "name": "Swift Strike",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 15,
+      "strike1": "Strike +15",
+      "strike2": "+10 (MAP -5)",
+      "strike3": "+5 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "bd61a3a570f6abe2133beca8",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d4",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d4 piercing) damage",
+      "damage": "2d4 piercing",
+      "damageTooltip": "Roll 2d4 piercing damage",
+      "traits": [],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "9fc0fb0b0175cb8e41ef1a5d",
+     "name": "Fiend Strike",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/ranged.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 15,
+      "strike1": "Strike +15",
+      "strike2": "+10 (MAP -5)",
+      "strike3": "+5 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "42bfbfc48e58445c875f37e3",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d10",
+         "type": "spirit",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d10 spirit) damage",
+      "damage": "1d10 spirit",
+      "damageTooltip": "Roll 1d10 spirit damage",
+      "traits": [
+       "Range-30"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "4baaa99b2e256d33cc3a600d",
+     "name": "Poisoner Strike",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 15,
+      "strike1": "Strike +15",
+      "strike2": "+10 (MAP -5)",
+      "strike3": "+5 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "5c69618e08d8b4d0bf4a932c",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4",
+         "type": "piercing",
+         "category": ""
+        }
+       },
+       {
+        "_id": "b44495dea06aeb124520d779",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6",
+         "type": "poison",
+         "category": "persistent"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d4 piercing + 1d6 persistent poison) damage",
+      "damage": "1d4 piercing + 1d6 persistent poison",
+      "damageTooltip": "Roll 1d4 piercing + 1d6 persistent poison damage",
+      "traits": [],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "163b530811e24f10e167cf9f",
+     "name": "Undead Strike",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 15,
+      "strike1": "Strike +15",
+      "strike2": "+10 (MAP -5)",
+      "strike3": "+5 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "66b1685ec1e1d64838d8cbe0",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8",
+         "type": "void",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8 void) damage",
+      "damage": "2d8 void",
+      "damageTooltip": "Roll 2d8 void damage",
+      "traits": [],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "ada70a27c5b564c71e38dc4d",
+  "name": "Reckless Scientist",
+  "why": "\"either acid, cold, or fire damage plus 2 persistent damage and 2 splash damage of the same type\": the Strike had no type",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "d2f50f461293050bd68b20c4",
+     "name": "Alchemical Grenade (Acid)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/skills/goblin/explosive-bomb.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 16,
+      "strike1": "Strike +16",
+      "strike2": "+11 (MAP -5)",
+      "strike3": "+6 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "0d4eb59dc63d9ba7a6bb4740",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6",
+         "type": "acid",
+         "category": ""
+        }
+       },
+       {
+        "_id": "b40f41ffe96d1a0a162de7ba",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2",
+         "type": "acid",
+         "category": "persistent"
+        }
+       },
+       {
+        "_id": "d0cf9595d6744202bb0d7d6f",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2",
+         "type": "acid",
+         "category": "splash"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6 acid + 2 persistent acid + 2 splash acid) damage",
+      "damage": "2d6 acid + 2 persistent acid + 2 splash acid",
+      "damageTooltip": "Roll 2d6 acid + 2 persistent acid + 2 splash acid damage",
+      "traits": [
+       "Range-increment-20",
+       "Splash"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "883843d1eea9e41b223407c4",
+     "name": "Alchemical Grenade (Cold)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/skills/goblin/explosive-bomb.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 16,
+      "strike1": "Strike +16",
+      "strike2": "+11 (MAP -5)",
+      "strike3": "+6 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "ed1a12677ad23aae6cda2394",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6",
+         "type": "cold",
+         "category": ""
+        }
+       },
+       {
+        "_id": "92b6aa23bab4e4dd57a0f459",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2",
+         "type": "cold",
+         "category": "persistent"
+        }
+       },
+       {
+        "_id": "2b7ad13726a19d776a848002",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2",
+         "type": "cold",
+         "category": "splash"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6 cold + 2 persistent cold + 2 splash cold) damage",
+      "damage": "2d6 cold + 2 persistent cold + 2 splash cold",
+      "damageTooltip": "Roll 2d6 cold + 2 persistent cold + 2 splash cold damage",
+      "traits": [
+       "Range-increment-20",
+       "Splash"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "09cf787f1008e16a3ed8e87b",
+     "name": "Alchemical Grenade (Fire)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/skills/goblin/explosive-bomb.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 16,
+      "strike1": "Strike +16",
+      "strike2": "+11 (MAP -5)",
+      "strike3": "+6 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "c1f0d39e87f8e7b32f84e6f7",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6",
+         "type": "fire",
+         "category": ""
+        }
+       },
+       {
+        "_id": "9c5d40d5be90c231a949759f",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2",
+         "type": "fire",
+         "category": "persistent"
+        }
+       },
+       {
+        "_id": "db8a051a125ab1866ebeef52",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2",
+         "type": "fire",
+         "category": "splash"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6 fire + 2 persistent fire + 2 splash fire) damage",
+      "damage": "2d6 fire + 2 persistent fire + 2 splash fire",
+      "damageTooltip": "Roll 2d6 fire + 2 persistent fire + 2 splash fire damage",
+      "traits": [
+       "Range-increment-20",
+       "Splash"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "remove": "data.attacks[Alchemical Grenade]"
+   }
+  ]
+ },
+ {
+  "id": "e0f4bc45973ef6b393dd73eb",
+  "name": "Rocketeer",
+  "why": "\"7d6 fire plus 7d6 bludgeoning\", left as raw code; the better degree is only for this Trip or Shove",
+  "ops": [
+   {
+    "unlink": "data.actions[Explosive Liftoff].data.description",
+    "find": "7d6[fire],7d6 bludgeoning"
+   },
+   {
+    "mend": "data.actions[Explosive Liftoff].data.description",
+    "find": "7d6[fire],7d6 bludgeoning",
+    "to": "7d6 fire plus 7d6 bludgeoning",
+    "reason": "damaged by the conversion"
+   },
+   {
+    "button": "data.actions[Explosive Liftoff].data.description",
+    "find": "7d6 fire plus 7d6 bludgeoning",
+    "kind": "damage",
+    "formula": "7d6 fire + 7d6 bludgeoning"
+   },
+   {
+    "set": "data.actions[Mid-air Collision].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Mid-air Collision].data.predicateValue",
+    "to": "mid-air-collision"
+   },
+   {
+    "set": "data.actions[Mid-air Collision].data.modifiers[0].data.predicate",
+    "to": [
+     "mid-air-collision",
+     {
+      "or": [
+       "action:trip",
+       "action:shove"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "44f1c360d8c6d4138e97b637",
+  "name": "Root Leshy Groundskeeper",
+  "why": "DC 13 with a spell attack of 0: +5",
+  "ops": [
+   {
+    "set": "data.spells[0].data.mod",
+    "to": 5
+   }
+  ]
+ }
+]

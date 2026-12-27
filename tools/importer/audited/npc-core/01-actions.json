@@ -1,0 +1,435 @@
+[
+ {
+  "id": "1974f05120b1c2f0dfe4c6f8",
+  "name": "(Halfling) Keen Eyes",
+  "why": "\"+2 circumstance bonus when using the Seek action to find hidden or undetected creatures within 30 feet\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "(Halfling) Keen Eyes",
+     "type": "perceptionBonus",
+     "field": "perception",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "action:seek",
+      {
+       "lte": [
+        "target:distance",
+        30
+       ]
+      },
+      {
+       "or": [
+        "target:condition:hidden",
+        "target:condition:undetected"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "886d682c9309d45ea2baa611",
+  "name": "(Leshy) Verdant Burst",
+  "why": "The healing in the table is rolled",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "11d8",
+    "kind": "heal",
+    "formula": "11d8"
+   },
+   {
+    "button": "data.description",
+    "find": "10d8",
+    "kind": "heal",
+    "formula": "10d8"
+   },
+   {
+    "button": "data.description",
+    "find": "9d8",
+    "kind": "heal",
+    "formula": "9d8"
+   },
+   {
+    "button": "data.description",
+    "find": "8d8",
+    "kind": "heal",
+    "formula": "8d8"
+   },
+   {
+    "button": "data.description",
+    "find": "7d8",
+    "kind": "heal",
+    "formula": "7d8"
+   },
+   {
+    "button": "data.description",
+    "find": "6d8",
+    "kind": "heal",
+    "formula": "6d8"
+   },
+   {
+    "button": "data.description",
+    "find": "5d8",
+    "kind": "heal",
+    "formula": "5d8"
+   },
+   {
+    "button": "data.description",
+    "find": "4d8",
+    "kind": "heal",
+    "formula": "4d8"
+   },
+   {
+    "button": "data.description",
+    "find": "3d8",
+    "kind": "heal",
+    "formula": "3d8"
+   },
+   {
+    "button": "data.description",
+    "find": "2d8",
+    "kind": "heal",
+    "formula": "2d8"
+   },
+   {
+    "button": "data.description",
+    "find": "1d8",
+    "kind": "heal",
+    "formula": "1d8"
+   },
+   {
+    "button": "data.description",
+    "find": "1d4",
+    "kind": "heal",
+    "formula": "1d4"
+   }
+  ]
+ },
+ {
+  "id": "3b43fa9d18c476588071fb9c",
+  "name": "(Martial Artist, Dirty Fighting) Sand in Your Eye",
+  "why": "The action name was doubled and lost its link",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Feint (Feints)",
+    "to": "Feints",
+    "reason": "doubled by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Feints",
+    "kind": "link",
+    "type": "actions",
+    "name": "Feint"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Life Burn Aura",
+  "why": "For the next minute a 30-foot emanation and 2 more weapon dice on fist Strikes",
+  "record": {
+   "description": "<p>For 1 minute, all creatures who start their turn within 30 feet take 3d6 force damage, including the grandmaster. The grandmaster's fist Strikes deal 2 additional dice of damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#5526d8",
+      "faction": "all",
+      "effectId": ""
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "2d6",
+     "data": {
+      "predicate": [
+       "item:slug:fist"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/fire/fiery-silhouette-of-a-figure.webp"
+  }
+ },
+ {
+  "id": "19aa53523a13c1fcf841756f",
+  "name": "(Martial Artist, Grandmaster) Life Burn Aura",
+  "why": "\"For the next minute, the grandmaster is surrounded by a 30-foot emanation\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Life Burn Aura"
+    }
+   }
+  ]
+ },
+ {
+  "id": "71cdf324e628062c0d5025d2",
+  "name": "(Martial Artist) Competitive Taunt",
+  "why": "\"+2 circumstance bonus to their damage against a creature made off-guard in this way\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "competitive-taunt"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "(Martial Artist) Competitive Taunt",
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "competitive-taunt",
+      "target:condition:off-guard"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "21845bb9dcc0e3836cad645d",
+  "name": "(Martial Artist) Constant Feint Stance",
+  "why": "\"+2 to attempts to Feint\", and a critical failure to Feint is a failure",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "constant-feint-stance"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "(Martial Artist) Constant Feint Stance",
+     "type": "skillBonus",
+     "field": "deception",
+     "fieldSkill": "deception",
+     "modifierType": "none",
+     "value": 2,
+     "predicate": [
+      "constant-feint-stance",
+      "action:feint"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "(Martial Artist) Constant Feint Stance",
+     "type": "adjustDegreeOfSuccess",
+     "field": "deception",
+     "fieldAdjust": "deception",
+     "adjustment": {
+      "all": "none",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     },
+     "predicate": [
+      "constant-feint-stance",
+      "action:feint"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "7c99feb39e258cf20008a9f8",
+  "name": "(Retired) Rusty",
+  "why": "\"-1 status penalty to all their rolls and DCs\", and the lower of two initiative rolls",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "(Retired) Rusty",
+     "type": "allPenalty",
+     "field": "all",
+     "modifierType": "status",
+     "value": 1,
+     "predicate": [
+      {
+       "not": "self:effect:still-got-it"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "(Retired) Rusty",
+     "type": "rollTwice",
+     "field": "initiative",
+     "modifierType": "none",
+     "value": "keep-lower",
+     "predicate": [
+      {
+       "not": "self:effect:still-got-it"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Solidarity",
+  "why": "\"10 feet\": the bonus reaches the organizer and their allies",
+  "record": {
+   "description": "<p>Solidarity: aura (10 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "bff7933640b4f84aa3a9a752"
+     }
+    }
+   ]
+  },
+  "from": "bff7933640b4f84aa3a9a752"
+ },
+ {
+  "id": "11d05c1e2fcf3eb51732eddc",
+  "name": "(Union Organizer) Solidarity",
+  "why": "\"10 feet\": the bonus reaches the organizer and their allies",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Solidarity"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Change Formation (Marching Column)",
+  "why": "\"+10 foot circumstance bonus to all its Speeds\"; off-guard and -2 to Reflex saves",
+  "record": {
+   "description": "<p>The troop gains a +10-foot circumstance bonus to all its Speeds, but is off-guard and takes a -2 penalty to Reflex saves.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedBonus-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    },
+    {
+     "type": "savePenalty",
+     "field": "reflex",
+     "value": 2
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/features/ancestry/warmarch-hobgoblin.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Change Formation (Turtle Shell)",
+  "why": "\"+2 circumstance bonus to AC against ranged attacks and to Reflex saves\"; -10-foot penalty to all Speeds",
+  "record": {
+   "description": "<p>The troop gains a +2 circumstance bonus to AC against ranged attacks and to Reflex saves, but takes a -10-foot penalty to all its Speeds.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "origin:item:ranged"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "reflex",
+     "value": 2
+    },
+    {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/reptiles/turtle-shell-glowing-green.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Change Formation (Wedge)",
+  "why": "\"They're slowed 1 and can't voluntarily move away from their leader\"",
+  "record": {
+   "description": "<p>The troop follows its chosen leader as a free action each time it Strides, but is slowed 1 and can't voluntarily move away from its leader.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "d960aeedc85443aef37e9696"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/goblin/goblin-war-formation.webp"
+  }
+ },
+ {
+  "id": "4d77a0d621b1e6e652450d62",
+  "name": "Change Formation",
+  "why": "Each formation lasts until the troop changes it",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Change Formation (Marching Column)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Change Formation (Turtle Shell)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Change Formation (Wedge)"
+    }
+   }
+  ]
+ }
+]

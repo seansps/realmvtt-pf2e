@@ -1,0 +1,1185 @@
+[
+ {
+  "new": "effects",
+  "name": "Guiding Words (Guide) (Target)",
+  "why": "The bonuses are against one creature: it needs a mark",
+  "record": {
+   "description": "<p>The guide and the allies who hear the guiding words gain a +1 circumstance bonus to attack rolls against you, and the guide's Strikes deal an extra 1d4 precision damage to you.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "guiding-words"
+    }
+   ]
+  },
+  "from": "b63a570d19dc49783de4bd97"
+ },
+ {
+  "id": "5965ed78d7e29cd69de63e30",
+  "name": "Guide",
+  "why": "The guiding words are about one creature",
+  "ops": [
+   {
+    "push": "data.actions[Guiding Words].data.effects",
+    "row": {
+     "name": "Guiding Words (Guide) (Target)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0f320c16e705908a4c4bf645",
+  "name": "Guildmaster",
+  "why": "\"weapon attack rolls\" and \"a successful weapon attack\"",
+  "ops": [
+   {
+    "set": "data.actions[Sworn Duty].data.modifiers[0].data.predicate",
+    "to": [
+     "sworn-duty",
+     {
+      "not": "item:trait:unarmed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Sworn Duty].data.modifiers[1].data.predicate",
+    "to": [
+     "sworn-duty",
+     {
+      "not": "item:trait:unarmed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7af6d48922bcd9b5d7129b33",
+  "name": "Halfling Head Chef",
+  "why": "A bonus the GM turns on; hidden and undetected are conditions",
+  "ops": [
+   {
+    "set": "data.actions[+15 to Smell and Taste].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[+15 to Smell and Taste].data.predicateValue",
+    "to": "to-smell-and-taste"
+   },
+   {
+    "set": "data.actions[Keen Eyes].data.modifiers[0].data.predicate",
+    "to": [
+     "action:seek",
+     {
+      "lte": [
+       "target:distance",
+       30
+      ]
+     },
+     {
+      "or": [
+       "target:condition:hidden",
+       "target:condition:undetected"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ade7e11f144a1f95334d6c1b",
+  "name": "Halfling Smuggler",
+  "why": "Two linked items were lost: \"an elixir of life (lesser), a smoke ball (lesser), and a\"",
+  "ops": [
+   {
+    "mend": "data.actions[Hidden Pockets].data.description",
+    "find": ", an , a , and a ",
+    "to": ", an Elixir of Life (Lesser), a Smoke Ball (Lesser), and a ",
+    "reason": "words lost by the conversion"
+   },
+   {
+    "button": "data.actions[Hidden Pockets].data.description",
+    "find": "Elixir of Life (Lesser)",
+    "kind": "link",
+    "type": "items",
+    "name": "Elixir of Life (Lesser)"
+   },
+   {
+    "button": "data.actions[Hidden Pockets].data.description",
+    "find": "Smoke Ball (Lesser)",
+    "kind": "link",
+    "type": "items",
+    "name": "Smoke Ball (Lesser)"
+   },
+   {
+    "set": "data.actions[Keen Eyes].data.modifiers[0].data.predicate",
+    "to": [
+     "action:seek",
+     {
+      "lte": [
+       "target:distance",
+       30
+      ]
+     },
+     {
+      "or": [
+       "target:condition:hidden",
+       "target:condition:undetected"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Mesmerizing Tale",
+  "why": "\"in a 20-foot emanation or starts its turn in the aura\"; lasts until the end of the next turn",
+  "record": {
+   "description": "<p>Any creature within 20 feet, or that starts its turn there, must attempt a DC 24 Will save. The aura grows by 10 feet each time it is Sustained, to 60 feet.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "20",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "id": "940f76902d8727e438e9979a",
+  "name": "Halfling Yarnspinner",
+  "why": "An aura of 20 feet; \"Strikes with magic weapons\"; hidden and undetected are conditions",
+  "ops": [
+   {
+    "push": "data.actions[Mesmerizing Tale].data.effects",
+    "row": {
+     "name": "Aura: Mesmerizing Tale"
+    }
+   },
+   {
+    "set": "data.actions[Resonant Weapons].data.modifiers[0].data.predicate",
+    "to": [
+     "item:magical",
+     {
+      "or": [
+       "mesmerizing-tale",
+       "resonant-weapons"
+      ]
+     },
+     {
+      "not": "item:trait:unarmed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Keen Eyes].data.modifiers[0].data.predicate",
+    "to": [
+     "action:seek",
+     {
+      "lte": [
+       "target:distance",
+       30
+      ]
+     },
+     {
+      "or": [
+       "target:condition:hidden",
+       "target:condition:undetected"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "42534d0f468a7c393c7c9b3d",
+  "name": "Harbormaster",
+  "why": "\"on a check to Balance\"",
+  "ops": [
+   {
+    "set": "data.actions[Steady Balance].data.modifiers[0].data.predicate",
+    "to": [
+     "action:balance"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "135176e1c69b273bf1c3d01d",
+  "name": "Harrow Reader",
+  "why": "\"+1 status bonus to their initiative roll, attack rolls, and AC\"",
+  "ops": [
+   {
+    "push": "data.actions[Fated Doom].data.modifiers",
+    "row": {
+     "name": "Fated Doom",
+     "type": "attackBonus",
+     "field": "all",
+     "modifierType": "status",
+     "value": 1,
+     "predicate": [
+      "fated-doom"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Fated Doom].data.modifiers",
+    "row": {
+     "name": "Fated Doom",
+     "type": "initiativeBonus",
+     "modifierType": "status",
+     "value": 1,
+     "predicate": [
+      "fated-doom"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Steward of the Faithful",
+  "why": "\"30 feet\": allies in the aura who worship Pharasma",
+  "record": {
+   "description": "<p>Steward of the Faithful: aura (30 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "18ec049052de190c224c2b24"
+     }
+    }
+   ]
+  },
+  "from": "18ec049052de190c224c2b24"
+ },
+ {
+  "id": "70735ffc52b5bdf55561e4c8",
+  "name": "High Priest of Pharasma",
+  "why": "An aura of 30 feet; the +4 is also to the Perception DC against Lie; Heal rolls d10s",
+  "ops": [
+   {
+    "push": "data.actions[Steward of the Faithful].data.effects",
+    "row": {
+     "name": "Aura: Steward of the Faithful"
+    }
+   },
+   {
+    "set": "data.actions[Unshakable Faith].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Unshakable Faith].data.predicateValue",
+    "to": "unshakable-faith"
+   },
+   {
+    "set": "data.actions[Unshakable Faith].data.modifiers[0].data.predicate",
+    "to": [
+     "unshakable-faith",
+     "action:sense-motive"
+    ]
+   },
+   {
+    "push": "data.actions[Unshakable Faith].data.modifiers",
+    "row": {
+     "name": "Unshakable Faith",
+     "type": "saveDCBonus",
+     "field": "perception",
+     "modifierType": "circumstance",
+     "value": 4,
+     "predicate": [
+      "unshakable-faith",
+      "action:lie"
+     ]
+    }
+   },
+   {
+    "remove": "data.actions[Healing Hands].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Healing Hands].data.modifiers",
+    "row": {
+     "name": "Healing Hands",
+     "type": "spellDieSize",
+     "modifierType": "none",
+     "value": "d10",
+     "predicate": [
+      "item:slug:heal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b05b8edaf19476f7ddeea973",
+  "name": "Hobgoblin Spellbreaker",
+  "why": "A counteract modifier of +10, left as raw code",
+  "ops": [
+   {
+    "unlink": "data.actions[Shatter Spell].data.description",
+    "find": "+10"
+   },
+   {
+    "mend": "data.actions[Shatter Spell].data.description",
+    "find": "1d20+10 #counteract (counteract modifier +10)",
+    "to": "counteract modifier +10",
+    "reason": "raw roll code"
+   },
+   {
+    "button": "data.actions[Shatter Spell].data.description",
+    "find": "+10",
+    "kind": "roll",
+    "formula": "1d20+10"
+   }
+  ]
+ },
+ {
+  "id": "532d1cc9a57901efa8ac96ca",
+  "name": "Jailer",
+  "why": "An attack roll of +9, left as raw code",
+  "ops": [
+   {
+    "unlink": "data.actions[Efficient Capture].data.description",
+    "find": "+9"
+   },
+   {
+    "mend": "data.actions[Efficient Capture].data.description",
+    "find": "1d20+9 #manacles (+9 modifier)",
+    "to": "+9 modifier",
+    "reason": "raw roll code"
+   },
+   {
+    "button": "data.actions[Efficient Capture].data.description",
+    "find": "+9",
+    "kind": "roll",
+    "formula": "1d20+9"
+   }
+  ]
+ },
+ {
+  "id": "7bd9aef0f51b73ba4a64f28b",
+  "name": "Humanitarian Hermit",
+  "why": "\"gains the parry, reach, and trip traits\"",
+  "ops": [
+   {
+    "push": "data.actions[Primal Staff].data.modifiers",
+    "row": {
+     "name": "Primal Staff",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "value": "Parry",
+     "predicate": [
+      "item:base:staff"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Primal Staff].data.modifiers",
+    "row": {
+     "name": "Primal Staff",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "value": "Reach",
+     "predicate": [
+      "item:base:staff"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Primal Staff].data.modifiers",
+    "row": {
+     "name": "Primal Staff",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "value": "Trip",
+     "predicate": [
+      "item:base:staff"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "de778353c00ba50680f17e24",
+  "name": "Hunter",
+  "why": "\"The first time ... in a round\": a switch; 1d8 for the hunter; the text gives nothing about range",
+  "ops": [
+   {
+    "mend": "data.actions[On the Hunt].data.description",
+    "find": "additional 1d4 precision",
+    "to": "additional 1d8 precision",
+    "reason": "the poacher's text in place of the hunter's"
+   },
+   {
+    "set": "data.actions[On the Hunt].data.modifiers[3].data.value",
+    "to": "1d8 precision"
+   },
+   {
+    "set": "data.actions[On the Hunt].data.modifiers[3].data.predicate",
+    "to": [
+     "hunted-prey",
+     "first-attack"
+    ]
+   },
+   {
+    "set": "data.actions[On the Hunt].data.toggleOptions",
+    "to": [
+     {
+      "_id": "74cdd29d813e3e5ca4ff9acb",
+      "name": "First hit this round",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "first-attack",
+       "group": "hit"
+      }
+     }
+    ]
+   },
+   {
+    "remove": "data.actions[On the Hunt].data.modifiers[2]"
+   }
+  ]
+ },
+ {
+  "id": "3bb7c459a39f77add261801f",
+  "name": "Inspector",
+  "why": "\"Sense Motive, Seek, or Search\": any of them",
+  "ops": [
+   {
+    "set": "data.actions[+3 to Sense Motive, Seek, or Search].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:sense-motive",
+       "action:seek",
+       "action:search"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "71d2afb3e5ad5c491405be8f",
+  "name": "Interrogator",
+  "why": "\"an additional 1d4 persistent bleed damage\"",
+  "ops": [
+   {
+    "set": "data.actions[Blood and Fear].data.modifiers[0].data.value",
+    "to": "1d4 bleed-persistent"
+   }
+  ]
+ },
+ {
+  "id": "a505f55ced237087d15e5051",
+  "name": "Innkeeper",
+  "why": "\"gain the nonlethal trait\"",
+  "ops": [
+   {
+    "push": "data.actions[Home Base Brawler].data.modifiers",
+    "row": {
+     "name": "Home Base Brawler",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "value": "Nonlethal",
+     "predicate": [
+      "home-base-brawler"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Starry Presence",
+  "why": "\"30 feet\"; lasts until the start of the next turn",
+  "record": {
+   "description": "<p>An enemy that enters or starts its turn within 30 feet must succeed at a DC 25 Will save or become dazzled until the start of its next turn.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "enemy",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "id": "62a39193f7bddb9a848728eb",
+  "name": "Iruxi Masked Mummer",
+  "why": "An aura of 30 feet",
+  "ops": [
+   {
+    "push": "data.actions[Starry Presence].data.effects",
+    "row": {
+     "name": "Aura: Starry Presence"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7d225d964a91208b4fedc3f",
+  "name": "Juggernaut",
+  "why": "The power source is one of \"cold, electricity, fire, or poison\": a switch, and a button for each",
+  "ops": [
+   {
+    "remove": "data.actions[Galvanized Plating].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Galvanized Plating].data.toggleOptions",
+    "to": [
+     {
+      "_id": "9f5a33f2c06f453c05cd486d",
+      "name": "Cold",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "power-source:cold",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "973c274655d8e343084ab53e",
+      "name": "Electricity",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "power-source:electricity",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "a30d6aacd73296c9f67ce2b1",
+      "name": "Fire",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "power-source:fire",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "9fb1c6d5b472cac4f7d84f21",
+      "name": "Poison",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "power-source:poison",
+       "group": "type"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Galvanized Plating].data.modifiers",
+    "row": {
+     "name": "Galvanized Plating",
+     "type": "resistance",
+     "field": "Cold",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "power-source:cold"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Galvanized Plating].data.modifiers",
+    "row": {
+     "name": "Galvanized Plating",
+     "type": "resistance",
+     "field": "Electricity",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "power-source:electricity"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Galvanized Plating].data.modifiers",
+    "row": {
+     "name": "Galvanized Plating",
+     "type": "resistance",
+     "field": "Fire",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "power-source:fire"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Galvanized Plating].data.modifiers",
+    "row": {
+     "name": "Galvanized Plating",
+     "type": "resistance",
+     "field": "Poison",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "power-source:poison"
+     ]
+    }
+   },
+   {
+    "unlink": "data.actions[Self-Destruct].data.description",
+    "find": "10d6 @actor.flags.pf2e.powerSource"
+   },
+   {
+    "mend": "data.actions[Self-Destruct].data.description",
+    "find": "10d6 @actor.flags.pf2e.powerSource",
+    "to": "10d6",
+    "reason": "damaged by the conversion"
+   },
+   {
+    "button": "data.actions[Self-Destruct].data.description",
+    "find": "10d6",
+    "kind": "damage",
+    "formula": "10d6"
+   },
+   {
+    "unlink": "data.actions[Energy Projector].data.description",
+    "find": "14d6 @actor.flags.pf2e.powerSource"
+   },
+   {
+    "mend": "data.actions[Energy Projector].data.description",
+    "find": "14d6 @actor.flags.pf2e.powerSource",
+    "to": "14d6",
+    "reason": "raw code"
+   },
+   {
+    "button": "data.actions[Energy Projector].data.description",
+    "find": "of cold",
+    "kind": "damage",
+    "formula": "14d6 cold"
+   },
+   {
+    "button": "data.actions[Energy Projector].data.description",
+    "find": "of electricity",
+    "kind": "damage",
+    "formula": "14d6 electricity"
+   },
+   {
+    "button": "data.actions[Energy Projector].data.description",
+    "find": "of fire",
+    "kind": "damage",
+    "formula": "14d6 fire"
+   },
+   {
+    "button": "data.actions[Energy Projector].data.description",
+    "find": "of poison gas",
+    "kind": "damage",
+    "formula": "14d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "734b456dd7fe4762231eea12",
+  "name": "Kobold Trapper",
+  "why": "\"All Defenses\" are AC and saves; the trap deals one of three types",
+  "ops": [
+   {
+    "set": "data.actions[+1 Circumstance to All Defenses vs. Traps].data.modifiers[0].data.predicate",
+    "to": [
+     "origin:trait:trap"
+    ]
+   },
+   {
+    "push": "data.actions[+1 Circumstance to All Defenses vs. Traps].data.modifiers",
+    "row": {
+     "name": "+1 Circumstance to All Defenses vs. Traps",
+     "type": "saveBonus",
+     "field": "all",
+     "modifierType": "circumstance",
+     "value": 1,
+     "predicate": [
+      "origin:trait:trap"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[+2 to Seek for Traps].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[+2 to Seek for Traps].data.predicateValue",
+    "to": "seek-traps"
+   },
+   {
+    "unlink": "data.actions[Construct Trap].data.description",
+    "find": "bludgeoning"
+   },
+   {
+    "button": "data.actions[Construct Trap].data.description",
+    "find": "bludgeoning",
+    "kind": "damage",
+    "formula": "2d6 bludgeoning"
+   },
+   {
+    "unlink": "data.actions[Construct Trap].data.description",
+    "find": "piercing"
+   },
+   {
+    "button": "data.actions[Construct Trap].data.description",
+    "find": "piercing",
+    "kind": "damage",
+    "formula": "2d6 piercing"
+   },
+   {
+    "unlink": "data.actions[Construct Trap].data.description",
+    "find": "slashing"
+   },
+   {
+    "button": "data.actions[Construct Trap].data.description",
+    "find": "slashing",
+    "kind": "damage",
+    "formula": "2d6 slashing"
+   }
+  ]
+ },
+ {
+  "id": "02c646313463f41604b0970c",
+  "name": "Knight",
+  "why": "\"they reduce its value by 1\"",
+  "ops": [
+   {
+    "push": "data.actions[Knight's Courage].data.modifiers",
+    "row": {
+     "name": "Knight's Courage",
+     "type": "conditionGain",
+     "field": "Frightened",
+     "modifierType": "none",
+     "value": "-1"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Never off the Hook",
+  "why": "\"60 feet\": those who owe the loan shark money",
+  "record": {
+   "description": "<p>Never off the Hook: aura (60 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "c6c800225cddac0ab5b5094f"
+     }
+    }
+   ]
+  },
+  "from": "c6c800225cddac0ab5b5094f"
+ },
+ {
+  "id": "107a546e17093ecd5688df3a",
+  "name": "Loan Shark",
+  "why": "The +8 is also to the Perception DC; an aura of 60 feet",
+  "ops": [
+   {
+    "push": "data.actions[Business Savvy].data.modifiers",
+    "row": {
+     "name": "Business Savvy",
+     "type": "saveDCBonus",
+     "field": "perception",
+     "modifierType": "circumstance",
+     "value": 8,
+     "predicate": [
+      "business-savvy"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Never off the Hook].data.effects",
+    "row": {
+     "name": "Aura: Never off the Hook"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7fd1d3fbc15b0fdefc6ceed",
+  "name": "Local Herbalist",
+  "why": "\"if they're in the wilderness with access to fresh herbal ingredients\": a switch",
+  "ops": [
+   {
+    "set": "data.actions[Natural Medicine].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Natural Medicine].data.predicateValue",
+    "to": "fresh-ingredients"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Warning Ears",
+  "why": "\"granting allies within 10 feet a +2 circumstance bonus to initiative rolls\"",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to your initiative roll.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "initiativeBonus-circumstance",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/biological/ear-grey-brown.webp"
+  }
+ },
+ {
+  "id": "34062ec65a2962cff7b90abe",
+  "name": "Lucky Courser",
+  "why": "The bolts are gear, not abilities; Warning Ears has no effect to give",
+  "ops": [
+   {
+    "set": "data.actions[Warning Ears].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "check:statistic:perception",
+       "check:statistic:survival"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Warning Ears].data.effects",
+    "row": {
+     "name": "Warning Ears"
+    }
+   },
+   {
+    "set": "data.attacks[2].data.attackEffects",
+    "to": []
+   },
+   {
+    "set": "data.attacks[2].data.attackEffectsLabel",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "1867a00143b30f5478fb0a39",
+  "name": "Mage Killer",
+  "why": "\"+2 circumstance bonus to AC and saving throws\"; the resistance is to the type they choose",
+  "ops": [
+   {
+    "set": "data.actions[Spell Dodge].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Spell Dodge].data.predicateValue",
+    "to": "spell-dodge"
+   },
+   {
+    "set": "data.actions[Spell Dodge].data.modifiers[0].data.predicate",
+    "to": [
+     "spell-dodge"
+    ]
+   },
+   {
+    "push": "data.actions[Spell Dodge].data.modifiers",
+    "row": {
+     "name": "Spell Dodge",
+     "type": "saveBonus",
+     "field": "all",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "spell-dodge"
+     ]
+    }
+   },
+   {
+    "remove": "data.actions[Shift Energy Runes].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Shift Energy Runes].data.toggleOptions",
+    "to": [
+     {
+      "_id": "5b18cf562b1035489daeb063",
+      "name": "Acid",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "shift-energy-runes:acid",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "ec2537f28e243058a272a28e",
+      "name": "Cold",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "shift-energy-runes:cold",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "870caa89d639a9ddb000dc47",
+      "name": "Electricity",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "shift-energy-runes:electricity",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "ddfb442de9c43240245fded2",
+      "name": "Fire",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "shift-energy-runes:fire",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "eabcf454d5408c10a822b2a7",
+      "name": "Force",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "shift-energy-runes:force",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "9834991be81bd0505b8eecec",
+      "name": "Sonic",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "shift-energy-runes:sonic",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "7dd140665f458558c0f5204a",
+      "name": "Vitality",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "shift-energy-runes:vitality",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "51257da23a04c2c53dad18d0",
+      "name": "Void",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "shift-energy-runes:void",
+       "group": "type"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Shift Energy Runes].data.modifiers",
+    "row": {
+     "name": "Shift Energy Runes",
+     "type": "resistance",
+     "field": "Acid",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "shift-energy-runes:acid"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Shift Energy Runes].data.modifiers",
+    "row": {
+     "name": "Shift Energy Runes",
+     "type": "resistance",
+     "field": "Cold",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "shift-energy-runes:cold"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Shift Energy Runes].data.modifiers",
+    "row": {
+     "name": "Shift Energy Runes",
+     "type": "resistance",
+     "field": "Electricity",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "shift-energy-runes:electricity"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Shift Energy Runes].data.modifiers",
+    "row": {
+     "name": "Shift Energy Runes",
+     "type": "resistance",
+     "field": "Fire",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "shift-energy-runes:fire"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Shift Energy Runes].data.modifiers",
+    "row": {
+     "name": "Shift Energy Runes",
+     "type": "resistance",
+     "field": "Force",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "shift-energy-runes:force"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Shift Energy Runes].data.modifiers",
+    "row": {
+     "name": "Shift Energy Runes",
+     "type": "resistance",
+     "field": "Sonic",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "shift-energy-runes:sonic"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Shift Energy Runes].data.modifiers",
+    "row": {
+     "name": "Shift Energy Runes",
+     "type": "resistance",
+     "field": "Vitality",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "shift-energy-runes:vitality"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Shift Energy Runes].data.modifiers",
+    "row": {
+     "name": "Shift Energy Runes",
+     "type": "resistance",
+     "field": "Void",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "shift-energy-runes:void"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "59d746bb071197752b607408",
+  "name": "Mage Knight",
+  "why": "\"an extra 2d6 force damage and gains the arcane trait\"",
+  "ops": [
+   {
+    "set": "data.actions[Bespell Strikes].data.modifiers[0].data.value",
+    "to": "2d6 force"
+   },
+   {
+    "push": "data.actions[Bespell Strikes].data.modifiers",
+    "row": {
+     "name": "Bespell Strikes",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "value": "Arcane",
+     "predicate": [
+      "bespell-strikes"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "33088d0bc4c5a78e41301926",
+  "name": "Maestro",
+  "why": "\"with their weapon Strikes\"",
+  "ops": [
+   {
+    "set": "data.actions[Resonating Weaponry].data.modifiers[0].data.predicate",
+    "to": [
+     "resonating-weaponry",
+     {
+      "not": "item:trait:unarmed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d9b06411ba5765a0302f1a8c",
+  "name": "Master of Disguise",
+  "why": "\"+2 circumstance bonus\"",
+  "ops": [
+   {
+    "set": "data.actions[Deep Cover].data.modifiers[0].data.value",
+    "to": "2"
+   },
+   {
+    "set": "data.actions[Deep Cover].data.modifiers[0].data.modifierType",
+    "to": "circumstance"
+   }
+  ]
+ }
+]
