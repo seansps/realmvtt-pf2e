@@ -362,19 +362,19 @@
       "choices": [
        {
         "label": "Arcane (force)",
-        "value": "{\"tradition\": \"item:trait:arcane\", \"damage\": \"force\"}"
+        "value": "{\"is_arcane\": \"self:effect:dragonscale-bo-staff\", \"damage\": \"force\"}"
        },
        {
         "label": "Divine (spirit)",
-        "value": "{\"tradition\": \"item:trait:divine\", \"damage\": \"spirit\"}"
+        "value": "{\"is_divine\": \"self:effect:dragonscale-bo-staff\", \"damage\": \"spirit\"}"
        },
        {
         "label": "Occult (mental)",
-        "value": "{\"tradition\": \"item:trait:occult\", \"damage\": \"mental\"}"
+        "value": "{\"is_occult\": \"self:effect:dragonscale-bo-staff\", \"damage\": \"mental\"}"
        },
        {
         "label": "Primal (fire)",
-        "value": "{\"tradition\": \"item:trait:primal\", \"damage\": \"fire\"}"
+        "value": "{\"is_primal\": \"self:effect:dragonscale-bo-staff\", \"damage\": \"fire\"}"
        }
       ],
       "valueType": "object"
@@ -387,7 +387,44 @@
      "data": {
       "predicate": [
        "self:effect:parry",
-       "@record.data.effects.dragonscaleBoStaff.tradition"
+       "@record.data.effects.dragonscaleBoStaff.is_arcane",
+       "item:trait:arcane"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:effect:parry",
+       "@record.data.effects.dragonscaleBoStaff.is_divine",
+       "item:trait:divine"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:effect:parry",
+       "@record.data.effects.dragonscaleBoStaff.is_occult",
+       "item:trait:occult"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:effect:parry",
+       "@record.data.effects.dragonscaleBoStaff.is_primal",
+       "item:trait:primal"
       ]
      }
     },
@@ -2205,8 +2242,16 @@
  {
   "id": "571b82585dad7f31bab24679",
   "name": "Dragonclaw Scutcheon",
-  "why": "'you and all of your carried, wielded, or worn items gain immunity to all damage of that type until the end of your next turn'",
+  "why": "DC 35 dragon breath, a basic Reflex save, had no button; 'you and all of your carried, wielded, or worn items gain immunity to all damage of that type until the end of your next turn'",
   "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 35",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 35,
+    "basic": true
+   },
    {
     "push": "data.useEffects",
     "row": {
@@ -2426,8 +2471,15 @@
  {
   "id": "32ba6de8d298cf1f6075d9f2",
   "name": "Dullahan Codex",
-  "why": "The check to redirect the curse had no button; Its save, damage or effect is used from the Use card",
+  "why": "The daily Will saving throw had no button; The check to redirect the curse had no button; Its save, damage or effect is used from the Use card",
   "ops": [
+   {
+    "button": "data.description",
+    "find": "Will saving throw",
+    "kind": "save",
+    "save": "will",
+    "dc": 45
+   },
    {
     "button": "data.description",
     "find": "DC 40 Arcana",
@@ -3681,6 +3733,44 @@
     "push": "data.useEffects",
     "row": {
      "name": "Fury Cocktail (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ea9716f7ce1d4b7eb2316edc",
+  "name": "Fury Cocktail (Greater)",
+  "why": "'You gain an unarmed attack ... a jaws attack ... or a claw attack': their effects (new in 06-items.json) weren't offered on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fury Cocktail (Animalistic Jaws)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fury Cocktail (Animalistic Claw)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b047dbed572d918dd1712945",
+  "name": "Fury Cocktail (Lesser)",
+  "why": "'You gain an unarmed attack ... a jaws attack ... or a claw attack': their effects (new in 06-items.json) weren't offered on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fury Cocktail (Animalistic Jaws)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fury Cocktail (Animalistic Claw)"
     }
    }
   ]

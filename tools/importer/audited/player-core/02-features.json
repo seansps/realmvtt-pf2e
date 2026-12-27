@@ -1,0 +1,1123 @@
+[
+ {
+  "id": "a11e9d5712a20f888fe5a810",
+  "name": "Arcane School",
+  "why": "\"you choose your arcane school\": the linked words were lost (the wizard's own copy still has them)",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "you choose your , which",
+    "to": "you choose your arcane school, which",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "dac90850840a215fa4f1c843",
+  "name": "Flame Order",
+  "why": "Druid Feat and Order Spell are blank; the order grants Fire Lung and its order spell is Wildfire",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<strong>Druid Feat</strong> </p>",
+    "to": "<strong>Druid Feat</strong> Fire Lung</p>",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "mend": "data.description",
+    "find": "<strong>Order Spell</strong> </p>",
+    "to": "<strong>Order Spell</strong> Wildfire</p>",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "button": "data.description",
+    "find": "Fire Lung",
+    "kind": "link",
+    "type": "feats",
+    "name": "Fire Lung"
+   },
+   {
+    "button": "data.description",
+    "find": "Wildfire",
+    "kind": "link",
+    "type": "spells",
+    "name": "Wildfire"
+   }
+  ]
+ },
+ {
+  "id": "23a3e6a6ccee4e7490d1a668",
+  "name": "Stone Order",
+  "why": "Druid Feat and Order Spell are blank; the order grants Steadying Stone and its order spell is Crushing Ground",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<strong>Druid Feat</strong> </p>",
+    "to": "<strong>Druid Feat</strong> Steadying Stone</p>",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "mend": "data.description",
+    "find": "<strong>Order Spell</strong> </p>",
+    "to": "<strong>Order Spell</strong> Crushing Ground</p>",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "button": "data.description",
+    "find": "Steadying Stone",
+    "kind": "link",
+    "type": "feats",
+    "name": "Steadying Stone"
+   },
+   {
+    "button": "data.description",
+    "find": "Crushing Ground",
+    "kind": "link",
+    "type": "spells",
+    "name": "Crushing Ground"
+   }
+  ]
+ },
+ {
+  "id": "8345ed42eb0eda5020cc177b",
+  "name": "Wave Order",
+  "why": "Druid Feat and Order Spell are blank; the order grants Shore Step and its order spell is Rising Surf",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<strong>Druid Feat</strong> </p>",
+    "to": "<strong>Druid Feat</strong> Shore Step</p>",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "mend": "data.description",
+    "find": "<strong>Order Spell</strong> </p>",
+    "to": "<strong>Order Spell</strong> Rising Surf</p>",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "button": "data.description",
+    "find": "Shore Step",
+    "kind": "link",
+    "type": "feats",
+    "name": "Shore Step"
+   },
+   {
+    "button": "data.description",
+    "find": "Rising Surf",
+    "kind": "link",
+    "type": "spells",
+    "name": "Rising Surf"
+   }
+  ]
+ },
+ {
+  "id": "1d849d7228c943f9de2d0531",
+  "name": "Deity (Cleric)",
+  "why": "\"Your deity grants you the trained proficiency rank in one skill\": nothing asks which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your deity's divine skill.",
+     "flag": "deitySkill",
+     "options": [
+      {
+       "_id": "5b5a1569b73ee687ea3ddc18",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acrobatics",
+        "value": [
+         {
+          "_id": "b78a750a5ce513a7b5f2ea6c",
+          "name": "Acrobatics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "14259e0e712d8b99521ce272",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "1af075c649883f0c51f9bf4f",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcana",
+        "value": [
+         {
+          "_id": "3c5d94c0ac836eb2ee870fff",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "b844a2339eb35c1d6d914e36",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "1a01c04484b024448817072e",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "athletics",
+        "value": [
+         {
+          "_id": "ef53679c8153f8a63e7edd84",
+          "name": "Athletics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "59e17e1c2816c592e93dd4c3",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "2ece20f41bf0fc6d5c9e038d",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "crafting",
+        "value": [
+         {
+          "_id": "977da71b89cdacf2b5c27a03",
+          "name": "Crafting",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "1ad793556cbcc3db351aa6d8",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "71b913c285ba3cb32e641e63",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deception",
+        "value": [
+         {
+          "_id": "91dd36521334fdae0429e5cf",
+          "name": "Deception",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "5e2112ffe15dc153e7ce13a8",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "3a0c30100eddc03347dbbbd2",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "diplomacy",
+        "value": [
+         {
+          "_id": "95f1a829464e5b5a4aeac8fd",
+          "name": "Diplomacy",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "347608a67723e070138c49a1",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "e9c15f2da9194f2bb66e22e9",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "intimidation",
+        "value": [
+         {
+          "_id": "e32c4db579bf2956724101b9",
+          "name": "Intimidation",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "5b53bfff173e9e29dcd84894",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "5d1b4589b853eabc0c08c8de",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "medicine",
+        "value": [
+         {
+          "_id": "8740c149751769c911002c60",
+          "name": "Medicine",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "f318740ba3c413058b29b57d",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "9b51f5013f6d488cb4d173a3",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature",
+        "value": [
+         {
+          "_id": "53072acea7e7c5617c34d6d6",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "1b904995b53814d421f8327c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "4a91055c6ca39409c564699f",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism",
+        "value": [
+         {
+          "_id": "f73459d03fb4c9ab23c198a1",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "21d045f3fc206c996e963fd8",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "4480586d5d2a682b7f6e029d",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "performance",
+        "value": [
+         {
+          "_id": "ba34faa497d1f14306da05c0",
+          "name": "Performance",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "78f37fa298baae58281297d7",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "22cb76baf8ff5da891f3b776",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion",
+        "value": [
+         {
+          "_id": "a18b4ff9d7ef4ba39cd2aec9",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "7fba70b5cc0f0c35abd5e247",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "8d0683385f0e7a55229658c0",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "society",
+        "value": [
+         {
+          "_id": "3a34502870eabcb1db0e17ce",
+          "name": "Society",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "da05d3c8a7c5cfa3fb8b73ab",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "807b106a8547e56dd9f832ff",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "stealth",
+        "value": [
+         {
+          "_id": "3a0efcdcd28c3ceeab23e9b3",
+          "name": "Stealth",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "179667aab7685ce5c44f39b0",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "4c66c158ef2da469c5c8d7a7",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "survival",
+        "value": [
+         {
+          "_id": "6877a56f550884095ec32d92",
+          "name": "Survival",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "965cb722d01695c4a48f9333",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "660df440a497d315cc3ad6d7",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "thievery",
+        "value": [
+         {
+          "_id": "f9b247013cb56259185d3efd",
+          "name": "Thievery",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Deity (Cleric)</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "8d27e43f8d8e24ce85cf45e4",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cab2118097d0566c449e551b",
+  "name": "Enigma",
+  "why": "Bard Dedication picks a muse too, and says \"you don't gain the starting feat\"",
+  "ops": [
+   {
+    "set": "data.providesItems[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "class:bard",
+       "feat:multifarious-muse:enigma"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "931773d49824c048a15d85f1",
+  "name": "Maestro",
+  "why": "Bard Dedication picks a muse too, and says \"you don't gain the starting feat\"",
+  "ops": [
+   {
+    "set": "data.providesItems[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "class:bard",
+       "feat:multifarious-muse:maestro"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "64c8e6b906be1e16ad759d4f",
+  "name": "Polymath",
+  "why": "Bard Dedication picks a muse too, and says \"you don't gain the starting feat\"",
+  "ops": [
+   {
+    "set": "data.providesItems[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "class:bard",
+       "feat:multifarious-muse:polymath"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9224879f511b3be8544e6506",
+  "name": "Warrior",
+  "why": "Bard Dedication picks a muse too, and says \"you don't gain the starting feat\"",
+  "ops": [
+   {
+    "set": "data.providesItems[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "class:bard",
+       "feat:multifarious-muse:warrior"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "234373c9c923b2d336f19224",
+  "name": "Faith's Flamekeeper",
+  "why": "Familiar of Restored Spirit gives temporary Hit Points; its effect exists but wasn't on the patron",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Familiar of Restored Spirit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "168e5783fad516405f512733",
+  "name": "Spinner of Threads",
+  "why": "Familiar of Balanced Luck gives +1 or -1 status to AC; its effect exists but wasn't on the patron",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Familiar of Balanced Luck"
+    }
+   }
+  ]
+ },
+ {
+  "id": "64718d336799aaab6f54edcf",
+  "name": "Wilding Steward",
+  "why": "Familiar of Keen Senses gives a sense; its effect exists but wasn't on the patron",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Familiar of Keen Senses"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8c05e776d2a9d35fefa7537d",
+  "name": "Nature's Edge",
+  "why": "\"Enemies are off-guard to you if they're in difficult terrain\": a toggle for it",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "enemy-in-difficult-terrain"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Nature's Edge (enemy in difficult terrain)",
+     "type": "offGuardTarget",
+     "predicate": [
+      "enemy-in-difficult-terrain"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8ab7958dfd037cd03b61a2df",
+  "name": "Performer's Heart",
+  "why": "A bard class feature without the bard trait",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Bard"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d1ca4f863464aee730a99b00",
+  "name": "Witch Lessons",
+  "why": "The hexes of seven lessons were lost: \"You gain the  hex\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Calamity:</strong> You gain the  hex",
+    "to": "Calamity:</strong> You gain the Stumbling Curse hex",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "mend": "data.description",
+    "find": "Favors</strong> You gain the  hex, and your familiar learns .",
+    "to": "Favors</strong> You gain the Return the Favor hex, and your familiar learns Mind of Menace.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "mend": "data.description",
+    "find": "feeding fungus and insect. You gain the  hex",
+    "to": "feeding fungus and insect. You gain the Mycological Malady hex",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "mend": "data.description",
+    "find": "when many work as one. You gain the  hex",
+    "to": "when many work as one. You gain the Sheltering Wings hex",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "mend": "data.description",
+    "find": "deadly oceanic predator. You gain the  hex",
+    "to": "deadly oceanic predator. You gain the Blood in the Water hex",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "mend": "data.description",
+    "find": "Bargains</strong> You gain the  hex",
+    "to": "Bargains</strong> You gain the Over the Coals hex",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "mend": "data.description",
+    "find": "Frozen Queen</strong> You gain the  hex",
+    "to": "Frozen Queen</strong> You gain the Glacial Heart hex",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "button": "data.description",
+    "find": "Return the Favor",
+    "kind": "link",
+    "type": "spells",
+    "name": "Return the Favor"
+   },
+   {
+    "button": "data.description",
+    "find": "Mind of Menace",
+    "kind": "link",
+    "type": "spells",
+    "name": "Mind of Menace"
+   },
+   {
+    "button": "data.description",
+    "find": "Mycological Malady",
+    "kind": "link",
+    "type": "spells",
+    "name": "Mycological Malady"
+   },
+   {
+    "button": "data.description",
+    "find": "Sheltering Wings",
+    "kind": "link",
+    "type": "spells",
+    "name": "Sheltering Wings"
+   },
+   {
+    "button": "data.description",
+    "find": "Blood in the Water",
+    "kind": "link",
+    "type": "spells",
+    "name": "Blood in the Water"
+   },
+   {
+    "button": "data.description",
+    "find": "Over the Coals",
+    "kind": "link",
+    "type": "spells",
+    "name": "Over the Coals"
+   }
+  ]
+ }
+]

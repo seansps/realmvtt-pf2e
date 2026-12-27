@@ -1,0 +1,1886 @@
+[
+  {
+    "id": "fe34676be021e9108f6b7367",
+    "name": "Attitude",
+    "why": "\"Keep track of the attitude ... increasing or decreasing the effect's badge value\": it put all five attitudes on the creature at once",
+    "ops": [
+      {
+        "remove": "rules[0]"
+      },
+      {
+        "remove": "rules[0]"
+      },
+      {
+        "remove": "rules[0]"
+      },
+      {
+        "remove": "rules[0]"
+      },
+      {
+        "remove": "rules[0]"
+      }
+    ]
+  },
+  {
+    "id": "8018225e66fe28bcc353a37d",
+    "name": "Assisting Shot",
+    "why": "\"before the start of your next turn\" is the shooter's turn: on the ally's own turn start it was gone before the ally attacked. Its choice also shared data.effects.bonus with other effects",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      },
+      {
+        "set": "rules[0].field",
+        "to": "data.effects.assistingShot"
+      },
+      {
+        "set": "rules[1].value",
+        "to": "@record.data.effects.assistingShot"
+      }
+    ]
+  },
+  {
+    "id": "b2a64d003cc107d0a13bbc49",
+    "name": "Bespell Strikes",
+    "why": "\"one weapon you're wielding, or into one of your unarmed attacks\": the damage was added to every Strike",
+    "ops": [
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "choiceSet",
+            "field": "data.effects.bespellStrikesWeapon",
+            "valueType": "object",
+            "value": {
+              "prompt": "Select a weapon or unarmed attack.",
+              "valueType": "fromData",
+              "dataPath": "inventory",
+              "labelPath": "name",
+              "valuePath": "_id",
+              "filter": "data.type === \"weapon\""
+            }
+          },
+          {
+            "type": "choiceSet",
+            "field": "data.effects.bespellStrikesDamage",
+            "valueType": "object",
+            "value": {
+              "prompt": "Select the damage type (force unless the spell dealt another type).",
+              "valueType": "string",
+              "choices": [
+                {
+                  "label": "Force",
+                  "value": "force"
+                },
+                {
+                  "label": "Acid",
+                  "value": "acid"
+                },
+                {
+                  "label": "Bludgeoning",
+                  "value": "bludgeoning"
+                },
+                {
+                  "label": "Cold",
+                  "value": "cold"
+                },
+                {
+                  "label": "Electricity",
+                  "value": "electricity"
+                },
+                {
+                  "label": "Fire",
+                  "value": "fire"
+                },
+                {
+                  "label": "Mental",
+                  "value": "mental"
+                },
+                {
+                  "label": "Piercing",
+                  "value": "piercing"
+                },
+                {
+                  "label": "Poison",
+                  "value": "poison"
+                },
+                {
+                  "label": "Slashing",
+                  "value": "slashing"
+                },
+                {
+                  "label": "Sonic",
+                  "value": "sonic"
+                },
+                {
+                  "label": "Spirit",
+                  "value": "spirit"
+                },
+                {
+                  "label": "Vitality",
+                  "value": "vitality"
+                },
+                {
+                  "label": "Void",
+                  "value": "void"
+                }
+              ]
+            }
+          },
+          {
+            "type": "damageBonus",
+            "field": "@record.data.effects.bespellStrikesWeapon",
+            "valueType": "string",
+            "value": "1d6 @record.data.effects.bespellStrikesDamage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b104714ba6b2ccf695cbcff9",
+    "name": "Castigating Weapon",
+    "why": "\"until the end of your turn. The spirit damage is equal to the rank of harm or heal\": it asked for a level of 10 to 20 and added that much",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 0
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_turn"
+      },
+      {
+        "set": "rules[0]",
+        "to": {
+          "type": "choiceSet",
+          "field": "data.effects.castigatingWeapon",
+          "valueType": "object",
+          "value": {
+            "prompt": "Select the rank of the harm or heal spell.",
+            "valueType": "number",
+            "choices": [
+              {
+                "label": "1",
+                "value": 1
+              },
+              {
+                "label": "2",
+                "value": 2
+              },
+              {
+                "label": "3",
+                "value": 3
+              },
+              {
+                "label": "4",
+                "value": 4
+              },
+              {
+                "label": "5",
+                "value": 5
+              },
+              {
+                "label": "6",
+                "value": 6
+              },
+              {
+                "label": "7",
+                "value": 7
+              },
+              {
+                "label": "8",
+                "value": 8
+              },
+              {
+                "label": "9",
+                "value": 9
+              },
+              {
+                "label": "10",
+                "value": 10
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "36a6e42d58cc0e49267a3bbe",
+    "name": "Coven Spell",
+    "why": "\"you grant that spell a status bonus to damage equal to its rank\": the rule was for Strikes, with a duration atom nothing produces",
+    "ops": [
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "spellDamageBonus-status",
+            "field": "all",
+            "valueType": "string",
+            "value": "@spell.rank"
+          },
+          {
+            "type": "cantripDamageBonus-status",
+            "field": "all",
+            "valueType": "string",
+            "value": "@spell.rank"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fea9a3383b040fe660794353",
+    "name": "Cover",
+    "why": "\"lesser cover, which grants a +1 circumstance bonus to AC\" only, and cover while prone is \"+4 circumstance bonus to AC against ranged attacks\": lesser also gave Reflex and Stealth, prone gave +4 to everything",
+    "ops": [
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "choiceSet",
+            "field": "data.effects.cover",
+            "valueType": "object",
+            "value": {
+              "prompt": "Select a level of cover.",
+              "valueType": "object",
+              "choices": [
+                {
+                  "label": "Lesser",
+                  "value": "{\"bonus\":1,\"level\":\"lesser\"}"
+                },
+                {
+                  "label": "Standard",
+                  "value": "{\"bonus\":2,\"level\":\"standard\",\"isFull\":\"self:effect:cover\"}"
+                },
+                {
+                  "label": "Greater",
+                  "value": "{\"bonus\":4,\"level\":\"greater\",\"isFull\":\"self:effect:cover\"}"
+                },
+                {
+                  "label": "Prone (greater, against ranged attacks)",
+                  "value": "{\"bonus\":4,\"level\":\"greater-prone\",\"isProne\":\"self:effect:cover\"}"
+                }
+              ]
+            }
+          },
+          {
+            "type": "armorClassBonus-circumstance",
+            "field": "",
+            "valueType": "string",
+            "value": "@record.data.effects.cover.bonus",
+            "data": {
+              "predicate": [
+                {
+                  "or": [
+                    "origin:item:ranged",
+                    {
+                      "not": "@record.data.effects.cover.isProne"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "saveBonus-circumstance",
+            "field": "reflex",
+            "valueType": "string",
+            "value": "@record.data.effects.cover.bonus",
+            "data": {
+              "predicate": [
+                "area-effect",
+                "@record.data.effects.cover.isFull"
+              ]
+            }
+          },
+          {
+            "type": "skillBonus-circumstance",
+            "field": "stealth",
+            "valueType": "string",
+            "value": "@record.data.effects.cover.bonus",
+            "data": {
+              "predicate": [
+                {
+                  "or": [
+                    "action:hide",
+                    "action:sneak",
+                    "avoid-detection"
+                  ]
+                },
+                "@record.data.effects.cover.isFull"
+              ]
+            }
+          },
+          {
+            "type": "initiativeBonus-circumstance",
+            "field": "",
+            "valueType": "string",
+            "value": "@record.data.effects.cover.bonus",
+            "data": {
+              "predicate": [
+                "action:avoid-notice",
+                "@record.data.effects.cover.isFull"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a0ce6a5ad26fc6507a158f12",
+    "name": "Current Spell",
+    "why": "\"+1 circumstance bonus to AC or a +2 circumstance bonus against ranged attacks\", and saves against \"the air trait, water trait, or both\": the +2 and the choice of both were missing",
+    "ops": [
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "choiceSet",
+            "field": "data.effects.currentSpell",
+            "valueType": "object",
+            "value": {
+              "prompt": "Select the traits of the spell you cast.",
+              "valueType": "object",
+              "choices": [
+                {
+                  "label": "Air",
+                  "value": "{\"a\":\"air\"}"
+                },
+                {
+                  "label": "Water",
+                  "value": "{\"a\":\"water\"}"
+                },
+                {
+                  "label": "Air and water",
+                  "value": "{\"a\":\"air\",\"b\":\"water\"}"
+                }
+              ]
+            }
+          },
+          {
+            "type": "armorClassBonus-circumstance",
+            "field": "",
+            "valueType": "number",
+            "value": "1"
+          },
+          {
+            "type": "armorClassBonus-circumstance",
+            "field": "",
+            "valueType": "number",
+            "value": "2",
+            "data": {
+              "predicate": [
+                "origin:item:ranged"
+              ]
+            }
+          },
+          {
+            "type": "saveBonus-circumstance",
+            "field": "all",
+            "valueType": "number",
+            "value": "1",
+            "data": {
+              "predicate": [
+                {
+                  "or": [
+                    "@record.data.effects.currentSpell.a",
+                    "@record.data.effects.currentSpell.b"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eab30b63c431190f20887d3a",
+    "name": "Deafened",
+    "why": "\"a -2 status penalty to Perception checks for initiative and checks that involve sound\": the second half was missing",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "perceptionPenalty-status",
+          "field": "",
+          "valueType": "number",
+          "value": "2",
+          "data": {
+            "predicate": [
+              "auditory"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "0a9d635da9fca47e8f04681d",
+    "name": "Defensive Recovery",
+    "why": "\"for 1 round\", counted from the caster: it ended at the target's own next turn start",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "713f00f9bd26d92d5326c84e",
+    "name": "Deity's Protection",
+    "why": "\"The amount of resistance is equal to the rank of the domain spell you cast\" (focus spells: half your level, rounded up): it gave your level",
+    "ops": [
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "resistance",
+            "field": "",
+            "valueType": "string",
+            "value": "all-damage {ceil(@actor.level/2)}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "04ed471a1524647c9f65cc44",
+    "name": "Disarm (Success)",
+    "why": "\"a -2 circumstance penalty to attacks with the item\": it was taken on every attack",
+    "ops": [
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "choiceSet",
+            "field": "data.effects.disarmedItem",
+            "valueType": "object",
+            "value": {
+              "prompt": "Select the targeted item.",
+              "valueType": "fromData",
+              "dataPath": "inventory",
+              "labelPath": "name",
+              "valuePath": "_id",
+              "filter": "data.type === \"weapon\""
+            }
+          },
+          {
+            "type": "attackPenalty-circumstance",
+            "field": "@record.data.effects.disarmedItem",
+            "valueType": "number",
+            "value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "23f3c9a35ba4d0490bee3962",
+    "name": "Distracting Feint",
+    "why": "\"While a creature is Off-Guard by your Feint\", at most \"until the end of your next turn\": it ended at the creature's next turn start",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 2
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "7fa7d21551b55c1041223e3b",
+    "name": "Divine Infusion",
+    "why": "\"until the end of its next turn\", \"1d6 ... at least 5th rank 2d6 ... at least 8th rank 3d6\", \"void if you cast harm and vitality if you cast heal\": it asked for a level, never for the spell, and its field and predicate reached no Strike",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_turn"
+      },
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "choiceSet",
+            "field": "data.effects.divineInfusionType",
+            "valueType": "object",
+            "value": {
+              "prompt": "Which spell was cast?",
+              "valueType": "string",
+              "choices": [
+                {
+                  "label": "Heal (vitality)",
+                  "value": "vitality"
+                },
+                {
+                  "label": "Harm (void)",
+                  "value": "void"
+                }
+              ]
+            }
+          },
+          {
+            "type": "choiceSet",
+            "field": "data.effects.divineInfusion",
+            "valueType": "object",
+            "value": {
+              "prompt": "Select the rank of the spell.",
+              "valueType": "number",
+              "choices": [
+                {
+                  "label": "1",
+                  "value": 1
+                },
+                {
+                  "label": "2",
+                  "value": 2
+                },
+                {
+                  "label": "3",
+                  "value": 3
+                },
+                {
+                  "label": "4",
+                  "value": 4
+                },
+                {
+                  "label": "5",
+                  "value": 5
+                },
+                {
+                  "label": "6",
+                  "value": 6
+                },
+                {
+                  "label": "7",
+                  "value": 7
+                },
+                {
+                  "label": "8",
+                  "value": 8
+                },
+                {
+                  "label": "9",
+                  "value": 9
+                },
+                {
+                  "label": "10",
+                  "value": 10
+                }
+              ]
+            }
+          },
+          {
+            "type": "damageBonus",
+            "field": "melee",
+            "valueType": "string",
+            "value": "ternary(gte(@record.data.effects.divineInfusion,8),3,ternary(gte(@record.data.effects.divineInfusion,5),2,1))d6 @record.data.effects.divineInfusionType"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8800307f08d4f958ab198e10",
+    "name": "Divine Rebuttal",
+    "why": "\"a saving throw against a magical ability\": item:magical is never produced for a save",
+    "ops": [
+      {
+        "set": "rules[1].data.predicate",
+        "to": [
+          {
+            "or": [
+              "magical",
+              "arcane",
+              "divine",
+              "occult",
+              "primal"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "077ce6c26035c0e4625764bd",
+    "name": "Divine Wings",
+    "why": "\"You gain a fly Speed equal to your Speed\"",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "speed",
+          "field": "fly",
+          "valueType": "string",
+          "value": "land"
+        }
+      }
+    ]
+  },
+  {
+    "id": "f6dde7b5c8822f02bf831c5d",
+    "name": "Echoes in Stone",
+    "why": "\"you gain imprecise tremorsense with a range of 20 feet\"",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "sense",
+          "field": "",
+          "valueType": "string",
+          "value": "Tremorsense (Imprecise) 20 feet"
+        }
+      }
+    ]
+  },
+  {
+    "id": "4b5f867d55cec04d5dc8072d",
+    "name": "Educate Allies",
+    "why": "\"until the start of your next turn\" is the bard's, and \"your personal circumstance bonus from Well-Versed also increases to +2\": everyone got +1",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      },
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "choiceSet",
+            "field": "data.effects.educateAllies",
+            "valueType": "object",
+            "value": {
+              "prompt": "Who gains the bonus?",
+              "valueType": "number",
+              "choices": [
+                {
+                  "label": "An ally (+1)",
+                  "value": 1
+                },
+                {
+                  "label": "You, the bard (+2)",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "type": "saveBonus-circumstance",
+            "field": "all",
+            "valueType": "string",
+            "value": "@record.data.effects.educateAllies",
+            "data": {
+              "predicate": [
+                {
+                  "or": [
+                    "auditory",
+                    "illusion",
+                    "linguistic",
+                    "sonic",
+                    "visual"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3554df4ffc577104951f3cca",
+    "name": "Emblazon Antimagic",
+    "why": "\"they gain the shield's circumstance bonus to saving throws against magic\": heldShield doesn't exist (the sheet's is shieldAC) and item:magical is never produced for a save",
+    "ops": [
+      {
+        "set": "rules[3].value",
+        "to": "@record.data.shieldAC"
+      },
+      {
+        "set": "rules[3].data.predicate",
+        "to": [
+          "@record.data.effects.item.isShield",
+          "self:shield:raised",
+          {
+            "or": [
+              "magical",
+              "arcane",
+              "divine",
+              "occult",
+              "primal"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "619d267200867274e1a357e4",
+    "name": "Emblazon Energy",
+    "why": "\"the shield's circumstance bonus to saving throws against that damage type\": heldShield doesn't exist (the sheet's is shieldAC), and a save knows the source's traits, not its damage type",
+    "ops": [
+      {
+        "set": "rules[1].field",
+        "to": "data.effects.emblazonEnergyType"
+      },
+      {
+        "set": "rules[5].value",
+        "to": "@record.data.shieldAC"
+      },
+      {
+        "set": "rules[5].data.predicate",
+        "to": [
+          "@record.data.effects.item.isShield",
+          "@record.data.effects.emblazonEnergyType"
+        ]
+      },
+      {
+        "set": "rules[6].value",
+        "to": "1@record.data.effects.dieSize @record.data.effects.emblazonEnergyType"
+      }
+    ]
+  },
+  {
+    "id": "23558890f3dd3f7eebf649d4",
+    "name": "Energy Ablation",
+    "why": "\"resistance to an energy damage type of your choice\", \"until the end of your next turn\": the type was read from a field that doesn't exist, and it ended this turn",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 2
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_turn"
+      },
+      {
+        "set": "rules[2].value",
+        "to": "@record.data.effects.energyAblationType {@record.data.effects.energyAblationRank}"
+      }
+    ]
+  },
+  {
+    "id": "c6e4a02d7b13728c7af581e1",
+    "name": "Familiar of Balanced Luck",
+    "why": "\"until the start of your next turn\" is the witch's",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "8a932d427cbcf00f3dcd7492",
+    "name": "Familiar of Keen Senses",
+    "why": "\"your choice of an imprecise scent, tremorsense, or wavesense, with a range of 60 feet\": it always gave scent, without range",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      },
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "choiceSet",
+            "field": "data.effects.familiarOfKeenSenses",
+            "valueType": "object",
+            "value": {
+              "prompt": "Select a sense.",
+              "valueType": "string",
+              "choices": [
+                {
+                  "label": "Scent",
+                  "value": "Scent"
+                },
+                {
+                  "label": "Tremorsense",
+                  "value": "Tremorsense"
+                },
+                {
+                  "label": "Wavesense",
+                  "value": "Wavesense"
+                }
+              ]
+            }
+          },
+          {
+            "type": "sense",
+            "field": "",
+            "valueType": "string",
+            "value": "@record.data.effects.familiarOfKeenSenses (Imprecise) 60 feet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8a9a5988fffec59ac25f677d",
+    "name": "Familiar of Restored Spirit",
+    "why": "\"temporary Hit Points equal to 2 + half your level, which last until the start of your next turn\": the witch's level and turn, not the target's, rounded down",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      },
+      {
+        "set": "rules[0].value.tempHp",
+        "to": "{2 + floor(@caster.data.level/2)}"
+      }
+    ]
+  },
+  {
+    "id": "21fc4dd58b07767391675b8e",
+    "name": "Favored Terrain (Gain Climb Speed)",
+    "why": "\"You gain a climb Speed equal to your Speed\"",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "speed",
+          "field": "climb",
+          "valueType": "string",
+          "value": "land"
+        }
+      }
+    ]
+  },
+  {
+    "id": "2b08e5e7abdfd64090f59ecb",
+    "name": "Favored Terrain (Gain Swim Speed)",
+    "why": "\"You gain a swim Speed equal to your Speed\"",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "speed",
+          "field": "swim",
+          "valueType": "string",
+          "value": "land"
+        }
+      }
+    ]
+  },
+  {
+    "id": "79679499b5bcb25e05346cdb",
+    "name": "Follow The Expert",
+    "why": "\"you can add your level as a proficiency bonus ... even if you're untrained\": a trained character got the level twice",
+    "ops": [
+      {
+        "set": "rules[2].data",
+        "to": {
+          "predicate": [
+            "proficiency:untrained"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "1b503797fdf2c26e027c6944",
+    "name": "Forcible Energy",
+    "why": "\"weakness 5 to that damage type until the end of your next turn\": the type was read from a field that doesn't exist, and the turn is the caster's",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 2
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_applier_turn"
+      },
+      {
+        "set": "rules[0].field",
+        "to": "data.effects.forcibleEnergy"
+      },
+      {
+        "set": "rules[1].value",
+        "to": "@record.data.effects.forcibleEnergy 5"
+      }
+    ]
+  },
+  {
+    "id": "7bc7e81d2862aeaaf138479e",
+    "name": "Goblin Song (Success)",
+    "why": "\"for 1 round\", counted from the singer: it ended when the target's turn began",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "6578c767b0d1513329457342",
+    "name": "Heroic Recovery",
+    "why": "\"until the end of its next turn\": it ended when that turn began",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_turn"
+      }
+    ]
+  },
+  {
+    "id": "d8c54eefde6d63ef629ae334",
+    "name": "Hunter's Edge, Flurry",
+    "why": "\"-3 (-2 with an agile weapon) on your second attack ... -6 (-4 ...) on your third\": the reduction was missing",
+    "ops": [
+      {
+        "set": "rules[0].data.predicate",
+        "to": [
+          "action:seek",
+          "target:mark:hunted-prey"
+        ]
+      },
+      {
+        "set": "rules[1].data.predicate",
+        "to": [
+          "action:track",
+          "target:mark:hunted-prey"
+        ]
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "mapReduction",
+          "field": "attack",
+          "valueType": "string",
+          "value": "2/4",
+          "data": {
+            "predicate": [
+              "target:mark:hunted-prey"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "07d9d2bf36e2b661a538eeec",
+    "name": "Hunter's Edge, Outwit",
+    "why": "\"a +1 circumstance bonus to AC against your prey's attacks\": the prey is the attacker there (origin), not a target",
+    "ops": [
+      {
+        "set": "rules[6].data.predicate",
+        "to": [
+          "origin:mark:hunted-prey"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cfcc6f81125aa56955aeb8f3",
+    "name": "Hunter's Edge, Precision",
+    "why": "\"At 11th level ... 2d8 ... at 19th level ... 3d8\", against the hunted prey: always 1d8, on any creature",
+    "ops": [
+      {
+        "set": "rules[2]",
+        "to": {
+          "type": "damageBonus",
+          "field": "",
+          "valueType": "string",
+          "value": "ternary(lt(@actor.level,11),1,ternary(lt(@actor.level,19),2,3))d8 precision",
+          "data": {
+            "predicate": [
+              "precision-hunters-edge",
+              "target:mark:hunted-prey"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "7db8653e904d93c2f85902e6",
+    "name": "Improvised Weapon",
+    "why": "\"a -2 item penalty\": it was untyped",
+    "ops": [
+      {
+        "set": "rules[0].type",
+        "to": "attackPenalty-item"
+      }
+    ]
+  },
+  {
+    "id": "bc380ee30714ff117c3cd382",
+    "name": "Inspired Stratagem",
+    "why": "\"The ally rolls the triggering check twice and takes the better of the two results\", an attack roll or skill check",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "rollTwice",
+          "field": "attack-roll",
+          "valueType": "string",
+          "value": "keep-higher"
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "rollTwice",
+          "field": "skill-check",
+          "valueType": "string",
+          "value": "keep-higher"
+        }
+      }
+    ]
+  },
+  {
+    "id": "0ec03766f49bd3d886275b49",
+    "name": "Kneecap",
+    "why": "\"The penalty lasts for 1 round\", from the attacker's turn: it ended when the target's turn began, before it moved",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      },
+      {
+        "set": "rules[0].field",
+        "to": "data.effects.kneecap"
+      },
+      {
+        "set": "rules[1].value",
+        "to": "@record.data.effects.kneecap"
+      }
+    ]
+  },
+  {
+    "id": "2fbd68a10c74d7054cd1d4a4",
+    "name": "Legendary Monster Hunter",
+    "why": "\"your next attack roll against that prey\": no mark told which creature it is, unlike Monster Hunter",
+    "ops": [
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "tokenMark",
+            "field": "",
+            "valueType": "string",
+            "value": "monster-hunter"
+          },
+          {
+            "type": "attackBonus-circumstance",
+            "field": "all",
+            "valueType": "number",
+            "value": "2",
+            "data": {
+              "predicate": [
+                "target:mark:monster-hunter"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f6bf1b2d5fe8dae01857b401",
+    "name": "Legendary Monster Warden",
+    "why": "\"against that particular creature\": its AC rule needed an atom nothing produces, and no mark told which creature it is",
+    "ops": [
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "tokenMark",
+            "field": "",
+            "valueType": "string",
+            "value": "monster-hunter"
+          },
+          {
+            "type": "tokenMark",
+            "field": "",
+            "valueType": "string",
+            "value": "monster-warden"
+          },
+          {
+            "type": "armorClassBonus-circumstance",
+            "field": "",
+            "valueType": "number",
+            "value": "2",
+            "data": {
+              "predicate": [
+                "origin:mark:monster-warden"
+              ]
+            }
+          },
+          {
+            "type": "attackBonus-circumstance",
+            "field": "all",
+            "valueType": "number",
+            "value": "2",
+            "data": {
+              "predicate": [
+                "target:mark:monster-hunter"
+              ]
+            }
+          },
+          {
+            "type": "saveBonus-circumstance",
+            "field": "all",
+            "valueType": "number",
+            "value": "2",
+            "data": {
+              "predicate": [
+                "origin:mark:monster-warden"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ff5b6e9995dabc0de17697e2",
+    "name": "Manacles",
+    "why": "\"You must succeed at a DC 5 flat check\": no button",
+    "ops": [
+      {
+        "button": "description",
+        "find": "DC 5 flat check",
+        "kind": "flat",
+        "dc": 5
+      }
+    ]
+  },
+  {
+    "id": "375f0f1660e85955aee0d0ee",
+    "name": "Masterful Hunter's Edge, Flurry",
+    "why": "\"-2 (-1 with an agile weapon) on your second attack ... -4 (-2 ...)\": 1 and 2 less than Flurry gives",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "mapReduction",
+          "field": "attack",
+          "valueType": "string",
+          "value": "1/2",
+          "data": {
+            "predicate": [
+              "target:mark:hunted-prey",
+              {
+                "gte": [
+                  "item:proficiency:rank",
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "c913251f85347c8691239441",
+    "name": "Masterful Hunter's Edge, Outwit",
+    "why": "\"If you have master proficiency ... from +2 to +4 ... AC against the prey from +1 to +2\": it had no rules",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "skillBonus-circumstance",
+          "field": "all",
+          "valueType": "number",
+          "value": "4",
+          "data": {
+            "predicate": [
+              {
+                "or": [
+                  "check:statistic:deception",
+                  "check:statistic:intimidation",
+                  "check:statistic:stealth",
+                  "action:recall-knowledge"
+                ]
+              },
+              "target:mark:hunted-prey",
+              {
+                "or": [
+                  "proficiency:master",
+                  "proficiency:legendary"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "armorClassBonus-circumstance",
+          "field": "",
+          "valueType": "number",
+          "value": "2",
+          "data": {
+            "predicate": [
+              "origin:mark:hunted-prey",
+              {
+                "or": [
+                  {
+                    "and": [
+                      "self:armor:category:unarmored",
+                      {
+                        "gte": [
+                          "actor:armor:unarmored:rank",
+                          3
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      "self:armor:category:light",
+                      {
+                        "gte": [
+                          "actor:armor:light:rank",
+                          3
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      "self:armor:category:medium",
+                      {
+                        "gte": [
+                          "actor:armor:medium:rank",
+                          3
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      "self:armor:category:heavy",
+                      {
+                        "gte": [
+                          "actor:armor:heavy:rank",
+                          3
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "4b1700393e68d01b1fa2aa15",
+    "name": "Masterful Hunter's Edge, Precision",
+    "why": "\"The second time in a round you hit your hunted prey ... 1d8 ... At 19th level, 2d8 ..., and your third hit 1d8\": the 19th level step was missing and the third hit came early",
+    "ops": [
+      {
+        "set": "rules",
+        "to": [
+          {
+            "type": "damageBonus",
+            "field": "",
+            "valueType": "string",
+            "value": "ternary(gte(@actor.level,19),2,1)d8 precision",
+            "data": {
+              "predicate": [
+                "precision-hunters-edge:second-hit",
+                "target:mark:hunted-prey"
+              ]
+            }
+          },
+          {
+            "type": "damageBonus",
+            "field": "",
+            "valueType": "string",
+            "value": "1d8 precision",
+            "data": {
+              "predicate": [
+                "precision-hunters-edge:third-hit",
+                "target:mark:hunted-prey",
+                {
+                  "gte": [
+                    "self:level",
+                    19
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8060477d00acb91d869307b4",
+    "name": "Methodical Debilitations (Cover)",
+    "why": "A debilitation \"lasts until the end of your next turn\", the rogue's: it ended with the target's own turn",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 2
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "0ec8c9bed65bcebba3400862",
+    "name": "Methodical Debilitations (Flanking)",
+    "why": "A debilitation \"lasts until the end of your next turn\", the rogue's: it ended with the target's own turn",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 2
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "82eeb5db28c15070a091844f",
+    "name": "Overextending Feint",
+    "why": "\"a -2 circumstance penalty to all attack rolls against you\": two rules with a signature nothing produces",
+    "ops": [
+      {
+        "remove": "rules[2]"
+      },
+      {
+        "set": "rules[1].data.predicate",
+        "to": [
+          "target:overextending-feint"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "e32c18d8968778b5be225e6c",
+    "name": "Parry",
+    "why": "The parry trait gives +1; the question about it changed nothing",
+    "ops": [
+      {
+        "remove": "rules[0]"
+      }
+    ]
+  },
+  {
+    "id": "3fdf94464548f0602c95cb9e",
+    "name": "Precise Debilitations",
+    "why": "A debilitation \"lasts until the end of your next turn\", the rogue's: it ended with the target's own turn",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 2
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "20f516860da2b17de9117122",
+    "name": "Predictable!",
+    "why": "\"AC against the creature until the start of your next turn\": the mark on the creature ended when its own turn began, before it attacked",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "c202aa0ff3d3004db5c42975",
+    "name": "Predictable! (Saving Throw)",
+    "why": "\"before the start of your next turn\" is the turn of whoever used Predictable!",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "1f47a21f817372911b2669fd",
+    "name": "Raise Menhir",
+    "why": "\"The monument lasts for 1 round\" from the druid's turn: on a creature it ended at that creature's turn",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "2e9092e1646005162c830413",
+    "name": "Raise Symbol",
+    "why": "\"if you roll a success at a saving throw against a vitality or void effect, you get a critical success instead\" was missing; Raise a Shield comes only \"if the religious symbol you're raising is a shield\"",
+    "ops": [
+      {
+        "remove": "rules[1]"
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "adjustDegreeOfSuccess",
+          "field": "saving-throw",
+          "valueType": "object",
+          "value": {
+            "success": "one-degree-better"
+          },
+          "data": {
+            "predicate": [
+              {
+                "or": [
+                  "vitality",
+                  "void"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "07a7d42b2291229d716ee89b",
+    "name": "Resounding Bravery",
+    "why": "\"half your level ... These benefits are doubled\": half is rounded down before it is doubled (level 5: 4, not 5). Its choice shared data.effects.bonus with other effects",
+    "ops": [
+      {
+        "set": "rules[0].field",
+        "to": "data.effects.resoundingBravery"
+      },
+      {
+        "set": "rules[1].value",
+        "to": "@record.data.effects.resoundingBravery"
+      },
+      {
+        "set": "rules[2].value.tempHp",
+        "to": "{@record.data.effects.resoundingBravery * floor(@record.data.level/2)}"
+      }
+    ]
+  },
+  {
+    "id": "ab11c23f0c9bb2f37646f605",
+    "name": "Resurrectionist",
+    "why": "\"you grant that creature fast healing 5\"",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "fastHealing",
+          "field": "",
+          "valueType": "string",
+          "value": "5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "d98e45943ed8e3dbe72cb12e",
+    "name": "Sanctify Armament",
+    "why": "\"For 1 round\" from the cleric's turn: on an ally it ended before the ally attacked",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "a9d998408cf33482ee006bb9",
+    "name": "Seedpod",
+    "why": "\"-10-foot circumstance penalty ... until the start of your next turn\": it ended when the target's turn began, before it moved",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "49374f39680bc53bfd2f1cf7",
+    "name": "Share Hunter's Edge (Flurry, Masterful)",
+    "why": "\"-2 (-1 with an agile attack) on your second attack ... -4 (-2 ...)\": the reduction was missing",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "mapReduction",
+          "field": "attack",
+          "valueType": "string",
+          "value": "3/6",
+          "data": {
+            "predicate": [
+              "target:mark:share-hunters-edge"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "f6dd0ef0f66e3bb9a6c8a24d",
+    "name": "Share Hunter's Edge (Flurry)",
+    "why": "\"-3 (-2 with an agile attack) on your second attack ... -6 (-4 ...)\": the reduction was missing",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "mapReduction",
+          "field": "attack",
+          "valueType": "string",
+          "value": "2/4",
+          "data": {
+            "predicate": [
+              "target:mark:share-hunters-edge"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "97fa4e172dbf96feb9a3b0bb",
+    "name": "Share Hunter's Edge (Outwit, Masterful)",
+    "why": "\"+4 circumstance bonus to Deception checks ... and a +2 circumstance bonus to AC\": it gave the unmasterful +2 and +1",
+    "ops": [
+      {
+        "set": "rules[3].value",
+        "to": "2"
+      },
+      {
+        "set": "rules[4].value",
+        "to": "4"
+      }
+    ]
+  },
+  {
+    "id": "b5ea9b62136dbf5bc018ab50",
+    "name": "Share Hunter's Edge (Precision, Masterful)",
+    "why": "\"The second time in a round ... 1d8 ... At 19th level 2d8 ..., and your third hit ... 1d8\": only the first hit was there",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "damageBonus",
+          "field": "",
+          "valueType": "string",
+          "value": "ternary(gte(@actor.level,19),2,1)d8 precision",
+          "data": {
+            "predicate": [
+              "precision-hunters-edge:second-hit",
+              "target:mark:share-hunters-edge"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "damageBonus",
+          "field": "",
+          "valueType": "string",
+          "value": "1d8 precision",
+          "data": {
+            "predicate": [
+              "precision-hunters-edge:third-hit",
+              "target:mark:share-hunters-edge",
+              {
+                "gte": [
+                  "self:level",
+                  19
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "75b93018051920afbbc3589b",
+    "name": "Spell Effect: Bane",
+    "why": "The spell lasts 1 minute",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "minutes"
+      }
+    ]
+  },
+  {
+    "id": "ffecfa92a567c0500a968bdc",
+    "name": "Spell Effect: Charming Push",
+    "why": "\"Until the start of your next turn\": it ended when the target's turn began, before it attacked",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "3ca07dc51d27968f4cfa93bc",
+    "name": "Spell Effect: Community Restoration",
+    "why": "Its choice shared data.effects.rank with other effects, so removing one emptied the other",
+    "ops": [
+      {
+        "set": "rules[0].field",
+        "to": "data.effects.communityRestoration"
+      },
+      {
+        "set": "rules[1].value.tempHp",
+        "to": "{2*@record.data.effects.communityRestoration}"
+      }
+    ]
+  },
+  {
+    "id": "3107fb0ffa68ab8b93aa2d3d",
+    "name": "Spell Effect: Courageous Anthem",
+    "why": "\"1 round\" from the bard's turn: on an ally it ended when the ally's turn began, before its attacks. Discordant Voice's damage keeps its option without the unresolved token",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      },
+      {
+        "set": "rules[3].predicate",
+        "to": [
+          "parent:origin:discordant-voice"
+        ]
+      },
+      {
+        "set": "rules[3].data.predicate",
+        "to": [
+          "parent:origin:discordant-voice"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7b7cf151fba59b66730d4b48",
+    "name": "Spell Effect: Dragon Form",
+    "why": "\"Tradition Resistance: Arcane resistance 5 against magic; divine resistance 10 to spirit, vitality, and void; occult resistance 10 to mental; primal resistance 5 to physical damage\" was missing",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "choiceSet",
+          "field": "data.effects.dragonFormTradition",
+          "valueType": "object",
+          "value": {
+            "prompt": "Does the dragon's tradition match your spell's?",
+            "valueType": "object",
+            "choices": [
+              {
+                "label": "No",
+                "value": "{\"tradition\":\"none\"}"
+              },
+              {
+                "label": "Arcane (5 against magic)",
+                "value": "{\"isArcane\":\"self:effect:spell-effect-dragon-form\"}"
+              },
+              {
+                "label": "Divine (spirit, vitality, void 10)",
+                "value": "{\"isDivine\":\"self:effect:spell-effect-dragon-form\"}"
+              },
+              {
+                "label": "Occult (mental 10)",
+                "value": "{\"isOccult\":\"self:effect:spell-effect-dragon-form\"}"
+              },
+              {
+                "label": "Primal (physical 5)",
+                "value": "{\"isPrimal\":\"self:effect:spell-effect-dragon-form\"}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "resistance",
+          "field": "",
+          "valueType": "string",
+          "value": "all-damage 5",
+          "data": {
+            "predicate": [
+              "@record.data.effects.dragonFormTradition.isArcane",
+              "item:magical"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "resistance",
+          "field": "",
+          "valueType": "string",
+          "value": "spirit 10",
+          "data": {
+            "predicate": [
+              "@record.data.effects.dragonFormTradition.isDivine"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "resistance",
+          "field": "",
+          "valueType": "string",
+          "value": "vitality 10",
+          "data": {
+            "predicate": [
+              "@record.data.effects.dragonFormTradition.isDivine"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "resistance",
+          "field": "",
+          "valueType": "string",
+          "value": "void 10",
+          "data": {
+            "predicate": [
+              "@record.data.effects.dragonFormTradition.isDivine"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "resistance",
+          "field": "",
+          "valueType": "string",
+          "value": "mental 10",
+          "data": {
+            "predicate": [
+              "@record.data.effects.dragonFormTradition.isOccult"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "resistance",
+          "field": "",
+          "valueType": "string",
+          "value": "physical 5",
+          "data": {
+            "predicate": [
+              "@record.data.effects.dragonFormTradition.isPrimal"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "7d7d7fcd791471e6457d33a3",
+    "name": "Spell Effect: Earthquake (Shaking Ground)",
+    "why": "\"1 round\" from the caster's turn: it ended when the creature's turn began",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  }
+]

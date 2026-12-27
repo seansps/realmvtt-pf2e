@@ -194,6 +194,46 @@ for (const { book, type, record } of data) {
   }
 }
 
+// Paragraphs these records lost: put back where they were printed.
+// What we have stays as it is.
+const paragraphs = (html) => String(html || "").match(/<(?:p|ul|ol|table|h\d)\b[\s\S]*?<\/(?:p|ul|ol|table|h\d)>|<hr\s*\/?>/g) || [];
+const wordsOf = (html) => String(html || "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").toLowerCase().match(/[a-z]{3,}/g) || [];
+const restored = [];
+const TEXT_LOST = /^(?:Reinforced Chassis|Bootstrap Respirator|Bravery Baldric .*|Celestial Staff|Colorful Coating \(Yellow\)|Corrosive Engravings|Dragon Rune Bracelet|Fortress Shield|Harrow Spellcards|Magnetic Shield|Maw of Hungry Shadows|Pactmaster's Grace|Powered Full Plate|Spectacles of Piercing Sight|Standard of the Primeval Howl|Storage|Tactician's Helm|Vaccine .*|Arboreal Staff|Whispering Staff|Zealot Staff|Purloining Cloak|Kindled Tome)$/;
+for (const { book, type, record } of data) {
+  if (type !== "items" && type !== "features" && type !== "feats") continue;
+  if (!["treasure-vault", "guns-and-gears"].includes(book.slug) || !TEXT_LOST.test(record.name)) continue;
+  const from = (theirByKey.get(`${type}|${nameKey(record.name)}`) || []).find((c) => c.record.category === book.title);
+  if (!from) continue;
+  // These lost pieces throughout
+  if (/^(?:Purloining Cloak|Kindled Tome)$/.test(record.name)) {
+    if (wordsOf(record.data.description).length < wordsOf(from.record.data.description).length * 0.8) {
+      record.data.description = carry(from.record.data.description);
+      restored.push(`${record.name}: whole`);
+    }
+    continue;
+  }
+  const mine = new Set(wordsOf(record.data.description));
+  let at = 0, html = record.data.description || "";
+  for (const part of paragraphs(carry(from.record.data.description))) {
+    const w = wordsOf(part);
+    if (w.length < 10 || w.filter((x) => mine.has(x)).length / w.length > 0.62) {
+      // Ours has it: the next lost one goes after it
+      const same = paragraphs(html).map((p) => [p, wordsOf(p).filter((x) => w.includes(x)).length / Math.max(1, wordsOf(p).length)]).sort((x, y) => y[1] - x[1])[0];
+      if (w.length >= 3 && same?.[1] > 0.7) at = Math.max(at, html.indexOf(same[0]) + same[0].length);
+      continue;
+    }
+    // After the Usage line that opens an item
+    if (!at) at = html.match(/^\s*<p><strong>(?:Usage|Access)<\/strong>[\s\S]*?<\/p>/)?.[0].length || 0;
+    html = html.slice(0, at) + part + html.slice(at);
+    at += part.length;
+    restored.push(`${record.name}: ${part.replace(/<[^>]+>/g, "").slice(0, 90)}`);
+  }
+  record.data.description = html;
+}
+if (restored.length) added["lost paragraphs"] = restored.length;
+fs.writeFileSync(path.join(here, "out", "restored-text.json"), JSON.stringify(restored, null, 1));
+
 // Granted copies that differ from the record they copy
 const COPIED = ["description", "modifiers", "choices", "effects", "actions", "actionType", "toggleable", "predicateValue", "toggleOptions", "frequency", "traits", "traitsList"];
 const same = (x, y) => JSON.stringify(x ?? null) === JSON.stringify(y ?? null);

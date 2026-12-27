@@ -1,0 +1,1322 @@
+[
+ {
+  "id": "475b5c4e0b8463e136a4286b",
+  "name": "Geas",
+  "why": "'Heightened (5th) ... it can attempt a Will save to negate the effect'",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "b3c1203470b80e51b3dfba18",
+  "name": "Gecko Grip",
+  "why": "'Heightened (5th) The duration increases to 1 hour'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "13f95a859857fa8c4e673f0b",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "2ac242767495ee8c7666bdb9",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 5,
+          "duration": "1 hour"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e8d3d8af135dc35e88c4cac0",
+  "name": "Hallucination",
+  "why": "6th: 'or change the spell's duration to until your next daily preparations'; 8th: 'or change the spell's duration to unlimited'",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[0].data.duration",
+    "to": "1 hour, or until your next daily preparations"
+   },
+   {
+    "set": "data.heightening[0].data.levels[1].data.duration",
+    "to": "1 hour, or unlimited"
+   }
+  ]
+ },
+ {
+  "id": "b62d566652f32acf73d5bc29",
+  "name": "Heal Animal",
+  "why": "1 or 2 actions: the time wasn't one the sheet and card know, so the spell showed as 1 action",
+  "ops": [
+   {
+    "set": "data.time",
+    "to": "1 to 2"
+   },
+   {
+    "set": "data.actions",
+    "to": "oneToTwoActions"
+   }
+  ]
+ },
+ {
+  "id": "2c233eabd3f9a860cb27789c",
+  "name": "Heal Companion",
+  "why": "1 or 2 actions: the time wasn't one the sheet and card know, so the spell showed as 1 action",
+  "ops": [
+   {
+    "set": "data.time",
+    "to": "1 to 2"
+   },
+   {
+    "set": "data.actions",
+    "to": "oneToTwoActions"
+   }
+  ]
+ },
+ {
+  "id": "8941b7a86d75ce87f2bc612d",
+  "name": "Illusory Disguise",
+  "why": "'Heightened (4th) You can target up to 10 willing creatures'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "aeeeaac95c740a17e3dcdad2",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "a828be86dac2216e03cfae98",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 4,
+          "target": "10 willing creatures"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8b112e948916cea3ec92e2ec",
+  "name": "Illusory Object",
+  "why": "2nd: 'The duration increases to 1 hour'; 5th: 'the duration is unlimited'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "d495453258634decd83cc0e9",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "380086c09a3adfeaaf98c922",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 2,
+          "duration": "1 hour"
+         }
+        },
+        {
+         "_id": "432d64238a2c3da933379139",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 5,
+          "duration": "Unlimited"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d06db9937d258e39e8ce2058",
+  "name": "Illusory Scene",
+  "why": "'Heightened (8th) ... the duration is unlimited'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "4ba85d0ee817262cc91e6787",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "6bac682b158f87bfb52183fd",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 8,
+          "duration": "Unlimited"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Impaling Briars",
+  "from": "824ea02c04de492b6c71b071",
+  "why": "'takes a -10-foot circumstance penalty to all Speeds for 1 round'",
+  "record": {
+   "description": "<p>You take a -10-foot circumstance penalty to all Speeds for 1 round.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "824ea02c04de492b6c71b071",
+  "name": "Impaling Briars",
+  "why": "'Make a spell attack roll. On a success, the target takes 10d6 piercing damage': there was no attack button",
+  "ops": [
+   {
+    "set": "data.defense.passive.statistic",
+    "to": "ac"
+   }
+  ]
+ },
+ {
+  "id": "157abd0e7d1b24b1ba164406",
+  "name": "Invisibility",
+  "why": "'Heightened (4th) The spell lasts 1 minute'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "bdb5316ac6ee552f0a2e302e",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "1b4a1cba011eda6794446a8c",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 4,
+          "duration": "1 minute"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "859f22c4c349613fbc7a2d01",
+  "name": "Invisibility Cloak",
+  "why": "6th: 'The duration increases to 10 minutes'; 8th: '1 hour'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "6ffd1f4d530744476393cee8",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "bde8cf28f4c273ce027a9045",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 6,
+          "duration": "10 minutes"
+         }
+        },
+        {
+         "_id": "dc71320fbfcba320a22b06bf",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 8,
+          "duration": "1 hour"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "807e352c7d60e2a2fac03a17",
+  "name": "Item Facade",
+  "why": "2nd: 'The duration is 24 hours'; 3rd: 'unlimited'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "38b259ca9804f5fbbe7af9b3",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "5cc22c5b54ee3d0a25eead53",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 2,
+          "duration": "24 hours"
+         }
+        },
+        {
+         "_id": "2df0e579ac8e083dacd5db45",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 3,
+          "duration": "Unlimited"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6a0cface6750fe355034067b",
+  "name": "Jump",
+  "why": "3rd: 'the duration becomes 1 minute'",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[0].data.duration",
+    "to": "1 minute"
+   }
+  ]
+ },
+ {
+  "id": "c5865aa5c56937c07f8c26b5",
+  "name": "Localized Quake",
+  "why": "'Choose whether the spell's area is a 15-foot emanation or a 15-foot cone': neither was there, as in Weapon Storm; 'also falls prone' had no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "prone",
+    "kind": "link",
+    "type": "effects",
+    "name": "Prone"
+   },
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "6be735bfa224696293e3c5f1",
+      "name": "Localized Quake (Emanation)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/localized-quake.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core"
+       },
+       "description": "<p>You shake the earth, toppling nearby creatures. Choose whether the spell's area is a 15-foot emanation or a 15-foot cone when you cast it. Each creature in the area standing on solid ground takes 4d6 bludgeoning damage with a basic Reflex saving throw. A creature that fails its save also falls prone.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> Increase the damage by 2d6.</p>",
+       "source": "Pathfinder Player Core",
+       "level": 4,
+       "range": "",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Cleric",
+        "Concentrate",
+        "Earth",
+        "Focus",
+        "Manipulate"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 4",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "24c1cf2bc0b3787fbbec2e1c",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "dc1436427ed414cb42e4ea0e",
+         "name": "Cleric",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e8e23e5d68a4e82e35a67a19",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "2089a08fbe7da42fb4627e42",
+         "name": "Earth",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "c428be21e8186ffc93b832d3",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "f5f7ef6af5194442be055125",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "ac3ce0c20f0859f818a5a6dd",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "4d6",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "heightening": [
+        {
+         "_id": "15d6060f93796e459137a296",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "da65bc045526566dd2d1866b",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "area": {
+        "type": "emanation",
+        "value": 15
+       },
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "0eabf8df891dd3ccde020419",
+      "name": "Localized Quake (Cone)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/localized-quake.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core"
+       },
+       "description": "<p>You shake the earth, toppling nearby creatures. Choose whether the spell's area is a 15-foot emanation or a 15-foot cone when you cast it. Each creature in the area standing on solid ground takes 4d6 bludgeoning damage with a basic Reflex saving throw. A creature that fails its save also falls prone.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> Increase the damage by 2d6.</p>",
+       "source": "Pathfinder Player Core",
+       "level": 4,
+       "range": "",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Cleric",
+        "Concentrate",
+        "Earth",
+        "Focus",
+        "Manipulate"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 4",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "e48148bf4477b2e1650528ab",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "cd1a8de40943bca375b7d717",
+         "name": "Cleric",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "eb6aadec3eaed0f2b5472f68",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "4338846d1950e8d5f14124b0",
+         "name": "Earth",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "693e7d4915ad5a730fc118d3",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "04406f656ed36ac2dd508014",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "0260464f33cdecef726b01a5",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "4d6",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "heightening": [
+        {
+         "_id": "0094687622593adab98ec9ea",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "8eeb3371103f2a228b48afc1",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "area": {
+        "type": "cone",
+        "value": 15
+       },
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "button": "data.overlays[0].data.description",
+    "find": "prone",
+    "kind": "link",
+    "type": "effects",
+    "name": "Prone"
+   },
+   {
+    "button": "data.overlays[1].data.description",
+    "find": "prone",
+    "kind": "link",
+    "type": "effects",
+    "name": "Prone"
+   }
+  ]
+ },
+ {
+  "id": "0e385b8eff16987a3d061339",
+  "name": "Lock",
+  "why": "'Heightened (2nd) The duration is unlimited'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "33badd4c3bfff806015b2d34",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "2361acc54fec64212edab15c",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 2,
+          "duration": "Unlimited"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "61563d3bceee8fdc27f98ba3",
+  "name": "Mad Monkeys",
+  "why": "'must attempt a Fortitude save' (Raucous Din) and 'must attempt a Reflex save' (Tumultuous Gymnastics) had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex"
+   }
+  ]
+ },
+ {
+  "id": "c733b1067ea35db7b9447b96",
+  "name": "Mask of Terror",
+  "why": "'Heightened (8th) You can target up to 5 creatures'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "23af33a9c1b713cc32c53724",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "2221c38df49eef3d104afcd0",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 8,
+          "target": "5 creatures"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Migration",
+  "from": "8d836aa9d0c7dc0799a59836",
+  "why": "'Each target gains a land, burrow, climb, fly, and swim Speed of 40 feet' for 8 hours",
+  "record": {
+   "description": "<p>You gain a land, burrow, climb, fly, and swim Speed of 40 feet, and can transform into a Tiny or Small animal. You're immune to mild, severe, and extreme cold and heat. You can't Strike, cast spells, or use most manipulate actions in animal form.</p>",
+   "duration": 8,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "land",
+     "value": 40
+    },
+    {
+     "type": "speed",
+     "field": "burrow",
+     "value": 40
+    },
+    {
+     "type": "speed",
+     "field": "climb",
+     "value": 40
+    },
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": 40
+    },
+    {
+     "type": "speed",
+     "field": "swim",
+     "value": 40
+    }
+   ]
+  }
+ },
+ {
+  "id": "0e8dbc0b03bac701805d7a81",
+  "name": "Monstrosity Form",
+  "why": "Shroud of Flame's '2d6 fire damage' and Spine Rake's '4d8+10 slashing damage (basic Reflex ...)' had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "2d6 fire damage",
+    "kind": "damage",
+    "formula": "2d6 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "4d8+10 slashing damage",
+    "kind": "damage",
+    "formula": "4d8+10 slashing"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "f57f37abaeb407d7da453056",
+  "name": "Moon Frenzy",
+  "why": "'to attempt a Will save against your spell DC' had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "65df0928285f40e83541ad14",
+  "name": "One with Plants",
+  "why": "'you're expelled ... and take 10d6 damage' had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "10d6 damage",
+    "kind": "damage",
+    "formula": "10d6 untyped"
+   }
+  ]
+ },
+ {
+  "id": "8a7bf655374a411ef8a33d95",
+  "name": "One with Stone",
+  "why": "'you're expelled ... and take 10d6 damage' had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "10d6 damage",
+    "kind": "damage",
+    "formula": "10d6 untyped"
+   }
+  ]
+ },
+ {
+  "id": "776491d4cb22077291627237",
+  "name": "Peaceful Rest",
+  "why": "The 5th-rank row was empty: 'The spell's duration is unlimited'",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[0].data.duration",
+    "to": "Unlimited"
+   }
+  ]
+ },
+ {
+  "id": "dfd1e77abd2808da344325ca",
+  "name": "Perfected Mind",
+  "why": "'Attempt a new Will save' had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "e9890456ee8d0fa7612d85d6",
+  "name": "Personal Blizzard",
+  "why": "'Heightened (+1) The cold damage and persistent cold damage increase by 1 (2 on a critical failure)': the text's buttons stayed at 1d6, and the critical failure's 2d6 had none",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Success</strong> The target takes <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d6 cold', 'standard', '1d6 cold Damage')",
+    "to": "Success</strong> The target takes <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;replaceWithDamageMacro('1d6+(@item.level -3) cold', 'standard', 'Scaling Cold Damage')",
+    "reason": "only the button's code changes, so it scales with the rank; the words stay"
+   },
+   {
+    "mend": "data.description",
+    "find": "Failure</strong> The target takes <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d6 cold', 'standard', '1d6 cold Damage')",
+    "to": "Failure</strong> The target takes <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;replaceWithDamageMacro('1d6+(@item.level -3) cold', 'standard', 'Scaling Cold Damage')",
+    "reason": "only the button's code changes, so it scales with the rank; the words stay"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('1d6 cold', 'persistent', '1d6 cold Persistent Damage')",
+    "to": "replaceWithDamageMacro('1d6+(@item.level -3) cold', 'persistent', 'Scaling Persistent Cold Damage')",
+    "reason": "only the button's code changes, so it scales with the rank; the words stay"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6",
+    "kind": "damage",
+    "formula": "2d6 cold"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('2d6 cold', 'standard', '2d6')",
+    "to": "replaceWithDamageMacro('2d6+(2*(@item.level -3)) cold', 'standard', 'Cold Damage (Critical Failure)')",
+    "reason": "only the button's code changes, so it scales with the rank; the words stay"
+   }
+  ]
+ },
+ {
+  "id": "dac0d7f505db60b86fdc4ea7",
+  "name": "Possession",
+  "why": "'you must succeed at a Fortitude save against your spell DC or be paralyzed' had no button; 'Heightened (9th) The duration is 10 minutes'",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   },
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "ec3b28b838cc0cc28b1fa44a",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "fc77271a27c74ed9a6fb6500",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 9,
+          "duration": "10 minutes"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eafc4c893803cce7c4581713",
+  "name": "Project Image",
+  "why": "'Heightened (+2) The maximum duration you can Sustain the spell increases to 10 minutes'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "4f79e1e8c7c33d26466342f0",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "f6d4aa2386dac432a6d9c958",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 9,
+          "duration": "Sustained up to 10 minutes"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Protection",
+  "from": "c61d7de639a79d60ff11d60b",
+  "why": "'Heightened (3rd) You can choose to have the benefits also affect all your allies in a 10 ft. Emanation around the target': only the single-target effect existed",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to Armor Class and saving throws, as do all the caster's allies in a 10-foot emanation around you (3rd rank or higher).</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#CFC19B",
+      "faction": "friend",
+      "effectId": "62e1ca51bbb51b06759f7831"
+     }
+    },
+    {
+     "type": "armorClassBonus-status",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "c61d7de639a79d60ff11d60b",
+  "name": "Protection",
+  "why": "The 3rd-rank emanation is an aura",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "10 ft. Emanation",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Protection"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Pulse of Civilization",
+  "from": "7ce53d0eb48a82b292b064c2",
+  "why": "'On all Lore checks to Recall Knowledge about those settlements or to Gather Information ... you gain a +2 status bonus'; 'Heightened (7th) ... the bonus is +3'",
+  "record": {
+   "description": "<p>On all Lore checks to Recall Knowledge about the settlements in range or to Gather Information in or about them, you gain a +2 status bonus (+3 at 7th rank) and use your level as your proficiency bonus even if you're untrained.</p>",
+   "duration": 8,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.pulseOfCivilization",
+     "value": {
+      "prompt": "Select the spell rank.",
+      "choices": [
+       {
+        "label": "4th-6th (+2)",
+        "value": 2
+       },
+       {
+        "label": "7th or higher (+3)",
+        "value": 3
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "lore-skill-check",
+     "value": "@record.data.effects.pulseOfCivilization",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:recall-knowledge",
+         "action:gather-information"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "87c328da29904351365f5499",
+  "name": "Pushing Gust",
+  "why": "'The target is pushed': its save is against forced movement",
+  "ops": [
+   {
+    "set": "data.defense.save.forcedMovement",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "da40d73ec26ad515a8ad4974",
+  "name": "Raise Dead",
+  "why": "7th to 10th: 'The maximum level of the target increases to' 15, 17, 19 and 21",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "31f5bc95fda3ede3d4eb92af",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "c914e63558db501498094040",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 7,
+          "target": "1 dead creature of 15th level or lower"
+         }
+        },
+        {
+         "_id": "1129a74e3ecb1dcc49092bc6",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 8,
+          "target": "1 dead creature of 17th level or lower"
+         }
+        },
+        {
+         "_id": "5f81e36187611d1224e90076",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 9,
+          "target": "1 dead creature of 19th level or lower"
+         }
+        },
+        {
+         "_id": "a7aab0a4298dadebeec9a6bb",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 10,
+          "target": "1 dead creature of 21st level or lower"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

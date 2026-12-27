@@ -1,0 +1,3473 @@
+[
+ {
+  "id": "a8a6186074a9e0d49711c15c",
+  "name": "Mortalis Coin",
+  "why": "\"for 10 minutes, you die from the dying condition at dying 5, rather than dying 4\": the effect had no rule",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "number",
+      "type": "dyingMax",
+      "value": "5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ff8b323ba30e979e18622ad5",
+  "name": "Mortalis Coin",
+  "why": "\"Mortalis Coin\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Mortalis Coin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0c72bda286052e315abd2d10",
+  "name": "Mother Maw",
+  "why": "\"roll a DC 11 flat check\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 11 flat check",
+    "kind": "flat",
+    "dc": 11
+   }
+  ]
+ },
+ {
+  "id": "981c91e1ba18f2c78c948ef6",
+  "name": "Mukradi Jar",
+  "why": "\"Basic Reflex Save\" without the basic flag",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 34)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 34)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 34,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "a2d7d709137c0f0c9fff0130",
+  "name": "Nemesis Name",
+  "why": "\"You gain a +2 status bonus to damage rolls against the creature named on your tattoo\"; \"resist with a basic Will save\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "target:mark:nemesis-name"
+     ]
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Will Save (DC 26)"
+   },
+   {
+    "button": "data.description",
+    "find": "Will Save (DC 26)",
+    "kind": "save",
+    "save": "will",
+    "dc": 26,
+    "basic": true
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Nemesis Name"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ad7a281b71686a0ae56048ac",
+  "name": "Neophyte's Fipple",
+  "why": "\"for the Performance check total +7\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+7",
+    "kind": "roll",
+    "formula": "1d20+7"
+   }
+  ]
+ },
+ {
+  "id": "dfba7d34309c43b6d4539f75",
+  "name": "Nevercold",
+  "why": "The catalyst adds benefits that outlast the spell",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Nevercold"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Nevercold (Cold Resistance)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "aeb9d558a5749e5f61935f16",
+  "name": "Nevercold (Compressed)",
+  "why": "The catalyst adds benefits that outlast the spell",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Nevercold (Compressed or Refined)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Nevercold (Cold Resistance)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e3d52b7a61eb75e0d875744b",
+  "name": "Nevercold (Refined)",
+  "why": "The catalyst adds benefits that outlast the spell",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Nevercold (Compressed or Refined)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Nevercold (Cold Resistance)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4b3916710c59f81c4ed06f99",
+  "name": "Numbing Tonic (Greater)",
+  "why": "\"Numbing Tonic\" exists but Use never offers it; \"You gain the listed temporary Hit Points when you drink the elixir\": 15 now, the effect gives those at each turn start",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Numbing Tonic"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "15 temporary Hit Points",
+    "kind": "heal",
+    "formula": "15 temp"
+   }
+  ]
+ },
+ {
+  "id": "272045264bdfcbd556ed43a9",
+  "name": "Numbing Tonic (Lesser)",
+  "why": "\"Numbing Tonic\" exists but Use never offers it; \"You gain the listed temporary Hit Points when you drink the elixir\": 5 now, the effect gives those at each turn start",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Numbing Tonic"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "5 temporary Hit Points",
+    "kind": "heal",
+    "formula": "5 temp"
+   }
+  ]
+ },
+ {
+  "id": "b0cf7f8deb9cbec38f11574c",
+  "name": "Numbing Tonic (Major)",
+  "why": "\"Numbing Tonic\" exists but Use never offers it; \"You gain the listed temporary Hit Points when you drink the elixir\": 20 now, the effect gives those at each turn start",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Numbing Tonic"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "20 temporary Hit Points",
+    "kind": "heal",
+    "formula": "20 temp"
+   }
+  ]
+ },
+ {
+  "id": "71cf7c64d7e25aec11f7dd71",
+  "name": "Numbing Tonic (Minor)",
+  "why": "\"Numbing Tonic\" exists but Use never offers it; \"You gain the listed temporary Hit Points when you drink the elixir\": 2 now, the effect gives those at each turn start",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Numbing Tonic"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "2 temporary Hit Points",
+    "kind": "heal",
+    "formula": "2 temp"
+   }
+  ]
+ },
+ {
+  "id": "662fdd3196cf87c6415d4ac4",
+  "name": "Numbing Tonic (Moderate)",
+  "why": "\"Numbing Tonic\" exists but Use never offers it; \"You gain the listed temporary Hit Points when you drink the elixir\": 10 now, the effect gives those at each turn start",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Numbing Tonic"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "10 temporary Hit Points",
+    "kind": "heal",
+    "formula": "10 temp"
+   }
+  ]
+ },
+ {
+  "id": "1b039936d0bb3fd490fd693c",
+  "name": "Numbing Tonic (True)",
+  "why": "\"Numbing Tonic\" exists but Use never offers it; \"You gain the listed temporary Hit Points when you drink the elixir\": 25 now, the effect gives those at each turn start",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Numbing Tonic"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "25 temporary Hit Points",
+    "kind": "heal",
+    "formula": "25 temp"
+   }
+  ]
+ },
+ {
+  "id": "98a1102cbc17c7ff09cd673d",
+  "name": "Oil of Skating",
+  "why": "\"Oil of Skating\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Oil of Skating"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9f577964b54b221e0a7f9444",
+  "name": "Oil of Swiftness",
+  "why": "The oil lasts 1 minute",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Oil of Swiftness"
+    }
+   }
+  ]
+ },
+ {
+  "id": "414b68ad2051d8afcd60e84a",
+  "name": "Ooze Ammunition (Greater)",
+  "why": "\"it deals acid damage instead of its normal damage type\"; \"deals 3d4 persistent acid damage\": it added a weapon die instead; \"Ooze Ammunition\" exists but Use never offers it",
+  "ops": [
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "weaponDamageType",
+      "modifierType": "none",
+      "field": "",
+      "value": "acid",
+      "itemOnly": true
+     },
+     {
+      "type": "damageBonus",
+      "modifierType": "none",
+      "field": "ranged",
+      "value": "3d4 acid-persistent",
+      "itemOnly": true
+     }
+    ]
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ooze Ammunition"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c3656bba6784b9f8f94cb161",
+  "name": "Ooze Ammunition (Lesser)",
+  "why": "\"it deals acid damage instead of its normal damage type\"; \"deals 1d4 persistent acid damage\": it added a weapon die instead; \"Ooze Ammunition\" exists but Use never offers it",
+  "ops": [
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "weaponDamageType",
+      "modifierType": "none",
+      "field": "",
+      "value": "acid",
+      "itemOnly": true
+     },
+     {
+      "type": "damageBonus",
+      "modifierType": "none",
+      "field": "ranged",
+      "value": "1d4 acid-persistent",
+      "itemOnly": true
+     }
+    ]
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ooze Ammunition"
+    }
+   }
+  ]
+ },
+ {
+  "id": "863b8e2199ada96ba0faa9e6",
+  "name": "Ooze Ammunition (Major)",
+  "why": "\"it deals acid damage instead of its normal damage type\"; \"deals 4d4 persistent acid damage\": it added a weapon die instead; \"Ooze Ammunition\" exists but Use never offers it",
+  "ops": [
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "weaponDamageType",
+      "modifierType": "none",
+      "field": "",
+      "value": "acid",
+      "itemOnly": true
+     },
+     {
+      "type": "damageBonus",
+      "modifierType": "none",
+      "field": "ranged",
+      "value": "4d4 acid-persistent",
+      "itemOnly": true
+     }
+    ]
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ooze Ammunition"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fafc00108035ba42438f45bd",
+  "name": "Ooze Ammunition (Moderate)",
+  "why": "\"it deals acid damage instead of its normal damage type\"; \"deals 2d4 persistent acid damage\": it added a weapon die instead; \"Ooze Ammunition\" exists but Use never offers it",
+  "ops": [
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "weaponDamageType",
+      "modifierType": "none",
+      "field": "",
+      "value": "acid",
+      "itemOnly": true
+     },
+     {
+      "type": "damageBonus",
+      "modifierType": "none",
+      "field": "ranged",
+      "value": "2d4 acid-persistent",
+      "itemOnly": true
+     }
+    ]
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ooze Ammunition"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b636f3e6f6bc8119afe082d2",
+  "name": "Ooze Skin",
+  "why": "The activation lasts several rounds",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ooze Skin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "958ceb6ece1d13b9a70b7145",
+  "name": "Oracular Crown",
+  "why": "Two traits run together into one; \"You regain 3d8 Hit Points\", 5d8, 7d8, or 9d8 by cursebound",
+  "ops": [
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[Divine-Focused]"
+   },
+   {
+    "button": "data.description",
+    "find": "3d8",
+    "kind": "heal",
+    "formula": "3d8"
+   },
+   {
+    "button": "data.description",
+    "find": "5d8",
+    "kind": "heal",
+    "formula": "5d8"
+   },
+   {
+    "button": "data.description",
+    "find": "7d8",
+    "kind": "heal",
+    "formula": "7d8"
+   },
+   {
+    "button": "data.description",
+    "find": "9d8",
+    "kind": "heal",
+    "formula": "9d8"
+   }
+  ]
+ },
+ {
+  "id": "25ab19126ef2b9bbfeca3f22",
+  "name": "Ouroboros Buckles",
+  "why": "Neither the regeneration nor the swarm form was offered; \"Basic Reflex Save\" without the basic flag; \"4d4 piercing damage plus 2d6 poison damage\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ouroboros Buckles"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ouroboros Buckles (Swarm of Snakes)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "4d4 piercing damage plus 2d6 poison damage",
+    "kind": "damage",
+    "formula": "4d4 piercing + 2d6 poison"
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 41)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 41)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 41,
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 41)",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 41)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 41,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "15a3ea6980dadc1e4017c769",
+  "name": "Pacifying",
+  "why": "The penalty lasts 1 minute",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Pacifying"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0ad45dfa06ea8760d2158d81",
+  "name": "Pale Fade",
+  "why": "Stages 2 and 3: \"drained 1, and concealed\"",
+  "ops": [
+   {
+    "push": "data.affliction.stages[1].conditions",
+    "row": {
+     "name": "Concealed",
+     "value": 1
+    }
+   },
+   {
+    "push": "data.affliction.stages[2].conditions",
+    "row": {
+     "name": "Concealed",
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "4e9bc29efe78b2759938ec5a",
+  "name": "Pathfinder's Mentor",
+  "why": "Skill and Will rolls without a button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+15",
+    "kind": "roll",
+    "formula": "1d20+15"
+   },
+   {
+    "button": "data.description",
+    "find": "+13",
+    "kind": "roll",
+    "formula": "1d20+13"
+   }
+  ]
+ },
+ {
+  "id": "dac5e960af66cad19ca7c1a4",
+  "name": "Perfected Robes",
+  "why": "\"The robes bless you with constant truesight\"; The fortune activation had no effect",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "sense",
+     "modifierType": "none",
+     "field": "",
+     "value": "Truesight"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Perfected Robes"
+    }
+   }
+  ]
+ },
+ {
+  "id": "91be66f8a72e289e8d0a0b62",
+  "name": "Phantasmal Doorknob",
+  "why": "\"Phantasmal Doorknob - Armor\" exists but Use never offers it; a critical hit leaves the target dazzled",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Phantasmal Doorknob - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dazzled"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a49f16e7d5e30d6da1db25ff",
+  "name": "Phantasmal Doorknob (Greater)",
+  "why": "\"Phantasmal Doorknob - Armor\" exists but Use never offers it; a critical hit leaves the target blinded",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Phantasmal Doorknob - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Blinded"
+    }
+   }
+  ]
+ },
+ {
+  "id": "653ebac52c49c46576b0f1d4",
+  "name": "Phantasmal Doorknob (Major)",
+  "why": "\"Phantasmal Doorknob - Armor\" exists but Use never offers it; a critical hit leaves the target blinded",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Phantasmal Doorknob - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Blinded"
+    }
+   }
+  ]
+ },
+ {
+  "id": "866b088d2eff3fa99cf02aa6",
+  "name": "Phantom Piano",
+  "why": "Skill and Will rolls without a button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+23",
+    "kind": "roll",
+    "formula": "1d20+23"
+   },
+   {
+    "button": "data.description",
+    "find": "+22",
+    "kind": "roll",
+    "formula": "1d20+22"
+   }
+  ]
+ },
+ {
+  "id": "9e0e54563954a33903554613",
+  "name": "Phantom Roll",
+  "why": "The roll lasts 24 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Phantom Roll"
+    }
+   }
+  ]
+ },
+ {
+  "id": "adfc00ae6aa40ad3be70194f",
+  "name": "Phoenix Cinder",
+  "why": "Each stage lasts a week or a month, the flames 1 minute; \"attempt a DC 8 flat check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Phoenix Cinder (Stage 1)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Phoenix Cinder (Fire Immunity)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Phoenix Cinder (Wreathed in Flame)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Phoenix Cinder (Stage 2)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Phoenix Cinder (Stage 3)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "DC 8 flat check",
+    "kind": "flat",
+    "dc": 8
+   }
+  ]
+ },
+ {
+  "id": "e709e5772c92a161ccfd432c",
+  "name": "Pilferer's Gloves",
+  "why": "\"you're always considered one skill rank higher than your actual rank\" (+2 from trained to master); \"If you possess a Legendary skill rank in Thievery, you gain a +2 item bonus\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "none",
+     "field": "thievery",
+     "value": 2,
+     "predicate": [
+      {
+       "gte": [
+        "skill:thievery:rank",
+        1
+       ]
+      },
+      {
+       "lte": [
+        "skill:thievery:rank",
+        3
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "thievery",
+     "value": 2,
+     "predicate": [
+      "skill:thievery:rank:4"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "30a61b2d8c000448425152d0",
+  "name": "Pipes of Compulsion (Major)",
+  "why": "Unlinked spells in its list are missing from the prepared staff",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "suggestion",
+    "kind": "link",
+    "type": "spells",
+    "name": "Suggestion"
+   }
+  ]
+ },
+ {
+  "id": "2ca998213e04c972e197af43",
+  "name": "Pirate Staff",
+  "why": "Unlinked spells in its list are missing from the prepared staff",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "water breathing",
+    "kind": "link",
+    "type": "spells",
+    "name": "Water Breathing",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "water breathing",
+    "kind": "link",
+    "type": "spells",
+    "name": "Water Breathing"
+   },
+   {
+    "button": "data.description",
+    "find": "water walk",
+    "kind": "link",
+    "type": "spells",
+    "name": "Water Walk"
+   }
+  ]
+ },
+ {
+  "id": "0f9e596e139b7e870e2af36a",
+  "name": "Poison Fizz (Greater)",
+  "why": "\"Poison Fizz\" exists but Use never offers it; \"the damage is 5d6, and the DC is 34\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Poison Fizz"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 34,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "5d6",
+    "kind": "damage",
+    "formula": "5d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "f837b7255cdbe62482b6c320",
+  "name": "Poison Fizz (Lesser)",
+  "why": "\"Poison Fizz\" exists but Use never offers it; \"the damage is 3d6, and the DC is 24\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Poison Fizz"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 24,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "3d6",
+    "kind": "damage",
+    "formula": "3d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "d821758e66a01279b35786f4",
+  "name": "Poison Fizz (Moderate)",
+  "why": "\"Poison Fizz\" exists but Use never offers it; \"the damage is 4d6, and the DC is 29\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Poison Fizz"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 29,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "4d6",
+    "kind": "damage",
+    "formula": "4d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "897b3cf3210c43345ea387f4",
+  "name": "Polarizing Mace",
+  "why": "The grounding spike reads whether its target was struck by the mace; \"Basic Reflex Save\" without the basic flag",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Polarizing Mace"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 24)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 24)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 24,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "6f8db1d344691f918d85bb09",
+  "name": "Powered Full Plate",
+  "why": "Full plate has a Dexterity cap of +0; without one the wearer's whole Dexterity counted; The armor powers up for 10 minutes",
+  "ops": [
+   {
+    "set": "data.dexCap",
+    "to": 0
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Powered Full Plate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "da184d7f5bbcb3daa88a40b6",
+  "name": "Preserving",
+  "why": "Printed usage is \"etched onto a basket, bag, or other container\"",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "etched-onto-a-basket-bag-or-other-container"
+   }
+  ]
+ },
+ {
+  "id": "5e2ee84f63b669cecf603dd3",
+  "name": "Preserving (Greater)",
+  "why": "Printed usage is \"etched onto a basket, bag, or other container\"",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "etched-onto-a-basket-bag-or-other-container"
+   }
+  ]
+ },
+ {
+  "id": "37e4a36dcfe0a6ab2b642291",
+  "name": "Pucker Pickle",
+  "why": "\"further attacks against you that allow it to taste you\": the penalty covered every attack and every skill check",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "target:effect:pucker-pickle-eaten",
+      {
+       "or": [
+        "item:slug:jaws",
+        "item:slug:fangs",
+        "item:slug:bite",
+        "item:slug:beak",
+        "item:slug:tongue",
+        "item:slug:mandibles"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "target:effect:pucker-pickle-eaten",
+      {
+       "or": [
+        "action:grapple",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "hours"
+   }
+  ]
+ },
+ {
+  "id": "b8cbea77a17ed4b0f6b729a7",
+  "name": "Pucker Pickle",
+  "why": "The eater gets the taste, the attacker the penalty",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Pucker Pickle (Eaten)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Pucker Pickle"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d908e24d5559cf46d89e3454",
+  "name": "Pummel-Growth Toxin",
+  "why": "\"must succeed at a DC 5 flat check\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 5 flat check",
+    "kind": "flat",
+    "dc": 5
+   }
+  ]
+ },
+ {
+  "id": "04570e6ce498ecdb63d754af",
+  "name": "Quenching Potion",
+  "why": "The easier flat checks had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Quenching Potion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5e0f25e139b933310ed318e6",
+  "name": "Radiant Prism",
+  "why": "Both benefits last after a spell and had no effect; \"You cast light\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Radiant Prism - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Radiant Prism - Weapon"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "light",
+    "kind": "link",
+    "type": "spells",
+    "name": "Light",
+    "nth": 4
+   }
+  ]
+ },
+ {
+  "id": "4610aff25c0c35dd8b7338c1",
+  "name": "Radiant Prism (Greater)",
+  "why": "Both benefits last after a spell and had no effect; \"You cast light\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Radiant Prism - Armor (Greater)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Radiant Prism - Weapon (Greater)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "light",
+    "kind": "link",
+    "type": "spells",
+    "name": "Light",
+    "nth": 4
+   }
+  ]
+ },
+ {
+  "id": "4cf709a8871c5ca1bf37eb91",
+  "name": "Radiant Prism (Major)",
+  "why": "Both benefits last after a spell and had no effect; \"You cast light\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Radiant Prism - Armor (Greater)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Radiant Prism - Weapon (Major)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "light",
+    "kind": "link",
+    "type": "spells",
+    "name": "Light",
+    "nth": 4
+   }
+  ]
+ },
+ {
+  "id": "a127d730a078431f0335ca58",
+  "name": "Reaper's Crescent",
+  "why": "The changing rune and the cold damage had no automation",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Reaper's Crescent"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2d5d9073c548d4324e178815",
+  "name": "Reaper's Spellgun",
+  "why": "\"This spellgun has a range increment of 30 feet\"",
+  "ops": [
+   {
+    "set": "data.range",
+    "to": 30
+   }
+  ]
+ },
+ {
+  "id": "7e11c6df0204b5fc1851d03f",
+  "name": "Rebirth Potion",
+  "why": "\"you are clumsy 2, enfeebled 2, and stupefied 2\" for 8 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Clumsy"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Enfeebled"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Stupefied"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4d093d760cd7f9bc3020626e",
+  "name": "Reef Heart",
+  "why": "\"a swim Speed equal to half your land Speed\"",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "half"
+   }
+  ]
+ },
+ {
+  "id": "9c12a972c85fbef5c754e5e9",
+  "name": "Resonating Fork",
+  "why": "\"Resonating Fork - Armor\" exists but Use never offers it; the weapon benefit deafens",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Resonating Fork - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deafened"
+    }
+   }
+  ]
+ },
+ {
+  "id": "14a15241574ecc868e0001fc",
+  "name": "Resonating Fork (Greater)",
+  "why": "\"Resonating Fork - Armor\" exists but Use never offers it; the weapon benefit deafens",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Resonating Fork - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deafened"
+    }
+   }
+  ]
+ },
+ {
+  "id": "97d8a54d88fff00ef8e9dd57",
+  "name": "Resonating Fork (Major)",
+  "why": "\"Resonating Fork - Armor\" exists but Use never offers it; the weapon benefit deafens",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Resonating Fork - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deafened"
+    }
+   }
+  ]
+ },
+ {
+  "id": "081bf246278f7ab18a77f3e1",
+  "name": "Revealing Mist (Greater)",
+  "why": "The mist lasts 1 minute",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Revealing Mist"
+    }
+   }
+  ]
+ },
+ {
+  "id": "64cc2150d9a42d60110aaecc",
+  "name": "Revealing Mist (Lesser)",
+  "why": "The mist lasts 1 minute",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Revealing Mist"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4a9aec641a1ed3e2e7d9f19f",
+  "name": "Reverberating Stone",
+  "why": "\"Basic Fortitude Save\" without the basic flag",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Basic Fortitude Save (DC 28)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Fortitude Save (DC 28)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 28,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "4bea753777d2ef0e21499075",
+  "name": "Reverberating Stone (Greater)",
+  "why": "\"the damage is 3d6, and the DC is 34\": the button rolled against 28",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Basic Fortitude Save (DC 28)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Fortitude Save (DC 28)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 34,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "3d6",
+    "kind": "damage",
+    "formula": "3d6 sonic"
+   }
+  ]
+ },
+ {
+  "id": "8418455f5b83adaf1de4d299",
+  "name": "Rime Crystal",
+  "why": "\"Rime Crystal - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rime Crystal - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rime Crystal - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4a7cdbae9afa17975efbd65f",
+  "name": "Rime Crystal (Greater)",
+  "why": "\"Rime Crystal - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rime Crystal - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rime Crystal - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f1e45c24730761ed2521562b",
+  "name": "Rime Crystal (Major)",
+  "why": "\"Rime Crystal - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rime Crystal - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rime Crystal - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "15f9de27cd9c5b4c1cd7b8f8",
+  "name": "Rime Foil",
+  "why": "\"DC 22 Will to disbelieve\"; \"the DC is instead 24\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 22 Will",
+    "kind": "save",
+    "save": "will",
+    "dc": 22
+   },
+   {
+    "button": "data.description",
+    "find": "DC is instead 24",
+    "kind": "save",
+    "save": "will",
+    "dc": 24
+   }
+  ]
+ },
+ {
+  "id": "9e098cf7ba0c2e80e1bea93e",
+  "name": "Roaring Potion (Greater)",
+  "why": "The potion lasts 1 hour; \"The damage is 10d4 and the save DC is 38\": the button rolled against 24",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Roaring Potion"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Bullhorn"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Fortitude Save (DC 24)"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude Save (DC 24)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 38
+   },
+   {
+    "button": "data.description",
+    "find": "10d4",
+    "kind": "damage",
+    "formula": "10d4 sonic"
+   }
+  ]
+ },
+ {
+  "id": "3814b161ca87a1a0f7f2abef",
+  "name": "Roaring Potion (Lesser)",
+  "why": "The potion lasts 1 hour",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Roaring Potion"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Bullhorn"
+    }
+   }
+  ]
+ },
+ {
+  "id": "11b64f0acb232ebfb07abada",
+  "name": "Roaring Potion (Moderate)",
+  "why": "The potion lasts 1 hour; \"The damage is 6d4 and the save DC is 30\": the button rolled against 24",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Roaring Potion"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Bullhorn"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Fortitude Save (DC 24)"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude Save (DC 24)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 30
+   },
+   {
+    "button": "data.description",
+    "find": "6d4",
+    "kind": "damage",
+    "formula": "6d4 sonic"
+   }
+  ]
+ },
+ {
+  "id": "7d1f239f828ce04d0dfa4712",
+  "name": "Rovagug's Mud",
+  "why": "\"Rovagug's Mud\" exists but Use never offers it; \"Basic Fortitude Save\" without the basic flag",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rovagug's Mud"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Fortitude Save (DC 30)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Fortitude Save (DC 30)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 30,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "3cc4d6925c44582e232c73a7",
+  "name": "Rovagug's Mud (Greater)",
+  "why": "\"Rovagug's Mud\" exists but Use never offers it; \"the save DC is 38\": the button rolled against 30",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rovagug's Mud"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Fortitude Save (DC 30)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Fortitude Save (DC 30)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 38,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "0d3b936a052b808054be1129",
+  "name": "Rusting Ammunition (Greater)",
+  "why": "\"Price 3,600 gp\"; \"deals 4d8 persistent damage\"",
+  "ops": [
+   {
+    "set": "data.price.value.gp",
+    "to": 3600
+   },
+   {
+    "button": "data.description",
+    "find": "4d8 persistent damage",
+    "kind": "damage",
+    "formula": "4d8",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "fbf9841e9fc64bab6cd70c6d",
+  "name": "Rusting Ammunition (Moderate)",
+  "why": "\"deals 3d8 persistent damage\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "3d8 persistent damage",
+    "kind": "damage",
+    "formula": "3d8",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "0def6a1b040c99b00cead019",
+  "name": "Rusting Carapace",
+  "why": "\"+1 circumstance bonus to AC and saving throws against any effect that would rust you or your items\": it was a +2 item bonus to Reflex against another item's ability",
+  "ops": [
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "saveBonus",
+      "modifierType": "circumstance",
+      "field": "all",
+      "value": 1,
+      "predicate": [
+       "item:trait:rust"
+      ]
+     },
+     {
+      "type": "armorClassBonus",
+      "modifierType": "circumstance",
+      "field": "",
+      "value": 1,
+      "predicate": [
+       "origin:item:trait:rust"
+      ]
+     }
+    ]
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Fortitude Save (DC 24)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Fortitude Save (DC 24)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 24,
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 24)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 24)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 24,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "2b856ff7e69e0c8dc8db02b3",
+  "name": "Sanguine Fang - Weapon",
+  "why": "\"your Strikes with the weapon deal 1d4 persistent bleed damage\": it was dealt as ordinary damage",
+  "ops": [
+   {
+    "set": "rules[2].value",
+    "to": "1d4 bleed-persistent"
+   },
+   {
+    "set": "rules[3].value",
+    "to": "1d6 bleed-persistent"
+   },
+   {
+    "set": "rules[4].value",
+    "to": "2d6 bleed-persistent"
+   }
+  ]
+ },
+ {
+  "id": "f7e91b6f714c16fbae9f99b0",
+  "name": "Sanguine Fang",
+  "why": "\"Sanguine Fang - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sanguine Fang - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sanguine Fang - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c9593680b00f5e7a3d931f03",
+  "name": "Sanguine Fang (Greater)",
+  "why": "\"Sanguine Fang - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sanguine Fang - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sanguine Fang - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "71e88df8f3ce19b2b6e86590",
+  "name": "Sanguine Fang (Major)",
+  "why": "\"Sanguine Fang - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sanguine Fang - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sanguine Fang - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "098a46550eec6f49ab079bf3",
+  "name": "Sanguine Klar",
+  "why": "\"+1 striking wounding klar\": a shield's runes don't reach its Strike, so its own modifiers carry them",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 1,
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d@dieSize",
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6 bleed-persistent",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "370eb519f723063849eaf1f7",
+  "name": "Sanguine Klar (Greater)",
+  "why": "\"+2 greater striking wounding klar\": a shield's runes don't reach its Strike, so its own modifiers carry them",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 2,
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d@dieSize",
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6 bleed-persistent",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "5a2b6eecae7024293ea062de",
+  "name": "Sanguine Mutagen (Greater)",
+  "why": "\"Sanguine Mutagen (Greater)\" exists but Use never offers it; \"you take 1d6 persistent bleed damage\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sanguine Mutagen (Greater)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 persistent bleed damage",
+    "kind": "damage",
+    "formula": "1d6 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "cd0e1f1a170bad7e0d81bcf3",
+  "name": "Sanguine Mutagen (Lesser)",
+  "why": "\"Sanguine Mutagen (Lesser)\" exists but Use never offers it; \"you take 1d6 persistent bleed damage\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sanguine Mutagen (Lesser)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 persistent bleed damage",
+    "kind": "damage",
+    "formula": "1d6 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "6f50e5c1d41d78a5ba9bfebf",
+  "name": "Sanguine Mutagen (Major)",
+  "why": "\"Sanguine Mutagen (Major)\" exists but Use never offers it; \"you take 1d6 persistent bleed damage\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sanguine Mutagen (Major)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 persistent bleed damage",
+    "kind": "damage",
+    "formula": "1d6 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "34265482695b71686dfca843",
+  "name": "Sanguine Mutagen (Moderate)",
+  "why": "\"Sanguine Mutagen (Moderate)\" exists but Use never offers it; \"you take 1d6 persistent bleed damage\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sanguine Mutagen (Moderate)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 persistent bleed damage",
+    "kind": "damage",
+    "formula": "1d6 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "f9a1d7c6cd6f925522fc338c",
+  "name": "Sansetsukon",
+  "why": "A base weapon, not a specific magic one",
+  "ops": [
+   {
+    "remove": "data.isSpecific"
+   }
+  ]
+ },
+ {
+  "id": "bb70a72bec930e24b813ac19",
+  "name": "Sapling Shield (Greater)",
+  "why": "\"The buckler becomes a tower shield, gaining the corresponding AC bonus\": +2 raised instead of +1",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustModifier",
+     "modifierType": "none",
+     "field": "",
+     "targetSlug": "raised-shield",
+     "adjustMode": "upgrade",
+     "value": 2,
+     "predicate": [
+      "expanded-buckler"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2dcc5a5260f010a67a1ac629",
+  "name": "Sapling Shield (Lesser)",
+  "why": "\"The buckler becomes a tower shield, gaining the corresponding AC bonus\": +2 raised instead of +1",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustModifier",
+     "modifierType": "none",
+     "field": "",
+     "targetSlug": "raised-shield",
+     "adjustMode": "upgrade",
+     "value": 2,
+     "predicate": [
+      "expanded-buckler"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "3b7bf7662860977a666a0f6e",
+  "name": "Sapling Shield (Major)",
+  "why": "\"The buckler becomes a tower shield, gaining the corresponding AC bonus\": +2 raised instead of +1",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustModifier",
+     "modifierType": "none",
+     "field": "",
+     "targetSlug": "raised-shield",
+     "adjustMode": "upgrade",
+     "value": 2,
+     "predicate": [
+      "expanded-buckler"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "97bbc36c3bef7a5a6ba398b1",
+  "name": "Sapling Shield (Minor)",
+  "why": "\"The buckler becomes a tower shield, gaining the corresponding AC bonus\": +2 raised instead of +1",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustModifier",
+     "modifierType": "none",
+     "field": "",
+     "targetSlug": "raised-shield",
+     "adjustMode": "upgrade",
+     "value": 2,
+     "predicate": [
+      "expanded-buckler"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "343b80ed6327ee457f3b571e",
+  "name": "Sapling Shield (Moderate)",
+  "why": "\"The buckler becomes a tower shield, gaining the corresponding AC bonus\": +2 raised instead of +1",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustModifier",
+     "modifierType": "none",
+     "field": "",
+     "targetSlug": "raised-shield",
+     "adjustMode": "upgrade",
+     "value": 2,
+     "predicate": [
+      "expanded-buckler"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f743bb944dcbc0d64644c563",
+  "name": "Sapling Shield (True)",
+  "why": "\"The buckler becomes a tower shield, gaining the corresponding AC bonus\": +2 raised instead of +1",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustModifier",
+     "modifierType": "none",
+     "field": "",
+     "targetSlug": "raised-shield",
+     "adjustMode": "upgrade",
+     "value": 2,
+     "predicate": [
+      "expanded-buckler"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "aa0ab48e955b81c19b8c6b54",
+  "name": "Saurian Spike",
+  "why": "\"Saurian Spike - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Saurian Spike - Armor"
+    }
+   }
+  ]
+ },
+ {
+  "id": "02e323cb7e8a664175b57649",
+  "name": "Saurian Spike (Greater)",
+  "why": "\"Saurian Spike - Armor\" exists but Use never offers it; The Will save is DC 28: the button rolled against 27",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Saurian Spike - Armor"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Will Save (DC 27)"
+   },
+   {
+    "button": "data.description",
+    "find": "Will Save (DC 27)",
+    "kind": "save",
+    "save": "will",
+    "dc": 28
+   }
+  ]
+ },
+ {
+  "id": "a83ae9a6076efafb8f86efe5",
+  "name": "Saurian Spike (Major)",
+  "why": "\"Saurian Spike - Armor\" exists but Use never offers it; The Will save is DC 34: the button rolled against 27",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Saurian Spike - Armor"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Will Save (DC 27)"
+   },
+   {
+    "button": "data.description",
+    "find": "Will Save (DC 27)",
+    "kind": "save",
+    "save": "will",
+    "dc": 34
+   }
+  ]
+ },
+ {
+  "id": "c21cc0db49172061c30d74eb",
+  "name": "Scale of Igroon",
+  "why": "The refracted light lasts until your next turn",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Scale of Igroon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d1543a7a0462d8f129f909e4",
+  "name": "Scholar's Drop (Secondary Effect)",
+  "why": "\"Ignore the effects of the fatigued condition\": its adjustment named a slug the condition doesn't have; +1 untyped cancels fatigued's –1",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "number",
+      "type": "armorClassBonus",
+      "value": "1",
+      "data": {
+       "predicate": [
+        "self:condition:fatigued"
+       ]
+      }
+     },
+     {
+      "field": "all",
+      "valueType": "number",
+      "type": "saveBonus",
+      "value": "1",
+      "data": {
+       "predicate": [
+        "self:condition:fatigued"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "55605ffd18b67ba8c44fccab",
+  "name": "Scholar's Drop",
+  "why": "\"Scholar's Drop\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Scholar's Drop"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Scholar's Drop (Secondary Effect)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7c0987f13119443e1f43c94e",
+  "name": "Scizore of the Crab",
+  "why": "\"The target is grabbed until the end of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Grabbed"
+    }
+   }
+  ]
+ },
+ {
+  "id": "25f8fa7d642ab1422645f92b",
+  "name": "Sense-Dulling Hood (Greater)",
+  "why": "\"Sense-Dulling Hood (Greater)\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sense-Dulling Hood (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a7858f0d153c7e27c2e06fc2",
+  "name": "Sense-Dulling Hood (Lesser)",
+  "why": "\"Sense-Dulling Hood (Lesser)\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sense-Dulling Hood (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a2f1b557bc1efb92dfbb554b",
+  "name": "Sentry Fulu",
+  "why": "\"attempt a DC 15 Perception check to wake up\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 15 Perception check",
+    "kind": "skill",
+    "skill": "perception",
+    "dc": 15
+   }
+  ]
+ },
+ {
+  "id": "c4b731485fd5f51a9875e9f2",
+  "name": "Seventh Prism (Pentagonal)",
+  "why": "\"the DC for the flat check against the target being concealed increases to 7\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "flat check",
+    "kind": "flat",
+    "dc": 7
+   }
+  ]
+ },
+ {
+  "id": "120a9498229624aab3762ed1",
+  "name": "Shared-Pain Sankeit",
+  "why": "\"+2 resilient fortification duskwood sankeit\"",
+  "ops": [
+   {
+    "set": "data.runes.potency",
+    "to": 2
+   },
+   {
+    "set": "data.potency",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "8dedb5581db35f5569155539",
+  "name": "Shattered Plan",
+  "why": "\"+2 striking impactful boomerang\": the impactful rune was missing; The Speed penalty had no effect",
+  "ops": [
+   {
+    "set": "data.runes.property",
+    "to": [
+     "impactful"
+    ]
+   },
+   {
+    "set": "data.propertyRunes",
+    "to": [
+     "impactful"
+    ]
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Shattered Plan"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Shattered Plan (Critical Hit)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "de73095d57417d15b9de5dfc",
+  "name": "Shatterstone",
+  "why": "\"You gain a +2 item bonus to attack rolls\"; \"The Fortitude DC is 30\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 2,
+     "itemOnly": true
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude DC is 30",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 30
+   }
+  ]
+ },
+ {
+  "id": "936623e4f9aaaf2a50a1d439",
+  "name": "Shatterstone (Greater)",
+  "why": "\"You gain a +3 item bonus to attack rolls\"; \"The Fortitude DC is 40\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 3,
+     "itemOnly": true
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude DC is 40",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 40
+   }
+  ]
+ },
+ {
+  "id": "329c46c459aa09500df48e5f",
+  "name": "Sightless Tincture",
+  "why": "Four traits run together into one",
+  "ops": [
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[Alchemical-Consumable-Ingested-Poison]"
+   }
+  ]
+ },
+ {
+  "id": "7bf8c1d5d58b8892fd593026",
+  "name": "Silver Crescent",
+  "why": "\"you shed cool, white light like a torch\": it was dark gray",
+  "ops": [
+   {
+    "set": "rules[1].value.color",
+    "to": "#eef4ff"
+   }
+  ]
+ },
+ {
+  "id": "69fd1306da881ddd21f36e7d",
+  "name": "Silver Crescent (Greater)",
+  "why": "\"Silver Crescent\" exists but Use never offers it; \"the DC is 35, and the ray deals 9d6 damage\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Silver Crescent"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 35,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "9d6 damage",
+    "kind": "damage",
+    "formula": "9d6 vitality"
+   }
+  ]
+ },
+ {
+  "id": "b24dc759d4f328b6fe424707",
+  "name": "Silver Crescent (Lesser)",
+  "why": "\"Silver Crescent\" exists but Use never offers it; \"the DC is 20, and the ray deals 4d6 damage\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Silver Crescent"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 20,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "4d6 damage",
+    "kind": "damage",
+    "formula": "4d6 vitality"
+   }
+  ]
+ },
+ {
+  "id": "11cc168d391ebe1a56f53353",
+  "name": "Silver Crescent (Moderate)",
+  "why": "\"Silver Crescent\" exists but Use never offers it; \"the DC is 28, and the ray deals 7d6 damage\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Silver Crescent"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 28,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "7d6 damage",
+    "kind": "damage",
+    "formula": "7d6 vitality"
+   }
+  ]
+ },
+ {
+  "id": "036e7898a7c7200d1221669a",
+  "name": "Skinsaw Mask",
+  "why": "\"Whenever you deal precision damage to a frightened creature, you deal 1 additional precision damage\": offered to tick, as the roll can't tell",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1 precision",
+     "predicate": [
+      "target:condition:frightened",
+      "action:deal-precision-damage"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "d32df2a29f6365ce3887c848",
+  "name": "Skunk Bomb (Greater)",
+  "why": "\"You gain a +2 item bonus to attack rolls\"; \"The Fortitude DC is 28\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 2,
+     "itemOnly": true
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude DC is 28",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 28
+   }
+  ]
+ },
+ {
+  "id": "507d69f15d1559ca409762c1",
+  "name": "Skunk Bomb (Lesser)",
+  "why": "\"The Fortitude DC is 15\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude DC is 15",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 15
+   }
+  ]
+ },
+ {
+  "id": "8fc86bc526900fb1efed30e3",
+  "name": "Skunk Bomb (Major)",
+  "why": "\"You gain a +3 item bonus to attack rolls\"; \"The Fortitude DC is 37\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 3,
+     "itemOnly": true
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude DC is 37",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 37
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Nemesis Name",
+  "from": "a2d7d709137c0f0c9fff0130",
+  "why": "\"+2 status bonus to damage rolls against the creature named on your tattoo, but this nemesis gains a +1 status bonus to damage rolls against you\"",
+  "record": {
+   "description": "<p>The bearer of the nemesis name tattoo has a +2 status bonus to damage rolls against you, and you have a +1 status bonus to damage rolls against them.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "nemesis-name"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Nevercold (Cold Resistance)",
+  "from": "dfba7d34309c43b6d4539f75",
+  "why": "\"the cold resistance you gain from it lasts 1 hour\"",
+  "record": {
+   "description": "<p>You keep fire shield's cold resistance.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.nevercoldRank",
+     "value": {
+      "prompt": "Select the rank fire shield was cast at.",
+      "choices": [
+       {
+        "label": "4",
+        "value": 4
+       },
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "resistance",
+     "value": "cold {5 + 5*floor((@record.data.effects.nevercoldRank -4)/2)}"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Nevercold",
+  "from": "dfba7d34309c43b6d4539f75",
+  "why": "\"you're immune to minor and severe cold for 8 hours\"",
+  "record": {
+   "description": "<p>You're immune to minor and severe environmental cold.</p>",
+   "duration": 8,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Nevercold (Compressed or Refined)",
+  "from": "aeb9d558a5749e5f61935f16",
+  "why": "\"the immunity from minor and severe cold lasts 24 hours\"",
+  "record": {
+   "description": "<p>You're immune to minor and severe environmental cold.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Oil of Swiftness",
+  "from": "9f577964b54b221e0a7f9444",
+  "why": "\"to give it the quickstrike rune for 1 minute\"",
+  "record": {
+   "description": "<p>The anointed weapon has the quickstrike rune.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.oilOfSwiftness",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "weaponRune",
+     "value": "Quickstrike",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.oilOfSwiftness"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Ooze Skin",
+  "from": "b636f3e6f6bc8119afe082d2",
+  "why": "\"granting an item bonus to Escape and Squeeze checks equal to the acid flask's item bonus\"",
+  "record": {
+   "description": "<p>You gain an item bonus to Escape and Squeeze checks equal to the installed acid flask's item bonus. A creature that grapples or swallows you takes acid damage equal to the flask's splash damage. This lasts a number of rounds equal to the flask's level.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.oozeSkin",
+     "value": {
+      "prompt": "Select the installed acid flask.",
+      "choices": [
+       {
+        "label": "Moderate (+1, 3 rounds)",
+        "value": 1
+       },
+       {
+        "label": "Greater (+2, 11 rounds)",
+        "value": 2
+       },
+       {
+        "label": "Major (+3, 17 rounds)",
+        "value": 3
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "all",
+     "value": "@record.data.effects.oozeSkin",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:escape",
+         "action:squeeze"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Pacifying",
+  "from": "15a3ea6980dadc1e4017c769",
+  "why": "\"takes a –2 penalty to attack rolls on any attacks that aren't nonlethal for 1 minute\"",
+  "record": {
+   "description": "<p>You're pacified: you take a –2 penalty to attack rolls on any attacks that aren't nonlethal.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackPenalty",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "not": "item:trait:nonlethal"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Perfected Robes",
+  "from": "dac5e960af66cad19ca7c1a4",
+  "why": "\"If your next action is to attempt a d20 roll with which you have legendary proficiency, roll twice and take the better result\"",
+  "record": {
+   "description": "<p>If your next action is a d20 roll with which you have legendary proficiency, roll twice and take the better result.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "proficiency:legendary",
+         "item:proficiency:rank:4"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Phantom Roll",
+  "from": "9e0e54563954a33903554613",
+  "why": "\"+1 item bonus to Stealth checks you attempt during the Avoid Notice exploration activity\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to Stealth checks to Avoid Notice. You can Avoid Notice at full Speed or combine it with Investigate or Scout while moving at half Speed.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "stealth",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:avoid-notice"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Phoenix Cinder (Fire Immunity)",
+  "from": "adfc00ae6aa40ad3be70194f",
+  "why": "\"For 3 days after taking in the cinder, you are immune to fire\"",
+  "record": {
+   "description": "<p>You're immune to fire.</p>",
+   "duration": 3,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "immunity",
+     "value": "fire"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Phoenix Cinder (Stage 1)",
+  "from": "adfc00ae6aa40ad3be70194f",
+  "why": "\"fast healing equal to half your level, as well as resistance to fire damage equal to half your level\"",
+  "record": {
+   "description": "<p>You have fast healing and resistance to fire equal to half your level, and a +1 circumstance bonus to saving throws against fire. Saving throws against fire effects are one step better.</p>",
+   "duration": 7,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "resistance",
+     "field": "Fire",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:fire"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "value": {
+      "all": "one-degree-better",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "data": {
+      "predicate": [
+       "item:trait:fire"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Phoenix Cinder (Stage 2)",
+  "from": "adfc00ae6aa40ad3be70194f",
+  "why": "\"you have a weakness to cold damage equal to half your level\"",
+  "record": {
+   "description": "<p>You keep stage 1's benefits and have weakness to cold equal to half your level. Your current and maximum Hit Points are reduced by 2 × your level.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "resistance",
+     "field": "Fire",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:fire"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "value": {
+      "all": "one-degree-better",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "data": {
+      "predicate": [
+       "item:trait:fire"
+      ]
+     }
+    },
+    {
+     "type": "weakness",
+     "field": "Cold",
+     "value": "{floor(@actor.level/2)}"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Phoenix Cinder (Stage 3)",
+  "from": "adfc00ae6aa40ad3be70194f",
+  "why": "\"You now have fast healing equal to your level\"; \"a weakness to cold damage equal to your level and a weakness to unholy equal to half your level\"",
+  "record": {
+   "description": "<p>You keep stage 1's other benefits and have fast healing equal to your level, weakness to cold equal to your level, and weakness to unholy equal to half your level. Your current and maximum Hit Points are reduced by 4 × your level.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "value": "@actor.level"
+    },
+    {
+     "type": "resistance",
+     "field": "Fire",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:fire"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "value": {
+      "all": "one-degree-better",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "data": {
+      "predicate": [
+       "item:trait:fire"
+      ]
+     }
+    },
+    {
+     "type": "weakness",
+     "field": "Cold",
+     "value": "@actor.level"
+    },
+    {
+     "type": "weakness",
+     "field": "Unholy",
+     "value": "{floor(@actor.level/2)}"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Phoenix Cinder (Wreathed in Flame)",
+  "from": "adfc00ae6aa40ad3be70194f",
+  "why": "\"You wreathe yourself in flame for 1 minute\"",
+  "record": {
+   "description": "<p>You're wreathed in flame. Adjacent creatures that hit you with a melee attack, as well as creatures that touch you or hit you with an unarmed attack, take 2d6 fire damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Polarizing Mace",
+  "from": "897b3cf3210c43345ea387f4",
+  "why": "Grounding Spike: \"If you hit a target that has been struck by a polarizing mace within the last round\"",
+  "record": {
+   "description": "<p>You've been struck by a polarizing mace within the last round. A grounding spike deals additional electricity damage to you, and a critical hit with it makes you off-guard.</p>",
+   "duration": 1,
+   "durationUnit": "rounds",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Powered Full Plate",
+  "from": "6f8db1d344691f918d85bb09",
+  "why": "\"add the bottled lightning's item bonus to your Athletics checks to Force Open, High Jump, Long Jump, and Shove\"",
+  "record": {
+   "description": "<p>You add the installed bottled lightning's item bonus to Athletics checks to Force Open, High Jump, Long Jump, and Shove. The armor's Strength requirement is lowered by 1, or by 2 if the item bonus is +3 or higher.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.poweredFullPlate",
+     "value": {
+      "prompt": "Select the installed bottled lightning.",
+      "choices": [
+       {
+        "label": "Moderate (+1)",
+        "value": 1
+       },
+       {
+        "label": "Greater (+2)",
+        "value": 2
+       },
+       {
+        "label": "Major (+3)",
+        "value": 3
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "athletics",
+     "value": "@record.data.effects.poweredFullPlate",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:force-open",
+         "action:high-jump",
+         "action:long-jump",
+         "action:shove"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Pucker Pickle (Eaten)",
+  "from": "b8cbea77a17ed4b0f6b729a7",
+  "why": "\"For 1 hour after eating a pucker pickle, you have a horrendous taste\"",
+  "record": {
+   "description": "<p>You have a horrendous taste. A creature that hits you with a Strike using an attack that allows it to taste you takes a –2 circumstance penalty to further attacks against you that allow it to taste you.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Quenching Potion",
+  "from": "04570e6ce498ecdb63d754af",
+  "why": "\"a particularly appropriate type of help against persistent acid, fire, poison, and void damage\"",
+  "record": {
+   "description": "<p>You have particularly appropriate help against persistent acid, fire, poison, and void damage.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "persistentRecoveryDC",
+     "field": "acid",
+     "value": "-5"
+    },
+    {
+     "type": "persistentRecoveryDC",
+     "field": "fire",
+     "value": "-5"
+    },
+    {
+     "type": "persistentRecoveryDC",
+     "field": "poison",
+     "value": "-5"
+    },
+    {
+     "type": "persistentRecoveryDC",
+     "field": "void",
+     "value": "-5"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Radiant Prism - Armor",
+  "from": "5e0f25e139b933310ed318e6",
+  "why": "\"shedding light like a torch and making you concealed until the end of your next turn\"",
+  "record": {
+   "description": "<p>You shed light like a torch in shimmering hues and are concealed.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "40",
+      "intensity": 3,
+      "color": "#f6c8ff",
+      "flicker": 0.5,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Radiant Prism - Armor (Greater)",
+  "from": "4610aff25c0c35dd8b7338c1",
+  "why": "\"The light and concealment when affixed to armor last for 2 rounds\"",
+  "record": {
+   "description": "<p>You shed light like a torch in shimmering hues and are concealed.</p>",
+   "duration": 2,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "40",
+      "intensity": 3,
+      "color": "#f6c8ff",
+      "flicker": 0.5,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Radiant Prism - Weapon",
+  "from": "5e0f25e139b933310ed318e6",
+  "why": "\"your Strikes with the weapon gain the brilliant property rune until the end of your next turn\"",
+  "record": {
+   "description": "<p>The affixed weapon has the brilliant rune.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.radiantPrismWeapon",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "weaponRune",
+     "value": "Brilliant",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.radiantPrismWeapon"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Radiant Prism - Weapon (Greater)",
+  "from": "4610aff25c0c35dd8b7338c1",
+  "why": "\"The damage from the brilliant rune increases to 2d4 of each type\"",
+  "record": {
+   "description": "<p>The affixed weapon has the brilliant rune, and its damage is 2d4 of each type.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.radiantPrismWeapon",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "weaponRune",
+     "value": "Brilliant",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.radiantPrismWeapon"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d4 fire",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.radiantPrismWeapon"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d4 spirit",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.radiantPrismWeapon",
+       "target:trait:fiend"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d4 vitality",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.radiantPrismWeapon",
+       "target:negative-healing"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Radiant Prism - Weapon (Major)",
+  "from": "4cf709a8871c5ca1bf37eb91",
+  "why": "\"The rune is greater brilliant, and its damage is 3d4 of each type\"",
+  "record": {
+   "description": "<p>The affixed weapon has the greater brilliant rune, and its damage is 3d4 of each type.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.radiantPrismWeapon",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "weaponRune",
+     "value": "Greater Brilliant",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.radiantPrismWeapon"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "2d4 fire",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.radiantPrismWeapon"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "2d4 spirit",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.radiantPrismWeapon",
+       "target:trait:fiend"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "2d4 vitality",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.radiantPrismWeapon",
+       "target:negative-healing"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Reaper's Crescent",
+  "from": "a127d730a078431f0335ca58",
+  "why": "\"during the new and crescent moon, the weapon has the ghost touch rune; during the quarter moon, the fearsome rune; and during the gibbous and full moon, the wounding rune\"",
+  "record": {
+   "description": "<p>The moon's phase gives the reaper's crescent a rune, and under moonlight it deals additional cold damage equal to its number of damage dice.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.reapersCrescentMoon",
+     "value": {
+      "prompt": "Select the moon's phase.",
+      "choices": [
+       {
+        "label": "New or crescent moon (ghost touch)",
+        "value": "Ghost Touch"
+       },
+       {
+        "label": "Quarter moon (fearsome)",
+        "value": "Fearsome"
+       },
+       {
+        "label": "Gibbous or full moon (wounding)",
+        "value": "Wounding"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.reapersCrescentLight",
+     "value": {
+      "prompt": "Is it wielded under moonlight?",
+      "choices": [
+       {
+        "label": "Yes",
+        "value": "{\"value\":\"moonlight\",\"is_moonlight\":\"self:effect:reapers-crescent\"}"
+       },
+       {
+        "label": "No",
+        "value": "{\"value\":\"dark\",\"is_dark\":\"self:effect:reapers-crescent\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "weaponRune",
+     "value": "@record.data.effects.reapersCrescentMoon",
+     "data": {
+      "predicate": [
+       "item:slug:reapers-crescent"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "@weapon.system.damage.dice cold",
+     "data": {
+      "predicate": [
+       "item:slug:reapers-crescent",
+       "@record.data.effects.reapersCrescentLight.is_moonlight"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Revealing Mist",
+  "from": "64cc2150d9a42d60110aaecc",
+  "why": "\"causes invisible creatures in the area to be concealed rather than undetected\"; \"It remains in the area for 1 minute\"",
+  "record": {
+   "description": "<p>You're in revealing mist. If you're invisible, you're concealed rather than undetected.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Roaring Potion",
+  "from": "3814b161ca87a1a0f7f2abef",
+  "why": "\"Drinking it gives you access to two other activations for 1 hour\"",
+  "record": {
+   "description": "<p>You can use the roaring potion's bullhorn and scream activations.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Scale of Igroon",
+  "from": "c21cc0db49172061c30d74eb",
+  "why": "\"Until the start of your next turn, you gain a +4 item bonus to Stealth checks to Hide and Sneak\"",
+  "record": {
+   "description": "<p>You gain a +4 item bonus to Stealth checks to Hide and Sneak and can do so while observed. This ends if you Activate another ability or use the Shield Block reaction.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "stealth",
+     "value": 4,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:hide",
+         "action:sneak"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Shattered Plan",
+  "from": "8dedb5581db35f5569155539",
+  "why": "\"the target takes a –5-foot penalty to all its Speeds\"",
+  "record": {
+   "description": "<p>You take a –5-foot penalty to all your Speeds.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "value": 5
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Shattered Plan (Critical Hit)",
+  "from": "8dedb5581db35f5569155539",
+  "why": "\"or a –10-foot penalty on a critical hit\"",
+  "record": {
+   "description": "<p>You take a –10-foot penalty to all your Speeds.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ }
+]

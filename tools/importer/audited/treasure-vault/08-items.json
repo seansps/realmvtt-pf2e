@@ -19,6 +19,24 @@
  },
  {
   "new": "effects",
+  "name": "Sluggish Bracelet (Fused)",
+  "from": "cb524a8ea604ef11060c5056",
+  "why": "\"it imposes a –5-foot status penalty to your Speed\"",
+  "record": {
+   "description": "<p>The bracelet is fused to you. It grants no bonus to Acrobatics checks, and it imposes a –5-foot status penalty to your Speed.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "",
+     "value": 5
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
   "name": "Soaring Wings (Major)",
   "from": "d814c4507ce47dabd917a1f0",
   "why": "\"the effect lasts until you Dismiss the activation\"",
@@ -131,6 +149,29 @@
      "type": "persistentRecoveryDC",
      "field": "@record.data.effects.soothingPowder",
      "value": "10"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spark Dancer (Electricity)",
+  "from": "c0c0ebca05303f6cf0f9d7c9",
+  "why": "\"deals fire or electricity damage, alternating with each attack\"",
+  "record": {
+   "description": "<p>The current core deals electricity damage. Remove this effect when the next attack rotates back to a fire core.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weaponDamageType",
+     "field": "",
+     "value": "electricity",
+     "data": {
+      "predicate": [
+       "item:slug:spark-dancer"
+      ]
+     }
     }
    ]
   }
@@ -558,6 +599,66 @@
      "type": "speed",
      "field": "swim",
      "value": "land"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Sure-Step Crampons",
+  "from": "32c847da2ef5d7413ae53835",
+  "why": "\"until the next time you move. You gain a +2 circumstance bonus to your Fortitude and Reflex DCs against attempts to Shove or Trip you\"",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to your Fortitude and Reflex DCs against attempts to Shove or Trip you, and to saving throws against spells or effects that attempt to move you or knock you prone. The bonus lasts until you move from your current spot.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "saveDCBonus-circumstance",
+     "field": "fortitude",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:shove",
+         "action:trip"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveDCBonus-circumstance",
+     "field": "reflex",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:shove",
+         "action:trip"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "inflicts:prone",
+         "forced-movement",
+         "action:trip",
+         "action:shove"
+        ]
+       }
+      ]
+     }
     }
    ]
   }
@@ -1120,37 +1221,27 @@
   "why": "\"Thereafter, it grants you no bonus to Acrobatics checks, and it imposes a –5-foot status penalty to your Speed\"; It has an activation to Use",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "sluggish-bracelet-fused"
-   },
-   {
     "set": "data.modifiers[0].data.predicate",
     "to": [
      {
-      "not": "sluggish-bracelet-fused"
+      "not": "self:effect:sluggish-bracelet-fused"
      }
     ]
    },
    {
-    "push": "data.modifiers",
-    "row": {
-     "type": "speedPenalty",
-     "field": "",
-     "modifierType": "status",
-     "value": 5,
-     "predicate": [
-      "sluggish-bracelet-fused"
-     ]
-    }
+    "set": "data.hasUseBtn",
+    "to": true
    },
    {
     "push": "data.useEffects",
     "row": {
      "name": "Sluggish Bracelet"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sluggish Bracelet (Fused)"
     }
    },
    {
@@ -1192,39 +1283,57 @@
  {
   "id": "9b0fae418bbebbdb007732f4",
   "name": "Snarling Badger (Greater)",
-  "why": "\"It casts heroism on you\"",
+  "why": "\"It casts heroism on you\"; The converter kept merged or doubled traits (Magical-Mental)",
   "ops": [
    {
     "push": "data.useEffects",
     "row": {
      "name": "Spell Effect: Heroism"
     }
+   },
+   {
+    "remove": "data.traits[2]"
+   },
+   {
+    "remove": "data.traitsList[2]"
    }
   ]
  },
  {
   "id": "7ca014bd9b41b8b2356d8fc1",
   "name": "Snarling Badger (Lesser)",
-  "why": "\"It casts heroism on you\"",
+  "why": "\"It casts heroism on you\"; The converter kept merged or doubled traits (Magical-Mental)",
   "ops": [
    {
     "push": "data.useEffects",
     "row": {
      "name": "Spell Effect: Heroism"
     }
+   },
+   {
+    "remove": "data.traits[2]"
+   },
+   {
+    "remove": "data.traitsList[2]"
    }
   ]
  },
  {
   "id": "95042de3e35b02152d19bbee",
   "name": "Snarling Badger (Moderate)",
-  "why": "\"It casts heroism on you\"",
+  "why": "\"It casts heroism on you\"; The converter kept merged or doubled traits (Magical-Mental)",
   "ops": [
    {
     "push": "data.useEffects",
     "row": {
      "name": "Spell Effect: Heroism"
     }
+   },
+   {
+    "remove": "data.traits[2]"
+   },
+   {
+    "remove": "data.traitsList[2]"
    }
   ]
  },
@@ -1277,22 +1386,43 @@
  {
   "id": "5d1e057d84ce034a43c4c3a6",
   "name": "Socialite Staff",
-  "why": "The bonus is only \"on members of high society\"",
+  "why": "The bonus is only \"on members of high society\"; A rank of a staff's list that has any link offers only its linked spells, so the unlinked ones could not be cast",
   "ops": [
-   {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "high-society"
-   },
    {
     "set": "data.modifiers[0].data.predicate",
     "to": [
      "action:make-an-impression",
-     "high-society"
+     "environment:high-society"
     ]
+   },
+   {
+    "button": "data.description",
+    "find": "befitting attire",
+    "kind": "link",
+    "type": "spells",
+    "name": "Befitting Attire",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "befitting attire",
+    "kind": "link",
+    "type": "spells",
+    "name": "Befitting Attire"
+   },
+   {
+    "button": "data.description",
+    "find": "charm",
+    "kind": "link",
+    "type": "spells",
+    "name": "Charm"
+   },
+   {
+    "button": "data.description",
+    "find": "suggestion",
+    "kind": "link",
+    "type": "spells",
+    "name": "Suggestion"
    }
   ]
  },
@@ -1416,23 +1546,9 @@
   "why": "\"deals fire or electricity damage, alternating with each attack\"; It has an activation to Use",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "spark-dancer-electricity"
-   },
-   {
-    "push": "data.modifiers",
+    "push": "data.useEffects",
     "row": {
-     "type": "weaponDamageType",
-     "field": "",
-     "value": "electricity",
-     "predicate": [
-      "spark-dancer-electricity"
-     ],
-     "itemOnly": true
+     "name": "Spark Dancer (Electricity)"
     }
    },
    {
@@ -1707,17 +1823,107 @@
  {
   "id": "b7ea4e2b2019f3c197b9dd76",
   "name": "Spurned Lute",
-  "why": "\"using an instrument other than the lute, you take a –4 circumstance penalty\": nothing turned it on",
+  "why": "An item's toggle has no switch on the sheet, so neither the bonus nor \"a –4 circumstance penalty\" could be turned on; both are offered in the roll instead",
   "ops": [
    {
-    "push": "data.toggleOptions",
-    "row": {
-     "predicateValue": "playing-other-than-spurned-lute"
-    }
+    "remove": "data.toggleable"
    },
    {
-    "set": "data.toggleOptions[0].name",
-    "to": "Another instrument"
+    "remove": "data.predicateValue"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "environment:playing-the-lute"
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "environment:playing-another-instrument"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7e251a31fa3fc4b3f4ce7176",
+  "name": "Trickster's Mandolin",
+  "why": "An item's toggle has no switch on the sheet, so the bonus while playing never applied; it is offered in the roll instead",
+  "ops": [
+   {
+    "remove": "data.toggleable"
+   },
+   {
+    "remove": "data.predicateValue"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "environment:playing-the-mandolin"
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "environment:playing-the-mandolin"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a93a78d4c0cf810c88c43b14",
+  "name": "Trickster's Mandolin (Greater)",
+  "why": "An item's toggle has no switch on the sheet, so the bonus while playing never applied; it is offered in the roll instead; A rank of a staff's list that has any link offers only its linked spells, so the unlinked ones could not be cast",
+  "ops": [
+   {
+    "remove": "data.toggleable"
+   },
+   {
+    "remove": "data.predicateValue"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "environment:playing-the-mandolin"
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "environment:playing-the-mandolin"
+    ]
+   },
+   {
+    "button": "data.description",
+    "find": "illusory disguise",
+    "kind": "link",
+    "type": "spells",
+    "name": "Illusory Disguise"
+   }
+  ]
+ },
+ {
+  "id": "df352a91868bdb7b9e7c9c5a",
+  "name": "Trickster's Mandolin (Major)",
+  "why": "An item's toggle has no switch on the sheet, so the bonus while playing never applied; it is offered in the roll instead",
+  "ops": [
+   {
+    "remove": "data.toggleable"
+   },
+   {
+    "remove": "data.predicateValue"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "environment:playing-the-mandolin"
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "environment:playing-the-mandolin"
+    ]
    }
   ]
  },
@@ -2003,42 +2209,24 @@
  {
   "id": "32c847da2ef5d7413ae53835",
   "name": "Sure-Step Crampons",
-  "why": "\"a +2 circumstance bonus to your Fortitude and Reflex DCs against attempts to Shove or Trip you\"; It has an activation to Use",
+  "why": "The bonus only lasts from the activation \"until the next time you move\": it was always on while worn; It has an activation to Use",
   "ops": [
    {
-    "push": "data.modifiers",
-    "row": {
-     "type": "saveDCBonus",
-     "field": "fortitude",
-     "modifierType": "circumstance",
-     "value": 2,
-     "predicate": [
-      "sure-step-crampons",
-      {
-       "or": [
-        "action:shove",
-        "action:trip"
-       ]
-      }
-     ]
-    }
+    "remove": "data.modifiers[1]"
    },
    {
-    "push": "data.modifiers",
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "remove": "data.toggleable"
+   },
+   {
+    "remove": "data.predicateValue"
+   },
+   {
+    "push": "data.useEffects",
     "row": {
-     "type": "saveDCBonus",
-     "field": "reflex",
-     "modifierType": "circumstance",
-     "value": 2,
-     "predicate": [
-      "sure-step-crampons",
-      {
-       "or": [
-        "action:shove",
-        "action:trip"
-       ]
-      }
-     ]
+     "name": "Sure-Step Crampons"
     }
    },
    {
@@ -2695,12 +2883,10 @@
     "remove": "data.modifiers[1]"
    },
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "navigate-water"
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "environment:navigating-water"
+    ]
    },
    {
     "push": "data.modifiers",
@@ -2745,12 +2931,11 @@
   "why": "\"in communities traditionally plagued by troll attacks\": nothing turned the bonus on; \"healing you for 3d8 Hit Points\"; It has an activation to Use",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "troll-plagued-community"
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "action:make-an-impression",
+     "environment:troll-plagued-community"
+    ]
    },
    {
     "button": "data.description",
@@ -2964,14 +3149,6 @@
   "why": "\"a +2 item bonus on all checks to do so\"; \"a –4 circumstance penalty to Survival checks to Sense Direction or navigate\"",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "observing-the-skies"
-   },
-   {
     "push": "data.modifiers",
     "row": {
      "type": "skillBonus",
@@ -2979,7 +3156,7 @@
      "modifierType": "item",
      "value": 2,
      "predicate": [
-      "observing-the-skies"
+      "environment:observing-the-skies"
      ]
     }
    },
@@ -3003,14 +3180,6 @@
   "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "speaking-shoanti"
-   },
-   {
     "push": "data.modifiers",
     "row": {
      "type": "skillBonus",
@@ -3018,7 +3187,7 @@
      "modifierType": "item",
      "value": 1,
      "predicate": [
-      "speaking-shoanti"
+      "environment:speaking-shoanti"
      ]
     }
    },
@@ -3034,14 +3203,6 @@
   "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "speaking-shoanti"
-   },
-   {
     "push": "data.modifiers",
     "row": {
      "type": "skillBonus",
@@ -3049,7 +3210,7 @@
      "modifierType": "item",
      "value": 1,
      "predicate": [
-      "speaking-shoanti"
+      "environment:speaking-shoanti"
      ]
     }
    },
@@ -3065,14 +3226,6 @@
   "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "speaking-shoanti"
-   },
-   {
     "push": "data.modifiers",
     "row": {
      "type": "skillBonus",
@@ -3080,7 +3233,7 @@
      "modifierType": "item",
      "value": 1,
      "predicate": [
-      "speaking-shoanti"
+      "environment:speaking-shoanti"
      ]
     }
    },
@@ -3096,14 +3249,6 @@
   "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "speaking-shoanti"
-   },
-   {
     "push": "data.modifiers",
     "row": {
      "type": "skillBonus",
@@ -3111,7 +3256,7 @@
      "modifierType": "item",
      "value": 1,
      "predicate": [
-      "speaking-shoanti"
+      "environment:speaking-shoanti"
      ]
     }
    },
@@ -3127,14 +3272,6 @@
   "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "speaking-shoanti"
-   },
-   {
     "push": "data.modifiers",
     "row": {
      "type": "skillBonus",
@@ -3142,7 +3279,7 @@
      "modifierType": "item",
      "value": 1,
      "predicate": [
-      "speaking-shoanti"
+      "environment:speaking-shoanti"
      ]
     }
    },
@@ -3158,14 +3295,6 @@
   "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "speaking-shoanti"
-   },
-   {
     "push": "data.modifiers",
     "row": {
      "type": "skillBonus",
@@ -3173,7 +3302,7 @@
      "modifierType": "item",
      "value": 1,
      "predicate": [
-      "speaking-shoanti"
+      "environment:speaking-shoanti"
      ]
     }
    },
@@ -3189,14 +3318,6 @@
   "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
   "ops": [
    {
-    "set": "data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.predicateValue",
-    "to": "speaking-shoanti"
-   },
-   {
     "push": "data.modifiers",
     "row": {
      "type": "skillBonus",
@@ -3204,7 +3325,7 @@
      "modifierType": "item",
      "value": 1,
      "predicate": [
-      "speaking-shoanti"
+      "environment:speaking-shoanti"
      ]
     }
    },
@@ -3240,7 +3361,7 @@
      "value": 2,
      "predicate": [
       "action:command-an-animal",
-      "commanding-a-bear"
+      "environment:bear"
      ]
     }
    },
@@ -3252,7 +3373,7 @@
      "modifierType": "item",
      "value": 1,
      "predicate": [
-      "longing-for-the-wilderness",
+      "environment:5-days-without-wilderness",
       {
        "or": [
         "action:gather-information",
@@ -3261,26 +3382,6 @@
       }
      ]
     }
-   },
-   {
-    "push": "data.toggleOptions",
-    "row": {
-     "predicateValue": "commanding-a-bear"
-    }
-   },
-   {
-    "set": "data.toggleOptions[0].name",
-    "to": "The animal is a bear"
-   },
-   {
-    "push": "data.toggleOptions",
-    "row": {
-     "predicateValue": "longing-for-the-wilderness"
-    }
-   },
-   {
-    "set": "data.toggleOptions[1].name",
-    "to": "5 days without wilderness"
    }
   ]
  },
@@ -3471,27 +3572,29 @@
  {
   "id": "5385a39b61bdbb531dddaa24",
   "name": "Violin of the Waves",
-  "why": "\"When you make a Performance check using the violin\" and \"aboard a ship, walking on the ocean, or otherwise immediately adjacent to ocean water\": nothing turned either on; the crew's penalty lasts a day; It has an activation to Use",
+  "why": "\"When you make a Performance check using the violin\" and +3 \"aboard a ship, walking on the ocean, or otherwise immediately adjacent to ocean water\": neither could be turned on; the crew's penalty lasts a day; It has an activation to Use",
   "ops": [
    {
-    "push": "data.toggleOptions",
+    "remove": "data.modifiers[1]"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "environment:playing-the-violin"
+    ]
+   },
+   {
+    "push": "data.modifiers",
     "row": {
-     "predicateValue": "playing"
+     "type": "skillBonus",
+     "field": "performance",
+     "modifierType": "item",
+     "value": 3,
+     "predicate": [
+      "environment:playing-the-violin",
+      "terrain:ocean"
+     ]
     }
-   },
-   {
-    "set": "data.toggleOptions[0].name",
-    "to": "Playing"
-   },
-   {
-    "push": "data.toggleOptions",
-    "row": {
-     "predicateValue": "terrain:ocean"
-    }
-   },
-   {
-    "set": "data.toggleOptions[1].name",
-    "to": "On or by the ocean"
    },
    {
     "push": "data.useEffects",
@@ -3569,6 +3672,152 @@
    {
     "set": "data.spellLevel",
     "to": 7
+   }
+  ]
+ },
+ {
+  "id": "c5a205230ff363f0f832ac32",
+  "name": "Spraysling",
+  "why": "The converter kept merged or doubled traits (Scatter-5)",
+  "ops": [
+   {
+    "remove": "data.traits[3]"
+   },
+   {
+    "remove": "data.traitsList[3]"
+   }
+  ]
+ },
+ {
+  "id": "71966feb532973509bc32d33",
+  "name": "Stupor Poison",
+  "why": "The converter kept merged or doubled traits (Alchemical-Consumable-Incapacitation-Injury-Poison-Sleep)",
+  "ops": [
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "a1fb7f022b5158bd07898045",
+  "name": "Sukgung",
+  "why": "The converter kept merged or doubled traits (Fatal-Aim-D12)",
+  "ops": [
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "fe79cec1a9e9390d2a05e15f",
+  "name": "Swordstealer Shield",
+  "why": "The converter kept merged or doubled traits (Deflecting-Slashing)",
+  "ops": [
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "c556c65d1d2cd1f07e7aa9d4",
+  "name": "Talespinner's Lyre",
+  "why": "The converter merged three traits into one",
+  "ops": [
+   {
+    "set": "data.traits[3]",
+    "to": "Olfactory"
+   },
+   {
+    "set": "data.traitsList[3].name",
+    "to": "Olfactory"
+   }
+  ]
+ },
+ {
+  "id": "e87946c9878f16c7bd36d9ea",
+  "name": "Taw Launcher",
+  "why": "The converter kept merged or doubled traits (Deadly-D10, Modular-B-P-S)",
+  "ops": [
+   {
+    "remove": "data.traits[3]"
+   },
+   {
+    "remove": "data.traitsList[3]"
+   },
+   {
+    "remove": "data.traits[2]"
+   },
+   {
+    "remove": "data.traitsList[2]"
+   }
+  ]
+ },
+ {
+  "id": "a7bd2ec89fdbba692a8e664a",
+  "name": "Three-Section Naginata",
+  "why": "The converter kept merged or doubled traits (Deadly-D8, Versatile-B)",
+  "ops": [
+   {
+    "remove": "data.traits[4]"
+   },
+   {
+    "remove": "data.traitsList[4]"
+   },
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "1869c763c9c6a8032c147e5e",
+  "name": "Urumi",
+  "why": "The converter kept merged or doubled traits (Deadly-D10)",
+  "ops": [
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "690194a1cb268f5626c36abb",
+  "name": "Spellstriker Staff (Major)",
+  "why": "A rank of a staff's list that has any link offers only its linked spells, so the unlinked ones could not be cast",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "blink charge",
+    "kind": "link",
+    "type": "spells",
+    "name": "Blink Charge"
+   }
+  ]
+ },
+ {
+  "id": "d55b1e6632c43656bc92bb1f",
+  "name": "Spy Staff",
+  "why": "A rank of a staff's list that has any link offers only its linked spells, so the unlinked ones could not be cast",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "illusory disguise",
+    "kind": "link",
+    "type": "spells",
+    "name": "Illusory Disguise"
    }
   ]
  },

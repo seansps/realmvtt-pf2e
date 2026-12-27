@@ -1,0 +1,1409 @@
+[
+ {
+  "id": "719840346f91172b44243202",
+  "name": "Repulsion",
+  "why": "Its area was in the range field: 'you can make the area any radius you choose, up to 40 feet'",
+  "ops": [
+   {
+    "set": "data.range",
+    "to": ""
+   },
+   {
+    "set": "data.area",
+    "to": {
+     "type": "emanation",
+     "value": 40
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Resurrect",
+  "from": "44c21ddb367ae694a9c7e731",
+  "why": "'granting them a +1 status bonus to attack rolls, Perception, saving throws, and skill checks for 1 week'",
+  "record": {
+   "description": "<p>Inspired by an agent of your deity, you gain a +1 status bonus to attack rolls, Perception, saving throws, and skill checks for 1 week.</p>",
+   "duration": 7,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "perceptionBonus-status",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "44c21ddb367ae694a9c7e731",
+  "name": "Resurrect",
+  "why": "The critical success's week-long bonus had nothing to apply",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+1 status bonus",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Resurrect"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Ring of Truth",
+  "from": "7572f593473d24c35a172660",
+  "why": "'Creatures in the area also take a -2 status penalty to Deception checks'",
+  "record": {
+   "description": "<p>While in the area, you take a -2 status penalty to Deception checks.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillPenalty-status",
+     "field": "deception",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Savor the Sting",
+  "from": "94dfce07af066675d23c7466",
+  "why": "'As long as the target is taking persistent damage from this spell, you gain a +1 status bonus to attack rolls and skill checks against the target'",
+  "record": {
+   "description": "<p>As long as the target is taking persistent damage from savor the sting, you gain a +1 status bonus to attack rolls and skill checks against it.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "target:condition:persistent-damage"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "target:condition:persistent-damage"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "65a09bb19b59fd6c6cee157e",
+  "name": "See the Unseen",
+  "why": "'Heightened (5th) This spell has a duration of 8 hours'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "31cb1068d109e5002d90b114",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "53efd6f864a4a0f3307d965c",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 5,
+          "duration": "8 hours"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fdebba92f10fe416f6ca833a",
+  "name": "Silence",
+  "why": "'Heightened (4th) The spell creates an aura in a 10-foot emanation around the touched creature'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "1c13682415f4b6235ccf01ab",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "a47b9911b636c63a4430cbb4",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 4,
+          "area": {
+           "type": "emanation",
+           "value": 10
+          }
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Sleep",
+  "from": "4f0e26a906ad7bfce109db9c",
+  "why": "Success: 'The creature takes a -1 status penalty to Perception checks for 1 round'",
+  "record": {
+   "description": "<p>You take a -1 status penalty to Perception checks for 1 round.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "perceptionPenalty-status",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "4f0e26a906ad7bfce109db9c",
+  "name": "Sleep",
+  "why": "The success's penalty had nothing to apply",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "-1 status penalty",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Sleep"
+   }
+  ]
+ },
+ {
+  "id": "4d471efe42909f48d1067e16",
+  "name": "Slither",
+  "why": "'Heightened (+2) The persistent poison damage increases by 1d6': the text's button stayed at 1d6, and the piercing damage gained a '+ 0'",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.damage[0].data.formula",
+    "to": ""
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('1d6 poison', 'persistent', '1d6 poison Persistent Damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.level -3)/2))d6 poison', 'persistent', 'Scaling Persistent Poison Damage')",
+    "reason": "only the button's code changes, so it scales with the rank; the words stay"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Song of Marching",
+  "from": "ef6d7d13fcad5c1becd4b3ac",
+  "why": "'You and your affected allies also receive a +1 status bonus to that initiative roll'",
+  "record": {
+   "description": "<p>You can Hustle for the spell's duration, in addition to your other exploration activities. If you enter an encounter during the song, you gain a +1 status bonus to that initiative roll.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "initiativeBonus-status",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "ef6d7d13fcad5c1becd4b3ac",
+  "name": "Song of Marching",
+  "why": "6th: 'You can Sustain the Spell for up to 2 hours'; 9th: 'up to 4 hours'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "2741120f5116dc8c0321b416",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "0f39b60c6e03b3a0eb1f9465",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 6,
+          "duration": "Sustained up to 2 hours"
+         }
+        },
+        {
+         "_id": "d5c00f774a810bbbfb159f63",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 9,
+          "duration": "Sustained up to 4 hours"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "41cb3a56925d72e6e3ebde7f",
+  "name": "Speak with Plants",
+  "why": "'Heightened (4th) The duration is 8 hours'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "b3178beb291dcc46ea9d9eba",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "0a01f4f7e196427c65dd60fa",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 4,
+          "duration": "8 hours"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "18d448d2cc7ab053855070ab",
+  "name": "Speak with Stones",
+  "why": "'Heightened (6th) The duration is 8 hours'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "a9f0c7fab38812140a6619d6",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "4d6499d25e93d7ca93ae2e94",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 6,
+          "duration": "8 hours"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5352b2aaec7428bbf90b4cd0",
+  "name": "Spiritual Guardian",
+  "why": "'The guardian makes a melee spell attack against an adjacent creature': there was no attack button",
+  "ops": [
+   {
+    "set": "data.defense",
+    "to": {
+     "passive": {
+      "statistic": "ac"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Storm Lord (Rain)",
+  "from": "d782d098bf6e556bca6de531",
+  "why": "'Creatures in the area take a -2 circumstance penalty to Acrobatics and Perception checks'",
+  "record": {
+   "description": "<p>While in the area, you take a -2 circumstance penalty to Acrobatics and Perception checks.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "skillPenalty-circumstance",
+     "field": "acrobatics",
+     "value": 2
+    },
+    {
+     "type": "perceptionPenalty-circumstance",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Storm Lord (Wind)",
+  "from": "d782d098bf6e556bca6de531",
+  "why": "'Ranged attacks take a -4 circumstance penalty'",
+  "record": {
+   "description": "<p>While in the area, your ranged attacks take a -4 circumstance penalty, and the area is difficult terrain for flying creatures.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "attackPenalty-circumstance",
+     "field": "ranged",
+     "value": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "d782d098bf6e556bca6de531",
+  "name": "Storm Lord",
+  "why": "Rain's and Wind's penalties had nothing to apply",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Rain",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Storm Lord (Rain)"
+   },
+   {
+    "button": "data.description",
+    "find": "Wind",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Storm Lord (Wind)"
+   }
+  ]
+ },
+ {
+  "id": "8403a8538fa8657c8759bd48",
+  "name": "Symphony of the Unfettered Heart",
+  "why": "'Attempt a Performance check to counteract' had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Performance check",
+    "kind": "skill",
+    "skill": "performance"
+   }
+  ]
+ },
+ {
+  "id": "1acf8604535984e27ecd1b1d",
+  "name": "Tailwind",
+  "why": "'Heightened (2nd) The duration increases to 8 hours'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "09083d84fdd79093484697a4",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "cd3fef0fddb28d80a74787dd",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 2,
+          "duration": "8 hours"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e54e2a5835e1a6ef43c01abf",
+  "name": "Take its Course",
+  "why": "'You can set the DC of that flat check to 5 or 20' had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "5",
+    "kind": "flat",
+    "dc": 5
+   },
+   {
+    "button": "data.description",
+    "find": "20",
+    "kind": "flat",
+    "dc": 20
+   }
+  ]
+ },
+ {
+  "id": "e7dfdcaf6cd5f4ce02f32ab2",
+  "name": "Tangle Vine",
+  "why": "2nd: 'The effects last for 2 rounds'; 4th: 'for 1 minute'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "05f22717141c9570319ab60b",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "5a6964f0ef44d292ba0e82a0",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 2,
+          "duration": "2 rounds"
+         }
+        },
+        {
+         "_id": "de9aebaeb4375e1bf0844f5b",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 4,
+          "duration": "1 minute"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9d448fad78a7c3e699823c1b",
+  "name": "Tangling Creepers",
+  "why": "'Make a melee spell attack roll against the target': there was no attack button",
+  "ops": [
+   {
+    "set": "data.defense",
+    "to": {
+     "passive": {
+      "statistic": "ac"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "9a598961cc8973ed86f1fcb7",
+  "name": "Telekinetic Maneuver",
+  "why": "'You can attempt to Disarm, Shove, Reposition, or Trip the target using a spell attack roll': there was no attack button (Disarm and Trip are against the Reflex DC, Shove and Reposition the Fortitude DC)",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "4295d10e3249230ca65eb23c",
+      "name": "Telekinetic Maneuver (Disarm)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/skills/melee/strike-weapon-polearm-ice-blue.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core"
+       },
+       "description": "<p>With a rush of telekinetic power, you move a foe or something they carry. You can attempt to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7e52658517f5ae00dd701536&quot;,&quot;name&quot;:&quot;Disarm&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Disarm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Disarm&quot;,&quot;type&quot;:&quot;actions&quot;}\">Disarm</record-link>, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;e369f8e0244dfbb1b6c2cbfc&quot;,&quot;name&quot;:&quot;Shove&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Shove&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Shove&quot;,&quot;type&quot;:&quot;actions&quot;}\">Shove</record-link>, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fb7993176bfc88f72b8b18c0&quot;,&quot;name&quot;:&quot;Reposition&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Reposition&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Reposition&quot;,&quot;type&quot;:&quot;actions&quot;}\">Reposition</record-link>, or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f7051d7775e62bc7d2f69353&quot;,&quot;name&quot;:&quot;Trip&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Trip&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Trip&quot;,&quot;type&quot;:&quot;actions&quot;}\">Trip</record-link> the target using a spell attack roll instead of an Athletics check.</p>",
+       "source": "Pathfinder Player Core",
+       "level": 2,
+       "range": "60 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Attack",
+        "Concentrate",
+        "Force",
+        "Manipulate"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 2",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "b784cd2cbcc5438dc94a800d",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "bb6c32f8f9309b190e1c92b1",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "17b9709e6256ea3a4ef2870b",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "64e11f4b6f3033081e4ec9f5",
+         "name": "Force",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "5d15e804c9c2a7c1c834a347",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "reflex-dc"
+        }
+       },
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "0b3eec694c166dcd2915aa29",
+      "name": "Telekinetic Maneuver (Shove)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/skills/melee/strike-weapon-polearm-ice-blue.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core"
+       },
+       "description": "<p>With a rush of telekinetic power, you move a foe or something they carry. You can attempt to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7e52658517f5ae00dd701536&quot;,&quot;name&quot;:&quot;Disarm&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Disarm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Disarm&quot;,&quot;type&quot;:&quot;actions&quot;}\">Disarm</record-link>, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;e369f8e0244dfbb1b6c2cbfc&quot;,&quot;name&quot;:&quot;Shove&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Shove&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Shove&quot;,&quot;type&quot;:&quot;actions&quot;}\">Shove</record-link>, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fb7993176bfc88f72b8b18c0&quot;,&quot;name&quot;:&quot;Reposition&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Reposition&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Reposition&quot;,&quot;type&quot;:&quot;actions&quot;}\">Reposition</record-link>, or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f7051d7775e62bc7d2f69353&quot;,&quot;name&quot;:&quot;Trip&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Trip&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Trip&quot;,&quot;type&quot;:&quot;actions&quot;}\">Trip</record-link> the target using a spell attack roll instead of an Athletics check.</p>",
+       "source": "Pathfinder Player Core",
+       "level": 2,
+       "range": "60 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Attack",
+        "Concentrate",
+        "Force",
+        "Manipulate"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 2",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "09412fc262745391dc3cd68a",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "5c937a32959372d19476d9e0",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "d1e8f5afc266206ff8ff50f5",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "2e31ecdf4cc889af64ba251c",
+         "name": "Force",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "fc7d07d89eb7d584dd23ca11",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "fortitude-dc"
+        }
+       },
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "5b92d27302795eb32ee7d004",
+      "name": "Telekinetic Maneuver (Reposition)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/skills/melee/strike-weapon-polearm-ice-blue.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core"
+       },
+       "description": "<p>With a rush of telekinetic power, you move a foe or something they carry. You can attempt to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7e52658517f5ae00dd701536&quot;,&quot;name&quot;:&quot;Disarm&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Disarm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Disarm&quot;,&quot;type&quot;:&quot;actions&quot;}\">Disarm</record-link>, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;e369f8e0244dfbb1b6c2cbfc&quot;,&quot;name&quot;:&quot;Shove&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Shove&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Shove&quot;,&quot;type&quot;:&quot;actions&quot;}\">Shove</record-link>, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fb7993176bfc88f72b8b18c0&quot;,&quot;name&quot;:&quot;Reposition&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Reposition&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Reposition&quot;,&quot;type&quot;:&quot;actions&quot;}\">Reposition</record-link>, or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f7051d7775e62bc7d2f69353&quot;,&quot;name&quot;:&quot;Trip&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Trip&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Trip&quot;,&quot;type&quot;:&quot;actions&quot;}\">Trip</record-link> the target using a spell attack roll instead of an Athletics check.</p>",
+       "source": "Pathfinder Player Core",
+       "level": 2,
+       "range": "60 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Attack",
+        "Concentrate",
+        "Force",
+        "Manipulate"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 2",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "fe6479e67dbaf802869ce9d2",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "682e859ca7cc539439c766ad",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e2d6a65c0b4a6c528672ede9",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "31297f1585a47b1cb0c05500",
+         "name": "Force",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "35f4ca58d8b24e5d32ae390a",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "fortitude-dc"
+        }
+       },
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "db17b3c7d29f67c469bb868c",
+      "name": "Telekinetic Maneuver (Trip)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/skills/melee/strike-weapon-polearm-ice-blue.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core"
+       },
+       "description": "<p>With a rush of telekinetic power, you move a foe or something they carry. You can attempt to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7e52658517f5ae00dd701536&quot;,&quot;name&quot;:&quot;Disarm&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Disarm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Disarm&quot;,&quot;type&quot;:&quot;actions&quot;}\">Disarm</record-link>, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;e369f8e0244dfbb1b6c2cbfc&quot;,&quot;name&quot;:&quot;Shove&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Shove&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Shove&quot;,&quot;type&quot;:&quot;actions&quot;}\">Shove</record-link>, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fb7993176bfc88f72b8b18c0&quot;,&quot;name&quot;:&quot;Reposition&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Reposition&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Reposition&quot;,&quot;type&quot;:&quot;actions&quot;}\">Reposition</record-link>, or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f7051d7775e62bc7d2f69353&quot;,&quot;name&quot;:&quot;Trip&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Trip&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Trip&quot;,&quot;type&quot;:&quot;actions&quot;}\">Trip</record-link> the target using a spell attack roll instead of an Athletics check.</p>",
+       "source": "Pathfinder Player Core",
+       "level": 2,
+       "range": "60 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Attack",
+        "Concentrate",
+        "Force",
+        "Manipulate"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 2",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "ab10c8fbf6d730aa7aebc987",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e52b866495aa1a847696e71b",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "0887eb6f6cfa98e4a59394b3",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "bd117207fa222a13c8321b6d",
+         "name": "Force",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "914e20167a7295eeecb39fa7",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "reflex-dc"
+        }
+       },
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eb1ce03a85b1bdfade8f31fb",
+  "name": "Teleport",
+  "why": "7th: 'any location within 1,000 miles'; 8th: 'on the same planet'; 9th: 'within the same solar system'; 10th: 'within the same galaxy'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "860ebc751f872158a166ccc1",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "bcf4fc657600df52ceae1a00",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 7,
+          "range": "1,000 miles"
+         }
+        },
+        {
+         "_id": "84d5c2d07f38f31b65ca8b78",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 8,
+          "range": "Anywhere on the same planet"
+         }
+        },
+        {
+         "_id": "5dfe206e1ce5266e4473e227",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 9,
+          "range": "Anywhere in the same solar system"
+         }
+        },
+        {
+         "_id": "6bd60a4a7e8a5f6dca7785a6",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 10,
+          "range": "Anywhere in the same galaxy"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "254223f2a2ce057c52140fc0",
+  "name": "Tidal Surge",
+  "why": "'You move the target': its save is against forced movement",
+  "ops": [
+   {
+    "set": "data.defense.save.forcedMovement",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "bc30a89e849eb72f3f608e53",
+  "name": "Touch of Obedience",
+  "why": "'becoming prone' had no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "prone",
+    "kind": "link",
+    "type": "effects",
+    "name": "Prone"
+   }
+  ]
+ },
+ {
+  "id": "e7284d62da51ccf1c6bb049b",
+  "name": "Truespeech",
+  "why": "'Heightened (7th) The duration is 8 hours'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "de563b4d46d3ffc4dcf1998c",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "991290bdb074c3bcb04edcb9",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 7,
+          "duration": "8 hours"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ba69cba9200b93cae3f59d23",
+  "name": "Untamed Shift",
+  "why": "'You must cast untamed shift using 2 actions for this benefit': the time wasn't one the sheet and card know, so the spell showed as 1 action",
+  "ops": [
+   {
+    "set": "data.time",
+    "to": "1 to 2"
+   },
+   {
+    "set": "data.actions",
+    "to": "oneToTwoActions"
+   }
+  ]
+ },
+ {
+  "id": "59ede606ca3792c15205373b",
+  "name": "Vanishing Tracks",
+  "why": "2nd and 4th: 'The duration increases to 8 hours'; 4th: 'a 20-foot-emanation, affecting up to 10 creatures', not a burst",
+  "ops": [
+   {
+    "push": "data.heightening[0].data.levels",
+    "row": {
+     "_id": "ed09e199372a8ffc1262e36a",
+     "name": "Rank",
+     "unidentifiedName": "Rank",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "rank": 2,
+      "duration": "8 hours"
+     }
+    }
+   },
+   {
+    "set": "data.heightening[0].data.levels[0].data.duration",
+    "to": "8 hours"
+   },
+   {
+    "set": "data.heightening[0].data.levels[0].data.area",
+    "to": {
+     "type": "emanation",
+     "value": 20
+    }
+   },
+   {
+    "set": "data.heightening[0].data.levels[0].data.target",
+    "to": "10 creatures"
+   }
+  ]
+ },
+ {
+  "id": "6d189d48e07c9122c2b954e2",
+  "name": "Ventriloquism",
+  "why": "'Heightened (2nd) The spell's duration increases to 1 hour'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "2c42ed7c4af14265a907a034",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "3e983658d9c1cb470a2b58de",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 2,
+          "duration": "1 hour"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6369e3a3217e0b19078a0b85",
+  "name": "Waking Nightmare",
+  "why": "'takes 1 additional mental damage each time it's hit by a Strike ... Heightened (+1) The mental damage increases by 1' had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1 additional mental damage",
+    "kind": "damage",
+    "formula": "1 mental"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('1 mental', 'standard', '1 additional mental damage')",
+    "to": "replaceWithDamageMacro('@item.rank mental', 'standard', 'Mental Damage')",
+    "reason": "the button's code, so it scales with the rank; the words stay"
+   }
+  ]
+ },
+ {
+  "id": "d5c38e914230087721644abe",
+  "name": "Water Breathing",
+  "why": "3rd: 'The duration increases to 8 hours'; 4th: 'until your next daily preparations'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "5218d4f36622098ca6de7568",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "11026bab07fde3630ad7797b",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 3,
+          "duration": "8 hours"
+         }
+        },
+        {
+         "_id": "449ee625a6558e13da3f961b",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 4,
+          "duration": "Until your next daily preparations"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "68f74b6cb4caa01bfada541f",
+  "name": "Water Walk",
+  "why": "4th: 'the duration increases to 1 hour'",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[0].data.duration",
+    "to": "1 hour"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Wilding Word",
+  "from": "fd66d7c46528b1e7a2f9972c",
+  "why": "'When the target attempts an attack roll or skill check that would harm you, it takes a -2 status penalty to its roll'",
+  "record": {
+   "description": "<p>When you attempt an attack roll or skill check that would harm the caster, you take a -2 status penalty to the roll.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:wilding-word"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:wilding-word"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "4a4deb4d2b462bf288a01df4",
+  "name": "Wrathful Storm",
+  "why": "Hail's 'basic Fortitude save' and Lightning's 'basic Reflex save' had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "9c16817e7b2153a001f5ac28",
+  "name": "Zealous Conviction",
+  "why": "'it can attempt a Will save at the end of its turn each round' had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 2
+   }
+  ]
+ }
+]

@@ -53,6 +53,11 @@ text says when nothing about it lasts or shows on a token.
   {"max":1,"value":1}` counts them.
 - An action, feat or feature posts an Apply button for each of `data.effects`.
   `frequency: {"max":1,"per":"PT10M"|"PT1H"|"day"|"round"}` counts uses.
+- An item in use (equipped, and invested if it must be) lists its toggle and
+  asks its `choices` like a feat does (new; older notes say it can't).
+- `check:outcome:...` can't gate an effect's rule yet, and `self:negative-healing`
+  works for a creature's own rules. Persistent damage in a modifier or rule is
+  written `1d6 bleed-persistent`; `1d6 bleed` is ordinary damage.
 - `toggleable: true` with `predicateValue: "slug"` is a switch on the sheet;
   `slug` is in the roll's options while it is on.
 - A creature's abilities are `data.actions[Name].data`, with their own
@@ -62,7 +67,14 @@ text says when nothing about it lasts or shows on a token.
 - Spells roll from `data.damage`, `data.defense` and `data.heightening`; what a
   spell leaves on a creature is an effect named "Spell Effect: <Spell>", linked
   alone in the last paragraph of its text. If one exists and isn't linked, say
-  so in your report (a script links them); if none exists and it lasts, add it.
+  so in your report (a script links them); if none exists and a rule could act
+  on it, add it. Also check: heightened durations (in `data.heightening`), the
+  Basic box (`data.defense.save.basic`) where the text gives none/half/full/
+  double damage, and variable-action spells (`data.overlays`).
+- Scripts take care of these in every book; don't write fixes for them: a bomb's
+  printed item bonus to attack, doubled traits ("Volley-20", "Volley 20"),
+  `basic` missing on a button labeled basic, `bleed` without `-persistent`, and
+  staff spell names that aren't links.
 - Values can use `@actor.level`, `@item.level`, `ternary(gte(@actor.level,5),2,1)`,
   `{floor(@actor.level/2)}`. A value that isn't a number needs quotes.
 

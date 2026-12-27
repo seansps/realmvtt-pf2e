@@ -1,0 +1,1113 @@
+[
+ {
+  "new": "effects",
+  "name": "Spell Effect: Artistic Flourish",
+  "from": "45b21fd8dc0998f0e58322b0",
+  "why": "'the item grants a +1 item bonus to attack rolls if it's a weapon' for 10 minutes; +2 at 7th as a master, +3 at 10th as legendary",
+  "record": {
+   "description": "<p>The item grants an item bonus to attack rolls if it's a weapon, or to skill checks if it's a skill tool: +1 if the caster is an expert in Crafting, +2 for a master (7th rank), or +3 if legendary (10th rank).</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.artisticFlourish",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.artisticFlourishBonus",
+     "value": {
+      "prompt": "Select the caster's Crafting rank.",
+      "choices": [
+       {
+        "label": "Expert (+1)",
+        "value": 1
+       },
+       {
+        "label": "Master, 7th rank (+2)",
+        "value": 2
+       },
+       {
+        "label": "Legendary, 10th rank (+3)",
+        "value": 3
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "attackBonus-item",
+     "field": "all",
+     "value": "@record.data.effects.artisticFlourishBonus",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.artisticFlourish"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "031da123da02db01b265f463",
+  "name": "Captivating Adoration",
+  "why": "'Heightened (+1) Increase the size of the emanation by 15 feet'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "b48459d392779fb92b2d47cd",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "interval",
+       "interval": 1,
+       "damage": [],
+       "area": 15
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": false
+       },
+       "levelsBox": {
+        "hidden": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dda820adb5064f9ec437d3b2",
+  "name": "Binding Circle",
+  "why": "'can attempt a Will save to stay on its home plane'",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "9256c193a8ca4f19c9888812",
+  "name": "Call Spirit",
+  "why": "'can attempt a Will save to avoid it'",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "46f712ecb1de0af339dd793e",
+  "name": "Charm",
+  "why": "'Heightened (4th) The duration lasts until the next time you make your daily preparations'",
+  "ops": [
+   {
+    "push": "data.heightening[0].data.levels",
+    "row": {
+     "_id": "98c2da5024107435ac1020b2",
+     "name": "Rank",
+     "unidentifiedName": "Rank",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "rank": 4,
+      "duration": "Until your next daily preparations"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "4df5b8234b98fb5131ded219",
+  "name": "Cleanse Cuisine",
+  "why": "'Heightened (+2) Add another cubic foot to the area'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "0f2397448d00f0e581f73bef",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "a0900222b1870e81682ab232",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 3,
+          "target": "2 cubic feet"
+         }
+        },
+        {
+         "_id": "15a01286cbaaa705048eeed1",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 5,
+          "target": "3 cubic feet"
+         }
+        },
+        {
+         "_id": "fdb6600a100aa24219a1711e",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 7,
+          "target": "4 cubic feet"
+         }
+        },
+        {
+         "_id": "75b6da05578161067e6bca1d",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 9,
+          "target": "5 cubic feet"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Consecrate (Worshipper)",
+  "from": "6702794d3d94d08d78aeacbc",
+  "why": "'worshippers of your deity gain a +1 status bonus to attack rolls, skill checks, saving throws, and Perception checks'",
+  "record": {
+   "description": "<p>While within the consecrated area, you gain a +1 status bonus to attack rolls, skill checks, saving throws, and Perception checks.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "perceptionBonus-status",
+     "field": "",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Consecrate (Anathema)",
+  "from": "6702794d3d94d08d78aeacbc",
+  "why": "'creatures anathema to your deity ... take a -1 status penalty to those rolls'",
+  "record": {
+   "description": "<p>While within the consecrated area, you take a -1 status penalty to attack rolls, skill checks, saving throws, and Perception checks.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "perceptionPenalty-status",
+     "field": "",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "6702794d3d94d08d78aeacbc",
+  "name": "Consecrate",
+  "why": "The site has a bonus for worshippers and a penalty for creatures anathema to the deity, with nothing to apply",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+1 status bonus",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Consecrate (Worshipper)"
+   },
+   {
+    "button": "data.description",
+    "find": "-1 status penalty",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Consecrate (Anathema)"
+   }
+  ]
+ },
+ {
+  "id": "abe076c7119c1b316f478be7",
+  "name": "Darkvision",
+  "why": "'Heightened (5th) ... The duration is until the next time you make your daily preparations'",
+  "ops": [
+   {
+    "push": "data.heightening[0].data.levels",
+    "row": {
+     "_id": "c1609821fc9af1b3e68960d7",
+     "name": "Rank",
+     "unidentifiedName": "Rank",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "rank": 5,
+      "duration": "Until your next daily preparations"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Delusional Pride",
+  "from": "f3293f4c512017d2b4952112",
+  "why": "'If the target fails at an attack roll or skill check, it takes a -1 status penalty to attack rolls and skill checks until the end of its turn ... If the creature fails a second time while taking this penalty, the penalty increases to -2'",
+  "record": {
+   "description": "<p>After failing an attack roll or skill check, you take a -1 status penalty to attack rolls and skill checks until the end of your turn (or the end of your next turn, if you attempted the roll outside your turn). If you fail a second time while taking this penalty, it increases to -2.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.delusionalPride",
+     "value": {
+      "prompt": "Select the penalty.",
+      "choices": [
+       {
+        "label": "First failure (-1)",
+        "value": 1
+       },
+       {
+        "label": "Second failure (-2)",
+        "value": 2
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": "@record.data.effects.delusionalPride"
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "all",
+     "value": "@record.data.effects.delusionalPride"
+    }
+   ]
+  }
+ },
+ {
+  "id": "8f118f777ea383bab51d6f18",
+  "name": "Detect Scrying",
+  "why": "'Heightened (6th) The duration is until the next time you make your daily preparations'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "4b2e0c85c4ce6357ed40c06d",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "d412dcb132100a96ad0c2494",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 6,
+          "duration": "Until your next daily preparations"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9e86d72f28bd4245e17875da",
+  "name": "Disguise Magic",
+  "why": "The heightening row was empty: 'Heightened (2nd) You can Cast this Spell on a creature'",
+  "ops": [
+   {
+    "push": "data.heightening[0].data.levels",
+    "row": {
+     "_id": "0be0aa6fccb1ffaeb36bbc8a",
+     "name": "Rank",
+     "unidentifiedName": "Rank",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "rank": 2,
+      "target": "1 item, spell effect, or creature"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "4601eee73b5ffa0ac9000ce7",
+  "name": "Divine Decree",
+  "why": "'A creature of 10th level or lower must also succeed at a Will save': the second save had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "1418a8c137317de2937e20db",
+  "name": "Dominate",
+  "why": "'Heightened (10th) The duration is unlimited'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "bd778705928b4327d5b12d4a",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "e3e223a2af359ed3f039b9d6",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 10,
+          "duration": "Unlimited"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "763248397318810019e8bfae",
+  "name": "Duplicate Foe",
+  "why": "'Heightened (+1) The level of creature you can target increases by 2'; 'each turn after it takes its actions, it loses 4d6 Hit Points' had no button",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "b50ef42ff3e8d8dc63384f34",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "a5fde09d0ff9860de3a36910",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 8,
+          "target": "1 enemy of level 17 or lower"
+         }
+        },
+        {
+         "_id": "2c4017b5b6d20a1e6e5a9153",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 9,
+          "target": "1 enemy of level 19 or lower"
+         }
+        },
+        {
+         "_id": "96a0c5b0690fc69061dd0fd3",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 10,
+          "target": "1 enemy of level 21 or lower"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "button": "data.description",
+    "find": "4d6",
+    "kind": "roll",
+    "formula": "4d6"
+   }
+  ]
+ },
+ {
+  "id": "69bf61d3c07fda67c8e59f39",
+  "name": "Falling Stars",
+  "why": "'Area 4 40-foot bursts' was only in the text, so it didn't count as area damage",
+  "ops": [
+   {
+    "set": "data.area",
+    "to": {
+     "type": "burst",
+     "value": 40
+    }
+   },
+   {
+    "set": "data.overlays[0].data.area",
+    "to": {
+     "type": "burst",
+     "value": 40
+    }
+   },
+   {
+    "set": "data.overlays[1].data.area",
+    "to": {
+     "type": "burst",
+     "value": 40
+    }
+   },
+   {
+    "set": "data.overlays[2].data.area",
+    "to": {
+     "type": "burst",
+     "value": 40
+    }
+   },
+   {
+    "set": "data.overlays[3].data.area",
+    "to": {
+     "type": "burst",
+     "value": 40
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Feet to Fins",
+  "from": "8038b528a0db5838f7d77c33",
+  "why": "'The target gains a swim Speed equal to its normal land Speed'",
+  "record": {
+   "description": "<p>You gain a swim Speed equal to your normal land Speed, but your land Speed becomes 5 feet.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "swim",
+     "value": "land"
+    }
+   ]
+  }
+ },
+ {
+  "id": "8038b528a0db5838f7d77c33",
+  "name": "Feet to Fins",
+  "why": "'Heightened (6th) The spell lasts until your next daily preparations'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "810ad0bbe684f0ad0855df5c",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "bed7063174bd17b474e4c54a",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 6,
+          "duration": "Until your next daily preparations"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b7cfde91787e32cbe9c7e223",
+  "name": "Fly",
+  "why": "'Heightened (7th) The duration increases to 1 hour'",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "3a55c8cc589e81afbea018cf",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "16679a132387ad30527246dd",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 7,
+          "duration": "1 hour"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7146e3e281f636a08b5a453f",
+  "name": "Force Barrage",
+  "why": "'For each additional action you use ... increase the number of shards you shoot by one' and 'Heightened (+2) You fire one additional shard with each action you spend' were not automated; the spell's own button stays one shard, for shards split between targets",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "e79930aefa12b061d1a668fb",
+      "name": "Force Barrage (1 Action)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/magic-missile.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core"
+       },
+       "description": "<p>You fire a shard of solidified magic toward a creature that you can see. It automatically hits and deals 1d4+1 force damage. For each additional action you use when Casting the Spell, increase the number of shards you shoot by one, to a maximum of three shards for 3 actions. You choose the target for each shard individually. If you shoot more than one shard at the same target, combine the damage before applying bonuses or penalties to damage, resistances, weaknesses, and so forth.</p>\n<hr />\n<p><strong>Heightened (+2)</strong> You fire one additional shard with each action you spend.</p>",
+       "source": "Pathfinder Player Core",
+       "level": 1,
+       "range": "120 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Concentrate",
+        "Force",
+        "Manipulate"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 1",
+       "actions": "oneAction",
+       "time": "1",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "dab3bfc1c945517389b9164a",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9574d26a90f33c2263a0d3f7",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "84dfcd33108da2c5336f0380",
+         "name": "Force",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "6275aee2329c431382b36c32",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d4+1",
+          "type": "force",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         },
+         "_id": "2a43b78ee224489e64371dc3"
+        }
+       ],
+       "heightening": [
+        {
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 2,
+          "damage": [
+           {
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d4+1"
+            },
+            "_id": "70661e7192ad72790d4e35aa"
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         },
+         "_id": "1aa761ebe6b80f93d94fed7b"
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "96fb2b2c7b0fc337ccb483fb",
+      "name": "Force Barrage (2 Actions)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/magic-missile.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core"
+       },
+       "description": "<p>You fire a shard of solidified magic toward a creature that you can see. It automatically hits and deals 1d4+1 force damage. For each additional action you use when Casting the Spell, increase the number of shards you shoot by one, to a maximum of three shards for 3 actions. You choose the target for each shard individually. If you shoot more than one shard at the same target, combine the damage before applying bonuses or penalties to damage, resistances, weaknesses, and so forth.</p>\n<hr />\n<p><strong>Heightened (+2)</strong> You fire one additional shard with each action you spend.</p>",
+       "source": "Pathfinder Player Core",
+       "level": 1,
+       "range": "120 feet",
+       "target": "1 or 2 creatures",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Concentrate",
+        "Force",
+        "Manipulate"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 1",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "297e3ab2eea8189ec4e8021a",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "c07ae4dae2b55b66ab73b975",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9c5d4a3adeff3b20216fb6b7",
+         "name": "Force",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9bd0dcfb79c6be397872e588",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "2d4+2",
+          "type": "force",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         },
+         "_id": "adf46ec2b15eacd5b2963276"
+        }
+       ],
+       "heightening": [
+        {
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 2,
+          "damage": [
+           {
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d4+2"
+            },
+            "_id": "ec1da7ac6c7d29a430421dff"
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         },
+         "_id": "ce47dd9d9e6d43bbf150f8f4"
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "5cd2062072f9dd12b589cf5a",
+      "name": "Force Barrage (3 Actions)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/magic-missile.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core"
+       },
+       "description": "<p>You fire a shard of solidified magic toward a creature that you can see. It automatically hits and deals 1d4+1 force damage. For each additional action you use when Casting the Spell, increase the number of shards you shoot by one, to a maximum of three shards for 3 actions. You choose the target for each shard individually. If you shoot more than one shard at the same target, combine the damage before applying bonuses or penalties to damage, resistances, weaknesses, and so forth.</p>\n<hr />\n<p><strong>Heightened (+2)</strong> You fire one additional shard with each action you spend.</p>",
+       "source": "Pathfinder Player Core",
+       "level": 1,
+       "range": "120 feet",
+       "target": "1 to 3 creatures",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Concentrate",
+        "Force",
+        "Manipulate"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 1",
+       "actions": "threeActions",
+       "time": "3",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "3c81f3283e4c467d04b5feed",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e2c00adb5280e5c04e89d52e",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "cd421e95de4f5fb45c5cf63b",
+         "name": "Force",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e1609d03bf0ca6a953c765f1",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "3d4+3",
+          "type": "force",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         },
+         "_id": "e0debe01a3e964285f299616"
+        }
+       ],
+       "heightening": [
+        {
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 2,
+          "damage": [
+           {
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "3d4+3"
+            },
+            "_id": "f21cebd2005783a0e98547eb"
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         },
+         "_id": "e65871a88bc9002f3e52dada"
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

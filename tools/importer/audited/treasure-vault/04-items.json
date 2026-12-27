@@ -1174,6 +1174,20 @@
   ]
  },
  {
+  "id": "06db39c7f85639924732faca",
+  "name": "Amnemonic Charm",
+  "why": "DC 26 rewrite memory, a Will save, had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 26",
+    "kind": "save",
+    "save": "will",
+    "dc": 26
+   }
+  ]
+ },
+ {
   "id": "0ce68063e70eb65c7b6ee657",
   "name": "Ancestral Geometry",
   "why": "The effect \"Ancestral Geometry\" exists but Use didn't offer it: it was only named inside the text or not at all",
@@ -3249,8 +3263,22 @@
  {
   "id": "18ed0be00677f763f3db50c5",
   "name": "Cayden's Tankard",
-  "why": "'cast indestructibility' had no link; 'you are immune to fear effects'",
+  "why": "Two of the conditions it ends had no link; 'cast indestructibility' had no link; 'you are immune to fear effects'",
   "ops": [
+   {
+    "button": "data.description",
+    "find": "controlled",
+    "kind": "link",
+    "type": "effects",
+    "name": "Controlled"
+   },
+   {
+    "button": "data.description",
+    "find": "slowed",
+    "kind": "link",
+    "type": "effects",
+    "name": "Slowed"
+   },
    {
     "button": "data.description",
     "find": "indestructibility",

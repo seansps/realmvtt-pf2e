@@ -1,0 +1,354 @@
+[
+  {
+    "id": "1ecca6c1d6c7036a4cf8d4e7",
+    "name": "Caltrops",
+    "why": "\"take 1d4 piercing damage and 1 persistent bleed damage\": no button, and nothing applied its effect",
+    "ops": [
+      {
+        "set": "data.hasUseBtn",
+        "to": true
+      },
+      {
+        "button": "data.description",
+        "find": "1 persistent bleed damage",
+        "kind": "damage",
+        "formula": "1 bleed",
+        "damageKind": "persistent"
+      }
+    ]
+  },
+  {
+    "id": "c96f3c65fe0d1f2e6343be73",
+    "name": "Dueling Cape",
+    "why": "\"you can spend an action to hold it in a protective position\": no way to use it",
+    "ops": [
+      {
+        "set": "data.hasUseBtn",
+        "to": true
+      }
+    ]
+  },
+  {
+    "id": "d9c6242e1e0c53d110ab3e44",
+    "name": "Fishing Tackle (Professional)",
+    "why": "\"grants a +1 item bonus to checks to fish\"",
+    "ops": [
+      {
+        "push": "data.modifiers",
+        "row": {
+          "name": "Fishing Tackle (Professional) Modifier",
+          "type": "skillBonus",
+          "field": "survival",
+          "fieldSkill": "survival",
+          "modifierType": "item",
+          "value": 1,
+          "predicate": [
+            "fishing"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "f36e04f5ed25adf71e985392",
+    "name": "Manacles (Average)",
+    "why": "\"takes a -15-foot circumstance penalty to its Speeds\" while bound: the Manacles effect wasn't offered",
+    "ops": [
+      {
+        "set": "data.hasUseBtn",
+        "to": true
+      },
+      {
+        "push": "data.useEffects",
+        "row": {
+          "name": "Manacles"
+        }
+      },
+      {
+        "button": "data.description",
+        "find": "immobilized",
+        "kind": "link",
+        "type": "effects",
+        "name": "Immobilized"
+      }
+    ]
+  },
+  {
+    "id": "309a37725387ec5d9d911e2e",
+    "name": "Manacles (Good)",
+    "why": "\"takes a -15-foot circumstance penalty to its Speeds\" while bound: the Manacles effect wasn't offered",
+    "ops": [
+      {
+        "set": "data.hasUseBtn",
+        "to": true
+      },
+      {
+        "push": "data.useEffects",
+        "row": {
+          "name": "Manacles"
+        }
+      },
+      {
+        "button": "data.description",
+        "find": "immobilized",
+        "kind": "link",
+        "type": "effects",
+        "name": "Immobilized"
+      }
+    ]
+  },
+  {
+    "id": "1533cbc658243ca9d6bdc219",
+    "name": "Manacles (Poor)",
+    "why": "\"takes a -15-foot circumstance penalty to its Speeds\" while bound: the Manacles effect wasn't offered",
+    "ops": [
+      {
+        "set": "data.hasUseBtn",
+        "to": true
+      },
+      {
+        "push": "data.useEffects",
+        "row": {
+          "name": "Manacles"
+        }
+      },
+      {
+        "button": "data.description",
+        "find": "immobilized",
+        "kind": "link",
+        "type": "effects",
+        "name": "Immobilized"
+      }
+    ]
+  },
+  {
+    "id": "e940466fe8c32e693babe49d",
+    "name": "Manacles (Simple)",
+    "why": "\"takes a -15-foot circumstance penalty to its Speeds\" while bound: the Manacles effect wasn't offered",
+    "ops": [
+      {
+        "set": "data.hasUseBtn",
+        "to": true
+      },
+      {
+        "push": "data.useEffects",
+        "row": {
+          "name": "Manacles"
+        }
+      },
+      {
+        "button": "data.description",
+        "find": "immobilized",
+        "kind": "link",
+        "type": "effects",
+        "name": "Immobilized"
+      }
+    ]
+  },
+  {
+    "id": "2c4c10afdb6fc6455cb37f85",
+    "name": "Manacles (Superior)",
+    "why": "\"takes a -15-foot circumstance penalty to its Speeds\" while bound: the Manacles effect wasn't offered",
+    "ops": [
+      {
+        "set": "data.hasUseBtn",
+        "to": true
+      },
+      {
+        "push": "data.useEffects",
+        "row": {
+          "name": "Manacles"
+        }
+      },
+      {
+        "button": "data.description",
+        "find": "immobilized",
+        "kind": "link",
+        "type": "effects",
+        "name": "Immobilized"
+      }
+    ]
+  },
+  {
+    "new": "effects",
+    "name": "Net",
+    "from": "b30c8f5654755eff640639ed",
+    "why": "\"the target is off-guard and takes a -10-foot circumstance penalty to its Speeds until it Escapes\"",
+    "record": {
+      "description": "<p>You are off-guard and take a –10-foot circumstance penalty to your Speeds until you Escape (DC 16). On a critical hit, you're also immobilized until you Escape.</p>",
+      "rules": [
+        {
+          "type": "speedPenalty-circumstance",
+          "field": "all-speeds",
+          "value": 10
+        },
+        {
+          "type": "addEffect",
+          "valueType": "object",
+          "value": {
+            "count": "1",
+            "effectId": "76f40be87177d3df8fe60ff5"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "b30c8f5654755eff640639ed",
+    "name": "Net",
+    "why": "\"the target is off-guard and takes a -10- foot circumstance penalty to its Speeds until it Escapes\"",
+    "ops": [
+      {
+        "set": "data.hasUseBtn",
+        "to": true
+      },
+      {
+        "push": "data.useEffects",
+        "row": {
+          "name": "Net"
+        }
+      },
+      {
+        "button": "data.description",
+        "find": "grabbed",
+        "kind": "link",
+        "type": "effects",
+        "name": "Grabbed",
+        "nth": 1
+      },
+      {
+        "button": "data.description",
+        "find": "off-guard",
+        "kind": "link",
+        "type": "effects",
+        "name": "Off-Guard"
+      },
+      {
+        "button": "data.description",
+        "find": "immobilized",
+        "kind": "link",
+        "type": "effects",
+        "name": "Immobilized"
+      }
+    ]
+  },
+  {
+    "id": "4ae00b4e0b20424232d633d2",
+    "name": "Parrying Scabbard",
+    "why": "\"gaining a +1 circumstance bonus to AC until the start of your next turn\"",
+    "ops": [
+      {
+        "set": "data.hasUseBtn",
+        "to": true
+      },
+      {
+        "push": "data.useEffects",
+        "row": {
+          "name": "Parry"
+        }
+      }
+    ]
+  },
+  {
+    "id": "a80c0c183da4891199c5ee6c",
+    "name": "Scholarly Journal",
+    "why": "\"before attempting a skill check to Recall Knowledge about the subject, you gain a +1 item bonus to the check\"",
+    "ops": [
+      {
+        "push": "data.modifiers",
+        "row": {
+          "name": "Scholarly Journal Modifier",
+          "type": "skillBonus",
+          "field": "all",
+          "fieldSkill": "all",
+          "modifierType": "item",
+          "value": 1,
+          "predicate": [
+            "journal-subject",
+            "action:recall-knowledge"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "fd14e7d9a2602ae1da8a1b2f",
+    "name": "Scholarly Journal Compendium",
+    "why": "\"requires both hands to use\", and the +1 item bonus to Recall Knowledge",
+    "ops": [
+      {
+        "set": "data.usage",
+        "to": "held-in-two-hands"
+      },
+      {
+        "push": "data.modifiers",
+        "row": {
+          "name": "Scholarly Journal Compendium Modifier",
+          "type": "skillBonus",
+          "field": "all",
+          "fieldSkill": "all",
+          "modifierType": "item",
+          "value": 1,
+          "predicate": [
+            "journal-subject",
+            "action:recall-knowledge"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "cd0c44d7e53688d335cbed77",
+    "name": "Spined Shield",
+    "why": "Its effect counts the spines, and nothing applied it",
+    "ops": [
+      {
+        "set": "data.hasUseBtn",
+        "to": true
+      }
+    ]
+  },
+  {
+    "id": "5c85e6dd65cc8f2da25f8fe0",
+    "name": "Tack",
+    "why": "\"The Bulk value given is for tack worn by a creature. If carried, the Bulk increases to 2\": it was 2 when worn",
+    "ops": [
+      {
+        "set": "data.bulk",
+        "to": {
+          "value": 1,
+          "heldOrStowed": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "288a166c93a55c8ec6e2666d",
+    "name": "Tiger Fork",
+    "why": "\"While you have another creature Grabbed with the tiger fork, you gain a +1 circumstance bonus to saves against forced movement effects\"",
+    "ops": [
+      {
+        "push": "data.modifiers",
+        "row": {
+          "name": "Tiger Fork Modifier",
+          "type": "saveBonus",
+          "field": "all",
+          "fieldSave": "all",
+          "modifierType": "circumstance",
+          "value": 1,
+          "predicate": [
+            "tiger-fork-grab",
+            "forced-movement"
+          ]
+        }
+      },
+      {
+        "button": "data.description",
+        "find": "Grabbed",
+        "kind": "link",
+        "type": "effects",
+        "name": "Grabbed"
+      }
+    ]
+  }
+]

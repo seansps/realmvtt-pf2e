@@ -1,0 +1,818 @@
+[
+  {
+    "new": "effects",
+    "name": "Aura: Protection",
+    "from": "62e1ca51bbb51b06759f7831",
+    "why": "Protection \"Heightened (3rd) You can choose to have the benefits also affect all your allies in a 10 ft. Emanation around the target\"",
+    "record": {
+      "description": "<p>You gain a +1 status bonus to Armor Class and saving throws. The benefits also affect all the caster's allies in a 10-foot emanation around you.</p>",
+      "duration": 1,
+      "durationUnit": "minutes",
+      "rules": [
+        {
+          "type": "aura",
+          "valueType": "object",
+          "value": {
+            "range": "10",
+            "color": "#C9B36A",
+            "faction": "friend",
+            "effectId": "62e1ca51bbb51b06759f7831"
+          }
+        },
+        {
+          "type": "armorClassBonus-status",
+          "value": 1
+        },
+        {
+          "type": "saveBonus-status",
+          "field": "all",
+          "value": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "2d6cb046bf005ca632a535f5",
+    "name": "Spell Effect: Enlarge Companion",
+    "why": "The spell lasts 1 minute, not 5",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "minutes"
+      }
+    ]
+  },
+  {
+    "id": "1c152b9ca70bb5e9211262ec",
+    "name": "Spell Effect: Entangling Flora",
+    "why": "The spell lasts 1 minute",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "minutes"
+      }
+    ]
+  },
+  {
+    "id": "622dd91f80e6a1972128635c",
+    "name": "Spell Effect: Face in the Crowd",
+    "why": "\"This counts as setting up a disguise for the Impersonate use of Deception and you add your level even if you're untrained\"",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "skillBonus",
+          "field": "deception",
+          "valueType": "string",
+          "value": "@actor.level",
+          "data": {
+            "predicate": [
+              "action:impersonate",
+              "proficiency:untrained"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "339e230ff06250deaa8d5797",
+    "name": "Spell Effect: Foresight",
+    "why": "\"isn't Off-Guard against Undetected creatures or when flanked\"",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "offGuardPrevention",
+          "field": "flanking",
+          "valueType": "number",
+          "value": "99"
+        }
+      }
+    ]
+  },
+  {
+    "id": "b364a0a54b1bdc536b03f9db",
+    "name": "Spell Effect: Fortissimo Composition",
+    "why": "\"The status bonus from your composition increases to +3 ... +2\" for \"courageous anthem, rallying anthem, or song of strength\": it asked for the bonus and gave none. 1 round from the bard's turn",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "choiceSet",
+          "field": "data.effects.fortissimoComposition",
+          "valueType": "object",
+          "value": {
+            "prompt": "Select the composition.",
+            "valueType": "object",
+            "choices": [
+              {
+                "label": "Courageous Anthem",
+                "value": "{\"isCourageous\":\"self:effect:spell-effect-fortissimo-composition\"}"
+              },
+              {
+                "label": "Rallying Anthem",
+                "value": "{\"isRallying\":\"self:effect:spell-effect-fortissimo-composition\"}"
+              },
+              {
+                "label": "Song of Strength",
+                "value": "{\"isStrength\":\"self:effect:spell-effect-fortissimo-composition\"}"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "attackBonus-status",
+          "field": "all",
+          "valueType": "string",
+          "value": "@record.data.effects.fortissimoBonus",
+          "data": {
+            "predicate": [
+              "@record.data.effects.fortissimoComposition.isCourageous"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "damageBonus-status",
+          "field": "",
+          "valueType": "string",
+          "value": "@record.data.effects.fortissimoBonus",
+          "data": {
+            "predicate": [
+              "@record.data.effects.fortissimoComposition.isCourageous"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "saveBonus-status",
+          "field": "all",
+          "valueType": "string",
+          "value": "@record.data.effects.fortissimoBonus",
+          "data": {
+            "predicate": [
+              "@record.data.effects.fortissimoComposition.isCourageous",
+              "fear"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "armorClassBonus-status",
+          "field": "",
+          "valueType": "string",
+          "value": "@record.data.effects.fortissimoBonus",
+          "data": {
+            "predicate": [
+              "@record.data.effects.fortissimoComposition.isRallying"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "saveBonus-status",
+          "field": "all",
+          "valueType": "string",
+          "value": "@record.data.effects.fortissimoBonus",
+          "data": {
+            "predicate": [
+              "@record.data.effects.fortissimoComposition.isRallying"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "skillBonus-status",
+          "field": "athletics",
+          "valueType": "string",
+          "value": "@record.data.effects.fortissimoBonus",
+          "data": {
+            "predicate": [
+              "@record.data.effects.fortissimoComposition.isStrength"
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "saveDCBonus-status",
+          "field": "fortitude",
+          "valueType": "string",
+          "value": "@record.data.effects.fortissimoBonus",
+          "data": {
+            "predicate": [
+              "@record.data.effects.fortissimoComposition.isStrength",
+              {
+                "or": [
+                  "action:disarm",
+                  "action:reposition",
+                  "action:trip",
+                  "action:shove"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "saveDCBonus-status",
+          "field": "reflex",
+          "valueType": "string",
+          "value": "@record.data.effects.fortissimoBonus",
+          "data": {
+            "predicate": [
+              "@record.data.effects.fortissimoComposition.isStrength",
+              {
+                "or": [
+                  "action:disarm",
+                  "action:reposition",
+                  "action:trip",
+                  "action:shove"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "2cbe956acca4f452d95d4edc",
+    "name": "Spell Effect: Frostbite",
+    "why": "\"until the start of your next turn\" is the caster's: it ended at the target's turn, before most allies acted",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "df7dfdb9ebb3571f6f1b7ed7",
+    "name": "Spell Effect: Grease",
+    "why": "\"+2 circumstance bonus to Fortitude saves against attempts to grapple\": Grapple rolls against the Fortitude DC, which save bonuses with an action don't reach",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "saveDCBonus-circumstance",
+          "field": "fortitude",
+          "valueType": "number",
+          "value": "2",
+          "data": {
+            "predicate": [
+              "action:grapple",
+              "@record.data.effects.grease.is_worn"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "21bb647519acbbd5f76376ac",
+    "name": "Spell Effect: Guidance",
+    "why": "\"Until the start of your next turn\" is the caster's: on an ally it ended when the ally's turn began, before its roll",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "e6ae8bff196a080e8d5fbf16",
+    "name": "Spell Effect: Honeyed Words",
+    "why": "\"and you add your level even if untrained\"",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "skillBonus",
+          "field": "deception",
+          "valueType": "string",
+          "value": "@actor.level",
+          "data": {
+            "predicate": [
+              "action:lie",
+              "proficiency:untrained"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "3014f64420922db285f207b3",
+    "name": "Spell Effect: Humanoid Form",
+    "why": "\"and you add your level even if you're untrained\"",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "skillBonus",
+          "field": "deception",
+          "valueType": "string",
+          "value": "@actor.level",
+          "data": {
+            "predicate": [
+              "pass-as-humanoid",
+              "proficiency:untrained"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "4e61f3c9cd3d66680739c773",
+    "name": "Spell Effect: Ill Omen",
+    "why": "\"1 round\" from the caster's turn: it ended when the target's turn began, before its first roll",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "df9b9e7c4ba616e181e393d2",
+    "name": "Spell Effect: Illusory Disguise",
+    "why": "\"lets the target add its level to such Deception checks even if untrained\"",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "skillBonus",
+          "field": "deception",
+          "valueType": "string",
+          "value": "@actor.level",
+          "data": {
+            "predicate": [
+              "action:impersonate",
+              "proficiency:untrained"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "0d2448f5e22046433146fc5f",
+    "name": "Spell Effect: Magic's Vessel (Resistance)",
+    "why": "\"until the start of your next turn\" is the caster's",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "e41c6b9b41211bbacb0c6388",
+    "name": "Spell Effect: Mountain Resilience",
+    "why": "\"resistance 5 to physical damage, except adamantine\": the exception was missing",
+    "ops": [
+      {
+        "set": "rules[1].data",
+        "to": {
+          "exceptions": [
+            "adamantine"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "cabf0995731c458750c435ff",
+    "name": "Spell Effect: Precious Metals",
+    "why": "\"An item transmuted in this way deals damage according to its new material\": the choice changed nothing",
+    "ops": [
+      {
+        "set": "rules[0].field",
+        "to": "data.effects.preciousMetalsMaterial"
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "weaponMaterial",
+          "field": "",
+          "valueType": "string",
+          "value": "@record.data.effects.preciousMetalsMaterial",
+          "data": {
+            "predicate": [
+              "item:id:@record.data.effects.preciousMetals"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "8c8aa482cb39b6e45af18447",
+    "name": "Spell Effect: Rallying Anthem",
+    "why": "\"1 round\" from the bard's turn: on an ally it ended when the ally's turn began",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "b03007fc7970103422705bda",
+    "name": "Spell Effect: Song of Strength",
+    "why": "\"+1 status bonus to Athletics checks and to their DCs against Athletics skill actions\": a save bonus with an action never reaches the DC. 1 round from the bard's turn",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      },
+      {
+        "set": "rules[1].type",
+        "to": "saveDCBonus-status"
+      },
+      {
+        "set": "rules[2].type",
+        "to": "saveDCBonus-status"
+      }
+    ]
+  },
+  {
+    "id": "614d8cc7d73fd2750d155ecf",
+    "name": "Spell Effect: Tangle Vine",
+    "why": "\"for 1 round\" from the caster's turn: it ended when the target's turn began, before it moved",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "0e149a318fbf50b6c7c55625",
+    "name": "Spell Effect: Triple Time",
+    "why": "\"for 1 round\" from the bard's turn: on an ally it ended when the ally's turn began, before it moved",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "e01540573344325129215ebc",
+    "name": "Spell Effect: True Target",
+    "why": "\"Until the start of your next turn\" is the caster's: on an ally it ended before the ally attacked",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "faece1e2b023518a135b6788",
+    "name": "Spell Effect: Untamed Shift",
+    "why": "\"Untamed claws ... also deal 2d6 persistent bleed damage on a hit, and untamed jaws ... 2d6 persistent poison\": a damage rule for one attack is named claw-damage, so these reached no Strike",
+    "ops": [
+      {
+        "set": "rules[6].field",
+        "to": "claw-damage"
+      },
+      {
+        "set": "rules[7].field",
+        "to": "jaws-damage"
+      }
+    ]
+  },
+  {
+    "id": "1c0d9064aae735711f08a316",
+    "name": "Spell Protection Array",
+    "why": "\"saving throws against magic\": item:magical is never produced for a save",
+    "ops": [
+      {
+        "set": "rules[0].data.predicate",
+        "to": [
+          {
+            "or": [
+              "magical",
+              "arcane",
+              "divine",
+              "occult",
+              "primal"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8f2a176b24b8017bcbf5b298",
+    "name": "Stance: Disarming Stance",
+    "why": "\"+2 circumstance bonus to your Reflex DC when defending against checks to Disarm you\": it was a bonus to all checks, so the user's own Disarm got +2 instead of +1",
+    "ops": [
+      {
+        "set": "rules[1].type",
+        "to": "saveDCBonus-circumstance"
+      },
+      {
+        "set": "rules[1].field",
+        "to": "reflex"
+      }
+    ]
+  },
+  {
+    "id": "52f4276880dba5f796448485",
+    "name": "Stance: Multishot Stance",
+    "why": "\"your penalty for Double Shot is reduced to -1 ... to make three Strikes, the penalty is -2\" (from -2 and -4)",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "attackBonus",
+          "field": "ranged",
+          "valueType": "number",
+          "value": "1",
+          "data": {
+            "predicate": [
+              "double-shot",
+              {
+                "not": "triple-shot"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "attackBonus",
+          "field": "ranged",
+          "valueType": "number",
+          "value": "2",
+          "data": {
+            "predicate": [
+              "double-shot",
+              "triple-shot"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ff9867848a43029bf719d9dc",
+    "name": "Stance: Point Blank Stance",
+    "why": "\"When using a ranged volley weapon ... you don't take the penalty to your attack rolls\" was missing, and the +2 damage is for \"a ranged weapon\": melee Strikes got it too",
+    "ops": [
+      {
+        "set": "rules[0].data.predicate",
+        "to": [
+          "item:ranged",
+          "target:range-increment:1",
+          {
+            "nor": [
+              "item:trait:volley-20",
+              "item:trait:volley-30",
+              "item:trait:volley-50"
+            ]
+          }
+        ]
+      },
+      {
+        "push": "rules",
+        "row": {
+          "type": "adjustModifier",
+          "field": "",
+          "valueType": "number",
+          "value": "0",
+          "targetSlug": "volley",
+          "adjustMode": "override"
+        }
+      }
+    ]
+  },
+  {
+    "id": "900c8b27329b1aa9ff935812",
+    "name": "Suffocating",
+    "why": "\"must attempt a DC 20 Fortitude save ... you take 1d10 damage\": no buttons",
+    "ops": [
+      {
+        "button": "description",
+        "find": "DC 20 Fortitude save",
+        "kind": "save",
+        "save": "fortitude",
+        "dc": 20
+      },
+      {
+        "button": "description",
+        "find": "1d10 damage",
+        "kind": "damage",
+        "formula": "1d10"
+      }
+    ]
+  },
+  {
+    "id": "450ac927bcf6c8afaf1e2c4b",
+    "name": "Sympathetic Strike",
+    "why": "\"Until the beginning of your next turn, the target takes a -1 circumstance penalty to its saves against your hexes\": the witch's turn; the signature is never produced",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 1
+      },
+      {
+        "set": "durationUnit",
+        "to": "start_applier_turn"
+      },
+      {
+        "set": "rules[0].field",
+        "to": "data.effects.sympatheticStrike"
+      },
+      {
+        "set": "rules[1].value",
+        "to": "@record.data.effects.sympatheticStrike"
+      },
+      {
+        "set": "rules[1].data.predicate",
+        "to": [
+          "item:trait:hex"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "23dd554e966043763f345197",
+    "name": "Tactical Debilitations (No Flanking)",
+    "why": "A debilitation \"lasts until the end of your next turn\", the rogue's: it ended with the target's own turn",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 2
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_applier_turn"
+      }
+    ]
+  },
+  {
+    "id": "7b08e329af8a7a8bf49c42a6",
+    "name": "Treat Disease",
+    "why": "Its choice shared data.effects.bonus with Treat Poison and others, so one changed the other",
+    "ops": [
+      {
+        "set": "rules[0].field",
+        "to": "data.effects.treatDisease"
+      },
+      {
+        "set": "rules[1].value",
+        "to": "@record.data.effects.treatDisease"
+      }
+    ]
+  },
+  {
+    "id": "d2396aa9315f4418751a08f2",
+    "name": "Treat Poison",
+    "why": "Its choice shared data.effects.bonus with Treat Disease and others, so one changed the other",
+    "ops": [
+      {
+        "set": "rules[0].field",
+        "to": "data.effects.treatPoison"
+      },
+      {
+        "set": "rules[1].value",
+        "to": "@record.data.effects.treatPoison"
+      }
+    ]
+  },
+  {
+    "id": "07db770e05f5f6d4592c2b12",
+    "name": "Underwater",
+    "why": "\"You take a -2 circumstance penalty to your attack roll for bludgeoning or slashing attacks that pass through water\" was missing",
+    "ops": [
+      {
+        "push": "rules",
+        "row": {
+          "type": "attackPenalty-circumstance",
+          "field": "all",
+          "valueType": "number",
+          "value": "2",
+          "data": {
+            "predicate": [
+              {
+                "or": [
+                  "item:damage:type:slashing",
+                  "item:damage:type:bludgeoning"
+                ]
+              },
+              {
+                "nand": [
+                  {
+                    "or": [
+                      "self:trait:amphibious",
+                      "self:trait:aquatic"
+                    ]
+                  },
+                  "self:type:npc"
+                ]
+              },
+              {
+                "not": "item:rune:property:underwater"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "1b92e05d8db572e705f44b82",
+    "name": "Vicious Debilitations",
+    "why": "\"weakness 5 to your choice of bludgeoning, piercing, or slashing damage\": the type was read from a field that doesn't exist. A debilitation \"lasts until the end of your next turn\", the rogue's: it ended with the target's own turn",
+    "ops": [
+      {
+        "set": "duration",
+        "to": 2
+      },
+      {
+        "set": "durationUnit",
+        "to": "end_applier_turn"
+      },
+      {
+        "set": "rules[1].value",
+        "to": "@record.data.effects.viciousDebilitations 5"
+      }
+    ]
+  }
+]

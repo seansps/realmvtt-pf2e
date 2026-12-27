@@ -1,0 +1,1567 @@
+[
+ {
+  "new": "effects",
+  "name": "Warding Element Draught",
+  "from": "3a3e38acbd1292e41ca2802a",
+  "why": "\"a +1 item bonus to AC and saving throws against alchemical effects, spells, and magic effects with the listed elemental trait for 10 minutes\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to AC and saving throws against alchemical effects, spells, and magic effects with the chosen elemental trait.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.wardingElement",
+     "value": {
+      "prompt": "Select the element.",
+      "choices": [
+       {
+        "label": "Metal",
+        "value": "metal"
+       },
+       {
+        "label": "Air",
+        "value": "air"
+       },
+       {
+        "label": "Earth",
+        "value": "earth"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Water",
+        "value": "water"
+       },
+       {
+        "label": "Wood",
+        "value": "wood"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "armorClassBonus-item",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:@record.data.effects.wardingElement"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:@record.data.effects.wardingElement"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Weapon-Weird Oil",
+  "from": "270c997a3211efdc33a29e87",
+  "why": "\"you use your proficiency rank with the oil's keyed group ... These effects last for 1 hour\"",
+  "record": {
+   "description": "<p>For the coated melee weapon, you use your proficiency rank with the oil's keyed group and apply that group's critical specialization effect. The grievous rune and similar magic react as if the weapon belongs to that group.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Whispering Staff (Misfortune)",
+  "from": "2b264694efd27076eab53550",
+  "why": "\"whenever the creature attempts an attack roll, skill check, or saving throw, it must roll twice and take the worse roll. This lasts until the start of your next turn\"",
+  "record": {
+   "description": "<p>Whenever you attempt an attack roll, skill check, or saving throw, you must roll twice and take the worse roll. This is a misfortune effect.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "attack-roll",
+     "value": "keep-lower"
+    },
+    {
+     "type": "rollTwice",
+     "field": "skill-check",
+     "value": "keep-lower"
+    },
+    {
+     "type": "rollTwice",
+     "field": "saving-throw",
+     "value": "keep-lower"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Wind Ocarina",
+  "from": "ebad1ea0cdda2bf96c6a4871",
+  "why": "\"winds sweep into strong gusts in a 5-foot emanation around you\"",
+  "record": {
+   "description": "<p>Strong gusts surround the ocarina's player. The area is difficult terrain, ammunition from physical ranged attacks can't pass through it, bigger ranged weapons take a –2 circumstance penalty to attack rolls through it, gases can't pass through it, and it has breathable air.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Wind Ocarina",
+  "from": "ebad1ea0cdda2bf96c6a4871",
+  "why": "\"for 1 minute, winds sweep into strong gusts in a 5-foot emanation around you\"",
+  "record": {
+   "description": "<p>For 1 minute, winds sweep into strong gusts in a 5-foot emanation around you.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "5",
+      "color": "#a8d8ff",
+      "faction": "all",
+      "effectId": "ec44dfa871431bd52b7410d8"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "1113e1af1c26aa5e6ecc4140",
+  "name": "Wand of Clinging Rime (8th-Rank Spell)",
+  "why": "\"Type 8th-rank spell\": it cast at rank 7; \"The persistent cold damage is 2d6\"",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 8
+   },
+   {
+    "button": "data.description",
+    "find": "2d6",
+    "kind": "damage",
+    "formula": "2d6 cold",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "b21b8f3d2bef1507128c0451",
+  "name": "Wand of Clinging Rime (9th-Rank Spell)",
+  "why": "\"Type 9th-rank spell\": it cast at rank 7; \"The persistent cold damage is 3d6\"",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 9
+   },
+   {
+    "button": "data.description",
+    "find": "3d6",
+    "kind": "damage",
+    "formula": "3d6 cold",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "8fbfb3b426c6f45730d389d6",
+  "name": "Wand of Dazzling Rays (4th-Rank Spell)",
+  "why": "\"Type 4th-rank spell\": it cast at rank 3",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 4
+   }
+  ]
+ },
+ {
+  "id": "c590b331d1fae5ff4e272a2d",
+  "name": "Wand of Dazzling Rays (5th-Rank Spell)",
+  "why": "\"Type 5th-rank spell\": it cast at rank 3",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 5
+   }
+  ]
+ },
+ {
+  "id": "ec2e060efe942fae53a236e5",
+  "name": "Wand of Dazzling Rays (6th-Rank Spell)",
+  "why": "\"Type 6th-rank spell\": it cast at rank 3",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 6
+   }
+  ]
+ },
+ {
+  "id": "4a7b8364228e3906fc7dfe77",
+  "name": "Wand of Dazzling Rays (7th-Rank Spell)",
+  "why": "\"Type 7th-rank spell\": it cast at rank 3",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "4d71caab736e6221aebc5e5b",
+  "name": "Wand of Dazzling Rays (8th-Rank Spell)",
+  "why": "\"Type 8th-rank spell\": it cast at rank 3",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 8
+   }
+  ]
+ },
+ {
+  "id": "c482c7663638a29c7a74b70e",
+  "name": "Wand of Dazzling Rays (9th-Rank Spell)",
+  "why": "\"Type 9th-rank spell\": it cast at rank 3",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 9
+   }
+  ]
+ },
+ {
+  "id": "bb9f77e79394a12b27663cc3",
+  "name": "Wand of Dumbfounding Doom (4th-Rank Spell)",
+  "why": "\"Type 4th-rank spell\": it cast at rank 3; The converter kept merged or doubled traits (Emotion-Fear-Incapacitation-Magical-Mental-Prediction-Wand)",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 4
+   },
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "b34cd621380fa0ac3e13b784",
+  "name": "Wand of Dumbfounding Doom (5th-Rank Spell)",
+  "why": "\"Type 5th-rank spell\": it cast at rank 3; The converter kept merged or doubled traits (Emotion-Fear-Incapacitation-Magical-Mental-Prediction-Wand)",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 5
+   },
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "3f02928c1117ab66c76306b4",
+  "name": "Wand of Dumbfounding Doom (6th-Rank Spell)",
+  "why": "\"Type 6th-rank spell\": it cast at rank 3; The converter kept merged or doubled traits (Emotion-Fear-Incapacitation-Magical-Mental-Prediction-Wand)",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 6
+   },
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "7f3c9121f5277ac94148066f",
+  "name": "Wand of Dumbfounding Doom (7th-Rank Spell)",
+  "why": "\"Type 7th-rank spell\": it cast at rank 3; The converter kept merged or doubled traits (Emotion-Fear-Incapacitation-Magical-Mental-Prediction-Wand)",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 7
+   },
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "1bcc4f3fbddde1eb87031b3a",
+  "name": "Wand of Dumbfounding Doom (8th-Rank Spell)",
+  "why": "\"Type 8th-rank spell\": it cast at rank 3; The converter kept merged or doubled traits (Emotion-Fear-Incapacitation-Magical-Mental-Prediction-Wand)",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 8
+   },
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "d9288bfb85f2df33882085f0",
+  "name": "Wand of Dumbfounding Doom (9th-Rank Spell)",
+  "why": "\"Type 9th-rank spell\": it cast at rank 3; The converter kept merged or doubled traits (Emotion-Fear-Incapacitation-Magical-Mental-Prediction-Wand)",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 9
+   },
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "6523b674bcde6ff5ae9de02a",
+  "name": "Wand of Hawthorn (4th-Rank Spell)",
+  "why": "\"Type 4th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 4
+   }
+  ]
+ },
+ {
+  "id": "64222aa4ea66f834919edad3",
+  "name": "Wand of Hawthorn (6th-Rank Spell)",
+  "why": "\"Type 6th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 6
+   }
+  ]
+ },
+ {
+  "id": "085fb94570c360685c8f2311",
+  "name": "Wand of Hawthorn (8th-Rank Spell)",
+  "why": "\"Type 8th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 8
+   }
+  ]
+ },
+ {
+  "id": "64ef2139cec2c55e05de5fa9",
+  "name": "Wand of Mental Purification (2nd-Rank Spell)",
+  "why": "\"Type 2nd-rank spell\": it cast at rank 1",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "c6c678c677a62f4cc0255771",
+  "name": "Wand of Mental Purification (3rd-Rank Spell)",
+  "why": "\"Type 3rd-rank spell\": it cast at rank 1",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "acabffa4798139e308374b51",
+  "name": "Wand of Mental Purification (4th-Rank Spell)",
+  "why": "\"Type 4th-rank spell\": it cast at rank 1",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 4
+   }
+  ]
+ },
+ {
+  "id": "53857c7064f8a06213ecdb07",
+  "name": "Wand of Mental Purification (5th-Rank Spell)",
+  "why": "\"Type 5th-rank spell\": it cast at rank 1",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 5
+   }
+  ]
+ },
+ {
+  "id": "5c2b6027ce1699b8f21a8e15",
+  "name": "Wand of Mental Purification (6th-Rank Spell)",
+  "why": "\"Type 6th-rank spell\": it cast at rank 1",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 6
+   }
+  ]
+ },
+ {
+  "id": "c242e2ad145a42060d8eff9c",
+  "name": "Wand of Mental Purification (7th-Rank Spell)",
+  "why": "\"Type 7th-rank spell\": it cast at rank 1",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "7d956f2e04592478125f014a",
+  "name": "Wand of Mental Purification (8th-Rank Spell)",
+  "why": "\"Type 8th-rank spell\": it cast at rank 1",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 8
+   }
+  ]
+ },
+ {
+  "id": "ee98742ebcbddf3fc992e580",
+  "name": "Wand of Mental Purification (9th-Rank Spell)",
+  "why": "\"Type 9th-rank spell\": it cast at rank 1",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 9
+   }
+  ]
+ },
+ {
+  "id": "b50a2b2631e15f8c77649130",
+  "name": "Wand of Noisome Acid (4th-Rank Spell)",
+  "why": "\"Type 4th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 4
+   }
+  ]
+ },
+ {
+  "id": "f04a6294249e402b08694162",
+  "name": "Wand of Noisome Acid (6th-Rank Spell)",
+  "why": "\"Type 6th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 6
+   }
+  ]
+ },
+ {
+  "id": "57cc866e4f60c34f8c8cc6cd",
+  "name": "Wand of Noisome Acid (8th-Rank Spell)",
+  "why": "\"Type 8th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 8
+   }
+  ]
+ },
+ {
+  "id": "17356760c6ed4c6d61978b66",
+  "name": "Wand of Paralytic Shock (7th-Rank Spell)",
+  "why": "\"Type 7th-rank spell\": it cast at rank 3",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "6b46e34ae3d07ea74bc82c8e",
+  "name": "Wand of Pernicious Poison (6th-Rank Spell)",
+  "why": "\"Type 6th-rank spell\": it cast at rank 1; \"it deals 3d6 damage on a touch ... and delivers this poison\": the button had no damage type",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 6
+   },
+   {
+    "unlink": "data.description",
+    "find": "3d6"
+   },
+   {
+    "button": "data.description",
+    "find": "3d6",
+    "kind": "damage",
+    "formula": "3d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "2133a0c7441ea3e23d0fc8f7",
+  "name": "Wand of Rolling Flames (3rd-Rank Spell)",
+  "why": "\"Type 3rd-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "8dea6b6e297954432011a746",
+  "name": "Wand of Rolling Flames (4th-Rank Spell)",
+  "why": "\"Type 4th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 4
+   }
+  ]
+ },
+ {
+  "id": "329227c5f92594a5bbe9e169",
+  "name": "Wand of Rolling Flames (5th-Rank Spell)",
+  "why": "\"Type 5th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 5
+   }
+  ]
+ },
+ {
+  "id": "7e2de7954f0f39d7a7f9da3d",
+  "name": "Wand of Rolling Flames (6th-Rank Spell)",
+  "why": "\"Type 6th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 6
+   }
+  ]
+ },
+ {
+  "id": "cc8a3da3cbdd456c3bd5945e",
+  "name": "Wand of Rolling Flames (7th-Rank Spell)",
+  "why": "\"Type 7th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "0ee0c0069c7f853810c8c809",
+  "name": "Wand of Rolling Flames (8th-Rank Spell)",
+  "why": "\"Type 8th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 8
+   }
+  ]
+ },
+ {
+  "id": "3a78ab1101d6e28264afd98e",
+  "name": "Wand of Rolling Flames (9th-Rank Spell)",
+  "why": "\"Type 9th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 9
+   }
+  ]
+ },
+ {
+  "id": "9ebc88ea7576bd382666fd3a",
+  "name": "Wand of Teeming Ghosts (3rd-Rank Spell)",
+  "why": "\"Type 3rd-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "635823ebe8ee17097c929641",
+  "name": "Wand of Teeming Ghosts (4th-Rank Spell)",
+  "why": "\"Type 4th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 4
+   }
+  ]
+ },
+ {
+  "id": "10fff9b8f0685659f18d03c9",
+  "name": "Wand of Teeming Ghosts (5th-Rank Spell)",
+  "why": "\"Type 5th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 5
+   }
+  ]
+ },
+ {
+  "id": "aecbdacba6c9782ca5d74ea9",
+  "name": "Wand of Teeming Ghosts (6th-Rank Spell)",
+  "why": "\"Type 6th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 6
+   }
+  ]
+ },
+ {
+  "id": "1fa46a97345b654b341ac2a8",
+  "name": "Wand of Teeming Ghosts (7th-Rank Spell)",
+  "why": "\"Type 7th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "7a6e3e82624ccb35cf1b3c70",
+  "name": "Wand of Teeming Ghosts (8th-Rank Spell)",
+  "why": "\"Type 8th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 8
+   }
+  ]
+ },
+ {
+  "id": "d05dac8d4511d8b5e457f15b",
+  "name": "Wand of Teeming Ghosts (9th-Rank Spell)",
+  "why": "\"Type 9th-rank spell\": it cast at rank 2",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 9
+   }
+  ]
+ },
+ {
+  "id": "353b391377cc4627b26ae79e",
+  "name": "Wand of Toxic Blades (7th-Rank Spell)",
+  "why": "\"Type 7th-rank spell\": it cast at rank 6",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "4f41b5ac935d2f7af8e16fa3",
+  "name": "Wand of Toxic Blades (8th-Rank Spell)",
+  "why": "\"Type 8th-rank spell\": it cast at rank 6",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 8
+   }
+  ]
+ },
+ {
+  "id": "7cd8565ec39bcbfdec7275c2",
+  "name": "Wand of Refracting Rays (6th-Rank Spell)",
+  "why": "\"You cast chromatic ray of the indicated rank\": it had no spell",
+  "ops": [
+   {
+    "set": "data.spell",
+    "to": "{\"_id\":\"deda58440a4a73dc4e74ea78\",\"name\":\"Chromatic Ray\"}"
+   },
+   {
+    "set": "data.spellLevel",
+    "to": 6
+   },
+   {
+    "button": "data.description",
+    "find": "chromatic ray",
+    "kind": "link",
+    "type": "spells",
+    "name": "Chromatic Ray",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "3e43cbc0944cee0d09da11e9",
+  "name": "Wand of Tormented Slumber",
+  "why": "\"You cast 4th-rank sleep\"; \"takes 1d6 persistent mental damage\"",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 4
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 persistent mental damage",
+    "kind": "damage",
+    "formula": "1d6 mental",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "7693ca0ae2a0f0803e61d4dc",
+  "name": "Wand of Clinging Rime (7th-Rank Spell)",
+  "why": "\"The persistent cold damage is 1d6\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d6",
+    "kind": "damage",
+    "formula": "1d6 cold",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "3a3e38acbd1292e41ca2802a",
+  "name": "Warding Element Draught",
+  "why": "\"+1 item bonus to AC and saving throws ... for 10 minutes\": it had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Warding Element Draught"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f7b112a56f82868143684ccd",
+  "name": "Warding Statuette",
+  "why": "Its Armor and Weapon effects had no Apply button",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Warding Statuette - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Warding Statuette - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "22c9d57c588dca5cc194e3ee",
+  "name": "Warding Statuette (Greater)",
+  "why": "Its Armor and Weapon effects had no Apply button; \"You cast 5th-rank spiritual armament\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Warding Statuette - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Warding Statuette - Weapon"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "spiritual armament",
+    "kind": "link",
+    "type": "spells",
+    "name": "Spiritual Armament"
+   }
+  ]
+ },
+ {
+  "id": "707c96286547504d36f1f53f",
+  "name": "Warden's Signet",
+  "why": "\"the warden's signet also casts a 4th-rank oaken resilience spell on you\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Oaken Resilience"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b89d13d4d1cb4f418e87e0ea",
+  "name": "Wasp Guard",
+  "why": "\"dealing 1d8 persistent poison damage\"; It has an activation to Use",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d8 persistent poison damage",
+    "kind": "damage",
+    "formula": "1d8 poison",
+    "damageKind": "persistent"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "cf6758c9da52040e44c5df0e",
+  "name": "Watch of Lost Ages",
+  "why": "\"a +1 item bonus to Recall Knowledge about historical subjects\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "all",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "action:recall-knowledge",
+      "environment:historical-subject"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c8cff78998c846c6fb065681",
+  "name": "Weapon Harness",
+  "why": "\"a +1 circumstance bonus to your Reflex DC against attempts to Disarm you\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "field": "reflex",
+     "modifierType": "circumstance",
+     "value": 1,
+     "predicate": [
+      "action:disarm"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4e39ef187617fa6592ecb6dc",
+  "name": "Weapon Siphon",
+  "why": "Its two effects had no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Weapon Siphon"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Weapon Siphon Bomb Fitted"
+    }
+   }
+  ]
+ },
+ {
+  "id": "270c997a3211efdc33a29e87",
+  "name": "Weapon-Weird Oil",
+  "why": "\"These effects last for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Weapon-Weird Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "85ecab64a7dcc75995beeebf",
+  "name": "Whisperer of Souls",
+  "why": "\"You attempt an Occultism check to Decipher Writing, Identify Magic, Learn a Spell, or Recall Knowledge ... gaining a +4 item bonus\"; the +2 Crafting and Performance are nowhere in its text; It has an activation to Use",
+  "ops": [
+   {
+    "remove": "data.modifiers[1]"
+   },
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "occultism",
+     "modifierType": "item",
+     "value": 4,
+     "predicate": [
+      {
+       "or": [
+        "action:decipher-writing",
+        "action:identify-magic",
+        "action:learn-a-spell",
+        "action:recall-knowledge"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "2b264694efd27076eab53550",
+  "name": "Whispering Staff",
+  "why": "\"you gain a +3 item bonus to Decipher Writing, Identify Magic, and Recall Knowledge checks\" (it was circumstance); its effects had no Apply button",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.modifierType",
+    "to": "item"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Whispering Staff (Enemy)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Whispering Staff (Misfortune)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Whispering Staff (Ally)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ebad1ea0cdda2bf96c6a4871",
+  "name": "Wind Ocarina",
+  "why": "\"for 1 minute, winds sweep into strong gusts in a 5-foot emanation around you\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Wind Ocarina"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b37e55daa8e51d1c094bf8ea",
+  "name": "Witch's Finger",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Witch's Finger"
+    }
+   }
+  ]
+ },
+ {
+  "id": "be852f98183fa7515a4d5075",
+  "name": "Wolfjaw Armor",
+  "why": "Its effect has no Apply button on Use; \"Basic Reflex Save (DC 23)\": a basic save",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Wolfjaw Armor"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 23)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 23)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 23,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "4382623b6b0989f00cc08011",
+  "name": "Wounding Oil",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Wounding Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5475ece82b0201f59eef4d85",
+  "name": "Worm Vial",
+  "why": "\"it takes 3d6+9 bludgeoning damage\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "3d6+9 bludgeoning",
+    "kind": "damage",
+    "formula": "3d6+9 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "6f70a4d05a79dbf787a7613b",
+  "name": "Wyrm Spindle",
+  "why": "\"Choose the type of damage when you use Dragon Breath\": the 6d6 damage buttons sat on the armor's resistances; \"Basic Reflex Save (DC 28)\": a basic save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "fire"
+   },
+   {
+    "unlink": "data.description",
+    "find": "force"
+   },
+   {
+    "unlink": "data.description",
+    "find": "mental"
+   },
+   {
+    "unlink": "data.description",
+    "find": "spirit"
+   },
+   {
+    "button": "data.description",
+    "find": "fire",
+    "kind": "damage",
+    "formula": "6d6 fire",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "force",
+    "kind": "damage",
+    "formula": "6d6 force",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "mental",
+    "kind": "damage",
+    "formula": "6d6 mental",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "spirit",
+    "kind": "damage",
+    "formula": "6d6 spirit",
+    "nth": 2
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Wyrm Spindle - Armor"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 28)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 28)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 28,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "82fdbc11b7b6151b3fdba1b9",
+  "name": "Wyrm Spindle (Greater)",
+  "why": "\"Choose the type of damage when you use Dragon Breath\": the 9d6 damage buttons sat on the armor's resistances; \"9d6 (DC 34)\"",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "fire"
+   },
+   {
+    "unlink": "data.description",
+    "find": "force"
+   },
+   {
+    "unlink": "data.description",
+    "find": "mental"
+   },
+   {
+    "unlink": "data.description",
+    "find": "spirit"
+   },
+   {
+    "button": "data.description",
+    "find": "fire",
+    "kind": "damage",
+    "formula": "9d6 fire",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "force",
+    "kind": "damage",
+    "formula": "9d6 force",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "mental",
+    "kind": "damage",
+    "formula": "9d6 mental",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "spirit",
+    "kind": "damage",
+    "formula": "9d6 spirit",
+    "nth": 2
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Wyrm Spindle - Armor"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 28)"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 34",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 34,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "1754d66100d0a217f9a11024",
+  "name": "Wyrm Spindle (Major)",
+  "why": "\"Choose the type of damage when you use Dragon Breath\": the 12d6 damage buttons sat on the armor's resistances; \"12d6 (DC 41)\"; \"You cast summon draconic legion\"",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "fire"
+   },
+   {
+    "unlink": "data.description",
+    "find": "force"
+   },
+   {
+    "unlink": "data.description",
+    "find": "mental"
+   },
+   {
+    "unlink": "data.description",
+    "find": "spirit"
+   },
+   {
+    "button": "data.description",
+    "find": "fire",
+    "kind": "damage",
+    "formula": "12d6 fire",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "force",
+    "kind": "damage",
+    "formula": "12d6 force",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "mental",
+    "kind": "damage",
+    "formula": "12d6 mental",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "spirit",
+    "kind": "damage",
+    "formula": "12d6 spirit",
+    "nth": 2
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Wyrm Spindle - Armor"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 28)"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 41",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 41,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "summon draconic legion",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Draconic Legion"
+   }
+  ]
+ },
+ {
+  "id": "6618db32145c936dedb9819c",
+  "name": "Zealot Staff",
+  "why": "\"You deal an additional 1d4 spirit damage per damage die of the staff\"; A rank of a staff's list that has any link offers only its linked spells, so the unlinked ones could not be cast",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "@weaponDiceCountd4 spirit",
+     "predicate": [
+      "action:deific-power"
+     ],
+     "itemOnly": true
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "divine wrath",
+    "kind": "link",
+    "type": "spells",
+    "name": "Divine Wrath"
+   },
+   {
+    "button": "data.description",
+    "find": "crisis of faith",
+    "kind": "link",
+    "type": "spells",
+    "name": "Crisis of Faith"
+   }
+  ]
+ },
+ {
+  "id": "6b94dd0e3c8c30b772293b6d",
+  "name": "Zombie Staff",
+  "why": "A rank of a staff's list that has any link offers only its linked spells, so the unlinked ones could not be cast",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "protect companion",
+    "kind": "link",
+    "type": "spells",
+    "name": "Protect Companion"
+   },
+   {
+    "button": "data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "id": "0cbc35850248781529a3fa0a",
+  "name": "Zombie Staff (Greater)",
+  "why": "A rank of a staff's list that has any link offers only its linked spells, so the unlinked ones could not be cast",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "id": "495ff1e31a7f54feca399112",
+  "name": "Zombie Staff (Major)",
+  "why": "A rank of a staff's list that has any link offers only its linked spells, so the unlinked ones could not be cast",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "id": "c49cdfed37e861da58220e02",
+  "name": "Warding Escutcheon",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "66520eb101ea250aaa902ea3",
+  "name": "Warding Escutcheon (Greater)",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "89848d04e190a2b758beb471",
+  "name": "Wildwood Ink",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "aba7e6184bc2d40c37fb2c3f",
+  "name": "Wildwood Ink (Greater)",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "a0ffb414343510b16bdd32bc",
+  "name": "Wildwood Ink (Major)",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "563a956513b341c414c0c31e",
+  "name": "Wind at Your Back",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "57ac2702bc45448e1b504e68",
+  "name": "Windlass Bolas",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "42192dd387a176b0753795a4",
+  "name": "Wrestler's Armbands",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "a7ff77d8e65af3b313cf328a",
+  "name": "Wyrm's Wingspan (Greater Wyrm on the Wing)",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "62eece75bb221647c6c2c1b5",
+  "name": "Wyrm's Wingspan (Major Wyrm on the Wing)",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b00e378d96f3d04953eadcb8",
+  "name": "Wyrm's Wingspan (Wyrm on the Wing)",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ee091afa2f9327cc5e5e036b",
+  "name": "Wand of Dumbfounding Doom (3rd-Rank Spell)",
+  "why": "The converter kept merged or doubled traits (Emotion-Fear-Incapacitation-Magical-Mental-Prediction-Wand)",
+  "ops": [
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[1]"
+   }
+  ]
+ },
+ {
+  "id": "29e40e7f2cfc7f29342a19bd",
+  "name": "War Razor",
+  "why": "The converter kept merged or doubled traits (Deadly-D8)",
+  "ops": [
+   {
+    "remove": "data.traits[3]"
+   },
+   {
+    "remove": "data.traitsList[3]"
+   }
+  ]
+ },
+ {
+  "id": "c37eeac757d121a796f07fe4",
+  "name": "Watchful Portrait",
+  "why": "The converter kept merged or doubled traits (Magical-Scrying)",
+  "ops": [
+   {
+    "remove": "data.traits[2]"
+   },
+   {
+    "remove": "data.traitsList[2]"
+   }
+  ]
+ },
+ {
+  "id": "0a0ba1032b9fa83c28421839",
+  "name": "Wrecker",
+  "why": "The converter kept merged or doubled traits (Ranged-Trip)",
+  "ops": [
+   {
+    "remove": "data.traits[3]"
+   },
+   {
+    "remove": "data.traitsList[3]"
+   }
+  ]
+ }
+]

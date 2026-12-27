@@ -1,5 +1,53 @@
 [
  {
+  "new": "effects",
+  "name": "Mighty Bear",
+  "from": "c8affd6e3a83f21d715fdd47",
+  "why": "'The Enlarge spell you cast with your Great Bear feat is heightened to 4th rank': the Great Bear effect is the 1st-rank one",
+  "record": {
+   "description": "<p>You gain the effects of a 4th-rank enlarge spell until you leave your Ursine Avenger Form: you are Huge and clumsy 1, your reach increases by 10 feet, and you gain a +4 status bonus to melee damage.</p>",
+   "duration": 5,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "creatureSize",
+     "value": "huge",
+     "data": {
+      "predicate": [
+       "self:effect:ursine-avenger-form"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "melee",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "self:effect:ursine-avenger-form"
+      ]
+     }
+    },
+    {
+     "type": "allPenalty-status",
+     "field": "dex",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:effect:ursine-avenger-form"
+      ]
+     }
+    },
+    {
+     "type": "override",
+     "value": {
+      "reach": "15"
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "966639fc5494972c71f21d6f",
   "name": "Ursine Avenger Form",
   "why": "The form's effect wasn't offered on use: 'you gain a jaws unarmed attack ... and a claws unarmed attack'",
@@ -303,6 +351,19 @@
    {
     "set": "data.toggleOptions[0].name",
     "to": "Already have fire resistance equal to half your level"
+   }
+  ]
+ },
+ {
+  "id": "c8affd6e3a83f21d715fdd47",
+  "name": "Mighty Bear",
+  "why": "'The Enlarge spell you cast with your Great Bear feat is heightened to 4th rank'",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Mighty Bear"
+    }
    }
   ]
  },

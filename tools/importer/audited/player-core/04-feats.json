@@ -1,0 +1,2796 @@
+[
+ {
+  "id": "330b3c2466dbac3c59a23a8c",
+  "name": "Master Bard Spellcasting",
+  "why": "\"You gain the master spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the master spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "1e1d3863eda95a2341eabed1",
+  "name": "Master Cleric Spellcasting",
+  "why": "\"You gain the master spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the master spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "5211d90b4586618a2c69c3bf",
+  "name": "Master Druid Spellcasting",
+  "why": "\"You gain the master spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the master spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "8428acdda86c5bb93e6a2df1",
+  "name": "Master Witch Spellcasting",
+  "why": "\"You gain the master spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the master spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "8d46afd5e76f3611736355aa",
+  "name": "Master Wizard Spellcasting",
+  "why": "\"You gain the master spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the master spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "1ef8b2d7fbd184868ab9d54a",
+  "name": "Goblin Lore",
+  "why": "\"You also gain the Additional Lore general feat for Goblin Lore\": the Lore was never trained (Additional Lore raises it at 3rd, 7th and 15th)",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Goblin Lore",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Goblin Lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Goblin Lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Goblin Lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "51851521d7fe57c8796366f2",
+  "name": "Leshy Lore",
+  "why": "\"You also gain the Additional Lore general feat for Leshy Lore\": the Lore was never trained (Additional Lore raises it at 3rd, 7th and 15th)",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Leshy Lore",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Leshy Lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Leshy Lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Leshy Lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c85c81830ed4d88c03984d7b",
+  "name": "Orc Lore",
+  "why": "\"You also gain the Additional Lore general feat for Orc Lore\": the Lore was never trained (Additional Lore raises it at 3rd, 7th and 15th)",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Orc Lore",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Orc Lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Orc Lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Orc Lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "283b2cc4292e6cf21401472f",
+  "name": "Fast Recovery",
+  "why": "\"You regain twice as many Hit Points from resting\"; a reminder for the stages on a successful save",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Fast Recovery",
+     "type": "restHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": "{max(1,@actor.abilities.con.mod)*@actor.level}"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Fast Recovery",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "fortitude",
+     "value": "You reduce the stage of the disease or poison by 2.",
+     "outcome": "success",
+     "predicate": [
+      {
+       "not": "item:trait:virulent"
+      },
+      {
+       "or": [
+        "item:trait:disease",
+        "item:trait:poison"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Fast Recovery",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "fortitude",
+     "value": "You reduce the stage of the disease or poison by 3.",
+     "outcome": "criticalSuccess",
+     "predicate": [
+      {
+       "not": "item:trait:virulent"
+      },
+      {
+       "or": [
+        "item:trait:disease",
+        "item:trait:poison"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Fast Recovery",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "fortitude",
+     "value": "You reduce the stage of the virulent disease or poison by 1.",
+     "outcome": "success",
+     "predicate": [
+      "item:trait:virulent",
+      {
+       "or": [
+        "item:trait:disease",
+        "item:trait:poison"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Fast Recovery",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "fortitude",
+     "value": "You reduce the stage of the virulent disease or poison by 2.",
+     "outcome": "criticalSuccess",
+     "predicate": [
+      "item:trait:virulent",
+      {
+       "or": [
+        "item:trait:disease",
+        "item:trait:poison"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "6cf4cdca34f2567b13612fd5",
+  "name": "Favored Prey",
+  "why": "\"choose animals, beasts, dragons, or both fungi and plants as your favored prey\": nothing asks",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your favored prey.",
+     "flag": "favoredPrey",
+     "options": [
+      {
+       "_id": "b2b4f7c38ac2d52055cf24c9",
+       "name": "Animals",
+       "label": "Animals",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "animals",
+        "value": []
+       }
+      },
+      {
+       "_id": "cc80967f2073fac60ffa3587",
+       "name": "Beasts",
+       "label": "Beasts",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "beasts",
+        "value": []
+       }
+      },
+      {
+       "_id": "f6fc63d2d9235261815f6585",
+       "name": "Dragons",
+       "label": "Dragons",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "dragons",
+        "value": []
+       }
+      },
+      {
+       "_id": "cc5f840e6ca7dae5c06bad06",
+       "name": "Fungi and Plants",
+       "label": "Fungi and Plants",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fungi-and-plants",
+        "value": []
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "60ecb0b2b94abbe3d72b5eeb",
+  "name": "Favored Terrain",
+  "why": "\"Choose aquatic, arctic, desert ...\": nothing asks; the plains and sky bonuses had no numbers (swim and climb are its effects)",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your favored terrain.",
+     "flag": "favoredTerrain",
+     "rollOption": "favored-terrain",
+     "options": [
+      {
+       "_id": "728b64a71486032e784aabf9",
+       "name": "Aquatic",
+       "label": "Aquatic",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "aquatic",
+        "value": []
+       }
+      },
+      {
+       "_id": "faa6117c3a8c47fbe42ef5f5",
+       "name": "Arctic",
+       "label": "Arctic",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arctic",
+        "value": []
+       }
+      },
+      {
+       "_id": "985843d4b14a93cee981d55d",
+       "name": "Desert",
+       "label": "Desert",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "desert",
+        "value": []
+       }
+      },
+      {
+       "_id": "95da294c17d500f5d9d8942c",
+       "name": "Forest",
+       "label": "Forest",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "forest",
+        "value": []
+       }
+      },
+      {
+       "_id": "7c54a8afaf2814ee314bcad6",
+       "name": "Mountain",
+       "label": "Mountain",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "mountain",
+        "value": []
+       }
+      },
+      {
+       "_id": "b726dcdc778716679640b12a",
+       "name": "Plains",
+       "label": "Plains",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "plains",
+        "value": []
+       }
+      },
+      {
+       "_id": "822db6f0e679af8766eb293a",
+       "name": "Sky",
+       "label": "Sky",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "sky",
+        "value": []
+       }
+      },
+      {
+       "_id": "3a3dd4deb686f54e13b7723f",
+       "name": "Swamp",
+       "label": "Swamp",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "swamp",
+        "value": []
+       }
+      },
+      {
+       "_id": "bfe83e7dc6c1f364967fb68e",
+       "name": "Underground",
+       "label": "Underground",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "underground",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "in-favored-terrain"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Favored Terrain (plains)",
+     "type": "speedBonus",
+     "modifierType": "status",
+     "field": "",
+     "value": "10",
+     "predicate": [
+      "in-favored-terrain",
+      "feature:unimpeded-journey",
+      "favored-terrain:plains"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Favored Terrain (sky)",
+     "type": "speedBonus",
+     "modifierType": "status",
+     "field": "fly",
+     "value": "10",
+     "predicate": [
+      "in-favored-terrain",
+      "feature:unimpeded-journey",
+      "favored-terrain:sky"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "016c4ea58b72a1af45daba97",
+  "name": "Ferocious Shape",
+  "why": "The effect is Spell Effect: Untamed Form, so the bonus never applied",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "self:effect:spell-effect-untamed-form"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "60400794b9da4976fbf146f0",
+  "name": "Fiendish Magic",
+  "why": "\"Choose two of the following spells\": it asked once, and offered every class feature",
+  "ops": [
+   {
+    "remove": "data.choices[0]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the first spell.",
+     "query": "{\"type\":\"spells\",\"query\":{\"name\":{\"$regex\":\"^(Disguise Magic|False Vitality|Invisibility|See the Unseen|Shatter|Paranoia)$\",\"$options\":\"i\"}}}",
+     "flag": "fiendishMagicOne"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the second spell.",
+     "query": "{\"type\":\"spells\",\"query\":{\"name\":{\"$regex\":\"^(Disguise Magic|False Vitality|Invisibility|See the Unseen|Shatter|Paranoia)$\",\"$options\":\"i\"}}}",
+     "flag": "fiendishMagicTwo"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f4d96698c85937ff53feb81b",
+  "name": "Fighter Dedication",
+  "why": "\"You become trained in your choice of Acrobatics or Athletics\": nothing asks",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a skill.",
+     "flag": "fighterDedicationSkill",
+     "options": [
+      {
+       "_id": "ec433d9cf73adcb18e6b305b",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acrobatics",
+        "value": [
+         {
+          "_id": "25f2750c964325820f0b9de3",
+          "name": "Acrobatics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Fighter Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "845781ad83678a3b1cb8a988",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "badb9bb2b36704455b5e0425",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "athletics",
+        "value": [
+         {
+          "_id": "d5b13aca6a1b5211227aefdb",
+          "name": "Athletics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Fighter Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "9587a210ff1731d8cbf4e071",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Stance: Graceful Poise",
+  "why": "A stance with no effect to show it",
+  "record": {
+   "description": "<p>If you make your second Strike from Double Slice with an agile weapon, Double Slice counts as one attack when calculating your multiple attack penalty.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/skills/melee/weapons-crossed-daggers-orange.webp"
+  }
+ },
+ {
+  "id": "cfdfb2888a815270f8b26ae5",
+  "name": "Graceful Poise",
+  "why": "\"While you are in this stance\": its stance effect was missing",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Stance: Graceful Poise"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d29f9a6f9005ae3d862cf82f",
+  "name": "Hag Magic",
+  "why": "\"Choose one common spell of 4th rank or lower from those available to a coven\": it offered every class feature",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"spells\",\"query\":{\"name\":{\"$regex\":\"^(Augury|Charm|Clairaudience|Clairvoyance|Dream Message|Illusory Disguise|Nightmare|Earthbind|Humanoid Form|Mariner's Curse|Water Walk|Honeyed Words|Outcast's Curse)$\",\"$options\":\"i\"}}}"
+   }
+  ]
+ },
+ {
+  "id": "ccb1898e27a666a9675bc7ff",
+  "name": "Halfling Lore",
+  "why": "\"You also gain the Additional Lore general feat for Halfling Lore\": the feat and the Lore were missing",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Additional Lore"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Halfling Lore",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Halfling Lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Halfling Lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Halfling Lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Halo",
+  "why": "\"a halo ... that sheds light with the effects of a divine light cantrip\": nothing lit the token",
+  "record": {
+   "description": "<p>Your halo sheds light with the effects of a divine light cantrip, heightened to a spell rank equal to half your level rounded up. You can Sustain to suppress or reestablish the halo.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.halo",
+     "value": {
+      "prompt": "Your level",
+      "choices": [
+       {
+        "label": "1-6",
+        "value": "40"
+       },
+       {
+        "label": "7 or higher",
+        "value": "120"
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "light",
+     "value": {
+      "range": "@record.data.effects.halo",
+      "intensity": 3,
+      "color": "#e7f3f1",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/litany-of-righteousness.webp"
+  }
+ },
+ {
+  "id": "c57f017d21dae2aadaf6c85a",
+  "name": "Halo",
+  "why": "\"sheds light with the effects of a divine light cantrip\": an effect that lights the token",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Halo"
+    }
+   }
+  ]
+ },
+ {
+  "id": "32682b18be0581c925318e86",
+  "name": "Hazard Finder",
+  "why": "The toggle covered only AC; traps and hazards also count for Perception and saves",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "trap",
+       "hazard",
+       "vs-traps-and-hazards"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "or": [
+       "trap",
+       "hazard",
+       "vs-traps-and-hazards"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "201c552bdb3a36b5d1635625",
+  "name": "Heroic Presence",
+  "why": "\"the effects of a 6th-rank zealous conviction\": its effect exists but wasn't on the feat",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Spell Effect: Zealous Conviction"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e092ffd99a915cc3d9dc6a63",
+  "name": "Hold Mark",
+  "why": "An ancestry feat's pick was a class feature, so it was lost on a character without a class yet",
+  "ops": [
+   {
+    "set": "data.choices[0].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[2].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[3].data.value[0].data.type",
+    "to": "ancestryfeature"
+   }
+  ]
+ },
+ {
+  "id": "a1b032c642889efd04f6384c",
+  "name": "Nephilim Lore",
+  "why": "An ancestry feat's pick was a class feature, so it was lost on a character without a class yet",
+  "ops": [
+   {
+    "set": "data.choices[0].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   }
+  ]
+ },
+ {
+  "id": "6e1f9c7e17d86d3c3dc10739",
+  "name": "Nephilim Resistance",
+  "why": "An ancestry feat's pick was a class feature, so it was lost on a character without a class yet",
+  "ops": [
+   {
+    "set": "data.choices[0].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[2].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[3].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[4].data.value[0].data.type",
+    "to": "ancestryfeature"
+   }
+  ]
+ },
+ {
+  "id": "ccbbbdd55a84c380d1d39f01",
+  "name": "Homeward Bound",
+  "why": "\"twice per week\", not once",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 2,
+     "per": "P1W"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e132e2e7b86d31904b80fdd3",
+  "name": "Impossible Volley",
+  "why": "The –2 is for any weapon with the volley trait, not only volley 30; the toggle says it's this activity",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "impossible-volley"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "691c7544e201bfb3e4f518e7",
+  "name": "Intimidating Prowess",
+  "why": "Nothing produced \"target:physically-menaced\", so with a target the bonus never applied: a toggle for it",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "target:physically-menaced"
+   }
+  ]
+ },
+ {
+  "id": "62de5f845b814536d0da6f69",
+  "name": "Keen Magical Detection",
+  "why": "\"you can roll initiative twice and use the better result\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "keen-magical-detection"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Keen Magical Detection",
+     "type": "rollTwice",
+     "modifierType": "none",
+     "field": "initiative",
+     "value": "keep-higher",
+     "predicate": [
+      "keen-magical-detection"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Knowledge is Power",
+  "why": "\"a –1 circumstance penalty to either AC and saves ... same penalty to its attack\", for up to 1 minute",
+  "record": {
+   "description": "<p>You take a –1 circumstance penalty to either AC and saves against the next attack the wizard makes against you, or the next spell they cast that you need to defend against, and to your attack or DC the next time you attack them or cause them to attempt a save. Remove this effect once used.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "armorClassPenalty-circumstance",
+     "value": 1
+    },
+    {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "attackPenalty-circumstance",
+     "field": "all",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/buffs/arcane-knowledge.webp"
+  }
+ },
+ {
+  "id": "41bc4025bdd8cb1039956f18",
+  "name": "Knowledge is Power (Wizard)",
+  "why": "\"make the creature take a –1 circumstance penalty\": an effect for it",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Knowledge is Power"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1d8e6bf831f893ee1d4c033e",
+  "name": "Legendary Monster Hunter",
+  "why": "The +2 effects exist but weren't on the feat",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Legendary Monster Hunter"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Legendary Monster Warden"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a27feaa1e8bbf22c79abee27",
+  "name": "Leshy Superstition",
+  "why": "\"against a spell or magical effect\": an effect with only the magical trait didn't count",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "leshy-superstition",
+     {
+      "or": [
+       "arcane",
+       "divine",
+       "primal",
+       "occult",
+       "magical"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a23dfba57ea3e427ed184de2",
+  "name": "Lucky Keepsake",
+  "why": "\"You have a keepsake that grants you luck\": the linked word was lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You have a  that grants",
+    "to": "You have a keepsake that grants",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "42f1c4627bca56ae9f3c9d61",
+  "name": "Master Monster Hunter",
+  "why": "Leftover roll code: \"Recall-Knowledge (Nature)\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You can use Recall-Knowledge (Nature) to",
+    "to": "You can use Nature to",
+    "reason": "Leftover roll code"
+   }
+  ]
+ },
+ {
+  "id": "d6bb7580dac0f0b3af7fea98",
+  "name": "Masterful Companion",
+  "why": "\"your animal companion gains the Masterful Hunter benefit\": the three effects exist but weren't on the feat",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Share Hunter's Edge (Flurry, Masterful)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Share Hunter's Edge (Outwit, Masterful)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Share Hunter's Edge (Precision, Masterful)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "343e5ccdc1854945d7d85824",
+  "name": "Multifarious Muse",
+  "why": "It gave the muse's own feat and then asked for any 1st-level bard feat as a second one; the muse it adds grants the feat, as Order Explorer does",
+  "ops": [
+   {
+    "remove": "data.choices[1]"
+   },
+   {
+    "set": "data.choices[0].data.rollOption",
+    "to": "feat:multifarious-muse"
+   },
+   {
+    "set": "data.choices[0].data.flag",
+    "to": "multifariousMuse"
+   }
+  ]
+ },
+ {
+  "id": "41cc1d1305d7890eb3dea95a",
+  "name": "Natural Medicine",
+  "why": "Nothing turned on \"fresh-ingredients\", so the +2 never applied: a toggle for it",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "fresh-ingredients"
+   }
+  ]
+ },
+ {
+  "id": "1730406bb1dffa2fda7061d4",
+  "name": "Natural Skill",
+  "why": "\"trained proficiency rank in two skills of your choice\": nothing asks",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the first skill.",
+     "flag": "naturalSkillOne",
+     "options": [
+      {
+       "_id": "df87bfd7d92e62deed78014a",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acrobatics",
+        "value": [
+         {
+          "_id": "d62d6cbff95e839adb8766a9",
+          "name": "Acrobatics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "1c9fa0d86df0daffad045e9c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "b5eb4a4ee32264ea812d7210",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcana",
+        "value": [
+         {
+          "_id": "2eaef696bfeb91edf61eb83e",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "7022a8af50f1fdd19b3343da",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "552c95128ef10e9e055b670f",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "athletics",
+        "value": [
+         {
+          "_id": "2ba125e7c5adf6946b8ade45",
+          "name": "Athletics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "d830f4b0b3b7d404177247b3",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "e2c79b102dd0d7417458dc3f",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "crafting",
+        "value": [
+         {
+          "_id": "dfa9054e7214c2607e5efdcb",
+          "name": "Crafting",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "c7d546398ffc0e218a49ba30",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "7134e9efe28cd2c93af769d1",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deception",
+        "value": [
+         {
+          "_id": "7853497879471b5c39b49c6e",
+          "name": "Deception",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "e74212a63db9242f7afb74cf",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "af664853d9ecba68a9dfd6e3",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "diplomacy",
+        "value": [
+         {
+          "_id": "91a0e6a50c219fbc6f0a4982",
+          "name": "Diplomacy",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "ad2ac26dcfaedb1203ae886d",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "1fa9c7888e1c75476c2f659b",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "intimidation",
+        "value": [
+         {
+          "_id": "78e960d2c8aa14a2e6935046",
+          "name": "Intimidation",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "5a0f79161c3f414019ada7ff",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "2ffacac3ff2f769aad9e56d8",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "medicine",
+        "value": [
+         {
+          "_id": "45ebdd91d1025a1df9574640",
+          "name": "Medicine",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "0d27b7973c920f7811ee64cb",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "9a6a9ad2565e1d5e59eac1bc",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature",
+        "value": [
+         {
+          "_id": "2a836acc94b320d82dd38def",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "20125628e637eaf9b0e59c38",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "97e6adfd5ec900f028c8461d",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism",
+        "value": [
+         {
+          "_id": "96071999551be2e4682f5c01",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "5abdc27b686910b2640a12cd",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "3493d7a337e23cc6c9193cb1",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "performance",
+        "value": [
+         {
+          "_id": "64f61de6bd3c74af3b3cf38d",
+          "name": "Performance",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "7dfa95baef120d3958bbae3d",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "50acab21872281b228e66b05",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion",
+        "value": [
+         {
+          "_id": "9d282390cf2a7e6a2edec568",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "dfb85d301eb3fc8f756a69d8",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "0e11b6ba55551c14f96bdc2f",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "society",
+        "value": [
+         {
+          "_id": "08f9af2516601d867a810d34",
+          "name": "Society",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "5f8705dfe77b310fe6d3ec09",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "9fda5bdbbc9e101b46130762",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "stealth",
+        "value": [
+         {
+          "_id": "80536417c37b5d480c6826fe",
+          "name": "Stealth",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "736cbc8dba12389c8f4ca504",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "d1c6aad69a495c5f76bd1a2a",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "survival",
+        "value": [
+         {
+          "_id": "94b669b0e2e0822626a82852",
+          "name": "Survival",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "a847cdfd6f8d78db32bca951",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "07c929ddcf3133a4845233e8",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "thievery",
+        "value": [
+         {
+          "_id": "3a3b20b03e89590a8a926463",
+          "name": "Thievery",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "c99c5b43594d6565218c4001",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the second skill.",
+     "flag": "naturalSkillTwo",
+     "options": [
+      {
+       "_id": "8bc77f3837d39d8e535b4977",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acrobatics",
+        "value": [
+         {
+          "_id": "fc11021c8c8047e97aec5b9b",
+          "name": "Acrobatics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "f12928989dee63647b367230",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "0930fb086019ef44a58823cd",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcana",
+        "value": [
+         {
+          "_id": "84e6174a320de55dbfb958c4",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "06dbb28752a6a37cb18ef270",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "78eafeb2a3b510d918ea8903",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "athletics",
+        "value": [
+         {
+          "_id": "95ca39224190f199c5bc0ab6",
+          "name": "Athletics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "bab7b4119d2045aa370f66f4",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "e5825d9e758d65c2631e636b",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "crafting",
+        "value": [
+         {
+          "_id": "5b080aedace69051d9291d4c",
+          "name": "Crafting",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "e4e1d4b790b702ef66ba1024",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "59ea79b2731a363a67afd6c6",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deception",
+        "value": [
+         {
+          "_id": "c7a9b80928df8f0bee41bd80",
+          "name": "Deception",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "41afc0e53eecea63ef27fbac",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "8e85f9c2028318f7cc579b27",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "diplomacy",
+        "value": [
+         {
+          "_id": "13b8051911e30074d8a3ce74",
+          "name": "Diplomacy",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "9f573dbdff8c5de695abf371",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "5be731b8ae6b5ec269c1e55e",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "intimidation",
+        "value": [
+         {
+          "_id": "59cfbe806cb983c3cc96ce49",
+          "name": "Intimidation",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "ffa7eb0439467704eea380f2",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "b6ac9ea9e8942a627e2d036d",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "medicine",
+        "value": [
+         {
+          "_id": "4e5688edae55a9a88b673931",
+          "name": "Medicine",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "e1ba2dcf3a3777ae86a3bb41",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "f393d4572fc10cace254a53b",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature",
+        "value": [
+         {
+          "_id": "b9eb19ee1bc136d258925363",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "651cc53fa22c62bdc9793377",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "bda70b66f76849d1d1ab9c08",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism",
+        "value": [
+         {
+          "_id": "e40f53927ce9c6cbca390965",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "821bc026da3a5c08a7c7b5d1",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "1426478cd02cd5e055f8128f",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "performance",
+        "value": [
+         {
+          "_id": "d3d1d7d365899c9c914c8c34",
+          "name": "Performance",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "34d0f2033eea58d81f97df72",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "4f5f097df07354cfc49158c4",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion",
+        "value": [
+         {
+          "_id": "0c100a864096223a3a3c202e",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "e96f769985452bf4788bd0c4",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "9455235ac9cc4e3bb0592a79",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "society",
+        "value": [
+         {
+          "_id": "7321100eee746e9bdd5387df",
+          "name": "Society",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "692050aaed913bb936f9618b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "89e243ec150dbb3a1633aaee",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "stealth",
+        "value": [
+         {
+          "_id": "2a8cfae91e973a5a13fa688d",
+          "name": "Stealth",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "48a63b122cdeadcaebb60310",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "db8dc27d91074b4e5b58ecd8",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "survival",
+        "value": [
+         {
+          "_id": "f6793a92c805d5fcdf13ed8d",
+          "name": "Survival",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "bc2b7bdf55adbd61c4e9a7dd",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "7d363b32039c6b14f2d2d5e3",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "thievery",
+        "value": [
+         {
+          "_id": "320f5804669089b1c5b63153",
+          "name": "Thievery",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Natural Skill</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "23fd1681bfa3a9362c209eca",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "01f4b092bf245a400b45d61c",
+  "name": "Oddity Identification",
+  "why": "Leftover roll code in the text",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "When you Identify-Magic or Recall-Knowledge to",
+    "to": "When you Identify Magic or Recall Knowledge to",
+    "reason": "Leftover roll code"
+   },
+   {
+    "button": "data.description",
+    "find": "Identify Magic",
+    "kind": "link",
+    "type": "actions",
+    "name": "Identify Magic"
+   },
+   {
+    "button": "data.description",
+    "find": "Recall Knowledge",
+    "kind": "link",
+    "type": "actions",
+    "name": "Recall Knowledge"
+   }
+  ]
+ },
+ {
+  "id": "3678848ac80ac9dfce885a42",
+  "name": "Overextending Feint",
+  "why": "Its effect exists but wasn't on the feat: \"–2 circumstance penalty to all attack rolls against you\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Overextending Feint"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Stance: Paragon's Guard",
+  "why": "A stance with no effect to show it",
+  "record": {
+   "description": "<p>While you are in this stance, you constantly have your shield raised as if you'd used the Raise a Shield action.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/features/classes/shield-block.webp"
+  }
+ },
+ {
+  "id": "b10bea3b9bf3f6ee98bcf14e",
+  "name": "Paragon's Guard",
+  "why": "\"While you are in this stance\": its stance effect was missing",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Stance: Paragon's Guard"
+    }
+   }
+  ]
+ },
+ {
+  "id": "13c0e253dc348494b1db9271",
+  "name": "Plant Shape",
+  "why": "The effect is Spell Effect: Untamed Form, so the resistance never applied",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "self:effect:spell-effect-untamed-form",
+     {
+      "nor": [
+       "self:effect:spell-effect-plant-form-arboreal",
+       "self:effect:spell-effect-plant-form-flytrap"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "10a9ff02f6963709571d15e8",
+  "name": "Poison Weapon",
+  "why": "The feat has no frequency; what's limited is the poisons prepared (\"equal to your level\")",
+  "ops": [
+   {
+    "remove": "data.frequency"
+   }
+  ]
+ },
+ {
+  "id": "bed78f68ceb2c5a744ab8122",
+  "name": "Prairie Rider",
+  "why": "Nothing produced \"target:pony\", so with a target the bonus never applied: a toggle for a traditional halfling mount",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "halfling-mount"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:command-an-animal",
+     "halfling-mount"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "75ba0e4dd0e309c027774d18",
+  "name": "Premonition of Avoidance",
+  "why": "A hazard's save never says its source is a hazard, so the toggle did nothing",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "premonition-of-avoidance"
+    ]
+   }
+  ]
+ }
+]

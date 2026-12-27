@@ -1,0 +1,1505 @@
+[
+ {
+  "id": "7ee1c8b8667741fe1d65728d",
+  "name": "Arachnid Harness",
+  "why": "\"a climb Speed equal to half your land Speed ... If you use all your free limbs to help you Climb, your climb Speed equals your land Speed\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.arachnidHarness",
+      "value": {
+       "prompt": "How are you climbing?",
+       "choices": [
+        {
+         "label": "Limbs free (half Speed)",
+         "value": "half"
+        },
+        {
+         "label": "All free limbs (full Speed)",
+         "value": "land"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "speed",
+      "field": "climb",
+      "value": "@record.data.effects.arachnidHarness"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "481f995775073fe7054a69f8",
+  "name": "Beastmaster's Sigil - Ranged Weapon",
+  "why": "\"If you critically hit ... 1d6 persistent bleed\"; greater \"the bleed damage is 2d6\", major \"3d6\"; the weapon list read a field weapons don't have, so it was empty",
+  "ops": [
+   {
+    "set": "rules[1].value.filter",
+    "to": "data.type === \"weapon\" && !!data.range"
+   },
+   {
+    "set": "rules[2].value",
+    "to": "1d6 bleed-persistent"
+   },
+   {
+    "set": "rules[2].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.beastmastersSigil.is_beastmasters_sigil",
+      "item:id:@record.data.effects.effectBeastmastersSigilRangedWeapon",
+      "check:outcome:critical-success"
+     ]
+    }
+   },
+   {
+    "set": "rules[3].value",
+    "to": "2d6 bleed-persistent"
+   },
+   {
+    "set": "rules[3].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.beastmastersSigil.is_beastmasters_sigil_greater",
+      "item:id:@record.data.effects.effectBeastmastersSigilRangedWeapon",
+      "check:outcome:critical-success"
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "3d6 bleed-persistent",
+     "data": {
+      "predicate": [
+       "@record.data.effects.beastmastersSigil.is_beastmasters_sigil_major",
+       "item:id:@record.data.effects.effectBeastmastersSigilRangedWeapon",
+       "check:outcome:critical-success"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "b8de7585979eed1dd845664a",
+  "name": "Bendy-Arm Mutagen (Lesser)",
+  "why": "\"you increase your reach by 5 feet\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "reach": "@record.data.reach + 5"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fec89b6877d68c1d4bb1e373",
+  "name": "Bendy-Arm Mutagen (Moderate)",
+  "why": "\"you increase your reach by 5 feet\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "reach": "@record.data.reach + 5"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "77828f2e4fa3e2bb38691a99",
+  "name": "Bendy-Arm Mutagen (Greater)",
+  "why": "\"you increase your reach by 10 feet\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "reach": "@record.data.reach + 10"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d2561342c898371f3086dfe3",
+  "name": "Bendy-Arm Mutagen (Major)",
+  "why": "the item prints \"you increase your reach by 15 feet\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "reach": "@record.data.reach + 15"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "8f358a6eb34e13893eed2a73",
+  "name": "Blade Byrnie",
+  "why": "\"You pull a link from the armor, which transforms into a +1 striking dagger\"; greater \"+2 greater striking\", major \"+3 greater striking\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.bladeByrnie",
+      "value": {
+       "prompt": "Select the armor.",
+       "choices": [
+        {
+         "label": "Blade Byrnie (+1 striking)",
+         "value": "{\"potency\":1,\"dice\":2}"
+        },
+        {
+         "label": "Blade Byrnie (Greater) (+2 greater striking)",
+         "value": "{\"potency\":2,\"dice\":3}"
+        },
+        {
+         "label": "Blade Byrnie (Major) (+3 greater striking)",
+         "value": "{\"potency\":3,\"dice\":3}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "override",
+      "field": "",
+      "value": {
+       "granted_inventory": [
+        {
+         "_id": "blade-byrnie-dagger",
+         "name": "Blade Byrnie Dagger",
+         "unidentifiedName": "Blade Byrnie Dagger",
+         "recordType": "items",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/weapons/daggers/dagger-straight-blue.webp",
+         "carried": "equipped",
+         "data": {
+          "type": "weapon",
+          "itemCategory": "Simple",
+          "group": "Knife",
+          "damage": {
+           "damageType": "piercing",
+           "dice": 1,
+           "die": "d4"
+          },
+          "traits": [
+           "Agile",
+           "Finesse",
+           "Thrown-10",
+           "Versatile-S",
+           "Magical"
+          ],
+          "count": 1,
+          "carried": "equipped",
+          "range": null,
+          "reload": "-",
+          "baseItem": "dagger",
+          "hands": "1"
+         },
+         "fields": {
+          "invested": {
+           "hidden": true
+          },
+          "useBtn": {
+           "hidden": true
+          },
+          "handBtn": {
+           "hidden": false
+          },
+          "rangeToggleBtn": {
+           "hidden": true
+          },
+          "rangeToggleBtnDisabled": {
+           "hidden": true
+          },
+          "meleeToggleBtnDisabled": {
+           "hidden": false
+          },
+          "ammoFields": {
+           "hidden": true
+          },
+          "ammo": {
+           "hidden": true
+          },
+          "reloadBtn": {
+           "hidden": true
+          },
+          "loadedAmmo": {
+           "hidden": true
+          },
+          "ammoSelect": {
+           "hidden": true
+          },
+          "dropBtn": {
+           "hidden": true
+          },
+          "stowBtn": {
+           "hidden": true
+          },
+          "versatilePiercing": {
+           "hidden": true
+          },
+          "versatileBludgeoning": {
+           "hidden": true
+          },
+          "versatileSlashing": {
+           "hidden": false
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "attackBonus-item",
+      "field": "all",
+      "value": "@record.data.effects.bladeByrnie.potency",
+      "data": {
+       "predicate": [
+        "item:slug:blade-byrnie-dagger"
+       ]
+      }
+     },
+     {
+      "type": "weaponDiceCount",
+      "field": "",
+      "value": "@record.data.effects.bladeByrnie.dice",
+      "data": {
+       "predicate": [
+        "item:slug:blade-byrnie-dagger"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5785bde9cba314c7de11695d",
+  "name": "Bracers of Devotion",
+  "why": "Each benefit belongs to one blessing, and the shield's only \"While raised\"; \"or resistance 5 to holy and unholy if you're neither\"",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.bracersOfDevotion.is_blessed_armament",
+      "action:disarm"
+     ]
+    }
+   },
+   {
+    "set": "rules[2].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.bracersOfDevotion.is_blessed_shield",
+      "self:shield:raised",
+      "self:trait:unholy"
+     ]
+    }
+   },
+   {
+    "set": "rules[3].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.bracersOfDevotion.is_blessed_shield",
+      "self:shield:raised",
+      "self:trait:holy"
+     ]
+    }
+   },
+   {
+    "set": "rules[4].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.bracersOfDevotion.is_blessed_shield",
+      "self:shield:raised",
+      {
+       "nor": [
+        "self:trait:holy",
+        "self:trait:unholy"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "resistance",
+     "field": "Holy",
+     "value": 5,
+     "data": {
+      "predicate": [
+       "@record.data.effects.bracersOfDevotion.is_blessed_shield",
+       "self:shield:raised",
+       {
+        "nor": [
+         "self:trait:holy",
+         "self:trait:unholy"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "3de78f8be5cf8be3d88e5b91",
+  "name": "Cinnamon Seers",
+  "why": "\"+1 item bonus to checks to Recall Knowledge\": only four skills had it",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "skillBonus-item",
+      "field": "all",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "action:recall-knowledge"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7b5180d68a55bb9d15577534",
+  "name": "Cloister Robe",
+  "why": "\"resistance to damage from divine spells ... equal to half the robe's level\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.cloisterRobe",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Cloister Robe (Lesser)",
+         "value": "4"
+        },
+        {
+         "label": "Cloister Robe (Moderate)",
+         "value": "6"
+        },
+        {
+         "label": "Cloister Robe (Greater)",
+         "value": "7"
+        },
+        {
+         "label": "Cloister Robe (Major)",
+         "value": "9"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "Custom",
+      "value": "@record.data.effects.cloisterRobe",
+      "data": {
+       "definition": "[\"item:type:spell\",\"item:trait:divine\"]"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9c6c51ac954d3c78a48cc3e9",
+  "name": "Crackling Bubble Gum",
+  "why": "\"The item bonus is +1\", +2, +2 and +3 by type: its stacks added up untyped",
+  "ops": [
+   {
+    "set": "stackable",
+    "to": false
+   },
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.cracklingBubbleGum",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Crackling Bubble Gum (Lesser)",
+         "value": "1"
+        },
+        {
+         "label": "Crackling Bubble Gum (Moderate)",
+         "value": "2"
+        },
+        {
+         "label": "Crackling Bubble Gum (Greater)",
+         "value": "2"
+        },
+        {
+         "label": "Crackling Bubble Gum (Major)",
+         "value": "3"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "saveBonus-item",
+      "field": "all",
+      "value": "@record.data.effects.cracklingBubbleGum",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "item:trait:auditory",
+          "item:trait:sonic"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "adc5a21757201cef473db317",
+  "name": "Crackling Bubble Gum (Failure)",
+  "why": "\"a –10-foot item penalty to its Speed\": it has no stages",
+  "ops": [
+   {
+    "set": "stackable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "7cfad99b932587337efd1a38",
+  "name": "Deadweight Mutagen (Lesser)",
+  "why": "\"and to saving throws against effects that attempt to force you to move or knock you prone\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "forced-movement",
+         "inflicts:prone"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "0932faa968326d4ecf8182fa",
+  "name": "Deadweight Mutagen (Moderate)",
+  "why": "\"and to saving throws against effects that attempt to force you to move or knock you prone\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "forced-movement",
+         "inflicts:prone"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "022f79f3494ce961fbfe30ff",
+  "name": "Deadweight Mutagen (Greater)",
+  "why": "\"and to saving throws against effects that attempt to force you to move or knock you prone\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 3,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "forced-movement",
+         "inflicts:prone"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "5bee6684298e1afcac791ed1",
+  "name": "Deadweight Mutagen (Major)",
+  "why": "\"and to saving throws against effects that attempt to force you to move or knock you prone\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 4,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "forced-movement",
+         "inflicts:prone"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "6b7b8551b426fce384c6a03c",
+  "name": "Egg Cream Fizz",
+  "why": "\"Athletics checks to Climb, Leap, and Swim\": a High or Long Jump is a Leap",
+  "ops": [
+   {
+    "set": "rules[3].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.eggCreamFizz.is_strawberry",
+      {
+       "or": [
+        "action:climb",
+        "action:leap",
+        "action:high-jump",
+        "action:long-jump",
+        "action:swim"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "dd83653a652fbf00ed8f3acd",
+  "name": "Energizing Lattice",
+  "why": "\"make a weapon or unarmed attack Strike that deals 6d6 additional force damage. The latticework ceases glowing after the Strike\": it was on every Strike",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "action:energizing-lattice"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "0e39c17d23436d093f068d5e",
+  "name": "Energy Mutagen (Lesser)",
+  "why": "\"add 1 damage of the attuned energy type\": it had no type",
+  "ops": [
+   {
+    "set": "rules[5].valueType",
+    "to": "string"
+   },
+   {
+    "set": "rules[5].value",
+    "to": "1 @record.data.effects.energy.value"
+   }
+  ]
+ },
+ {
+  "id": "cd2fa098fb9243fcf0344c24",
+  "name": "Fury Cocktail (Lesser)",
+  "why": "Titanic: \"you become Large, are clumsy 1, and increase your reach by 5 feet (or by 10 feet if you started out Tiny)\"; Mournful asks for void healing, which no character option gave",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": {
+     "prompt": "Select an option",
+     "choices": [
+      {
+       "label": "Animalistic",
+       "value": "{\"value\":\"animalistic\",\"is_animalistic\":\"self:effect:fury-cocktail-lesser\",\"reach\":0}"
+      },
+      {
+       "label": "Double",
+       "value": "{\"value\":\"double\",\"is_double\":\"self:effect:fury-cocktail-lesser\",\"reach\":0}"
+      },
+      {
+       "label": "Mournful",
+       "value": "{\"value\":\"mournful\",\"is_mournful\":\"self:effect:fury-cocktail-lesser\",\"reach\":0}"
+      },
+      {
+       "label": "Skeptical",
+       "value": "{\"value\":\"skeptical\",\"is_skeptical\":\"self:effect:fury-cocktail-lesser\",\"reach\":0}"
+      },
+      {
+       "label": "Titanic",
+       "value": "{\"value\":\"titanic\",\"is_titanic\":\"self:effect:fury-cocktail-lesser\",\"reach\":5}"
+      },
+      {
+       "label": "Titanic (you are Tiny)",
+       "value": "{\"value\":\"titanic\",\"is_titanic\":\"self:effect:fury-cocktail-lesser\",\"reach\":10}"
+      },
+      {
+       "label": "Wyrmhide",
+       "value": "{\"value\":\"wyrmhide\",\"is_wyrmhide\":\"self:effect:fury-cocktail-lesser\",\"reach\":0}"
+      }
+     ],
+     "valueType": "object"
+    }
+   },
+   {
+    "set": "rules[5].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.furyCocktailLesser.is_mournful",
+      {
+       "not": {
+        "or": [
+         "self:negative-healing",
+         "self:trait:undead"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[6].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.furyCocktailLesser.is_mournful",
+      {
+       "or": [
+        "self:negative-healing",
+        "self:trait:undead"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "dex",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "@record.data.effects.furyCocktailLesser.is_titanic"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "reach": "@record.data.reach + @record.data.effects.furyCocktailLesser.reach"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "3d56649730c1fa16251b982f",
+  "name": "Fury Cocktail (Moderate)",
+  "why": "Titanic: \"you become Large, are clumsy 1, and increase your reach by 5 feet (or by 10 feet if you started out Tiny)\"; Mournful asks for void healing, which no character option gave",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": {
+     "prompt": "Select an option",
+     "choices": [
+      {
+       "label": "Animalistic",
+       "value": "{\"value\":\"animalistic\",\"is_animalistic\":\"self:effect:fury-cocktail-moderate\",\"reach\":0}"
+      },
+      {
+       "label": "Double",
+       "value": "{\"value\":\"double\",\"is_double\":\"self:effect:fury-cocktail-moderate\",\"reach\":0}"
+      },
+      {
+       "label": "Mournful",
+       "value": "{\"value\":\"mournful\",\"is_mournful\":\"self:effect:fury-cocktail-moderate\",\"reach\":0}"
+      },
+      {
+       "label": "Skeptical",
+       "value": "{\"value\":\"skeptical\",\"is_skeptical\":\"self:effect:fury-cocktail-moderate\",\"reach\":0}"
+      },
+      {
+       "label": "Titanic",
+       "value": "{\"value\":\"titanic\",\"is_titanic\":\"self:effect:fury-cocktail-moderate\",\"reach\":5}"
+      },
+      {
+       "label": "Titanic (you are Tiny)",
+       "value": "{\"value\":\"titanic\",\"is_titanic\":\"self:effect:fury-cocktail-moderate\",\"reach\":10}"
+      },
+      {
+       "label": "Wyrmhide",
+       "value": "{\"value\":\"wyrmhide\",\"is_wyrmhide\":\"self:effect:fury-cocktail-moderate\",\"reach\":0}"
+      }
+     ],
+     "valueType": "object"
+    }
+   },
+   {
+    "set": "rules[5].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.furyCocktailModerate.is_mournful",
+      {
+       "not": {
+        "or": [
+         "self:negative-healing",
+         "self:trait:undead"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[6].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.furyCocktailModerate.is_mournful",
+      {
+       "or": [
+        "self:negative-healing",
+        "self:trait:undead"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "dex",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "@record.data.effects.furyCocktailModerate.is_titanic"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "reach": "@record.data.reach + @record.data.effects.furyCocktailModerate.reach"
+     }
+    }
+   },
+   {
+    "mend": "description",
+    "find": "+3 item bonus to saves",
+    "to": "+2 item bonus to saves",
+    "reason": "the item says \"This bonus is +2 for a moderate fury cocktail\""
+   }
+  ]
+ },
+ {
+  "id": "838e413980a22a391e134f05",
+  "name": "Fury Cocktail (Greater)",
+  "why": "Titanic: \"you become Large, are clumsy 1, and increase your reach by 5 feet (or by 10 feet if you started out Tiny)\"; Mournful asks for void healing, which no character option gave",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": {
+     "prompt": "Select an option",
+     "choices": [
+      {
+       "label": "Animalistic",
+       "value": "{\"value\":\"animalistic\",\"is_animalistic\":\"self:effect:fury-cocktail-greater\",\"reach\":0}"
+      },
+      {
+       "label": "Double",
+       "value": "{\"value\":\"double\",\"is_double\":\"self:effect:fury-cocktail-greater\",\"reach\":0}"
+      },
+      {
+       "label": "Mournful",
+       "value": "{\"value\":\"mournful\",\"is_mournful\":\"self:effect:fury-cocktail-greater\",\"reach\":0}"
+      },
+      {
+       "label": "Skeptical",
+       "value": "{\"value\":\"skeptical\",\"is_skeptical\":\"self:effect:fury-cocktail-greater\",\"reach\":0}"
+      },
+      {
+       "label": "Titanic",
+       "value": "{\"value\":\"titanic\",\"is_titanic\":\"self:effect:fury-cocktail-greater\",\"reach\":5}"
+      },
+      {
+       "label": "Titanic (you are Tiny)",
+       "value": "{\"value\":\"titanic\",\"is_titanic\":\"self:effect:fury-cocktail-greater\",\"reach\":10}"
+      },
+      {
+       "label": "Wyrmhide",
+       "value": "{\"value\":\"wyrmhide\",\"is_wyrmhide\":\"self:effect:fury-cocktail-greater\",\"reach\":0}"
+      }
+     ],
+     "valueType": "object"
+    }
+   },
+   {
+    "set": "rules[5].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.furyCocktailGreater.is_mournful",
+      {
+       "not": {
+        "or": [
+         "self:negative-healing",
+         "self:trait:undead"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[6].data",
+    "to": {
+     "predicate": [
+      "@record.data.effects.furyCocktailGreater.is_mournful",
+      {
+       "or": [
+        "self:negative-healing",
+        "self:trait:undead"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "dex",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "@record.data.effects.furyCocktailGreater.is_titanic"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "reach": "@record.data.reach + @record.data.effects.furyCocktailGreater.reach"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "ee70b399e0e45a2cdf36e080",
+  "name": "Great Bear",
+  "why": "A 1st-rank enlarge: Large only, with clumsy 1, reach and +2 status damage",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "creatureSize",
+      "field": "",
+      "value": "large",
+      "data": {
+       "predicate": [
+        "self:effect:ursine-avenger-form"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus-status",
+      "field": "melee",
+      "value": 2,
+      "data": {
+       "predicate": [
+        "self:effect:ursine-avenger-form"
+       ]
+      }
+     },
+     {
+      "type": "allPenalty-status",
+      "field": "dex",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "self:effect:ursine-avenger-form"
+       ]
+      }
+     },
+     {
+      "type": "override",
+      "field": "",
+      "value": {
+       "reach": "10"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "019b05381b425e1f9a931c87",
+  "name": "Triangular Teeth",
+  "why": "\"the next Strike you make against the attacker before the end of your next turn\": this effect goes on the attacker, and the tattoo reads its mark",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "6275a0f982d6750ac8daee07",
+  "name": "Illuminated Folio",
+  "why": "\"weakness 5 to fire and to any ability with the water trait\": water isn't a damage type",
+  "ops": [
+   {
+    "set": "rules[2].field",
+    "to": "Custom"
+   },
+   {
+    "set": "rules[2].data",
+    "to": {
+     "definition": "[\"item:trait:water\"]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f9cabc88657b339cacaee4b7",
+  "name": "Numbing Tonic",
+  "why": "\"You gain the listed temporary Hit Points when you drink the elixir, and again at the start of each of your turns\"",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": {
+     "prompt": "Select an item variety.",
+     "choices": [
+      {
+       "label": "Numbing Tonic (Minor)",
+       "value": "{\"value\":\"numbing-tonic-minor\",\"is_numbing_tonic_minor\":\"self:effect:numbing-tonic\",\"temp\":2}"
+      },
+      {
+       "label": "Numbing Tonic (Lesser)",
+       "value": "{\"value\":\"numbing-tonic-lesser\",\"is_numbing_tonic_lesser\":\"self:effect:numbing-tonic\",\"temp\":5}"
+      },
+      {
+       "label": "Numbing Tonic (Moderate)",
+       "value": "{\"value\":\"numbing-tonic-moderate\",\"is_numbing_tonic_moderate\":\"self:effect:numbing-tonic\",\"temp\":10}"
+      },
+      {
+       "label": "Numbing Tonic (Greater)",
+       "value": "{\"value\":\"numbing-tonic-greater\",\"is_numbing_tonic_greater\":\"self:effect:numbing-tonic\",\"temp\":15}"
+      },
+      {
+       "label": "Numbing Tonic (Major)",
+       "value": "{\"value\":\"numbing-tonic-major\",\"is_numbing_tonic_major\":\"self:effect:numbing-tonic\",\"temp\":20}"
+      },
+      {
+       "label": "Numbing Tonic (True)",
+       "value": "{\"value\":\"numbing-tonic-true\",\"is_numbing_tonic_true\":\"self:effect:numbing-tonic\",\"temp\":25}"
+      }
+     ],
+     "valueType": "object"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": "@record.data.effects.numbingTonic.temp"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d1f4a795f35c370d179102db",
+  "name": "Soaring Wings",
+  "why": "\"a fly Speed equal to either your land Speed or 20 feet, whichever is greater\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": 20
+    }
+   }
+  ]
+ },
+ {
+  "id": "ce33c5559b1f9ed138152425",
+  "name": "Sparkler",
+  "why": "\"bright light in a 10-foot radius (and dim light for the next 10 feet)\": it was dim from 5 feet",
+  "ops": [
+   {
+    "set": "rules[0].value.range",
+    "to": "20"
+   }
+  ]
+ },
+ {
+  "id": "b7f7aa6122f19428b970be5d",
+  "name": "Stone Body Mutagen (Lesser)",
+  "why": "\"Your Speeds are reduced by 10 feet\", not only the land Speed",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "all-speeds"
+   }
+  ]
+ },
+ {
+  "id": "4dd0d51c8ef9daecc6659e0a",
+  "name": "Stone Body Mutagen (Moderate)",
+  "why": "\"Your Speeds are reduced by 10 feet\", not only the land Speed",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "all-speeds"
+   }
+  ]
+ },
+ {
+  "id": "8c135f2db37f9f946c58b51e",
+  "name": "Stone Body Mutagen (Greater)",
+  "why": "\"Your Speeds are reduced by 10 feet\", not only the land Speed",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "all-speeds"
+   }
+  ]
+ },
+ {
+  "id": "35af5e2d586be0acff77cc60",
+  "name": "Tactician's Helm (Move It!)",
+  "why": "\"until the end of this turn\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 0
+   }
+  ]
+ },
+ {
+  "id": "0243afcf1cb2d48f7aa834f4",
+  "name": "Theatrical Mutagen (Lesser)",
+  "why": "\"If you're untrained in any of these skills, your proficiency bonus is equal to your level\": a trained character got its level twice",
+  "ops": [
+   {
+    "set": "rules[3].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   },
+   {
+    "set": "rules[4].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   },
+   {
+    "set": "rules[5].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "615545531038ee42093ddc96",
+  "name": "Theatrical Mutagen (Moderate)",
+  "why": "\"If you're untrained in any of these skills, your proficiency bonus is equal to your level\": a trained character got its level twice",
+  "ops": [
+   {
+    "set": "rules[3].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   },
+   {
+    "set": "rules[4].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   },
+   {
+    "set": "rules[5].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "9bd985839be86d5f42adc4b0",
+  "name": "Theatrical Mutagen (Greater)",
+  "why": "\"If you're untrained in any of these skills, your proficiency bonus is equal to your level\": a trained character got its level twice",
+  "ops": [
+   {
+    "set": "rules[3].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   },
+   {
+    "set": "rules[4].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   },
+   {
+    "set": "rules[5].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "09d1c1d760f0aff4c7ab6b0b",
+  "name": "Theatrical Mutagen (Major)",
+  "why": "\"If you're untrained in any of these skills, your proficiency bonus is equal to your level\": a trained character got its level twice",
+  "ops": [
+   {
+    "set": "rules[3].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   },
+   {
+    "set": "rules[4].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   },
+   {
+    "set": "rules[5].data",
+    "to": {
+     "predicate": [
+      "proficiency:untrained"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c1ba7b0e7964689146b7e72b",
+  "name": "Tome of Restorative Cleansing",
+  "why": "\"The creature gains 1d8\", 2d8 or 3d8 \"temporary Hit Points\" by type: it was always 3d8",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.tomeOfRestorativeCleansing",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Tome of Restorative Cleansing (Lesser)",
+         "value": "1"
+        },
+        {
+         "label": "Tome of Restorative Cleansing (Moderate)",
+         "value": "2"
+        },
+        {
+         "label": "Tome of Restorative Cleansing (Greater)",
+         "value": "3"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "tempHp": "@roll({@record.data.effects.tomeOfRestorativeCleansing}d8)"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ba69bc1049e0e069c5ce80b9",
+  "name": "Weapon Siphon Bomb Fitted",
+  "why": "\"The next three attacks made with the weapon deal 1d4 damage\": only that weapon, and stacks added more dice",
+  "ops": [
+   {
+    "set": "stackable",
+    "to": false
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "item:id:@record.data.effects.siphonWeapon"
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "choiceSet",
+     "field": "data.effects.siphonWeapon",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "2a61d67103f7831002926987",
+  "name": "Whispering Staff (Enemy)",
+  "why": "\"that creature is off-guard to you\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "field": "",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "dfd8b974bfefa66a219387f9",
+  "name": "Wolfjaw Armor",
+  "why": "\"a jaws unarmed attack ... 1d8 piercing damage plus 1 cold damage, is in the brawling group, and has the trip and unarmed traits\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "",
+      "value": {
+       "granted_inventory": [
+        {
+         "_id": "wolfjaw-jaws",
+         "name": "Wolfjaw Jaws",
+         "unidentifiedName": "Wolfjaw Jaws",
+         "recordType": "items",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-long-red.webp",
+         "carried": "equipped",
+         "data": {
+          "type": "weapon",
+          "itemCategory": "Unarmed",
+          "group": "Brawling",
+          "damage": {
+           "damageType": "piercing",
+           "dice": 1,
+           "die": "d8"
+          },
+          "traits": [
+           "Trip",
+           "Unarmed"
+          ],
+          "count": 1,
+          "carried": "equipped"
+         },
+         "fields": {
+          "invested": {
+           "hidden": true
+          },
+          "useBtn": {
+           "hidden": true
+          },
+          "handBtn": {
+           "hidden": false
+          },
+          "rangeToggleBtn": {
+           "hidden": true
+          },
+          "rangeToggleBtnDisabled": {
+           "hidden": true
+          },
+          "meleeToggleBtnDisabled": {
+           "hidden": false
+          },
+          "ammoFields": {
+           "hidden": true
+          },
+          "ammo": {
+           "hidden": true
+          },
+          "reloadBtn": {
+           "hidden": true
+          },
+          "loadedAmmo": {
+           "hidden": true
+          },
+          "ammoSelect": {
+           "hidden": true
+          },
+          "dropBtn": {
+           "hidden": true
+          },
+          "stowBtn": {
+           "hidden": true
+          },
+          "versatilePiercing": {
+           "hidden": true
+          },
+          "versatileBludgeoning": {
+           "hidden": true
+          },
+          "versatileSlashing": {
+           "hidden": true
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "all",
+      "value": "1 cold",
+      "data": {
+       "predicate": [
+        "item:slug:wolfjaw-jaws"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "23d8ea839d9e9575b6ce1bb3",
+  "name": "Ancestral Geometry",
+  "why": "\"you gain a +1 item bonus to one Lore skill related to the ancestor\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "skillBonus-item",
+     "field": "lore-skill-check",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "environment:the-ancestors-lore"
+      ]
+     }
+    }
+   }
+  ]
+ }
+]

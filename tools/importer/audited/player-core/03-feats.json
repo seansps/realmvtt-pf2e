@@ -1,0 +1,1389 @@
+[
+ {
+  "id": "b678f15939587e48f75be4da",
+  "name": "Basic Bard Spellcasting",
+  "why": "\"You gain the basic spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the basic spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "6eec40aa170136b2e9dcbc55",
+  "name": "Basic Cleric Spellcasting",
+  "why": "\"You gain the basic spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the basic spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "e117175de095bcf64f352c4d",
+  "name": "Basic Druid Spellcasting",
+  "why": "\"You gain the basic spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the basic spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "d4312aaa88d83e0a3e08c000",
+  "name": "Basic Witch Spellcasting",
+  "why": "\"You gain the basic spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the basic spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "b2b5099bda9c94e0bfaba75b",
+  "name": "Basic Wizard Spellcasting",
+  "why": "\"You gain the basic spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the basic spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "b14dd59de9b1497b2231a0ef",
+  "name": "Expert Bard Spellcasting",
+  "why": "\"You gain the expert spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the expert spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "618b4f4aee1f062f012a13cf",
+  "name": "Expert Cleric Spellcasting",
+  "why": "\"You gain the expert spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the expert spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "f283c6bc8c8fef05a6778f96",
+  "name": "Expert Druid Spellcasting",
+  "why": "\"You gain the expert spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the expert spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "1fc71a216d6e845153f6265e",
+  "name": "Expert Witch Spellcasting",
+  "why": "\"You gain the expert spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the expert spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "f0a84b904e8333e082a2cacc",
+  "name": "Expert Wizard Spellcasting",
+  "why": "\"You gain the expert spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the expert spellcasting benefits.",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   }
+  ]
+ },
+ {
+  "id": "8c3e2032c141452d0644373b",
+  "name": "Advanced Arcana",
+  "why": "\"You gain one wizard feat\": nothing asks which; half of 20th level caps it at 10th",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a wizard feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^wizard$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedArcana"
+    }
+   }
+  ]
+ },
+ {
+  "id": "af84a244e6c689a7c1fa845f",
+  "name": "Advanced Dogma",
+  "why": "\"You gain one cleric feat\": nothing asks which; half of 20th level caps it at 10th",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a cleric feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^cleric$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedDogma"
+    }
+   }
+  ]
+ },
+ {
+  "id": "60f8273eff9ac33d270ffb99",
+  "name": "Advanced Hunter's Trick",
+  "why": "\"You gain one ranger feat\": nothing asks which; half of 20th level caps it at 10th",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a ranger feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^ranger$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedHuntersTrick"
+    }
+   }
+  ]
+ },
+ {
+  "id": "814e6a886f20dc57f9cae540",
+  "name": "Advanced Maneuver",
+  "why": "\"You gain one fighter feat\": nothing asks which; half of 20th level caps it at 10th",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a fighter feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^fighter$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedManeuver"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f8b5f17fb111c0153930db01",
+  "name": "Advanced Muse's Whispers",
+  "why": "\"You gain one bard feat\": nothing asks which; half of 20th level caps it at 10th",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a bard feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^bard$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedMusesWhispers"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f33f7bb62047b3f59b7df8df",
+  "name": "Advanced Trickery",
+  "why": "\"You gain one rogue feat\": nothing asks which; half of 20th level caps it at 10th",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rogue feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rogue$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedTrickery"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9f3b3b0cb9ff838f2d6c49d3",
+  "name": "Advanced Wilding",
+  "why": "\"You gain one druid feat\": nothing asks which; half of 20th level caps it at 10th",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a druid feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^druid$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedWilding"
+    }
+   }
+  ]
+ },
+ {
+  "id": "068ffac2bcb1e223f675e575",
+  "name": "Advanced Witchcraft",
+  "why": "\"You gain one witch feat\": nothing asks which; half of 20th level caps it at 10th",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a witch feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^witch$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedWitchcraft"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fe463d326dd20c7fd74da915",
+  "name": "Advanced Weapon Training",
+  "why": "\"Choose a weapon group\": nothing asks, so its modifier (item:group from the flag) never applies",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a weapon group.",
+     "flag": "advancedWeaponTraining",
+     "options": [
+      {
+       "_id": "ea661fc5953f8575a1932cf6",
+       "name": "Axe",
+       "label": "Axe",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "axe",
+        "value": []
+       }
+      },
+      {
+       "_id": "55eedaf53a037006cfe2ac7d",
+       "name": "Brawling",
+       "label": "Brawling",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "brawling",
+        "value": []
+       }
+      },
+      {
+       "_id": "aabab35a0671f28cb9accc4c",
+       "name": "Club",
+       "label": "Club",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "club",
+        "value": []
+       }
+      },
+      {
+       "_id": "194987afec3ca66ffe50d48b",
+       "name": "Dart",
+       "label": "Dart",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "dart",
+        "value": []
+       }
+      },
+      {
+       "_id": "ca69e706c0133cb37dba6bca",
+       "name": "Flail",
+       "label": "Flail",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "flail",
+        "value": []
+       }
+      },
+      {
+       "_id": "a646f40376a73686b4e8a0e9",
+       "name": "Hammer",
+       "label": "Hammer",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "hammer",
+        "value": []
+       }
+      },
+      {
+       "_id": "ec6ddd7219edda8af6cac94b",
+       "name": "Knife",
+       "label": "Knife",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "knife",
+        "value": []
+       }
+      },
+      {
+       "_id": "bc81c4ad850258ff5f65d181",
+       "name": "Pick",
+       "label": "Pick",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "pick",
+        "value": []
+       }
+      },
+      {
+       "_id": "0486aaebe402f1a979f3ee2e",
+       "name": "Polearm",
+       "label": "Polearm",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "polearm",
+        "value": []
+       }
+      },
+      {
+       "_id": "6451dc8fb0954eb0842128a2",
+       "name": "Shield",
+       "label": "Shield",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "shield",
+        "value": []
+       }
+      },
+      {
+       "_id": "265ddff4e780672d5726a657",
+       "name": "Spear",
+       "label": "Spear",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "spear",
+        "value": []
+       }
+      },
+      {
+       "_id": "f54fc77808f52bffb9dbde1a",
+       "name": "Sword",
+       "label": "Sword",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "sword",
+        "value": []
+       }
+      },
+      {
+       "_id": "52bff4b18f1720cf09780527",
+       "name": "Bomb",
+       "label": "Bomb",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "bomb",
+        "value": []
+       }
+      },
+      {
+       "_id": "7bcbd8466c613a043b1ed36d",
+       "name": "Bow",
+       "label": "Bow",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "bow",
+        "value": []
+       }
+      },
+      {
+       "_id": "dc3f9b56c6baf006fabf4a53",
+       "name": "Crossbow",
+       "label": "Crossbow",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "crossbow",
+        "value": []
+       }
+      },
+      {
+       "_id": "d330c2fc552198ce6c432dfc",
+       "name": "Firearm",
+       "label": "Firearm",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "firearm",
+        "value": []
+       }
+      },
+      {
+       "_id": "7ff040f48025a160728e4de3",
+       "name": "Sling",
+       "label": "Sling",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "sling",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "item:group:@record.data.flags.advancedWeaponTraining",
+     "item:category:advanced"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a468514bab78c86c1633a3de",
+  "name": "Advantageous Assault",
+  "why": "\"Failure: You deal damage equal to the number of weapon damage dice, or that number + 2 if you're wielding the weapon in two hands\" was missing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Advantageous Assault (failure)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@weapon.system.damage.dice",
+     "failureOnly": true,
+     "predicate": [
+      "advantageous-assault",
+      {
+       "not": "item:hands-held:2"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Advantageous Assault (failure, two hands)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "{@weapon.system.damage.dice+2}",
+     "failureOnly": true,
+     "predicate": [
+      "advantageous-assault",
+      "item:hands-held:2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b3fcf205d5cb02fcc637d042",
+  "name": "Ancestral Suspicion",
+  "why": "The Perception bonus is only for finding out if a creature is controlled, but was on for every Sense Motive; \"When you roll a success on a saving throw against such an effect, you get a critical success\" was missing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "ancestral-suspicion"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Ancestral Suspicion (vs control)",
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "fieldAdjust": "saving-throw",
+     "adjustment": {
+      "all": "none",
+      "success": "one-degree-better",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "predicate": [
+      "inflicts:controlled"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "806702fd915ff5def548ea37",
+  "name": "Animal Companion (Ranger)",
+  "why": "\"your animal companion gains the action's benefits and your hunter's edge benefit\": the three effects exist but weren't on the feat",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Share Hunter's Edge (Flurry)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Share Hunter's Edge (Outwit)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Share Hunter's Edge (Precision)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b516982a4304b70126b6339b",
+  "name": "Avenge Ally",
+  "why": "\"Roll twice on the attack roll and use the higher result\" had no automation",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "avenge-ally"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Avenge Ally",
+     "type": "rollTwice",
+     "modifierType": "none",
+     "field": "strike-attack-roll",
+     "value": "keep-higher",
+     "predicate": [
+      "avenge-ally"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "0b33f45e254982f198623f21",
+  "name": "Blessed Blood (Nephilim)",
+  "why": "The damage button rolled \"traits:holy\"; the blood deals 1d6 spirit, as holy water",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "similar to those of . Whenever",
+    "to": "similar to those of holy water. Whenever",
+    "reason": "A link of the source text was dropped in conversion, leaving a gap"
+   },
+   {
+    "button": "data.description",
+    "find": "holy water",
+    "kind": "link",
+    "type": "items",
+    "name": "Holy Water",
+    "nth": 1
+   },
+   {
+    "unlink": "data.description",
+    "find": "traits:holy"
+   },
+   {
+    "mend": "data.description",
+    "find": "takes traits:holy damage with",
+    "to": "takes 1d6 spirit damage with",
+    "reason": "The damage formula was replaced by a leftover code"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 spirit",
+    "kind": "damage",
+    "formula": "1d6 spirit"
+   }
+  ]
+ },
+ {
+  "id": "f5465458bc35a7f1cfe1f4b3",
+  "name": "Bloody Debilitation",
+  "why": "Bleed damage is persistent; the button rolled it as a normal hit",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "3d6 bleed Damage"
+   },
+   {
+    "mend": "data.description",
+    "find": "takes 3d6 bleed Damage damage",
+    "to": "takes 3d6 persistent bleed damage",
+    "reason": "Doubled by the conversion of the damage button"
+   },
+   {
+    "button": "data.description",
+    "find": "3d6 persistent bleed",
+    "kind": "damage",
+    "formula": "3d6 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "4755117f7e18904d57e680c0",
+  "name": "Callow May",
+  "why": "\"If you roll Deception for initiative, foes in that combat encounter that haven't acted yet are off-guard against you\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Callow May (foes that haven't acted)",
+     "type": "offGuardTarget",
+     "modifierType": "none",
+     "field": "",
+     "value": "",
+     "predicate": [
+      "encounter:round:1",
+      {
+       "lt": [
+        "self:participant:initiative:rank",
+        "target:participant:initiative:rank"
+       ]
+      },
+      "self:participant:initiative:stat:deception"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "eda043f44ed350067257fd05",
+  "name": "Castigating Weapon",
+  "why": "Its effect exists but wasn't on the feat: \"your Strikes ... deal additional spirit damage until the end of your turn\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Castigating Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2df0d874f26a5ff9ef310fdc",
+  "name": "Celestial Magic",
+  "why": "\"Choose two of the following spells\": it asked once, and offered every class feature",
+  "ops": [
+   {
+    "remove": "data.choices[0]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the first spell.",
+     "query": "{\"type\":\"spells\",\"query\":{\"name\":{\"$regex\":\"^(Clear Mind|Everlight|Humanoid Form|Revealing Light|Share Life|Sure Footing)$\",\"$options\":\"i\"}}}",
+     "flag": "celestialMagicOne"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the second spell.",
+     "query": "{\"type\":\"spells\",\"query\":{\"name\":{\"$regex\":\"^(Clear Mind|Everlight|Humanoid Form|Revealing Light|Share Life|Sure Footing)$\",\"$options\":\"i\"}}}",
+     "flag": "celestialMagicTwo"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d9465a66bc1f91bd45e2d1d9",
+  "name": "Channeling Block",
+  "why": "Its effect exists but wasn't on the feat",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Channeling Block"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9a540c2df89d876b3c432b05",
+  "name": "Changeling Lore",
+  "why": "\"You also gain the Additional Lore general feat for Hag Lore\": the Lore was never trained (Additional Lore raises it at 3rd, 7th and 15th)",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Hag Lore",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Hag Lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Hag Lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Hag Lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "374b1d65a088cf71aabbb660",
+  "name": "Dwarven Lore",
+  "why": "\"You also gain the Additional Lore general feat for Dwarf Lore\": the Lore was never trained (Additional Lore raises it at 3rd, 7th and 15th)",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Dwarf Lore",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Dwarf Lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Dwarf Lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Dwarf Lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "590d1b09872ae2f3a2474142",
+  "name": "Elven Lore",
+  "why": "\"You also gain the Additional Lore general feat for Elf Lore\": the Lore was never trained (Additional Lore raises it at 3rd, 7th and 15th)",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Elf Lore",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Elf Lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Elf Lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Elf Lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Cloak of Poison",
+  "why": "\"For 1 minute, any creature that touches you ... takes 3d6 poison\": it lasts and had no effect",
+  "record": {
+   "description": "<p>Any creature that touches you or damages you with an unarmed attack or melee weapon without the reach trait takes 3d6 poison damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [],
+   "portrait": "/icons/fantasy/skills/aberrant/toxic-green-flames.webp"
+  }
+ },
+ {
+  "id": "a1b4f192238dd8978868f93d",
+  "name": "Cloak of Poison",
+  "why": "\"For 1 minute\": an effect to show it",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Cloak of Poison"
+    }
+   }
+  ]
+ },
+ {
+  "id": "53108d9f8a79239eefdf96c4",
+  "name": "Cultural Adaptability",
+  "why": "\"one 1st-level ancestry feat from the ancestry you chose\": the query named a value the game doesn't have and searched features, so it offered nothing",
+  "ops": [
+   {
+    "remove": "data.choices[0]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a 1st-level ancestry feat of your adopted ancestry.",
+     "flag": "culturalAdaptability",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$not": {
+         "$elemMatch": {
+          "$regex": "^lineage$",
+          "$options": "i"
+         }
+        }
+       },
+       "data.level": 1,
+       "data.type": "ancestry"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "3dbfbd441afc33cb79bacd37",
+  "name": "Dazing Blow",
+  "why": "\"The weapon damage from this Strike is bludgeoning damage\": its toggle did nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Dazing Blow (bludgeoning)",
+     "type": "weaponDamageType",
+     "modifierType": "none",
+     "field": "",
+     "value": "bludgeoning",
+     "predicate": [
+      "dazing-blow"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bb953b08149fc63d4151072c",
+  "name": "Deadly Aim",
+  "why": "\"at a –2 penalty\" is untyped, not circumstance",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.modifierType",
+    "to": "none"
+   }
+  ]
+ },
+ {
+  "id": "737000b21eee79fd6262d754",
+  "name": "Deadly Simplicity",
+  "why": "\"increase the damage die size of that weapon by one step\" had no automation",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Deadly Simplicity",
+     "type": "weaponDieSize",
+     "modifierType": "none",
+     "field": "",
+     "value": "upgrade",
+     "predicate": [
+      "item:deity-favored",
+      {
+       "or": [
+        "item:category:simple",
+        {
+         "and": [
+          "item:category:unarmed",
+          "item:damage:die:faces:4"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ac167ce5bd3ba2464a138b04",
+  "name": "Deimatic Display",
+  "why": "\"+2 circumstance bonus to the check against animal, fungus, and plant creatures and ... –2 circumstance penalty against other creatures\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "deimatic-display"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Deimatic Display (animal, fungus or plant)",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "intimidation",
+     "fieldSkill": "intimidation",
+     "value": "2",
+     "predicate": [
+      "deimatic-display",
+      "action:demoralize",
+      {
+       "or": [
+        "target:trait:animal",
+        "target:trait:fungus",
+        "target:trait:plant"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Deimatic Display (other creatures)",
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "intimidation",
+     "fieldSkill": "intimidation",
+     "value": "2",
+     "predicate": [
+      "deimatic-display",
+      "action:demoralize",
+      {
+       "nor": [
+        "target:trait:animal",
+        "target:trait:fungus",
+        "target:trait:plant"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ff608ea38378bcb9be3bb646",
+  "name": "Deity's Protection",
+  "why": "Its effect exists but wasn't on the feat: \"you gain resistance to all damage until the start of your next turn\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Deity's Protection"
+    }
+   }
+  ]
+ },
+ {
+  "id": "95228c410f1444b2f9c789b4",
+  "name": "Disarming Twist",
+  "why": "\"If you're in Disarming Stance, you gain a +1 circumstance bonus to the attack roll\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "disarming-twist"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Disarming Twist (Disarming Stance)",
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": "1",
+     "predicate": [
+      "disarming-twist",
+      {
+       "or": [
+        "disarming-stance",
+        "self:effect:stance-disarming-stance"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a0c3a56da7603b0dea9f013f",
+  "name": "Dispelling Slice",
+  "why": "The counteract button rolled an untrained \"Class Lore\", not \"your class DC – 10\": no button is better than a wrong one",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "counteract"
+   }
+  ]
+ },
+ {
+  "id": "dc43fe2d70ceac50fec06efc",
+  "name": "Divine Castigation",
+  "why": "\"The spell deals spirit damage when used this way\": its toggle did nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Divine Castigation (spirit damage)",
+     "type": "spellDamageType",
+     "modifierType": "none",
+     "field": "",
+     "value": "spirit",
+     "predicate": [
+      "divine-castigation",
+      {
+       "or": [
+        "self:trait:holy",
+        "self:trait:unholy"
+       ]
+      },
+      {
+       "or": [
+        "item:slug:harm",
+        "item:slug:heal"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "47012d4cf825a38a4fe14967",
+  "name": "Divine Infusion",
+  "why": "Its effect exists but wasn't on the feat: \"the target then deals an additional 1d6 damage\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Divine Infusion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "942a226eab420e6729f59896",
+  "name": "Divine Rebuttal",
+  "why": "\"If you are holy or unholy, the Strike gains that trait\": its toggle did nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Divine Rebuttal (holy)",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Holy",
+     "predicate": [
+      "divine-rebuttal",
+      "item:deity-favored",
+      "self:trait:holy"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Divine Rebuttal (unholy)",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Unholy",
+     "predicate": [
+      "divine-rebuttal",
+      "item:deity-favored",
+      "self:trait:unholy"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "387c75f232e67983ddeb720e",
+  "name": "Divine Weapon",
+  "why": "The feat's effect already adds the 1d4 spirit (2d4 against the opposing trait) to the chosen weapon; the feat's own modifier would add it again to any Strike",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "02a1f591260f30dadbe33042",
+  "name": "Dream May",
+  "why": "\"You regain HP equal to your Constitution modifier × double your level (instead of just × your level)\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Dream May",
+     "type": "restHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": "{max(1,@actor.abilities.con.mod)*@actor.level}"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c46b80c5f2ab79ed5c4a3df0",
+  "name": "Dueling Parry",
+  "why": "\"a +2 circumstance bonus to AC\": it applied Parry (+1), not its own effect",
+  "ops": [
+   {
+    "set": "data.effects",
+    "to": [
+     {
+      "name": "Dueling Parry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ddb6ae64602441bbf06570f5",
+  "name": "Elemental Shape",
+  "why": "The effect is Spell Effect: Untamed Form, so the resistance never applied",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "self:effect:spell-effect-untamed-form",
+     {
+      "not": "self:effect:spell-effect-elemental-form"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Eternal Bane (In the Aura)",
+  "from": "0b290c5dbc38cf8017858ec6",
+  "why": "\"You're continuously surrounded by a bane spell ... The radius is 15 feet\"; bane asks for a save, so the aura only marks who is in it",
+  "record": {
+   "description": "<p>You're in an eternal bane aura. You must succeed at a Will save or take a –1 status penalty to attack rolls as long as you are in the area.</p>",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Eternal Bane",
+  "from": "0b290c5dbc38cf8017858ec6",
+  "why": "\"You're continuously surrounded by a bane spell ... The radius is 15 feet\": the aura had no effect",
+  "record": {
+   "description": "<p>You're continuously surrounded by a bane spell, with a spell rank equal to half your level (rounded up). The radius is 15 feet, and you can't increase it.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "15",
+      "color": "#7F26D8",
+      "faction": "enemy",
+      "effectId": "192e55fc8f05a9268ee11822"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "cc5d20c708272887d94ac52a",
+  "name": "Eternal Bane",
+  "why": "\"continuously surrounded by a bane spell\": its aura was missing",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Eternal Bane"
+    }
+   }
+  ]
+ }
+]
