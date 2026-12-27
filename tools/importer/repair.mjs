@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+// Repairs fields the content audit finds broken, in data/. A broken field (one
+// description, one rules list, one creature ability) takes the version from
+// the converted reference data when that one is clean; nothing else in the
+// record changes. Run after icons.mjs and a build:
+//   node tools/importer/repair.mjs [--dry-run]
+// out/repair.json lists every field replaced.
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadData } from "./build-module.mjs";
+import { loadConverted, nameKey } from "./compare-reference.mjs";
+
+process.env.REFERENCE_GAME = "pf2e";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const { runAudit } = await import(pathToFileURL(path.join(here, "..", "..", "..", "realmvtt-sf2e", "tools", "importer", "audit.js")).href);
+const HEX = /(?<![0-9a-f])[0-9a-f]{24}(?![0-9a-f])/g;
+
+const BROKEN = new Set([
+  "macro-syntax-error", "macro-suspicious-code", "macro-rollSkillCheck-unknown-skill", "macro-replaceWithDamageMacro-on-non-spell",
+  "leftover-enricher", "leftover-token-in-text", "act-name-doubling", "empty-record-link", "empty-strong", "link-invalid-id", "link-type-mismatch",
+  "effect-rule-unresolved-token", "effect-rule-unsupported-at-token", "effect-choiceSet-invalid-shape", "effect-aura-applies-itself",
+  "predicate-unresolved-token", "modifier-unsupported-at-token", "modifier-unresolved-value", "modifier-adjustDegree-dead-selector", "modifier-mapReduction-negative-value",
+  "formula-vm-leftover-at", "formula-vm-unevaluated-fn", "formula-vm-evaluated-zero", "choice-unresolved-token",
+  "spell-attack-missing-ac-defense", "spell-prose-heightening-unautomated", "ui-stringfield-invalid-type",
+  "ritual-unparseable-primary-check", "ritual-unparseable-secondary-check",
+]);
+
+const TEXT = new Set(["description", "routine", "reset", "disable", "stealthDetails"]);
+const SPELL = new Set(["heightening", "defense", "ritual"]);
+
+// The publisher's words never change here. Labels a link adds ("Effect: ..."),
+// doubled words ("Escape (Escapes)") and raw codes don't count.
+const words = (html) =>
+  String(html || "")
+    .replace(/@\w+\[[^\]]*\](?:\{([^}]*)\})?|\[\[[^\]]*\]\](?:\{([^}]*)\})?/g, " $1$2 ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z#0-9]+;/gi, " ")
+    .toLowerCase()
+    .replace(/\b(?:spell effect|item effect|effect|stance|aura|light):/g, " ")
+    .match(/[a-z]+|\d+/g) || [];
+function sameWords(a, b) {
+  const count = new Map();
+  for (const w of words(a)) count.set(w, (count.get(w) || 0) + 1);
+  let off = 0;
+  for (const w of words(b)) count.set(w, (count.get(w) || 0) - 1);
+  for (const n of count.values()) off += Math.abs(n);
+  return off <= Math.max(4, words(a).length * 0.03);
+}
+
+// Where an issue is: a record's field, or a field of one of a creature's rows
+function place(issue) {
+  const parts = issue.path.replace(/^(?:items|spells|npcs|effects|feats|features|actions)\.data\./, "data.").replace(/\[(\d+)\]/g, ".$1").split(".");
+  if (parts[0] !== "data") return { field: parts[0] };
+  if (issue.type === "npcs" && ["actions", "attacks"].includes(parts[1]) && /^\d+$/.test(parts[2])) return { list: parts[1], index: Number(parts[2]), field: parts[4] };
+  return { data: true, field: parts[1] };
+}
+const slot = (record, at) => (at.list ? record.data?.[at.list]?.[at.index]?.data : at.data ? record.data : record);
+const keyOf = (type, id, at, record) => `${type}|${id}|${at.list ? `${at.list}|${record.data[at.list]?.[at.index]?.name}` : at.data ? "data" : ""}|${at.field}`;
+
+const data = loadData();
+const converted = loadConverted();
+const byId = new Map(data.map((e) => [e.record._id, e]));
+const convertedById = new Map(converted.map((e) => [e.record._id, e]));
+const ourByKey = new Map(), theirByKey = new Map();
+const add = (map, key, value) => map.set(key, [...(map.get(key) || []), value]);
+for (const e of data) add(ourByKey, `${e.type}|${nameKey(e.record.name)}`, e);
+for (const e of converted) add(theirByKey, `${e.type}|${nameKey(e.record.name)}`, e);
+
+const flawed = new Set();
+for (const issue of runAudit(path.join(here, "out", "converted")).issues) {
+  const entry = convertedById.get(issue.id);
+  if (entry && BROKEN.has(issue.kind)) flawed.add(keyOf(issue.type, issue.id, place(issue), entry.record));
+}
+
+const ourId = (id) => {
+  const target = convertedById.get(id);
+  const list = target && ourByKey.get(`${target.type}|${nameKey(target.record.name)}`);
+  return list && (list.find((e) => e.book.title === target.record.category) || list[0]).record._id;
+};
+function carry(value) {
+  if (typeof value === "string") {
+    return value
+      .replace(/<record-link\b[^>]*?recordlink="([^"]*)"[^>]*>([\s\S]*?)<\/record-link>/g, (all, attr, inner) => {
+        const id = attr.match(HEX)?.[0];
+        return id && convertedById.has(id) && !ourId(id) ? inner : all;
+      })
+      .replace(HEX, (id) => ourId(id) || id);
+  }
+  if (Array.isArray(value)) return value.map(carry);
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, carry(v)]));
+  return value;
+}
+
+// A button's code with its quotes as &#x27;: the rest of the content has '
+let quotes = 0;
+for (const e of data) {
+  const text = JSON.stringify(e.record);
+  if (!text.includes("&#x27;")) continue;
+  const clean = JSON.parse(text.replace(/&#x27;/g, "'"));
+  for (const k of Object.keys(e.record)) e.record[k] = clean[k];
+  quotes++;
+}
+
+const fixed = [], left = [], done = new Set();
+for (const issue of runAudit(path.join(here, "dist")).issues) {
+  if (!BROKEN.has(issue.kind)) continue;
+  const entry = byId.get(issue.id);
+  if (!entry) continue;
+  const at = place(issue);
+  const key = keyOf(issue.type, issue.id, at, entry.record);
+  if (done.has(key)) continue;
+  done.add(key);
+  const ours = slot(entry.record, at);
+  const row = at.list && entry.record.data[at.list][at.index];
+  const note = { book: entry.book.title, type: issue.type, name: entry.record.name, row: row?.name, field: at.field, kind: issue.kind, detail: issue.detail };
+  const candidates = theirByKey.get(`${entry.type}|${nameKey(entry.record.name)}`) || [];
+  const from = candidates.find((c) => c.record.category === entry.book.title) || candidates.find((c) => c.record.category.startsWith(entry.book.title)) || (candidates.length === 1 ? candidates[0] : null);
+  let theirs = null, theirAt = at;
+  if (from && at.list) {
+    const index = (from.record.data[at.list] || []).findIndex((r) => nameKey(r.name) === nameKey(row.name));
+    theirAt = { ...at, index };
+    if (index >= 0) theirs = slot(from.record, theirAt);
+  } else if (from) theirs = slot(from.record, at);
+  const value = theirs?.[at.field];
+  // Only a field, never the record, and only a clean one
+  if (value == null || (typeof value === "string" && !value) || flawed.has(keyOf(issue.type, from.record._id, theirAt, from.record))) {
+    left.push({ ...note, why: !from ? "not in the reference data" : value == null || value === "" ? "nothing there" : "broken there too" });
+    continue;
+  }
+  // Rules, modifiers and choices may hold fixes made by hand: those go to the
+  // review, one by one
+  if (!TEXT.has(at.field) && !(issue.type === "spells" && SPELL.has(at.field))) {
+    left.push({ ...note, why: "automation, for the review" });
+    continue;
+  }
+  const next = carry(value);
+  if (typeof next === "string" && !sameWords(ours[at.field], next)) {
+    left.push({ ...note, why: "worded differently" });
+    continue;
+  }
+  if (/NEEDS_RESOLUTION/.test(JSON.stringify(next))) {
+    left.push({ ...note, why: "broken there too" });
+    continue;
+  }
+  ours[at.field] = next;
+  fixed.push(note);
+}
+
+if (!process.argv.includes("--dry-run")) {
+  const files = new Map();
+  for (const { book, type, record } of data) add(files, path.join(book.slug, `${type}.ndjson`), record);
+  for (const [file, list] of files) fs.writeFileSync(path.join(here, "data", file), `${list.map((r) => JSON.stringify(r)).join("\n")}\n`);
+}
+fs.writeFileSync(path.join(here, "out", "repair.json"), JSON.stringify({ fixed, left }, null, 1));
+const tally = (list, k) => Object.entries(list.reduce((o, x) => ({ ...o, [x[k]]: (o[x[k]] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1]).map(([n, c]) => `${c} ${n}`).join(", ");
+console.log(`Quotes in ${quotes} records\nRepaired ${fixed.length}: ${tally(fixed, "kind")}\nLeft ${left.length}: ${tally(left, "kind")}\n  why: ${tally(left, "why")}`);
