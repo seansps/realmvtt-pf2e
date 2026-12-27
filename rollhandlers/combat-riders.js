@@ -113,7 +113,7 @@ function rollStrikeRider(monsterId, targetId, actionName, noMap) {
 // "can't use X again for 1d4 rounds", "can't Burble again", "cannot ...",
 // "can't be used again", and formulas with a modifier (1d6+1); not "again for
 // 24 hours"
-const RECHARGE_PATTERN = /(?:can'?t|cannot)\s[^.]*?again\s+for\s+(\d+d\d+(?:\s*[+-]\s*\d+)?|\d+)\s*rounds?/i;
+const RECHARGE_PATTERN = /(?:(?:can'?t|cannot)\s[^.]*?again\s+for|can use this ability once every)\s+(\d+d\d+(?:\s*[+-]\s*\d+)?|\d+)\s*rounds?/i;
 
 // An ability's recharge: the formula, or ""
 function getRechargeFormula(action) {

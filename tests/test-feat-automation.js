@@ -1976,4 +1976,21 @@ section("the sheet's fist, and elemental blasts");
   assert("Versatile Blasts and Weapon Infusion add types", ctx.getElementalBlastTypes(bender("Kineticist", 1, ["Versatile Blasts", "Weapon Infusion"]), "fire", ["fire"]).join(), "fire,cold,bludgeoning,piercing,slashing");
 }
 
+section("creatures: construct armor, a Strike's die and type, words compared");
+{
+  const armor = (curhp, toggled = false) => ({ recordType: "npcs", data: { hitpoints: 20, curhp, actions: [{ name: "Construct Armor (Hardness 9)", data: {} }], toggles: [{ name: "Construct Armor (Hardness 9)", data: { predicateValue: "construct-armor", toggled } }] } });
+  assert("Hardness until it breaks", [ctx.getCreatureHardness(armor(20)), ctx.getCreatureHardness(armor(10)), ctx.getCreatureHardness(armor(9)), ctx.getCreatureHardness(armor(20, true))].join(), "9,9,0,0");
+  assert("a critical hit turns its switch on, once", [ctx.getConstructArmorToggle(armor(20)), ctx.getConstructArmorToggle(armor(20, true))].join("|"), "data.toggles.0.data.toggled|");
+  assert("a hazard's own Hardness", ctx.getCreatureHardness({ recordType: "npcs", data: { hardness: "12" } }), 12);
+  const strike = { _id: "bolt", name: "Bolt", recordType: "npc_attacks", data: { weaponType: "ranged", traits: [], damageRolls: [{ data: { formula: "2d8+4", type: "piercing", category: "" } }, { data: { formula: "1d6", type: "fire", category: "" } }] } };
+  const shooter = { _id: "npc", recordType: "npcs", data: { level: 3, attacks: [strike], actions: [{ name: "Sharp", data: { modifiers: [{ data: { type: "weaponDieSize", value: "upgrade" } }, { data: { type: "weaponDamageType", value: "cold" } }, { data: { type: "damageBonus", field: "all", value: "1d@dieSize" } }] } }] } };
+  const altered = ctx.getAlteredWeapon(shooter, strike);
+  assert("the first damage steps up and changes type", altered.data.damageRolls.map((row) => `${row.data.formula} ${row.data.type}`).join(" + "), "2d10+4 cold + 1d6 fire");
+  assert("the creature's own Strike is left alone", strike.data.damageRolls[0].data.formula, "2d8+4");
+  assert("1d@dieSize is the Strike's die", ctx.checkForReplacements("1d@dieSize", {}, shooter, null, { weapon: strike }), "1d8");
+  const same = (left, right, op = "eq") => ctx.evaluateEffectPredicate({ [op]: [left, right] }, new Set(), shooter);
+  assert("words compare as words", [same("acid", "acid"), same("sonic", "acid"), same("sonic", "acid", "ne")].join(), "true,false,true");
+  assert("numbers as numbers", [same("self:level", 3), same("self:level", 4)].join(), "true,false");
+}
+
 process.exitCode = summary();

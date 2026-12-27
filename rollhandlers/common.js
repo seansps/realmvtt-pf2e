@@ -568,7 +568,7 @@ function checkForReplacements(
     if (context?.spell) {
       dieSize = getSpellDieSize(context.spell);
     } else if (context?.weapon) {
-      dieSize = context.weapon.data?.damage?.die || "";
+      dieSize = context.weapon.data?.damage?.die || getCreatureStrikeDie(context.weapon);
     }
     if (dieSize) {
       value = value.replace(/(\d|\))@dieSize/g, "$1d@dieSize");
@@ -2121,6 +2121,17 @@ function getWeaponDiceCount(weapon) {
 
 const WEAPON_DIE_STEPS = [4, 6, 8, 10, 12];
 
+// The damage row a creature's Strike deals first (its weapon's or jaws'), or
+// null, and that row's die ("d8")
+function getCreatureStrikeRow(attack) {
+  const rows = Array.isArray(attack?.data?.damageRolls) ? attack.data.damageRolls : [];
+  return rows.find((row) => !row?.data?.category || row.data.category === "standard") || null;
+}
+
+function getCreatureStrikeDie(attack) {
+  return String(getCreatureStrikeRow(attack)?.data?.formula || "").match(/d\d+/)?.[0] || "";
+}
+
 // Whether an effect that gives a weapon a rune also has the rune's damage as
 // rules. "wholeRune" on its weaponRune rule says those are something else
 // (Conductive Weapon's 1d12 against metal).
@@ -2177,9 +2188,12 @@ function getAlteredWeapon(record, weapon) {
   };
 
   const dieMods = mods.filter((mod) => mod.modifierType === "weaponDieSize");
-  const currentDie =
-    parseInt(String(altered.data.damage?.die || "").replace(/^d/i, ""), 10) ||
-    0;
+  // A creature's Strike has its damage in rows: the first is its weapon's
+  const creatureRow = altered.recordType === "npc_attacks" ? getCreatureStrikeRow(altered) : null;
+  const currentDie = creatureRow
+    ? parseInt(getCreatureStrikeDie(altered).slice(1), 10) || 0
+    : parseInt(String(altered.data.damage?.die || "").replace(/^d/i, ""), 10) ||
+      0;
   if (dieMods.length > 0 && currentDie > 0) {
     let die = currentDie;
     // Overrides first (largest wins), then steps
@@ -2197,7 +2211,15 @@ function getAlteredWeapon(record, weapon) {
         die = WEAPON_DIE_STEPS[Math.max(index - 1, 0)];
       }
     });
-    altered.data.damage.die = `d${die}`;
+    if (creatureRow) {
+      altered.data.damageRolls = altered.data.damageRolls.map((row) =>
+        row === creatureRow
+          ? { ...row, data: { ...row.data, formula: String(row.data.formula).replace(/d\d+/, `d${die}`) } }
+          : row,
+      );
+    } else {
+      altered.data.damage.die = `d${die}`;
+    }
   }
 
   // weaponDiceCount: the number of base damage dice, the highest of the
@@ -2290,6 +2312,13 @@ function getAlteredWeapon(record, weapon) {
     delete altered.data.versatilePiercing;
     delete altered.data.versatileBludgeoning;
     delete altered.data.versatileSlashing;
+  }
+
+  if (newType && creatureRow) {
+    const row = getCreatureStrikeRow(altered);
+    altered.data.damageRolls = altered.data.damageRolls.map((entry) =>
+      entry === row ? { ...entry, data: { ...entry.data, type: newType } } : entry,
+    );
   }
 
   // weaponMaterial: the Strike counts as these precious materials too
@@ -3055,6 +3084,15 @@ function evaluateEffectPredicate(predicate, traits, target, context = {}) {
           context,
           traits,
         );
+
+        // Two words are the same or not (an effect's choice: {"eq":
+        // ["@record.data.effects.proteanAnatomy", "acid"]}); neither has a
+        // number, so both would be 0
+        const isText = (value) => typeof value === "string" && !/^-?\d+(\.\d+)?$/.test(value.trim());
+        if (["eq", "ne"].includes(op) && operands.every(isText) && leftValue === 0 && rightValue === 0) {
+          const same = operands[0].trim().toLowerCase() === operands[1].trim().toLowerCase();
+          return op === "eq" ? same : !same;
+        }
 
         // Perform comparison
         let result;
@@ -12113,6 +12151,35 @@ function setNPCDamageFields(record) {
   }
 }
 
+// An animated object's Construct Armor (Hardness 9): its Hardness, until it's
+// below half its Hit Points or its Construct Armor switch says it broke
+// (Monster Core pg. 21). A hazard's or vehicle's is data.hardness.
+function getConstructArmor(creature) {
+  const match = (creature?.recordType === "characters" ? [] : creature?.data?.actions || [])
+    .map((action) => String(action?.name || "").match(/^construct armor \(hardness (\d+)\)/i))
+    .find(Boolean);
+  if (!match) return null;
+  const toggles = Array.isArray(creature.data.toggles) ? creature.data.toggles : [];
+  const index = toggles.findIndex((toggle) => toggle?.data?.predicateValue === "construct-armor");
+  const max = parseInt(creature.data.hitpoints, 10) || 0;
+  const now = parseInt(creature.data.curhp ?? max, 10);
+  const broken = toggles[index]?.data?.toggled === true || (max > 0 && now * 2 < max);
+  return { hardness: parseInt(match[1], 10), broken, index };
+}
+
+function getCreatureHardness(creature) {
+  const own = parseInt(creature?.data?.hardness || "0", 10) || 0;
+  if (own > 0) return own;
+  const armor = getConstructArmor(creature);
+  return armor && !armor.broken ? armor.hardness : 0;
+}
+
+// The switch a damaging critical hit turns on, or ""
+function getConstructArmorToggle(creature) {
+  const armor = getConstructArmor(creature);
+  return armor && !armor.broken && armor.index >= 0 ? `data.toggles.${armor.index}.data.toggled` : "";
+}
+
 /**
  * Helper function to get damage type, string, and modifiers for a weapon/spell/item
  * @returns {Object} - { damageType, damageString, damageMod, strikingRuneMod, deadlyDie, isMelee, isThrown, isPropulsive, hasDeathTrait, isSpell, isItem }
@@ -17430,7 +17497,7 @@ function applyDamage(
       // Only apply if damage is positive (not healing)
       let hardnessReduction = 0;
       if (damage > 0) {
-        const targetHardness = parseInt(target.data?.hardness || "0", 10);
+        const targetHardness = getCreatureHardness(target);
         if (targetHardness > 0) {
           hardnessReduction = Math.min(targetHardness, damage);
           damage = Math.max(0, damage - targetHardness);
@@ -17613,6 +17680,12 @@ function applyDamage(
       }
 
       valuesToSet["data.curhp"] = curhp;
+      // A critical hit that deals damage breaks construct armor
+      const armorToggle = isCritical && !immuneToCritical && damage > 0 ? getConstructArmorToggle(target) : null;
+      if (armorToggle) {
+        oldValues[armorToggle] = false;
+        valuesToSet[armorToggle] = true;
+      }
       // A troop that drops below a threshold loses segments, and the
       // threshold becomes its maximum Hit Points (troops.js)
       const troopLoss = damage > 0 ? getTroopSegmentLoss(target, curhp) : null;

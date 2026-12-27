@@ -100,6 +100,7 @@ section("Recharges (Q9)");
   const breath = { name: "Hellfire Breath", data: { description: "Flames. The hell hound can't use Hellfire Breath again for ```1d4_Rounds\n{\napi.roll(\"1d4\")\n}\n```. If it would take fire damage, it recharges." } };
   assert("the module's text, with its 1d4 Rounds button", ctx.getRechargeFormula(breath), "1d4");
   assert("plain text", ctx.getRechargeFormula({ data: { description: "It can't use Frost Breath again for 1d6 rounds." } }), "1d6");
+  assert("once every 1d4 rounds", ctx.getRechargeFormula({ data: { description: "The graveknight can use this ability once every 1d4 rounds." } }), "1d4");
   assert("a fixed number", ctx.getRechargeFormula({ data: { description: "can't use this again for 2 rounds" } }), "2");
   assert("\"can't Burble\"", ctx.getRechargeFormula({ data: { description: "The jabberwock can't Burble again for 1d4 rounds." } }), "1d4");
   assert("\"cannot\"", ctx.getRechargeFormula({ data: { description: "The hateful hermit cannot Focus Hatred again for 1d4 rounds." } }), "1d4");
