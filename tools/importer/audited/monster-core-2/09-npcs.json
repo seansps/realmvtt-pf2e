@@ -1,0 +1,958 @@
+[
+ {
+  "id": "7d3473ba7c983674aa5ed90a",
+  "name": "Moose",
+  "why": "\"making a Strike with a -2 circumstance penalty to the attack roll\"",
+  "ops": [
+   {
+    "push": "data.actions[Kick Back].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "field": "all",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "kick-back"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Intuit Object (Weapon)",
+  "why": "\"roll twice and take the better result for the next Strike they make with it before the end of their next turn\"",
+  "record": {
+   "description": "<p>You can roll twice and take the better result for the next Strike you make with the weapon. Remove this effect after that Strike.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "attack-roll",
+     "value": "keep-higher"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/perception/hand-eye-fire-blue.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Intuit Object (Tool)",
+  "why": "\"roll twice and take the better result for the next skill check they attempt with that tool within the next minute\"",
+  "record": {
+   "description": "<p>You can roll twice and take the better result for the next skill check you attempt with the tool. Remove this effect after that check.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "skill-check",
+     "value": "keep-higher"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/perception/hand-eye-fire-blue.webp"
+  }
+ },
+ {
+  "id": "219ade15eb51a042892076b6",
+  "name": "Munavri Spellblade",
+  "why": "Rolling twice with the intuited object had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Intuit Object].data.effects",
+    "row": {
+     "name": "Intuit Object (Weapon)"
+    }
+   },
+   {
+    "push": "data.actions[Intuit Object].data.effects",
+    "row": {
+     "name": "Intuit Object (Tool)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9f1888fd3f0a96e473565feb",
+  "name": "Narrik",
+  "why": "\"A monster with greater darkvision, however, can see through\": the link lost its label",
+  "ops": [
+   {
+    "mend": "data.actions[Darkvision].data.description",
+    "find": "A monster with , however",
+    "to": "A monster with greater darkvision, however",
+    "reason": "a link lost its label"
+   }
+  ]
+ },
+ {
+  "id": "139d4d349fd5c9e83934247e",
+  "name": "Nasurgeth",
+  "why": "The 2d10 cold is the aura's, \"if it's in water\", and has its button: it was a modifier to every Strike, waiting for an option nothing sets",
+  "ops": [
+   {
+    "remove": "data.actions[Midnight Depths].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Midnight Depths].data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "8aade44dd42d8446047d06d1",
+  "name": "Naunet",
+  "why": "\"it gains the listed amount of resistance to that damage type\" (10): the effect's own rule reads a field that doesn't exist",
+  "ops": [
+   {
+    "push": "data.actions[Protean Anatomy 10].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Acid",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "acid"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Protean Anatomy 10].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Electricity",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "electricity"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Protean Anatomy 10].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Sonic",
+     "modifierType": "none",
+     "value": 10,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "sonic"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "fb5fea9711191135660780e7",
+  "name": "Adaptive Strike",
+  "why": "\"its melee Strikes count as that type for 1 minute\": the choice did nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "@record.data.effects.adaptiveStrike"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9544012dff83a036af5b4175",
+  "name": "Ninkonda",
+  "why": "\"They gain a +4 circumstance bonus to AC against the triggering attack\": it waited for an option nothing sets; Nail Barrage's \"Basic Reflex (DC 38)\" rolled a skill called refex",
+  "ops": [
+   {
+    "set": "data.actions[Refect Spell].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Refect Spell].data.predicateValue",
+    "to": "reflect-spell"
+   },
+   {
+    "set": "data.actions[Refect Spell].data.modifiers[0].data.predicate",
+    "to": [
+     "reflect-spell"
+    ]
+   },
+   {
+    "mend": "data.actions[Nail Barrage].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSkillCheck(\\&quot;refex\\&quot;, 38);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Refex Check (DC 38)&quot;},&quot;tooltip&quot;:&quot;Refex Check (DC 38)&quot;,&quot;type&quot;:&quot;macro&quot;}\">Refex Check (DC 38)</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 38, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;DC 38 basic Reflex&quot;},&quot;tooltip&quot;:&quot;DC 38 basic Reflex&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 38 basic Reflex</record-link>",
+    "reason": "a lost \"fl\" ligature broke the save button"
+   },
+   {
+    "mend": "data.actions[Refect Spell].data.description",
+    "find": "attempts to refect the",
+    "to": "attempts to reflect the",
+    "reason": "a lost \"fl\" ligature"
+   },
+   {
+    "mend": "data.actions[Refect Spell].data.description",
+    "find": "is refected back",
+    "to": "is reflected back",
+    "reason": "a lost \"fl\" ligature"
+   },
+   {
+    "mend": "data.actions[Aura of Refection].data.description",
+    "find": "mirror refects",
+    "to": "mirror reflects",
+    "reason": "a lost \"fl\" ligature"
+   },
+   {
+    "mend": "data.actions[Soul Reflection].data.description",
+    "find": "as it refects upon",
+    "to": "as it reflects upon",
+    "reason": "a lost \"fl\" ligature"
+   },
+   {
+    "mend": "data.actions[Soul Reflection].data.description",
+    "find": "aura of refection",
+    "to": "aura of reflection",
+    "reason": "a lost \"fl\" ligature"
+   },
+   {
+    "mend": "data.actions[Soul Reflection].data.description",
+    "find": "to Soul Refection",
+    "to": "to Soul Reflection",
+    "reason": "a lost \"fl\" ligature"
+   }
+  ]
+ },
+ {
+  "id": "e4177b7f17a45f946696f8dd",
+  "name": "Aura of Reflection",
+  "why": "\"be Dazzled and take a –2 penalty to Will saves against the ninkonda's abilities for 1 round\": the rule read a field that doesn't exist",
+  "ops": [
+   {
+    "set": "rules[1].data.predicate",
+    "to": [
+     "origin:trait:angel"
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "rounds"
+   }
+  ]
+ },
+ {
+  "id": "13af0107c9a89d7e837b8947",
+  "name": "Nosferatu Malefactor",
+  "why": "\"regains 13 HP\" dealt damage of the type \"HP\"; the fangs pierce (reference); \"resistance 10 to physical (except magical wood)\"",
+  "ops": [
+   {
+    "mend": "data.actions[Drink Blood].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('13 HP', 'standard', '13 HP')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;13 HP&quot;},&quot;tooltip&quot;:&quot;13 HP&quot;,&quot;type&quot;:&quot;macro&quot;}\">13 HP</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('13 HP', '13', [], { rollName: '13 HP', damageType: 'healing' }, 'healing');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;13 HP&quot;},&quot;tooltip&quot;:&quot;13 HP&quot;,&quot;type&quot;:&quot;macro&quot;}\">13 HP</record-link>",
+    "reason": "the healing was a damage button of type HP"
+   },
+   {
+    "set": "data.attacks[Fangs].data.damageRolls[0].data.type",
+    "to": "piercing"
+   },
+   {
+    "set": "data.attacks[Fangs].data.damage",
+    "to": "2d12+11 piercing"
+   },
+   {
+    "set": "data.attacks[Fangs].data.damageTooltip",
+    "to": "Roll 2d12+11 piercing damage"
+   },
+   {
+    "set": "data.attacks[Fangs].data.criticalTooltip",
+    "to": "Roll 2 * (2d12+11 piercing) damage"
+   },
+   {
+    "set": "data.actions[Nosferatu Vulnerabilities].data.modifiers[0].data.exceptions",
+    "to": "wood"
+   }
+  ]
+ },
+ {
+  "id": "e702a3a28bd6a5c27e7f1cf6",
+  "name": "Nosferatu Overlord",
+  "why": "\"regains 21 HP\" dealt damage of the type \"HP\"; its physical resistance excepts magical wood",
+  "ops": [
+   {
+    "mend": "data.actions[Drink Blood].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('21 HP', 'standard', '21 HP')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;21 HP&quot;},&quot;tooltip&quot;:&quot;21 HP&quot;,&quot;type&quot;:&quot;macro&quot;}\">21 HP</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('21 HP', '21', [], { rollName: '21 HP', damageType: 'healing' }, 'healing');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;21 HP&quot;},&quot;tooltip&quot;:&quot;21 HP&quot;,&quot;type&quot;:&quot;macro&quot;}\">21 HP</record-link>",
+    "reason": "the healing was a damage button of type HP"
+   },
+   {
+    "set": "data.actions[Nosferatu Vulnerabilities].data.modifiers[0].data.exceptions",
+    "to": "wood"
+   }
+  ]
+ },
+ {
+  "id": "71bb06513da524305a0e3229",
+  "name": "Air of Sickness",
+  "why": "\"a –2 status penalty to saves made to resist diseases and remove the sickened condition\": it waited for options nothing sets",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "disease",
+       "action:retch"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5ecc3d05ae3d3a2e845da9f1",
+  "name": "Nymolus",
+  "why": "\"Effect\", \"unaffected\" and \"an effect of at least 13th level\" lost letters",
+  "ops": [
+   {
+    "mend": "data.actions[Extract Memory].data.description",
+    "find": "Efect The",
+    "to": "Effect The",
+    "reason": "a lost \"ff\" ligature"
+   },
+   {
+    "mend": "data.actions[Extract Memory].data.description",
+    "find": "unafected",
+    "to": "unaffected",
+    "reason": "a lost \"ff\" ligature"
+   },
+   {
+    "mend": "data.actions[Extract Memory].data.description",
+    "find": "an efect of",
+    "to": "an effect of",
+    "reason": "a lost \"ff\" ligature"
+   },
+   {
+    "mend": "data.actions[Stunning Pulse].data.description",
+    "find": "unafected",
+    "to": "unaffected",
+    "reason": "a lost \"ff\" ligature"
+   }
+  ]
+ },
+ {
+  "id": "ac523e6a1f4ee2c28e0729fd",
+  "name": "Consume Soul",
+  "why": "\"until the end of its next turn\"; the weapon's runes gave nothing, and the rune was asked even for a spell (a choice ignores its predicate)",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.consumeSoul",
+      "value": {
+       "prompt": "Empower a Spell or Weapon?",
+       "choices": [
+        {
+         "label": "Empower Spell",
+         "value": "spell"
+        },
+        {
+         "label": "Empower Weapon: Greater Flaming",
+         "value": "greater-flaming"
+        },
+        {
+         "label": "Empower Weapon: Greater Frost",
+         "value": "greater-frost"
+        },
+        {
+         "label": "Empower Weapon: Greater Shock",
+         "value": "greater-shock"
+        },
+        {
+         "label": "Empower Weapon: Wounding",
+         "value": "wounding"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "spellAttackBonus-status",
+      "field": "",
+      "value": 2,
+      "data": {
+       "predicate": [
+        {
+         "eq": [
+          "@record.data.effects.consumeSoul",
+          "spell"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "spellDCBonus-status",
+      "field": "",
+      "value": 2,
+      "data": {
+       "predicate": [
+        {
+         "eq": [
+          "@record.data.effects.consumeSoul",
+          "spell"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "weaponRune",
+      "field": "",
+      "value": "Greater Flaming",
+      "data": {
+       "predicate": [
+        {
+         "eq": [
+          "@record.data.effects.consumeSoul",
+          "greater-flaming"
+         ]
+        },
+        "item:slug:halberd"
+       ]
+      }
+     },
+     {
+      "type": "weaponRune",
+      "field": "",
+      "value": "Greater Frost",
+      "data": {
+       "predicate": [
+        {
+         "eq": [
+          "@record.data.effects.consumeSoul",
+          "greater-frost"
+         ]
+        },
+        "item:slug:halberd"
+       ]
+      }
+     },
+     {
+      "type": "weaponRune",
+      "field": "",
+      "value": "Greater Shock",
+      "data": {
+       "predicate": [
+        {
+         "eq": [
+          "@record.data.effects.consumeSoul",
+          "greater-shock"
+         ]
+        },
+        "item:slug:halberd"
+       ]
+      }
+     },
+     {
+      "type": "weaponRune",
+      "field": "",
+      "value": "Wounding",
+      "data": {
+       "predicate": [
+        {
+         "eq": [
+          "@record.data.effects.consumeSoul",
+          "wounding"
+         ]
+        },
+        "item:slug:halberd"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "d3bc8bd2953feccf080aaa5c",
+  "name": "Okenevem",
+  "why": "\"2d6 persistent slashing damage and 2d6 persistent spirit damage\": the first part was dealt at once; \"casts the overwhelming presence spell\"",
+  "ops": [
+   {
+    "mend": "data.actions[Divine Defenders].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 persistent slashing damage and 2d6 persistent spirit damage', 'standard', '2d6 persistent slashing damage and 2d6 persistent spirit damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 persistent slashing damage and 2d6 persistent spirit damage&quot;},&quot;tooltip&quot;:&quot;2d6 persistent slashing damage and 2d6 persistent spirit damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 persistent slashing damage and 2d6 persistent spirit damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 slashing', 'persistent', '2d6 persistent slashing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 persistent slashing&quot;},&quot;tooltip&quot;:&quot;2d6 persistent slashing&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 persistent slashing</record-link> damage and <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 spirit', 'persistent', '2d6 persistent spirit')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 persistent spirit&quot;},&quot;tooltip&quot;:&quot;2d6 persistent spirit&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 persistent spirit</record-link> damage",
+    "reason": "one button dealt half of the persistent damage at once"
+   },
+   {
+    "button": "data.actions[Sublime Vision].data.description",
+    "find": "overwhelming presence",
+    "kind": "link",
+    "type": "spells",
+    "name": "Overwhelming Presence"
+   },
+   {
+    "mend": "data.actions[Sublime Vision].data.description",
+    "find": "self-refection",
+    "to": "self-reflection",
+    "reason": "a lost \"fl\" ligature"
+   }
+  ]
+ },
+ {
+  "id": "d2012798aa98e66a126d7934",
+  "name": "Oread Guard",
+  "why": "\"If this Strike hits, the oread guard deals an extra die of weapon damage\"",
+  "ops": [
+   {
+    "set": "data.actions[Vicious Blow].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Vicious Blow].data.predicateValue",
+    "to": "vicious-blow"
+   },
+   {
+    "push": "data.actions[Vicious Blow].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "1d8 slashing",
+     "predicate": [
+      "vicious-blow",
+      "item:slug:bastard-sword"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Compel Courage",
+  "why": "\"gain a +1 status bonus to attack rolls, damage rolls, and saves against fear effects. The ostiarius can Sustain Compel Courage\"",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to attack rolls, damage rolls, and saves against fear effects while the ostiarius Sustains this. If you aren't a velstrac, you have 1 persistent bleed damage and can't attempt a flat check to end it.</p>",
+   "duration": 2,
+   "durationUnit": "end_applier_turn",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "fear"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/wounds/blood-drip-droplet-red.webp"
+  }
+ },
+ {
+  "id": "6bfd7bff953433179b7da2bf",
+  "name": "Ostiarius",
+  "why": "\"+1 status bonus to attack rolls, damage rolls, and saves against fear effects\"; \"1 persistent bleed damage\"; \"a Will save against whispering wounds\" (DC 21)",
+  "ops": [
+   {
+    "push": "data.actions[Compel Courage].data.effects",
+    "row": {
+     "name": "Compel Courage"
+    }
+   },
+   {
+    "button": "data.actions[Compel Courage].data.description",
+    "find": "1 persistent bleed",
+    "kind": "damage",
+    "formula": "1 bleed",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.actions[Focus Gaze].data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 21
+   }
+  ]
+ },
+ {
+  "id": "fb1af17a438a179bca549895",
+  "name": "Ostovite",
+  "why": "\"Without the bone chariot, the ostovite loses its immunities ... gains weakness 5 to mental and physical damage as well as damage with the holy trait\": it always had both; its bone spike's bleed is persistent",
+  "ops": [
+   {
+    "set": "data.actions[Bone Chariot].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.predicateValue",
+    "to": "bone-chariot-destroyed"
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[3].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[4].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[5].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[6].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[7].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[8].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[9].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[10].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[11].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[12].data.predicate",
+    "to": [
+     {
+      "not": "bone-chariot-destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[13].data.predicate",
+    "to": [
+     "bone-chariot-destroyed"
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[14].data.predicate",
+    "to": [
+     "bone-chariot-destroyed"
+    ]
+   },
+   {
+    "push": "data.actions[Bone Chariot].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "field": "Holy",
+     "modifierType": "none",
+     "value": 5,
+     "predicate": [
+      "bone-chariot-destroyed"
+     ]
+    }
+   },
+   {
+    "set": "data.attacks[Bone Spike].data.damageRolls[1].data.category",
+    "to": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "0c5270649f57fb20b7956308",
+  "name": "Ovinnik",
+  "why": "\"they gain a +4 status bonus to any fire damage they deal\"",
+  "ops": [
+   {
+    "push": "data.actions[Raise Grain Cloud].data.modifiers",
+    "row": {
+     "type": "spellDamageBonus",
+     "field": "all",
+     "modifierType": "status",
+     "value": 4,
+     "predicate": [
+      "grain-cloud",
+      "item:damage:type:fire"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a6c335a1783e711b30d18bbf",
+  "name": "Owb Prophet",
+  "why": "It had weakness 10 and resistance 10 to mental at once: the reference has the resistance; \"Ability Lifesense 120 feet\" lost its name",
+  "ops": [
+   {
+    "remove": "data.weaknesses[0]"
+   },
+   {
+    "set": "data.weaknessesLabel",
+    "to": ""
+   },
+   {
+    "mend": "data.actions[Forsaken Patron].data.description",
+    "find": "<strong>Ability</strong>  120 feet",
+    "to": "<strong>Ability</strong> Lifesense 120 feet",
+    "reason": "a link lost its label"
+   }
+  ]
+ },
+ {
+  "id": "f23143212b3018e6bde49d6b",
+  "name": "Ozthoom",
+  "why": "Its Strikes are cold iron, which was only a trait; the wing's bleed is persistent",
+  "ops": [
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "cold-iron"
+    }
+   },
+   {
+    "set": "data.attacks[Wing].data.material",
+    "to": {
+     "type": "cold-iron"
+    }
+   },
+   {
+    "set": "data.attacks[Wing].data.damageRolls[1].data.category",
+    "to": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "fed2587de93ff3b20c7e0ea4",
+  "name": "Ozthoom Shadow Double",
+  "why": "\"a saving throw against a light effect can't get a result better than failure\": every save it succeeded at was a failure; its Strikes are cold iron",
+  "ops": [
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "cold-iron"
+    }
+   },
+   {
+    "set": "data.attacks[Wing].data.material",
+    "to": {
+     "type": "cold-iron"
+    }
+   },
+   {
+    "set": "data.actions[Saving throws against Light effects].data.modifiers[0].data.predicate",
+    "to": [
+     "light"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4e9cbfbd80ea035a92e2bbcd",
+  "name": "Pairaka",
+  "why": "Stage 3 is persistent bleed",
+  "ops": [
+   {
+    "set": "data.actions[Bubonic Plague].data.affliction.stages[2].damage",
+    "to": [
+     "1d6 persistent bleed"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Entangling Train",
+  "why": "\"takes a -15-foot circumstance penalty to its Speeds until the end of its next turn\" (copied from the legacy book its creature linked)",
+  "record": {
+   "description": "<p>The creature takes a –15-foot circumstance penalty to its Speeds.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "valueType": "number",
+     "value": "15"
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/black-tentacles.webp",
+   "stackable": false
+  }
+ },
+ {
+  "id": "6e71fa66d7370b9157b07f3c",
+  "name": "Pakalchi",
+  "why": "The linked effect is a legacy book's, and ended a turn early",
+  "ops": [
+   {
+    "mend": "data.actions[Entangling Train].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;3b00547968cf8c60da77b45a&quot;,&quot;name&quot;:&quot;Effect: Entangling Train&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Entangling Train&quot;},&quot;tooltip&quot;:&quot;Effect: Entangling Train&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Entangling Train</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f15307865aba6644a2595b64&quot;,&quot;name&quot;:&quot;Entangling Train&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Entangling Train&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/black-tentacles.webp&quot;},&quot;tooltip&quot;:&quot;Entangling Train&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Entangling Train</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   }
+  ]
+ },
+ {
+  "id": "3ccc0f913233dd4660846965",
+  "name": "Poppet Mage",
+  "why": "\"a lesser glue bomb, a lesser smoke ball, or a minor healing potion\"",
+  "ops": [
+   {
+    "button": "data.actions[Magic Hat].data.description",
+    "find": "lesser glue bomb",
+    "kind": "link",
+    "type": "items",
+    "name": "Glue Bomb (Lesser)"
+   },
+   {
+    "button": "data.actions[Magic Hat].data.description",
+    "find": "lesser smoke ball",
+    "kind": "link",
+    "type": "items",
+    "name": "Smoke Ball (Lesser)"
+   },
+   {
+    "button": "data.actions[Magic Hat].data.description",
+    "find": "minor healing potion",
+    "kind": "link",
+    "type": "items",
+    "name": "Healing Potion (Minor)"
+   }
+  ]
+ },
+ {
+  "id": "6d3b8c3c53815980dc42ee1e",
+  "name": "Praskith",
+  "why": "\"regains 3d8 Hit Points and recovers from the Fatigued and slowed conditions\"",
+  "ops": [
+   {
+    "button": "data.actions[Rampant Growth].data.description",
+    "find": "3d8",
+    "kind": "heal",
+    "formula": "3d8"
+   },
+   {
+    "button": "data.actions[Rampant Growth].data.description",
+    "find": "slowed",
+    "kind": "link",
+    "type": "effects",
+    "name": "Slowed"
+   }
+  ]
+ },
+ {
+  "id": "c3bbe8228f66617156d6f098",
+  "name": "Procyal",
+  "why": "\"a specific individual\" lost letters",
+  "ops": [
+   {
+    "mend": "data.actions[Change Shape].data.description",
+    "find": "a specifc individual",
+    "to": "a specific individual",
+    "reason": "a lost \"fi\" ligature"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1278 @@
+[
+ {
+  "id": "ccdba10278eab26ec6e4de60",
+  "name": "Fossil Golem",
+  "why": "Its physical resistance is \"except adamantine or bludgeoning\"; the exceptions were only a note",
+  "ops": [
+   {
+    "set": "data.actions[Vulnerable to Stone to Flesh].data.modifiers[0].data.exceptions",
+    "to": [
+     "adamantine",
+     "bludgeoning"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1c9861379b09ea5aa3b46fd6",
+  "name": "Ganzi Resistance",
+  "why": "\"The ganzi gains resistance 1 to acid, electricity, or sonic\": the amount read a value nobody sets",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "data.effects.ganziResistance"
+   },
+   {
+    "set": "rules[0].value",
+    "to": "@record.data.effects.ganziResistance 1"
+   }
+  ]
+ },
+ {
+  "id": "93ea4d3a9886d2b554542fc0",
+  "name": "Ganzi Martial Artist",
+  "why": "\"makes a melee Strike at a -1 penalty\"; two of the twelve spells had lost their names (its spell list has them)",
+  "ops": [
+   {
+    "set": "data.actions[Handspring Kick].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Handspring Kick].data.predicateValue",
+    "to": "handspring-kick"
+   },
+   {
+    "push": "data.actions[Handspring Kick].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "all",
+     "type": "attackPenalty",
+     "value": 1,
+     "predicate": [
+      "handspring-kick"
+     ]
+    }
+   },
+   {
+    "mend": "data.actions[Ganzi Spells].data.description",
+    "find": "1: ,",
+    "to": "1: <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f58ba149c0c7b2bc815cab1f&quot;,&quot;name&quot;:&quot;Acid Arrow&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Acid Arrow&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/acid-arrow.webp&quot;},&quot;tooltip&quot;:&quot;Acid Arrow&quot;,&quot;type&quot;:&quot;spells&quot;}\">Acid Arrow</record-link>,",
+    "reason": "A link the conversion lost, name and all"
+   },
+   {
+    "mend": "data.actions[Ganzi Spells].data.description",
+    "find": "6: ,",
+    "to": "6: <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;460a70de4aaf90de37bd4c5a&quot;,&quot;name&quot;:&quot;Mirror Image&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Mirror Image&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/mirror-image.webp&quot;},&quot;tooltip&quot;:&quot;Mirror Image&quot;,&quot;type&quot;:&quot;spells&quot;}\">Mirror Image</record-link>,",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "e03cf62f5955c2d1d3a0a687",
+  "name": "Garuda",
+  "why": "The composite longbow is a ranged Strike (volley, reload 0); \"Any arrow the garuda fires gains the effects of a shock rune\"",
+  "ops": [
+   {
+    "set": "data.attacks[Shock Composite Longbow].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "push": "data.attacks[Shock Composite Longbow].data.traits",
+    "row": "Range Increment 100"
+   },
+   {
+    "push": "data.actions[Electric Projectiles].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "all",
+     "type": "damageBonus",
+     "value": "1d6 electricity",
+     "predicate": [
+      "item:slug:shock-composite-longbow"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Anguished Cry",
+  "from": "7e45eba9002d63b2e34797d2",
+  "why": "\"takes a -2 circumstance penalty on attack rolls against the ghoran manipulator until the start of its next turn\"",
+  "record": {
+   "description": "<p>You take a -2 circumstance penalty to attack rolls against the ghoran until the start of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "attackPenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "target:trait:ghoran"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/sonic/scream-wail-shout-teal.webp"
+  }
+ },
+ {
+  "id": "1dbc8eb87f1107b9a57d3391",
+  "name": "Ghoran Manipulator",
+  "why": "\"a -2 circumstance penalty on attack rolls against the ghoran manipulator until the start of its next turn\"",
+  "ops": [
+   {
+    "push": "data.actions[Anguished Cry].data.effects",
+    "row": {
+     "name": "Anguished Cry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8aa0c2735199458480fc9ba3",
+  "name": "Giant Hermit Crab",
+  "why": "\"removes its weakness to bludgeoning damage\" while retracted",
+  "ops": [
+   {
+    "set": "data.actions[Retract].data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "not": "retract"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7f04e14b79c8fb67fcc7d4d1",
+  "name": "Giant Pangolin",
+  "why": "\"its tongue Strike deals an additional 2d6 damage against swarms\": every Strike did",
+  "ops": [
+   {
+    "set": "data.actions[Devourer of Swarms].data.modifiers[0].data.predicate",
+    "to": [
+     "target:trait:swarm",
+     "item:slug:tongue"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a3fec7b1a7edec54343ab9cf",
+  "name": "Giant Seahorse",
+  "why": "\"gains a +2 circumstance bonus to any defense against effects that would forcibly move it\"",
+  "ops": [
+   {
+    "set": "data.actions[Anchor].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Anchor].data.predicateValue",
+    "to": "anchor"
+   },
+   {
+    "push": "data.actions[Anchor].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "all",
+     "type": "saveBonus",
+     "value": 2,
+     "predicate": [
+      "anchor",
+      "forced-movement"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Anchor].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "fortitude",
+     "type": "saveDCBonus",
+     "value": 2,
+     "predicate": [
+      "anchor",
+      "forced-movement"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1c624bcfe0c5df5fdc002ceb",
+  "name": "Gliminal",
+  "why": "\"If the mantle is counteracted or suppressed, the gliminal loses their resistance\": it had none until the GM turned the mantle on; the exceptions (force, ghost touch, void) were only a note",
+  "ops": [
+   {
+    "set": "data.actions[Radiant Mantle].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "radiant-mantle"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Radiant Mantle].data.modifiers[0].data.exceptions",
+    "to": [
+     "force",
+     "ghost-touch",
+     "void"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "779b29e4d893933709530036",
+  "name": "Bond in Light",
+  "why": "\"the target has fast healing 10\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "fastHealing",
+     "value": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "a89d5a2bd66f42789fe9c986",
+  "name": "Grimple",
+  "why": "The rock Strike named an ability it doesn't have",
+  "ops": [
+   {
+    "set": "data.attacks[Rock].data.attackEffects",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Rock].data.attackEffectsLabel",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "6e8af99ceabb96a1e6a6dc21",
+  "name": "Rapid Evolution - Husk",
+  "why": "\"The hadrinnex's physical damage resistance ... change to the triggering type\": the resistance read a value that isn't there, and the effect added a damage die",
+  "ops": [
+   {
+    "remove": "rules[2]"
+   },
+   {
+    "set": "rules[1].value",
+    "to": "@record.data.effects.physicalDamage 15"
+   }
+  ]
+ },
+ {
+  "id": "29b99438ea6a8e00f26bd012",
+  "name": "Rapid Evolution - Energy Gland",
+  "why": "\"changes both the hadrinnex's energy damage resistance and the damage of its energy ray to that type\": the resistance read a value that isn't there, and the effect added a damage die",
+  "ops": [
+   {
+    "remove": "rules[2]"
+   },
+   {
+    "set": "rules[1].value",
+    "to": "@record.data.effects.rapidEvolutionEnergyGland 15"
+   }
+  ]
+ },
+ {
+  "id": "0f64d42b94fd614f375b3a1f",
+  "name": "Vent Energy",
+  "why": "\"making its weapon arm Strikes deal an extra 2d6 energy damage for 1 minute\": the rule named no Strike the roll knows",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": ""
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "item:melee"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "9cc2c59e42fe4619279d9614",
+  "name": "Hadrinnex",
+  "why": "\"By default, the energy gland is configured to sonic\", \"By default the husk is configured to bludgeoning\"; \"bludgeoning adds shove, piercing adds deadly d8, and slashing adds sweep\": its Strikes had no damage type, its resistances didn't work and every Strike added a stray die; the effects that hold a configuration weren't offered",
+  "ops": [
+   {
+    "remove": "data.actions[Rapid Evolution].data.modifiers[3]"
+   },
+   {
+    "remove": "data.actions[Rapid Evolution].data.modifiers[2]"
+   },
+   {
+    "remove": "data.actions[Rapid Evolution].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Rapid Evolution].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Rapid Evolution].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Rapid Evolution].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "Bludgeoning",
+     "type": "resistance",
+     "value": 15,
+     "predicate": [
+      {
+       "not": "self:effect:rapid-evolution-husk"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Rapid Evolution].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "Sonic",
+     "type": "resistance",
+     "value": 15,
+     "predicate": [
+      {
+       "not": "self:effect:rapid-evolution-energy-gland"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Rapid Evolution].data.effects",
+    "row": {
+     "name": "Rapid Evolution - Husk"
+    }
+   },
+   {
+    "push": "data.actions[Rapid Evolution].data.effects",
+    "row": {
+     "name": "Rapid Evolution - Energy Gland"
+    }
+   },
+   {
+    "set": "data.attacks[0].data.damageRolls[0].data.formula",
+    "to": "2d8 + 9"
+   },
+   {
+    "set": "data.attacks[0].data.damageRolls[0].data.type",
+    "to": "bludgeoning"
+   },
+   {
+    "set": "data.attacks[0].data.damageRolls[0].data.category",
+    "to": ""
+   },
+   {
+    "set": "data.attacks[0].data.damage",
+    "to": "2d8 + 9 bludgeoning"
+   },
+   {
+    "set": "data.attacks[0].data.damageTooltip",
+    "to": "Roll 2d8 + 9 bludgeoning damage"
+   },
+   {
+    "set": "data.attacks[0].data.criticalTooltip",
+    "to": "Roll 2 * (2d8 + 9 bludgeoning) damage"
+   },
+   {
+    "push": "data.attacks[0].data.traits",
+    "row": "Shove"
+   },
+   {
+    "set": "data.attacks[1].data.damageRolls[0].data.formula",
+    "to": "5d6"
+   },
+   {
+    "set": "data.attacks[1].data.damageRolls[0].data.type",
+    "to": "sonic"
+   },
+   {
+    "set": "data.attacks[1].data.damageRolls[0].data.category",
+    "to": ""
+   },
+   {
+    "set": "data.attacks[1].data.damage",
+    "to": "5d6 sonic"
+   },
+   {
+    "set": "data.attacks[1].data.damageTooltip",
+    "to": "Roll 5d6 sonic damage"
+   },
+   {
+    "set": "data.attacks[1].data.criticalTooltip",
+    "to": "Roll 2 * (5d6 sonic) damage"
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "a8598afd92a498e2b8c99306",
+     "name": "Weapon Arm (Piercing)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 20,
+      "strike1": "Strike +20",
+      "strike2": "+15 (MAP -5)",
+      "strike3": "+10 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "fa195444d13384ba622a357d",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8 + 9",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8 + 9 piercing) damage",
+      "damage": "2d8 + 9 piercing",
+      "damageTooltip": "Roll 2d8 + 9 piercing damage",
+      "traits": [
+       "Reach-10",
+       "Deadly-d8"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "1d9d0ac9c4c1b38ad0fa1c3d",
+     "name": "Weapon Arm (Slashing)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 20,
+      "strike1": "Strike +20",
+      "strike2": "+15 (MAP -5)",
+      "strike3": "+10 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "4e6777d85f27cdf43ab350b7",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8 + 9",
+         "type": "slashing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8 + 9 slashing) damage",
+      "damage": "2d8 + 9 slashing",
+      "damageTooltip": "Roll 2d8 + 9 slashing damage",
+      "traits": [
+       "Reach-10",
+       "Sweep"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "33afd16a5b82d82ccf339f58",
+     "name": "Energy Ray (Acid)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 18,
+      "strike1": "Strike +18",
+      "strike2": "+13 (MAP -5)",
+      "strike3": "+8 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "861b2d6428f5ea31b9515443",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "5d6",
+         "type": "acid",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (5d6 acid) damage",
+      "damage": "5d6 acid",
+      "damageTooltip": "Roll 5d6 acid damage",
+      "traits": [
+       "Occult",
+       "Range 120"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "e37728c02cd81de37a37fc42",
+     "name": "Energy Ray (Cold)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 18,
+      "strike1": "Strike +18",
+      "strike2": "+13 (MAP -5)",
+      "strike3": "+8 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "197594019f01aa5fe5fac34a",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "5d6",
+         "type": "cold",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (5d6 cold) damage",
+      "damage": "5d6 cold",
+      "damageTooltip": "Roll 5d6 cold damage",
+      "traits": [
+       "Occult",
+       "Range 120"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "d17865b44844d8e514f0f013",
+     "name": "Energy Ray (Electricity)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 18,
+      "strike1": "Strike +18",
+      "strike2": "+13 (MAP -5)",
+      "strike3": "+8 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "5095e56f8b7f56ee0d02c911",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "5d6",
+         "type": "electricity",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (5d6 electricity) damage",
+      "damage": "5d6 electricity",
+      "damageTooltip": "Roll 5d6 electricity damage",
+      "traits": [
+       "Occult",
+       "Range 120"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "2aa047ff7ff3758ea1d4af93",
+     "name": "Energy Ray (Fire)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 18,
+      "strike1": "Strike +18",
+      "strike2": "+13 (MAP -5)",
+      "strike3": "+8 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "a77fe5c0daf29f70b8e87a41",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "5d6",
+         "type": "fire",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (5d6 fire) damage",
+      "damage": "5d6 fire",
+      "damageTooltip": "Roll 5d6 fire damage",
+      "traits": [
+       "Occult",
+       "Range 120"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "815c35cc6177229f273d4989",
+     "name": "Energy Ray (Force)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 18,
+      "strike1": "Strike +18",
+      "strike2": "+13 (MAP -5)",
+      "strike3": "+8 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "48eac3508de6af531b5a0edd",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "5d6",
+         "type": "force",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (5d6 force) damage",
+      "damage": "5d6 force",
+      "damageTooltip": "Roll 5d6 force damage",
+      "traits": [
+       "Occult",
+       "Range 120"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "c2574538c0332cfac1f199a6",
+     "name": "Energy Ray (Void)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 18,
+      "strike1": "Strike +18",
+      "strike2": "+13 (MAP -5)",
+      "strike3": "+8 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "b176ffe7095eb8e841aa1d52",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "5d6",
+         "type": "void",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (5d6 void) damage",
+      "damage": "5d6 void",
+      "damageTooltip": "Roll 5d6 void damage",
+      "traits": [
+       "Occult",
+       "Range 120"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "set": "data.actions[Extend Limbs].data.modifiers[0].data.predicate",
+    "to": [
+     "extend-limbs",
+     "item:melee"
+    ]
+   },
+   {
+    "mend": "data.actions[Vent Energy].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('7d6 @actor.flags.pf2e.energyGland.type', 'standard', '7d6 @actor.flags.pf2e.energyGland.type Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;7d6 @actor.flags.pf2e.energyGland.type Damage&quot;},&quot;tooltip&quot;:&quot;7d6 @actor.flags.pf2e.energyGland.type Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">7d6 @actor.flags.pf2e.energyGland.type</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const stored = api.getToken()?.data?.effects?.rapidEvolutionEnergyGland; const type = typeof stored === 'string' &amp;&amp; stored ? stored : 'sonic'; executeDamageMacro('7d6 ' + type, 'standard', '7d6 ' + type, { basicSave: { saveType: 'reflex', source: 'Vent Energy' }, damageSource: { area: true } });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;7d6&quot;},&quot;tooltip&quot;:&quot;7d6&quot;,&quot;type&quot;:&quot;macro&quot;}\">7d6</record-link>",
+    "reason": "Raw roll code"
+   }
+  ]
+ },
+ {
+  "id": "9fb6c5e1e984edc4f3cb236a",
+  "name": "Hatred Siktempora",
+  "why": "\"always roll Dimension of Time Lore for initiative. When it does, it gains a +2 circumstance bonus\": nothing turned the bonus on",
+  "ops": [
+   {
+    "set": "data.actions[Temporal Sense].data.modifiers[0].data.predicate",
+    "to": [
+     "check:statistic:dimension-of-time-lore"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8093819dc82c0d4f9f6e776d",
+  "name": "Hellbound Attorney",
+  "why": "\"an additional 2d6 precision damage (4d6 precision damage on a critical success)\": the dice read a value nobody sets",
+  "ops": [
+   {
+    "set": "data.actions[Opening Statement].data.modifiers[0].data.value",
+    "to": "2d6 precision"
+   },
+   {
+    "push": "data.actions[Opening Statement].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "all",
+     "name": "Critical Success",
+     "type": "damageBonus",
+     "value": "2d6 precision",
+     "active": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "4d4a6b76876b15679e0547b4",
+  "name": "Hellwasp Swarm",
+  "why": "\"It gains a fist melee Strike with a +18/+13/+8 attack modifier that deals 2d8 bludgeoning damage plus 2d8 piercing damage and hellwasp venom\"; \"it loses its piercing and slashing resistances\"",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "65780dd170f3693fd768f7f7",
+     "name": "Fist (Infested Corpse)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Hellwasp Venom)",
+      "bonus": 18,
+      "strike1": "Strike +18",
+      "strike2": "+13 (MAP -5)",
+      "strike3": "+8 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "103fde71e5a3ea45da5d08ce",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       },
+       {
+        "_id": "b38122e991f2f6e451eba0d2",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8 bludgeoning + 2d8 piercing) damage",
+      "damage": "2d8 bludgeoning + 2d8 piercing",
+      "damageTooltip": "Roll 2d8 bludgeoning + 2d8 piercing damage",
+      "traits": [
+       "Unarmed",
+       "Unholy"
+      ],
+      "attackEffects": [
+       "Hellwasp Venom"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "set": "data.actions[Infest Corpse].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Infest Corpse].data.predicateValue",
+    "to": "infest-corpse"
+   },
+   {
+    "push": "data.actions[Infest Corpse].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "resistance",
+     "type": "suppressIWR",
+     "value": "piercing,slashing",
+     "predicate": [
+      "infest-corpse"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8661f6e5d28bc75c5052cdb8",
+  "name": "Hieracosphinx",
+  "why": "\"Mounts or uses the Command an Animal action while riding\"",
+  "ops": [
+   {
+    "mend": "data.actions[Buck].data.description",
+    "find": "uses the  action",
+    "to": "uses the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;000443d0d3a6fac5aa6862a2&quot;,&quot;name&quot;:&quot;Command an Animal&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Command an Animal&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Command an Animal&quot;,&quot;type&quot;:&quot;actions&quot;}\">Command an Animal</record-link> action",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "f7db25b3ce68a9f11ad295d6",
+  "name": "Manipulate Luck (Good)",
+  "why": "\"can roll twice on one d20 roll within the next minute and use the higher result\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "field": "all",
+     "value": "keep-higher"
+    }
+   }
+  ]
+ },
+ {
+  "id": "46251349f5304ff2af20cd52",
+  "name": "Manipulate Luck (Bad)",
+  "why": "\"must roll twice and use the lower result on its next d20 roll\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "field": "all",
+     "value": "keep-lower"
+    }
+   }
+  ]
+ },
+ {
+  "id": "618a9d835f49b0804c63e783",
+  "name": "Ioton",
+  "why": "\"While transformed, the ioton loses its incorporeal trait, immunities, and resistances, but it gains an unarmed melee Strike with a +6 attack modifier\"",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "99776bd4a2ed78ced1becca4",
+     "name": "Unarmed Strike (Transformed)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 6,
+      "strike1": "Strike +6",
+      "strike2": "+1 (MAP -5)",
+      "strike3": "-4 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "03ae3e270b7c773d8993cbac",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d8+2",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d8+2 bludgeoning) damage",
+      "damage": "1d8+2 bludgeoning",
+      "damageTooltip": "Roll 1d8+2 bludgeoning damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "set": "data.actions[Leech Thought].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Leech Thought].data.predicateValue",
+    "to": "leech-thought"
+   },
+   {
+    "push": "data.actions[Leech Thought].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "type": "suppressIWR",
+     "value": "disease,poison,precision,all-damage",
+     "predicate": [
+      "leech-thought"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Disorienting Faces",
+  "from": "7e45eba9002d63b2e34797d2",
+  "why": "\"taking a -2 circumstance penalty to checks and DCs against the japalisura while it remains in the aura\", \"-3\" on a critical failure",
+  "record": {
+   "description": "<p>You take a circumstance penalty to checks and DCs against the japalisura while you remain in its aura.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.disorientingFaces",
+     "value": {
+      "prompt": "Select the save's result.",
+      "choices": [
+       {
+        "label": "Failure",
+        "value": "2"
+       },
+       {
+        "label": "Critical Failure",
+        "value": "3"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "allPenalty-circumstance",
+     "field": "all",
+     "value": "@record.data.effects.disorientingFaces",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "target:trait:asura",
+         "origin:trait:asura"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/fear-fright-mask-yellow.webp"
+  }
+ },
+ {
+  "id": "d8a54689d4f0451364d586d2",
+  "name": "Japalisura",
+  "why": "\"a -2 circumstance penalty to checks and DCs against the japalisura while it remains in the aura\"",
+  "ops": [
+   {
+    "push": "data.actions[Disorienting Faces].data.effects",
+    "row": {
+     "name": "Disorienting Faces"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b4b453121a07f52e4147d87a",
+  "name": "Kappa",
+  "why": "\"reduces all their Speeds to 5 feet until the basin is again filled with water\": nothing turned it on, and only the swim Speed was named",
+  "ops": [
+   {
+    "set": "data.actions[Head Bowl].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Head Bowl].data.predicateValue",
+    "to": "spilled-head-bowl"
+   },
+   {
+    "remove": "data.actions[Head Bowl].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Head Bowl].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "speed",
+     "type": "speedPenalty",
+     "value": 10,
+     "predicate": [
+      "spilled-head-bowl"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Head Bowl].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "swim",
+     "type": "speedPenalty",
+     "value": 35,
+     "predicate": [
+      "spilled-head-bowl"
+     ]
+    }
+   }
+  ]
+ }
+]
