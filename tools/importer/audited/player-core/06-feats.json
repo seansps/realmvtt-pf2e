@@ -1,0 +1,48 @@
+[
+ {
+  "id": "81475d74037d0acb12987a55",
+  "name": "Witch's Broom",
+  "why": "'into a flying broomstick as though you had the formula': the item's name was lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "your broomstick into a  as though",
+    "to": "your broomstick into a flying broomstick as though",
+    "reason": "item link lost by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "flying broomstick",
+    "kind": "link",
+    "type": "items",
+    "name": "Flying Broomstick",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "41a3895ddc2980e5c64aca7a",
+  "name": "Wizard Dedication",
+  "why": "'Select a school'",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an arcane school.",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^wizard-arcane-school$",
+         "$options": "i"
+        }
+       }
+      }
+     },
+     "flag": "arcaneSchool"
+    }
+   }
+  ]
+ }
+]

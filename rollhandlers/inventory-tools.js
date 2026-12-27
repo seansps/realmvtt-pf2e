@@ -208,12 +208,19 @@ function getInvestedCount(record, overrides = {}) {
   }).length;
 }
 
+// How many items a character can invest: 10, or 12 with Incredible Investiture
+function getInvestmentLimit(record) {
+  const feats = [...(record?.data?.feats || []), ...(record?.data?.bonusFeats || [])];
+  return feats.some((feat) => feat?.name === "Incredible Investiture") ? 12 : INVESTMENT_LIMIT;
+}
+
 // A warning when investing an item goes over the limit, or ""
 function getInvestmentWarning(record, item, invested) {
   if (invested !== "true" || !item) return "";
   const count = getInvestedCount(record, { [item._id]: "true" });
-  if (count <= INVESTMENT_LIMIT) return "";
-  return `${item.name || "This item"} is invested item ${count}. A character can invest only ${INVESTMENT_LIMIT} items; past that, investing one has no effect.`;
+  const limit = getInvestmentLimit(record);
+  if (count <= limit) return "";
+  return `${item.name || "This item"} is invested item ${count}. A character can invest only ${limit} items; past that, investing one has no effect.`;
 }
 
 // A warning when using an item that needs investing and isn't, or ""

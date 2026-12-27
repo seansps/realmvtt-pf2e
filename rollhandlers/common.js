@@ -1094,6 +1094,8 @@ function collectTraitsAndProperties(
         const conditionName = toSlug(effectName);
         traits.add(`self:condition:${conditionName}`);
         traits.add(`self:effect:${conditionName}`);
+        // "Spell Effect: Untamed Form" is self:effect:untamed-form too
+        traits.add(`self:effect:${conditionName.replace(/^(?:spell-effect|item-effect|effect|stance)-/, "")}`);
         // The condition's value (cursebound 2 -> self:condition:cursebound:2),
         // so {"gte":["self:condition:cursebound",2]} works
         const value = getTokenConditionValue(token, conditionName) || 1;
@@ -1998,6 +2000,8 @@ function getTargetAtoms(token, context) {
     if (slug) {
       atoms.push(`target:condition:${slug}`);
       atoms.push(`target:effect:${slug}`);
+      const ownSlug = slug.replace(/^(?:spell-effect|item-effect|effect|stance)-/, "");
+      if (ownSlug !== slug) atoms.push(`target:effect:${ownSlug}`);
       // The condition's value (frightened 2 -> target:condition:frightened:2),
       // so {"gte":["target:condition:frightened",2]} works
       const value = findTokenConditionBySlug(targetToken, slug)?.value || 1;
@@ -3329,6 +3333,11 @@ function getEffectsAndModifiersForToken(
             slug: rule.slug || "",
             predicate: rule.data?.predicate || "",
             effectPredicate: rule.data?.predicate || undefined,
+            // Only on a critical hit, or only on a miss (as a feature's)
+            ...(rule.data?.critical === true || getPredicateAtomPolarity(rule.data?.predicate, "check:outcome:critical-success").positive
+              ? { criticalOnly: true }
+              : {}),
+            ...(getPredicateAtomPolarity(rule.data?.predicate, "check:outcome:failure").positive ? { failureOnly: true } : {}),
           });
         }
         return;
@@ -3453,6 +3462,11 @@ function getEffectsAndModifiersForToken(
             // The rule's predicate, for consumers that probe why it failed
             // (getTargetSituationalAcModifiers)
             effectPredicate: rule.data?.predicate || undefined,
+            // Only on a critical hit, or only on a miss (as a feature's)
+            ...(rule.data?.critical === true || getPredicateAtomPolarity(rule.data?.predicate, "check:outcome:critical-success").positive
+              ? { criticalOnly: true }
+              : {}),
+            ...(getPredicateAtomPolarity(rule.data?.predicate, "check:outcome:failure").positive ? { failureOnly: true } : {}),
             // Resistance, weakness and immunity: exceptions, definition and
             // doubleVs from the rule's data, as a feature modifier's
             ...getIWRModifierDetails(rule.data),
@@ -6361,7 +6375,12 @@ function updateAttribute({
 
   const speedMatch = baseSpeedStr.match(/(\d+)/);
   if (speedMatch) {
-    const baseSpeed = parseInt(speedMatch[1], 10);
+    // A form can give a land Speed (a "speed" rule with field "land"): it
+    // replaces a slower one
+    const givenSpeed = getEffectsAndModifiersForToken(record, ["speed"])
+      .filter((mod) => mod.active !== false && /^land(?:-speed)?$/i.test(String(mod.field || "")))
+      .reduce((most, mod) => Math.max(most, parseInt(mod.value, 10) || 0), 0);
+    const baseSpeed = Math.max(parseInt(speedMatch[1], 10), givenSpeed);
     // Net: feat/effect/item speed modifiers minus the armor and shield speed
     // penalties. Penalties can't reduce a Speed below 5 feet, so the whole
     // Speed stops at 5 feet unless the base Speed is 0.
@@ -15568,6 +15587,8 @@ function getDamageSourceAtoms(roll) {
   const isSpell = meta.isSpell === true || source.type === "spell";
   const type = source.type || (isSpell ? "spell" : "");
   if (type) atoms.add(`item:type:${type}`);
+  // Persistent damage at the end of a turn (Blood Booster's resistance)
+  if (meta.isPersistant === true || meta.isPersistentDamage === true) atoms.add("damage:category:persistent");
   if (source.category) {
     atoms.add(`item:category:${source.category}`);
     if (source.category === "unarmed") atoms.add("item:unarmed");

@@ -78,6 +78,30 @@ text says when nothing about it lasts or shows on a token.
 - Values can use `@actor.level`, `@item.level`, `ternary(gte(@actor.level,5),2,1)`,
   `{floor(@actor.level/2)}`. A value that isn't a number needs quotes.
 
+## Traps that cost other books
+
+- `start_turn` and `end_turn` count the turns of the creature that HAS the
+  effect. "Until the start of your next turn" on someone else is
+  `start_applier_turn` 1 (a script did these; check odd ones), "until the end
+  of your next turn" is `end_applier_turn` 2 on others, `end_turn` 2 on yourself.
+- A penalty to Speed is `speedPenalty`, never `allPenalty` (that lowers checks
+  and DCs).
+- A bonus to the DC others roll against (Trip, Shove, Grapple) is `saveDCBonus`,
+  not `saveBonus`.
+- A creature's save against magic has the atom `magical`, not `item:magical`.
+- A choice kept by an effect (`choiceSet`, `field: "data.effects.x"`) needs a
+  name of its own, or two effects overwrite each other.
+- `self:effect:untamed-form` matches "Spell Effect: Untamed Form" too.
+- The platform ignores predicates on `override`, `addEffect`, `light` and
+  `choiceSet` rules.
+- `"active": false` on a modifier is an opt-in the player ticks.
+- A heritage's or background's grants and choices sit in a feature in its
+  `features`; a background's own `choices` are never asked.
+- A choice whose query is empty offers everything; "you gain one X feat of your
+  choice" must ask which.
+- "You gain the spellcasting benefits" is a proficiency row (`spellcasting`,
+  rank 1 to 4), and a dedication that trains a class DC is one too (`classDC`).
+
 ## Write
 
 One file per review file, `audited/<slug>/NN-<type>.json`: an array.

@@ -1,0 +1,1682 @@
+[
+ {
+  "new": "effects",
+  "name": "Divine Health (In the Aura)",
+  "from": "13b11e25f56c47fe57095265",
+  "why": "\"Allies in your champion's aura get this benefit, but their bonus is +1\"",
+  "record": {
+   "description": "<p>Allies in the champion's aura gain a +1 status bonus to saves against diseases and poisons.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:disease",
+         "item:trait:poison"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/life/heart-cross-purple-orange.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Divine Health",
+  "from": "13b11e25f56c47fe57095265",
+  "why": "The aura that gives allies the +1; the shared Aura: Champions Aura carries no bonus",
+  "record": {
+   "description": "<p>Allies in your champion's aura gain a +1 status bonus to saves against diseases and poisons.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "{@record.data.flags.pf2e.champion.aura}",
+      "color": "#26D867",
+      "faction": "friend",
+      "effectId": "dce4acbb2436c055b86e877d"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/life/heart-cross-purple-orange.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Flensing Slice",
+  "from": "905d8a99409feb59eb8cbcc2",
+  "why": "\"The target becomes off-guard ... until the beginning of your next turn\"",
+  "record": {
+   "description": "<p>The target is off-guard, and its resistances to any physical damage types are reduced by 5, until the beginning of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Inoculation",
+  "from": "3796b93af11ac0e3497998b1",
+  "why": "\"they gain a +2 circumstance bonus to saving throws against that same disease for 1 week\"",
+  "record": {
+   "description": "<p>The creature gains a +2 circumstance bonus to saving throws against the disease it recovered from for 1 week.</p>",
+   "duration": 7,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:disease"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "13b11e25f56c47fe57095265",
+  "name": "Divine Health",
+  "why": "\"Allies in your champion's aura get this benefit, but their bonus is +1\": no aura effect gave it",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Divine Health"
+    }
+   }
+  ]
+ },
+ {
+  "id": "06dd87d557f76d8440e0a76b",
+  "name": "Draconic Resistance",
+  "why": "\"You gain resistance equal to half your level (minimum 1) to the damage type associated with your draconic exemplar. Double this resistance against damage of that type dealt to you by dragons\": the choice and its resistances waited on an option nothing sets, so the feat gave nothing",
+  "ops": [
+   {
+    "set": "data.choices",
+    "to": [
+     {
+      "description": "Select your draconic exemplar's damage type (acid, cold, fire, electricity, or sonic instead of bludgeoning, piercing, or slashing).",
+      "options": [
+       {
+        "_id": "bc43efff-b3e8-555e-8be2-67955638f0c3",
+        "name": "Acid",
+        "label": "Acid",
+        "unidentifiedName": "Option",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "value": [
+          {
+           "_id": "878116d6-38f0-577b-9b0c-5bed4b9204e7",
+           "name": "Draconic Resistance (Acid)",
+           "unidentifiedName": "Draconic Resistance (Acid)",
+           "recordType": "features",
+           "identified": true,
+           "data": {
+            "description": "<p>Choice From: Draconic Resistance</p>",
+            "actionType": "passive",
+            "actions": "passive",
+            "type": "ancestryfeature",
+            "level": 1,
+            "modifiers": [
+             {
+              "_id": "ffaf3bf0-8340-555b-9e24-f3207381184e",
+              "name": "Draconic Resistance (Acid)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "Half Level",
+               "predicate": "",
+               "field": "Acid"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             },
+             {
+              "_id": "fc4a4f0a-0edd-5222-b294-9384499a372d",
+              "name": "Draconic Resistance (Acid, from dragons)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "{2*max(1,floor(@actor.level/2))}",
+               "predicate": "[\"origin:trait:dragon\"]",
+               "field": "Acid"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             }
+            ]
+           },
+           "fields": {
+            "actions": {
+             "hidden": true
+            },
+            "levelLabel": {
+             "hidden": true
+            }
+           }
+          }
+         ],
+         "slug": "acid"
+        }
+       },
+       {
+        "_id": "b7647092-bd84-5b2f-9ff2-452dd0a96a58",
+        "name": "Cold",
+        "label": "Cold",
+        "unidentifiedName": "Option",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "value": [
+          {
+           "_id": "e4227ef0-fd78-5bb6-9a39-38cd998821e9",
+           "name": "Draconic Resistance (Cold)",
+           "unidentifiedName": "Draconic Resistance (Cold)",
+           "recordType": "features",
+           "identified": true,
+           "data": {
+            "description": "<p>Choice From: Draconic Resistance</p>",
+            "actionType": "passive",
+            "actions": "passive",
+            "type": "ancestryfeature",
+            "level": 1,
+            "modifiers": [
+             {
+              "_id": "6acfc21f-e654-5544-9cad-d93887478338",
+              "name": "Draconic Resistance (Cold)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "Half Level",
+               "predicate": "",
+               "field": "Cold"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             },
+             {
+              "_id": "5da57f9e-c6ae-5cbd-bc17-076612d1279c",
+              "name": "Draconic Resistance (Cold, from dragons)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "{2*max(1,floor(@actor.level/2))}",
+               "predicate": "[\"origin:trait:dragon\"]",
+               "field": "Cold"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             }
+            ]
+           },
+           "fields": {
+            "actions": {
+             "hidden": true
+            },
+            "levelLabel": {
+             "hidden": true
+            }
+           }
+          }
+         ],
+         "slug": "cold"
+        }
+       },
+       {
+        "_id": "16137428-1ddd-5458-bbcf-029ee4a79352",
+        "name": "Electricity",
+        "label": "Electricity",
+        "unidentifiedName": "Option",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "value": [
+          {
+           "_id": "b8150806-50e7-5a9b-a965-44b8f9634576",
+           "name": "Draconic Resistance (Electricity)",
+           "unidentifiedName": "Draconic Resistance (Electricity)",
+           "recordType": "features",
+           "identified": true,
+           "data": {
+            "description": "<p>Choice From: Draconic Resistance</p>",
+            "actionType": "passive",
+            "actions": "passive",
+            "type": "ancestryfeature",
+            "level": 1,
+            "modifiers": [
+             {
+              "_id": "8bf6b449-8f1c-58bd-bfed-4a308572c56e",
+              "name": "Draconic Resistance (Electricity)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "Half Level",
+               "predicate": "",
+               "field": "Electricity"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             },
+             {
+              "_id": "469d70fa-584f-5688-bc02-e884252717aa",
+              "name": "Draconic Resistance (Electricity, from dragons)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "{2*max(1,floor(@actor.level/2))}",
+               "predicate": "[\"origin:trait:dragon\"]",
+               "field": "Electricity"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             }
+            ]
+           },
+           "fields": {
+            "actions": {
+             "hidden": true
+            },
+            "levelLabel": {
+             "hidden": true
+            }
+           }
+          }
+         ],
+         "slug": "electricity"
+        }
+       },
+       {
+        "_id": "193981da-781c-5288-9006-3b206a9751ba",
+        "name": "Fire",
+        "label": "Fire",
+        "unidentifiedName": "Option",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "value": [
+          {
+           "_id": "8ae714c3-4e4d-5d49-b47b-bfa3b4462eb5",
+           "name": "Draconic Resistance (Fire)",
+           "unidentifiedName": "Draconic Resistance (Fire)",
+           "recordType": "features",
+           "identified": true,
+           "data": {
+            "description": "<p>Choice From: Draconic Resistance</p>",
+            "actionType": "passive",
+            "actions": "passive",
+            "type": "ancestryfeature",
+            "level": 1,
+            "modifiers": [
+             {
+              "_id": "783ebd23-fb86-5b47-8cd2-3494d7139cad",
+              "name": "Draconic Resistance (Fire)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "Half Level",
+               "predicate": "",
+               "field": "Fire"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             },
+             {
+              "_id": "6574dbb8-292c-580c-8d7f-75f4bb8db7b4",
+              "name": "Draconic Resistance (Fire, from dragons)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "{2*max(1,floor(@actor.level/2))}",
+               "predicate": "[\"origin:trait:dragon\"]",
+               "field": "Fire"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             }
+            ]
+           },
+           "fields": {
+            "actions": {
+             "hidden": true
+            },
+            "levelLabel": {
+             "hidden": true
+            }
+           }
+          }
+         ],
+         "slug": "fire"
+        }
+       },
+       {
+        "_id": "2f32c62f-9c6a-59ec-acf1-d25580b0ae56",
+        "name": "Sonic",
+        "label": "Sonic",
+        "unidentifiedName": "Option",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "value": [
+          {
+           "_id": "ba38f006-70bd-5654-ada5-8b3393c39528",
+           "name": "Draconic Resistance (Sonic)",
+           "unidentifiedName": "Draconic Resistance (Sonic)",
+           "recordType": "features",
+           "identified": true,
+           "data": {
+            "description": "<p>Choice From: Draconic Resistance</p>",
+            "actionType": "passive",
+            "actions": "passive",
+            "type": "ancestryfeature",
+            "level": 1,
+            "modifiers": [
+             {
+              "_id": "90534da8-0f91-525b-abde-24eccac51f65",
+              "name": "Draconic Resistance (Sonic)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "Half Level",
+               "predicate": "",
+               "field": "Sonic"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             },
+             {
+              "_id": "dc498daa-1906-527d-a42a-13f0231bcab7",
+              "name": "Draconic Resistance (Sonic, from dragons)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "{2*max(1,floor(@actor.level/2))}",
+               "predicate": "[\"origin:trait:dragon\"]",
+               "field": "Sonic"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             }
+            ]
+           },
+           "fields": {
+            "actions": {
+             "hidden": true
+            },
+            "levelLabel": {
+             "hidden": true
+            }
+           }
+          }
+         ],
+         "slug": "sonic"
+        }
+       },
+       {
+        "_id": "3a36e91a-0d20-56a0-aeec-3e81eeeaf619",
+        "name": "Force",
+        "label": "Force",
+        "unidentifiedName": "Option",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "value": [
+          {
+           "_id": "20a2e888-48c8-50c1-8523-f655eccc7805",
+           "name": "Draconic Resistance (Force)",
+           "unidentifiedName": "Draconic Resistance (Force)",
+           "recordType": "features",
+           "identified": true,
+           "data": {
+            "description": "<p>Choice From: Draconic Resistance</p>",
+            "actionType": "passive",
+            "actions": "passive",
+            "type": "ancestryfeature",
+            "level": 1,
+            "modifiers": [
+             {
+              "_id": "2df54400-affe-565f-88c6-4193ba1a82c4",
+              "name": "Draconic Resistance (Force)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "Half Level",
+               "predicate": "",
+               "field": "Force"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             },
+             {
+              "_id": "30ecf797-b350-55c5-a855-4677a17d48ee",
+              "name": "Draconic Resistance (Force, from dragons)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "{2*max(1,floor(@actor.level/2))}",
+               "predicate": "[\"origin:trait:dragon\"]",
+               "field": "Force"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             }
+            ]
+           },
+           "fields": {
+            "actions": {
+             "hidden": true
+            },
+            "levelLabel": {
+             "hidden": true
+            }
+           }
+          }
+         ],
+         "slug": "force"
+        }
+       },
+       {
+        "_id": "4b950edb-4b58-58f6-91fe-27f6cdadc4e4",
+        "name": "Mental",
+        "label": "Mental",
+        "unidentifiedName": "Option",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "value": [
+          {
+           "_id": "2c55b6c7-c8f6-5b85-a4f8-7312b9b73260",
+           "name": "Draconic Resistance (Mental)",
+           "unidentifiedName": "Draconic Resistance (Mental)",
+           "recordType": "features",
+           "identified": true,
+           "data": {
+            "description": "<p>Choice From: Draconic Resistance</p>",
+            "actionType": "passive",
+            "actions": "passive",
+            "type": "ancestryfeature",
+            "level": 1,
+            "modifiers": [
+             {
+              "_id": "ae1236ea-58cf-5ee5-a8e5-d68822cf4999",
+              "name": "Draconic Resistance (Mental)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "Half Level",
+               "predicate": "",
+               "field": "Mental"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             },
+             {
+              "_id": "18f1b7ae-7bf5-53e4-b3c8-fb043c1ab78a",
+              "name": "Draconic Resistance (Mental, from dragons)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "{2*max(1,floor(@actor.level/2))}",
+               "predicate": "[\"origin:trait:dragon\"]",
+               "field": "Mental"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             }
+            ]
+           },
+           "fields": {
+            "actions": {
+             "hidden": true
+            },
+            "levelLabel": {
+             "hidden": true
+            }
+           }
+          }
+         ],
+         "slug": "mental"
+        }
+       },
+       {
+        "_id": "606c120d-8236-5829-a27d-3f476f66efa7",
+        "name": "Poison",
+        "label": "Poison",
+        "unidentifiedName": "Option",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "value": [
+          {
+           "_id": "0ba7b7f6-a1b0-5a85-bada-8a5927cd5f35",
+           "name": "Draconic Resistance (Poison)",
+           "unidentifiedName": "Draconic Resistance (Poison)",
+           "recordType": "features",
+           "identified": true,
+           "data": {
+            "description": "<p>Choice From: Draconic Resistance</p>",
+            "actionType": "passive",
+            "actions": "passive",
+            "type": "ancestryfeature",
+            "level": 1,
+            "modifiers": [
+             {
+              "_id": "41088908-a0db-5a1b-8b07-3b212d952f75",
+              "name": "Draconic Resistance (Poison)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "Half Level",
+               "predicate": "",
+               "field": "Poison"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             },
+             {
+              "_id": "16fca488-d350-5ba5-91ce-4e1ce30c5ec3",
+              "name": "Draconic Resistance (Poison, from dragons)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "{2*max(1,floor(@actor.level/2))}",
+               "predicate": "[\"origin:trait:dragon\"]",
+               "field": "Poison"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             }
+            ]
+           },
+           "fields": {
+            "actions": {
+             "hidden": true
+            },
+            "levelLabel": {
+             "hidden": true
+            }
+           }
+          }
+         ],
+         "slug": "poison"
+        }
+       },
+       {
+        "_id": "4a16624d-c1b8-55e1-acdc-484c82ff1cab",
+        "name": "Spirit",
+        "label": "Spirit",
+        "unidentifiedName": "Option",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "value": [
+          {
+           "_id": "1789649e-5247-5353-9341-7c5103c18ed5",
+           "name": "Draconic Resistance (Spirit)",
+           "unidentifiedName": "Draconic Resistance (Spirit)",
+           "recordType": "features",
+           "identified": true,
+           "data": {
+            "description": "<p>Choice From: Draconic Resistance</p>",
+            "actionType": "passive",
+            "actions": "passive",
+            "type": "ancestryfeature",
+            "level": 1,
+            "modifiers": [
+             {
+              "_id": "aa7316a8-18d0-5830-9bc1-844c0e2d8dd1",
+              "name": "Draconic Resistance (Spirit)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "Half Level",
+               "predicate": "",
+               "field": "Spirit"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             },
+             {
+              "_id": "d4e15c33-4da6-5d86-8197-9a6dbd32d1f0",
+              "name": "Draconic Resistance (Spirit, from dragons)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "{2*max(1,floor(@actor.level/2))}",
+               "predicate": "[\"origin:trait:dragon\"]",
+               "field": "Spirit"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             }
+            ]
+           },
+           "fields": {
+            "actions": {
+             "hidden": true
+            },
+            "levelLabel": {
+             "hidden": true
+            }
+           }
+          }
+         ],
+         "slug": "spirit"
+        }
+       },
+       {
+        "_id": "e6f732a2-237e-5617-8fbe-97a389cb21db",
+        "name": "Void",
+        "label": "Void",
+        "unidentifiedName": "Option",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "value": [
+          {
+           "_id": "ca6fdd11-e944-55dc-8779-fd00fd6c9615",
+           "name": "Draconic Resistance (Void)",
+           "unidentifiedName": "Draconic Resistance (Void)",
+           "recordType": "features",
+           "identified": true,
+           "data": {
+            "description": "<p>Choice From: Draconic Resistance</p>",
+            "actionType": "passive",
+            "actions": "passive",
+            "type": "ancestryfeature",
+            "level": 1,
+            "modifiers": [
+             {
+              "_id": "beeeb8de-242e-594b-bb5d-afbee92eb12c",
+              "name": "Draconic Resistance (Void)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "Half Level",
+               "predicate": "",
+               "field": "Void"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             },
+             {
+              "_id": "1e8f627d-6f39-59ac-bcbd-b15166e919a6",
+              "name": "Draconic Resistance (Void, from dragons)",
+              "unidentifiedName": "Modifier",
+              "recordType": "records",
+              "identified": true,
+              "data": {
+               "type": "resistance",
+               "modifierType": "none",
+               "active": true,
+               "valueType": "string",
+               "value": "{2*max(1,floor(@actor.level/2))}",
+               "predicate": "[\"origin:trait:dragon\"]",
+               "field": "Void"
+              },
+              "fields": {
+               "field": {
+                "hidden": false
+               }
+              }
+             }
+            ]
+           },
+           "fields": {
+            "actions": {
+             "hidden": true
+            },
+            "levelLabel": {
+             "hidden": true
+            }
+           }
+          }
+         ],
+         "slug": "void"
+        }
+       }
+      ],
+      "predicate": "",
+      "flag": "resistance"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "613ea39ada5af767e07e0fa2",
+  "name": "Dragon's Rage Breath",
+  "why": "A basic Reflex save: the button had lost \"basic\"",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex Save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "63ac04dcf797486149769b90",
+  "name": "Fleeing Shriek",
+  "why": "A basic Fortitude save: the button had lost \"basic\"",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Fortitude Save"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude Save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "5e31e3c42202e49e1bd044c1",
+  "name": "Dual Finisher",
+  "why": "\"If the second Strike is made with a non-agile weapon, it takes a -2 penalty\"",
+  "ops": [
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "dual-finisher-second"
+    }
+   },
+   {
+    "set": "data.toggleOptions[0].name",
+    "to": "Second Strike"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Dual Finisher (second Strike, not agile)",
+     "type": "attackPenalty",
+     "value": 2,
+     "predicate": [
+      "dual-finisher-second",
+      {
+       "not": "item:trait:agile"
+      }
+     ],
+     "field": "melee",
+     "fieldAttack": "melee",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "34a579e27b509f0266571357",
+  "name": "Efficient Alchemy (Alchemist)",
+  "why": "\"if you are creating elixirs of life\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "if you are creating , you can",
+    "to": "if you are creating elixirs of life, you can",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "elixirs of life",
+    "kind": "link",
+    "type": "items",
+    "name": "Elixir of Life (Minor)"
+   }
+  ]
+ },
+ {
+  "id": "04a97233e0330844934572a9",
+  "name": "Elbow Breaker",
+  "why": "\"Further attempts to Disarm the target of that item gain a +2 circumstance bonus, and the target takes a –2 circumstance penalty to attacks with the item\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Disarm (Success)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Disarm (Bonus)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9b8d92d7899f3027ffc6c5ce",
+  "name": "Expert Eldritch Archer Spellcasting",
+  "why": "\"You gain the expert spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the expert spellcasting benefits.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   }
+  ]
+ },
+ {
+  "id": "1da3e37873b11fc4aa3e7bbc",
+  "name": "Expert Oracle Spellcasting",
+  "why": "\"You gain the expert spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the expert spellcasting benefits.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   }
+  ]
+ },
+ {
+  "id": "62f321a2a758bb2eff469b98",
+  "name": "Expert Sorcerer Spellcasting",
+  "why": "\"You gain the expert spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the expert spellcasting benefits.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   }
+  ]
+ },
+ {
+  "id": "ca0f97a990375999aee5643f",
+  "name": "Expert Disassembly",
+  "why": "\"You can use Crafting instead of Thievery to Disable a Device or Pick a Lock\": both were left as raw action names",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Pick-A-Lock",
+    "to": "Pick a Lock (Crafting)",
+    "reason": "raw action name left by the conversion"
+   },
+   {
+    "mend": "data.description",
+    "find": "Disable-Device",
+    "to": "Disable a Device (Crafting)",
+    "reason": "raw action name left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Pick a Lock (Crafting)",
+    "kind": "skill",
+    "skill": "crafting"
+   },
+   {
+    "button": "data.description",
+    "find": "Disable a Device (Crafting)",
+    "kind": "skill",
+    "skill": "crafting"
+   }
+  ]
+ },
+ {
+  "id": "437e091c7cac7d309b3c1ea7",
+  "name": "Exploitive Bomb",
+  "why": "\"Any damage dealt by the bomb ... ignores an amount of that resistance equal to your level\": the toggle did nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Exploitive Bomb (ignore energy resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.level energy resistance",
+     "predicate": [
+      "exploitive-bomb",
+      "item:trait:bomb",
+      {
+       "or": [
+        "item:damage:type:acid",
+        "item:damage:type:cold",
+        "item:damage:type:electricity",
+        "item:damage:type:fire",
+        "item:damage:type:sonic",
+        "item:damage:type:force",
+        "item:damage:type:vitality",
+        "item:damage:type:void"
+       ]
+      }
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Exploitive Bomb (ignore physical resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.level physical resistance",
+     "predicate": [
+      "exploitive-bomb",
+      "item:trait:bomb",
+      {
+       "or": [
+        "item:damage:type:bludgeoning",
+        "item:damage:type:piercing",
+        "item:damage:type:slashing"
+       ]
+      }
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Exploitive Bomb (ignore poison resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.level poison resistance",
+     "predicate": [
+      "exploitive-bomb",
+      "item:trait:bomb",
+      "item:damage:type:poison"
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Exploitive Bomb (ignore mental resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.level mental resistance",
+     "predicate": [
+      "exploitive-bomb",
+      "item:trait:bomb",
+      "item:damage:type:mental"
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Exploitive Bomb (ignore spirit resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.level spirit resistance",
+     "predicate": [
+      "exploitive-bomb",
+      "item:trait:bomb",
+      "item:damage:type:spirit"
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8228d4d575d6a83330313931",
+  "name": "Explosion of Power",
+  "why": "\"(basic Reflex save)\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "5c04fe5c920dd9a6bda63220",
+  "name": "Familiar Master Dedication",
+  "why": "\"If you already have a familiar, you gain the Enhanced Familiar feat\": nothing sets self:has-familiar, so it was never given",
+  "ops": [
+   {
+    "set": "data.providesItems[Enhanced Familiar].data.predicate",
+    "to": [
+     {
+      "or": [
+       "feat:familiar",
+       "feat:alchemical-familiar",
+       "feat:hyena-familiar",
+       "feat:rat-familiar",
+       "feat:animal-accomplice",
+       "feat:leshy-familiar",
+       "feat:witch-dedication",
+       "feature:familiar-witch",
+       "feat:elemental-familiar-kineticist",
+       "feat:undead-familiar",
+       "feat:glyph-familiar"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a7721a7cf2bc539d2c189e79",
+  "name": "Felicitous Riposte",
+  "why": "\"When you make an Opportune Riposte, roll twice\": follows the Opportune Riposte toggle",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "opportune-riposte"
+    ]
+   },
+   {
+    "set": "data.modifiers[0].data.active",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "36a62f55eaf858ede8f69777",
+  "name": "Finishing Precision",
+  "why": "\"you deal 1 addition damage on a hit and 1d6 damage on a finisher. This damage doesn't increase as you gain levels\": the granted Precise Strike dealt the full class damage",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Finishing Precision (Precise Strike deals 1)",
+     "type": "adjustModifier",
+     "value": "1",
+     "targetSlug": "precise-strike",
+     "adjustMode": "override",
+     "field": ""
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Finishing Precision (finisher deals 1d6)",
+     "type": "adjustModifier",
+     "value": "1d6 precision",
+     "targetSlug": "finisher",
+     "adjustMode": "override",
+     "field": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "905d8a99409feb59eb8cbcc2",
+  "name": "Flensing Slice",
+  "why": "\"The target becomes off-guard ... until the beginning of your next turn\", and bleed damage is persistent",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Flensing Slice"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "1d8 bleed Damage"
+   },
+   {
+    "button": "data.description",
+    "find": "1d8 bleed Damage",
+    "kind": "damage",
+    "formula": "1d8 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "1ed59d8a294cdb3fbb6b2d4d",
+  "name": "Form of the Bat",
+  "why": "\"You gain the effects of a 4th-rank pest form\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Spell Effect: Pest Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "af69558668e890c597bc88a2",
+  "name": "Fortified Elixirs",
+  "why": "\"an infused antidote or antiplague that you created\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "an infused  or  that you created",
+    "to": "an infused antidote or antiplague that you created",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "antidote",
+    "kind": "link",
+    "type": "items",
+    "name": "Antidote (Lesser)",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "antiplague",
+    "kind": "link",
+    "type": "items",
+    "name": "Antiplague (Lesser)",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "c7459a0e960922f2bb883882",
+  "name": "Furious Sprint",
+  "why": "\"Stride up to five times, or up to eight times if you used 3 actions\"; the raw action name replaced \"Athletics\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "twoToThreeActions"
+   },
+   {
+    "mend": "data.description",
+    "find": "using an Balance (Athletics) check",
+    "to": "using an Athletics check",
+    "reason": "raw action name left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Athletics check",
+    "kind": "skill",
+    "skill": "athletics"
+   }
+  ]
+ },
+ {
+  "id": "f313c2d420520f6e2f250351",
+  "name": "Doctor's Visitation",
+  "why": "\"You can spend 2 actions for Doctor's Visitation to instead ...\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "oneToTwoActions"
+   }
+  ]
+ },
+ {
+  "id": "214211065495e56e7f293f29",
+  "name": "Graceful Leaper",
+  "why": "The actions were left as raw names",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "High-Jump or Long-Jump",
+    "to": "High Jump or Long Jump",
+    "reason": "raw action names left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "High Jump",
+    "kind": "link",
+    "type": "actions",
+    "name": "High Jump"
+   },
+   {
+    "button": "data.description",
+    "find": "Long Jump",
+    "kind": "link",
+    "type": "actions",
+    "name": "Long Jump"
+   }
+  ]
+ },
+ {
+  "id": "1a132dba95dfc74096f854d2",
+  "name": "Greater Spiritual Evolution",
+  "why": "\"the effects of a ghost touch property rune\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "effects of a  property rune",
+    "to": "effects of a ghost touch property rune",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "ghost touch",
+    "kind": "link",
+    "type": "items",
+    "name": "Ghost Touch"
+   }
+  ]
+ },
+ {
+  "id": "e532e2eee2ce5e331b4653a6",
+  "name": "Grievous Blow",
+  "why": "\"ignores an amount of resistance to physical damage ... equal to your level\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Grievous Blow (ignore physical resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.level physical resistance",
+     "predicate": [
+      "grievous-blow",
+      "item:melee"
+     ],
+     "field": "unarmed-damage",
+     "fieldAttack": "unarmed-damage",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "75d02005681a94882c7fe97e",
+  "name": "Heal Mount",
+  "why": "\"instead of the normal amount, the spell restores 10 Hit Points, plus 10 for each heightened rank\": 4 more per rank than lay on hands' 6",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "heal-mount"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Heal Mount (10 per rank instead of 6)",
+     "type": "healingBonus",
+     "value": "{4*@spell.rank}",
+     "predicate": [
+      "heal-mount",
+      "item:slug:lay-on-hands"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5b1137fb64cd43795b593a00",
+  "name": "Herbalist Dedication",
+  "why": "\"You gain the advanced alchemy benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the advanced alchemy benefits.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "advanced alchemy benefits",
+    "kind": "link",
+    "type": "features",
+    "name": "Advanced Alchemy"
+   }
+  ]
+ },
+ {
+  "id": "0634e04d2e799cad953bf493",
+  "name": "Illimitable Finisher",
+  "why": "\"Step and attempt a single one-action finisher ... as part of this action\", with the flourish trait: an action, not a passive",
+  "ops": [
+   {
+    "set": "data.actionType",
+    "to": "action"
+   },
+   {
+    "set": "data.actions",
+    "to": "oneAction"
+   },
+   {
+    "set": "fields.actions.hidden",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "8a8e103ae738b930ef1ea65a",
+  "name": "Immortal Techniques",
+  "why": "\"The first time each round that you use an action that has both the monk and stance traits, you gain 20 temporary Hit Points\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Immortal Techniques",
+     "type": "actionTempHp",
+     "value": "20",
+     "predicate": [
+      {
+       "or": [
+        "action:cobra-stance",
+        "action:crane-stance",
+        "action:dragon-stance",
+        "action:ironblood-stance",
+        "action:monastic-archer-stance",
+        "action:mountain-stance",
+        "action:shooting-stars-stance",
+        "action:stumbling-stance",
+        "action:tangled-forest-stance",
+        "action:tiger-stance",
+        "action:whirling-blade-stance",
+        "action:wolf-stance",
+        "action:gorilla-stance",
+        "action:peafowl-stance",
+        "action:stoked-flame-stance"
+       ]
+      }
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2d76394cc70f390db6364fb2",
+  "name": "Improvised Pummel",
+  "why": "\"When you make a Strike with an improvised weapon ... two weapon damage dice instead of the improvised weapon's normal number ... at 16th level, the Strike deals three\": a passive with no action of its own; the handwraps' name was lost",
+  "ops": [
+   {
+    "set": "data.actionType",
+    "to": "passive"
+   },
+   {
+    "set": "data.actions",
+    "to": ""
+   },
+   {
+    "set": "fields.actions.hidden",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Improvised Pummel (weapon damage dice)",
+     "type": "weaponDiceCount",
+     "value": "ternary(gte(@actor.level,16),3,2)",
+     "predicate": [
+      "item:trait:improvised"
+     ]
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "benefiting from , you use",
+    "to": "benefiting from handwraps of mighty blows, you use",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "handwraps of mighty blows",
+    "kind": "link",
+    "type": "items",
+    "name": "Handwraps of Mighty Blows"
+   }
+  ]
+ },
+ {
+  "id": "3796b93af11ac0e3497998b1",
+  "name": "Inoculation",
+  "why": "\"they gain a +2 circumstance bonus to saving throws against that same disease for 1 week\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Inoculation"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f774a67c76d763f91456961e",
+  "name": "Iron Repercussions",
+  "why": "\"you can deal persistent mental damage\": the button rolled damage of a type named \"persistent\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = record.data?.level || 1; const damage = `${ternary(gte(level,19),6,ternary(gte(level,16),5,ternary(gte(level,12),4,ternary(gte(level,9),3,ternary(gte(level,5),2,1)))))}d6`; api.promptRoll('persistent mental damage', `${damage} persistent`, [], { rollName: 'persistent mental damage', damageType: 'persistent', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;persistent mental damage&quot;},&quot;tooltip&quot;:&quot;persistent mental damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">persistent mental damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const level = parseInt(ourToken?.data?.level, 10) || 1; const dice = level &gt;= 19 ? 6 : level &gt;= 16 ? 5 : level &gt;= 12 ? 4 : level &gt;= 9 ? 3 : level &gt;= 5 ? 2 : 1; executeDamageMacro(`${dice}d6 mental`, 'persistent', 'persistent mental damage', { originTokenId: ourToken?._id, originTokenName: ourToken?.name });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;persistent mental damage&quot;},&quot;tooltip&quot;:&quot;persistent mental damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">persistent mental damage</record-link>",
+    "reason": "the converted button lost the damage type (mental)"
+   }
+  ]
+ },
+ {
+  "id": "0a47d785c39f3bbc6cbcfd3a",
+  "name": "Iruxi Spirit Strike",
+  "why": "\"Any unarmed attacks you acquire from the lizardfolk ancestry, lizardfolk heritages, or lizardfolk ancestry feats gain the effects of a ghost touch property rune\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Iruxi Spirit Strike",
+     "type": "weaponRune",
+     "value": "Ghost Touch",
+     "predicate": [
+      "item:category:unarmed",
+      {
+       "or": [
+        "item:slug:claw",
+        "item:slug:claws",
+        "item:slug:fangs",
+        "item:slug:tail"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5fb030235fc6b86dcec130ce",
+  "name": "Left-Hand Blood",
+  "why": "\"You deal 1 slashing damage to yourself\": the button was broken code",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "immutable:true"
+   },
+   {
+    "mend": "data.description",
+    "find": "immutable:true damage",
+    "to": "1 slashing damage",
+    "reason": "raw code left by the conversion; the amount is from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "1 slashing damage",
+    "kind": "damage",
+    "formula": "1 slashing"
+   }
+  ]
+ }
+]

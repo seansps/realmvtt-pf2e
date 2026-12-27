@@ -53,7 +53,7 @@ const once = (html, name) => text(html).split("\n").map((line) => {
   seen.set(line, name);
   return line;
 }).join("\n");
-const row = (r) => short({ ...(r.name && !/^(?:New Modifier|Modifier|Roll Option|Feature Choice|Proficiency)$/.test(r.name) ? { name: r.name } : {}), ...(r.data || r), active: undefined, valueType: undefined }, 900);
+const row = (r) => short({ ...(r.name && !/^(?:New Modifier|Modifier|Roll Option|Feature Choice|Proficiency)$/.test(r.name) ? { name: r.name } : {}), ...(r.data || r), active: (r.data || r).active === false ? false : undefined, valueType: undefined }, 900);
 const ref = (e) => (typeof e === "string" ? (() => { try { const j = JSON.parse(e); return `${j.name}${nameOf.has(j._id) ? "" : " (DEAD)"}`; } catch { return e; } })() : e?.name);
 
 function body(d, indent = "", name = "") {
@@ -117,6 +117,11 @@ for (const slug of slugs) {
       for (const k of ["modifiers", "rules", "choices", "effects", "toggleable", "predicateValue", "hasUseBtn", "equipEffect", "proficiencies", "providesItems", "damage", "splashDamage", "heightening", "overlays"]) if (theirs && empty(ours[k]) && !empty(theirs[k])) extra.push(`${k}: ${Array.isArray(theirs[k]) ? theirs[k].map((x) => (typeof x === "string" ? ref(x) : k === "providesItems" ? x.name : row(x))).join(" ;; ") : short(theirs[k])}`.slice(0, 1200));
       if (theirs) for (const k of ["level", "ac", "hitpoints", "actionType", "actions", "type", "usage", "damage", "range", "size", "fortitudeMod", "reflexMod", "willMod", "perceptionMod", "duration", "durationUnit"]) if (typeof theirs[k] !== "object" && !empty(theirs[k]) && !empty(ours[k]) && String(ours[k]).toLowerCase() !== String(theirs[k]).toLowerCase()) extra.push(`${k} is ${theirs[k]} there, ${ours[k]} here`);
       if (size > LIMIT - 6000) flush();
+      // What a heritage, ancestry or class grants, and what those rows ask
+      if (["heritage", "ancestry", "class", "backgrounds"].includes(type) && theirs) {
+        const rows = (list) => (list || []).map((x) => `${x.name}{${["modifiers", "choices", "providesItems", "proficiencies"].filter((k) => x.data?.[k]?.length).map((k) => `${k} ${x.data[k].length}`).join(", ")}}`).join(", ");
+        for (const k of ["features", "providesItems"]) if (rows(theirs[k]) !== rows(ours[k])) extra.push(`${k} there: ${rows(theirs[k]).slice(0, 700)}; here: ${rows(ours[k]).slice(0, 700)}`);
+      }
       const block = show(type, record, notes.get(record._id), extra.join("\n  "));
       buffer.push(block);
       size += block.length;

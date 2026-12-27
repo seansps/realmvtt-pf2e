@@ -150,7 +150,7 @@ section("Rune keys: reference-data slugs, names and legacy runes");
   assert("every weapon rune with effects has the ruleset's details, but the reference data's two energy vulnerability runes", refOnly, ["energyvulnerability", "greaterenergyvulnerability"]);
   const armorEffects = vm.runInContext("ARMOR_RUNE_EFFECTS", ctx);
   assert("every armor rune with effects has the ruleset's details", Object.keys(armorEffects).filter((key) => !ctx.getArmorRuneDetails(key).displayName), []);
-  assert("58 weapon runes and 26 armor runes have effects", [Object.keys(weaponEffects).length, Object.keys(armorEffects).length], [58, 26]);
+  assert("58 weapon runes and 27 armor runes have effects", [Object.keys(weaponEffects).length, Object.keys(armorEffects).length], [58, 27]);
 }
 
 section("Damage on the rune's own weapon");

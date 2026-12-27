@@ -573,6 +573,8 @@ const ANTIMAGIC_PREDICATE =
   '[{"or":["origin:trait:magical","origin:trait:arcane","origin:trait:divine","origin:trait:occult","origin:trait:primal"]}]';
 
 const ARMOR_RUNE_EFFECTS = {
+  // 6 and 11 + Strength instead of 5 and 10
+  assisting: { name: "Assisting", modifiers: [{ type: "bulkLimit", modifierType: "none", field: "", valueType: "number", value: "1", active: true }] },
   antimagic: { name: "Antimagic", modifiers: [runeSaveBonus(1, "status", ANTIMAGIC_PREDICATE)] },
   rockbraced: {
     name: "Rock-Braced",

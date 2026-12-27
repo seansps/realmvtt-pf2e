@@ -1797,4 +1797,36 @@ section("worn items: toggles, choices and void healing");
   assertNotIncludes("the living don't have it", traitsFor(pc()), "self:negative-healing");
 }
 
+section("effects' own names, critical-only rules, land Speed, persistent damage");
+{
+  const effect = (name, rules = []) => ({ _id: name, name, rules });
+  const shifted = { ...pc(), effects: [effect("Spell Effect: Untamed Form")], effectIds: ["Spell Effect: Untamed Form"] };
+  assertIncludes("a spell effect is known by its spell's name", traitsFor(shifted), "self:effect:untamed-form");
+  assertIncludes("and still by its full name", traitsFor(shifted), "self:effect:spell-effect-untamed-form");
+
+  const frenzy = { ...pc(), effects: [effect("Moon Frenzy", [{ type: "damageBonus", field: "", valueType: "string", value: "1d6 bleed-persistent", data: { predicate: ["check:outcome:critical-success"] } }])], effectIds: ["Moon Frenzy"] };
+  const lookup = (outcome) => ctx.getEffectsAndModifiersForToken(frenzy, ["damageBonus"], "", undefined, undefined, { outcome }).filter((m) => m.active !== false);
+  assert("a critical-only effect rule waits for a critical hit", lookup(undefined).length, 0);
+  assert("and is marked for the critical damage", lookup("critical-success")[0]?.criticalOnly, true);
+
+  const run = { ...pc({ speed: "25 feet" }), effects: [effect("Wolf Shape", [{ type: "speed", field: "land", valueType: "string", value: "40" }])], effectIds: ["Wolf Shape"] };
+  const values = {};
+  ctx.updateArmorClass?.(run, values);
+  const speeds = ctx.getEffectsAndModifiersForToken(run, ["speed"]);
+  assert("a form's land Speed is read", `${speeds[0]?.field}|${speeds[0]?.value}`, "land|40");
+
+  assertIncludes("persistent damage is an atom for resistances", [...ctx.getDamageSourceAtoms({ metadata: { isPersistant: true } })], "damage:category:persistent");
+  assertNotIncludes("other damage isn't", [...ctx.getDamageSourceAtoms({ metadata: {} })], "damage:category:persistent");
+}
+
+section("limits: investiture, Escape");
+{
+  const many = Array.from({ length: 11 }, (_, i) => ({ _id: `i${i}`, name: `Ring ${i}`, data: { traits: ["Invested"], invested: "true", carried: "equipped" } }));
+  assert("an 11th invested item is warned about", !!ctx.getInvestmentWarning(pc({ inventory: many }), many[10], "true"), true);
+  assert("but not with Incredible Investiture", ctx.getInvestmentWarning(pc({ inventory: many, feats: [feat("Incredible Investiture", [])] }), many[10], "true"), "");
+  const wraps = pc({ athleticsMod: 10, feats: [feat("Dragon Handwraps", [{ type: "skillBonus", field: "athletics", modifierType: "circumstance", active: true, valueType: "number", value: "2", predicate: '["action:escape"]' }])] });
+  assert("a bonus only against Escape raises that DC", ctx.getEscapeDC(wraps), 22);
+  assert("not the Athletics DC", ctx.getAthleticsDC(wraps), 20);
+}
+
 process.exitCode = summary();

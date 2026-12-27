@@ -1,0 +1,458 @@
+[
+ {
+  "id": "dfe0ef2922e1e2593d85b7a9",
+  "name": "Cursed",
+  "why": "You gain the Warding Sign reaction",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Warding Sign"
+    }
+   }
+  ]
+ },
+ {
+  "id": "31bc9a8952f946b31d833396",
+  "name": "Feybound",
+  "why": "gain the Fey's Fortune free action",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Fey's Fortune"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fb70e4496f8cbf4deaec32ba",
+  "name": "Feral Child",
+  "why": "You gain low-light vision (or darkvision if you already had low-light vision), imprecise scent with a range of 30 feet; a background's own modifiers aren't read, so a granted feature has them",
+  "ops": [
+   {
+    "set": "data.providesItems.1",
+    "to": {
+     "_id": "518003bb08b09f34e9a1371b",
+     "name": "Feral Child",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You gain low-light vision (or darkvision if you already had low-light vision) and imprecise scent with a range of 30 feet.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "6d0bef9f6f00f2400d7726d1",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core 2"
+      },
+      "modifiers": [
+       {
+        "_id": "ccdd10b4be670f22fffdaf4d",
+        "name": "Feral Child (low-light vision)",
+        "unidentifiedName": "Modifier",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "active": true,
+         "valueType": "string",
+         "type": "lowLightDarkvision",
+         "modifierType": "none",
+         "field": "Low-Light Vision",
+         "value": ""
+        },
+        "fields": {
+         "itemOnly": {
+          "hidden": true
+         },
+         "adjustDegreeOfSuccessBox": {
+          "hidden": true
+         },
+         "adjustModifierBox": {
+          "hidden": true
+         },
+         "activeEffectBox": {
+          "hidden": true
+         },
+         "rollOptionBox": {
+          "hidden": true
+         },
+         "iwrBox": {
+          "hidden": true
+         },
+         "rollNoteBox": {
+          "hidden": true
+         },
+         "field": {
+          "hidden": true
+         },
+         "fieldAllChecks": {
+          "hidden": true
+         },
+         "fieldAttack": {
+          "hidden": true
+         },
+         "fieldAttribute": {
+          "hidden": true
+         },
+         "fieldSave": {
+          "hidden": true
+         },
+         "fieldSkill": {
+          "hidden": true
+         },
+         "modifierType": {
+          "hidden": true
+         },
+         "value": {
+          "hidden": false
+         },
+         "valueType": {
+          "hidden": false
+         }
+        }
+       },
+       {
+        "_id": "33176d82e40081801e4e7261",
+        "name": "Feral Child (scent)",
+        "unidentifiedName": "Modifier",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "active": true,
+         "valueType": "string",
+         "type": "sense",
+         "modifierType": "none",
+         "field": "",
+         "value": "Scent (imprecise) 30 feet"
+        },
+        "fields": {
+         "itemOnly": {
+          "hidden": true
+         },
+         "adjustDegreeOfSuccessBox": {
+          "hidden": true
+         },
+         "adjustModifierBox": {
+          "hidden": true
+         },
+         "activeEffectBox": {
+          "hidden": true
+         },
+         "rollOptionBox": {
+          "hidden": true
+         },
+         "iwrBox": {
+          "hidden": true
+         },
+         "rollNoteBox": {
+          "hidden": true
+         },
+         "field": {
+          "hidden": true
+         },
+         "fieldAllChecks": {
+          "hidden": true
+         },
+         "fieldAttack": {
+          "hidden": true
+         },
+         "fieldAttribute": {
+          "hidden": true
+         },
+         "fieldSave": {
+          "hidden": true
+         },
+         "fieldSkill": {
+          "hidden": true
+         },
+         "modifierType": {
+          "hidden": true
+         },
+         "value": {
+          "hidden": false
+         },
+         "valueType": {
+          "hidden": false
+         }
+        }
+       }
+      ]
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Player Core 2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cedcef6963e35c2da4274293",
+  "name": "Bookkeeper",
+  "why": "You gain the Eye for Numbers skill feat (granted already; its name was lost from the text)",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the  skill feat.",
+    "to": "You gain the Eye for Numbers skill feat.",
+    "reason": "the link's text was lost in conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Eye for Numbers",
+    "kind": "link",
+    "type": "feats",
+    "name": "Eye for Numbers"
+   }
+  ]
+ },
+ {
+  "id": "d6e13250d3eb7c32c0017a2e",
+  "name": "Returned",
+  "why": "the Additional Lore feat for Boneyard Lore: the skill was stored as \"**Boneyard Lore (with Additional Lore perks)\", which trains nothing, and the feat's expert, master and legendary ranks at 3rd, 7th and 15th were missing",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Boneyard Lore"
+    ]
+   },
+   {
+    "push": "data.providesItems[Additional Lore].data.proficiencies",
+    "row": {
+     "name": "Boneyard Lore",
+     "field": "",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.providesItems[Additional Lore].data.proficiencies",
+    "row": {
+     "name": "Boneyard Lore",
+     "field": "",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.providesItems[Additional Lore].data.proficiencies",
+    "row": {
+     "name": "Boneyard Lore",
+     "field": "",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.providesItems[Additional Lore].data.proficiencies",
+    "row": {
+     "name": "Boneyard Lore",
+     "field": "",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f8fe2fb0b696f46c0279e48b",
+  "name": "Squire",
+  "why": "your choice of the Heraldry Lore or Warfare Lore skill: it trained one Lore called \"Heraldry or Warfare Lore\" and nobody was asked",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Athletics"
+    ]
+   },
+   {
+    "set": "data.providesItems.1",
+    "to": {
+     "_id": "4365538a2f244318353ce1bc",
+     "name": "Squire",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You're trained in your choice of the Heraldry Lore or Warfare Lore skill.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "f10f2f5e1fe77af69d863ffb",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core 2"
+      },
+      "choices": [
+       {
+        "_id": "7e9eee5a63d22ed72dc0d067",
+        "name": "Feature Choice",
+        "unidentifiedName": "Choice Set",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "description": "Choose a Lore skill.",
+         "options": [
+          {
+           "_id": "e6c3244df251e51254c5fcb3",
+           "name": "Heraldry Lore",
+           "label": "Heraldry Lore",
+           "unidentifiedName": "Option",
+           "recordType": "records",
+           "identified": true,
+           "data": {
+            "slug": "heraldry-lore",
+            "value": [
+             {
+              "_id": "cc3d05582b3b037afc08546d",
+              "name": "Heraldry Lore",
+              "recordType": "features",
+              "identified": true,
+              "portrait": "/icons/fantasy/default-icons/feats.webp",
+              "data": {
+               "description": "<p>Choice from Squire.</p>",
+               "actionType": "passive",
+               "actions": "",
+               "type": "ancestryfeature",
+               "level": 1,
+               "proficiencies": [
+                {
+                 "_id": "330476bea56c962c816a5ec2",
+                 "name": "Proficiency",
+                 "unidentifiedName": "Proficiency",
+                 "recordType": "records",
+                 "identified": true,
+                 "data": {
+                  "name": "Heraldry Lore",
+                  "field": "",
+                  "rank": "1"
+                 }
+                }
+               ]
+              },
+              "fields": {
+               "actions": {
+                "hidden": true
+               },
+               "levelLabel": {
+                "hidden": true
+               }
+              }
+             }
+            ]
+           }
+          },
+          {
+           "_id": "67782ab36eba334506da3b53",
+           "name": "Warfare Lore",
+           "label": "Warfare Lore",
+           "unidentifiedName": "Option",
+           "recordType": "records",
+           "identified": true,
+           "data": {
+            "slug": "warfare-lore",
+            "value": [
+             {
+              "_id": "a78149916034bc5be5c8a28d",
+              "name": "Warfare Lore",
+              "recordType": "features",
+              "identified": true,
+              "portrait": "/icons/fantasy/default-icons/feats.webp",
+              "data": {
+               "description": "<p>Choice from Squire.</p>",
+               "actionType": "passive",
+               "actions": "",
+               "type": "ancestryfeature",
+               "level": 1,
+               "proficiencies": [
+                {
+                 "_id": "8f5ec4055af505e099cc84d9",
+                 "name": "Proficiency",
+                 "unidentifiedName": "Proficiency",
+                 "recordType": "records",
+                 "identified": true,
+                 "data": {
+                  "name": "Warfare Lore",
+                  "field": "",
+                  "rank": "1"
+                 }
+                }
+               ]
+              },
+              "fields": {
+               "actions": {
+                "hidden": true
+               },
+               "levelLabel": {
+                "hidden": true
+               }
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "predicate": "",
+         "flag": "squire"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Player Core 2"
+    }
+   }
+  ]
+ }
+]

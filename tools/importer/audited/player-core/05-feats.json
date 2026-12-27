@@ -1,0 +1,2404 @@
+[
+ {
+  "id": "b18900a3a861ac703b0604b0",
+  "name": "Pristine Weapon",
+  "why": "'treated as cold iron and silver' had no automation (a toggle: only the verdant weapon), and the bleed is persistent damage",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "pristine-weapon"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Pristine Weapon (cold iron and silver)",
+     "type": "weaponMaterial",
+     "modifierType": "none",
+     "field": "",
+     "value": "cold-iron,silver",
+     "predicate": [
+      "pristine-weapon"
+     ]
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "1d6 bleed Damage"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 bleed Damage",
+    "kind": "damage",
+    "damageKind": "persistent",
+    "formula": "1d6 bleed"
+   }
+  ]
+ },
+ {
+  "id": "d5d88b5a68311db9963f5b21",
+  "name": "Project Persona",
+  "why": "'The DC equals your Will DC': the conversion left '{Will DC}' as text beside a save button",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Will Save"
+   },
+   {
+    "mend": "data.description",
+    "find": "Will Save{Will DC}",
+    "to": "Will DC",
+    "reason": "leftover link syntax"
+   }
+  ]
+ },
+ {
+  "id": "0899fbf94d27c8c98684ff3e",
+  "name": "Quick Recognition",
+  "why": "'Once per round'",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "round"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a397c733d5d9b34d33b879b8",
+  "name": "Ranger Dedication",
+  "why": "'You become trained in ranger class DC'",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "ranger",
+     "field": "",
+     "rank": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "83de4a8ca6ee0762bd24c195",
+  "name": "Reactive Shield",
+  "why": "'You immediately use the Raise a Shield action and gain your shield's bonus to AC': its effect wasn't offered",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Raise a Shield"
+    }
+   }
+  ]
+ },
+ {
+  "id": "920c0108bd03802f6e701b58",
+  "name": "Reflexive Shield",
+  "why": "'When you Raise your Shield': the sheet's Raise Shield button gives self:shield:raised, not the effect",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "self:effect:raise-a-shield",
+       "self:shield:raised"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "00ab2df81e23b7f8b4f675b0",
+  "name": "Reverberate",
+  "why": "'Attempt a Performance check against the Will DC of the creature or Fortitude DC of a hazard': the conversion left the DCs as text beside check buttons",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Performance Check"
+   },
+   {
+    "unlink": "data.description",
+    "find": "Performance Check"
+   },
+   {
+    "mend": "data.description",
+    "find": "Performance Check{Will DC}",
+    "to": "Will DC",
+    "reason": "leftover link syntax"
+   },
+   {
+    "mend": "data.description",
+    "find": "Performance Check{Fortitude DC}",
+    "to": "Fortitude DC",
+    "reason": "leftover link syntax"
+   },
+   {
+    "button": "data.description",
+    "find": "Performance check",
+    "kind": "skill",
+    "skill": "performance"
+   }
+  ]
+ },
+ {
+  "id": "e3f043ace3f2b2f49b3c27fd",
+  "name": "Rogue Dedication",
+  "why": "'trained in Stealth or Thievery plus one skill of your choice' and 'trained in rogue class DC'",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select another skill to become trained in.",
+     "options": [
+      {
+       "_id": "3a525af5-22f5-538a-a120-40e4f6e34f4b",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "c39dcc0d-ad84-5715-a388-01870f0028fc",
+          "name": "Acrobatics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "53a7c51d-07e9-5fb0-a554-2ae3c3458559",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "acrobatics"
+       }
+      },
+      {
+       "_id": "c4f76b5f-55ba-5d94-ab3e-4e323ea908e4",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "26784b38-5d3a-5347-ae39-109c5b83ba7e",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "26478e47-c5f2-50f1-a0de-109326fa27b6",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "arcana"
+       }
+      },
+      {
+       "_id": "94ba24b2-af62-58e1-a290-74f523892d75",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "7f0cca0a-7423-5f0d-a1e5-664e5c8ca034",
+          "name": "Athletics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "c40c4776-aee2-5b17-a7f5-beb648a3518c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "athletics"
+       }
+      },
+      {
+       "_id": "01f2f3e0-1fbe-5e00-aec7-50c2dabfd4d9",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "aaf07ae5-7bf5-5095-afdd-7ba6055931ac",
+          "name": "Crafting",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "e54115b1-2a08-5559-afa9-2b296b25e533",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "crafting"
+       }
+      },
+      {
+       "_id": "a9b58cfb-3683-5ae4-aef9-fc107d8f2aba",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "554b7b14-a233-5164-aa60-d825e65ad7e0",
+          "name": "Deception",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "509701c8-f58a-5a3e-ae4d-ac77208f5cbd",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "deception"
+       }
+      },
+      {
+       "_id": "53a63f4d-8e3d-5922-abf4-c46fbf317887",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "2e2c60ab-ac87-59c5-a998-429a860058fc",
+          "name": "Diplomacy",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "d0505e8a-4b79-56bf-aabd-5e2f58bfdfca",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "diplomacy"
+       }
+      },
+      {
+       "_id": "5c569f9d-4937-51f3-a2cd-3b787670a521",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "23090b47-fc77-5af2-aad5-f10d0b9705d3",
+          "name": "Intimidation",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "6ef0748e-3523-5f56-ac18-ec960552f4dd",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "intimidation"
+       }
+      },
+      {
+       "_id": "2e12bc65-b6e9-5d31-a670-e6236279a6c2",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "b3fa8975-e8c4-5c77-ad48-42607ca9d7c6",
+          "name": "Medicine",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "ca56566c-5261-56a2-aae1-2f0c314f53ad",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "medicine"
+       }
+      },
+      {
+       "_id": "467e1bc0-0c45-5ffc-a854-364be834bc95",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "d573ce04-66da-5133-a128-6eb825b4a606",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "f2ab5c57-f272-5f41-a4ba-55e98c5f5aea",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "nature"
+       }
+      },
+      {
+       "_id": "d25de956-cb21-59c7-af8f-40a0cc6cf486",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "e93e147d-0f9a-5487-a83c-26d5a74004e3",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "59c51a2c-7194-5a7c-a8fc-f0edb8f512a5",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "occultism"
+       }
+      },
+      {
+       "_id": "79c49f74-9c7d-5b6c-afc0-2a6677817cd0",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "67ea60f1-ec95-555b-a0ee-1b2ac9a98ff5",
+          "name": "Performance",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "2528b981-7f6b-52de-ab15-7c969756d087",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "performance"
+       }
+      },
+      {
+       "_id": "5fdb1348-a698-5981-a85b-f2f4a4c8b85a",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "b03fdd70-b4c9-50aa-a371-b9f3eee3f87b",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "33d458cc-1c9d-5508-adb6-73ce696b9517",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "religion"
+       }
+      },
+      {
+       "_id": "9c56b37c-32a7-50b4-a1ba-34386f4f5918",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "6110fac0-897a-5164-a32c-1c6111fcd620",
+          "name": "Society",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "4b6f6007-7d11-51b1-a8d0-79ceddc272a1",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "society"
+       }
+      },
+      {
+       "_id": "13d48794-1af4-5d58-a7f3-9b805ed1bdac",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "bd451fb7-4e7a-5a1a-af36-6e1a30174087",
+          "name": "Stealth",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "d360dd1a-0e48-5d79-afcc-d3999068c982",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "stealth"
+       }
+      },
+      {
+       "_id": "9ff604f4-99ec-5c6b-a4cb-466f51a6f14b",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "f3093358-8b5c-5bf2-a74a-3aee10d3b00f",
+          "name": "Survival",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "f115a5f3-76b0-51f8-aca8-4da10835aaf6",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "survival"
+       }
+      },
+      {
+       "_id": "81ee560d-4442-5233-a0d9-94a442d3f7c4",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "c40489b6-d05c-5787-acd8-c540b7c4c791",
+          "name": "Thievery",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Rogue Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "82dd266e-60c7-5f81-a62c-05f31ab1c942",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "thievery"
+       }
+      }
+     ],
+     "flag": "rogueDedicationSkill"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "rogue",
+     "field": "",
+     "rank": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4359b4f5e98beb50e21e6fb5",
+  "name": "Sabotage",
+  "why": "It attempts a check against a creature in reach with a free hand: a single action, not a passive (it has a degree-of-success block and the reference has one action)",
+  "ops": [
+   {
+    "set": "data.actionType",
+    "to": "action"
+   },
+   {
+    "set": "data.actions",
+    "to": "oneAction"
+   }
+  ]
+ },
+ {
+  "id": "c7847f3b88cee1f73805c8c8",
+  "name": "Sanctify Armament",
+  "why": "'that weapon ... deals an additional 2d6 spirit damage': the feat's toggle and its effect both added it, to 4d6; the effect asks which weapon",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "696ffd83918330e950cb1dfc",
+  "name": "Scar-Thick Skin",
+  "why": "'Your DC on flat checks to end persistent bleed damage is reduced from 15 to 10'",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Scar-Thick Skin (persistent bleed recovery DC 10)",
+     "type": "persistentRecoveryDC",
+     "modifierType": "none",
+     "field": "Bleed",
+     "value": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "f7869d327b6e861a521e2f62",
+  "name": "Schooled in Secrets",
+  "why": "'to Gather Information about such groups and in place of Deception to Impersonate a member': names doubled by the conversion",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Gather-Information (Gather Information)",
+    "to": "Gather Information",
+    "reason": "doubled by the conversion"
+   },
+   {
+    "mend": "data.description",
+    "find": "Impersonate (Impersonate)",
+    "to": "Impersonate",
+    "reason": "doubled by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Gather Information",
+    "kind": "link",
+    "type": "actions",
+    "name": "Gather Information"
+   },
+   {
+    "button": "data.description",
+    "find": "Impersonate",
+    "kind": "link",
+    "type": "actions",
+    "name": "Impersonate"
+   }
+  ]
+ },
+ {
+  "id": "ac0fba25a597e20273657c85",
+  "name": "Seasoned",
+  "why": "'checks to Craft food and drink': the bonus applied to every Craft check",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "seasoned"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:craft",
+     "seasoned"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "880f94f301cce11ad32b7a62",
+  "name": "Secondary Detonation Array",
+  "why": "'with a basic Reflex save against your spell DC' had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "3188720feefb92eaf9e43e3a",
+  "name": "Seedpod",
+  "why": "'You gain a seedpod ranged unarmed attack': the attack was named Strike",
+  "ops": [
+   {
+    "set": "data.providesItems[0].name",
+    "to": "Seedpod"
+   },
+   {
+    "set": "data.providesItems[0].portrait",
+    "to": "/icons/fantasy/commodities/materials/plant-sprout-seed-brown-green.webp"
+   }
+  ]
+ },
+ {
+  "id": "bb4eeee3c934d70b5041fa00",
+  "name": "Skill Training",
+  "why": "'You become trained in the skill of your choice': nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a skill to become trained in.",
+     "options": [
+      {
+       "_id": "1f47a542-97b6-513b-a289-181c3010c33b",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "7de35804-7419-591c-a968-cfb544163391",
+          "name": "Acrobatics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "dc59440e-bf55-559f-a927-0dc84482d8e4",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "acrobatics"
+       }
+      },
+      {
+       "_id": "e83404f4-1b56-50a2-af4d-b9f4697e5001",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "85710f2b-cb01-525d-a33a-60d88b5a7d09",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "bcf00b67-fe24-59aa-ad87-42947560a635",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "arcana"
+       }
+      },
+      {
+       "_id": "3dc5aef1-f4e2-58c9-ae68-e62e78af8b2f",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "5813293c-3ab3-5800-a1ca-02cab30a8569",
+          "name": "Athletics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "e32e42c1-7e09-5611-a393-9cc1cafeba52",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "athletics"
+       }
+      },
+      {
+       "_id": "70f073f2-8def-52ba-a0ed-1e76c387b714",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "b231aa05-d391-5c4c-a164-c5743a963f18",
+          "name": "Crafting",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "18706361-14a7-54ce-adf4-1d1fac2d9538",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "crafting"
+       }
+      },
+      {
+       "_id": "364fb1b6-2ed2-5710-abb5-a0684b379a13",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "d3fc0377-20a9-5c86-a94c-4a1e07ce437c",
+          "name": "Deception",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "31237929-4a1b-59bc-a808-78660262ec9d",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "deception"
+       }
+      },
+      {
+       "_id": "c64c25f0-c018-52d2-a49d-a494b5eee535",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "849cb7b4-5547-50ae-a7f6-2554f39fc8bc",
+          "name": "Diplomacy",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "bce506b7-81e6-5382-a3f7-75d673da64ad",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "diplomacy"
+       }
+      },
+      {
+       "_id": "f784317b-88c0-5a5d-ae9d-e509e5013bc7",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "f17c0708-8981-5e53-a0c5-7307caf1161a",
+          "name": "Intimidation",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "d6527601-29e6-52a9-a554-55476ff9131a",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "intimidation"
+       }
+      },
+      {
+       "_id": "1e22e35d-815f-5852-a69a-e4146f1d23f5",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "24ea0404-c5f4-536e-a0ff-40ca60651b8f",
+          "name": "Medicine",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "6e1f4066-a451-5577-a9fd-f297437020ff",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "medicine"
+       }
+      },
+      {
+       "_id": "e6ac90cf-4cec-596c-a6df-3f01048a0700",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "a9fcca43-d244-5264-a570-715af10fbfa8",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "059b9fb2-4e34-5ea0-a0b0-b767f041cb03",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "nature"
+       }
+      },
+      {
+       "_id": "50b01846-5138-572f-a1b8-83fcb6139d60",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "644c5c9e-cd50-5474-a425-3b38b0b911be",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "2d36b35a-0705-515d-a32f-fc9ead9e48f8",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "occultism"
+       }
+      },
+      {
+       "_id": "0f11cb87-6b69-53a6-a6c5-37cb262f250b",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "477ec574-d642-5b3b-ae3d-6099e902263e",
+          "name": "Performance",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "d3d4636f-d7ce-5b3c-af53-6adf5038d9b6",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "performance"
+       }
+      },
+      {
+       "_id": "7406a021-6ce6-50dc-ad30-8453d58696a2",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "ee8bfe52-c722-5284-ac11-f2c2122daeda",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "7d69c5c8-4c77-570a-adb5-21a2313a39bf",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "religion"
+       }
+      },
+      {
+       "_id": "afab5f1b-6857-54f3-a0d3-d622e9551ba5",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "3ba3398b-70b2-5673-aa05-d0aaafd071c9",
+          "name": "Society",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "041ce241-7592-5a76-a732-3406413dfd08",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "society"
+       }
+      },
+      {
+       "_id": "4e959ded-b4b0-5b72-a6af-3904e292a6f8",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "e719392f-671b-5303-aa05-07b2da4b9435",
+          "name": "Stealth",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "a5ea554e-20b4-5a07-a658-ded4bcfb8568",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "stealth"
+       }
+      },
+      {
+       "_id": "cb7ac937-1978-5d67-aa7a-d35f6d05a5fc",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "bae61930-e4ff-53ae-ad83-d63f448f44ac",
+          "name": "Survival",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "ab4e440f-799c-5243-a36e-c4200d2dd4b6",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "survival"
+       }
+      },
+      {
+       "_id": "3ba5b7ce-9ed4-5264-a2ed-11c99e3b900b",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "aa08d925-6f46-5fa4-a79b-1e7a654032e2",
+          "name": "Thievery",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skill Training</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "b604a744-abed-50c9-a7e2-5411d58cc219",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "thievery"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "3f56ca94cf3cf48b83f5cb5c",
+  "name": "Slag May",
+  "why": "'have the unarmed and grapple traits, and are cold iron'",
+  "ops": [
+   {
+    "set": "data.providesItems[0].data.traits",
+    "to": [
+     "Grapple",
+     "Unarmed"
+    ]
+   },
+   {
+    "set": "data.providesItems[0].data.traitsList",
+    "to": [
+     {
+      "_id": "e620b09b-21bc-4985-8445-35ee877a1949",
+      "name": "Grapple",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "7a311212-1dfe-5692-a1a6-0bdcea5727fe",
+      "name": "Unarmed",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   },
+   {
+    "set": "data.providesItems[0].data.material",
+    "to": {
+     "type": "cold-iron",
+     "grade": "standard"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2ff63b9ce94329f3c00c9923",
+  "name": "Sly Disarm",
+  "why": "'You can use Thievery instead of Athletics'",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Disarm (Thievery)",
+    "to": "Thievery",
+    "reason": "the conversion wrote the action's name in front of the skill"
+   }
+  ]
+ },
+ {
+  "id": "16e3b98dceac944ba75fd17f",
+  "name": "Sneak Attacker",
+  "why": "'it deals 1d4 damage, increasing to 1d6 at 6th level. You don't increase the number of dice': the granted feature was the rogue's 1d6 to 4d6",
+  "ops": [
+   {
+    "set": "data.providesItems[0].data.modifiers[0].data.effectValue",
+    "to": "1"
+   },
+   {
+    "set": "data.providesItems[0].data.modifiers[1].data.effectValue",
+    "to": "ternary(lt(@actor.level, 6), 4, 6)"
+   },
+   {
+    "set": "data.providesItems[0].data.modifiers[2].data.value",
+    "to": "1d@record.data.flags.pf2e.sneakAttackDamage.faces precision"
+   }
+  ]
+ },
+ {
+  "id": "59f24c1ebb8e41dd3b8d6a3d",
+  "name": "Specialty Crafting",
+  "why": "'Crafting checks to Craft items of that type': the bonus applied to every Craft check",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "specialty-crafting"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:craft",
+     "specialty-crafting"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a162e55d7680c5db75b615c9",
+  "name": "Stonemason's Eye",
+  "why": "'If you're already trained in Crafting, you instead gain Specialty Crafting': its own training always met the condition, so everyone got both",
+  "ops": [
+   {
+    "remove": "data.providesItems[0]"
+   },
+   {
+    "remove": "data.proficiencies[0]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Were you already trained in Crafting?",
+     "options": [
+      {
+       "_id": "d1b87608-9bc1-5fee-a0a3-7ecbd9f7c40e",
+       "name": "No: become trained in Crafting",
+       "label": "No: become trained in Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "32cddba2-32b8-50b7-a7c1-c27a28a3bed3",
+          "name": "Crafting",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Stonemason's Eye</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "2e2c905d-0ce6-5bc3-a5dc-86305db31917",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "crafting"
+       }
+      },
+      {
+       "_id": "cd308c4a-13af-5f36-ab52-7c1f9cfc3604",
+       "name": "Yes: gain Specialty Crafting (stonemasonry)",
+       "label": "Yes: gain Specialty Crafting (stonemasonry)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "605fe124-3529-5552-aa6b-77a403d48a0a",
+          "name": "Specialty Crafting (Stonemasonry)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in Crafting",
+           "description": "<p>Your training focused on Crafting one particular kind of item. Select one of the specialties listed below; you gain a +1 circumstance bonus to Crafting checks to Craft items of that type. If you are a master in Crafting, this bonus increases to +2. If it's unclear whether the specialty applies, the GM decides. Some specialties might apply only partially. For example, if you were making a morningstar and had specialty in woodworking, the GM might give you half your bonus because the item requires both blacksmithing and woodworking.</p>\n<table class=\"pf2e\" style=\"white-space:nowrap\">\n<thead>\n<tr>\n<th>Specialty</th>\n<th>Applicable Items</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Alchemy*</td>\n<td>Alchemical items such as elixirs</td>\n</tr>\n<tr>\n<td>Artistry</td>\n<td>Fine art, including jewelry</td>\n</tr>\n<tr>\n<td>Blacksmithing</td>\n<td>Durable metal goods, including metal armor</td>\n</tr>\n<tr>\n<td>Bookmaking</td>\n<td>Books and paper</td>\n</tr>\n<tr>\n<td>Glassmaking</td>\n<td>Glass, including glassware and windows</td>\n</tr>\n<tr>\n<td>Leatherworking</td>\n<td>Leather goods, including leather armor</td>\n</tr>\n<tr>\n<td>Pottery</td>\n<td>Ceramic goods</td>\n</tr>\n<tr>\n<td>Shipbuilding</td>\n<td>Ships and boats</td>\n</tr>\n<tr>\n<td>Stonemasonry</td>\n<td>Stone goods and structures</td>\n</tr>\n<tr>\n<td>Tailoring</td>\n<td>Clothing</td>\n</tr>\n<tr>\n<td>Weaving</td>\n<td>Textiles, baskets, and rugs</td>\n</tr>\n<tr>\n<td>Woodworking</td>\n<td>Wooden goods and structures</td>\n</tr>\n</tbody>\n</table>\n<p>* You must have the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;03d7952b27de8d429b03cc53&quot;,&quot;name&quot;:&quot;Alchemical Crafting&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Alchemical Crafting&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Alchemical Crafting&quot;,&quot;type&quot;:&quot;feats&quot;}\">Alchemical Crafting</record-link> skill feat to Craft alchemical items.</p>",
+           "traits": [
+            "Common",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "3ef73322-66a9-4f0f-8d0d-b66a48b0bff9",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "30c049e9-4324-4435-a232-4551daf9a449",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "f88dcc26-75b0-4b04-ab03-5c101bcf16d4",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           },
+           "modifiers": [
+            {
+             "_id": "9bc2ad24-c37b-4df0-ad3d-3ba0a50db71f",
+             "name": "Specialty Crafting (Craft items of stone)",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "type": "skillBonus",
+              "modifierType": "circumstance",
+              "field": "crafting",
+              "active": true,
+              "valueType": "string",
+              "value": "ternary(gte(@record.data.crafting,3),2,1)",
+              "predicate": "[\"action:craft\",\"specialty-crafting\"]",
+              "fieldSkill": "crafting"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "critical": {
+               "hidden": true
+              },
+              "failureOnly": {
+               "hidden": true
+              }
+             }
+            }
+           ],
+           "toggleable": true,
+           "predicateValue": "specialty-crafting"
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "specialty-crafting"
+       }
+      }
+     ],
+     "flag": "stonemasonsEye"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6da535a47805ed39fdd308bb",
+  "name": "Streetwise",
+  "why": "'to Gather Information': the name was doubled by the conversion",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Gather-Information (Gather Information)",
+    "to": "Gather Information",
+    "reason": "doubled by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Gather Information",
+    "kind": "link",
+    "type": "actions",
+    "name": "Gather Information",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "5739d9c506f8b4aec30ed8d9",
+  "name": "Studious Capacity",
+  "why": "'You can cast one spell each day even after you've run out of spell slots'",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "48e4bb7e1f37241e6c6c5c2f",
+  "name": "Sure Feet",
+  "why": "Lost space in 'check to Climb'",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "check to<record-link",
+    "to": "check to <record-link",
+    "reason": "space lost before the link"
+   }
+  ]
+ },
+ {
+  "id": "3117ebbc4cab18f613d7f3fc",
+  "name": "The Harder They Fall",
+  "why": "'your target takes 1d6 bludgeoning damage' had no button, and its toggle only made every target off-guard",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d6 bludgeoning",
+    "kind": "damage",
+    "formula": "1d6 bludgeoning",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 bludgeoning",
+    "kind": "damage",
+    "formula": "1d6 bludgeoning",
+    "nth": 1
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "f869dd77fb8336d61de94c97",
+  "name": "Thunderclap Spell",
+  "why": "A 10th-level druid feat; the converted copy of the same book has 10",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 10
+   },
+   {
+    "set": "data.levelLabel",
+    "to": "Feat 10"
+   }
+  ]
+ },
+ {
+  "id": "5540d7ee180fed16ed32d382",
+  "name": "True Hypercognition",
+  "why": "'You instantly use up to five Recall Knowledge actions': an action, not a passive (the reference has one action)",
+  "ops": [
+   {
+    "set": "data.actionType",
+    "to": "action"
+   },
+   {
+    "set": "data.actions",
+    "to": "oneAction"
+   }
+  ]
+ },
+ {
+  "id": "77769e82f92435b480994c52",
+  "name": "True Shapeshifter",
+  "why": "'Once per day you can cast nature incarnate'",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Twin Parry",
+  "from": "e32c18d8968778b5be225e6c",
+  "why": "'+1 circumstance bonus to AC until the start of your next turn, or a +2 circumstance bonus if either weapon has the parry trait': the Parry effect always gives +1",
+  "record": {
+   "description": "<p>You gain a +1 circumstance bonus to AC until the start of your next turn, or a +2 circumstance bonus if either weapon has the parry trait.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.twinParry",
+     "value": {
+      "prompt": "Does either weapon have the parry trait?",
+      "choices": [
+       {
+        "label": "No (+1)",
+        "value": "1"
+       },
+       {
+        "label": "Yes (+2)",
+        "value": "2"
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": "@record.data.effects.twinParry"
+    }
+   ]
+  }
+ },
+ {
+  "id": "0cf08dfb0eaddf403f2ff39f",
+  "name": "Twin Parry",
+  "why": "'a +2 circumstance bonus if either weapon has the parry trait': the toggle adjusted a 'parry-bonus' nothing has",
+  "ops": [
+   {
+    "set": "data.effects",
+    "to": [
+     {
+      "name": "Twin Parry"
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "723fb5adc3ced35ec6de5899",
+  "name": "Uplifting Winds",
+  "why": "'you gain a +10 status bonus to your fly Speed'",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "uplifting-winds"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Uplifting Winds (after an air or electricity spell)",
+     "type": "speedBonus",
+     "modifierType": "status",
+     "field": "fly",
+     "value": 10,
+     "predicate": [
+      "uplifting-winds"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "75d0f9b2249a824c7331cef1",
+  "name": "Versatile Performance",
+  "why": "'instead of Diplomacy to Make an Impression'",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Make-An-Impression",
+    "to": "Make an Impression",
+    "reason": "raw action name left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Make an Impression",
+    "kind": "link",
+    "type": "actions",
+    "name": "Make an Impression"
+   },
+   {
+    "button": "data.description",
+    "find": "Demoralize",
+    "kind": "link",
+    "type": "actions",
+    "name": "Demoralize"
+   },
+   {
+    "button": "data.description",
+    "find": "Impersonate",
+    "kind": "link",
+    "type": "actions",
+    "name": "Impersonate"
+   }
+  ]
+ },
+ {
+  "id": "193240a68cc279e6f63656c8",
+  "name": "Warden's Reload",
+  "why": "'Interact to reload a weapon', once per round after a warden spell: a free action, not a passive",
+  "ops": [
+   {
+    "set": "data.actionType",
+    "to": "action"
+   },
+   {
+    "set": "data.actions",
+    "to": "free"
+   }
+  ]
+ },
+ {
+  "id": "c825fdd1ba98452349af8d53",
+  "name": "Wary Disarmament",
+  "why": "'only to attacks or effects triggered by your failed attempt': the save bonus applied to every trap",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "wary-disarmament"
+    ]
+   }
+  ]
+ }
+]

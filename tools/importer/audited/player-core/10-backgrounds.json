@@ -1,0 +1,3384 @@
+[
+ {
+  "id": "27579a1aa6cb6b251a9087da",
+  "name": "Entertainer",
+  "why": "'the Theater Lore skill'",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Performance",
+     "Theater Lore"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a198fb767b66cab17d311c8d",
+  "name": "Gladiator",
+  "why": "'the Gladiatorial Lore skill'",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Performance",
+     "Gladiatorial Lore"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6f20f5ad165aa5ff117c15a5",
+  "name": "Farmhand",
+  "why": "'You gain the Assurance skill feat with Athletics'",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Assurance"
+    }
+   },
+   {
+    "set": "data.providesItems[0].name",
+    "to": "Assurance (Athletics)"
+   }
+  ]
+ },
+ {
+  "id": "67b415c3c6482677a771a848",
+  "name": "Nomad",
+  "why": "'You gain the Assurance skill feat with Survival'",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Assurance"
+    }
+   },
+   {
+    "set": "data.providesItems[0].name",
+    "to": "Assurance (Survival)"
+   }
+  ]
+ },
+ {
+  "id": "a01ef4fd12014cefe2fb9c92",
+  "name": "Field Medic",
+  "why": "The granted Battle Medicine's immune link points nowhere",
+  "ops": [
+   {
+    "unlink": "data.providesItems[0].data.description",
+    "find": "immune"
+   },
+   {
+    "button": "data.providesItems[0].data.description",
+    "find": "immune",
+    "kind": "link",
+    "type": "effects",
+    "name": "Battle Medicine Immunity",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "ee7aeaf2f67209e82dc3bebc",
+  "name": "Miner",
+  "why": "'Terrain Expertise skill feat with underground terrain': it asked for any terrain",
+  "ops": [
+   {
+    "set": "data.providesItems[0].data.choices",
+    "to": []
+   },
+   {
+    "set": "data.providesItems[0].data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:underground"
+    ]
+   },
+   {
+    "set": "data.providesItems[0].data.modifiers[0].name",
+    "to": "Terrain Expertise (underground)"
+   }
+  ]
+ },
+ {
+  "id": "b2f78829b4830852866c43ac",
+  "name": "Guard",
+  "why": "'the Legal Lore or Warfare Lore skill': nothing asked",
+  "ops": [
+   {
+    "set": "data.providesItems.1",
+    "to": {
+     "name": "Guard Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You served in the guard, out of either patriotism or the need for coin. Either way, you know how to get a difficult suspect to talk. However you left the guard, you might think of adventuring as a way to use your skills on a wider stage.</p>\n<p>Choose two attribute boosts. One must be to <strong>Strength</strong> or <strong>Charisma</strong>, and one is a free attribute boost.</p>\n<p>You're trained in the Intimidation skill and the Legal Lore or Warfare Lore skill. You gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;36cf6ab38ab91fc5cc2dd931&quot;,&quot;name&quot;:&quot;Quick Coercion&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Quick Coercion&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Quick Coercion&quot;,&quot;type&quot;:&quot;feats&quot;}\">Quick Coercion</record-link> skill feat.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "a3de3883-c990-5e78-a7e3-5d6575f33722",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "fdef188d-c086-5e87-a220-75767eaa7a0a",
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.providesItems[1].data.choices",
+    "row": {
+     "description": "Select a Lore skill to become trained in.",
+     "options": [
+      {
+       "_id": "5e9999ca-3ae5-5410-a4bb-f759e3dbcd93",
+       "name": "Legal Lore",
+       "label": "Legal Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "a0c598b1-1c82-5b19-a429-233730890004",
+          "name": "Legal Lore",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Guard</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "c6fe1468-bd61-5e09-a2dc-69bf74778c97",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "legal lore",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "legal-lore"
+       }
+      },
+      {
+       "_id": "086e7745-9761-5cb6-a410-e9afa05064cc",
+       "name": "Warfare Lore",
+       "label": "Warfare Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "b2afb951-f325-5f2f-ab7a-983aa522f55b",
+          "name": "Warfare Lore",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Guard</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "08b5314c-191a-50bf-afb5-ece12fd074d9",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "warfare lore",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "warfare-lore"
+       }
+      }
+     ],
+     "flag": "guardLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "678db181cf16ca61354c3ab7",
+  "name": "Noble",
+  "why": "'the Genealogy Lore or Heraldry Lore skill': nothing asked",
+  "ops": [
+   {
+    "set": "data.providesItems.1",
+    "to": {
+     "name": "Noble Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>To the common folk, the life of a noble seems one of idyllic luxury, but growing up as a noble or member of the aspiring gentry, you know the reality: a noble's lot is obligation and intrigue. Whether you seek to escape your duties by adventuring or to better your station, you have traded silks and pageantry for an adventurer's life.</p>\n<p>Choose two attribute boosts. One must be to <strong>Intelligence</strong> or <strong>Charisma</strong>, and one is a free attribute boost.</p>\n<p>You're trained in the Society skill and the Genealogy Lore or Heraldry Lore skill. You gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;34ee4ed0b2e975aa01945706&quot;,&quot;name&quot;:&quot;Courtly Graces&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Courtly Graces&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Courtly Graces&quot;,&quot;type&quot;:&quot;feats&quot;}\">Courtly Graces</record-link> skill feat.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "8f5591d6-4721-56af-a8ab-f7aa97c067f6",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "10ae57cf-93f8-565f-ae89-c5755b8758dd",
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.providesItems[1].data.choices",
+    "row": {
+     "description": "Select a Lore skill to become trained in.",
+     "options": [
+      {
+       "_id": "a53299f7-7ff5-53d5-ab0c-2b31799c9f10",
+       "name": "Genealogy Lore",
+       "label": "Genealogy Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "3a52ede6-9d71-5004-a910-42c547f26688",
+          "name": "Genealogy Lore",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Noble</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "dfc5d372-99f7-52bd-a226-1384c5562c4b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "genealogy lore",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "genealogy-lore"
+       }
+      },
+      {
+       "_id": "dbc4cf46-618c-526b-abe9-1f793f1b5d57",
+       "name": "Heraldry Lore",
+       "label": "Heraldry Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "f8c2ab02-05c4-5e26-a503-f8cbea080310",
+          "name": "Heraldry Lore",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Noble</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "883ec113-e0d1-5fe1-aec8-aef4f941abeb",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "heraldry lore",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "heraldry-lore"
+       }
+      }
+     ],
+     "flag": "nobleLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7a3716b61ce87bca1950f191",
+  "name": "Hermit",
+  "why": "'trained in the Nature or Occultism skill': nothing asked",
+  "ops": [
+   {
+    "set": "data.providesItems.1",
+    "to": {
+     "name": "Hermit Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>In an isolated place—like a cave, remote oasis, or secluded mansion—you lived a life of solitude. Adventuring might be a welcome reprieve from solitude or an unwanted change, but in either case, you're likely still rough around the edges.</p>\n<p>Choose two attribute boosts. One must be to <strong>Constitution</strong> or <strong>Intelligence</strong>, and one is a free attribute boost.</p>\n<p>You're trained in the Nature or Occultism skill, plus a Lore skill related to the terrain you lived in as a hermit (such as Cave Lore or Desert Lore). You gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;3b2209a266aa35d7a52afe56&quot;,&quot;name&quot;:&quot;Dubious Knowledge&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dubious Knowledge&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Dubious Knowledge&quot;,&quot;type&quot;:&quot;feats&quot;}\">Dubious Knowledge</record-link> skill feat.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "0e7e8cea-1ad5-51d7-a1c9-4d18f8ab9c2c",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "00309c15-2965-5864-a59c-781f82b7aed0",
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.providesItems[1].data.choices",
+    "row": {
+     "description": "Select a skill to become trained in.",
+     "options": [
+      {
+       "_id": "b07febeb-4e59-59f6-ad2c-7a30a9ee083e",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "e2daf6eb-0157-5375-aceb-d41cfccba9be",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Hermit</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "033dead9-de34-5920-a48c-34bd6ae72746",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "nature"
+       }
+      },
+      {
+       "_id": "61f827ac-e01f-5972-aa8e-3c452dac0333",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "0b7958e7-ca36-5c5d-ae9b-b7911bf428c3",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Hermit</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "6a9ba6fb-566e-5588-a55b-2bc9d9a05135",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "occultism"
+       }
+      }
+     ],
+     "flag": "hermitSkill"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5d984673d74a4bc9c0fb7a20",
+  "name": "Teacher",
+  "why": "'your choice of either the Performance or Society skill': nothing asked",
+  "ops": [
+   {
+    "set": "data.providesItems.1",
+    "to": {
+     "name": "Teacher Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You are incredibly knowledgeable, skilled, and perhaps even trained to teach children and adults about the world and its wonders. From books to classes, you're committed to imparting knowledge to all. Not everything can be taught or learned from a book, though, so you've become an adventurer to learn subjects more directly and bring that wisdom back to your students.</p>\n<p>Choose two attribute boosts. One must be to <strong>Intelligence</strong> or <strong>Wisdom</strong>, and one is a free attribute boost.</p>\n<p>You're trained in your choice of either the Performance or Society skill, as well as the Academia Lore skill. You gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;cd08e71f23fb8329daff8bff&quot;,&quot;name&quot;:&quot;Experienced Professional&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Experienced Professional&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Experienced Professional&quot;,&quot;type&quot;:&quot;feats&quot;}\">Experienced Professional</record-link> skill feat.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "d7008981-5fbd-5416-a584-6050c64c5b5e",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "193bcaed-78c7-5aa6-a9f1-b86a49ed01cd",
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.providesItems[1].data.choices",
+    "row": {
+     "description": "Select a skill to become trained in.",
+     "options": [
+      {
+       "_id": "4467c3dd-c1a9-527e-a9db-31f0cbeeae4a",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "436c1169-fe32-589b-a375-d1c543b74a59",
+          "name": "Performance",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Teacher</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "de6f6547-59f9-5079-a9d5-87d5317978d7",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "performance"
+       }
+      },
+      {
+       "_id": "741d73dd-2ea9-5b65-ac25-cf6aa3e8a5d0",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "58466559-5dcb-52dc-ad33-1be3d9f51ddc",
+          "name": "Society",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Teacher</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "dc9ad68f-ac1f-5d3a-af84-74f9890eb0ff",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "society"
+       }
+      }
+     ],
+     "flag": "teacherSkill"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ebb7da0bf500e283313faabe",
+  "name": "Martial Disciple",
+  "why": "'Cat Fall if you chose Acrobatics or Quick Jump if you chose Athletics': nothing asked",
+  "ops": [
+   {
+    "set": "data.providesItems",
+    "to": []
+   },
+   {
+    "set": "data.providesItems.0",
+    "to": {
+     "name": "Martial Disciple Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You dedicated yourself to intense training and rigorous study to become a great warrior. The school you attended might have been a traditionalist monastery, an elite military academy, or the local branch of a prestigious mercenary organization.</p>\n<p>Choose two attribute boosts. One must be to <strong>Strength</strong> or <strong>Dexterity</strong>, and one is a free attribute boost.</p>\n<p>You're trained in your choice of the Acrobatics or Athletics skill. You gain a skill feat: <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;ea7058971b066119d07d94e7&quot;,&quot;name&quot;:&quot;Cat Fall&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Cat Fall&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Cat Fall&quot;,&quot;type&quot;:&quot;feats&quot;}\">Cat Fall</record-link> if you chose Acrobatics or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;83fe78d052264f10ea04b9c2&quot;,&quot;name&quot;:&quot;Quick Jump&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Quick Jump&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Quick Jump&quot;,&quot;type&quot;:&quot;feats&quot;}\">Quick Jump</record-link> if you chose Athletics. You're also trained in the Warfare Lore skill.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "d9d803f3-2b74-5cd7-a669-ff35d6a539a3",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "fdd5a0a9-719c-578f-a490-d41cc80cc988",
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.providesItems[0].data.choices",
+    "row": {
+     "description": "Select a skill to become trained in.",
+     "options": [
+      {
+       "_id": "ccb1b525-b873-57a5-a1ef-b810aa0940ff",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "813db3d7-7ee8-5ecd-af4b-a15798086f38",
+          "name": "Acrobatics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Martial Disciple</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "2d4316a0-4493-5d09-a6ab-68351a2f1f0f",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "7945b14a-7346-5946-a040-c241ee0e913d",
+          "name": "Cat Fall",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in Acrobatics",
+           "description": "<p>Your catlike aerial acrobatics allow you to cushion your falls. Treat falls as 10 feet shorter. If you're an expert in Acrobatics, treat falls as 25 feet shorter and 50 feet if you're a master. If you're legendary in Acrobatics, you always land on your feet and don't take damage, regardless of the distance of the fall.</p>",
+           "traits": [
+            "Common",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "f4590101-4a8e-478e-a062-28c990850a1f",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "911235e3-b9b9-45c0-9d80-37ef6b200270",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "18c4d225-d64b-4f81-b654-a645fb851cc6",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "acrobatics"
+       }
+      },
+      {
+       "_id": "c40e5df8-fb52-571c-a76a-cc440b855b6f",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "64733f52-76ab-5699-a8ac-bf748f7e625b",
+          "name": "Athletics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Martial Disciple</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "aad4e3b7-4245-5792-afdd-4e360eaea48e",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "15c46d36-35ab-5332-a03f-ffa7e62ae367",
+          "name": "Quick Jump",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in Athletics",
+           "description": "<p>You can use <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;95c98c4bfbcd4f1ccdaa10c6&quot;,&quot;name&quot;:&quot;High Jump&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;High Jump&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/TwoActions.webp&quot;},&quot;tooltip&quot;:&quot;High Jump&quot;,&quot;type&quot;:&quot;actions&quot;}\">High Jump</record-link> and <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0e4e89cc7450936fce8a85e2&quot;,&quot;name&quot;:&quot;Long Jump&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Long Jump&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/TwoActions.webp&quot;},&quot;tooltip&quot;:&quot;Long Jump&quot;,&quot;type&quot;:&quot;actions&quot;}\">Long Jump</record-link> as a single action instead of 2 actions. If you do, you don't perform the initial Stride (nor do you fail if you don't Stride 10 feet).</p>",
+           "traits": [
+            "Common",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "b0f11b70-8621-4727-967d-557f197d13e0",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "3622caf6-3d82-48c9-a35e-4fe8df32910e",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "1af41ec3-d0ab-4324-aeff-8663fd23c58d",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "athletics"
+       }
+      }
+     ],
+     "flag": "martialDiscipleSkill"
+    }
+   }
+  ]
+ },
+ {
+  "id": "61b6d17e292f19a4ffdd56b3",
+  "name": "Scholar",
+  "why": "'your choice of the Arcana, Nature, Occultism, or Religion skill, and gain the Assurance skill feat in your chosen skill': nothing asked",
+  "ops": [
+   {
+    "set": "data.providesItems",
+    "to": []
+   },
+   {
+    "set": "data.providesItems.0",
+    "to": {
+     "name": "Scholar Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You have a knack for learning and sequestered yourself from the outside world to learn all you could. You read about so many wondrous places and things in your books, always dreaming about one day seeing the real things. Eventually, that curiosity led you to leave your studies and become an adventurer.</p>\n<p>Choose two attribute boosts. One must be to <strong>Intelligence</strong> or <strong>Wisdom</strong>, and one is a free attribute boost.</p>\n<p>You're trained in your choice of the Arcana, Nature, Occultism, or Religion skill, and gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;463eaeeea6a48b4b01f99996&quot;,&quot;name&quot;:&quot;Assurance&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Assurance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Assurance&quot;,&quot;type&quot;:&quot;feats&quot;}\">Assurance</record-link> skill feat in your chosen skill. You're also trained in the Academia Lore skill.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "718e4b32-addc-5ac8-a729-904f84900e24",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "eae7bb50-0572-5251-acce-265bb406952c",
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.providesItems[0].data.choices",
+    "row": {
+     "description": "Select a skill to become trained in.",
+     "options": [
+      {
+       "_id": "a5409b2b-ce25-5f04-a040-535a1fb67929",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "5943628d-7a2c-5e21-af78-34617c7e4c40",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Scholar</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "5968e505-38e4-50e7-ab74-02ab7935278a",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "335d4348-913e-5891-a2f5-6e953e4b52dd",
+          "name": "Assurance (Arcana)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "arcana"
+       }
+      },
+      {
+       "_id": "3645535a-2ace-5f1b-a8ba-d6c91e7e0af4",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "f5017174-233a-5d35-abe9-bbf83ef6ee31",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Scholar</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "18257626-355f-5e51-ac88-1feb3ddb5d0b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "6153d554-f2d2-516d-a3f5-351fcc0f6a92",
+          "name": "Assurance (Nature)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "nature"
+       }
+      },
+      {
+       "_id": "d156b364-3cda-5e2a-a077-4bb3c31bf9d3",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "44eb6bdb-a2eb-5821-a9e2-2e1bf0d77482",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Scholar</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "29365fda-5125-5410-a49d-46a2658b2074",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "24857ee1-f8f2-5f13-a931-f317d3a19268",
+          "name": "Assurance (Occultism)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "occultism"
+       }
+      },
+      {
+       "_id": "2a39b8e4-722a-5873-a25e-0091edb53695",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "a2cb7fb9-a049-5c58-a420-512b8d8e556d",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Scholar</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "8a90b98c-f745-5efe-a437-57667a080a09",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "af18dab4-c09c-5d0c-acda-566f3576913c",
+          "name": "Assurance (Religion)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "religion"
+       }
+      }
+     ],
+     "flag": "scholarSkill"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9a486141b56679841fdaa4ec",
+  "name": "Raised by Belief",
+  "why": "'trained in the deity's listed Divine Skill and gain the Assurance feat with that skill': nothing asked",
+  "ops": [
+   {
+    "remove": "data.providesItems[0]"
+   },
+   {
+    "set": "data.providesItems.0",
+    "to": {
+     "name": "Raised by Belief Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Whether in a monastery, a religious household, or just as part of your everyday life, your upbringing was steeped in the traditions of a particular deity. You might remain committed or you may have turned from your childhood creed, but your skills are still founded in your devotion.</p>\n<p>Choose two attribute boosts. One must be to an attribute specified in your deity's <strong>Divine Attribute</strong>, and the other is a free attribute boost.</p>\n<p>You're trained in the deity's listed Divine Skill and gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;463eaeeea6a48b4b01f99996&quot;,&quot;name&quot;:&quot;Assurance&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Assurance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Assurance&quot;,&quot;type&quot;:&quot;feats&quot;}\">Assurance</record-link> feat with that skill. You gain a Lore skill related to your deity (Abadar Lore, for example).</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "77670a30-ca09-5e00-a83e-ef8a1583fdef",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "fa621de7-b8b2-5df9-a568-613de63d2bde",
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.providesItems[0].data.choices",
+    "row": {
+     "description": "Select your deity's divine skill.",
+     "options": [
+      {
+       "_id": "c1906a2d-aade-5826-ae56-9772cc4a2d48",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "e97e554d-d31e-531a-aee2-57d3bab321aa",
+          "name": "Acrobatics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "17890def-c2a2-53c5-a91e-09662135ca58",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "6614e371-e9f4-5540-aa56-6e42b16fd6b7",
+          "name": "Assurance (Acrobatics)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "acrobatics"
+       }
+      },
+      {
+       "_id": "881dc7b9-4305-51d4-aac4-a2971f19b1af",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "bd7ded41-750f-5640-a72c-10b003a2dfa4",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "7a179f24-92aa-5034-a82b-455918284e8c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "9397c0ed-8b5e-5201-a892-49657c21faca",
+          "name": "Assurance (Arcana)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "arcana"
+       }
+      },
+      {
+       "_id": "c286f21b-9923-591b-a4e9-b84b31ce9b88",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "9e47b0da-f238-5145-a955-8dfa3cfb2937",
+          "name": "Athletics",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "d1db7a9b-df74-51f7-a514-bb2fb2f3491b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "8db180c7-7825-5a8e-af76-0e3ae3dec3fa",
+          "name": "Assurance (Athletics)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "athletics"
+       }
+      },
+      {
+       "_id": "a16cd1a5-f6c2-5c5a-a497-22457f07df6e",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "c91bb4f9-6e0a-5905-ab69-e1811be7561e",
+          "name": "Crafting",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "cd24750c-5a02-5d48-a93e-e0eafc23aeb9",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "67678c48-dae9-5955-af18-2af03dd204e4",
+          "name": "Assurance (Crafting)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "crafting"
+       }
+      },
+      {
+       "_id": "f1fa7356-d848-592e-a9dc-b04a76c5eaed",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "8cb787ec-c28e-5da4-add3-cf05530160f7",
+          "name": "Deception",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "b6d0ee63-4e78-54f6-a579-76fd6e927420",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "51e5af8d-731e-5ece-a65f-31e58d3bfe89",
+          "name": "Assurance (Deception)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "deception"
+       }
+      },
+      {
+       "_id": "e7d203ea-3e88-530a-aa75-41aad64acac6",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "ba38ca95-9881-527e-a183-baf971dac38e",
+          "name": "Diplomacy",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "2ffe82dd-1be6-5bec-a3d7-8624b67bdf25",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "50c60053-1615-5bff-ad1d-fa51f8962338",
+          "name": "Assurance (Diplomacy)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "diplomacy"
+       }
+      },
+      {
+       "_id": "e238f2fd-9c66-5be3-a08f-f76ec27efc96",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "b1782619-b096-5024-a68b-e76145a78cb4",
+          "name": "Intimidation",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "dfdb09dd-5b33-5f82-a630-c39169ca5657",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "c5a41dc1-f495-5c44-a5d7-70c1948da016",
+          "name": "Assurance (Intimidation)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "intimidation"
+       }
+      },
+      {
+       "_id": "178e45a7-be5f-5775-aa34-5c89731b6194",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "adff6b05-d326-55f0-a3a6-734b2d6f025f",
+          "name": "Medicine",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "89a72de9-186d-5bcf-a830-fc358d5bbd5d",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "cb24f35d-6e1a-59ce-a2d6-bf18ddf3e8b4",
+          "name": "Assurance (Medicine)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "medicine"
+       }
+      },
+      {
+       "_id": "bff3dd2b-fdb6-5537-a726-1b2390007fac",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "8ac790a7-a016-52bd-adc8-cb7e974037dc",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "fb8300a0-87b7-507a-a251-f6d6d3e535c2",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "ab5e877c-d888-5037-a84a-04eee20d56f2",
+          "name": "Assurance (Nature)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "nature"
+       }
+      },
+      {
+       "_id": "71c87f3d-661f-56b7-aa66-f7e9b46768bc",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "b4846ebd-1492-5d69-a6da-17ce9947346f",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "bfa0f64f-a728-5018-aa1a-8ac0e5e2b3ad",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "ed05d1ce-a3f0-51da-adb6-7f5d37dc1407",
+          "name": "Assurance (Occultism)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "occultism"
+       }
+      },
+      {
+       "_id": "9aed102f-68bb-5979-a1b0-d1991ad76072",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "b310cf16-6e51-5ec8-a63b-26b5f17a792e",
+          "name": "Performance",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "05a3415e-0e04-55fc-a8e2-8b0ebe39330a",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "c24e10f3-88d8-5573-ad13-a2b058055509",
+          "name": "Assurance (Performance)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "performance"
+       }
+      },
+      {
+       "_id": "1c8f6115-495c-5a61-a1b7-e76dde842e9c",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "88558379-f023-58bc-a484-216d0f2be367",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "d4b83d9d-c250-5e5d-a122-ed071752ac0d",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "2255b8ff-5776-535d-add1-552ccfdfb3b5",
+          "name": "Assurance (Religion)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "religion"
+       }
+      },
+      {
+       "_id": "7a6e8ab3-3861-5c59-a66a-93dcd10d1fa6",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "65cbc0f5-d66e-5ee5-a9ea-54e1871a1f9d",
+          "name": "Society",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "37834e30-7378-5d53-aa99-fc20337b4bc1",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "7a3ea473-0773-57fc-a135-18a12c5aa213",
+          "name": "Assurance (Society)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "society"
+       }
+      },
+      {
+       "_id": "275056d1-8c95-5c75-a5ae-21181434aad8",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "10489f4c-9f4c-52de-aaf5-338fc2af4d98",
+          "name": "Stealth",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "6a5eb1db-8324-561a-a09d-0715d9bdec3f",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "a9077a3d-2a60-5f4d-a634-3204edad2f32",
+          "name": "Assurance (Stealth)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "stealth"
+       }
+      },
+      {
+       "_id": "e9daf38e-8f03-5417-a143-b5fcda064562",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "139203d6-7efb-5345-a187-1c1ef522cf65",
+          "name": "Survival",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "e93ed113-ad7a-532c-ab60-13cf074f9ace",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "c80fee8d-4a75-5b82-ac6d-75b1b9ab7546",
+          "name": "Assurance (Survival)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "survival"
+       }
+      },
+      {
+       "_id": "cd34e1f9-7420-503d-adfe-9ffb1692d233",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "ffb8abcf-3da1-52e6-a8dd-6e0f6989204b",
+          "name": "Thievery",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Raised by Belief</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "af8119a5-7221-5419-a31d-842708cef31f",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         },
+         {
+          "_id": "1371ca72-a690-5bcd-a079-ab348d8de5b5",
+          "name": "Assurance (Thievery)",
+          "recordType": "feats",
+          "identified": true,
+          "data": {
+           "level": 1,
+           "levelLabel": "Feat 1",
+           "actionType": "passive",
+           "actions": "",
+           "type": "skill",
+           "prerequisites": "trained in at least one skill",
+           "description": "<p>Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).</p>\n<hr />\n<p><strong>Special</strong> You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill.</p>",
+           "traits": [
+            "Common",
+            "Fortune",
+            "General",
+            "Skill"
+           ],
+           "traitsList": [
+            {
+             "_id": "8d17da1c-180f-43a0-ad8e-f4bf32534d15",
+             "name": "Common",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "46473d54-5531-45f0-be1b-f40350f3638e",
+             "name": "Fortune",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "c44403bd-f404-47ad-a7dc-89a0aa54a6f0",
+             "name": "General",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "14c3b5e3-3dd8-4714-a1d2-17197edc3d51",
+             "name": "Skill",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder Player Core"
+           }
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "keyOptions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": false
+           }
+          },
+          "portrait": "/icons/fantasy/sundries/books/book-red-exclamation.webp",
+          "unidentifiedName": "Unidentified Feat"
+         }
+        ],
+        "slug": "thievery"
+       }
+      }
+     ],
+     "flag": "raisedByBeliefSkill"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,2002 @@
+[
+ {
+  "id": "57c3f083821a50dcfe84d02d",
+  "name": "Ancient Elf",
+  "why": "'You gain the multiclass dedication feat for that class': nothing asked",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Ancient Elf Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>In your long life, you've dabbled in many paths and many styles. A typical ancient elf is at least 100 years old, though you might be younger at the GM's discretion. Choose a class other than your own. You gain the multiclass dedication feat for that class, even though you don't meet its level prerequisite. You must still meet its other prerequisites to gain the feat.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "4ef3b6ad-0d2f-54da-aa17-aba8447ff6d7",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "61e2554e-302e-5b4d-a748-15fe0bda86b1",
+     "portrait": "/icons/fantasy/features/ancestry/ancient-elf.webp",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.features[0].data.choices",
+    "row": {
+     "description": "Select a multiclass dedication feat for a class other than your own.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.type": "class",
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^dedication$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^multiclass$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "flag": "ancientElf"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e398919a413c7d89e2107034",
+  "name": "Ancient-Blooded Dwarf",
+  "why": "'You gain the Call on Ancient Blood reaction'",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Ancient-Blooded Dwarf Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Dwarven heroes of old could shrug off their enemies' magic, and some of that resistance manifests in you. You gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;9a439dea09ae05aee06453d7&quot;,&quot;name&quot;:&quot;Call on Ancient Blood&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Call on Ancient Blood&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/Reaction.webp&quot;},&quot;tooltip&quot;:&quot;Call on Ancient Blood&quot;,&quot;type&quot;:&quot;actions&quot;}\">Call on Ancient Blood</record-link> reaction.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "4c31deda-3c9d-57ff-a883-a76c43bbda14",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "f225009c-3f8b-5453-aa9a-38753390f367",
+     "portrait": "/icons/fantasy/features/ancestry/ancient-blooded-dwarf.webp",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.features[0].data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Call on Ancient Blood"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f67857346a8b48c02ae3598d",
+  "name": "Battle-Ready Orc",
+  "why": "'You become trained in Intimidation, and you gain the Intimidating Glare skill feat'",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Battle-Ready Orc Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You descend from a line of terrifying battlefield commanders. You become trained in Intimidation, and you gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;40de67f5968789c6281a3639&quot;,&quot;name&quot;:&quot;Intimidating Glare&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Intimidating Glare&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Intimidating Glare&quot;,&quot;type&quot;:&quot;feats&quot;}\">Intimidating Glare</record-link> skill feat.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "c786ed34-da02-5c1a-afb0-cad85f599931",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "d9adcf79-586c-5273-aad8-322ec4ce43f7",
+     "portrait": "/icons/fantasy/default-icons/heritage.svg",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.features[0].data.proficiencies",
+    "row": {
+     "name": "intimidation",
+     "rank": "1"
+    }
+   },
+   {
+    "push": "data.features[0].data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Intimidating Glare"
+    }
+   }
+  ]
+ },
+ {
+  "id": "160bb8d74816411261e4af43",
+  "name": "Cactus Leshy",
+  "why": "'You gain a spine unarmed attack that deals 1d6 piercing damage'",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Cactus Leshy Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Spines cover your body. You gain a spine unarmed attack that deals 1d6 piercing damage. Your spines are in the brawling group and have the finesse and unarmed traits.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "4c403786-98ae-562b-aed6-7b8f2553c549",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "1cfb59fc-eda5-54a0-aad7-1557e474c619",
+     "portrait": "/icons/fantasy/default-icons/heritage.svg",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "set": "data.features[0].data.providesItems",
+    "to": []
+   },
+   {
+    "set": "data.features[0].data.providesItems.0",
+    "to": {
+     "_id": "95ae73ea-007f-5a2a-ab51-90cd7017329d",
+     "name": "Spine",
+     "recordType": "items",
+     "identified": true,
+     "unidentifiedName": "Unidentified Item",
+     "data": {
+      "type": "weapon",
+      "level": 0,
+      "traits": [
+       "Finesse",
+       "Unarmed"
+      ],
+      "traitsList": [
+       {
+        "_id": "4ab15adb-61f3-5cb6-a81d-9067e71e8c70",
+        "name": "Finesse",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "c1616262-89a3-5431-a57a-9d3a962de0ff",
+        "name": "Unarmed",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "description": "<p>Unarmed attack from heritage</p>",
+      "damage": {
+       "dice": 1,
+       "die": "d6",
+       "damageType": "piercing"
+      },
+      "itemCategory": "Unarmed",
+      "group": "Brawling",
+      "range": ""
+     },
+     "portrait": "/icons/fantasy/unarmed-attacks/spine.webp",
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": true
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "28e165cc173ea599bb4f9d88",
+  "name": "Deep Orc",
+  "why": "'You gain the Terrain Expertise skill feat for underground terrain and the Combat Climber skill feat'",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Deep Orc Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Your calloused hands and red eyes speak to a life spent in the deep darkness of mountain caverns, where you learned to battle on rocky cliffs and survive with minimal resources. You gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;32b1e8ec5b6e33d96bb71c5a&quot;,&quot;name&quot;:&quot;Terrain Expertise&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Terrain Expertise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Terrain Expertise&quot;,&quot;type&quot;:&quot;feats&quot;}\">Terrain Expertise</record-link> skill feat for underground terrain and the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;e3a3b41b64b626f1be6ca6f1&quot;,&quot;name&quot;:&quot;Combat Climber&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Combat Climber&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Combat Climber&quot;,&quot;type&quot;:&quot;feats&quot;}\">Combat Climber</record-link> skill feat.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "8f756f26-2cba-51c4-a1c8-f959181b3c8d",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "559ac523-6985-5b7a-a438-2f1fff8c8d9c",
+     "portrait": "/icons/fantasy/features/ancestry/deep-orc.webp",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.features[0].data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Terrain Expertise"
+    }
+   },
+   {
+    "set": "data.features[0].data.providesItems[0].data.choices",
+    "to": []
+   },
+   {
+    "set": "data.features[0].data.providesItems[0].data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:underground"
+    ]
+   },
+   {
+    "set": "data.features[0].data.providesItems[0].data.modifiers[0].name",
+    "to": "Terrain Expertise (underground)"
+   },
+   {
+    "push": "data.features[0].data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Combat Climber"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b0915fc6329481260149d01d",
+  "name": "Fruit Leshy",
+  "why": "'they regain 1d8 Hit Points' had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d8",
+    "kind": "damage",
+    "formula": "1d8",
+    "damageKind": "healing",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "b07c64bffadab96821cf599f",
+  "name": "Hillock Halfling",
+  "why": "The feature's Treat your Wounds link points nowhere",
+  "ops": [
+   {
+    "unlink": "data.features[0].data.description",
+    "find": "Treat your Wounds"
+   },
+   {
+    "button": "data.features[0].data.description",
+    "find": "Treat your Wounds",
+    "kind": "link",
+    "type": "actions",
+    "name": "Treat Wounds"
+   }
+  ]
+ },
+ {
+  "id": "f2e58a580fa74c287df837f3",
+  "name": "Hold-Scarred Orc",
+  "why": "'You gain 12 Hit Points from your ancestry instead of 10. You also gain the Diehard feat'",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Hold-Scarred Orc Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You are part of an orc community that participates in ritual scarification or tattooing. The marks on your skin show your exceptional hardiness and vitality. You gain 12 Hit Points from your ancestry instead of 10. You also gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;3663f6ebd0d1e199402471c1&quot;,&quot;name&quot;:&quot;Diehard&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Diehard&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Diehard&quot;,&quot;type&quot;:&quot;feats&quot;}\">Diehard</record-link> feat.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "8b30b1b7-c0b2-5928-ad80-8293052621f6",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "0c78744f-3a8d-511d-a642-9e6bb3a21391",
+     "portrait": "/icons/fantasy/features/ancestry/hold-scarred-orc.webp",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.features[0].data.modifiers",
+    "row": {
+     "name": "Hold-Scarred Orc (ancestry HP 12)",
+     "type": "hitpoints",
+     "modifierType": "none",
+     "field": "",
+     "value": 2
+    }
+   },
+   {
+    "push": "data.features[0].data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Diehard"
+    }
+   }
+  ]
+ },
+ {
+  "id": "02ffff2907363e754b2d360f",
+  "name": "Irongut Goblin",
+  "why": "'When you roll a success on a Fortitude save affected by this bonus': it applied to every save",
+  "ops": [
+   {
+    "set": "data.features[0].data.modifiers[1].data.field",
+    "to": "fortitude"
+   },
+   {
+    "set": "data.features[0].data.modifiers[1].data.fieldAdjust",
+    "to": "fortitude"
+   }
+  ]
+ },
+ {
+  "id": "ca894ea90616f25eeff4cea7",
+  "name": "Jinxed Halfling",
+  "why": "'you gain the Jinx action'",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Jinxed Halfling Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You were born with a strange blessing: bereft of the typical halfling luck, you can instead manipulate the fortunes of others. You can never take the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;26fe942977346b3bbc202001&quot;,&quot;name&quot;:&quot;Halfling Luck&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Halfling Luck&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Halfling Luck&quot;,&quot;type&quot;:&quot;feats&quot;}\">Halfling Luck</record-link> feat, and you gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;983080fc08045939efe95e21&quot;,&quot;name&quot;:&quot;Jinx&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Jinx&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/TwoActions.webp&quot;},&quot;tooltip&quot;:&quot;Jinx&quot;,&quot;type&quot;:&quot;actions&quot;}\">Jinx</record-link> action.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "5989f8c1-a212-516a-a019-3fe6b5deed7b",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "3e52b153-8c99-5804-a1ab-cc6295489c8e",
+     "portrait": "/icons/fantasy/features/ancestry/jinxed-halfling.webp",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.features[0].data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Jinx"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9083125e24e35e1107be0f7e",
+  "name": "Razortooth Goblin",
+  "why": "'You gain a jaws unarmed attack that deals 1d6 piercing damage'",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Razortooth Goblin Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Your family's teeth are formidable weapons. You gain a jaws unarmed attack that deals 1d6 piercing damage. Your jaws are in the brawling group and have the finesse and unarmed traits.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "d6799516-825a-5de9-aa15-9f0742865b87",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "c543beef-4b1c-55a9-a93e-4c899a52b712",
+     "portrait": "/icons/fantasy/features/ancestry/razortooth-goblin.webp",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "set": "data.features[0].data.providesItems",
+    "to": []
+   },
+   {
+    "set": "data.features[0].data.providesItems.0",
+    "to": {
+     "_id": "86c7d270-d0c4-5785-abc3-cd6be2a6d69b",
+     "name": "Jaws",
+     "recordType": "items",
+     "identified": true,
+     "unidentifiedName": "Unidentified Item",
+     "data": {
+      "type": "weapon",
+      "level": 0,
+      "traits": [
+       "Finesse",
+       "Unarmed"
+      ],
+      "traitsList": [
+       {
+        "_id": "9e17c3ab-5dfe-5594-a17b-51731575dfed",
+        "name": "Finesse",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "5095bdac-395f-5d05-a477-a67d63000773",
+        "name": "Unarmed",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "description": "<p>Unarmed attack from heritage</p>",
+      "damage": {
+       "dice": 1,
+       "die": "d6",
+       "damageType": "piercing"
+      },
+      "itemCategory": "Unarmed",
+      "group": "Brawling",
+      "range": ""
+     },
+     "portrait": "/icons/fantasy/unarmed-attacks/jaws.webp",
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": true
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "dcd6ad3190e378e1387018b4",
+  "name": "Sensate Gnome",
+  "why": "'whenever you're trying to locate an undetected creature that is within the range of your scent': it applied to every Seek",
+  "ops": [
+   {
+    "set": "data.features[0].data.modifiers[0].data.predicate",
+    "to": [
+     "action:seek",
+     {
+      "lte": [
+       "target:distance",
+       30
+      ]
+     },
+     "target:condition:undetected"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8f8c5431edf9f21f36564968",
+  "name": "Strong-Blooded Dwarf",
+  "why": "'each of your successful saving throws against a poison affliction reduces its stage by 2, or by 1 for a virulent poison. Each critical success ... by 3, or by 2': nothing said so on the save",
+  "ops": [
+   {
+    "push": "data.features[0].data.modifiers",
+    "row": {
+     "name": "Strong-Blooded Dwarf",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "saving-throw",
+     "value": "An ongoing poison's stage is reduced by 2 (by 1 for a virulent poison).",
+     "outcome": "success",
+     "predicate": [
+      "poison"
+     ]
+    }
+   },
+   {
+    "push": "data.features[0].data.modifiers",
+    "row": {
+     "name": "Strong-Blooded Dwarf",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "saving-throw",
+     "value": "An ongoing poison's stage is reduced by 3 (by 2 for a virulent poison).",
+     "outcome": "criticalSuccess",
+     "predicate": [
+      "poison"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b91dd44255db68ca7eea5e9b",
+  "name": "Skilled Human",
+  "why": "'You become trained in one skill of your choice. At 5th level, you become an expert in the chosen skill': nothing asked",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Skilled Human Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Your ingenuity allows you to train in a wide variety of skills. You become trained in one skill of your choice. At 5th level, you become an expert in the chosen skill.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "5cc9a46b-5ee6-5c2e-a185-33568557a3d3",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "c62954ea-9438-5e2c-aa7c-752e7659610f",
+     "portrait": "/icons/fantasy/tools/navigation/map-chart-tan.webp",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.features[0].data.choices",
+    "row": {
+     "description": "Select a skill to become trained in.",
+     "options": [
+      {
+       "_id": "7023fec4-2f91-5e38-a6b9-751c37bed4d2",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "bdd226a5-45fd-5339-ab3f-af96de517043",
+          "name": "Acrobatics (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "97fd2305-7c47-5004-a1c5-2b1c8f3b4959",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "16b5e2f0-de09-506d-aba0-4b3269936b83",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "acrobatics"
+       }
+      },
+      {
+       "_id": "0df62a1e-5c22-5a9b-aa4f-d80d871b75eb",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "c33fdff6-b471-512d-a278-6b5a59d557a6",
+          "name": "Arcana (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "ff8d3812-dff9-5d44-a0b0-1c129c497428",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "448c71ad-57a8-50d9-ad29-268c118d997b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "arcana"
+       }
+      },
+      {
+       "_id": "cf67b551-c0c2-5d44-ab0d-c096e887297a",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "cd42b019-91a5-561b-a345-dd02605d6e08",
+          "name": "Athletics (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "266ca964-483f-564d-a5fe-0146f4b8b913",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "5f895589-0a78-5c84-ae6a-2b12d4ca2086",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "athletics"
+       }
+      },
+      {
+       "_id": "215529fc-a979-5c53-a440-87377d7ac725",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "ba1a3d6c-a2bd-5df6-a113-57fa6fc3f6b5",
+          "name": "Crafting (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "aa11a49f-6894-5e6a-aa22-130f50cd1ad7",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "d96cc1bf-85de-59aa-a1aa-80d22d00b637",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "crafting"
+       }
+      },
+      {
+       "_id": "63d0f099-ea4d-5fda-aece-4a15c523b104",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "45e342eb-0ed3-5e1f-a4d8-94a8f9ab2bd9",
+          "name": "Deception (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "97caf08d-097e-5dcf-a9dc-54218a707c1e",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "30dd7996-3644-5ce4-a072-299321471101",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "deception"
+       }
+      },
+      {
+       "_id": "faf6c59d-d182-50fd-a574-686546f5d2e9",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "e174dc1f-8aa4-5dd0-a965-be1d6ddd9ad3",
+          "name": "Diplomacy (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "9fc025a4-1c6e-525f-abfa-0813476977f2",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "f94f65aa-bcc8-5069-a5a4-de597798954c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "diplomacy"
+       }
+      },
+      {
+       "_id": "49cb179e-26a4-55e9-ab42-0a20bf48961b",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "4d2e0aac-cdf9-55ac-aca9-bef090d6038f",
+          "name": "Intimidation (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "1206efc9-0c6d-52ab-ab09-12f2ea438daa",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "18d8e0d9-bf31-59e1-acbd-3e2f3ccca184",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "intimidation"
+       }
+      },
+      {
+       "_id": "d4045687-6dae-5b07-a82a-108fb388681a",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "5ffd5add-204f-5997-a99a-d8d95b82145e",
+          "name": "Medicine (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "33f3f3eb-22a1-5398-a795-feba2e303577",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "bebb93fc-e5c9-5301-ad7b-743f7ae77c5b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "medicine"
+       }
+      },
+      {
+       "_id": "5fd98c4c-f462-52b6-ad4f-bd476cf8d8c5",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "30a4572f-6be1-5ba7-a4cc-15b8fd79a89f",
+          "name": "Nature (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "51c50feb-6e6b-58b7-a1b2-a1c57b2165d5",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "8c3f86ad-83ef-5a90-a355-46dd19f5d530",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "nature"
+       }
+      },
+      {
+       "_id": "243d3c45-3fc5-5596-a217-dd15f7c670dc",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "4a11e34d-1d0c-5657-a1ef-7db61e49290d",
+          "name": "Occultism (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "a0441209-ed0a-57d5-a63e-0db41ddeecf7",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "ac75ac75-5269-528b-a08a-7e40dbf2faf8",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "occultism"
+       }
+      },
+      {
+       "_id": "bbdbc9ea-0335-5cf4-aa74-dfd2f5a0c745",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "a44b2483-1714-576a-ae62-4ebe2b034867",
+          "name": "Performance (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "1cfdea0d-9da7-5ced-a17c-050178abd6cb",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "bfda9baa-c98f-5d4c-a49a-86c58ef84832",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "performance"
+       }
+      },
+      {
+       "_id": "6fd0e996-b3db-5585-a37d-6868e1848bd3",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "ea135e70-9005-596d-a59f-74fa35fa7295",
+          "name": "Religion (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "8b9e8ca6-5acf-52e8-aa33-0b94e47a3cf3",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "a9d108b2-3f40-5160-acfa-0711088d50cc",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "religion"
+       }
+      },
+      {
+       "_id": "98dc2010-0110-59fa-a455-be6dc781300b",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "6d8aa56e-3b83-556a-acbc-c9191d339478",
+          "name": "Society (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "da24eeb8-5ce8-509f-a377-836b3e70ee2c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "0850cbe9-e627-5f48-aaf5-f7afc9c835f0",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "society"
+       }
+      },
+      {
+       "_id": "fb305d2c-bcfe-50bc-a218-05b461ea9912",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "a13a071f-a9d7-5bb0-aa80-93bc49cb7a23",
+          "name": "Stealth (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "33f213f5-0899-592b-ab54-835baebfcae3",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "bf3fa4e4-9d21-5ebc-a65b-5c9699d8309c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "stealth"
+       }
+      },
+      {
+       "_id": "51c9cbfd-35c2-5dbb-ac0f-240f59a20f91",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "ffec4097-872d-5658-a83e-ce0e6673050e",
+          "name": "Survival (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "448dda0a-c589-5cab-af53-77a0e5a9e4f4",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "44b6d355-0292-5e96-a1b3-a1b63e71264a",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "survival"
+       }
+      },
+      {
+       "_id": "8adee113-555d-5a30-a267-ddf75aa980f0",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "938434dd-3f18-5e86-ad17-fb14feffa9aa",
+          "name": "Thievery (Skilled Human)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Skilled Human</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "61538057-2d66-539f-a085-8d9adc56342a",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "fc4908e2-4ec5-5899-aaec-da52c271c309",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "2",
+              "predicate": "[{\"gte\":[\"actor:level\",5]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "thievery"
+       }
+      }
+     ],
+     "flag": "skilledHuman"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d77969b7050cfe16654b74f8",
+  "name": "Unbreakable Goblin",
+  "why": "'You gain 10 Hit Points from your ancestry instead of 6'",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Unbreakable Goblin Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You're able to bounce back from injuries easily due to an exceptionally thick skull, cartilaginous bones, or some other mixed blessing. You gain 10 Hit Points from your ancestry instead of 6. When you fall, reduce the falling damage you take as though you had fallen half the distance.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "2820f71b-7ec3-581d-a19d-bd6acf3bebe3",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "c9001ebe-04b2-5867-ab89-30c6be292deb",
+     "portrait": "/icons/fantasy/features/ancestry/unbreakable-goblin.webp",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.features[0].data.modifiers",
+    "row": {
+     "name": "Unbreakable Goblin (ancestry HP 10)",
+     "type": "hitpoints",
+     "modifierType": "none",
+     "field": "",
+     "value": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "e21d6352e71fd0657395944d",
+  "name": "Versatile Human",
+  "why": "'Select a general feat of your choice': nothing asked",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Versatile Human Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Humanity's versatility and ambition have fueled its ascendance to be the most common ancestry in most nations throughout the world. Select a general feat of your choice for which you meet the prerequisites (as with your ancestry feat, you can select this general feat at any point during character creation).</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "7eaab893-dfaf-5bfc-a2f9-b0ff0838f79d",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "91bbaa5c-6d1e-5665-a76f-e1fddc922760",
+     "portrait": "/icons/fantasy/environment/people/group.webp",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.features[0].data.choices",
+    "row": {
+     "description": "Select a general feat.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.level": 1,
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^general$",
+         "$options": "i"
+        }
+       }
+      }
+     },
+     "flag": "versatileHuman"
+    }
+   }
+  ]
+ },
+ {
+  "id": "90dfdc106010c5da07a02d3f",
+  "name": "Winter Orc",
+  "why": "'You become trained in Survival'",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "name": "Winter Orc Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Your ancestors survived in cold climates. You become trained in Survival, and you treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "1ceb17c0-db36-52b2-a246-f3176528f013",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Player Core"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "_id": "1a201408-b51e-5767-a5a5-babdaed2b18b",
+     "portrait": "/icons/fantasy/default-icons/heritage.svg",
+     "category": "Pathfinder Player Core"
+    }
+   },
+   {
+    "push": "data.features[0].data.proficiencies",
+    "row": {
+     "name": "survival",
+     "rank": "1"
+    }
+   }
+  ]
+ }
+]

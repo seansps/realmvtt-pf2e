@@ -1,0 +1,2714 @@
+[
+ {
+  "new": "effects",
+  "name": "Aura: Aura of Despair",
+  "from": "168a4e15f5611d79ab462c6f",
+  "why": "\"Enemies in your champion's aura take a -1 circumstance penalty to saving throws against fear\"",
+  "record": {
+   "description": "<p>Enemies in the champion's aura take a -1 circumstance penalty to saving throws against fear and can't reduce their frightened condition below 1.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "{@record.data.flags.pf2e.champion.aura}",
+      "color": "#D82626",
+      "faction": "enemy",
+      "effectId": "9d35ac533014ad3602d400cd"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Aura of Determination",
+  "from": "fd9c935a29ab181d722a6874",
+  "why": "\"You and all allies in your champion's aura gain a +1 status bonus\"",
+  "record": {
+   "description": "<p>Allies in the champion's aura gain a +1 status bonus to saving throws against mental, morph, and polymorph effects.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "{@record.data.flags.pf2e.champion.aura}",
+      "color": "#26D867",
+      "faction": "friend",
+      "effectId": "7789a06a9b0c8204652e41a4"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Aura of Faith",
+  "from": "de8a8a8bbfd8e560704c01d0",
+  "why": "\"Each willing ally in your champion's aura adds the holy trait to their Strikes\"",
+  "record": {
+   "description": "<p>Each willing ally in the champion's aura adds the holy or unholy trait to their Strikes, as the champion has.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "{@record.data.flags.pf2e.champion.aura}",
+      "color": "#26D867",
+      "faction": "friend",
+      "effectId": "4ec93094c5028dc92184b02c"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Aura of Life",
+  "from": "e165d36317e13c395f24d018",
+  "why": "\"You and all allies in your champion's aura gain resistance 5 to void damage\"",
+  "record": {
+   "description": "<p>Allies in the champion's aura gain resistance 5 to void damage and a +1 status bonus to saves against void effects.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "{@record.data.flags.pf2e.champion.aura}",
+      "color": "#26D867",
+      "faction": "friend",
+      "effectId": "d2fc2e40aa4848069caf9d9c"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Aura of Righteousness",
+  "from": "06504d63b914ceedeeec9fdf",
+  "why": "\"You and all allies in your champion's aura gain resistance 5 to unholy spells, unholy Strikes, and other unholy effects\"",
+  "record": {
+   "description": "<p>Allies in the champion's aura gain resistance 5 to unholy spells, unholy Strikes, and other unholy effects.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "{@record.data.flags.pf2e.champion.aura}",
+      "color": "#26D867",
+      "faction": "friend",
+      "effectId": "63b677f04cdeffbdcebd0818"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura of Courage",
+  "from": "ff519f8169266726c30193e1",
+  "why": "\"At the end of your turn, each ally in your champion's aura reduces its frightened value by 1.\"",
+  "record": {
+   "description": "<p>At the end of the champion's turn, you reduce your frightened value by 1.</p>",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Aura of Courage",
+  "from": "ff519f8169266726c30193e1",
+  "why": "\"each ally in your champion's aura reduces its frightened value by 1\"",
+  "record": {
+   "description": "<p>At the end of the champion's turn, each ally in the champion's aura reduces its frightened value by 1.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "{@record.data.flags.pf2e.champion.aura}",
+      "color": "#26D867",
+      "faction": "friend",
+      "effectId": "9271cb4770f5e412773a86fe"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Cavalier's Banner",
+  "from": "de1de8ee80910d1138d48926",
+  "why": "\"You and all allies within 30 feet gain a +1 circumstance bonus to Will saves and DCs against fear effects\"",
+  "record": {
+   "description": "<p>The cavalier and all allies within 30 feet gain a +1 circumstance bonus to Will saves and DCs against fear effects.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#26D867",
+      "faction": "friend",
+      "effectId": "b08552b0fdcad31103a4381e"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "168a4e15f5611d79ab462c6f",
+  "name": "Aura of Despair",
+  "why": "Its aura gave enemies nothing: \"in your champion's aura\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Aura of Despair"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fd9c935a29ab181d722a6874",
+  "name": "Aura of Determination",
+  "why": "Its aura gave allies nothing: \"in your champion's aura\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Aura of Determination"
+    }
+   }
+  ]
+ },
+ {
+  "id": "de8a8a8bbfd8e560704c01d0",
+  "name": "Aura of Faith",
+  "why": "Its aura gave allies nothing: \"in your champion's aura\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Aura of Faith"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e165d36317e13c395f24d018",
+  "name": "Aura of Life",
+  "why": "Its aura gave allies nothing: \"in your champion's aura\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Aura of Life"
+    }
+   }
+  ]
+ },
+ {
+  "id": "06504d63b914ceedeeec9fdf",
+  "name": "Aura of Righteousness",
+  "why": "\"You and all allies ... gain resistance 5 to unholy\": the champion had no resistance and the aura gave allies nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Aura of Righteousness (unholy resistance)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "",
+     "value": "unholy 5"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Aura of Righteousness"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ff519f8169266726c30193e1",
+  "name": "Aura of Courage",
+  "why": "\"Whenever you become frightened, reduce the condition value by 1\", and the aura for allies",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Aura of Courage (frightened -1)",
+     "type": "conditionGain",
+     "modifierType": "none",
+     "field": "Frightened",
+     "value": -1
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Aura of Courage"
+    }
+   }
+  ]
+ },
+ {
+  "id": "de1de8ee80910d1138d48926",
+  "name": "Cavalier's Banner",
+  "why": "\"You and all allies within 30 feet\": an aura",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Cavalier's Banner"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Agonizing Rebuke",
+  "from": "f3c6632fd140a137dcda3d47",
+  "why": "\"takes 1d4 mental damage at the start of each of its turns. This effect ends if the creature loses the frightened condition, ... or if 1 minute passes\"",
+  "record": {
+   "description": "<p>You take mental damage at the start of each of your turns: 1d4, 2d4 if the source is a master in Intimidation, or 3d4 if legendary. This ends if you lose the frightened condition or are more than 30 feet away from the source.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Blaze of Revelation",
+  "from": "c7fe30bbda743ed8ed55ead8",
+  "why": "\"For 1 minute ... On each of your turns during that time, you can cast one revelation spell without spending Focus Points.\"",
+  "record": {
+   "description": "<p>On each of your turns, you can cast one revelation spell without spending Focus Points. When this ends, attempt a DC 40 Fortitude save.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Bonekeeper's Bane",
+  "from": "a0693aaa1025fb5495f32d1b",
+  "why": "\"the enemy takes a -1 status penalty to attack rolls and skill checks for as long as it remains adjacent to you\"",
+  "record": {
+   "description": "<p>You take a -1 status penalty to attack rolls and skill checks for as long as you remain adjacent to the source.</p>",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Defensive Stratagem",
+  "from": "88acee6941e21a050331076e",
+  "why": "\"You gain a +1 circumstance bonus to all your defenses against effects caused by the target until the start of your next turn.\"",
+  "record": {
+   "description": "<p>You can't attempt to Strike the target of your Devise a Stratagem, and you gain a +1 circumstance bonus to all your defenses against effects caused by it, until the start of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "origin:mark:devise-a-stratagem"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "origin:mark:devise-a-stratagem"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "f3c6632fd140a137dcda3d47",
+  "name": "Agonizing Rebuke",
+  "why": "The damage button read a skill rank that doesn't exist here (\"If you have master proficiency in Intimidation, the damage increases to 2d4\") and failed; the effect lasts up to 1 minute",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "${ternary(gte(@actor.system.skills.intimidation.rank,4),3,ternary(gte(@actor.system.skills.intimidation.rank,3),2,1))}d4",
+    "to": "${ternary(gte(record.data?.intimidation,4),3,ternary(gte(record.data?.intimidation,3),2,1))}d4",
+    "reason": "raw code the conversion left in the button"
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Agonizing Rebuke"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7fe30bbda743ed8ed55ead8",
+  "name": "Blaze of Revelation",
+  "why": "\"For 1 minute\": it lasts and had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Blaze of Revelation"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a0693aaa1025fb5495f32d1b",
+  "name": "Bonekeeper's Bane",
+  "why": "\"On a failure, the enemy takes a -1 status penalty\": no save button and no effect",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will saving throw",
+    "kind": "save",
+    "save": "will"
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Bonekeeper's Bane"
+    }
+   }
+  ]
+ },
+ {
+  "id": "88acee6941e21a050331076e",
+  "name": "Defensive Stratagem",
+  "why": "\"until the start of your next turn\": it had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Defensive Stratagem"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b33d222ddf2c0e0d0b187542",
+  "name": "Anoint Ally",
+  "why": "\"a blood rune on an adjacent ally that lasts for 1 minute\": the effect exists and wasn't in its effects",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Anoint Ally"
+    }
+   }
+  ]
+ },
+ {
+  "id": "896838ee4b8b3691c9c93496",
+  "name": "Come and Get Me",
+  "why": "\"damage rolls against you gain a +2 circumstance bonus\", \"you gain temporary Hit Points equal to your Constitution modifier\": the effect exists and wasn't in its effects",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Come and Get Me (Circumstance Bonus)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Come and Get Me (Temporary Hit Points)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "94253c9f676271c30d9fed3e",
+  "name": "Command Attention",
+  "why": "\"until the end of your next turn\": the effect exists and wasn't in its effects",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Command Attention"
+    }
+   }
+  ]
+ },
+ {
+  "id": "387b9c09ad4e18e2273aeba4",
+  "name": "Cringe",
+  "why": "\"a circumstance penalty to the damage of the triggering Strike equal to your level + 2\": the effect wasn't offered and the toggle changed nothing",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Cringe"
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "dfba6fae6a7e3d8052d1af57",
+  "name": "Acquired Tolerance",
+  "why": "The two poisons it names were gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "on a save against , you could use it again against giant scorpion venom",
+    "to": "on a save against giant scorpion venom, you could use it again against giant scorpion venom",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "mend": "data.description",
+    "find": "couldn't use it against .</p>",
+    "to": "couldn't use it against wyvern poison.</p>",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "giant scorpion venom",
+    "kind": "link",
+    "type": "items",
+    "name": "Giant Scorpion Venom",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "wyvern poison",
+    "kind": "link",
+    "type": "items",
+    "name": "Wyvern Poison"
+   }
+  ]
+ },
+ {
+  "id": "0c8b757a6d555a6b955bf7ca",
+  "name": "Advanced Alchemy",
+  "why": "\"You gain the benefits\": the name was gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>You gain the benefits,",
+    "to": "<p>You gain the advanced alchemy benefits,",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "advanced alchemy",
+    "kind": "link",
+    "type": "features",
+    "name": "Advanced Alchemy"
+   }
+  ]
+ },
+ {
+  "id": "3858ca2c77c296ab335048f2",
+  "name": "Alchemical Revivification",
+  "why": "The elixir it names was gone: \"then a , then\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "then a , then your choice",
+    "to": "then a true elixir of life, then your choice",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "true elixir of life",
+    "kind": "link",
+    "type": "items",
+    "name": "Elixir of Life (True)"
+   }
+  ]
+ },
+ {
+  "id": "81caabef4cc2e539997cbe0a",
+  "name": "Alchemist Dedication",
+  "why": "\"You gain the benefits, creating up to 4 versatile vials\": the name was gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>You gain the benefits, creating",
+    "to": "<p>You gain the quick alchemy benefits, creating",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "quick alchemy",
+    "kind": "link",
+    "type": "features",
+    "name": "Quick Alchemy"
+   }
+  ]
+ },
+ {
+  "id": "d64d5b889c50543078423018",
+  "name": "Animal Skin",
+  "why": "\"cumulative with  runes on your explorer's clothing, Mystic Armor, and .\": the names were gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "cumulative with  runes",
+    "to": "cumulative with armor potency runes",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "mend": "data.description",
+    "find": "</record-link>, and .</p>",
+    "to": "</record-link>, and bands of force.</p>",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "armor potency",
+    "kind": "link",
+    "type": "items",
+    "name": "Armor Potency (+1)"
+   },
+   {
+    "button": "data.description",
+    "find": "bands of force",
+    "kind": "link",
+    "type": "items",
+    "name": "Bands of Force"
+   }
+  ]
+ },
+ {
+  "id": "92bc53d4f12bd90b580481f7",
+  "name": "Armament Paragon",
+  "why": "The list of runes was empty: \"for your blessed armament: , , , , and .\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "blessed armament: , , , , and .",
+    "to": "blessed armament: animated, greater fearsome, grievous, keen, and greater vitalizing.",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "mend": "data.description",
+    "find": "add greater  and  to the list",
+    "to": "add greater astral and greater brilliant to the list",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "animated",
+    "kind": "link",
+    "type": "items",
+    "name": "Animated"
+   },
+   {
+    "button": "data.description",
+    "find": "greater fearsome",
+    "kind": "link",
+    "type": "items",
+    "name": "Fearsome (Greater)"
+   },
+   {
+    "button": "data.description",
+    "find": "grievous",
+    "kind": "link",
+    "type": "items",
+    "name": "Grievous"
+   },
+   {
+    "button": "data.description",
+    "find": "keen",
+    "kind": "link",
+    "type": "items",
+    "name": "Keen"
+   },
+   {
+    "button": "data.description",
+    "find": "greater vitalizing",
+    "kind": "link",
+    "type": "items",
+    "name": "Vitalizing (Greater)"
+   },
+   {
+    "button": "data.description",
+    "find": "greater astral",
+    "kind": "link",
+    "type": "items",
+    "name": "Astral (Greater)"
+   },
+   {
+    "button": "data.description",
+    "find": "greater brilliant",
+    "kind": "link",
+    "type": "items",
+    "name": "Brilliant (Greater)"
+   }
+  ]
+ },
+ {
+  "id": "6fab51b6f7a514776834776d",
+  "name": "Basic Eldritch Archer Spellcasting",
+  "why": "\"You gain the benefits\": the words were gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>You gain the benefits.",
+    "to": "<p>You gain the basic spellcasting benefits.",
+    "reason": "the words were lost with their link"
+   }
+  ]
+ },
+ {
+  "id": "333d60c3c3ce6e7340c4faa3",
+  "name": "Basic Oracle Spellcasting",
+  "why": "\"You gain the benefits\": the words were gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>You gain the benefits.",
+    "to": "<p>You gain the basic spellcasting benefits.",
+    "reason": "the words were lost with their link"
+   }
+  ]
+ },
+ {
+  "id": "673119c82aea5b449fc1c0a2",
+  "name": "Basic Sorcerer Spellcasting",
+  "why": "\"You gain the benefits\": the words were gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>You gain the benefits.",
+    "to": "<p>You gain the basic spellcasting benefits.",
+    "reason": "the words were lost with their link"
+   }
+  ]
+ },
+ {
+  "id": "ec6f210263ccb4bc998267cc",
+  "name": "Beastmaster Dedication",
+  "why": "\"you also gain  to switch your active companion\": the action's name was gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "you also gain  to switch",
+    "to": "you also gain Call Companion to switch",
+    "reason": "the name was lost with its link"
+   }
+  ]
+ },
+ {
+  "id": "5cf817e57d2df9a10a57243f",
+  "name": "Beastmaster's Trance",
+  "why": "\"You gain the focus spell .\": the spell's name was gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "the focus spell .",
+    "to": "the focus spell beastmaster trance.",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "beastmaster trance",
+    "kind": "link",
+    "type": "spells",
+    "name": "Beastmaster Trance"
+   }
+  ]
+ },
+ {
+  "id": "bfb9123a3e3da2b1c3ab3a1f",
+  "name": "Cavalier Dedication",
+  "why": "\"even if you haven't taken two additional feats\": a word was gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "haven't taken two additional feats",
+    "to": "haven't taken two additional cavalier feats",
+    "reason": "the word was lost with its link"
+   }
+  ]
+ },
+ {
+  "id": "c38e76669d4b0267487e5316",
+  "name": "Combine Elixirs",
+  "why": "The elixirs in the example were gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "you can combine two  to create",
+    "to": "you can combine two lesser elixirs of life to create",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "mend": "data.description",
+    "find": "you can combine a  with a  to both",
+    "to": "you can combine a lesser darkvision elixir with a lesser eagle-eye elixir to both",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "lesser elixirs of life",
+    "kind": "link",
+    "type": "items",
+    "name": "Elixir of Life (Lesser)"
+   },
+   {
+    "button": "data.description",
+    "find": "lesser darkvision elixir",
+    "kind": "link",
+    "type": "items",
+    "name": "Darkvision Elixir (Lesser)"
+   },
+   {
+    "button": "data.description",
+    "find": "lesser eagle-eye elixir",
+    "kind": "link",
+    "type": "items",
+    "name": "Eagle Eye Elixir (Lesser)"
+   }
+  ]
+ },
+ {
+  "id": "8b8e1b50e8c6fe94b9ecc310",
+  "name": "Destructive Block",
+  "why": "\"such as if you're using an .\": the shield's name was gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "if you're using an .",
+    "to": "if you're using an indestructible shield.",
+    "reason": "the name was lost with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "indestructible shield",
+    "kind": "link",
+    "type": "items",
+    "name": "Indestructible Shield"
+   }
+  ]
+ },
+ {
+  "id": "39aa51f54944862464ccb7c0",
+  "name": "Distracting Performance",
+  "why": "\"You Create-A-Diversion\": raw link code, and no link",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You Create-A-Diversion,",
+    "to": "You Create a Diversion,",
+    "reason": "the link's code name showed"
+   },
+   {
+    "button": "data.description",
+    "find": "Create a Diversion",
+    "kind": "link",
+    "type": "actions",
+    "name": "Create a Diversion"
+   }
+  ]
+ },
+ {
+  "id": "7b26b0d1f427b1dc17204e1c",
+  "name": "Collateral Thrash",
+  "why": "\"with a basic Reflex save against your class DC\": the button wasn't basic",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save"
+   },
+   {
+    "mend": "data.description",
+    "find": "with a Reflex Save save",
+    "to": "with a basic Reflex save",
+    "reason": "\"basic\" was lost and \"save\" doubled by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "b6e4b528821f2c3de1cd597f",
+  "name": "Debilitating Dichotomy",
+  "why": "\"with a basic Will save\": the button wasn't basic",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Will"
+   },
+   {
+    "mend": "data.description",
+    "find": "with a Will save",
+    "to": "with a basic Will save",
+    "reason": "\"basic\" was lost by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Will save",
+    "kind": "save",
+    "save": "will",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "939188bff1b9aad0b19810e5",
+  "name": "Assassinate",
+  "why": "\"an additional 6d6 precision damage with a basic Fortitude save\": no damage button, the save wasn't basic, and the toggle changed nothing",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Fortitude Save"
+   },
+   {
+    "mend": "data.description",
+    "find": "with a Fortitude Save save",
+    "to": "with a basic Fortitude save",
+    "reason": "\"basic\" was lost and \"save\" doubled by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "6d6 precision",
+    "kind": "damage",
+    "formula": "6d6 precision",
+    "damageKind": "precision"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Assassinate",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "strike-attack-roll",
+     "value": "Your mark takes an additional 6d6 precision damage with a basic Fortitude save. If it critically fails, it dies unless its level is higher than yours.",
+     "outcome": "criticalSuccess,success",
+     "predicate": [
+      "assassinate",
+      "marked-for-death"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "de84168f1d5aca80029b0fc0",
+  "name": "Disrupt Qi",
+  "why": "\"that creature takes 2d6 persistent void damage\": the button dealt it as normal damage",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "api.promptRoll('Void Damage', `${damage} void`, [], { rollName: 'Void Damage', damageType: 'void', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;void\\&quot;] }, 'damage');",
+    "to": "executeDamageMacro(`${damage} void`, 'persistent', 'persistent void damage');",
+    "reason": "the converted button lost that the damage is persistent"
+   },
+   {
+    "mend": "data.description",
+    "find": ">Void</record-link> damage and is",
+    "to": ">2d6 persistent void</record-link> damage and is",
+    "reason": "the button's label replaced the printed \"2d6 persistent void damage\""
+   }
+  ]
+ },
+ {
+  "id": "83925b1841c884fe48429a74",
+  "name": "Archaeologist Dedication",
+  "why": "\"+1 circumstance bonus to Recall Knowledge about ancient history, peoples, and cultures\": it applied to every check with five skills",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:recall-knowledge",
+     "archaeologist-dedication"
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "action:recall-knowledge",
+     "archaeologist-dedication"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "action:recall-knowledge",
+     "archaeologist-dedication"
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     "action:recall-knowledge",
+     "archaeologist-dedication"
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     "action:recall-knowledge",
+     "archaeologist-dedication"
+    ]
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "archaeologist-dedication"
+   }
+  ]
+ },
+ {
+  "id": "bcc107c636abf5676cefb112",
+  "name": "Detective's Readiness",
+  "why": "\"against creatures or effects that are related to the question at the heart of an open investigation\": the bonus applied to every save",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "pursue-a-lead"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "982d027cbeffa2c897f3a6df",
+  "name": "Celebrity Dedication",
+  "why": "\"if the level of the task is higher than your level\": it applied to every Earn Income check",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:earn-income",
+     "celebrity-dedication"
+    ]
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "celebrity-dedication"
+   }
+  ]
+ },
+ {
+  "id": "9fdb256b939f063cacac8b1f",
+  "name": "Bounty Hunter Dedication",
+  "why": "It says nothing of Survival (\"You gain the Hunt Prey action\"), and that row's condition could never hold; the option only fed it",
+  "ops": [
+   {
+    "remove": "data.modifiers[2]"
+   },
+   {
+    "remove": "data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "83db9301f2cc60f7b9927f01",
+  "name": "Desperate Wrath",
+  "why": "\"a -1 penalty to AC, and a -1 penalty to saves\": the toggle and the effect both gave them, so -2",
+  "ops": [
+   {
+    "remove": "data.modifiers[2]"
+   },
+   {
+    "remove": "data.modifiers[1]"
+   },
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "9bb7b4f659730ee0c5055a96",
+  "name": "Cobra Stance",
+  "why": "Cobra Envenom: \"the circumstance bonus to Fortitude saves and Fortitude DC granted by Cobra Stance increases from +1 to +2\" raises a modifier named cobra-stance, which none was; the bonuses also hold while the stance's effect is on",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.slug",
+    "to": "cobra-stance"
+   },
+   {
+    "set": "data.modifiers[2].data.slug",
+    "to": "cobra-stance"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "cobra-stance",
+       "self:effect:stance-cobra-stance"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "cobra-stance",
+       "self:effect:stance-cobra-stance"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "or": [
+       "cobra-stance",
+       "self:effect:stance-cobra-stance"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aad56f26edc1f93344a53ffa",
+  "name": "Angel of Death",
+  "why": "\"All your Strikes against a creature you have Marked for Death have the death trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Angel of Death (death trait)",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "death",
+     "predicate": [
+      "marked-for-death"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "12fc6ce413ac3c2fd3570381",
+  "name": "Annihilating Swing",
+  "why": "\"a melee Strike that ignores any resistances the target has\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "annihilating-swing"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Annihilating Swing (ignore physical resistance)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "melee",
+     "value": "ignore physical resistance",
+     "predicate": [
+      "annihilating-swing"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Annihilating Swing (ignore energy resistance)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "melee",
+     "value": "ignore energy resistance",
+     "predicate": [
+      "annihilating-swing"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Annihilating Swing (ignore mental resistance)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "melee",
+     "value": "ignore mental resistance",
+     "predicate": [
+      "annihilating-swing"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Annihilating Swing (ignore poison resistance)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "melee",
+     "value": "ignore poison resistance",
+     "predicate": [
+      "annihilating-swing"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Annihilating Swing (ignore spirit resistance)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "melee",
+     "value": "ignore spirit resistance",
+     "predicate": [
+      "annihilating-swing"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "91022829b2e81d4d1c3cc5ef",
+  "name": "Ask the Bones",
+  "why": "\"If the bones belonged to a person particularly knowledgeable on the subject, you gain a +1 circumstance bonus to your check\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "ask-the-bones"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Ask the Bones (Recall Knowledge)",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "skill-check",
+     "value": 1,
+     "predicate": [
+      "action:recall-knowledge",
+      "ask-the-bones"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "765cfab4153b488e5303c717",
+  "name": "Athletic Strategist",
+  "why": "\"You can also use your Intelligence modifier instead of Strength for the Athletics check when you substitute your Devise a Stratagem roll\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "athletic-strategist"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Athletic Strategist (Intelligence instead of Strength)",
+     "type": "skillBonus",
+     "modifierType": "none",
+     "field": "athletics",
+     "value": "{max(0,@actor.abilities.int.mod-@actor.abilities.str.mod)}",
+     "predicate": [
+      "athletic-strategist",
+      {
+       "or": [
+        "action:disarm",
+        "action:grapple",
+        "action:reposition",
+        "action:shove",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2c6bb2b2c17c8236b9eca30f",
+  "name": "Biographical Eye",
+  "why": "\"You gain a +1 circumstance bonus to the check if you engaged the person in conversation during this time.\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "biographical-eye"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Biographical Eye (engaged in conversation)",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "society",
+     "value": 1,
+     "predicate": [
+      "biographical-eye"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "748c1e6270c5dcbf30d9789d",
+  "name": "Cavalier's Charge",
+  "why": "\"You gain a +1 circumstance bonus to your attack roll.\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "cavaliers-charge"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Cavalier's Charge",
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": 1,
+     "predicate": [
+      "cavaliers-charge"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "0173e53ed784339147da9017",
+  "name": "Disengaging Twist",
+  "why": "\"You gain a +2 circumstance bonus to this check.\" (Athletics to Escape)",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "disengaging-twist"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Disengaging Twist (Escape)",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "athletics",
+     "value": 2,
+     "predicate": [
+      "action:escape",
+      "disengaging-twist"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1866a8d4ee07a0af5d838d63",
+  "name": "Conduit of Void and Vitality",
+  "why": "\"regains a number of additional Hit Points equal to 1d8 x your cursebound value\", \"takes additional damage equal to 1d8 x your cursebound value\": the toggle changed nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Conduit of Void and Vitality (damage)",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "{@actor.conditions.cursebound.value}d8",
+     "predicate": [
+      "conduit-of-void-and-vitality",
+      "self:condition:cursebound",
+      {
+       "or": [
+        "item:slug:heal",
+        "item:slug:harm"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Conduit of Void and Vitality (healing)",
+     "type": "healingBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "{@actor.conditions.cursebound.value}d8",
+     "predicate": [
+      "conduit-of-void-and-vitality",
+      "self:condition:cursebound",
+      {
+       "or": [
+        "item:slug:heal",
+        "item:slug:harm"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a3a31ae848feb90040eb2a42",
+  "name": "Certain Stratagem",
+  "why": "\"and miss, you deal half of your Strategic Strike damage to the target\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Certain Stratagem",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "strike-attack-roll",
+     "value": "On a miss, you deal half of your Strategic Strike damage to the target, of the weapon's damage type.",
+     "outcome": "failure,criticalFailure",
+     "predicate": [
+      "target:mark:devise-a-stratagem"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "be0c5256d3419ff4adcc0ecf",
+  "name": "Debilitating Bomb",
+  "why": "\"the target must succeed at a Fortitude saving throw or take that effect until the start of your next turn\": the effect exists and wasn't offered, and the toggle changed nothing",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Debilitating Bomb"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Debilitating Bomb",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "strike-attack-roll",
+     "value": "The target must succeed at a Fortitude save against your class DC or take the chosen effect until the start of your next turn.",
+     "outcome": "success,criticalSuccess",
+     "predicate": [
+      "debilitating-bomb",
+      "item:group:bomb"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2d9cb93583ba6fd742df544c",
+  "name": "Directional Bombs",
+  "why": "\"you can create a splash in a 15-foot cone\": the toggle changed nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Directional Bombs",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "strike-attack-roll",
+     "value": "The splash is a 15-foot cone (20 with Expanded Splash) whose first square is in the target's space, instead of all squares adjacent to the target.",
+     "predicate": [
+      "directional-bombs",
+      "item:group:bomb",
+      "item:trait:splash"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "50881bb6577dfc7f62c793e4",
+  "name": "Bon Mot",
+  "why": "\"roll a Diplomacy check against the target's Will DC\" had no button; it names the action, so Wit's bravado trait applies (\"When you use Bon Mot, the action gains the bravado trait\")",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<span data-pf2-action=\"bonMot\" data-pf2-glyph=\"A\">Diplomacy</span> check",
+    "to": "Diplomacy check",
+    "reason": "leftover code of a lost button"
+   },
+   {
+    "button": "data.description",
+    "find": "Diplomacy check",
+    "kind": "skill",
+    "skill": "diplomacy"
+   },
+   {
+    "mend": "data.description",
+    "find": "rollSkillCheck('diplomacy');",
+    "to": "rollSkillCheck('diplomacy', undefined, { action: 'Bon Mot' });",
+    "reason": "the button has to name its action"
+   }
+  ]
+ },
+ {
+  "id": "e5bfa735a6373e32112a4d2e",
+  "name": "Dirty Trick",
+  "why": "Rascal: \"When you use Dirty Trick, the action gains the bravado trait\": the button didn't name its action, so it never did",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "rollSkillCheck(\\&quot;thievery\\&quot;);",
+    "to": "rollSkillCheck('thievery', undefined, { action: 'Dirty Trick' });",
+    "reason": "the converted button lost its action"
+   }
+  ]
+ },
+ {
+  "id": "0892ba4d33d9eb113062da66",
+  "name": "Arcane Evolution",
+  "why": "\"You become trained in one skill of your choice.\": nobody was asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a skill.",
+     "options": [
+      {
+       "_id": "8a4d848bbca74533b8832a8d",
+       "name": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acrobatics",
+        "value": [
+         {
+          "_id": "aea94c134216ce2f1edaea9b",
+          "name": "Acrobatics (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "ac833a7e4628f57ec923c7e7",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:acrobatics:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "accb7b7bc275ec464598a199",
+       "name": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcana",
+        "value": [
+         {
+          "_id": "89fc9f2486ecee79a29050d3",
+          "name": "Arcana (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "489976fb9cd5eaabb231966b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:arcana:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "0c776ff5eadc2a8a7456b1f5",
+       "name": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "athletics",
+        "value": [
+         {
+          "_id": "9d4058bedaece32355fe9457",
+          "name": "Athletics (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "7608b4097b09d7fa4000adfa",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:athletics:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "b444a645e6a8675ad18afa4b",
+       "name": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "crafting",
+        "value": [
+         {
+          "_id": "64c328bd01d1df9b38d40df9",
+          "name": "Crafting (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "3ce82ff5e0b9d37ff86ad881",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:crafting:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "427eedcde825a2878bf05d07",
+       "name": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deception",
+        "value": [
+         {
+          "_id": "8d558ee1112e54232b41049b",
+          "name": "Deception (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "a13da6b4ce3b4680c25881d5",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:deception:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "f9e7a125277c02ff89f9ebf6",
+       "name": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "diplomacy",
+        "value": [
+         {
+          "_id": "a1f892fd6cfcd0d7c127d01d",
+          "name": "Diplomacy (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "9ba764101bba78746d56b2b0",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:diplomacy:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "76a7efd52cad1910679a0ea2",
+       "name": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "intimidation",
+        "value": [
+         {
+          "_id": "da1ff38480afff3480570261",
+          "name": "Intimidation (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "2e62066573543c27ba1e368b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:intimidation:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "694b894fc080145ae20fd78c",
+       "name": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "medicine",
+        "value": [
+         {
+          "_id": "ee853c1913e04c5528d4f52b",
+          "name": "Medicine (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "904908c4e66ab305261e7d62",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:medicine:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "9ebea1e47e34e02b245ba86a",
+       "name": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature",
+        "value": [
+         {
+          "_id": "37192aa2bca9783691173a0c",
+          "name": "Nature (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "70766af4a5a11503859e2786",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:nature:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "6d24427b548418e30affa6a8",
+       "name": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism",
+        "value": [
+         {
+          "_id": "715ba8548bf0dc253eed57a7",
+          "name": "Occultism (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "56305ac32721fb77bfa17604",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:occultism:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "735215247951b615ed319f4e",
+       "name": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "performance",
+        "value": [
+         {
+          "_id": "9b8812ff34fc6f8bf802d082",
+          "name": "Performance (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "9e3ec7c8e5f6fb8b853a726d",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:performance:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "d1d675b824a03e296570d6bf",
+       "name": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion",
+        "value": [
+         {
+          "_id": "5c7aa006931aa1c509a5014d",
+          "name": "Religion (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "14890bac6b1604c0d53154f6",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:religion:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "e29b05302ac93143e70822ba",
+       "name": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "society",
+        "value": [
+         {
+          "_id": "49f853ff3c1d33a7f8fc8474",
+          "name": "Society (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "248062f4a07174361771f41b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:society:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "ef8acda9f22330016612eb7e",
+       "name": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "stealth",
+        "value": [
+         {
+          "_id": "65734997a0b49d43d2f3bd3f",
+          "name": "Stealth (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "977f28d0a0164c47051e73f0",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:stealth:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "7ee9557173a7b5d82665d751",
+       "name": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "survival",
+        "value": [
+         {
+          "_id": "f7e759a9f763192acb056fa2",
+          "name": "Survival (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "1947c85421bbcd9d92f4cd82",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:survival:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "f3aa1b80b468de55cefa86f8",
+       "name": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "thievery",
+        "value": [
+         {
+          "_id": "2ecb2a1fcd4b5931bdbf0e16",
+          "name": "Thievery (Arcane Evolution)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Arcane Evolution</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 4,
+           "proficiencies": [
+            {
+             "_id": "2308ca6051c1a5e1a2574e1e",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:thievery:rank\",1]}]"
+       }
+      }
+     ],
+     "flag": "arcaneEvolution"
+    }
+   }
+  ]
+ },
+ {
+  "id": "23a6c5686e3e6bb49cbcd7cf",
+  "name": "Consult the Spirits",
+  "why": "\"Choose Nature, Occultism, or Religion when you select this feat.\": nobody was asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a skill.",
+     "options": [
+      {
+       "_id": "5735cb7c5b1c9f4e47769962",
+       "name": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature",
+        "value": []
+       }
+      },
+      {
+       "_id": "1558c5ad9fe81be3f2008f58",
+       "name": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism",
+        "value": []
+       }
+      },
+      {
+       "_id": "765c30c15f2599239e75b81b",
+       "name": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion",
+        "value": []
+       }
+      }
+     ],
+     "rollOption": "consult-the-spirits",
+     "flag": "consultTheSpirits"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ecf966d0575e00c6e783776e",
+  "name": "Dandy Dedication",
+  "why": "\"You become trained in Deception and Society; if you were already trained in either, you become an expert in it instead\": it only ever trained them",
+  "ops": [
+   {
+    "remove": "data.proficiencies[1]"
+   },
+   {
+    "remove": "data.proficiencies[0]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Deception: trained, or expert if you were already trained.",
+     "options": [
+      {
+       "_id": "bd60cdc6f98bbd3196f04797",
+       "name": "Deception (trained)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deception-trained",
+        "value": [
+         {
+          "_id": "9b8d0b0be1c57fa2578a242d",
+          "name": "Deception (Dandy Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dandy Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "c446626883f93353da90c227",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:deception:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "f19a25015a0d4ab28d55c22c",
+       "name": "Deception (expert)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deception-expert",
+        "value": [
+         {
+          "_id": "f3ecd70e0b6bf2fa99766254",
+          "name": "Deception (Dandy Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dandy Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "f0f7ac2d1da66975efdefa9c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "2"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"gte\":[\"skill:deception:rank\",1]}]"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Society: trained, or expert if you were already trained.",
+     "options": [
+      {
+       "_id": "f1198064623b58217326c3b5",
+       "name": "Society (trained)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "society-trained",
+        "value": [
+         {
+          "_id": "5ccbeea4549c0db8b476c38a",
+          "name": "Society (Dandy Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dandy Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "bee73f37e742030e03277928",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"lt\":[\"skill:society:rank\",1]}]"
+       }
+      },
+      {
+       "_id": "bebf8d757a6e1f04069e3340",
+       "name": "Society (expert)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "society-expert",
+        "value": [
+         {
+          "_id": "48f28d3964ee3e975ec3ca44",
+          "name": "Society (Dandy Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dandy Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "187f5bdb45fe9eddc602d62c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "2"
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "predicate": "[{\"gte\":[\"skill:society:rank\",1]}]"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "7b0b57feb41ed4e0b92498f1",
+  "name": "Crossblooded Evolution",
+  "why": "\"Choose another bloodline. You know the blood magic effect of that bloodline.\": its choice replaced the sorcerer's own bloodline flag, which sets the tradition",
+  "ops": [
+   {
+    "set": "data.choices[0].data.flag",
+    "to": "crossbloodedEvolution"
+   }
+  ]
+ },
+ {
+  "id": "28aef0203c382ee84a15b7ea",
+  "name": "Bloodline Mutation",
+  "why": "\"You gain the appropriate trait or traits for those types of creatures (aberration for aberrant, angel and celestial for angelic...)\": none was given, and a question that changed nothing was asked; the energy type was asked for whatever was chosen",
+  "ops": [
+   {
+    "set": "data.choices[3].data.predicate",
+    "to": [
+     "bloodline-mutation-benefit:resistance"
+    ]
+   },
+   {
+    "remove": "data.choices[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (aberration)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "aberration",
+     "predicate": [
+      "feature:bloodline-aberrant",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (angel)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "angel",
+     "predicate": [
+      "feature:bloodline-angelic",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (celestial)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "celestial",
+     "predicate": [
+      "feature:bloodline-angelic",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (demon)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "demon",
+     "predicate": [
+      "feature:bloodline-demonic",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (fiend)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "fiend",
+     "predicate": [
+      "feature:bloodline-demonic",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (devil)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "devil",
+     "predicate": [
+      "feature:bloodline-diabolic",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (fiend)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "fiend",
+     "predicate": [
+      "feature:bloodline-diabolic",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (dragon)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "dragon",
+     "predicate": [
+      "feature:bloodline-draconic",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (elemental)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "elemental",
+     "predicate": [
+      "feature:bloodline-elemental",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (fey)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "fey",
+     "predicate": [
+      "feature:bloodline-fey",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (hag)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "hag",
+     "predicate": [
+      "feature:bloodline-hag",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bloodline Mutation (undead)",
+     "type": "trait",
+     "modifierType": "none",
+     "field": "",
+     "value": "undead",
+     "predicate": [
+      "feature:bloodline-undead",
+      {
+       "not": "feat:crossblooded-evolution"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5177fe0ebec79226eaecfbaa",
+  "name": "Devout Blessing",
+  "why": "The Blessed Swiftness it gave added 5 Hit Points instead of \"a +5-foot status bonus to Speed\"; it now offers the blessings themselves, \"or any other to which you have access\"",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\": \"features\", \"query\": {\"data.traits\": {\"$elemMatch\": {\"$regex\": \"^blessing-of-the-devoted$\", \"$options\": \"i\"}}}}"
+   },
+   {
+    "set": "data.choices[0].data.options",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "769633c0f2c8829ad17555b1",
+  "name": "Diverse Mystery",
+  "why": "\"Select one revelation spell from a mystery other than your own ... only an initial revelation spell or an advanced revelation spell\": the choice looked for features and offered none; Ancestral Touch's clumsy and Spray of Stars's enfeebled were missing",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"spells\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^focus$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^oracle$\",\"$options\":\"i\"}}}],\"data.level\":{\"$lte\":3}}}"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Diverse Mystery: Ancestral Touch (clumsy)",
+     "type": "allPenalty",
+     "modifierType": "status",
+     "field": "dex",
+     "value": 1,
+     "predicate": [
+      "diverse-mystery:ancestral-touch",
+      "used-diverse-mystery",
+      "self:condition:cursebound"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Diverse Mystery: Spray of Stars (enfeebled, checks and DCs)",
+     "type": "allPenalty",
+     "modifierType": "status",
+     "field": "str",
+     "value": 1,
+     "predicate": [
+      "diverse-mystery:spray-of-stars",
+      "used-diverse-mystery",
+      "self:condition:cursebound"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Diverse Mystery: Spray of Stars (enfeebled, damage)",
+     "type": "damagePenalty",
+     "modifierType": "status",
+     "field": "str",
+     "value": 1,
+     "predicate": [
+      "diverse-mystery:spray-of-stars",
+      "used-diverse-mystery",
+      "self:condition:cursebound"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "6d74f3123f2dd46182a04dd0",
+  "name": "Divine Effusion",
+  "why": "\"Twice per day\" wasn't counted",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 2,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5e487d0960f695f721206254",
+  "name": "Bloodline Conduit",
+  "why": "Its toggle changed nothing (a frequency counts its uses)",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ }
+]

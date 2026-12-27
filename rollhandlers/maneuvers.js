@@ -260,7 +260,7 @@ function promptEscapeChoice(grabber, callback) {
 // A creature's Athletics DC: 10 + its Athletics modifier (a character's
 // athleticsMod, an NPC's listed skill or else its Strength modifier), with
 // its Athletics and Strength modifiers, as rollSkill adds them
-function getAthleticsDC(creature) {
+function getAthleticsDC(creature, context = {}) {
   const data = creature?.data || creature?.record?.data || {};
   const isCharacter = creature?.recordType === "characters";
   const listed = (data.skills || []).find((skill) => String(skill?.name || "").toLowerCase() === "athletics");
@@ -270,8 +270,8 @@ function getAthleticsDC(creature) {
       ? parseInt(listed.data?.mod || "0", 10) || 0
       : parseInt(data.strMod ?? data.str ?? "0", 10) || 0;
   const mods = mergeModifierLists(
-    getEffectsAndModifiersForToken(creature, ["skillBonus", "skillPenalty"], "athletics"),
-    getEffectsAndModifiersForToken(creature, ["allBonus", "allPenalty"], "str"),
+    getEffectsAndModifiersForToken(creature, ["skillBonus", "skillPenalty"], "athletics", undefined, undefined, context),
+    getEffectsAndModifiersForToken(creature, ["allBonus", "allPenalty"], "str", undefined, undefined, context),
   );
   let dc = 10 + skillMod + getNpcProficiencyWithoutLevelAdjustment(creature);
   mods.forEach((mod) => {
@@ -285,7 +285,8 @@ function getAthleticsDC(creature) {
 // promptEscapeChoice, else its Athletics DC
 function getEscapeDC(grabber, context = {}) {
   if (!grabber) return null;
-  return context.escape?.dc ?? getAthleticsDC(grabber);
+  // Bonuses only against Escape count here (action:escape)
+  return context.escape?.dc ?? getAthleticsDC(grabber, { action: { name: "Escape" } });
 }
 
 // Escape: removes the grabbed, immobilized and restrained conditions, one

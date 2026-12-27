@@ -1874,7 +1874,9 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
   // (sustain.js)
   if (isSustainedSpell(spell) && ourToken?._id) {
     macros.push(getSustainButton(ourToken, spellName));
-    startSustainingSpell(ourToken, spellName, spell);
+    // The limit is the heightened duration's, if the rank changes it
+    const sustained = heighteningInfo.duration ? { ...spell, data: { ...spell.data, duration: heighteningInfo.duration } } : spell;
+    startSustainingSpell(ourToken, spellName, sustained);
   }
 
   // A summon spell: pick the creature, at the casting rank's level cap

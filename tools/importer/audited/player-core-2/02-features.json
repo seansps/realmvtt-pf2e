@@ -1,0 +1,3553 @@
+[
+ {
+  "new": "effects",
+  "name": "Aura: Blessed Swiftness",
+  "from": "c4ccacc63d874f1db04974ed",
+  "why": "\"while the ally is in your champion's aura, the ally gains a +2 status bonus to all defenses against that reaction\"",
+  "record": {
+   "description": "<p>Allies in the champion's aura gain a +2 status bonus to all defenses against a reaction their movement triggers.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "{@record.data.flags.pf2e.champion.aura}",
+      "color": "#26D867",
+      "faction": "friend",
+      "effectId": "efb1ec5d35562199961825da"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Advanced Vials (Mutagenist)",
+  "from": "e01e2118fa503c5569b84521",
+  "why": "\"When you drink one of your field vials, you also gain resistance to physical damage for the same duration. The resistance is equal to half your level.\"",
+  "record": {
+   "description": "<p>You gain resistance to physical damage equal to half your level until the beginning of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "physical {floor(@record.data.level/2)}"
+    }
+   ]
+  }
+ },
+ {
+  "id": "e01e2118fa503c5569b84521",
+  "name": "Advanced Vials (Mutagenist)",
+  "why": "The resistance to physical damage had no effect to apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Advanced Vials (Mutagenist)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0bedc186e89ab8ba57749a58",
+  "name": "Advanced Vials (Toxicologist)",
+  "why": "\"Advanced Vials (11th)\" in the toxicologist's entry; it was level 1 with no alchemist trait",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 11
+   },
+   {
+    "set": "data.levelLabel",
+    "to": "Level 11"
+   },
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Alchemist"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e1739b5f0584cf28ef553a90",
+  "name": "Mutagenist",
+  "why": "\"When you use a mutagen, you gain a number of temporary Hit Points\": its effect exists and wasn't in its effects",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Mutagenist Field Benefit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f15390043983798c81c7c7f6",
+  "name": "Animal Instinct",
+  "why": "\"the unarmed attacks granted by your chosen animal\": every other unarmed attack got the larger die and rage damage too; the wasp's attack is a Stinger, the bat's are Wings, and \"The spider's web attack deals no damage\" (it dealt 1d4)",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "class:barbarian",
+     {
+      "gte": [
+       "self:level",
+       7
+      ]
+     },
+     "item:category:unarmed",
+     {
+      "or": [
+       {
+        "and": [
+         "animal-instinct:ankylosaurus",
+         {
+          "or": [
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:ant",
+         {
+          "or": [
+           "item:slug:mandibles"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:ape",
+         {
+          "or": [
+           "item:slug:fist"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bat",
+         {
+          "or": [
+           "item:slug:fangs",
+           "item:slug:wings"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bear",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:claw"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bird",
+         {
+          "or": [
+           "item:slug:beak",
+           "item:slug:talon"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:brontosaurus",
+         {
+          "or": [
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bull",
+         {
+          "or": [
+           "item:slug:horn"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:cat",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:claw"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:crab",
+         {
+          "or": [
+           "item:slug:big-claw",
+           "item:slug:claw"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:crocodile",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:deer",
+         {
+          "or": [
+           "item:slug:antler"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:frog",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:tongue"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:orca",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:scorpion",
+         {
+          "or": [
+           "item:slug:stinger",
+           "item:slug:pincer"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:seal",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:shark",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:snake",
+         {
+          "or": [
+           "item:slug:fangs"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:spider",
+         {
+          "or": [
+           "item:slug:fangs",
+           "item:slug:web"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:tyrannosaurus",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:wasp",
+         {
+          "or": [
+           "item:slug:stinger"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:wolf",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "class:barbarian",
+     "feature:greater-weapon-specialization",
+     "item:category:unarmed",
+     {
+      "or": [
+       {
+        "and": [
+         "animal-instinct:ankylosaurus",
+         {
+          "or": [
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:ant",
+         {
+          "or": [
+           "item:slug:mandibles"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:ape",
+         {
+          "or": [
+           "item:slug:fist"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bat",
+         {
+          "or": [
+           "item:slug:fangs",
+           "item:slug:wings"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bear",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:claw"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bird",
+         {
+          "or": [
+           "item:slug:beak",
+           "item:slug:talon"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:brontosaurus",
+         {
+          "or": [
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bull",
+         {
+          "or": [
+           "item:slug:horn"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:cat",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:claw"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:crab",
+         {
+          "or": [
+           "item:slug:big-claw",
+           "item:slug:claw"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:crocodile",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:deer",
+         {
+          "or": [
+           "item:slug:antler"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:frog",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:tongue"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:orca",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:scorpion",
+         {
+          "or": [
+           "item:slug:stinger",
+           "item:slug:pincer"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:seal",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:shark",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:snake",
+         {
+          "or": [
+           "item:slug:fangs"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:spider",
+         {
+          "or": [
+           "item:slug:fangs",
+           "item:slug:web"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:tyrannosaurus",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:wasp",
+         {
+          "or": [
+           "item:slug:stinger"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:wolf",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[6].data.predicate",
+    "to": [
+     {
+      "gte": [
+       "self:level",
+       7
+      ]
+     },
+     {
+      "not": "feat:barbarian-dedication"
+     },
+     "item:category:unarmed",
+     {
+      "or": [
+       {
+        "and": [
+         "animal-instinct:ankylosaurus",
+         {
+          "or": [
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:ant",
+         {
+          "or": [
+           "item:slug:mandibles"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:ape",
+         {
+          "or": [
+           "item:slug:fist"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bat",
+         {
+          "or": [
+           "item:slug:fangs",
+           "item:slug:wings"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bear",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:claw"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bird",
+         {
+          "or": [
+           "item:slug:beak",
+           "item:slug:talon"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:brontosaurus",
+         {
+          "or": [
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:bull",
+         {
+          "or": [
+           "item:slug:horn"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:cat",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:claw"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:crab",
+         {
+          "or": [
+           "item:slug:big-claw",
+           "item:slug:claw"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:crocodile",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:deer",
+         {
+          "or": [
+           "item:slug:antler"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:frog",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:tongue"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:orca",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:scorpion",
+         {
+          "or": [
+           "item:slug:stinger",
+           "item:slug:pincer"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:seal",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:shark",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:snake",
+         {
+          "or": [
+           "item:slug:fangs"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:spider",
+         {
+          "or": [
+           "item:slug:fangs",
+           "item:slug:web"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:tyrannosaurus",
+         {
+          "or": [
+           "item:slug:jaws",
+           "item:slug:tail"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:wasp",
+         {
+          "or": [
+           "item:slug:stinger"
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "animal-instinct:wolf",
+         {
+          "or": [
+           "item:slug:jaws"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.choices[0].data.options[Bat].data.value[Wing].name",
+    "to": "Wings"
+   },
+   {
+    "set": "data.choices[0].data.options[Wasp].data.value[Pincer].name",
+    "to": "Stinger"
+   },
+   {
+    "set": "data.choices[0].data.options[Spider].data.value[Web].data.damage.dice",
+    "to": 0
+   },
+   {
+    "set": "data.choices[0].data.options[Spider].data.value[Web].data.damage.die",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "c777a7b790320efbfe85d237",
+  "name": "Dragon Instinct",
+  "why": "\"resistance equal to 3 + your Constitution modifier\": each dragon's resistances read a value nothing sets, so were 0; \"change its damage type to match that of your instinct's dragon breath\" wasn't done",
+  "ops": [
+   {
+    "set": "data.choices[0].data.options[Adamantine Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Adamantine Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Adamantine Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Adamantine Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (bludgeoning)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Bludgeoning",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Adamantine Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (bludgeoning damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "bludgeoning",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Conspirator Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Conspirator Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Conspirator Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Conspirator Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (poison)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Poison",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Conspirator Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (poison damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "poison",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Diabolic Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Diabolic Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Diabolic Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Diabolic Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (fire)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Diabolic Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (fire damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "fire",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Empyreal Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Empyreal Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Empyreal Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Empyreal Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (spirit)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Spirit",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Empyreal Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (spirit damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "spirit",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Fortune Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Fortune Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Fortune Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Fortune Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (force)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Force",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Fortune Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (force damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "force",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Horned Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Horned Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Horned Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Horned Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (poison)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Poison",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Horned Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (poison damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "poison",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Mirage Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Mirage Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Mirage Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Mirage Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (mental)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Mental",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Mirage Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (mental damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "mental",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Omen Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Omen Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Omen Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Omen Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (mental)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Mental",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Omen Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (mental damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "mental",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Forest Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Forest Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Forest Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Forest Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (piercing damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "piercing",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Sea Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Sea Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Sea Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sea Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (bludgeoning)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Bludgeoning",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sea Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (bludgeoning damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "bludgeoning",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Sky Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Sky Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Sky Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sky Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (electricity)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Electricity",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sky Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (electricity damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "electricity",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Sovereign Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Sovereign Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Sovereign Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sovereign Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (mental)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Mental",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sovereign Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (mental damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "mental",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Underworld Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Underworld Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Underworld Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Underworld Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (fire)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Underworld Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (fire damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "fire",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Brine Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Brine Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Brine Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Brine Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (acid)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Acid",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Brine Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (acid damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "acid",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Cloud Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Cloud Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Cloud Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Cloud Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (electricity)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Electricity",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Cloud Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (electricity damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "electricity",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Crystal Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Crystal Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Crystal Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Crystal Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (fire)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Crystal Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (fire damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "fire",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Magma Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Magma Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Magma Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Magma Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (fire)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Magma Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (fire damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "fire",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Umbral Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Umbral Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Umbral Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Umbral Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (void)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Void",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Umbral Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (void damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "void",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Black Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Black Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Black Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Black Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (acid)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Acid",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Black Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (acid damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "acid",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Blue Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Blue Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Blue Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Blue Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (electricity)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Electricity",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Blue Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (electricity damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "electricity",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Brass Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Brass Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Brass Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Brass Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (fire)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Brass Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (fire damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "fire",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Bronze Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Bronze Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Bronze Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Bronze Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (electricity)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Electricity",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Bronze Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (electricity damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "electricity",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Copper Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Copper Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Copper Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Copper Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (acid)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Acid",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Copper Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (acid damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "acid",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Gold Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Gold Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Gold Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Gold Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (fire)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Gold Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (fire damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "fire",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Green Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Green Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Green Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Green Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (poison)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Poison",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Green Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (poison damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "poison",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Silver Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Silver Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Silver Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Silver Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (cold)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Cold",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Silver Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (cold damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "cold",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Red Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Red Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Red Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Red Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (fire)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Red Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (fire damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "fire",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[White Dragon].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[White Dragon].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[White Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (piercing)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Piercing",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[White Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (cold)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Cold",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[White Dragon].data.value[0].data.modifiers",
+    "row": {
+     "name": "Draconic Rage (cold damage)",
+     "type": "adjustModifier",
+     "targetSlug": "rage",
+     "value": "4",
+     "adjustMode": "upgrade",
+     "field": "",
+     "damageType": "cold",
+     "predicate": [
+      "draconic-rage"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4832ee0d2381f67c65106ac3",
+  "name": "Giant Instinct",
+  "why": "\"You resist bludgeoning damage and your choice of cold, electricity, or fire\" (3 + Constitution modifier): the resistances read a value nothing sets, so were 0",
+  "ops": [
+   {
+    "set": "data.choices[0].data.options[Cold].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Cold].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Cold].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (cold)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Cold",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Cold].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (bludgeoning)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Bludgeoning",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Electricity].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Electricity].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Electricity].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (electricity)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Electricity",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Electricity].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (bludgeoning)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Bludgeoning",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[Fire].data.value[0].data.modifiers[0].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "set": "data.choices[0].data.options[Fire].data.value[0].data.modifiers[1].data.value",
+    "to": "{3+@actor.abilities.con.mod}"
+   },
+   {
+    "push": "data.choices[0].data.options[Fire].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (fire)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Fire].data.value[0].data.modifiers",
+    "row": {
+     "name": "Raging Resistance, Unstoppable Juggernaut (bludgeoning)",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Bludgeoning",
+     "value": "{8+@actor.abilities.con.mod}",
+     "predicate": [
+      "self:effect:rage",
+      "feature:raging-resistance",
+      "feat:unstoppable-juggernaut"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4d508e54cb1fc712c48f973d",
+  "name": "Blessed Armament",
+  "why": "The list of runes was empty: \"from the following list: , , , , or .\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "from the following list: , , , , or . During",
+    "to": "from the following list: fearsome, ghost touch, returning, shifting, or vitalizing. During",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "button": "data.description",
+    "find": "fearsome",
+    "kind": "link",
+    "type": "items",
+    "name": "Fearsome"
+   },
+   {
+    "button": "data.description",
+    "find": "ghost touch",
+    "kind": "link",
+    "type": "items",
+    "name": "Ghost Touch"
+   },
+   {
+    "button": "data.description",
+    "find": "returning",
+    "kind": "link",
+    "type": "items",
+    "name": "Returning"
+   },
+   {
+    "button": "data.description",
+    "find": "shifting",
+    "kind": "link",
+    "type": "items",
+    "name": "Shifting"
+   },
+   {
+    "button": "data.description",
+    "find": "vitalizing",
+    "kind": "link",
+    "type": "items",
+    "name": "Vitalizing"
+   }
+  ]
+ },
+ {
+  "id": "9eb797e30a63e20681c09504",
+  "name": "Blessed Shield",
+  "why": "The rune and the shield it names were gone: \"the minor  rune\", \"if it's a  of the same level\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "gains the minor  rune.",
+    "to": "gains the minor reinforcing rune.",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "button": "data.description",
+    "find": "minor reinforcing rune",
+    "kind": "link",
+    "type": "items",
+    "name": "Reinforcing Rune (Minor)"
+   },
+   {
+    "mend": "data.description",
+    "find": "or if it's a  of the same level",
+    "to": "or if it's a sturdy shield of the same level",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "button": "data.description",
+    "find": "sturdy shield",
+    "kind": "link",
+    "type": "items",
+    "name": "Sturdy Shield (Minor)"
+   }
+  ]
+ },
+ {
+  "id": "698e3e70726ade00dd71fa12",
+  "name": "Blessing of the Devoted",
+  "why": "The runes and the shield it names were gone",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "from the following list: , , , , or . During",
+    "to": "from the following list: fearsome, ghost touch, returning, shifting, or vitalizing. During",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "button": "data.description",
+    "find": "fearsome",
+    "kind": "link",
+    "type": "items",
+    "name": "Fearsome"
+   },
+   {
+    "button": "data.description",
+    "find": "ghost touch",
+    "kind": "link",
+    "type": "items",
+    "name": "Ghost Touch"
+   },
+   {
+    "button": "data.description",
+    "find": "returning",
+    "kind": "link",
+    "type": "items",
+    "name": "Returning"
+   },
+   {
+    "button": "data.description",
+    "find": "shifting",
+    "kind": "link",
+    "type": "items",
+    "name": "Shifting"
+   },
+   {
+    "button": "data.description",
+    "find": "vitalizing",
+    "kind": "link",
+    "type": "items",
+    "name": "Vitalizing"
+   },
+   {
+    "mend": "data.description",
+    "find": "gains the minor  rune.",
+    "to": "gains the minor reinforcing rune.",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "button": "data.description",
+    "find": "minor reinforcing rune",
+    "kind": "link",
+    "type": "items",
+    "name": "Reinforcing Rune (Minor)"
+   },
+   {
+    "mend": "data.description",
+    "find": "or if it's a  of the same level",
+    "to": "or if it's a sturdy shield of the same level",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "button": "data.description",
+    "find": "sturdy shield",
+    "kind": "link",
+    "type": "items",
+    "name": "Sturdy Shield (Minor)"
+   }
+  ]
+ },
+ {
+  "id": "c4ccacc63d874f1db04974ed",
+  "name": "Blessed Swiftness",
+  "why": "Its aura gave allies nothing; the mount's bonus had no button",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Blessed Swiftness"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Blessed Swiftness (Mount)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bd672c4e20f765e544c461af",
+  "name": "Chirurgeon",
+  "why": "The example elixirs were gone: \"(like , , or )\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "(like , , or )",
+    "to": "(like lesser antidote, lesser antiplague, or minor elixir of life)",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "button": "data.description",
+    "find": "lesser antidote",
+    "kind": "link",
+    "type": "items",
+    "name": "Antidote (Lesser)"
+   },
+   {
+    "button": "data.description",
+    "find": "lesser antiplague",
+    "kind": "link",
+    "type": "items",
+    "name": "Antiplague (Lesser)"
+   },
+   {
+    "button": "data.description",
+    "find": "minor elixir of life",
+    "kind": "link",
+    "type": "items",
+    "name": "Elixir of Life (Minor)"
+   }
+  ]
+ },
+ {
+  "id": "4dc2df55bdba2041b8ed5a1e",
+  "name": "Mystery",
+  "why": "Three mysteries in the list had lost their names",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p> You see all things in the world",
+    "to": "<p>Ashes You see all things in the world",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "mend": "data.description",
+    "find": "<p> A spring bud will wither",
+    "to": "<p>Blight A spring bud will wither",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "mend": "data.description",
+    "find": "<p> Whether by accident",
+    "to": "<p>Time Whether by accident",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "button": "data.description",
+    "find": "Time",
+    "kind": "link",
+    "type": "features",
+    "name": "Time"
+   }
+  ]
+ },
+ {
+  "id": "c4cc1870eff85aa481e72c8a",
+  "name": "Mystic Strikes",
+  "why": "The item it names was gone: \"you still need an item such as  to gain\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "an item such as  to gain",
+    "to": "an item such as handwraps of mighty blows to gain",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "button": "data.description",
+    "find": "handwraps of mighty blows",
+    "kind": "link",
+    "type": "items",
+    "name": "Handwraps of Mighty Blows"
+   }
+  ]
+ },
+ {
+  "id": "aefa7f2bfce81c039c7b3ecf",
+  "name": "Spirit Instinct",
+  "why": "The rune it names was gone: \"gains the effects of the  property rune\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "the effects of the  property rune",
+    "to": "the effects of the ghost touch property rune",
+    "reason": "the names were lost with their links"
+   },
+   {
+    "button": "data.description",
+    "find": "ghost touch",
+    "kind": "link",
+    "type": "items",
+    "name": "Ghost Touch"
+   }
+  ]
+ },
+ {
+  "id": "0d9df551832e94c2aab317e4",
+  "name": "Redemption",
+  "why": "\"it takes persistent spirit damage\": the button dealt it as normal damage; \"If you do, the resistance...\" has an effect that wasn't offered",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "it takes persistent <record-link",
+    "to": "it takes <record-link",
+    "reason": "\"persistent\" was doubled by the button's label"
+   },
+   {
+    "mend": "data.description",
+    "find": "api.promptRoll('persistent spirit damage', `${damage} spirit`, [], { rollName: 'persistent spirit damage', damageType: 'spirit', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage');",
+    "to": "executeDamageMacro(`${damage} spirit`, 'persistent', 'persistent spirit damage');",
+    "reason": "the converted button lost that the damage is persistent"
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Exalted Reaction (Redemption)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c4074ef4d6381af267cefb11",
+  "name": "Braggart",
+  "why": "\"You are trained in Intimidation\": it raised the rank once without its skill modifier; the other styles have a proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "intimidation",
+     "rank": 1,
+     "predicate": "[\"class:swashbuckler\"]"
+    }
+   },
+   {
+    "remove": "data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "b79743afcae00a8dd5fc1c26",
+  "name": "Fencer",
+  "why": "\"You are trained in Deception\": it raised the rank once without its skill modifier; the other styles have a proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "deception",
+     "rank": 1,
+     "predicate": "[\"class:swashbuckler\"]"
+    }
+   },
+   {
+    "remove": "data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "6a9430fc2da5d63ee64d56dc",
+  "name": "Gymnast",
+  "why": "\"You are trained in Athletics\": it raised the rank once without its skill modifier; the other styles have a proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "athletics",
+     "rank": 1,
+     "predicate": "[\"class:swashbuckler\"]"
+    }
+   },
+   {
+    "remove": "data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "f5de3bfe3f83f0f0e46a1236",
+  "name": "Battledancer",
+  "why": "Swashbuckler Dedication: \"trained in Acrobatics or the skill associated with your style\" (it asks); without a predicate the archetype got both, unlike the other styles",
+  "ops": [
+   {
+    "set": "data.proficiencies[0].data.predicate",
+    "to": [
+     "class:swashbuckler"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aa1f16aad87f27a296a3ed3b",
+  "name": "Rascal",
+  "why": "Swashbuckler Dedication: \"trained in Acrobatics or the skill associated with your style\" (it asks); without a predicate the archetype got both, unlike the other styles",
+  "ops": [
+   {
+    "set": "data.proficiencies[0].data.predicate",
+    "to": [
+     "class:swashbuckler"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "07d723db987284d1a817e570",
+  "name": "Bloodline: Aberrant",
+  "why": "The blood magic is the effect linked in the text; its Blood Magic toggle changed nothing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "6941685764d94c9d00d778de",
+  "name": "Bloodline: Angelic",
+  "why": "The blood magic is the effect linked in the text; its Blood Magic toggle changed nothing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "5c085fa63f136e846e27f77d",
+  "name": "Bloodline: Demonic",
+  "why": "The blood magic is the effect linked in the text; its Blood Magic toggle changed nothing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "02354044499e128e6f9a8eea",
+  "name": "Bloodline: Fey",
+  "why": "The blood magic is the effect linked in the text; its Blood Magic toggle changed nothing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "694d1ace7bb9e88c5fc0225e",
+  "name": "Bloodline: Imperial",
+  "why": "The blood magic is the effect linked in the text; its Blood Magic toggle changed nothing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "3e6ef11b8bef2707d14db87c",
+  "name": "Bloodline: Diabolic",
+  "why": "\"a target takes 1 fire damage per spell rank\": the Blood Magic toggle changed nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Tongue of Flame (blood magic)",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank fire",
+     "predicate": [
+      "blood-magic"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ee837b800ec2c5363f495179",
+  "name": "Bloodline: Undead",
+  "why": "\"Either you gain temporary Hit Points equal to the spell's rank ..., or a target takes 1 void damage per spell rank\": the effect wasn't offered and the toggle changed nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Stolen Life (blood magic)",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank void",
+     "predicate": [
+      "blood-magic"
+     ]
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Undead Blood Magic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f37839e6922b6d9debecc829",
+  "name": "Bloodline: Hag",
+  "why": "\"you consume that spite to gain temporary Hit Points\": the effect wasn't offered; its Blood Magic toggle changed nothing",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Hag Blood Magic"
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   },
+   {
+    "button": "data.description",
+    "find": "basic Will save",
+    "kind": "save",
+    "save": "will",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "e2f2a2602fce66e35e76de30",
+  "name": "Bloodline: Elemental",
+  "why": "\"a target takes 1 damage per spell rank; this damage type is listed under your elemental influence\": the toggle changed nothing, the self effect wasn't offered, and the element chosen reached nothing (Elemental Motion reads it)",
+  "ops": [
+   {
+    "set": "data.choices[0].data.rollOption",
+    "to": "feature:bloodline:elemental"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Elemental Fury (blood magic, air)",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank slashing",
+     "predicate": [
+      "blood-magic",
+      "feature:bloodline:elemental:air"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Elemental Fury (blood magic, earth)",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank bludgeoning",
+     "predicate": [
+      "blood-magic",
+      "feature:bloodline:elemental:earth"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Elemental Fury (blood magic, fire)",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank fire",
+     "predicate": [
+      "blood-magic",
+      "feature:bloodline:elemental:fire"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Elemental Fury (blood magic, metal)",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank piercing",
+     "predicate": [
+      "blood-magic",
+      "feature:bloodline:elemental:metal"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Elemental Fury (blood magic, water)",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank bludgeoning",
+     "predicate": [
+      "blood-magic",
+      "feature:bloodline:elemental:water"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Elemental Fury (blood magic, wood)",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank bludgeoning",
+     "predicate": [
+      "blood-magic",
+      "feature:bloodline:elemental:wood"
+     ]
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Elemental Blood Magic (Self)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a935d0d3b247b22716697ea5",
+  "name": "Bloodline: Draconic",
+  "why": "\"Bloodline Skills Intimidation and one other skill (see Draconic Exemplars below)\": the second skill was never trained; \"+1 status bonus to AC for 1 round\" had no effect to apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Draconic Blood Magic"
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.choices[0].data.options[Arcane Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Divine Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "religion",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Occult Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "occultism",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Primal Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "nature",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Adamantine Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "nature",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Adamantine Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:adamantine"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Conspirator Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "occultism",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Conspirator Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:conspirator"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Diabolic Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "religion",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Diabolic Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:diabolic"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Empyreal Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "religion",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Empyreal Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:empyreal"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Fortune Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Fortune Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:fortune"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Horned Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "nature",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Horned Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:horned"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Mirage Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Mirage Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:mirage"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Omen Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "occultism",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Omen Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:omen"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Black Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Black Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:black"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Brine Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "nature",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Brine Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:brine"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Copper Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Copper Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:copper"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Blue Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Blue Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:blue"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Bronze Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Bronze Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:bronze"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Cloud Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "nature",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Cloud Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:cloud"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sky Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "religion",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sky Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:sky"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Brass Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Brass Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:brass"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Underworld Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Underworld Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:underworld"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Crystal Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "nature",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Crystal Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:crystal"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Forest Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "nature",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Forest Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:forest"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Green Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Green Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:green"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sea Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sea Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:sea"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Silver Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Silver Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:silver"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[White Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[White Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:white"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sovereign Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "occultism",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Sovereign Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:sovereign"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Umbral Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "occultism",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Umbral Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:umbral"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Red Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Red Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:red"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Gold Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Gold Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:gold"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Magma Dragon].data.value[0].data.proficiencies",
+    "row": {
+     "name": "nature",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.choices[0].data.options[Magma Dragon].data.value[0].data.modifiers",
+    "row": {
+     "type": "rollOption",
+     "option": "feature:bloodline:draconic:magma"
+    }
+   }
+  ]
+ }
+]

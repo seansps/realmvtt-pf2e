@@ -1,0 +1,33 @@
+[
+ {
+  "id": "bf28baa56df9ed1eaf584592",
+  "name": "Dwarf",
+  "why": "'You get one clan dagger of your clan for free': the choice made no roll option, so its dagger and pistol were never given",
+  "ops": [
+   {
+    "set": "data.features[0].data.choices[0].data.rollOption",
+    "to": "clan-weapon"
+   },
+   {
+    "set": "data.features[0].data.providesItems[0].data.predicate",
+    "to": [
+     "clan-weapon:clan-dagger"
+    ]
+   },
+   {
+    "set": "data.features[0].data.providesItems[1].data.predicate",
+    "to": [
+     "clan-weapon:clan-pistol"
+    ]
+   },
+   {
+    "set": "data.features[0].data.choices[0].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.features[0].data.choices[0].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   }
+  ]
+ }
+]

@@ -1,0 +1,66 @@
+[
+ {
+  "id": "fa5075603f760efd4f9aef21",
+  "name": "Toxicologist",
+  "why": "\"Advanced Vials (11th)\": the copy it grants was level 1",
+  "ops": [
+   {
+    "set": "data.flags[0].data.value[0].data.level",
+    "to": 11
+   },
+   {
+    "set": "data.flags[0].data.value[0].data.levelLabel",
+    "to": "Level 11"
+   }
+  ]
+ },
+ {
+  "id": "1873f4a90cf98decc776981f",
+  "name": "Superstition Instinct",
+  "why": "\"Choose two associated magical traditions\": the choice was asked and did nothing, and the same pick had to be made again with a toggle",
+  "ops": [
+   {
+    "set": "data.choices[0].data.rollOption",
+    "to": "superstition"
+   },
+   {
+    "set": "data.choices[0].data.options[Arcane and Occult].data.slug",
+    "to": "arcane-occult"
+   },
+   {
+    "set": "data.choices[0].data.options[Arcane and Primal].data.slug",
+    "to": "arcane-primal"
+   },
+   {
+    "set": "data.choices[0].data.options[Divine and Occult].data.slug",
+    "to": "divine-occult"
+   },
+   {
+    "set": "data.choices[0].data.options[Divine and Primal].data.slug",
+    "to": "divine-primal"
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "be2cd479ac02d8af0f935c6e",
+  "name": "Wit",
+  "why": "\"You are trained in Diplomacy\": it raised the rank once without its skill modifier; the other styles have a proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "diplomacy",
+     "rank": 1,
+     "predicate": "[\"class:swashbuckler\"]"
+    }
+   },
+   {
+    "remove": "data.modifiers[0]"
+   }
+  ]
+ }
+]
