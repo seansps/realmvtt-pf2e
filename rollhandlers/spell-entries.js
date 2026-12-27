@@ -394,6 +394,9 @@ const CLASS_SPELLCASTING = {
     attribute: "int",
     cantrips: 5,
     table: "TWO",
+    // The dirge: 8 cantrips, harm and four other 1st-rank spells, two more
+    // each level (Impossible Magic)
+    spellbook: { book: "your dirge", cantrips: 8, spells: 5, perLevel: 2 },
   },
 };
 
@@ -665,6 +668,10 @@ function getSubclassTradition(record, flag, nestedFlag, edition = "remaster") {
       tradition = tradition[edition] || null;
     }
   }
+  // A dragon eidolon asks for its tradition (Impossible Magic)
+  if ((!tradition || tradition === "Variable") && flag === "eidolon" && flags.eidolonTradition) {
+    tradition = getTraditionOfChoice(flags.eidolonTradition);
+  }
   if ((!tradition || tradition === "Variable") && nestedFlag && flags[nestedFlag]) {
     tradition = lookUp(DRAGON_TRADITIONS, flags[nestedFlag]) || "Arcane";
   }
@@ -904,7 +911,12 @@ const ARCHETYPE_SPELLCASTING = {
   sorcerer: { breadth: "Bloodline Breadth" },
   summoner: {
     startsWith: "Basic Summoner Spellcasting",
-    master: "Master Summoning Spellcasting",
+    master: ["Master Summoner Spellcasting", "Master Summoning Spellcasting"],
+  },
+  // Impossible Magic: the skill picked names the tradition
+  "hedge-mage": {
+    name: "Hedge Mage",
+    casting: { type: "prepared", traditionFlag: "hedgeMageSkill", attributeFlag: "hedgeMageAttribute", attribute: "int" },
   },
   witch: { cantrips: 1, breadth: "Patron's Breadth" },
   wizard: { breadth: "Arcane Breadth", also: "Spellshot Dedication" },
@@ -923,6 +935,14 @@ const ARCHETYPE_SPELLCASTING = {
     casting: { type: "spontaneous", traditionFlag: "skill", attribute: "cha" },
   },
 };
+
+// The tradition a choice names, itself or by its skill ("Nature (become
+// trained)" is primal); null without one
+function getTraditionOfChoice(choice) {
+  const skills = { arcana: "Arcane", nature: "Primal", occultism: "Occult", religion: "Divine" };
+  const word = `${choice || ""}`.trim().toLowerCase().split(/[^a-z]/)[0];
+  return skills[word] || SPELL_TRADITIONS.find((entry) => entry.toLowerCase() === word) || null;
+}
 
 // What the player picked for a choice of a feat (its flag), as text
 function getFeatChoice(feat, flag) {
@@ -985,8 +1005,8 @@ function getArchetypeSpellcastingSpecs(record, level, valuesToSet = {}, classSlu
     const casting = archetype.casting || CLASS_SPELLCASTING[slug];
     const basicFeat = archetype.basic || `Basic ${name} Spellcasting`;
     const expertFeat = archetype.expert || `Expert ${name} Spellcasting`;
-    const has = (feat) => hasFeatNamed(record, feat);
-    const masterFeat = archetype.master || `Master ${name} Spellcasting`;
+    const has = (feat) => !!feat && hasFeatNamed(record, feat);
+    const masterFeat = [archetype.master || `Master ${name} Spellcasting`].flat().find(has) || "";
     const ranks = getArchetypeSlotRanks(level, {
       basic: has(basicFeat),
       expert: has(expertFeat),
@@ -1014,7 +1034,7 @@ function getArchetypeSpellcastingSpecs(record, level, valuesToSet = {}, classSlu
       }
     }
     const chosenTradition = casting.traditionFlag
-      ? SPELL_TRADITIONS.find((entry) => entry.toLowerCase() === getFeatChoice(start, casting.traditionFlag).toLowerCase()) || null
+      ? getTraditionOfChoice(getFeatChoice(start, casting.traditionFlag))
       : null;
     const tradition = casting.traditionFlag
       ? chosenTradition
@@ -1033,9 +1053,8 @@ function getArchetypeSpellcastingSpecs(record, level, valuesToSet = {}, classSlu
         ? score("cha") > score("int")
           ? "cha"
           : "int"
-        : casting.attributeFlag && /^int/i.test(getFeatChoice(start, casting.attributeFlag))
-          ? "int"
-          : casting.attribute;
+        : (casting.attributeFlag && (getFeatChoice(start, casting.attributeFlag).match(/^(?:int|wis|cha)/i) || [""])[0].toLowerCase()) ||
+          casting.attribute;
     specs.push({
       source: `archetype:${slug}`,
       name: `${name} Archetype Spells`,

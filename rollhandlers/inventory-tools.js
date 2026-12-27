@@ -211,7 +211,9 @@ function getInvestedCount(record, overrides = {}) {
 // How many items a character can invest: 10, or 12 with Incredible Investiture
 function getInvestmentLimit(record) {
   const feats = [...(record?.data?.feats || []), ...(record?.data?.bonusFeats || [])];
-  return feats.some((feat) => feat?.name === "Incredible Investiture") ? 12 : INVESTMENT_LIMIT;
+  const has = (name) => feats.some((feat) => feat?.name === name);
+  // Keepsake of Power (hedge mage, Impossible Magic): 12, or 14 with both
+  return INVESTMENT_LIMIT + (has("Incredible Investiture") ? 2 : 0) + (has("Keepsake of Power") ? 2 : 0);
 }
 
 // A warning when investing an item goes over the limit, or ""

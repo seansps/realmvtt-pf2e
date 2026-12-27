@@ -217,4 +217,20 @@ section("Beast gunner, bloodrager and spellshot");
   assert("an animist's apparitions add Focus Points", [ctx.getFocusPoolMax(character("Animist", 7, ["Third Apparition"])), ctx.getFocusPoolMax(character("Animist", 15, ["Third Apparition", "Fourth Apparition"]))], [1, 2]);
 }
 
+section("Hedge mage, remastered summoner archetype, dragon eidolon, dirge");
+{
+  const hedge = feat("Hedge Mage Dedication");
+  hedge.data.choices = [
+    { _id: "a", data: { flag: "hedgeMageSkill", choices: [JSON.stringify({ name: "Nature (become trained)" })] } },
+    { _id: "b", data: { flag: "hedgeMageAttribute", choices: [JSON.stringify({ name: "Wisdom" })] } },
+  ];
+  const mage = archetype(character("Fighter", 4, [hedge, "Basic Hedge Mage Spellcasting"]), "hedge-mage");
+  assert("the skill names the tradition", [mage.name, mage.type, mage.tradition, mage.attribute, slots(mage)], ["Hedge Mage Archetype Spells", "prepared", "Primal", "wis", { 1: 1 }]);
+  const summoner = archetype(character("Fighter", 18, ["Basic Summoner Spellcasting", "Expert Summoner Spellcasting", "Master Summoner Spellcasting"]), "summoner");
+  assert("Master Summoner Spellcasting", [summoner.training, summoner.counts.numSpells7], [3, 1]);
+  assert("the older name still works", archetype(character("Fighter", 18, ["Basic Summoner Spellcasting", "Master Summoning Spellcasting"]), "summoner").training, 3);
+  const dragon = character("Summoner", 1, [], { flags: { eidolon: "dragon-eidolon", eidolonTradition: "divine" } });
+  assert("a dragon eidolon's tradition is the one chosen", ctx.getSubclassTradition(dragon, "eidolon"), "Divine");
+}
+
 process.exitCode = summary();

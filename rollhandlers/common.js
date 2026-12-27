@@ -557,7 +557,9 @@ function checkForReplacements(
   // Replace all @record.data.... with the value of the field
   value = value.replaceAll(/@record\.data\.([\w.]+)/g, (_match, field) => {
     const fullPath = `data.${field}`;
-    return api.getValueOnRecord(thisRecord, fullPath) || "";
+    const found = api.getValueOnRecord(thisRecord, fullPath);
+    // A 0 is a 0: "{max(@record.data.x, 1)}" is 1
+    return found === 0 ? "0" : found || "";
   });
 
   // Replace @dieSize with the spell's or weapon's main damage die size
