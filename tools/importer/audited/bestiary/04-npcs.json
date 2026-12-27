@@ -1,0 +1,224 @@
+[
+ {
+  "new": "effects",
+  "name": "Cursed Wound",
+  "from": "178a977bf25a742b8369dabc",
+  "why": "\"be cursed until healed to its maximum HP\"",
+  "record": {
+   "description": "<p>You're cursed until healed to your maximum HP. You can't regain HP except via magic, and anyone casting a spell to heal you must succeed at a DC 29 counteract check or the healing has no effect.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "id": "782669a37aa06b27d2ffd20d",
+  "name": "Clay Golem",
+  "why": "\"Strikes with its fist at a -1 circumstance penalty\"; Cursed Wound: \"cursed until healed to its maximum HP\"",
+  "ops": [
+   {
+    "push": "data.actions[Berserk Slam].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "berserk-slam",
+      "item:slug:fist"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Cursed Wound].data.effects",
+    "row": {
+     "name": "Cursed Wound"
+    }
+   }
+  ]
+ },
+ {
+  "id": "efeb3301e7b90ad05beea73a",
+  "name": "Flesh Golem",
+  "why": "\"Strikes with its fist at a -1 circumstance penalty\"",
+  "ops": [
+   {
+    "push": "data.actions[Berserk Slam].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "berserk-slam",
+      "item:slug:fist"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8605df924588f2c637360d4c",
+  "name": "Cloaker",
+  "why": "\"makes an attack roll with a +14 bonus\": the button rolled an \"Envelop Lore\" the cloaker doesn't have",
+  "ops": [
+   {
+    "mend": "data.actions[Envelop].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const loreName = 'Envelop Lore'; const tokens = api.getSelectedOrDroppedToken() || []; tokens.forEach((token) =&gt; { if (typeof rollNamedSkill === 'function') { rollNamedSkill(token, loreName, null, {}); } else { const lore = typeof findLoreSkill === 'function' ? findLoreSkill(token, loreName) : null; const mod = lore ? parseInt(lore.data?.mod, 10) || 0 : parseInt(token?.data?.intMod ?? token?.data?.int ?? 0, 10) || 0; const rank = lore ? parseInt(lore.data?.rank, 10) || 0 : 0; rollSkill(token, lore?.name || loreName, null, true, mod, rank, lore?.data?.ability || 'int', true, false, undefined, {}); } });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+14&quot;},&quot;tooltip&quot;:&quot;+14&quot;,&quot;type&quot;:&quot;macro&quot;}\">+14</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('Envelop', '1d20+14', [], {}, '');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+14&quot;},&quot;tooltip&quot;:&quot;+14&quot;,&quot;type&quot;:&quot;macro&quot;}\">+14</record-link>",
+    "reason": "The button rolled a Lore skill that doesn't exist"
+   }
+  ]
+ },
+ {
+  "id": "ef155cb7e28d1c1251cdd175",
+  "name": "Drider",
+  "why": "Drider Venom: \"Maximum Duration 6 rounds\", so its one stage lasts a round; with no interval its save never came up",
+  "ops": [
+   {
+    "set": "data.actions[Drider Venom].data.affliction.stages[0].interval",
+    "to": {
+     "value": 1,
+     "unit": "round"
+    }
+   }
+  ]
+ },
+ {
+  "id": "76d3029a0350b87e70c8782d",
+  "name": "Drow Fighter",
+  "why": "Skewer: \"gains a +1 circumstance bonus to the attack roll\"",
+  "ops": [
+   {
+    "push": "data.actions[Skewer].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "skewer",
+      "item:slug:rapier"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f3fdfd91295d36c5d816fe43",
+  "name": "Ghaele",
+  "why": "\"it can change the elemental damage ... It can also change its energy resistance\": nothing set the choices its modifiers read, and the effect that asks wasn't on the action",
+  "ops": [
+   {
+    "remove": "data.actions[Choose Weakness].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Choose Weakness].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Choose Weakness].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Choose Weakness].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Choose Weakness].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Choose Weakness].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Choose Weakness].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Choose Weakness].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Choose Weakness].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "self:effect:choose-weakness"
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Choose Weakness].data.effects",
+    "row": {
+     "name": "Choose Weakness"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Goblinoid Shape",
+  "from": "421fa9139383b22ab8e215c6",
+  "why": "\"When the barghest is a goblinoid ... its Speed changes to 20 feet\"",
+  "record": {
+   "description": "<p>Your Speed changes to 20 feet, and you lose your jaws and claw Strikes.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "value": 15
+    }
+   ]
+  }
+ },
+ {
+  "id": "a7e2a83f11f2e0fa048eb014",
+  "name": "Greater Barghest",
+  "why": "\"When the barghest is a goblinoid ... its Speed changes to 20 feet\": only the wolf had an effect",
+  "ops": [
+   {
+    "push": "data.actions[Change Shape].data.effects",
+    "row": {
+     "name": "Goblinoid Shape"
+    }
+   }
+  ]
+ },
+ {
+  "id": "730a327c44e02c56d0509a79",
+  "name": "Green Dragon (Ancient, Spellcaster)",
+  "why": "Two 20-foot miasma auras, one of them another book's with nothing for the creatures inside: one is enough",
+  "ops": [
+   {
+    "set": "data.actions[Miasma].data.effects",
+    "to": [
+     {
+      "name": "Aura: Miasma (Green Dragon (Ancient, Spellcaster))"
+     }
+    ]
+   },
+   {
+    "mend": "data.actions[Miasma].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d10bd4d822d69d52aed5b4ef&quot;,&quot;name&quot;:&quot;Miasma&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Miasma&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/air/fog-gas-smoke-green.webp&quot;},&quot;tooltip&quot;:&quot;Miasma&quot;,&quot;type&quot;:&quot;effects&quot;}\">Miasma</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;973c89a5eecae2c71750b232&quot;,&quot;name&quot;:&quot;Aura: Miasma (Green Dragon (Ancient, Spellcaster))&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Miasma (Green Dragon (Ancient, Spellcaster))&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/air/fog-gas-smoke-green.webp&quot;},&quot;tooltip&quot;:&quot;Aura: Miasma (Green Dragon (Ancient, Spellcaster))&quot;,&quot;type&quot;:&quot;effects&quot;}\">Miasma</record-link>",
+    "reason": "The link named another book's aura"
+   }
+  ]
+ },
+ {
+  "id": "48b72261c7fc91a7c944ccfa",
+  "name": "Green Dragon (Ancient)",
+  "why": "Two 20-foot miasma auras, one of them another book's with nothing for the creatures inside: one is enough",
+  "ops": [
+   {
+    "set": "data.actions[Miasma].data.effects",
+    "to": [
+     {
+      "name": "Aura: Miasma (Green Dragon (Ancient, Spellcaster))"
+     }
+    ]
+   },
+   {
+    "mend": "data.actions[Miasma].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d10bd4d822d69d52aed5b4ef&quot;,&quot;name&quot;:&quot;Miasma&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Miasma&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/air/fog-gas-smoke-green.webp&quot;},&quot;tooltip&quot;:&quot;Miasma&quot;,&quot;type&quot;:&quot;effects&quot;}\">Miasma</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;973c89a5eecae2c71750b232&quot;,&quot;name&quot;:&quot;Aura: Miasma (Green Dragon (Ancient, Spellcaster))&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Miasma (Green Dragon (Ancient, Spellcaster))&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/air/fog-gas-smoke-green.webp&quot;},&quot;tooltip&quot;:&quot;Aura: Miasma (Green Dragon (Ancient, Spellcaster))&quot;,&quot;type&quot;:&quot;effects&quot;}\">Miasma</record-link>",
+    "reason": "The link named another book's aura"
+   }
+  ]
+ }
+]

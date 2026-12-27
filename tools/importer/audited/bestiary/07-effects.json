@@ -1,0 +1,207 @@
+[
+ {
+  "id": "4565bde2106911c7c8c5448d",
+  "name": "Blood Frenzy",
+  "why": "Sea devils gain 7, 11 and 15 temporary HP at levels 2, 4 and 6; it gave 3, 7 and 10",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": {
+     "tempHp": "{@record.data.level * 2 + 3}"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ae4a868b7a39b72f4d302f0a",
+  "name": "Choose Weakness",
+  "why": "The light ray's energy damage is 2d6+6: the +6 was dropped",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "6 @record.data.effects.chooseWeakness",
+     "data": {
+      "predicate": [
+       "item:slug:light-ray"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "89f665d101aca074a004b4f0",
+  "name": "Focused Assault",
+  "why": "\"an additional 1d8 slashing damage for every longsword they wield beyond the first\": the choice and the \"d8\" ran together into a field that doesn't exist",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": {
+     "prompt": "How many longswords is the Marilith wielding?",
+     "choices": [
+      {
+       "label": "2 Longswords",
+       "value": "1d8 slashing"
+      },
+      {
+       "label": "3 Longswords",
+       "value": "2d8 slashing"
+      },
+      {
+       "label": "4 Longswords",
+       "value": "3d8 slashing"
+      },
+      {
+       "label": "5 Longswords",
+       "value": "4d8 slashing"
+      },
+      {
+       "label": "6 Longswords",
+       "value": "5d8 slashing"
+      }
+     ],
+     "valueType": "string"
+    }
+   },
+   {
+    "set": "rules[1].value",
+    "to": "@record.data.effects.focusedAssault"
+   }
+  ]
+ },
+ {
+  "id": "f76248409973e33f9a4c5bdb",
+  "name": "Disturbing Vision",
+  "why": "\"a +1 status bonus to all checks\": Perception and spell attacks were left out",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "perceptionBonus-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:trait:evil"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "spellAttackBonus-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:trait:evil"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "dda83e3b66f81945253e2160",
+  "name": "Blizzard (In the Aura)",
+  "why": "\"The blowing snow also makes all creatures in the area Concealed\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d1aac3c65b944c64b24f1e18",
+  "name": "Aura: Blizzard",
+  "why": "\"surrounds its body for 1 round\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "3d9c7969949ae4763b1f07ce",
+  "name": "Miasma (Green Dragon (Ancient, Spellcaster)) (In the Aura)",
+  "why": "\"Any creature in the miasma is Concealed\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "973c89a5eecae2c71750b232",
+  "name": "Aura: Miasma (Green Dragon (Ancient, Spellcaster))",
+  "why": "\"continues to emanate from its body for 1 round\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "6cab6f425423d4931e353076",
+  "name": "Telekinetic Whirlwind (In the Aura)",
+  "why": "\"making any creature in the area concealed\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "baa0a34b6ebb52277d9e1297",
+  "name": "Stench (40 ft) (In the Aura)",
+  "why": "\"while within the aura, creatures take a -2 circumstance penalty to saves against diseases\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:disease"
+      ]
+     }
+    }
+   }
+  ]
+ }
+]

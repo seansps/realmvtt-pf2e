@@ -1,0 +1,102 @@
+[
+ {
+  "id": "e23ea3951a6ebe3bbbf5e6e5",
+  "name": "Storm Giant",
+  "why": "\"makes a greatsword Strike with a -2 circumstance penalty\"; the rock Strike listed \"plus Rock\", an effect it doesn't have",
+  "ops": [
+   {
+    "push": "data.actions[Lightning Blade].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "lightning-blade",
+      "item:slug:greatsword"
+     ]
+    }
+   },
+   {
+    "set": "data.attacks[Rock].data.attackEffects",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Rock].data.attackEffectsLabel",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "43f0188e2fd7b9f7571730b3",
+  "name": "Uthul",
+  "why": "\"a DC 32 Acrobatics check to maneuver in flight\": it was a link to the action with no roll",
+  "ops": [
+   {
+    "unlink": "data.actions[Whirlwind Form].data.description",
+    "find": "Acrobatics (DC 32)"
+   },
+   {
+    "button": "data.actions[Whirlwind Form].data.description",
+    "find": "Acrobatics (DC 32)",
+    "kind": "skill",
+    "skill": "acrobatics",
+    "dc": 32
+   }
+  ]
+ },
+ {
+  "id": "21cb99da58523459f4cd2fd8",
+  "name": "Vrock",
+  "why": "\"For each additional vrock that joins the dance, the damage increases by 1d12\": it added a die to all of the vrock's damage; \"5d12 electricity damage with a DC 31 save\" had no buttons",
+  "ops": [
+   {
+    "remove": "data.actions[Dance of Ruin].data.modifiers[0]"
+   },
+   {
+    "button": "data.actions[Dance of Ruin].data.description",
+    "find": "5d12 electricity",
+    "kind": "damage",
+    "formula": "5d12 electricity"
+   },
+   {
+    "button": "data.actions[Dance of Ruin].data.description",
+    "find": "DC 31 save",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 31,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "c7b36b3b4a27e8d2251296f3",
+  "name": "Web Lurker Deadfall",
+  "why": "\"Survival (trained) or Thievery (expert) DC 20\"; \"the trap's 10-foot square\": it lacked the trap trait its sister, the Web Lurker Noose, has",
+  "ops": [
+   {
+    "button": "data.disable",
+    "find": "Survival",
+    "kind": "skill",
+    "skill": "survival",
+    "dc": 20
+   },
+   {
+    "button": "data.disable",
+    "find": "Thievery",
+    "kind": "skill",
+    "skill": "thievery",
+    "dc": 20
+   },
+   {
+    "set": "data.traits",
+    "to": [
+     "Medium",
+     "Common",
+     "Mechanical",
+     "Trap"
+    ]
+   }
+  ]
+ }
+]

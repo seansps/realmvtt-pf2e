@@ -1,0 +1,246 @@
+[
+ {
+  "id": "f5d94310f3181298ea4b3ac0",
+  "name": "Alchemical Golem",
+  "why": "\"roll 1d6 ... to determine the additional effect ... an additional 2d6 damage of the appropriate type\": nothing sets the type, so every syringe Strike added a broken \"2d6\"; the bombs' buttons held raw \"[splash]\" code",
+  "ops": [
+   {
+    "remove": "data.actions[Alchemical Injection].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Alchemical Injection].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 acid",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Alchemical Injection].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 cold",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Alchemical Injection].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 electricity",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Alchemical Injection].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 fire",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Alchemical Injection].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 poison",
+     "active": false
+    }
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1 acid + 3d6 persistent acid + 3[splash] acid', 'standard', '1 acid + 3d6 persistent acid + 3[splash] acid Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1 acid + 3d6 persistent acid + 3[splash] acid&quot;},&quot;tooltip&quot;:&quot;1 acid + 3d6 persistent acid + 3[splash] acid&quot;,&quot;type&quot;:&quot;macro&quot;}\">1 acid + 3d6 persistent acid + 3[splash] acid</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1 acid + 3 acid and 3d6 persistent acid', 'standard', '1 acid + 3d6 persistent acid + 3 acid splash')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1 acid + 3d6 persistent acid + 3 acid splash&quot;},&quot;tooltip&quot;:&quot;1 acid + 3d6 persistent acid + 3 acid splash&quot;,&quot;type&quot;:&quot;macro&quot;}\">1 acid + 3d6 persistent acid + 3 acid splash</record-link>",
+    "reason": "Raw \"[splash]\" code in the label and in the formula"
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6 cold + 3[splash] cold', 'standard', '3d6 cold + 3[splash] cold Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 cold + 3[splash] cold&quot;},&quot;tooltip&quot;:&quot;3d6 cold + 3[splash] cold&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 cold + 3[splash] cold</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6 cold + 3 cold', 'standard', '3d6 cold + 3 cold splash')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 cold + 3 cold splash&quot;},&quot;tooltip&quot;:&quot;3d6 cold + 3 cold splash&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 cold + 3 cold splash</record-link>",
+    "reason": "Raw \"[splash]\" code in the label and in the formula"
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6 electricity + 3[splash] electricity', 'standard', '3d6 electricity + 3[splash] electricity Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 electricity + 3[splash] electricity&quot;},&quot;tooltip&quot;:&quot;3d6 electricity + 3[splash] electricity&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 electricity + 3[splash] electricity</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6 electricity + 3 electricity', 'standard', '3d6 electricity + 3 electricity splash')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 electricity + 3 electricity splash&quot;},&quot;tooltip&quot;:&quot;3d6 electricity + 3 electricity splash&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 electricity + 3 electricity splash</record-link>",
+    "reason": "Raw \"[splash]\" code in the label and in the formula"
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d8 fire + 3 persistent fire + 3[splash] fire', 'standard', '3d8 fire + 3 persistent fire + 3[splash] fire Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d8 fire + 3 persistent fire + 3[splash] fire&quot;},&quot;tooltip&quot;:&quot;3d8 fire + 3 persistent fire + 3[splash] fire&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d8 fire + 3 persistent fire + 3[splash] fire</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d8 fire + 3 fire and 3 persistent fire', 'standard', '3d8 fire + 3 persistent fire + 3 fire splash')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d8 fire + 3 persistent fire + 3 fire splash&quot;},&quot;tooltip&quot;:&quot;3d8 fire + 3 persistent fire + 3 fire splash&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d8 fire + 3 persistent fire + 3 fire splash</record-link>",
+    "reason": "Raw \"[splash]\" code in the label and in the formula"
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d10 poison + 3[splash] poison', 'standard', '3d10 poison + 3[splash] poison Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d10 poison + 3[splash] poison&quot;},&quot;tooltip&quot;:&quot;3d10 poison + 3[splash] poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d10 poison + 3[splash] poison</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d10 poison + 3 poison', 'standard', '3d10 poison + 3 poison splash')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d10 poison + 3 poison splash&quot;},&quot;tooltip&quot;:&quot;3d10 poison + 3 poison splash&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d10 poison + 3 poison splash</record-link>",
+    "reason": "Raw \"[splash]\" code in the label and in the formula"
+   }
+  ]
+ },
+ {
+  "id": "0df312a5d005532c3e4c02a4",
+  "name": "Annis Hag",
+  "why": "Bonds of Iron: \"Once per day\"",
+  "ops": [
+   {
+    "set": "data.actions[Bonds of Iron].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "19546c73c249332e577e2d63",
+  "name": "Bronze Dragon (Ancient)",
+  "why": "\"attempt a DC 40 Athletics check to Swim\": it was a link to Swim with no roll",
+  "ops": [
+   {
+    "unlink": "data.actions[Vortex Pull].data.description",
+    "find": "Athletics (DC 40)"
+   },
+   {
+    "button": "data.actions[Vortex Pull].data.description",
+    "find": "Athletics (DC 40)",
+    "kind": "skill",
+    "skill": "athletics",
+    "dc": 40
+   }
+  ]
+ },
+ {
+  "id": "3afb6f7b3f7a18a02a3c4987",
+  "name": "Bulette",
+  "why": "\"a +1 circumstance bonus to attack and damage rolls with its jaws\": only damage had it",
+  "ops": [
+   {
+    "push": "data.actions[Favored Prey].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "favored-prey",
+      "item:slug:jaws"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Blood Frenzy (Bunyip)",
+  "from": "4565bde2106911c7c8c5448d",
+  "why": "\"gains 8 temporary HP\": the shared effect gave 7",
+  "record": {
+   "description": "<p>For 1 minute, you gain a +4 status bonus to damage rolls with your jaws and 8 temporary HP that go away at the end of the frenzy, and you take a –2 penalty to AC.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": "8"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "56144ed8013218238e4f2a54",
+  "name": "Bunyip",
+  "why": "\"gains 8 temporary HP\" (the shared effect gave 7); Shift Form: \"either a long snake tail ... or squat crocodile legs\": the switch named neither, and the two effects made for it weren't on it",
+  "ops": [
+   {
+    "set": "data.actions[Blood Frenzy].data.effects",
+    "to": [
+     {
+      "name": "Blood Frenzy (Bunyip)"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Blood Frenzy].data.modifiers[0].data.predicate",
+    "to": [
+     "self:effect:blood-frenzy-bunyip",
+     "item:slug:jaws"
+    ]
+   },
+   {
+    "set": "data.actions[Blood Frenzy].data.modifiers[1].data.predicate",
+    "to": [
+     "self:effect:blood-frenzy-bunyip"
+    ]
+   },
+   {
+    "set": "data.actions[Shift Form].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "nor": [
+       "self:effect:snake-form",
+       "self:effect:crocodile-form"
+      ]
+     },
+     "item:slug:jaws"
+    ]
+   },
+   {
+    "set": "data.actions[Shift Form].data.modifiers[1].data.predicate",
+    "to": [
+     "self:effect:snake-form",
+     "item:slug:tail"
+    ]
+   },
+   {
+    "set": "data.actions[Shift Form].data.modifiers[1].data.value",
+    "to": "Reach 10"
+   },
+   {
+    "set": "data.actions[Shift Form].data.modifiers[2].data.predicate",
+    "to": [
+     "self:effect:snake-form",
+     "item:slug:tail"
+    ]
+   },
+   {
+    "set": "data.actions[Shift Form].data.modifiers[2].data.value",
+    "to": "The snake tail has reach 10 feet and Grab."
+   },
+   {
+    "set": "data.actions[Shift Form].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Shift Form].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Shift Form].data.effects",
+    "row": {
+     "name": "Snake Form"
+    }
+   },
+   {
+    "push": "data.actions[Shift Form].data.effects",
+    "row": {
+     "name": "Crocodile Form"
+    }
+   }
+  ]
+ }
+]

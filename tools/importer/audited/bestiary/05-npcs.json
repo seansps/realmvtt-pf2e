@@ -1,0 +1,378 @@
+[
+ {
+  "id": "97254b46f7cfd9a274b4af6e",
+  "name": "Hill Giant",
+  "why": "The rock Strike listed \"plus Rock\", an effect it doesn't have",
+  "ops": [
+   {
+    "set": "data.attacks[Rock].data.attackEffects",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Rock].data.attackEffectsLabel",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Menacing Guardian",
+  "from": "bd5c695da07249d451775229",
+  "why": "\"a -1 status penalty to attack rolls, spell rolls, and damage rolls against any other target ... for 24 hours or until they damage the archon\"",
+  "record": {
+   "description": "<p>While in the aura, you take a –1 status penalty to attack rolls, spell rolls, and damage rolls against any target other than the archon. This ends early if you damage the archon.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "not": "target:trait:archon"
+       }
+      ]
+     }
+    },
+    {
+     "type": "spellAttackPenalty-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "not": "target:trait:archon"
+       }
+      ]
+     }
+    },
+    {
+     "type": "damagePenalty-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "not": "target:trait:archon"
+       }
+      ]
+     }
+    },
+    {
+     "type": "spellDamagePenalty-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "not": "target:trait:archon"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "e0092e01e66e79845424b135",
+  "name": "Horned Archon",
+  "why": "Menacing Guardian: \"On a failure, they take a -1 status penalty to attack rolls, spell rolls, and damage rolls against any other target\"; Archon's Door: \"Once per day\"",
+  "ops": [
+   {
+    "push": "data.actions[Menacing Guardian].data.effects",
+    "row": {
+     "name": "Menacing Guardian"
+    }
+   },
+   {
+    "set": "data.actions[Archon's Door].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6d81ac30feb128e8da8c62c",
+  "name": "Legion Archon",
+  "why": "Menacing Guardian: \"On a failure, they take a -1 status penalty to attack rolls, spell rolls, and damage rolls against any other target\"; Archon's Door: \"Once per day\"; Flame of Justice: \"On a critical hit, the fire damage ... deals maximum damage (6 on the d6) before being doubled\" waited for a switch",
+  "ops": [
+   {
+    "push": "data.actions[Menacing Guardian].data.effects",
+    "row": {
+     "name": "Menacing Guardian"
+    }
+   },
+   {
+    "set": "data.actions[Archon's Door].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   },
+   {
+    "set": "data.actions[Flame of Justice].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "check:outcome:critical-success"
+     },
+     "item:slug:flame-of-justice"
+    ]
+   },
+   {
+    "set": "data.actions[Flame of Justice].data.modifiers[1].data.predicate",
+    "to": [
+     "check:outcome:critical-success",
+     "item:slug:flame-of-justice"
+    ]
+   },
+   {
+    "set": "data.actions[Flame of Justice].data.modifiers[1].data.value",
+    "to": "12 fire"
+   },
+   {
+    "set": "data.actions[Flame of Justice].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Flame of Justice].data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "8664e9486e5a83c4230a9691",
+  "name": "Shield Archon",
+  "why": "Menacing Guardian: \"On a failure, they take a -1 status penalty to attack rolls, spell rolls, and damage rolls against any other target\"; Archon's Door: \"Once per day\"; \"without needing to Raise a Shield\" had lost its link",
+  "ops": [
+   {
+    "push": "data.actions[Menacing Guardian].data.effects",
+    "row": {
+     "name": "Menacing Guardian"
+    }
+   },
+   {
+    "set": "data.actions[Archon's Door].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   },
+   {
+    "mend": "data.actions[Living Shield].data.description",
+    "find": "without needing to , and",
+    "to": "without needing to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7856afdff71df25e5147fc4e&quot;,&quot;name&quot;:&quot;Raise a Shield&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Raise a Shield&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Raise a Shield&quot;,&quot;type&quot;:&quot;actions&quot;}\">Raise a Shield</record-link>, and",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "ef1b541517a27631f958a0bb",
+  "name": "Lantern Archon (Gestalt)",
+  "why": "Flame of Justice: \"On a critical hit, the fire damage ... deals maximum damage (6 on the d6) before being doubled\" waited for a switch the GM had to turn on after the roll",
+  "ops": [
+   {
+    "set": "data.actions[Flame of Justice].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "check:outcome:critical-success"
+     },
+     "item:slug:flame-of-justice"
+    ]
+   },
+   {
+    "set": "data.actions[Flame of Justice].data.modifiers[1].data.predicate",
+    "to": [
+     "check:outcome:critical-success",
+     "item:slug:flame-of-justice"
+    ]
+   },
+   {
+    "set": "data.actions[Flame of Justice].data.modifiers[1].data.value",
+    "to": "12 fire"
+   },
+   {
+    "set": "data.actions[Flame of Justice].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Flame of Justice].data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "b67bc499eef4c011a98e3e41",
+  "name": "Kolyarut",
+  "why": "\"+4 Bonus on Perception to Detect lies\": Perception rolls against a lie are Sense Motive, never the action Lie",
+  "ops": [
+   {
+    "set": "data.actions[+4 Bonus on Perception to Detect lies].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:sense-motive",
+       "action:lie"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a757f1cd50e1cf3158075155",
+  "name": "Marilith",
+  "why": "\"an additional 1d8 slashing damage for every longsword they wield beyond the first\": it was added, broken, to every longsword Strike, and the effect that asks wasn't on the action",
+  "ops": [
+   {
+    "remove": "data.actions[Focused Assault].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Focused Assault].data.effects",
+    "row": {
+     "name": "Focused Assault"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5b4f1a69ce806180c2083690",
+  "name": "Night Hag",
+  "why": "\"-2 to All Saves (If Heartstone is Lost)\" had no switch; Abyssal Plague stage 2, \"Drained increases by 2\", put drained back to 1",
+  "ops": [
+   {
+    "set": "data.actions[-2 to All Saves (If Heartstone is Lost)].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[-2 to All Saves (If Heartstone is Lost)].data.predicateValue",
+    "to": "lost-heartstone"
+   },
+   {
+    "set": "data.actions[Abyssal Plague].data.affliction.stages[1].conditions[0].value",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "21d0ca9db7234e9f41df8dc0",
+  "name": "Quasit",
+  "why": "\"Damage 1d4-1 piercing damage\" and the other shapes' damage had no buttons; two modifiers waited for Strikes and a shape it never has",
+  "ops": [
+   {
+    "remove": "data.actions[Change Shape].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Change Shape].data.modifiers[0]"
+   },
+   {
+    "button": "data.actions[Change Shape].data.description",
+    "find": "1d4-1 piercing damage",
+    "kind": "damage",
+    "formula": "1d4-1 piercing"
+   },
+   {
+    "button": "data.actions[Change Shape].data.description",
+    "find": "1d4-1 bludgeoning damage",
+    "kind": "damage",
+    "formula": "1d4-1 bludgeoning"
+   },
+   {
+    "button": "data.actions[Change Shape].data.description",
+    "find": "1 piercing damage + 1d4 poison damage",
+    "kind": "damage",
+    "formula": "1 piercing + 1d4 poison"
+   },
+   {
+    "button": "data.actions[Change Shape].data.description",
+    "find": "1 bludgeoning damage",
+    "kind": "damage",
+    "formula": "1 bludgeoning"
+   },
+   {
+    "button": "data.actions[Change Shape].data.description",
+    "find": "1d10-1 piercing damage",
+    "kind": "damage",
+    "formula": "1d10-1 piercing"
+   }
+  ]
+ },
+ {
+  "id": "94a0ae6a0ea52bae01aef889",
+  "name": "Sea Devil Baron",
+  "why": "\"gains a +1 status bonus to attack rolls with its claws and jaws\" was missing",
+  "ops": [
+   {
+    "push": "data.actions[Blood Frenzy].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "self:effect:blood-frenzy",
+      {
+       "or": [
+        "item:slug:claw",
+        "item:slug:jaws"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a251e308ee486202c688ab24",
+  "name": "Sea Devil Brute",
+  "why": "\"gains a +1 status bonus to attack rolls with its claws and jaws\" was missing",
+  "ops": [
+   {
+    "push": "data.actions[Blood Frenzy].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "self:effect:blood-frenzy",
+      {
+       "or": [
+        "item:slug:claw",
+        "item:slug:jaws"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cea987b23bb882027f8826c2",
+  "name": "Sea Devil Scout",
+  "why": "\"gains a +1 status bonus to attack rolls with its claws and jaws\" was missing",
+  "ops": [
+   {
+    "push": "data.actions[Blood Frenzy].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "self:effect:blood-frenzy",
+      {
+       "or": [
+        "item:slug:claw",
+        "item:slug:jaws"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
