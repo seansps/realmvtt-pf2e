@@ -1,0 +1,166 @@
+[
+ {
+  "id": "32f7de68a3b6e271d98d5c31",
+  "name": "Elementally Infused",
+  "why": "\"Spout Wood: Root Reading You can cast this spell as a primal innate spell at will.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose Gale Blast, Scatter Scree, Ignition, Needle Darts, Spout or Root Reading",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Gale Blast",
+         "Scatter Scree",
+         "Ignition",
+         "Needle Darts",
+         "Spout",
+         "Root Reading"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ee39ec534c8ba1ded3da27a8",
+  "name": "Kizidhar Magic",
+  "why": "\"You can wield the arcane magic of a kizidhar, casting Entangling Flora and One with Plants once per day each as 2nd-rank arcane innate spells.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Entangling Flora"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "One with Plants"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a8e51160e9cf55eb434ec7fe",
+  "name": "Natural Magnetism",
+  "why": "\"You can cast Magnetic Attraction and Magnetic Repulsion once per day each as 2nd-rank primal innate spells. Special If you chose the gildedsoul lineage, you can replace one of the above spells with En\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Magnetic Attraction"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Magnetic Repulsion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1efa6f8a49e5c15df168bfb0",
+  "name": "Springsoul",
+  "why": "\"You can cast the Tangle Vine cantrip as an innate primal or arcane spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Tangle Vine"
+    }
+   }
+  ]
+ },
+ {
+  "id": "85003ee6a522432b161c44cb",
+  "name": "Summon Metal Elemental",
+  "why": "\"Once per day, you can cast Summon Elemental as a 5th-rank primal innate spell, but the elemental summoned must be a metal elemental.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Summon Elemental"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1126911315c9652fd1e9418b",
+  "name": "Summon Wood Elemental",
+  "why": "\"Once per day, you can cast Summon Elemental as a 5th-rank primal innate spell, but the elemental must be a wood elemental.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Summon Elemental"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6f446699e1b36819ff2392a8",
+  "name": "Wooden Mantle",
+  "why": "\"You can cast Mantle of the Unwavering Heart as a 5th-rank primal innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Mantle of the Unwavering Heart"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d040a5537a83cc959b010615",
+  "name": "Talos",
+  "why": "\"You gain resistance to electricity equal to half your level (minimum 1). You can cast the Detect Metal cantrip as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half \"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "0",
+     "spellName": "Detect Metal"
+    }
+   }
+  ]
+ }
+]

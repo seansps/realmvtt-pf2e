@@ -1,0 +1,452 @@
+[
+ {
+  "id": "dd31be911d8992b17c378bf7",
+  "name": "Animal Summoner",
+  "why": "\"You can cast Summon Animal as a primal innate spell once per day, heightened to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "half",
+     "spellName": "Summon Animal"
+    }
+   }
+  ]
+ },
+ {
+  "id": "77afd34d0632cc6470bea49c",
+  "name": "Apprentice Sea Witch",
+  "why": "\"Once per day, you can cast either Create Water or Hydraulic Push as a 1st-rank primal innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "1",
+     "pool": "day",
+     "spellName": "Create Water"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "1",
+     "pool": "day",
+     "spellName": "Hydraulic Push"
+    }
+   }
+  ]
+ },
+ {
+  "id": "77ec855fca288a76bb8f3e79",
+  "name": "Awakened Magic",
+  "why": "\"You can cast this spell as an primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one primal cantrip",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(primal)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "72d6887b3929d7b5d6620158",
+  "name": "Emissary Assistance",
+  "why": "\"You gain Feet to Fins and Water Breathing as 3rd-rank primal innate spells. You can cast each of these spells once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "3",
+     "spellName": "Feet to Fins"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "3",
+     "spellName": "Water Breathing"
+    }
+   }
+  ]
+ },
+ {
+  "id": "96a242155422b8ff7c349e9d",
+  "name": "Fearsome Form",
+  "why": "\"You can cast Mask of Terror as a primal innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "spellName": "Mask of Terror"
+    }
+   }
+  ]
+ },
+ {
+  "id": "019e0a8689920b0b44048fc3",
+  "name": "Into the Labyrinth",
+  "why": "\"Once per day, you can cast Quandary as an 8th-rank occult innate spell, which takes the form of a labyrinth instead of a puzzle room.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "8",
+     "spellName": "Quandary"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a2f771d8328bd16b1235565d",
+  "name": "Labyrinthine Echoes",
+  "why": "\"Once per day, you can cast Ventriloquism as an occult innate spell. At 7th level, this spell is heightened to 2nd rank.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "1;7:2",
+     "spellName": "Ventriloquism"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fa151e6c324391c905049308",
+  "name": "Mentor of Legends",
+  "why": "\"Once per day, you can cast Heroism as an innate divine spell; in addition to its normal effects, the spell also grants temporary Hit Points equal to half your level.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "spellName": "Heroism"
+    }
+   }
+  ]
+ },
+ {
+  "id": "dda654164e916b0c357f45de",
+  "name": "Miraculous Medic",
+  "why": "\"Once per day, you can cast Breath of Life as an innate primal spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "spellName": "Breath of Life"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5de971b6f9dd540e60d92aa2",
+  "name": "Nodal Regeneration",
+  "why": "\"You can cast Regenerate once per day as an innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "spellName": "Regenerate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7c27bf5ab1fa25196d4f7aac",
+  "name": "Pantheon Magic",
+  "why": "\"You can cast this cantrip as a divine innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one divine cantrip",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(divine)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "0",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fe9c7b7f92ba15d8bb45907a",
+  "name": "Primal Proportions",
+  "why": "\"You can cast Enlarge, targeting yourself once per 10 minutes as an innate 2nd-rank primal spell. At 12th level, the spell is heightened to 4th rank.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "2;12:4",
+     "per": "PT10M",
+     "spellName": "Enlarge"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fc692804f1bafbcb2882241d",
+  "name": "Sea Witch",
+  "why": "\"You can cast Aqueous Orb and Control Water as 5th-rank primal innate spells, each once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Aqueous Orb"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Control Water"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1f35df83a88a069ac9369e48",
+  "name": "Sequestered Spell",
+  "why": "\"You can cast this cantrip as an innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one cantrip",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "0",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c9a4c6bddf2d7cf1154f9957",
+  "name": "Siphon Torment",
+  "why": "\"Once per day, you can cast Claim Curse as an innate divine spell. When you do, the target creature gains temporary Hit Points equal to your level.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "spellName": "Claim Curse"
+    }
+   }
+  ]
+ },
+ {
+  "id": "996a472ccfabc955d5b015f0",
+  "name": "Speaker in Training",
+  "why": "\"If you're a Faithspeaker, you can cast Bless once per day as a divine innate spell; if you're a Greenspeaker, you can cast Fleet Step once per day as a primal innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "predicate": "[{\"or\":[\"speaker:divine\",\"speaker-in-training:divine\"]}]",
+     "spellName": "Bless"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "predicate": "[{\"or\":[\"speaker:primal\",\"speaker-in-training:primal\"]}]",
+     "spellName": "Fleet Step"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fea26c2f8924d935b2b2571e",
+  "name": "Speaker's Defense",
+  "why": "\"If you're a Faithspeaker, you can call on gods or powerful planar beings to cast Share Life and Status, each once per day as innate divine spells; if you're a Greenspeaker, you can call on the forces \"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "spellName": "Share Life"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "spellName": "Status"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "spellName": "Entangling Flora"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "spellName": "Environmental Endurance"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7ed7af114b7f1bc607935f0e",
+  "name": "Elytron Surki",
+  "why": "\"You can cast Fly as an innate spell once per day, targeting yourself;\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "spellName": "Fly"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9749061690ff28fbf1f4ca10",
+  "name": "Ghost Bull Minotaur",
+  "why": "\"You can cast Know the Way as an occult innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "spellName": "Know the Way"
+    }
+   }
+  ]
+ },
+ {
+  "id": "949ec9063ee7fb1331746830",
+  "name": "Amulet of the Hellcat",
+  "why": "\"While wearing the amulet, you gain a +1 item bonus to Stealth checks made while in bright light, and you can cast the Light cantrip emanating from the amulet as an innate divine spell. Activate—Invisi\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "0",
+     "spellName": "Light"
+    }
+   }
+  ]
+ }
+]

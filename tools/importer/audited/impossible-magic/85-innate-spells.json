@@ -1,0 +1,286 @@
+[
+ {
+  "id": "6cbf18fc7f05b9e10412c4c3",
+  "name": "Backup Runic Enhancement",
+  "why": "\"You can cast the Sigil cantrip as an innate spell at will. In addition, choose either Runic Body or Runic Weapon. You can cast this spell once per day as an innate spell. The rank of these spells is e\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose Runic Body or Runic Weapon",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Runic Body",
+         "Runic Weapon"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "0",
+     "spellName": "Sigil"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "half",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "393b7d9a430b1ae746a6c8af",
+  "name": "Captivator Dedication",
+  "why": "\"You can cast these spells as innate occult spells.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one occult cantrip with the illusion or mental trait",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(occult)$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^(illusion|mental)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one occult cantrip with the illusion or mental trait",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(occult)$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^(illusion|mental)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "fromChoice": "1"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "fromChoice": "2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7c47c56928d9d0b7100dc96e",
+  "name": "Fade Presence",
+  "why": "\"Once per hour each, you can cast Invisibility and Silence as innate 2nd-rank occult spells.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "2",
+     "per": "PT1H",
+     "spellName": "Invisibility"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "2",
+     "per": "PT1H",
+     "spellName": "Silence"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd176ea49e7c60ee36b0db76",
+  "name": "Infiltration Automaton",
+  "why": "\"You can cast Silence once per day on yourself as a 2nd-rank arcane innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Silence"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4c1a518c276ebb8e73790b81",
+  "name": "Maze of Runes",
+  "why": "\"You can cast Quandary once per day as an innate spell. The rank of this spell is equal to half your level rounded up, and the tradition can be any tradition for which you are at least legendary in the\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "half",
+     "spellName": "Quandary"
+    }
+   }
+  ]
+ },
+ {
+  "id": "55bfedda98011c7c6b5079a2",
+  "name": "Messenger",
+  "why": "\"You gain message as an innate arcane cantrip.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "0",
+     "spellName": "Message"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e62f2a2131fd79f3c21f1b1a",
+  "name": "Overburn",
+  "why": "\"You gain haste as an innate arcane 3rd-rank spell that you can cast once per day. Enhancement You instead can cast haste as a 7th-rank innate arcane spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "3",
+     "spellName": "Haste"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4ec955ea58cba7681da04d26",
+  "name": "Translocational Adept",
+  "why": "\"You can cast translocate as an innate 4th-rank occult spell once per day. At 14th level, the spell is heightened to 5th rank.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "4;14:5",
+     "spellName": "Translocate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "dff9f9d6eec917c3d1458ea5",
+  "name": "Undead Hunter",
+  "why": "\"You gain Vitality Lash as an innate divine cantrip. You can cast Infuse Vitality as a 3rd-rank arcane innate spell once per day, targeting only yourself.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "0",
+     "spellName": "Vitality Lash"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "3",
+     "spellName": "Infuse Vitality"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4402bca136213ee536cb79bc",
+  "name": "Writing On the Wall",
+  "why": "\"You can cast Embed Message once per day as an innate spell. The rank of this spell is equal to half your level, rounded up, and the tradition can be any tradition for which you are at least expert in \"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "half",
+     "spellName": "Embed Message"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,294 @@
+[
+ {
+  "id": "21b069c6a40af8cf44a73e52",
+  "name": "Accursed Magic",
+  "why": "\"At 10th level, you can also cast Seal Fate, and at 12th level, you can also cast Inevitable Disaster. You can cast these spells once per day as occult innate spells, but only while within your curse m\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "spellName": "Claim Curse"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "level": "10",
+     "spellName": "Seal Fate"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "level": "12",
+     "spellName": "Inevitable Disaster"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d1e224f403cd4ea8c988398f",
+  "name": "Borrow Memories",
+  "why": "\"You can cast Mind Probe as an innate occult spell once per day, using your class DC or spell DC, whichever is higher.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "spellName": "Mind Probe"
+    }
+   }
+  ]
+ },
+ {
+  "id": "45578afcadb6fca008a4cbc7",
+  "name": "Dream Magic",
+  "why": "\"Choose Dream Message or Sleep upon taking this feat; you learn this spell as a 4th-rank occult innate spell that you can cast once per day.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose Dream Message or Sleep",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Dream Message",
+         "Sleep"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "4",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "27d3ae6ea0d54d2dfc97e078",
+  "name": "Fey Life",
+  "why": "\"You gain the ability to cast Summon Fey as a 7th-rank primal innate spell once per day. At 18th level the spell heightens to 8th rank, and at 20th level it heightens to 9th rank.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "7;18:8;20:9",
+     "spellName": "Summon Fey"
+    }
+   }
+  ]
+ },
+ {
+  "id": "18f45ed60fe3ee48fb239319",
+  "name": "Lingering Chill",
+  "why": "\"You can cast Frostbite as a primal innate cantrip. You gain resistance to cold damage equal to half your level, and you're protected from severe cold temperatures.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Frostbite"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b2d981770583fa2a8072f735",
+  "name": "Pact of Eldritch Eyes",
+  "why": "\"You can cast Scouting Eye as an occult innate spell once per hour, using the higher of your class DC and your spell DC to determine the DC.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "per": "PT1H",
+     "spellName": "Scouting Eye"
+    }
+   }
+  ]
+ },
+ {
+  "id": "53200b5a7556db37e2076602",
+  "name": "Pact of Fey Glamour",
+  "why": "\"Additionally, you can cast Illusory Disguise as a primal innate spell once per hour, using the higher of your class DC and your spell DC to determine the DC.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "per": "PT1H",
+     "spellName": "Illusory Disguise"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9ac8cfac6af9f0d5bd76991e",
+  "name": "Reflect Foe",
+  "why": "\"You can cast Duplicate Foe once per day as an innate occult spell. At 20th level, your innate duplicate foe is heightened to 8th rank.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "20:8",
+     "spellName": "Duplicate Foe"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a74fa2d2db333c9de22bea81",
+  "name": "Replicate",
+  "why": "\"You can cast Illusory Disguise once per day as an innate occult spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "spellName": "Illusory Disguise"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b1730478fa4ccf8747c40f4c",
+  "name": "Sacral Lord",
+  "why": "\"Within its borders, you can cast Detect Magic, Guidance, and Sigil as innate divine cantrips, and you gain a +1 circumstance bonus to Make an Impression on creatures that have the celestial, fiend, fe\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "0",
+     "spellName": "Detect Magic"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "0",
+     "spellName": "Guidance"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "0",
+     "spellName": "Sigil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "835d1a653d4ae19288569199",
+  "name": "Sacral Monarch",
+  "why": "\"While in your territory, you can cast Banishment and Inevitable Disaster as innate divine spells, each once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "spellName": "Banishment"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "spellName": "Inevitable Disaster"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9cf4c116c6b20c72ca9ca410",
+  "name": "Shared Dream",
+  "why": "\"You can cast Dream Council as an innate occult spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "spellName": "Dream Council"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0fad96b93b6530f63be9048c",
+  "name": "Sound Mirror",
+  "why": "\"You can cast Silence on yourself as a 2nd-rank innate occult spell and Ventriloquism as a 1st-rank innate occult spell, each once per day. You also can cast Figment as an innate occult cantrip.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Silence"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "1",
+     "spellName": "Ventriloquism"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "spellName": "Figment"
+    }
+   }
+  ]
+ },
+ {
+  "id": "929532715ee0eabdb0ad7e15",
+  "name": "Time Mage Dedication",
+  "why": "\"You also gain Time Sense as an innate cantrip usable at will. This innate spell and your focus spells from the time mage archetype are of the same tradition as the spells you used to meet the archetyp\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "spellName": "Time Sense"
+    }
+   }
+  ]
+ }
+]

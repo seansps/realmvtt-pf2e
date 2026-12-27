@@ -16,7 +16,7 @@ const OTHER_VTT = new RegExp(`${"foun" + "dry"}\\s?(?:vtt|virtual)|_${"foun" + "
 const SHARED_FIELDS = ["_id", "name", "category", "portrait", "requires"];
 const RECORD_FIELDS = [...SHARED_FIELDS, "recordType", "identified", "unidentifiedName", "data", "fields", "token"];
 const FIELDS = {
-  effects: [...SHARED_FIELDS, "description", "duration", "durationUnit", "rules", "tokenMenu", "stackable", "allowsMultiple"],
+  effects: [...SHARED_FIELDS, "description", "duration", "durationRoll", "durationUnit", "rules", "tokenMenu", "stackable", "allowsMultiple"],
   journals: ["_id", "name", "category", "pages"],
 };
 

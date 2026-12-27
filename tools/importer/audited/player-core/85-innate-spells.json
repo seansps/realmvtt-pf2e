@@ -1,0 +1,696 @@
+[
+ {
+  "id": "bf1a7cdf483a64d2e8004ed9",
+  "name": "Arcane Sense",
+  "why": "\"You can cast 1st-rank Detect Magic at will as an arcane innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "0",
+     "spellName": "Detect Magic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "013918f186dc03294ee7f65f",
+  "name": "Avatar's Audience",
+  "why": "\"Second, if you conduct the Commune ritual to contact your deity, you don't have to pay any cost, and you automatically get a critical success. Third, once per day, you can cast Interplanar Teleport as\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "spellName": "Interplanar Teleport"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9f323d86160336e6e8c23fc8",
+  "name": "Bark and Tendril",
+  "why": "\"You can cast Entangling Flora and Oaken Resilience as 2nd-rank primal innate spells once per day each.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Entangling Flora"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Oaken Resilience"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bf7d09adedb1384e5edf1ba0",
+  "name": "Call of the Green Man",
+  "why": "\"Once per day, you can cast Plant Form as a 5th-rank primal innate spell. When you reach 17th level, you can heighten the spell to 6th rank when you cast it.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "5;17:6",
+     "spellName": "Plant Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3dbf363c802ecb35ce32f820",
+  "name": "Cautious Curiosity",
+  "why": "\"You gain Disguise Magic and Silence as 2nd-rank arcane or occult innate spells.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Disguise Magic"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Silence"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2df0d874f26a5ff9ef310fdc",
+  "name": "Celestial Magic",
+  "why": "\"Clear Mind, Everlight, Humanoid Form, Revealing Light, Share Life, or Sure Footing. You can use each of the chosen spells once per day as 2nd-rank divine innate spells.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "2",
+     "fromChoice": "0"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "2",
+     "fromChoice": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0e931fc66cc39fcd1b44e153",
+  "name": "Celestial Mercy",
+  "why": "\"You can cast Cleanse Affliction twice per day as a 4th-rank divine innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "2",
+     "rank": "4",
+     "spellName": "Cleanse Affliction"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8f8b8db3bd89189870a2bc2a",
+  "name": "Divine Declaration",
+  "why": "\"Once per day, you can cast Divine Decree as a 7th-rank divine innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "7",
+     "spellName": "Divine Decree"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e6092f0a27cc44433822fb05",
+  "name": "Extraplanar Supplication",
+  "why": "\"Choose either Bless or Bane. You can cast the chosen spell once per day as a 1st-rank divine innate spell.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose Bless or Bane",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Bless",
+         "Bane"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "1",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "60400794b9da4976fbf146f0",
+  "name": "Fiendish Magic",
+  "why": "\"Disguise Magic, False Vitality, Invisibility, See the Unseen, Shatter, or Paranoia. You can use each of the chosen spells once per day as 2nd-rank divine innate spells.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "2",
+     "fromChoice": "0"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "2",
+     "fromChoice": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d87237adfdefbc5e2d183aea",
+  "name": "First World Adept",
+  "why": "\"You gain Invisibility and Revealing Light as 2nd-rank primal innate spells. You can cast each of these primal innate spells once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Invisibility"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Revealing Light"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cda49e23d2079df2a134f267",
+  "name": "First World Magic",
+  "why": "\"Your connection to the First World grants you a primal innate spell, much like those of the fey. You can cast this spell as a primal innate spell at will. A cantrip is heightened to a spell rank equal\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one primal cantrip",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(primal)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b76e675793e59b2e0f4145d5",
+  "name": "Flourish and Ruin",
+  "why": "\"You can cast Field of Life and Tangling Creepers as 6th-rank primal innate spells once per day each.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "6",
+     "spellName": "Field of Life"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "6",
+     "spellName": "Tangling Creepers"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4847872394f2c21ff9ddc0db",
+  "name": "Grown of Oak",
+  "why": "\"You can cast Oaken Resilience at will as an innate primal spell with a spell rank one lower than the highest rank of spells you can cast.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "rank": "half-1",
+     "spellName": "Oaken Resilience"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d29f9a6f9005ae3d862cf82f",
+  "name": "Hag Magic",
+  "why": "\"You can cast this spell once per day as a 4th-rank occult innate spell. Spells available to all covens are Augury, Charm, Clairaudience, Clairvoyance, Dream Message, and Illusory Disguise.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "4",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ccbbbdd55a84c380d1d39f01",
+  "name": "Homeward Bound",
+  "why": "\"You gain Interplanar Teleport as a primal innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "2",
+     "per": "P1W",
+     "spellName": "Interplanar Teleport"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3768eac9ac60123c30e4ac9a",
+  "name": "Otherworldly Acumen",
+  "why": "\"Choose one common 2nd-rank spell from the same tradition as an innate spell you previously gained from another elf ancestry feat (from the arcane list if you have Otherworldly Magic, for example). You\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one common arcane 2nd-rank spell",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.level": 2
+        },
+        {
+         "data.traits": {
+          "$not": {
+           "$elemMatch": {
+            "$regex": "^(cantrip|focus)$",
+            "$options": "i"
+           }
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^common$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(arcane)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "2",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2204d0248f2706758d3c5bf",
+  "name": "Otherworldly Magic",
+  "why": "\"You can cast this cantrip as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one arcane cantrip",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(arcane)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "0",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1021b7c39b731e2f1655aefd",
+  "name": "Regrowth",
+  "why": "\"You can cast Regenerate as a 7th-rank primal innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "7",
+     "spellName": "Regenerate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fa19016a4bd68dbb4f45b44b",
+  "name": "Slip Sideways",
+  "why": "\"Once per day, you can cast Translocate as a 5th-rank divine innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Translocate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ddc8b7c314e29f171b8d4ac2",
+  "name": "Stonegate",
+  "why": "\"You gain Magic Passage as a 7th-rank divine innate spell that you can cast once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "7",
+     "spellName": "Magic Passage"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f6d800bd4bf0220ebe3042b9",
+  "name": "Stonewalker",
+  "why": "\"You can cast One with Stone as a 3rd-rank divine innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "3",
+     "spellName": "One with Stone"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b2915128c0db4b6b493b92fa",
+  "name": "Summon Nephilim Kin",
+  "why": "\"Choose either Summon Celestial, Summon Fiend, or another 5th-rank spell capable of summoning an extraplanar creature appropriate to your lineage. Once per day, you can cast the chosen spell as a 5th-r\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose Summon Celestial or Summon Fiend",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Summon Celestial",
+         "Summon Fiend"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "5",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7b012f1d29c86cdab4dacb69",
+  "name": "Supernatural Charm",
+  "why": "\"You can cast 1st-rank Charm as an arcane innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "1",
+     "spellName": "Charm"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a01b9c2df763a5ced7f1d05d",
+  "name": "Unhampered Passage",
+  "why": "\"You can cast Unfettered Movement on yourself as a primal innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "spellName": "Unfettered Movement"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a0861bf504a735f435aaaf77",
+  "name": "Fey-Touched Gnome",
+  "why": "\"You can cast this spell as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.features",
+    "inline": {
+     "name": "Fey-Touched Gnome Cantrip",
+     "choices": [
+      {
+       "description": "Choose one primal cantrip",
+       "query": {
+        "type": "spells",
+        "query": {
+         "$and": [
+          {
+           "data.traits": {
+            "$elemMatch": {
+             "$regex": "^cantrip$",
+             "$options": "i"
+            }
+           }
+          },
+          {
+           "data.traditions": {
+            "$elemMatch": {
+             "$regex": "^(primal)$",
+             "$options": "i"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "innateSpells": [
+      {
+       "tradition": "primal",
+       "uses": "0",
+       "fromChoice": "0"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5435fd3cb1d3c62aac6df7e5",
+  "name": "Seer Elf",
+  "why": "\"You can cast the Detect Magic cantrip as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "0",
+     "spellName": "Detect Magic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4cf9380a9d353aaebb47a618",
+  "name": "Wellspring Gnome",
+  "why": "\"You can cast this spell as an innate spell at will, as a spell of your chosen tradition. A cantrip is heightened to a spell rank equal to half your level rounded up. Whenever you gain a primal innate \"",
+  "ops": [
+   {
+    "push": "data.features",
+    "inline": {
+     "name": "Wellspring Gnome Cantrip",
+     "choices": [
+      {
+       "description": "Choose one arcane or divine or occult cantrip",
+       "query": {
+        "type": "spells",
+        "query": {
+         "$and": [
+          {
+           "data.traits": {
+            "$elemMatch": {
+             "$regex": "^cantrip$",
+             "$options": "i"
+            }
+           }
+          },
+          {
+           "data.traditions": {
+            "$elemMatch": {
+             "$regex": "^(arcane|divine|occult)$",
+             "$options": "i"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "innateSpells": [
+      {
+       "tradition": "occult",
+       "uses": "0",
+       "fromChoice": "0"
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

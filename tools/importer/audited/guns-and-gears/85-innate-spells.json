@@ -1,0 +1,130 @@
+[
+ {
+  "id": "b5dbb51f754e5f23a92ccb6c",
+  "name": "Arcane Camouflage",
+  "why": "\"You can cast Blur and Invisibility each once per day as 2nd-rank arcane innate spells.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Blur"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Invisibility"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b0779503a2789beacf468305",
+  "name": "Arcane Eye",
+  "why": "\"You can cast See the Unseen as an arcane innate spell once per hour.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "per": "PT1H",
+     "spellName": "See the Unseen"
+    }
+   }
+  ]
+ },
+ {
+  "id": "44434b6b6b5c22f9b1a0af24",
+  "name": "Astral Blink",
+  "why": "\"You can cast Translocate once per hour as a 4th-rank innate arcane spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "4",
+     "per": "PT1H",
+     "spellName": "Translocate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fae0c91ae292f28f9585393b",
+  "name": "Axial Recall",
+  "why": "\"You can cast Interplanar Teleport twice per week as an arcane innate spell that can only target yourself;\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "2",
+     "per": "P1W",
+     "spellName": "Interplanar Teleport"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f5886082ef178b6b4e8f9d56",
+  "name": "Core Attunement",
+  "why": "\"You can cast your chosen spells as arcane innate spells each once per day. You can cast them as arcane innate spells each once per day, in addition to the original spells.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "fromChoice": "0"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "fromChoice": "1"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "fromChoice": "2"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "fromChoice": "3"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a630011cd5c3adc992dae749",
+  "name": "Mage Automaton",
+  "why": "\"You can cast this spell as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.features[Mage Automaton Features].data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "0",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ }
+]

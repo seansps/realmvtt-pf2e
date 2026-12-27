@@ -1,0 +1,640 @@
+[
+ {
+  "id": "a66bffa56516b0e080a24deb",
+  "name": "Star-Browed",
+  "why": "\"Once per day, you can cast Revealing Light as an occult innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "spellName": "Revealing Light"
+    }
+   }
+  ]
+ },
+ {
+  "id": "989dbc4899296e7a9fab54f5",
+  "name": "Answer the First World's Call",
+  "why": "\"You gain Interplanar Teleport as a primal innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "2",
+     "per": "P1W",
+     "spellName": "Interplanar Teleport"
+    }
+   }
+  ]
+ },
+ {
+  "id": "76da648aa73f9f3061037eef",
+  "name": "Auf Fadrim",
+  "why": "\"Instead of casting Light, you can cast Telekinetic Hand as a primal innate spell at will.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Telekinetic Hand"
+    }
+   }
+  ]
+ },
+ {
+  "id": "12a9834cea6aa884cf03ad82",
+  "name": "Call the Mob!",
+  "why": "\"You can cast Mad Monkeys once per day as a primal innate spell, except that it summons a mob of gremlins rather than monkeys (they act identically to monkeys, however).\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "spellName": "Mad Monkeys"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eb113a97a213e589f8ed28ad",
+  "name": "Devastating Beauty",
+  "why": "\"Once per day, you can cast Mask of Terror as a 7th-rank primal innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "7",
+     "spellName": "Mask of Terror"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a9fd1a669daa905a3721bcff",
+  "name": "Dramatic Magic",
+  "why": "\"Your performances transform from the mundane into the magical, granting you an occult innate spell. You can cast this spell as an occult innate spell at will. A cantrip is heightened to a spell rank e\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one common occult cantrip",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^common$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(occult)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1f4a420bb84063b75795df9c",
+  "name": "Entrancing Magic",
+  "why": "\"Once per day, you can cast Charm, Command, or Sanctuary as an occult innate spell. You choose which spell you cast each time you use this ability, and the spell's rank is equal to half your level roun\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "half",
+     "pool": "day",
+     "spellName": "Charm"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "half",
+     "pool": "day",
+     "spellName": "Command"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "half",
+     "pool": "day",
+     "spellName": "Sanctuary"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2f5848ba72b2b5bdc5b90b1b",
+  "name": "Fey Cantrips",
+  "why": "\"You gain Figment and Light as primal innate cantrips. If you have the kirakor sprite heritage, you also gain Detect Magic and can use figment to create sounds or visions.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Figment"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Light"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "predicate": "[\"heritage:kirakor-sprite\"]",
+     "spellName": "Detect Magic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "13d7b90a95b5da9867ccac62",
+  "name": "Fey Disguise",
+  "why": "\"You can cast Illusory Disguise once per day as a 1st-rank primal innate spell. At 7th level, the spell is heightened to 2nd rank, and every 2 levels thereafter, the spell is heightened an additional s\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "1;7:2;9:3;11:4;13:5;15:6;17:7;19:8",
+     "spellName": "Illusory Disguise"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9a54eec372b378c7f60d1350",
+  "name": "Fey Illusions",
+  "why": "\"You can cast Illusory Disguise or Illusory Object once per day as a primal innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Illusory Disguise"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Illusory Object"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b70dc610c6e436afa3075db6",
+  "name": "Fey Magic",
+  "why": "\"You can cast Invisibility and Revealing Light each once per day as 2nd-rank primal innate spells.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Invisibility"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Revealing Light"
+    }
+   }
+  ]
+ },
+ {
+  "id": "38d831973d105fe6c410b061",
+  "name": "Figure of the North Star",
+  "why": "\"You can cast Guidance as a primal innate spell at will while in Stellar Dance Stance.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Guidance"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f8488cbbeb07615be033e049",
+  "name": "Gremlin Cantrips",
+  "why": "\"You can cast this spell as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one common primal cantrip that deals damage",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^common$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(primal)$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.damage": {
+          "$exists": true
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fea4cc177467fd3e30ea83fb",
+  "name": "Invisible Trickster",
+  "why": "\"You can cast 4th-rank Invisibility as a primal innate spell once per hour.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "4",
+     "per": "PT1H",
+     "spellName": "Invisibility"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a381b0813d3714c46c9aa4b6",
+  "name": "Neighborly Graces",
+  "why": "\"You can cast Speak with Animals as an occult innate spell at will. In addition, once per day, you can cast Speak with Plants, Speak with Stones, or Speak With Water as an occult innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "spellName": "Speak with Animals"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Speak with Plants"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Speak with Stones"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Speak With Water"
+    }
+   }
+  ]
+ },
+ {
+  "id": "917430ed56072254beaf8c9b",
+  "name": "One With the Earth",
+  "why": "\"If you have the dryad heritage, you can cast One with Plants as a 2nd-rank primal innate spell twice per day. If you have the lampad heritage, you can instead cast One with Stone as a 3rd-rank primal \"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "2",
+     "rank": "2",
+     "predicate": "[\"heritage:dryad-nymph\"]",
+     "spellName": "One with Plants"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "3",
+     "predicate": "[\"heritage:lampad-nymph\"]",
+     "spellName": "One with Stone"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ed084027f860cbc17b8c2e99",
+  "name": "Overwhelming Magic",
+  "why": "\"Once per day, you can cast Calm, Laughing Fit, or Stupefy as an occult innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Calm"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Laughing Fit"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Stupefy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "953b3f625a47491a255f8c3f",
+  "name": "Playful Magic",
+  "why": "\"Once per day, you can cast Enthrall, Hypnotize, or Levitate as an occult innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Enthrall"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Hypnotize"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "pool": "day",
+     "spellName": "Levitate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0afd5283c9876cdb3eca9663",
+  "name": "Primal Guidance",
+  "why": "\"You can cast the Guidance cantrip as a primal innate spell at will. A cantrip is heightened to a spell rank of half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Guidance"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d446bb359758cdfceedb0cb9",
+  "name": "Queen's Command",
+  "why": "\"Once per day, you can cast Summon Fey as a 5th-rank primal innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Summon Fey"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fffbeaefeb9ed3f9649fa72e",
+  "name": "Trickster Fadrim",
+  "why": "\"Instead of casting Light, you can cast Figment as a primal innate spell at will.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Figment"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e15e7405f415e8f12e2f30a4",
+  "name": "Tricky Gremlin",
+  "why": "\"Twice per day, you can cast Invisibility as a 4th-rank occult innate spell targeting only yourself.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "2",
+     "rank": "4",
+     "spellName": "Invisibility"
+    }
+   }
+  ]
+ },
+ {
+  "id": "55150bda5defb05e37c2f394",
+  "name": "Unicorn Magic",
+  "why": "\"You can cast Nature's Pathway and heal once per day each as 5th-rank primal innate spells.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Nature's Pathway"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Heal"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f7a9e45d8e5d8f23b6127dba",
+  "name": "Walk the Gremlin Road",
+  "why": "\"You gain Interplanar Teleport as a primal innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "2",
+     "per": "P1W",
+     "spellName": "Interplanar Teleport"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8ef151f94b11be6877941fac",
+  "name": "Warrior Fadrim",
+  "why": "\"You have a strong connection to fey who favor combat, and you have an innate knack for using weapons. Instead of casting Light, you can cast Shield as a primal innate spell at will.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Shield"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3aa7bfc4dd2f4e6ffb3a2fd5",
+  "name": "Fadrim",
+  "why": "\"You gain a weakness to cold iron equal to half your level (minimum 1). You can cast Light as a primal innate spell at will, though this spell might change if you select a lineage feat. A cantrip is he\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Light"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9b555d9700212c8037d7cc2f",
+  "name": "Kirakor Sprite",
+  "why": "\"You also gain Figment as a primal innate cantrip, though you can use it only to create illusory sounds, not visions. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Figment"
+    }
+   }
+  ]
+ }
+]

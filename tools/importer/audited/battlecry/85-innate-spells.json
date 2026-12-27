@@ -1,0 +1,113 @@
+[
+ {
+  "id": "2c7d4dbffb29342dd763136d",
+  "name": "Iivlar's Boundary Break",
+  "why": "\"You can cast Flicker as a 4th-rank occult innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "4",
+     "spellName": "Flicker"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8c8373537504c5bda394612d",
+  "name": "Jotun's Transposition",
+  "why": "\"You can cast Interplanar Teleport twice per week as an occult innate spell that can target only yourself.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "2",
+     "per": "P1W",
+     "spellName": "Interplanar Teleport"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7f2caaa95071f6a6e217dc05",
+  "name": "Plane-Hopper Jotunborn",
+  "why": "\"You can cast this spell as an occult innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.features",
+    "inline": {
+     "name": "Plane-Hopper Jotunborn Cantrip",
+     "choices": [
+      {
+       "description": "Choose one occult cantrip",
+       "query": {
+        "type": "spells",
+        "query": {
+         "$and": [
+          {
+           "data.traits": {
+            "$elemMatch": {
+             "$regex": "^cantrip$",
+             "$options": "i"
+            }
+           }
+          },
+          {
+           "data.traditions": {
+            "$elemMatch": {
+             "$regex": "^(occult)$",
+             "$options": "i"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "innateSpells": [
+      {
+       "tradition": "occult",
+       "uses": "0",
+       "fromChoice": "0"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "9707af25d1a1035e5f9303ab",
+  "name": "Magical Medal (Griffon's Heart)",
+  "why": "\"While wearing this pendant, you can also cast Forbidding Ward as an innate cantrip.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "0",
+     "spellName": "Forbidding Ward"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a0027bd3559b6ea07913ce59",
+  "name": "Watcher's Armband",
+  "why": "\"In addition, you can cast Ring of Truth once per day as an innate 3rd-rank occult spell. Activate—Find the Plant (concentrate, detection, manipulate) Frequency once per day Effect Sometimes people are\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "3",
+     "spellName": "Ring of Truth"
+    }
+   }
+  ]
+ }
+]

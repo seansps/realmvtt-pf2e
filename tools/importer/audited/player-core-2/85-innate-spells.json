@@ -1,0 +1,813 @@
+[
+ {
+  "id": "d7391a7669e941285a10e8ae",
+  "name": "Blessed",
+  "why": "\"Either you can cast Guidance as a divine innate spell at will, or you gain a similar blessing determined by the GM.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "0",
+     "spellName": "Guidance"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b29d9ed698fa81bbb408248e",
+  "name": "Ancestor's Rage",
+  "why": "\"You can cast Animal Form (canine form only) once per day as a 5th-rank occult innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Animal Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "220d4eee951868597d8ce064",
+  "name": "Bone Investiture",
+  "why": "\"You can cast Dinosaur Form on yourself as a 5th-rank innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Dinosaur Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "da7bf1a48463be6cc5a30778",
+  "name": "Bone Magic",
+  "why": "\"You can cast this cantrip as an innate spell at will, and it's heightened to a spell rank equal to half your level rounded up. Special Choose when you gain this feat whether your innate spells are pri\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one primal or occult cantrip",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(primal|occult)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "527aed7b1e53942dad08ce72",
+  "name": "Boneyard's Call",
+  "why": "\"You can cast Interplanar Teleport as a divine innate spell twice per week.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "2",
+     "per": "P1W",
+     "spellName": "Interplanar Teleport"
+    }
+   }
+  ]
+ },
+ {
+  "id": "517f4f592b4cb4ea2b2f7ae8",
+  "name": "Breath Like Honey",
+  "why": "\"In addition, you can cast Enthrall as a 3rd-rank occult innate spell once per day, except the spell has a range of 30 feet and the olfactory trait instead of the auditory trait.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "3",
+     "spellName": "Enthrall"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4587ab39177c58de8a35aba4",
+  "name": "Distant Cackle",
+  "why": "\"You can cast Ventriloquism once per day as a 1st-rank occult innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "1",
+     "spellName": "Ventriloquism"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2fbc569d8257560f3656d4f3",
+  "name": "Draconic Veil",
+  "why": "\"You can cast Humanoid Form as a 5th-rank innate spell once per day, except that the duration is increased to 1 hour.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Humanoid Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4e7bc9c9fefc33e8cd466284",
+  "name": "Duskwalker Magic",
+  "why": "\"You can cast Augury and Peaceful Rest each once per day as 2nd-rank divine innate spells.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Augury"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Peaceful Rest"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f6b774c556b30ffa62799637",
+  "name": "Enthralling Allure",
+  "why": "\"You can cast Charm as a divine innate spell once per day. Its spell rank is equal to half your level rounded up, but it doesn't increase its duration or number of targets at 4th and 8th rank.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "half",
+     "spellName": "Charm"
+    }
+   }
+  ]
+ },
+ {
+  "id": "326fc0dd6d701dd8e009e78e",
+  "name": "Evolved Spellhorn",
+  "why": "\"You can cast each of these spells once per day as arcane innate spells.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one common arcane 1st-rank spell",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.level": 1
+        },
+        {
+         "data.traits": {
+          "$not": {
+           "$elemMatch": {
+            "$regex": "^(cantrip|focus)$",
+            "$options": "i"
+           }
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^common$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(arcane)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one common arcane 2nd-rank spell",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.level": 2
+        },
+        {
+         "data.traits": {
+          "$not": {
+           "$elemMatch": {
+            "$regex": "^(cantrip|focus)$",
+            "$options": "i"
+           }
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^common$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(arcane)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "1",
+     "fromChoice": "0"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "2",
+     "fromChoice": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e91ccb06c07cc60127080fb5",
+  "name": "Form of the Dragon",
+  "why": "\"You can cast Dragon Form as an 8th-rank innate spell once per day. When you cast this innate spell, you must transform into your draconic exemplar.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "8",
+     "spellName": "Dragon Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "782195ddca5fb23df23d1d02",
+  "name": "Fossil Rider",
+  "why": "\"You can cast Mask of Terror on yourself as an innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "spellName": "Mask of Terror"
+    }
+   }
+  ]
+ },
+ {
+  "id": "41beb779ad2af7dbf8b2141b",
+  "name": "Grandmother's Wisdom",
+  "why": "\"You can cast Augury twice per day as a 2nd-rank occult innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "2",
+     "rank": "2",
+     "spellName": "Augury"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cafc191017ee99ba705d0d84",
+  "name": "Greater Magical Scholastics",
+  "why": "\"You can cast Augury, Locate, and Veil of Privacy as occult innate spells, each once per day. You can cast this veil of privacy spell only on an object, and it's automatically heightened to half your l\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "spellName": "Augury"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "spellName": "Locate"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "half",
+     "spellName": "Veil of Privacy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f765b6d42805b252ccf40eac",
+  "name": "Greater than the Sum",
+  "why": "\"You can cast Enlarge as a 6th-rank primal innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "6",
+     "spellName": "Enlarge"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ce7ab457bce0045a4183ecf3",
+  "name": "Impaling Bone",
+  "why": "\"Once per day, you can cast Impaling Spike as a 7th-rank innate occult spell, except the spike is made of bone instead of cold iron.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "7",
+     "spellName": "Impaling Spike"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8a2003b086be0c3f07cebc4f",
+  "name": "Magical Scholastics",
+  "why": "\"You can cast Detect Magic, Guidance, and Read Aura as occult innate cantrips.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "spellName": "Detect Magic"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "spellName": "Guidance"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "spellName": "Read Aura"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1bd8dd948146fade0c299ceb",
+  "name": "Mariner's Fire",
+  "why": "\"You can cast the Ignition cantrip as a primal innate spell at will, heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Ignition"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bcfbf10ba9807c8a3fcdf4ca",
+  "name": "Night Magic",
+  "why": "\"You gain Animal Form (wolf only, using the statistics for a canine) and Mist as 2nd-rank divine innate spells. You can cast each of these spells once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Animal Form"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "2",
+     "spellName": "Mist"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9db38ddd344af22c753559d2",
+  "name": "Primal Rampage",
+  "why": "\"You gain Unfettered Movement and Mountain Resilience as 4th-rank primal innate spells that you can cast once per day. As a 3-action activity, you can Cast a Spell twice to cast both of these innate sp\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "4",
+     "spellName": "Unfettered Movement"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "4",
+     "spellName": "Mountain Resilience"
+    }
+   }
+  ]
+ },
+ {
+  "id": "504932140f3276dc4946653c",
+  "name": "Rat Magic",
+  "why": "\"You can cast Animal Messenger once per day as a primal innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "spellName": "Animal Messenger"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b087f8379bf5ffa5834672d3",
+  "name": "Resist Ruin",
+  "why": "\"You gain resistance 5 to void, and once per day, you can cast False Vitality as a 5th-rank divine innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "False Vitality"
+    }
+   }
+  ]
+ },
+ {
+  "id": "65934db2d2ab8797b3a623a6",
+  "name": "Resplendent Spellhorn",
+  "why": "\"You can cast each of these spells once per day as arcane innate spells.\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one common arcane 3rd-rank spell",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.level": 3
+        },
+        {
+         "data.traits": {
+          "$not": {
+           "$elemMatch": {
+            "$regex": "^(cantrip|focus)$",
+            "$options": "i"
+           }
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^common$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(arcane)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose one common arcane 4th-rank spell",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.level": 4
+        },
+        {
+         "data.traits": {
+          "$not": {
+           "$elemMatch": {
+            "$regex": "^(cantrip|focus)$",
+            "$options": "i"
+           }
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^common$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^(arcane)$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "3",
+     "fromChoice": "0"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "arcane",
+     "uses": "1",
+     "rank": "4",
+     "fromChoice": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "46c4567fd97856bc859baa63",
+  "name": "Storm's Lash",
+  "why": "\"You can cast the Electric Arc cantrip as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Electric Arc"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0cbf9f70f8ab030db94d4014",
+  "name": "Symphony of Blood",
+  "why": "\"You can cast Vampiric Exsanguination as a 7th-rank divine innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "7",
+     "spellName": "Vampiric Exsanguination"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0f8dbae83860fc69d7e28678",
+  "name": "Trickster Tengu",
+  "why": "\"Once per day, you can cast either Aerial Form or Cursed Metamorphosis as a 7th-rank primal innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "7",
+     "pool": "day",
+     "spellName": "Aerial Form"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "7",
+     "pool": "day",
+     "spellName": "Cursed Metamorphosis"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0f019fbf7202b130f5d8d837",
+  "name": "Liminal Catfolk",
+  "why": "\"You can cast the Detect Magic cantrip as an occult innate spell at will. A cantrip is heightened to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "spellName": "Detect Magic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5dd7286069bcb98821405bcd",
+  "name": "Mountainkeeper Tengu",
+  "why": "\"You can cast the Vitality Lash cantrip as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "spellName": "Vitality Lash"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3de781ceafbf5f04aafca70b",
+  "name": "Spellhorn Kobold",
+  "why": "\"You can Cast this Spell as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.features",
+    "inline": {
+     "name": "Spellhorn Kobold Cantrip",
+     "choices": [
+      {
+       "description": "Choose one common arcane cantrip",
+       "query": {
+        "type": "spells",
+        "query": {
+         "$and": [
+          {
+           "data.traits": {
+            "$elemMatch": {
+             "$regex": "^cantrip$",
+             "$options": "i"
+            }
+           }
+          },
+          {
+           "data.traits": {
+            "$elemMatch": {
+             "$regex": "^common$",
+             "$options": "i"
+            }
+           }
+          },
+          {
+           "data.traditions": {
+            "$elemMatch": {
+             "$regex": "^(arcane)$",
+             "$options": "i"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "innateSpells": [
+      {
+       "tradition": "arcane",
+       "uses": "0",
+       "fromChoice": "0"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "7067ac271bffc848054ac379",
+  "name": "Witch Kholo",
+  "why": "\"You can cast the Figment cantrip as an occult innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "spellName": "Figment"
+    }
+   }
+  ]
+ }
+]

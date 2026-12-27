@@ -23,6 +23,7 @@
    "rules": [
     {
      "type": "choiceSet",
+     "valueType": "object",
      "field": "data.effects.stoneOfUnrivaledSkill",
      "value": {
       "prompt": "Select the skill you chose for your contract.",
@@ -115,6 +116,7 @@
    "rules": [
     {
      "type": "choiceSet",
+     "valueType": "object",
      "field": "data.effects.selfEmptyingPocket",
      "value": {
       "prompt": "How does the entity influence your performance?",
@@ -506,13 +508,6 @@
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  },
@@ -557,7 +552,7 @@
  {
   "id": "8d382dfc350b5682f7357558",
   "name": "Horn of the Aoyin",
-  "why": "What the horn does to those who fail had no effect to apply; \"Frequency once per hour\"",
+  "why": "What the horn does to those who fail had no effect to apply; it had no Use button",
   "ops": [
    {
     "push": "data.useEffects",
@@ -568,20 +563,13 @@
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  },
  {
   "id": "383a7453d7edec1c1fb6ae5d",
   "name": "Self-Emptying Pocket",
-  "why": "\"you gain a +2 item bonus to your Performance check ... you take a -2 item penalty\" had no effect; \"Frequency once per day\"",
+  "why": "\"you gain a +2 item bonus to your Performance check ... you take a -2 item penalty\" had no effect; it had no Use button",
   "ops": [
    {
     "push": "data.useEffects",
@@ -592,20 +580,13 @@
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  },
  {
   "id": "e98453e93ebe44567949d9aa",
   "name": "Stone of Unrivaled Skill",
-  "why": "\"For the next 10 minutes, you gain a +3 status bonus to skill checks using the skill you chose\" had no effect; \"Frequency once per day\"",
+  "why": "\"For the next 10 minutes, you gain a +3 status bonus to skill checks using the skill you chose\" had no effect; it had no Use button",
   "ops": [
    {
     "push": "data.useEffects",
@@ -616,13 +597,6 @@
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  },
@@ -642,126 +616,77 @@
  {
   "id": "a41a7af691b74ef94d333185",
   "name": "Bottomless Purse",
-  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "why": "\"Frequency once per day\": it had no Use button",
   "ops": [
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  },
  {
   "id": "23b942ed63b7109bb9003cd9",
   "name": "Cloak of the False Foe",
-  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "why": "\"Frequency once per day\": it had no Use button",
   "ops": [
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  },
  {
   "id": "fd41e41285dcb58355dbf34a",
   "name": "Golden Goose",
-  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "why": "\"Frequency once per day\": it had no Use button",
   "ops": [
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  },
  {
   "id": "8f805457c78ed9c2d66c753c",
   "name": "Key to the Stomach",
-  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "why": "\"Frequency once per day\": it had no Use button",
   "ops": [
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  },
  {
   "id": "5d271b9f3c28a3f80507a922",
   "name": "Lost Ember",
-  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "why": "\"Frequency once per day\": it had no Use button",
   "ops": [
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  },
  {
   "id": "c7c74c97d5ef50ee45fcdf48",
   "name": "Silent Bell",
-  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "why": "\"Frequency once per day\": it had no Use button",
   "ops": [
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  },
  {
   "id": "183a0a0a09866b24471db9ab",
   "name": "Vial of the Immortal Wellspring",
-  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "why": "\"Frequency once per day\": it had no Use button",
   "ops": [
    {
     "set": "data.hasUseBtn",
     "to": true
-   },
-   {
-    "set": "data.uses",
-    "to": {
-     "max": 1,
-     "value": 1
-    }
    }
   ]
  }

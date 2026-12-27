@@ -31,7 +31,7 @@ const find = (type, name, slug) => {
 };
 
 // Rows as the sheets keep them
-function wrap(list, row, key) {
+function wrap(list, row, key, slug) {
   const base = (name, unidentifiedName, d) => ({ _id: id("row", key), name, unidentifiedName, recordType: "records", identified: true, data: d });
   if (list === "modifiers") {
     if (!row.type) throw new Error("a modifier needs a type");
@@ -46,6 +46,11 @@ function wrap(list, row, key) {
     if (d.query && typeof d.query !== "string") d.query = JSON.stringify(d.query);
     if (d.predicate && typeof d.predicate !== "string") d.predicate = JSON.stringify(d.predicate);
     return base("Feature Choice", "Choice Set", d);
+  }
+  if (list === "innateSpells") {
+    const { spellName, ...rest } = row;
+    const spell = spellName ? find("spells", spellName, slug).record : null;
+    return base(spell?.name || "Chosen spell", "Innate Spell", { ...rest, ...(spell ? { spell: JSON.stringify({ _id: spell._id, name: spell.name }) } : {}) });
   }
   if (list === "proficiencies") return base("Proficiency", "Proficiency", { ...row, rank: String(row.rank) });
   if (list === "flags" || list === "conditionalGrants" || list === "toggleOptions") return base("New Record", "Record", row);
@@ -109,7 +114,7 @@ function button(op, slug) {
   }
 }
 
-const LISTS = new Set(["modifiers", "choices", "proficiencies", "flags", "conditionalGrants", "toggleOptions", "rules", "effects", "useEffects", "providesItems", "features", "actions"]);
+const LISTS = new Set(["modifiers", "choices", "proficiencies", "flags", "conditionalGrants", "toggleOptions", "rules", "effects", "useEffects", "providesItems", "features", "actions", "innateSpells"]);
 function apply(record, op, slug, key) {
   if (op.set !== undefined) {
     const { parent, key: k } = walk(record, op.set);
@@ -120,9 +125,16 @@ function apply(record, op, slug, key) {
     if (k === "predicate" && to && typeof to !== "string" && !/^rules/.test(op.set)) to = JSON.stringify(to);
     if (LISTS.has(k) && Array.isArray(to)) to = to.map((r, i) => (["effects", "useEffects", "providesItems", "features"].includes(k) ? entry(k, r, slug, `${key}|${i}`) : r._id ? r : wrap(k, r, `${key}|${i}`)));
     parent[k] = to;
+  } else if (op.push !== undefined && op.inline) {
+    // A feature with no record of its own (what a heritage asks or gives)
+    const { parent, key: k } = walk(record, op.push);
+    const data = { level: 1, type: "ancestryfeature", actionType: "passive", actions: "", description: "", traits: [], traitsList: [], ...op.inline };
+    delete data.name;
+    for (const list of Object.keys(data)) if (LISTS.has(list) && Array.isArray(data[list])) data[list] = data[list].map((row, i) => wrap(list, row, `${key}|${list}|${i}`, slug));
+    parent[k] = [...(parent[k] || []), { _id: id("inline", key), name: op.inline.name, recordType: "features", identified: true, unidentifiedName: "Feature", portrait: "/icons/fantasy/sundries/books/book-red-square.webp", data }];
   } else if (op.push !== undefined) {
     const { parent, key: k } = walk(record, op.push);
-    parent[k] = [...(parent[k] || []), ["effects", "useEffects", "providesItems", "features"].includes(k) ? entry(k, op.row, slug, key) : wrap(k, op.row, key)];
+    parent[k] = [...(parent[k] || []), ["effects", "useEffects", "providesItems", "features"].includes(k) ? entry(k, op.row, slug, key) : wrap(k, op.row, key, slug)];
   } else if (op.remove !== undefined) {
     const { parent, key: k } = walk(record, op.remove);
     if (Array.isArray(parent)) parent.splice(k, 1);

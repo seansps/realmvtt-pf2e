@@ -1,0 +1,216 @@
+[
+ {
+  "id": "5135beb7e0b4ac0f67229cf4",
+  "name": "Arise, Ye Worthy!",
+  "why": "\"You can cast Breath of Life as a divine innate spell once per day.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "spellName": "Breath of Life"
+    }
+   }
+  ]
+ },
+ {
+  "id": "77e42b395346ec5ceb9e8cf8",
+  "name": "Celestial Rebirth",
+  "why": "\"You can cast Breath of Life once per day as a 5th-rank innate divine spell and Heal twice per day as a 7th-rank innate divine spell. In addition, you can cast Raise Dead as a 10th-rank innate divine s\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Breath of Life"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "2",
+     "rank": "7",
+     "spellName": "Heal"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "10",
+     "spellName": "Raise Dead"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bad6e2235f441482305accfc",
+  "name": "Font of Life or Death",
+  "why": "\"Choose either Heal or Harm; you gain the chosen spell as an 8th rank innate spell you can cast three times per day. Your hierophant can cast these innate spells as well by expending one of your daily \"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose Heal or Harm",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Heal",
+         "Harm"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "3",
+     "rank": "8",
+     "fromChoice": "0"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ced7e6665640322b0dc0e534",
+  "name": "Patron's Glamour",
+  "why": "\"You gain Illusory Disguise as an innate spell of your patron's tradition, automatically heightened to the rank of your witch cantrips, but you can use it only to disguise yourself as the humanoid repr\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "rank": "half",
+     "spellName": "Illusory Disguise"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2451e226ce11da5cfe585a4e",
+  "name": "Patron's Whisper",
+  "why": "\"You gain Message as an innate cantrip of your former patron's tradition.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "0",
+     "spellName": "Message"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5f20f723fa850187f2046211",
+  "name": "Realm Strider",
+  "why": "\"You can cast Translocate as a 4th-rank divine innate spell at will.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "0",
+     "rank": "4",
+     "spellName": "Translocate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b36d41df98332df3b1d1ab9c",
+  "name": "Receive Prayers",
+  "why": "\"You gain the ability to cast Breath of Life once per day as a 5th-rank divine innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "5",
+     "spellName": "Breath of Life"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c81157eb92fd25570d605328",
+  "name": "Reprisal of the Fallen",
+  "why": "\"You can cast either a 9th-rank Invoke Spirits or Wails of the Damned once per day as an innate occult spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "9",
+     "pool": "day",
+     "spellName": "Invoke Spirits"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "occult",
+     "uses": "1",
+     "rank": "9",
+     "pool": "day",
+     "spellName": "Wails of the Damned"
+    }
+   }
+  ]
+ },
+ {
+  "id": "347a77afd6e06fb126a93b7b",
+  "name": "Seat of Power",
+  "why": "\"Once per day while within your seat of power, you can cast Cleanse Affliction as a 4th-rank innate divine spell or Sound Body as a 4th-rank innate divine spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "4",
+     "pool": "day",
+     "spellName": "Cleanse Affliction"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "4",
+     "pool": "day",
+     "spellName": "Sound Body"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b557177f30c59a335c72e86e",
+  "name": "Soul Vessel Mount",
+  "why": "\"Once per day, you can cast Seize Soul as a divine innate spell.\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "spellName": "Seize Soul"
+    }
+   }
+  ]
+ }
+]
