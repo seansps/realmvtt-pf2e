@@ -1,0 +1,630 @@
+[
+ {
+  "new": "effects",
+  "name": "Aura: Sandstorm",
+  "why": "\"a temporary sandstorm in a 30-foot emanation that lasts for 1 minute. Creatures within the emanation take a –4 circumstance penalty to Perception checks\"",
+  "record": {
+   "description": "<p>A sandstorm surrounds you in a 30-foot emanation. Creatures in it take a –4 circumstance penalty to Perception checks.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#C9A25B",
+      "faction": "all",
+      "effectId": "cab89a7d67bec328340521f2"
+     }
+    }
+   ]
+  },
+  "from": "cab89a7d67bec328340521f2"
+ },
+ {
+  "new": "effects",
+  "name": "Tortured Gaze (Burning)",
+  "why": "\"be wreathed in ghostly flames for 1 minute, negating its concealed condition and rendering it concealed if it would be invisible\"",
+  "record": {
+   "description": "<p>You're wreathed in ghostly flames. You can't be concealed, and if you would be invisible, you're concealed instead.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [],
+   "portrait": "/icons/fantasy/magic/death/skull-flames-white-blue.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mental Bind",
+  "why": "\"The creature takes a –10-foot status penalty to its Speeds for 1 round\"",
+  "record": {
+   "description": "<p>Spectral chains weigh on you: you take a –10-foot status penalty to your Speeds.</p>",
+   "duration": 1,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/demon/weighted-restraint.webp"
+  }
+ },
+ {
+  "id": "5dd273b3ba3f5bad22d1dc99",
+  "name": "Minister Of Tumult",
+  "why": "\"persistent bleed damage\"; Warped Fulu: \"If a creature then destroys the removed fulu ... the jiang-shi also loses their fast healing\": nothing could turn it off; Stance of Death: \"They assume one of the following stances\": nothing chose which",
+  "ops": [
+   {
+    "set": "data.actions[Stance of Death].data.modifiers[2].data.value",
+    "to": "1d10 bleed-persistent"
+   },
+   {
+    "set": "data.actions[Warped Fulu].data.toggleOptions",
+    "to": [
+     {
+      "_id": "e221d1d6ca3d2491f173091a",
+      "name": "Destroyed",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "warped-fulu:destroyed",
+       "group": ""
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Fast Healing 10].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "warped-fulu:destroyed"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Stance of Death].data.toggleOptions",
+    "to": [
+     {
+      "_id": "330d0b328204efcdea03765b",
+      "name": "Bone Corpse",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "stance-of-death:bone-corpse",
+       "group": "stance"
+      }
+     },
+     {
+      "_id": "d112c5f133884f5f1444b90b",
+      "name": "Cloudless Void",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "stance-of-death:cloudless-void",
+       "group": "stance"
+      }
+     },
+     {
+      "_id": "f7b5fe85c127193312b1d893",
+      "name": "Sundered Veins",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "stance-of-death:sundered-veins",
+       "group": "stance"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5b2a2aa9c2697507ddb110f3",
+  "name": "Mummy Prophet Of Set",
+  "why": "An affliction has its creature's level (13); Sand Rot had 0; Sandstorm: \"in a 30-foot emanation that lasts for 1 minute. Creatures within the emanation take a –4 circumstance penalty\": it was an effect to hand out one by one",
+  "ops": [
+   {
+    "set": "data.actions[Sand Rot].data.affliction.level",
+    "to": 13
+   },
+   {
+    "set": "data.actions[Sandstorm].data.effects",
+    "to": [
+     {
+      "name": "Aura: Sandstorm"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c21c6efaa66f285a58500258",
+  "name": "Pale Sovereign",
+  "why": "Bleed damage is always persistent; \"-2 to All Saves vs. Curses\" is untyped",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[0].data.damage",
+    "to": "4d8+8 slashing + 2d6 persistent bleed"
+   },
+   {
+    "set": "data.attacks[0].data.damageTooltip",
+    "to": "Roll 4d8+8 slashing + 2d6 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[0].data.criticalTooltip",
+    "to": "Roll 2 * (4d8+8 slashing + 2d6 persistent bleed) damage"
+   },
+   {
+    "set": "data.actions[-2 to All Saves vs. Curses].data.modifiers[0].data.modifierType",
+    "to": "none"
+   }
+  ]
+ },
+ {
+  "id": "e032ed5cf7c71c4755da32c3",
+  "name": "Priest Of Kabriri",
+  "why": "An affliction has its creature's level (5); Ghoul Fever had 0; \"as stage 2 (1 day)\"; \"as stage 4 (1 day)\"",
+  "ops": [
+   {
+    "set": "data.actions[Ghoul Fever].data.affliction.level",
+    "to": 5
+   },
+   {
+    "set": "data.actions[Ghoul Fever].data.affliction.stages[2].damage",
+    "to": [
+     "2d6 void"
+    ]
+   },
+   {
+    "set": "data.actions[Ghoul Fever].data.affliction.stages[4].damage",
+    "to": [
+     "2d6 void"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e54872e3fae3f96f5b0fd39b",
+  "name": "Tormented (Burning)",
+  "why": "\"Regeneration 10 (Deactivated by Fire)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing; Tortured Gaze: \"wreathed in ghostly flames for 1 minute\"",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 10 (Deactivated by Fire)].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Tortured Gaze].data.effects",
+    "row": {
+     "name": "Tortured Gaze (Burning)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6e9e515df8b3b7a64a05e374",
+  "name": "Tormented (Crushing)",
+  "why": "\"Regeneration 10 (Deactivated by Bludgeoning)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 10 (Deactivated by Bludgeoning)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "fad120523d1a78fee322beb2",
+  "name": "Tormented (Dislocation)",
+  "why": "\"Regeneration 10 (Deactivated by Bludgeoning)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 10 (Deactivated by Bludgeoning)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "b2c51bb0fb19e9525f572fad",
+  "name": "Tormented (Drowning)",
+  "why": "\"Regeneration 10 (Deactivated by Cold)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 10 (Deactivated by Cold)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "1743f5158d04e1c98372046e",
+  "name": "Tormented (Impalement)",
+  "why": "\"Regeneration 10 (Deactivated by Piercing)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 10 (Deactivated by Piercing)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "b80884d53cf1f5c3bc1ae8ee",
+  "name": "Tormented (Starvation)",
+  "why": "\"Regeneration 10 (Deactivated by Cold)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 10 (Deactivated by Cold)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "e0aa7d9640971a4a4245446b",
+  "name": "Llorona",
+  "why": "Funereal Touch: \"the llorona gains 10 temporary Hit Points for 1 hour\"",
+  "ops": [
+   {
+    "button": "data.actions[Funereal Touch].data.description",
+    "find": "10 temporary Hit Points",
+    "kind": "heal",
+    "formula": "10 temp"
+   }
+  ]
+ },
+ {
+  "id": "3ddfd52700c1c26de7a9983c",
+  "name": "Provincial Jiang-shi",
+  "why": "Warped Fulu: \"If a creature then destroys the removed fulu ... the jiang-shi also loses their fast healing\": nothing could turn it off",
+  "ops": [
+   {
+    "set": "data.actions[Warped Fulu].data.toggleOptions",
+    "to": [
+     {
+      "_id": "e221d1d6ca3d2491f173091a",
+      "name": "Destroyed",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "warped-fulu:destroyed",
+       "group": ""
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Fast Healing 10].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "warped-fulu:destroyed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fef9822ebacd165db8ae1d6b",
+  "name": "Obrousian",
+  "why": "Change Shape: \"This transformation increases their Speed to 25 feet\" (from 5)",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.toggleOptions",
+    "to": [
+     {
+      "_id": "c358fa8b0e953da7a7d2025e",
+      "name": "Humanoid",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:humanoid",
+       "group": "shape"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Change Shape].data.modifiers",
+    "row": {
+     "type": "speedBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": 20,
+     "predicate": [
+      "change-shape:humanoid"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "3b484dbabf157e04440340c9",
+  "name": "Pale Stranger",
+  "why": "Bullets of Vengeance: \"an additional 1d6 precision damage, or 2d6 precision damage against the one who murdered them. A creature who has never killed ... doesn't take this\": its predicates named nothing",
+  "ops": [
+   {
+    "set": "data.actions[Bullets of Vengeance].data.toggleOptions",
+    "to": [
+     {
+      "_id": "565f34598b5de22b11b21e61",
+      "name": "Target Murdered Them",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "target-murdered-pale-stranger",
+       "group": "target"
+      }
+     },
+     {
+      "_id": "9e5838b2369fc736c2c16e09",
+      "name": "Target Never Killed",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "target-never-killed",
+       "group": "target"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bullets of Vengeance].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:flintlock-pistol",
+     {
+      "not": "target-never-killed"
+     },
+     {
+      "not": "target-murdered-pale-stranger"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bullets of Vengeance].data.modifiers[1].data.predicate",
+    "to": [
+     "item:slug:flintlock-pistol",
+     "target-murdered-pale-stranger"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ecda46ea227a54ab5ed7e49f",
+  "name": "Stench (10 ft) (In the Aura)",
+  "why": "\"While within the aura, affected creatures take a -2 circumstance penalty to saves against disease and to recover from the sickened condition\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "self:condition:sickened",
+       {
+        "or": [
+         "item:trait:disease",
+         "action:retch"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "8292059dc4e67287e27cc28c",
+  "name": "Stench (15 ft) (In the Aura)",
+  "why": "\"While within the aura, affected creatures take a -2 circumstance penalty to saves against disease and to recover from the sickened condition\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "self:condition:sickened",
+       {
+        "or": [
+         "item:trait:disease",
+         "action:retch"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "7465952178520b9aee47e350",
+  "name": "Vetalarana Manipulator",
+  "why": "Its lists are \"Occult Prepared Spells\" and \"Occult Innate Spells\", and their tradition was divine",
+  "ops": [
+   {
+    "set": "data.spells[Occult Prepared Spells].data.tradition",
+    "to": "Occult"
+   },
+   {
+    "set": "data.spells[Occult Innate Spells].data.tradition",
+    "to": "Occult"
+   }
+  ]
+ },
+ {
+  "id": "0f30e6ddc0b62bfd71e88e6e",
+  "name": "Waldgeist",
+  "why": "Possess Tree prints \"branch (reach 15 feet) +20, Damage 2d12+9 bludgeoning\" and \"Speed 20 feet\", and it had neither",
+  "ops": [
+   {
+    "push": "data.actions[Possess Tree].data.modifiers",
+    "row": {
+     "type": "speedBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": 20,
+     "predicate": [
+      "possess-tree"
+     ]
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "a1fb770306eae5720cc5f41a",
+     "name": "Branch",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 20,
+      "strike1": "Strike +20",
+      "strike2": "+15 (MAP -5)",
+      "strike3": "+10 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "cc4fd3153f0b458c1bc4814a",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d12+9",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d12+9 bludgeoning) damage",
+      "damage": "2d12+9 bludgeoning",
+      "damageTooltip": "Roll 2d12+9 bludgeoning damage",
+      "traits": [
+       "Reach 15"
+      ],
+      "traitsList": [
+       {
+        "_id": "060038b063d8bc5853e9dfdf",
+        "name": "Reach 15",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": "<p>Only while it possesses a tree.</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "14284b06ac6370049c06df93",
+  "name": "Weight of Guilt",
+  "why": "Mental Bind: \"–10-foot status penalty to its Speeds for 1 round\"",
+  "ops": [
+   {
+    "push": "data.actions[Mental Bind].data.effects",
+    "row": {
+     "name": "Mental Bind"
+    }
+   }
+  ]
+ },
+ {
+  "id": "24d3580c3c11543f22578ec4",
+  "name": "Prowler Wight",
+  "why": "Drain Life: \"they gain 9 temporary Hit Points\": its effect, made for another book, reads a number no creature has and gives none; it had Drain Life, which it uses \"using an unarmed attack or their bound weapon\", on neither Strike (the hunter wight and commander do)",
+  "ops": [
+   {
+    "button": "data.actions[Drain Life].data.description",
+    "find": "9 temporary Hit Points",
+    "kind": "heal",
+    "formula": "9 temp"
+   },
+   {
+    "mend": "data.actions[Drain Life].data.description",
+    "find": "\n<p><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;09c836a0c8752afb7fa787e1&quot;,&quot;name&quot;:&quot;Drain Life&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Drain Life&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/unholy/hand-claw-glow-orange.webp&quot;},&quot;tooltip&quot;:&quot;Drain Life&quot;,&quot;type&quot;:&quot;effects&quot;}\">Drain Life</record-link></p>",
+    "to": "",
+    "reason": "a link the conversion added under the text, to an effect that gives nothing"
+   },
+   {
+    "set": "data.actions[Drain Life].data.effects",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Dagger].data.attackEffects",
+    "to": [
+     "Drain Life"
+    ]
+   },
+   {
+    "set": "data.attacks[Dagger].data.attackEffectsLabel",
+    "to": "(plus Drain Life)"
+   },
+   {
+    "set": "data.attacks[Claw].data.attackEffects",
+    "to": [
+     "Drain Life"
+    ]
+   },
+   {
+    "set": "data.attacks[Claw].data.attackEffectsLabel",
+    "to": "(plus Drain Life)"
+   }
+  ]
+ },
+ {
+  "id": "44fdde56db1bc2a83540791d",
+  "name": "Wight Commander",
+  "why": "Drain Life: \"they gain 12 temporary Hit Points\": its effect, made for another book, reads a number no creature has and gives none",
+  "ops": [
+   {
+    "button": "data.actions[Drain Life].data.description",
+    "find": "12 temporary Hit Points",
+    "kind": "heal",
+    "formula": "12 temp"
+   },
+   {
+    "mend": "data.actions[Drain Life].data.description",
+    "find": "\n<p><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;09c836a0c8752afb7fa787e1&quot;,&quot;name&quot;:&quot;Drain Life&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Drain Life&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/unholy/hand-claw-glow-orange.webp&quot;},&quot;tooltip&quot;:&quot;Drain Life&quot;,&quot;type&quot;:&quot;effects&quot;}\">Drain Life</record-link></p>",
+    "to": "",
+    "reason": "a link the conversion added under the text, to an effect that gives nothing"
+   },
+   {
+    "set": "data.actions[Drain Life].data.effects",
+    "to": []
+   }
+  ]
+ }
+]

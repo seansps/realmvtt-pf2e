@@ -1,0 +1,499 @@
+[
+ {
+  "new": "effects",
+  "name": "Desperate Meal",
+  "why": "\"takes a –10-foot status penalty to its Speeds for as long as it's sickened\"",
+  "record": {
+   "description": "<p>Your stomach is full of rocks and dirt: you take a –10-foot status penalty to your Speeds. Remove this effect when you're no longer sickened.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/biological/organ-stomach.webp"
+  }
+ },
+ {
+  "id": "4f3022206261b57166bab58b",
+  "name": "Bhuta",
+  "why": "Bleed damage is always persistent",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[0].data.damage",
+    "to": "2d12+13 piercing + 1d8 persistent bleed"
+   },
+   {
+    "set": "data.attacks[0].data.damageTooltip",
+    "to": "Roll 2d12+13 piercing + 1d8 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[0].data.criticalTooltip",
+    "to": "Roll 2 * (2d12+13 piercing + 1d8 persistent bleed) damage"
+   }
+  ]
+ },
+ {
+  "id": "b1bb692904ae012e3d35b7d5",
+  "name": "Child of Urgathoa",
+  "why": "An affliction has its creature's level (8); Pallid Plague had 0",
+  "ops": [
+   {
+    "set": "data.actions[Pallid Plague].data.affliction.level",
+    "to": 8
+   }
+  ]
+ },
+ {
+  "id": "20e317650cfac6400427b69e",
+  "name": "Decrepit Mummy",
+  "why": "An affliction has its creature's level (2); Lesser Mummy Rot had 0",
+  "ops": [
+   {
+    "set": "data.actions[Lesser Mummy Rot].data.affliction.level",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "3ff0dc9a45ecbb328d1b1cca",
+  "name": "Festering Gnasher",
+  "why": "An affliction has its creature's level (1); Brain Rot had 0",
+  "ops": [
+   {
+    "set": "data.actions[Brain Rot].data.affliction.level",
+    "to": 1
+   }
+  ]
+ },
+ {
+  "id": "462ca473b40449a7cb258a97",
+  "name": "Ghul",
+  "why": "Bleed damage is always persistent",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[0].data.damage",
+    "to": "2d8+4 piercing + 1d4 persistent bleed"
+   },
+   {
+    "set": "data.attacks[0].data.damageTooltip",
+    "to": "Roll 2d8+4 piercing + 1d4 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[0].data.criticalTooltip",
+    "to": "Roll 2 * (2d8+4 piercing + 1d4 persistent bleed) damage"
+   }
+  ]
+ },
+ {
+  "id": "b0dfee77f4a43647c6a8fe8c",
+  "name": "Ice Mummy",
+  "why": "An affliction has its creature's level (8); Cold Rot had 0",
+  "ops": [
+   {
+    "set": "data.actions[Cold Rot].data.affliction.level",
+    "to": 8
+   }
+  ]
+ },
+ {
+  "id": "ac7a828a0fa8f6eeb7e15598",
+  "name": "Jitterbone Contortionist",
+  "why": "\"persistent bleed damage\"; Osseous Defense prints \"bone spike +14 (finesse), Damage 2d8+2 piercing plus 1d6 persistent bleed\" and \"bone dart +14 (agile, thrown 20 feet), Damage 2d6+2 piercing\", which it didn't have; the bleed is in the Strike now",
+  "ops": [
+   {
+    "set": "data.actions[Osseous Defense].data.modifiers[2].data.value",
+    "to": "1d6 bleed-persistent"
+   },
+   {
+    "remove": "data.actions[Osseous Defense].data.modifiers[2]"
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "7b70296b03687cf18ed2d9f4",
+     "name": "Bone Spike",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+9 (MAP -5)",
+      "strike3": "+4 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "435cf03076e23e47de954c5b",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8+2",
+         "type": "piercing",
+         "category": ""
+        }
+       },
+       {
+        "_id": "8ed650860a348842ee4e59bc",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6",
+         "type": "bleed",
+         "category": "persistent"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8+2 piercing + 1d6 persistent bleed) damage",
+      "damage": "2d8+2 piercing + 1d6 persistent bleed",
+      "damageTooltip": "Roll 2d8+2 piercing + 1d6 persistent bleed damage",
+      "traits": [
+       "Finesse"
+      ],
+      "traitsList": [
+       {
+        "_id": "2ea0d14d558071c9813ee915",
+        "name": "Finesse",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": "<p>Only while Osseous Defense is active.</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "7a0621095f154c5aacefd833",
+     "name": "Bone Dart",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+10 (MAP -4)",
+      "strike3": "+6 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "a17a2eacc8d813e93bbaa9a8",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6+2",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6+2 piercing) damage",
+      "damage": "2d6+2 piercing",
+      "damageTooltip": "Roll 2d6+2 piercing damage",
+      "traits": [
+       "Agile",
+       "Thrown 20"
+      ],
+      "traitsList": [
+       {
+        "_id": "78335b0ae5289bce849f512d",
+        "name": "Agile",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "de851790654d580148d47bcf",
+        "name": "Thrown 20",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": "<p>Only while Osseous Defense is active.</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "32834636753a63339237843e",
+  "name": "Lacedon",
+  "why": "An affliction has its creature's level (2); Ghoul Fever had 0; \"as stage 2 (1 day)\"; \"as stage 4 (1 day)\"",
+  "ops": [
+   {
+    "set": "data.actions[Ghoul Fever].data.affliction.level",
+    "to": 2
+   },
+   {
+    "set": "data.actions[Ghoul Fever].data.affliction.stages[2].damage",
+    "to": [
+     "2d6 void"
+    ]
+   },
+   {
+    "set": "data.actions[Ghoul Fever].data.affliction.stages[4].damage",
+    "to": [
+     "2d6 void"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5326a7afff0999e17a411a44",
+  "name": "Corpse Sugi",
+  "why": "Take Root: \"the corpse sugi regains 10 HP\"",
+  "ops": [
+   {
+    "button": "data.actions[Take Root].data.description",
+    "find": "10 HP",
+    "kind": "heal",
+    "formula": "10"
+   }
+  ]
+ },
+ {
+  "id": "b6a8228ccb7fdd729c93c064",
+  "name": "Death Coach",
+  "why": "\"When a death coach has Collected a Soul, its Speeds double\": land and fly 60 feet",
+  "ops": [
+   {
+    "set": "data.actions[Soulbound Gallop].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Soulbound Gallop].data.predicateValue",
+    "to": "soulbound-gallop"
+   },
+   {
+    "push": "data.actions[Soulbound Gallop].data.modifiers",
+    "row": {
+     "type": "speedBonus",
+     "modifierType": "none",
+     "field": "all-speeds",
+     "value": 60,
+     "predicate": [
+      "soulbound-gallop"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "aae76d410db7b3fa6bba0799",
+  "name": "Desperate Hunger",
+  "why": "Desperate Meal: \"–10-foot status penalty to its Speeds for as long as it's sickened\"",
+  "ops": [
+   {
+    "push": "data.actions[Desperate Meal].data.effects",
+    "row": {
+     "name": "Desperate Meal"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a61fbca645b9b6e4681e0b5b",
+  "name": "Gallowdead",
+  "why": "Charge Chain: \"either deal an additional 4d6 void damage or have 120-foot reach\": nothing chose which",
+  "ops": [
+   {
+    "set": "data.actions[Charge Chain].data.toggleOptions",
+    "to": [
+     {
+      "_id": "c45a4945b6fc2abd9c3809cc",
+      "name": "Damage",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "charge-chain:damage",
+       "group": "charge"
+      }
+     },
+     {
+      "_id": "85f135a363bd438fbbdf753b",
+      "name": "Reach",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "charge-chain:reach",
+       "group": "charge"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b5f4e58cc8abe520c3568b79",
+  "name": "Ghost Stampede",
+  "why": "Routine: \"also takes 2d6 persistent bleed damage\"",
+  "ops": [
+   {
+    "button": "data.routine",
+    "find": "2d6 persistent bleed damage",
+    "kind": "damage",
+    "formula": "2d6 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "1661295fcf10fca517b997ed",
+  "name": "Iruxi Ossature",
+  "why": "\"It takes no damage from vitality or void energy\"; \"Non-lizardfolk creatures in difficult terrain ... are off-guard to the iruxi ossature\"",
+  "ops": [
+   {
+    "push": "data.actions[Twilight Spirit].data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Vitality",
+     "value": ""
+    }
+   },
+   {
+    "push": "data.actions[Twilight Spirit].data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Void",
+     "value": ""
+    }
+   },
+   {
+    "set": "data.actions[Terrain Advantage].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Terrain Advantage].data.predicateValue",
+    "to": "terrain-advantage"
+   },
+   {
+    "push": "data.actions[Terrain Advantage].data.modifiers",
+    "row": {
+     "type": "offGuardTarget",
+     "modifierType": "none",
+     "field": "",
+     "value": "",
+     "predicate": [
+      "terrain-advantage",
+      {
+       "not": "target:trait:lizardfolk"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c517468a0eebca29c5303ee1",
+  "name": "Shadow Rapier",
+  "why": "\"This shadow-shrouded rapier has a reach of 30 feet\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponTrait",
+     "value": "Reach 30",
+     "data": {
+      "predicate": [
+       "item:slug:rapier"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "900e95768130c44b0c34f7f5",
+  "name": "Hunter Wight",
+  "why": "Drain Life: \"they gain 7 temporary Hit Points\": its effect, made for another book, reads a number no creature has and gives none",
+  "ops": [
+   {
+    "button": "data.actions[Drain Life].data.description",
+    "find": "7 temporary Hit Points",
+    "kind": "heal",
+    "formula": "7 temp"
+   },
+   {
+    "mend": "data.actions[Drain Life].data.description",
+    "find": "\n<p><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;09c836a0c8752afb7fa787e1&quot;,&quot;name&quot;:&quot;Drain Life&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Drain Life&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/unholy/hand-claw-glow-orange.webp&quot;},&quot;tooltip&quot;:&quot;Drain Life&quot;,&quot;type&quot;:&quot;effects&quot;}\">Drain Life</record-link></p>",
+    "to": "",
+    "reason": "a link the conversion added under the text, to an effect that gives nothing"
+   },
+   {
+    "set": "data.actions[Drain Life].data.effects",
+    "to": []
+   }
+  ]
+ }
+]

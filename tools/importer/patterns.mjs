@@ -78,6 +78,12 @@ function tidyText(html, name, theirs, basics, where) {
     note("buttons that read the target's level", name);
     return "const record = [ourToken, records?.[0]].filter(Boolean).map((own) => ({ ...own, data: own.data || own.record?.data || {} }))[0];";
   });
+  // A temporary Hit Points button that only showed a number: a healing roll
+  // of "temp", with its Apply button
+  out = out.replace(/api\.promptRoll\(((?:\\*(?:&quot;|"))|')Temporary Hit Points\1, *\1([\dd+ -]+)\1, \[\], \{\}, \1\1\);/g, (_, q, dice) => {
+    note("temporary Hit Points buttons", name);
+    return `executeDamageMacro('${dice} temp', 'healing', 'Temporary Hit Points');`;
+  });
   // "[Fortitude Save] saving throw"
   out = out.replace(/(<record-link\b[^>]*>(?:Basic |basic )?(?:Fortitude|Reflex|Will)) (?:Save|save)(<\/record-link>\s*sav(?:e|ing throw))/g, (_, open, rest) => {
     note("labels that doubled a word", name);

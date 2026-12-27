@@ -12208,7 +12208,7 @@ function getWeaponDamageInfo(record, weapon) {
       trait.toLowerCase().startsWith("deadly"),
     );
     if (deadlyTrait) {
-      const match = deadlyTrait.match(/deadly[\s\-]*(d\d+)/i);
+      const match = deadlyTrait.match(/deadly[\s\-]*(\d*d\d+)/i);
       if (match) {
         deadlyDie = match[1].toLowerCase();
       }
@@ -12301,7 +12301,7 @@ function getWeaponDamageInfo(record, weapon) {
   );
   if (deadlyTrait) {
     // Match with optional space or hyphen between "deadly" and die size
-    const match = deadlyTrait.match(/deadly[\s\-]*(d\d+)/i);
+    const match = deadlyTrait.match(/deadly[\s\-]*(\d*d\d+)/i);
     if (match) {
       deadlyDie = match[1].toLowerCase(); // e.g., "d10"
     }
@@ -15408,12 +15408,14 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical, options =
     }
 
     // Number of deadly dice = 1 + striking rune level
-    const numDeadlyDice = 1 + strikingRuneLevel;
+    // A monster's can be several already ("Deadly 2d10")
+    const deadlySize = deadlyDie.replace(/^\d+/, "");
+    const numDeadlyDice = (parseInt(deadlyDie, 10) || 1) + strikingRuneLevel;
 
     // Add deadly dice modifier
     const deadlyMod = {
       name: `Deadly`,
-      value: `${numDeadlyDice}${deadlyDie}`,
+      value: `${numDeadlyDice}${deadlySize}`,
       active: true,
       type: damageType,
       valueType: "string",

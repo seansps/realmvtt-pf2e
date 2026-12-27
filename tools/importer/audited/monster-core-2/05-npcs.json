@@ -1,0 +1,1059 @@
+[
+ {
+  "new": "effects",
+  "name": "Specious Suggestion",
+  "why": "\"a critical success bolsters the target and grants them a +1 status bonus to Will saves for 1 hour\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/control/hypnosis-mesmerism-eye.webp",
+   "description": "<p>You shook off the carbuncle's suggestion: you gain a +1 status bonus to Will saves.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "will",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "2b15cefe0988638e21d3fc17",
+  "name": "Carbuncle",
+  "why": "\"grants them a +1 status bonus to Will saves for 1 hour\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Specious Suggestion].data.effects",
+    "row": {
+     "name": "Specious Suggestion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "562714d8229e0c4d5d870cd3",
+  "name": "Carnivorous Blob",
+  "why": "Engulf's \"Reflex save with the listed DC\" (33) had no button",
+  "ops": [
+   {
+    "button": "data.actions[Engulf].data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 33
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Calming Presence",
+  "why": "\"The creature's attack rolls take a -1 status penalty for 1 round\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/fey/fey-touch-orb.webp",
+   "description": "<p>You take a –1 status penalty to attack rolls.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "e2868e8ccdf63eee054cb0bd",
+  "name": "Catrina",
+  "why": "\"attack rolls take a -1 status penalty for 1 round\" had nothing to apply; its Strikes deliver Shepherd's Touch, \"with the effects of a ghost touch property rune\"",
+  "ops": [
+   {
+    "push": "data.actions[Calming Presence].data.effects",
+    "row": {
+     "name": "Calming Presence"
+    }
+   },
+   {
+    "set": "data.attacks[Fist].data.attackEffects",
+    "to": [
+     "Shepherd's Touch"
+    ]
+   },
+   {
+    "set": "data.attacks[Fist].data.attackEffectsLabel",
+    "to": "(plus Shepherd's Touch)"
+   },
+   {
+    "push": "data.actions[Shepherd's Touch].data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "field": "",
+     "value": "Ghost Touch",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d9504c216268ae143c556288",
+  "name": "Cave Giant",
+  "why": "\"The giant attempts an Athletics check against the target's Reflex DC\"",
+  "ops": [
+   {
+    "button": "data.actions[Smear].data.description",
+    "find": "Athletics check",
+    "kind": "skill",
+    "skill": "athletics"
+   }
+  ]
+ },
+ {
+  "id": "fea4380d3cb419bdddec3177",
+  "name": "Cavern Troll",
+  "why": "\"a -4 circumstance penalty to their Perception DC against Deception checks\" waited on an option a DC never gets",
+  "ops": [
+   {
+    "set": "data.actions[Easily Misled].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:create-a-diversion",
+       "action:feint",
+       "action:impersonate",
+       "action:lie"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fe5ceb5ab0733503de6aeb8f",
+  "name": "Champion Automaton",
+  "why": "\"takes 3d6 bludgeoning and 3d6 fire damage\": the bludgeoning had no button; the DC 29 Reflex save rolled a skill that doesn't exist",
+  "ops": [
+   {
+    "button": "data.actions[Arcane Slam].data.description",
+    "find": "3d6 bludgeoning",
+    "kind": "damage",
+    "formula": "3d6 bludgeoning"
+   },
+   {
+    "unlink": "data.actions[Spinning Toss].data.description",
+    "find": "Refex Check (DC 29)"
+   },
+   {
+    "button": "data.actions[Spinning Toss].data.description",
+    "find": "Refex Check (DC 29)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 29
+   },
+   {
+    "button": "data.actions[Spinning Toss].data.description",
+    "find": "Athletics check",
+    "kind": "skill",
+    "skill": "athletics"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "All Becomes Flame (Success)",
+  "why": "\"The creature is cursed for 1 round\"; \"any damage the cursed creature would deal by any means becomes fire damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/fire/fire-manipulation-magic.webp",
+   "description": "<p>Any damage you deal becomes fire damage. You can suppress the curse for 1 round as an action.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "weaponDamageType",
+     "value": "fire"
+    },
+    {
+     "type": "spellDamageType",
+     "value": "fire"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "All Becomes Flame (Failure)",
+  "why": "\"the curse's duration is 1 hour\"; \"any damage the cursed creature would deal by any means becomes fire damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/fire/fire-manipulation-magic.webp",
+   "description": "<p>Any damage you deal becomes fire damage. You can suppress the curse for 1 round as an action.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "weaponDamageType",
+     "value": "fire"
+    },
+    {
+     "type": "spellDamageType",
+     "value": "fire"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "All Becomes Flame (Critical Failure)",
+  "why": "\"the curse's duration is 1 day\"; \"any damage the cursed creature would deal by any means becomes fire damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/fire/fire-manipulation-magic.webp",
+   "description": "<p>Any damage you deal becomes fire damage. You can suppress the curse for 1 round as an action.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "weaponDamageType",
+     "value": "fire"
+    },
+    {
+     "type": "spellDamageType",
+     "value": "fire"
+    }
+   ]
+  }
+ },
+ {
+  "id": "6112f143dbf73f243abadb25",
+  "name": "Cinder Dragon (Ancient, Spellcaster)",
+  "why": "\"any damage the cursed creature would deal by any means becomes fire damage\" had nothing to apply; Dragon Heat lacked the traits it has on the adult",
+  "ops": [
+   {
+    "push": "data.actions[All Becomes Flame].data.effects",
+    "row": {
+     "name": "All Becomes Flame (Success)"
+    }
+   },
+   {
+    "push": "data.actions[All Becomes Flame].data.effects",
+    "row": {
+     "name": "All Becomes Flame (Failure)"
+    }
+   },
+   {
+    "push": "data.actions[All Becomes Flame].data.effects",
+    "row": {
+     "name": "All Becomes Flame (Critical Failure)"
+    }
+   },
+   {
+    "set": "data.actions[Dragon Heat].data.traits",
+    "to": [
+     "Aura",
+     "Fire",
+     "Primal"
+    ]
+   },
+   {
+    "set": "data.actions[Dragon Heat].data.traitsList",
+    "to": [
+     {
+      "_id": "400a5af32188b8a11ac624c7",
+      "name": "Aura",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "e57b2c68b2b0dfc728255129",
+      "name": "Fire",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "d4bf7c7a2ec4e6e77c9f70cf",
+      "name": "Primal",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b307c61e40ef628b00e6d426",
+  "name": "Cinder Dragon (Ancient)",
+  "why": "\"any damage the cursed creature would deal by any means becomes fire damage\" had nothing to apply; Dragon Heat lacked the traits it has on the adult",
+  "ops": [
+   {
+    "push": "data.actions[All Becomes Flame].data.effects",
+    "row": {
+     "name": "All Becomes Flame (Success)"
+    }
+   },
+   {
+    "push": "data.actions[All Becomes Flame].data.effects",
+    "row": {
+     "name": "All Becomes Flame (Failure)"
+    }
+   },
+   {
+    "push": "data.actions[All Becomes Flame].data.effects",
+    "row": {
+     "name": "All Becomes Flame (Critical Failure)"
+    }
+   },
+   {
+    "set": "data.actions[Dragon Heat].data.traits",
+    "to": [
+     "Aura",
+     "Fire",
+     "Primal"
+    ]
+   },
+   {
+    "set": "data.actions[Dragon Heat].data.traitsList",
+    "to": [
+     {
+      "_id": "4e7308271701a3e625326ef9",
+      "name": "Aura",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "536c101db9131f86b50744a9",
+      "name": "Fire",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "0d4bcfdf2f047b94f7e365b5",
+      "name": "Primal",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7e0ef40f1d4960d05f96d9dd",
+  "name": "Clockwork Dragon",
+  "why": "Its jaws and claws are adamantine, which resistances never saw; \"DC 35 Thievery\"",
+  "ops": [
+   {
+    "set": "data.attacks[Adamantine Jaws].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Adamantine Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "button": "data.actions[Wind-Up].data.description",
+    "find": "DC 35 Thievery",
+    "kind": "skill",
+    "skill": "thievery",
+    "dc": 35
+   }
+  ]
+ },
+ {
+  "id": "9b787ae6a02f166fcf157158",
+  "name": "Clockwork Mage",
+  "why": "\"DC 26 Thievery\" and \"DC 31 Thievery\"",
+  "ops": [
+   {
+    "button": "data.actions[Wind-Up].data.description",
+    "find": "DC 26 Thievery",
+    "kind": "skill",
+    "skill": "thievery",
+    "dc": 26
+   },
+   {
+    "button": "data.actions[Clockwork Wand].data.description",
+    "find": "DC 31 Thievery",
+    "kind": "skill",
+    "skill": "thievery",
+    "dc": 31
+   }
+  ]
+ },
+ {
+  "id": "bf86e7282a51b436958ce94a",
+  "name": "Clockwork Soldier",
+  "why": "\"DC 22 Thievery\"",
+  "ops": [
+   {
+    "button": "data.actions[Wind-Up].data.description",
+    "find": "DC 22 Thievery",
+    "kind": "skill",
+    "skill": "thievery",
+    "dc": 22
+   }
+  ]
+ },
+ {
+  "id": "eaac7a759d9cffb0f21b5dfe",
+  "name": "Clockwork Spy",
+  "why": "\"DC 14 Thievery\"",
+  "ops": [
+   {
+    "button": "data.actions[Record Audio].data.description",
+    "find": "DC 14 Thievery",
+    "kind": "skill",
+    "skill": "thievery",
+    "dc": 14
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Evade",
+  "why": "\"the swarm gains a +1 circumstance bonus to AC against the triggering attack\"",
+  "record": {
+   "portrait": "/icons/fantasy/features/classes/improved-evasion.webp",
+   "description": "<p>You gain a +1 circumstance bonus to AC against the triggering attack.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "013de1c90adb7cf94b0525d3",
+  "name": "Compsognathus Swarm",
+  "why": "\"a +1 circumstance bonus to AC against the triggering attack\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Evade].data.effects",
+    "row": {
+     "name": "Evade"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ae29613acdd62cf54e6e5e51",
+  "name": "Coral Dragon (Adult, Spellcaster)",
+  "why": "Its tail lists Knockdown, which it didn't have",
+  "ops": [
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Knockdown",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Knockdown in its damage entry</p><hr /><p><strong>Effect</strong> The monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f7051d7775e62bc7d2f69353&quot;,&quot;name&quot;:&quot;Trip&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Trip&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Trip&quot;,&quot;type&quot;:&quot;actions&quot;}\">Trip</record-link> the creature. This attempt neither applies nor counts toward the monster's multiple attack penalty.</p>",
+      "traits": [],
+      "traitsList": []
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "201d07fed9dc4ed9febf9bdf"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9f13d9b4c1a91e620b848546",
+  "name": "Coral Dragon (Adult)",
+  "why": "Its tail lists Knockdown, which it didn't have",
+  "ops": [
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Knockdown",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Knockdown in its damage entry</p><hr /><p><strong>Effect</strong> The monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f7051d7775e62bc7d2f69353&quot;,&quot;name&quot;:&quot;Trip&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Trip&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Trip&quot;,&quot;type&quot;:&quot;actions&quot;}\">Trip</record-link> the creature. This attempt neither applies nor counts toward the monster's multiple attack penalty.</p>",
+      "traits": [],
+      "traitsList": []
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "1e4a30b425c899332da6f137"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c8291229f83b4c25e1c4b3cc",
+  "name": "Coral Dragon (Ancient, Spellcaster)",
+  "why": "Its Strikes list Improved Grab and Improved Knockdown, not Improved Push; \"50 temporary Hit Points and resistance 10\" had nothing to apply",
+  "ops": [
+   {
+    "remove": "data.actions[Improved Push]"
+   },
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Improved Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "free",
+      "actions": "free",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Trigger</strong> The monster's last action was a successful Strike that lists Improved Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with as a free action. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Improved Grab as an action and choose one creature it's grabbing or restraining with an appendage that has Improved Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [],
+      "traitsList": []
+     },
+     "portrait": "/icons/fantasy/actions/FreeAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "912383dd5ea6d33e195d3f42"
+    }
+   },
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Improved Knockdown",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "free",
+      "actions": "free",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Trigger</strong> The monster's last action was a successful Strike that lists Improved Knockdown in its damage entry</p><hr /><p><strong>Effect</strong> The monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f7051d7775e62bc7d2f69353&quot;,&quot;name&quot;:&quot;Trip&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Trip&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Trip&quot;,&quot;type&quot;:&quot;actions&quot;}\">Trip</record-link> the creature as a free action. This attempt neither applies nor counts toward the monster's multiple attack penalty.</p>",
+      "traits": [],
+      "traitsList": []
+     },
+     "portrait": "/icons/fantasy/actions/FreeAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "0569db0ec06b9bcfb5e00ced"
+    }
+   },
+   {
+    "push": "data.actions[Reef Armor].data.effects",
+    "row": {
+     "name": "Reef Armor"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9c9287f34fbffe319a164c13",
+  "name": "Coral Dragon (Ancient)",
+  "why": "Its jaws list Improved Grab, which it didn't have",
+  "ops": [
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Improved Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "free",
+      "actions": "free",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Trigger</strong> The monster's last action was a successful Strike that lists Improved Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with as a free action. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Improved Grab as an action and choose one creature it's grabbing or restraining with an appendage that has Improved Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [],
+      "traitsList": []
+     },
+     "portrait": "/icons/fantasy/actions/FreeAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "8e334789edfed910909ad81a"
+    }
+   }
+  ]
+ },
+ {
+  "id": "91721a96537116cd2e21c88a",
+  "name": "Cunning Fox",
+  "why": "\"a +2 status bonus to their attack and damage rolls\": the attack bonus was missing; \"loses their immunities and resistances\": the bond took none away",
+  "ops": [
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[4]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[3]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[2]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "type": "suppressIWR",
+     "field": "immunity-resistance",
+     "value": "bleed,disease,paralyzed,poison,precision,all-damage",
+     "predicate": [
+      "bond-with-mortal"
+     ],
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "status",
+     "value": 2,
+     "predicate": [
+      "bond-with-mortal"
+     ],
+     "field": "all"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Glow",
+  "why": "\"20 feet. The colorful runes that decorate a d'ziriak's body create dim light\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/runes/glowing-rune-stone-3.webp",
+   "description": "<p>Your runes shed dim light in a 20-foot emanation. You lose the glow for 24 hours after a Dazzling Burst.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "20",
+      "intensity": 1,
+      "color": "#b98cff",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "42f5a6e7a789edbab420e833",
+  "name": "D'ziriak",
+  "why": "\"20 feet. The colorful runes ... create dim light\"",
+  "ops": [
+   {
+    "push": "data.actions[Glow].data.effects",
+    "row": {
+     "name": "Glow"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Watery Void",
+  "why": "\"a -5-foot circumstance penalty to their Speeds while in the void\", \"a -10-foot circumstance penalty\" on a failure",
+  "record": {
+   "portrait": "/icons/fantasy/magic/water/vortex-water-whirlpool.webp",
+   "description": "<p>You take a circumstance penalty to your Speeds while in the void.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.wateryVoid",
+     "valueType": "object",
+     "value": {
+      "prompt": "Result of the save?",
+      "choices": [
+       {
+        "label": "Success (-5 feet)",
+        "value": "5"
+       },
+       {
+        "label": "Failure or Critical Failure (-10 feet)",
+        "value": "10"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": "@record.data.effects.wateryVoid"
+    }
+   ]
+  }
+ },
+ {
+  "id": "e211fb3fb0858d0bcb814651",
+  "name": "Deep One Elder",
+  "why": "\"a -10-foot circumstance penalty to their Speeds while in the void\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Watery Void].data.effects",
+    "row": {
+     "name": "Watery Void"
+    }
+   }
+  ]
+ },
+ {
+  "id": "caea8f4a6f9d2f32c5b8c65f",
+  "name": "Deep One Hybrid",
+  "why": "\"a +2 circumstance bonus to initiative rolls and Reflex saves while swimming\": initiative was missing",
+  "ops": [
+   {
+    "push": "data.actions[Natural Swimmer].data.modifiers",
+    "row": {
+     "type": "initiativeBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "terrain:water"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Whisper Earworm",
+  "why": "\"takes a -4 status penalty to Will saves against effects from unholy creatures\"",
+  "record": {
+   "portrait": "/icons/fantasy/spells/dream-message.webp",
+   "description": "<p>You take a –4 status penalty to Will saves against effects from unholy creatures, until you unlearn the truth the deimavigga spoke.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "will",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "item:trait:unholy"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "a4bc6acf43106477ea0b0eae",
+  "name": "Deimavigga",
+  "why": "\"a -4 status penalty to Will saves against effects from unholy creatures\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Whisper Earworm].data.effects",
+    "row": {
+     "name": "Whisper Earworm"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8d30cb453ca7e121bae3b37f",
+  "name": "Denizen of Leng",
+  "why": "Bleed damage is persistent: the kukri dealt it once",
+  "ops": [
+   {
+    "set": "data.attacks[Kukri].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[Kukri].data.damage",
+    "to": "2d6+6 slashing + 1d6 persistent bleed"
+   },
+   {
+    "set": "data.attacks[Kukri].data.damageTooltip",
+    "to": "Roll 2d6+6 slashing + 1d6 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[Kukri].data.criticalTooltip",
+    "to": "Roll 2 * (2d6+6 slashing + 1d6 persistent bleed) damage"
+   }
+  ]
+ },
+ {
+  "id": "201d902a7725d1ffa260c726",
+  "name": "Despair Dragon (Adult, Spellcaster)",
+  "why": "\"gaining 5d8 temporary Hit Points\" had no button; \"a -4 circumstance penalty to any checks related to speaking\" had no switch",
+  "ops": [
+   {
+    "button": "data.actions[Consume Fear].data.description",
+    "find": "5d8 temporary Hit Points",
+    "kind": "heal",
+    "formula": "5d8 temp"
+   },
+   {
+    "set": "data.actions[Tongue Decoy].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Tongue Decoy].data.predicateValue",
+    "to": "tongue-decoy"
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "deception",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "intimidation",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1b30bb839baa96ff1ba99277",
+  "name": "Despair Dragon (Adult)",
+  "why": "\"gaining 5d8 temporary Hit Points\" had no button; \"a -4 circumstance penalty to any checks related to speaking\" had no switch",
+  "ops": [
+   {
+    "button": "data.actions[Consume Fear].data.description",
+    "find": "5d8 temporary Hit Points",
+    "kind": "heal",
+    "formula": "5d8 temp"
+   },
+   {
+    "set": "data.actions[Tongue Decoy].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Tongue Decoy].data.predicateValue",
+    "to": "tongue-decoy"
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "deception",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "intimidation",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "865a108af4e0678b5cd38680",
+  "name": "Despair Dragon (Ancient, Spellcaster)",
+  "why": "\"gaining 7d8 temporary Hit Points\" had no button; \"a -4 circumstance penalty to any checks related to speaking\" had no switch",
+  "ops": [
+   {
+    "button": "data.actions[Consume Fear].data.description",
+    "find": "7d8 temporary Hit Points",
+    "kind": "heal",
+    "formula": "7d8 temp"
+   },
+   {
+    "set": "data.actions[Tongue Decoy].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Tongue Decoy].data.predicateValue",
+    "to": "tongue-decoy"
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "deception",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "intimidation",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "899b9c03df738ebe79eff2cb",
+  "name": "Despair Dragon (Ancient)",
+  "why": "\"gaining 7d8 temporary Hit Points\" had no button; \"a -4 circumstance penalty to any checks related to speaking\" had no switch",
+  "ops": [
+   {
+    "button": "data.actions[Consume Fear].data.description",
+    "find": "7d8 temporary Hit Points",
+    "kind": "heal",
+    "formula": "7d8 temp"
+   },
+   {
+    "set": "data.actions[Tongue Decoy].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Tongue Decoy].data.predicateValue",
+    "to": "tongue-decoy"
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "deception",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Tongue Decoy].data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "modifierType": "circumstance",
+     "field": "intimidation",
+     "value": 4,
+     "predicate": [
+      "tongue-decoy"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "47993d9e0e7afba8884c9d25",
+  "name": "Despair Dragon (Young, Spellcaster)",
+  "why": "\"gaining 4d8 temporary Hit Points\" had no button",
+  "ops": [
+   {
+    "button": "data.actions[Consume Fear].data.description",
+    "find": "4d8 temporary Hit Points",
+    "kind": "heal",
+    "formula": "4d8 temp"
+   }
+  ]
+ }
+]

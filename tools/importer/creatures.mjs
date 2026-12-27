@@ -232,6 +232,15 @@ for (const { book, type, record } of data) {
     if (nameKey(ability.name) === nameKey("All-Around Vision") && !(a.modifiers || []).length) (a.modifiers = [{ _id: id("vision", record._id), name: "New Modifier", unidentifiedName: "Modifier", recordType: "records", identified: true, data: { active: true, valueType: "number", type: "offGuardPrevention", modifierType: "none", field: "flanking", value: "99" } }]), note("All-Around Vision", who);
   }
 
+  // ---- Bleed is always persistent
+  for (const attack of d.attacks || []) for (const roll of attack.data.damageRolls || []) {
+    if (roll.data.type !== "bleed" || roll.data.category) continue;
+    roll.data.category = "persistent";
+    const said = `${roll.data.formula} bleed`;
+    for (const k of ["damage", "damageTooltip", "criticalTooltip"]) if (attack.data[k]) attack.data[k] = attack.data[k].replaceAll(said, `${roll.data.formula} persistent bleed`);
+    note("bleed on Strikes", `${who}: ${attack.name}`);
+  }
+
   // ---- A Strike on the default icon: its weapon's, or its kind's
   // (strike-icons.json, picked by eye)
   for (const attack of d.attacks || []) {

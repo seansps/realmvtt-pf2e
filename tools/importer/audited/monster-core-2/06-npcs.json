@@ -1,0 +1,1317 @@
+[
+ {
+  "id": "ad07cf2eba704f0dd60458ab",
+  "name": "Despair Dragon (Young)",
+  "why": "\"gaining 4d8 temporary Hit Points\" had no button",
+  "ops": [
+   {
+    "button": "data.actions[Consume Fear].data.description",
+    "find": "4d8 temporary Hit Points",
+    "kind": "heal",
+    "formula": "4d8 temp"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Ebbing Cloud",
+  "why": "\"15 feet. Destiny tempests surround themselves with thoughts of averted fates\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/air/fog-gas-smoke-purple-blue.webp",
+   "description": "<p>15 feet. Creatures in the area moving toward the destiny tempest treat it as difficult terrain.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "15",
+      "color": "#6A4FB3",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "9a996ef05d1296c591a2bc12",
+  "name": "Destiny Tempest",
+  "why": "\"15 feet\": Ebbing Cloud showed no range",
+  "ops": [
+   {
+    "push": "data.actions[Ebbing Cloud].data.effects",
+    "row": {
+     "name": "Aura: Ebbing Cloud"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Warped Space",
+  "why": "\"100 feet. The dibrasgorth's presence distorts the fabric of space\"",
+  "record": {
+   "portrait": "/icons/fantasy/spells/distortion-lens.webp",
+   "description": "<p>100 feet. Any other creature who uses a teleportation effect or spell within the aura must attempt a DC 33 Fortitude save or become sickened 2.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "100",
+      "color": "#8A5A2B",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "4c6f9b7291827926f68b79b2",
+  "name": "Dibrasgorth",
+  "why": "\"100 feet\": Warped Space showed no range; \"gains 10 temporary Hit Points\"",
+  "ops": [
+   {
+    "push": "data.actions[Warped Space].data.effects",
+    "row": {
+     "name": "Aura: Warped Space"
+    }
+   },
+   {
+    "button": "data.actions[Draining Bite].data.description",
+    "find": "10 temporary Hit Points",
+    "kind": "heal",
+    "formula": "10 temp"
+   }
+  ]
+ },
+ {
+  "id": "1c47cff09b7da9c2dca13abe",
+  "name": "Dig-Widget",
+  "why": "Bleed damage is persistent: the drill dealt it once; \"The DC is 22\" for a Thievery check",
+  "ops": [
+   {
+    "set": "data.attacks[Drill].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[Drill].data.damage",
+    "to": "2d6+4 piercing + 1d6 persistent bleed"
+   },
+   {
+    "set": "data.attacks[Drill].data.damageTooltip",
+    "to": "Roll 2d6+4 piercing + 1d6 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[Drill].data.criticalTooltip",
+    "to": "Roll 2 * (2d6+4 piercing + 1d6 persistent bleed) damage"
+   },
+   {
+    "button": "data.actions[Mechanical Vulnerability].data.description",
+    "find": "DC is 22",
+    "kind": "skill",
+    "skill": "thievery",
+    "dc": 22
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Mask of Fate (Success)",
+  "why": "\"a -1 status penalty to the next saving throw it attempts within the next minute against a divine effect\"",
+  "record": {
+   "portrait": "/icons/fantasy/commodities/treasure/mask-bone-white.webp",
+   "description": "<p>You take a –1 status penalty to the next saving throw you attempt against a divine effect from a divine warden or worshipper of Pharasma.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:divine"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mask of Fate (Failure)",
+  "why": "\"it rolls twice and takes the worse result\"",
+  "record": {
+   "portrait": "/icons/fantasy/commodities/treasure/mask-bone-white.webp",
+   "description": "<p>For the next saving throw you attempt against a divine effect from a divine warden or worshipper of Pharasma, roll twice and take the worse result. On a critical failure, this applies to all such saves.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "saving-throw",
+     "value": "keep-lower",
+     "data": {
+      "predicate": [
+       "item:trait:divine"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "ad9e125d34121d21f6cd085a",
+  "name": "Divine Warden of Pharasma",
+  "why": "\"-1 status penalty to the next saving throw\" and \"it rolls twice and takes the worse result\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Mask of Fate].data.effects",
+    "row": {
+     "name": "Mask of Fate (Success)"
+    }
+   },
+   {
+    "push": "data.actions[Mask of Fate].data.effects",
+    "row": {
+     "name": "Mask of Fate (Failure)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Window to the Soul",
+  "why": "\"While fascinated, the target takes a -1 circumstance penalty to Will saves against the divoynik's spells and abilities\"",
+  "record": {
+   "portrait": "/icons/fantasy/commodities/biological/eye-purple.webp",
+   "description": "<p>You're fascinated by the divoynik wearing your form, and take a –1 circumstance penalty to Will saves against its spells and abilities.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "10d79508d06cb6ffe9909a71"
+     }
+    },
+    {
+     "type": "savePenalty-circumstance",
+     "field": "will",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:occult",
+         "item:trait:mental"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "a580ff0443aba1ae5b81f8f1",
+  "name": "Divoynik",
+  "why": "\"a -1 circumstance penalty to Will saves\" for 1 minute had nothing to apply; \"gaining 5 temporary Hit Points\"",
+  "ops": [
+   {
+    "push": "data.actions[Window to the Soul].data.effects",
+    "row": {
+     "name": "Window to the Soul"
+    }
+   },
+   {
+    "button": "data.actions[Savor Anguish].data.description",
+    "find": "5 temporary Hit Points",
+    "kind": "heal",
+    "formula": "5 temp"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Master of the Home (Friendly)",
+  "why": "\"any checks to Craft, Earn Income, Repair, or Subsist in the home receive a +2 circumstance bonus\"",
+  "record": {
+   "portrait": "/icons/fantasy/deities/good-neighbors.webp",
+   "description": "<p>You gain a +2 circumstance bonus to checks to Craft, Earn Income, Repair, or Subsist in the domovoi's home.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:craft",
+         "action:earn-income",
+         "action:repair",
+         "action:subsist"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Master of the Home (Unfriendly)",
+  "why": "\"If the domovoi is unfriendly, such checks take a -2 circumstance penalty instead\"",
+  "record": {
+   "portrait": "/icons/fantasy/deities/good-neighbors.webp",
+   "description": "<p>You take a –2 circumstance penalty to checks to Craft, Earn Income, Repair, or Subsist in the domovoi's home.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillPenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:craft",
+         "action:earn-income",
+         "action:repair",
+         "action:subsist"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "92bd2a79a86bfa05a3c8f8ba",
+  "name": "Domovoi",
+  "why": "\"a +2 circumstance bonus\", or \"a -2 circumstance penalty instead\", to checks in the home had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Master of the Home].data.effects",
+    "row": {
+     "name": "Master of the Home (Friendly)"
+    }
+   },
+   {
+    "push": "data.actions[Master of the Home].data.effects",
+    "row": {
+     "name": "Master of the Home (Unfriendly)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Mask of Power (Removed)",
+  "why": "\"A doprillu deprived of its mask loses its regeneration and its immunity to enfeebled and slowed, and it immediately becomes enfeebled 1\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/loot/wooden-tribal-mask.webp",
+   "description": "<p>Your mask is gone: you lose your regeneration and your immunity to enfeebled and slowed, and you become enfeebled 1. The value increases by 1 at the start of each of your turns, to a maximum of 4.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "suppressIWR",
+     "field": "immunity",
+     "value": "enfeebled,slowed"
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "8b925989d7f23bd9a9e5334c"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "36e574a54081b307c695fce5",
+  "name": "Doprillu",
+  "why": "The +4 to AC against a ranged attack waited on options an attack on it never gives; \"deprived of its mask\" had nothing to apply",
+  "ops": [
+   {
+    "set": "data.actions[Deflect Arrow].data.modifiers[0].data.predicate",
+    "to": [
+     "deflect-arrow",
+     {
+      "not": "self:condition:off-guard"
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Mask of Power].data.effects",
+    "row": {
+     "name": "Mask of Power (Removed)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c66d4e90062fd751de98aafb",
+  "name": "Draconal",
+  "why": "The DC 44 Reflex save rolled a skill that doesn't exist",
+  "ops": [
+   {
+    "unlink": "data.actions[Breath of Wisdom].data.description",
+    "find": "Refex Check (DC 44)"
+   },
+   {
+    "button": "data.actions[Breath of Wisdom].data.description",
+    "find": "Refex Check (DC 44)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 44
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Light of Fate",
+  "why": "\"chooses bludgeoning, mental, piercing, or slashing, and the target gains weakness 4 to that damage until the end of the dragonblood occultist's next turn\"",
+  "record": {
+   "portrait": "/icons/fantasy/equipment/adventuring-gear/lantern.webp",
+   "description": "<p>You gain weakness 4 to the damage type the occultist chose.</p>",
+   "duration": 2,
+   "durationUnit": "end_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.lightOfFate",
+     "valueType": "object",
+     "value": {
+      "prompt": "Damage type?",
+      "choices": [
+       {
+        "label": "Bludgeoning",
+        "value": "bludgeoning"
+       },
+       {
+        "label": "Mental",
+        "value": "mental"
+       },
+       {
+        "label": "Piercing",
+        "value": "piercing"
+       },
+       {
+        "label": "Slashing",
+        "value": "slashing"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weakness",
+     "value": "@record.data.effects.lightOfFate 4"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ae9f55087c9da1e0d784fb06",
+  "name": "Dragonblood Occultist",
+  "why": "\"a success on a saving throw against a fear effect\": it improved every save; \"the target gains weakness 4\" had nothing to apply",
+  "ops": [
+   {
+    "set": "data.actions[Draconic Willpower].data.modifiers[0].data.predicate",
+    "to": [
+     "item:trait:fear"
+    ]
+   },
+   {
+    "push": "data.actions[Light of Fate].data.effects",
+    "row": {
+     "name": "Light of Fate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "632ad36d5dbd929dc9198087",
+  "name": "Dvorovoi",
+  "why": "Its spells had DC 0; the same creature's earlier printing has DC 18, attack +10",
+  "ops": [
+   {
+    "set": "data.spells[0].data.dc",
+    "to": 18
+   },
+   {
+    "set": "data.spells[0].data.mod",
+    "to": 10
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Alter Dweomer (Divine)",
+  "why": "\"The dweomercat gains a +1 status bonus to all skill checks\"; \"The effect lasts for 1 minute\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/more-assorted/divine-resurgence.webp",
+   "description": "<p>You gain a +1 status bonus to all skill checks.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "cf68fb0062e12f6434384e8e",
+  "name": "Dweomercat",
+  "why": "\"a +1 status bonus to all skill checks\" for 1 minute had nothing to apply; \"gains 10 temporary Hit Points\"",
+  "ops": [
+   {
+    "push": "data.actions[Alter Dweomer].data.effects",
+    "row": {
+     "name": "Alter Dweomer (Divine)"
+    }
+   },
+   {
+    "button": "data.actions[Alter Dweomer].data.description",
+    "find": "10 temporary Hit Points",
+    "kind": "heal",
+    "formula": "10 temp"
+   },
+   {
+    "set": "data.actions[+1 Status to All Saves vs. Magic].data.type",
+    "to": "passive"
+   }
+  ]
+ },
+ {
+  "id": "6d02a7c90d4cadf093a5ebcf",
+  "name": "Earth Wisp",
+  "why": "\"When [the] wisp rolls a critical failure on a check to Aid\": it changed the result of every check",
+  "ops": [
+   {
+    "set": "data.actions[In Concert].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[In Concert].data.predicateValue",
+    "to": "in-concert"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.predicate",
+    "to": [
+     "in-concert"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a9fe172988f5efc32a03fb9a",
+  "name": "Fire Wisp",
+  "why": "\"When [the] wisp rolls a critical failure on a check to Aid\": it changed the result of every check",
+  "ops": [
+   {
+    "set": "data.actions[In Concert].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[In Concert].data.predicateValue",
+    "to": "in-concert"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.predicate",
+    "to": [
+     "in-concert"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "92b9debc47418d2d0ae9b500",
+  "name": "Earthen Destrier",
+  "why": "\"with a -5 circumstance penalty\": it was untyped",
+  "ops": [
+   {
+    "set": "data.actions[Tilting Strike].data.modifiers[0].data.modifierType",
+    "to": "circumstance"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Challenge Foe",
+  "why": "\"This target remains the einherji's foe\": the effect marked nobody",
+  "record": {
+   "portrait": "/icons/fantasy/spells/dutiful-challenge.webp",
+   "description": "<p>The einherji has challenged you to single combat.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "challenge-foe"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f29a44009efa4c71af829bc5",
+  "name": "Einherji",
+  "why": "\"+4 to Will saves vs. fear\" was on every save; Challenge Foe's effect marked nobody, so neither the bonus nor \"an equivalent circumstance penalty to damage against any other creature\" ever applied",
+  "ops": [
+   {
+    "set": "data.actions[+4 to Will Saves vs. Fear].data.modifiers[0].data.field",
+    "to": "will"
+   },
+   {
+    "set": "data.actions[Challenge Foe].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Challenge Foe].data.predicateValue",
+    "to": "challenge-foe"
+   },
+   {
+    "set": "data.actions[Challenge Foe].data.modifiers[1].data.predicate",
+    "to": [
+     "challenge-foe",
+     {
+      "not": "target:mark:challenge-foe"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Challenge Foe].data.effects",
+    "to": [
+     {
+      "name": "Challenge Foe"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3613fc1950d65666586d157b",
+  "name": "Elasmosaurus",
+  "why": "\"attempts an Athletics check against a grabbed foe's Fortitude DC\"",
+  "ops": [
+   {
+    "button": "data.actions[Drag Below].data.description",
+    "find": "Athletics check",
+    "kind": "skill",
+    "skill": "athletics"
+   }
+  ]
+ },
+ {
+  "id": "3e735f3433a9429e963bff58",
+  "name": "Eremite",
+  "why": "\"attempt a Will save against paralytic perfection\" (DC 40); \"regain 100 Hit Points\"",
+  "ops": [
+   {
+    "button": "data.actions[Focus Gaze].data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 40
+   },
+   {
+    "button": "data.actions[Graft Flesh].data.description",
+    "find": "100 Hit Points",
+    "kind": "heal",
+    "formula": "100"
+   }
+  ]
+ },
+ {
+  "id": "f91ac877d9f888e984ec8252",
+  "name": "Eseneth",
+  "why": "\"with the effects of a ghost touch property rune\"; \"attempts an Athletics check against the target's Fortitude DC\"",
+  "ops": [
+   {
+    "push": "data.actions[Shepherd's Touch].data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "field": "",
+     "value": "Ghost Touch",
+     "modifierType": "none"
+    }
+   },
+   {
+    "button": "data.actions[Seize Soul].data.description",
+    "find": "Athletics check",
+    "kind": "skill",
+    "skill": "athletics"
+   }
+  ]
+ },
+ {
+  "id": "ef4089a8ae9379a9e0cb4e00",
+  "name": "Esobok",
+  "why": "Its Strikes deliver Shepherd's Touch, not \"Spirit Touch\"; \"with the effects of a ghost touch property rune\"",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.attackEffects",
+    "to": [
+     "Grab",
+     "Shepherd's Touch"
+    ]
+   },
+   {
+    "set": "data.attacks[Jaws].data.attackEffectsLabel",
+    "to": "(plus Grab and Shepherd's Touch)"
+   },
+   {
+    "set": "data.attacks[Claw].data.attackEffects",
+    "to": [
+     "Shepherd's Touch"
+    ]
+   },
+   {
+    "set": "data.attacks[Claw].data.attackEffectsLabel",
+    "to": "(plus Shepherd's Touch)"
+   },
+   {
+    "push": "data.actions[Shepherd's Touch].data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "field": "",
+     "value": "Ghost Touch",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Grievous Wound",
+  "why": "\"The creature becomes clumsy 1, and the DC to recover from its persistent bleed damage is 17\"",
+  "record": {
+   "portrait": "/icons/generic/wounds/bloody-wounds.webp",
+   "description": "<p>You're clumsy 1, and the DC to recover from your persistent bleed damage is 17 (12 with especially appropriate assistance), until you recover from the bleed.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ab20e046ce336fc42c227445"
+     }
+    },
+    {
+     "type": "persistentRecoveryDC",
+     "field": "bleed",
+     "valueType": "string",
+     "value": "+2"
+    }
+   ]
+  }
+ },
+ {
+  "id": "1c23ed3725bde2996eb713e0",
+  "name": "Evangelist",
+  "why": "\"becomes clumsy 1, and the DC to recover from its persistent bleed damage is 17\" had nothing to apply; \"attempt a Will save against unnerving gaze\" (DC 21)",
+  "ops": [
+   {
+    "push": "data.actions[Grievous Wound].data.effects",
+    "row": {
+     "name": "Grievous Wound"
+    }
+   },
+   {
+    "button": "data.actions[Focus Gaze].data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 21
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Archon's Protection (Resistance 15)",
+  "why": "\"The ally gains resistance 15 to all damage against the triggering damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/cleric/holy-barrier.webp",
+   "description": "<p>You gain resistance 15 to all damage against the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "all-damage 15"
+    }
+   ]
+  }
+ },
+ {
+  "id": "0150742332af2086c7c578a4",
+  "name": "Exscinder",
+  "why": "\"The ally gains resistance 15 to all damage\": the effect's value never worked out",
+  "ops": [
+   {
+    "unlink": "data.actions[Archon's Protection].data.description",
+    "find": "Effect: Archon's Protection"
+   },
+   {
+    "button": "data.actions[Archon's Protection].data.description",
+    "find": "Effect: Archon's Protection",
+    "kind": "link",
+    "type": "effects",
+    "name": "Archon's Protection (Resistance 15)"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Guardian's Aegis (In the Aura)",
+  "why": "\"All allies within 30 feet ... gain a +1 status bonus to saves against magical effects. The bonus increases to +2 if the effect originated from a fiend\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/wings/white-feathered-wing.webp",
+   "description": "<p>You gain a +1 status bonus to saves against magical effects, or +2 if the effect originated from a fiend.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "magical"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "magical",
+       "origin:trait:fiend"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "38c3f4d5814ae038a2c3511a",
+  "name": "Aura: Guardians Aegis",
+  "why": "The aura gave its allies nothing",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   },
+   {
+    "set": "rules[0].value.effectId",
+    "to": "b20980314f499a6cd401e3a5"
+   }
+  ]
+ },
+ {
+  "id": "0f5e4994f415bc2d4bb48669",
+  "name": "Feathered Bear",
+  "why": "\"a +2 status bonus to their attack and damage rolls\" and \"loses their immunities and resistances\"; the Aegis effect's value never worked out; \"against creatures they have grabbed\" needs no switch",
+  "ops": [
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[4]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[3]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[2]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "type": "suppressIWR",
+     "field": "immunity-resistance",
+     "value": "bleed,disease,paralyzed,poison,precision,all-damage",
+     "predicate": [
+      "bond-with-mortal"
+     ],
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "status",
+     "value": 2,
+     "predicate": [
+      "bond-with-mortal"
+     ],
+     "field": "all"
+    }
+   },
+   {
+    "unlink": "data.actions[Guardian's Aegis].data.description",
+    "find": "Effect: Guardian's Aegis"
+   },
+   {
+    "button": "data.actions[Guardian's Aegis].data.description",
+    "find": "Effect: Guardian's Aegis",
+    "kind": "link",
+    "type": "effects",
+    "name": "Guardian's Aegis (In the Aura)"
+   },
+   {
+    "set": "data.actions[Mauler].data.modifiers[0].data.predicate",
+    "to": [
+     "target:condition:grabbed"
+    ]
+   },
+   {
+    "set": "data.actions[Mauler].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "9b7620c6715b1a652a5ee517",
+  "name": "Fen Mosquito Swarm",
+  "why": "\"Stage 3 as stage 2\" had no conditions; the text had raw code",
+  "ops": [
+   {
+    "set": "data.actions[Pyrexic Malaria].data.affliction.stages",
+    "to": [
+     {
+      "text": "Sickened 1 (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Sickened",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "Enfeebled 1 and Sickened 1 (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Enfeebled",
+        "value": 1
+       },
+       {
+        "name": "Sickened",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "as stage 2 (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Enfeebled",
+        "value": 1
+       },
+       {
+        "name": "Sickened",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "Unconscious (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Unconscious",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "dead",
+      "damage": [],
+      "conditions": [],
+      "interval": null
+     }
+    ]
+   },
+   {
+    "mend": "data.actions[Pyrexic Malaria].data.description",
+    "find": "<strong>Stage 1</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened</record-link>{<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened 1</record-link>}",
+    "to": "<strong>Stage 1</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened 1</record-link>",
+    "reason": "raw code after the condition"
+   },
+   {
+    "mend": "data.actions[Pyrexic Malaria].data.description",
+    "find": " and <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened</record-link>{Sickened 1}",
+    "to": " and <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened 1</record-link>",
+    "reason": "raw code after the condition"
+   }
+  ]
+ },
+ {
+  "id": "c301d769423f587749c74b6e",
+  "name": "Ferrugon",
+  "why": "Its horn, claws and iron feathers are cold iron, which weaknesses never saw",
+  "ops": [
+   {
+    "set": "data.attacks[Horn].data.material",
+    "to": {
+     "type": "cold-iron"
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "cold-iron"
+    }
+   },
+   {
+    "set": "data.attacks[Iron Feather].data.material",
+    "to": {
+     "type": "cold-iron"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cb282b0a0e879b122b1952fb",
+  "name": "Flaming Skull",
+  "why": "\"On a critical hit with a Strike, the target catches fire\": every hit did it",
+  "ops": [
+   {
+    "set": "data.actions[Flaming Shroud].data.modifiers[0].data.predicate",
+    "to": [
+     "check:outcome:critical-success"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Ganzi Resistance",
+  "why": "\"resistance 1 to acid, electricity, or sonic (chosen randomly each day)\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/alchemical/energy-crystal-fusion.webp",
+   "description": "<p>You gain resistance 1 to acid, electricity, or sonic, chosen randomly each day.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.ganziResistance",
+     "valueType": "object",
+     "value": {
+      "prompt": "Damage type?",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "value": "@record.data.effects.ganziResistance 1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "c4245dcd8398a3e33ce14133",
+  "name": "Ganzi Martial Artist",
+  "why": "\"resistance 1\": the effect's value never worked out; \"a melee Strike at a -1 penalty\"",
+  "ops": [
+   {
+    "unlink": "data.actions[Ganzi Resistance].data.description",
+    "find": "Effect: Ganzi Resistance"
+   },
+   {
+    "button": "data.actions[Ganzi Resistance].data.description",
+    "find": "Effect: Ganzi Resistance",
+    "kind": "link",
+    "type": "effects",
+    "name": "Ganzi Resistance"
+   },
+   {
+    "push": "data.actions[Handspring Kick].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "value": 1,
+     "active": false,
+     "modifierType": "none",
+     "field": "all"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Glorious Visage (Weakness 10)",
+  "why": "\"gaining the trait corresponding to their choice ... also gains weakness 10 to the opposing sanctification\": both weaknesses were always on",
+  "record": {
+   "portrait": "/icons/fantasy/skills/cleric/divine-guardian.webp",
+   "description": "<p>You sanctify yourself as holy or unholy. You and your Strikes gain that trait, and you gain weakness 10 to the opposing one.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.gloriousVisage",
+     "valueType": "object",
+     "value": {
+      "prompt": "Sanctify as holy or unholy?",
+      "choices": [
+       {
+        "label": "Holy",
+        "value": "unholy"
+       },
+       {
+        "label": "Unholy",
+        "value": "holy"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weakness",
+     "value": "@record.data.effects.gloriousVisage 10"
+    },
+    {
+     "type": "trait",
+     "field": "",
+     "value": "Holy",
+     "data": {
+      "predicate": [
+       {
+        "eq": [
+         "@record.data.effects.gloriousVisage",
+         "unholy"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "trait",
+     "field": "",
+     "value": "Unholy",
+     "data": {
+      "predicate": [
+       {
+        "eq": [
+         "@record.data.effects.gloriousVisage",
+         "holy"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Holy",
+     "data": {
+      "predicate": [
+       {
+        "eq": [
+         "@record.data.effects.gloriousVisage",
+         "unholy"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Unholy",
+     "data": {
+      "predicate": [
+       {
+        "eq": [
+         "@record.data.effects.gloriousVisage",
+         "holy"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Encircling Aura (In the Aura)",
+  "why": "\"If the garadasura has the holy trait, all allied creatures within the area gain a +1 status bonus to AC and saving throws\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/holy/meditation-chi-focus-blue.webp",
+   "description": "<p>You gain a +1 status bonus to AC and saving throws.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Encircling Aura (Holy)",
+  "why": "\"If the garadasura has the holy trait, all allied creatures within the area gain a +1 status bonus to AC and saving throws\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/holy/meditation-chi-focus-blue.webp",
+   "description": "<p>50 feet. While the holy garadasura remains motionless, all allied creatures in the area gain a +1 status bonus to AC and saving throws.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "50",
+      "color": "#E8C547",
+      "faction": "friend",
+      "effectId": "dbd2c6898213c8b2dd081079"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "cbb0c86229a58f149430570c",
+  "name": "Garadasura",
+  "why": "\"weakness 10 to the opposing sanctification\": it had both weaknesses at all times; the holy aura's \"+1 status bonus to AC and saving throws\" had nothing to apply; a skill named \"+23\"",
+  "ops": [
+   {
+    "remove": "data.skills[0]"
+   },
+   {
+    "remove": "data.actions[Glorious Visage].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Glorious Visage].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Glorious Visage].data.effects",
+    "row": {
+     "name": "Glorious Visage (Weakness 10)"
+    }
+   },
+   {
+    "push": "data.actions[Encircling Aura].data.effects",
+    "row": {
+     "name": "Aura: Encircling Aura (Holy)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c934df31f48e02588fde5e9f",
+  "name": "Giant Amoeba",
+  "why": "\"the same effect as if the amoeba had Engulfed the creature\": the word was lost, and there was nothing to apply",
+  "ops": [
+   {
+    "mend": "data.actions[Envelop].data.description",
+    "find": "had  the creature",
+    "to": "had <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;e3fb17614a80ab617572fb82&quot;,&quot;name&quot;:&quot;Engulf&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Engulf&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/TwoActions.webp&quot;},&quot;tooltip&quot;:&quot;Engulf&quot;,&quot;type&quot;:&quot;actions&quot;}\">Engulfed</record-link> the creature",
+    "reason": "A link the conversion lost, name and all"
+   },
+   {
+    "push": "data.actions[Envelop].data.effects",
+    "row": {
+     "name": "Engulf and Swallow Whole"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2496337d8885bae73bbcbc5c",
+  "name": "Giant Badger",
+  "why": "\"its jaws Strike deals 1d8+8 damage, and its claw Strike deals 1d6+6 damage\": only its AC changed",
+  "ops": [
+   {
+    "push": "data.actions[Badger Rage].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "value": 4,
+     "predicate": [
+      "self:effect:rage",
+      "item:slug:jaws"
+     ],
+     "modifierType": "none",
+     "field": "all"
+    }
+   },
+   {
+    "push": "data.actions[Badger Rage].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "value": 2,
+     "predicate": [
+      "self:effect:rage",
+      "item:slug:claw"
+     ],
+     "modifierType": "none",
+     "field": "all"
+    }
+   }
+  ]
+ }
+]
