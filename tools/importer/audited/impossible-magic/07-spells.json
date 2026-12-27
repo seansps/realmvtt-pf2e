@@ -1,0 +1,973 @@
+[
+ {
+  "new": "effects",
+  "name": "Spell Effect: Amalgamizing Leap",
+  "from": "dbae3ccb33e9e5f5172f79e7",
+  "why": "\"you gain 20 temporary Hit Points until the end of your next turn\"; failure: 40, and \"Your reach increases by 5 feet\"",
+  "record": {
+   "description": "<p>You gain temporary Hit Points. If the target failed its save, you are fused together: you also gain its Speeds and special senses, and your reach increases by 5 feet.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.amalgamizingLeap",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the target's save.",
+      "choices": [
+       {
+        "label": "Success: 20 temporary Hit Points",
+        "value": "{\"tempHp\": 20, \"reach\": 0}"
+       },
+       {
+        "label": "Failure: 40 temporary Hit Points, fused",
+        "value": "{\"tempHp\": 40, \"reach\": 5}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "@record.data.effects.amalgamizingLeap.tempHp"
+     }
+    },
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "reach": "@record.data.reach + @record.data.effects.amalgamizingLeap.reach"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Bone Shield",
+  "from": "47e1af02252d2bf4b2a474fd",
+  "why": "\"you can Raise this Shield, granting you a +2 circumstance bonus to AC\"",
+  "record": {
+   "description": "<p>You have the bone shield raised, granting you a +2 circumstance bonus to AC. You can use the Shield Block reaction with it (Hardness 3, 1 Hit Point).</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "valueType": "string",
+     "value": "2"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Call of the Quenching",
+  "from": "b7749dd3415ae4be3270d587",
+  "why": "\"You and all allies within the area gain resistance 15 to fire and are Concealed\"",
+  "record": {
+   "description": "<p>You gain resistance 15 to fire and are concealed.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "valueType": "string",
+     "value": "fire 15"
+    },
+    {
+     "type": "addEffect",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Chosen Gravity",
+  "from": "5f756f8a90c8a38231f8f4bc",
+  "why": "\"+1 status bonus to their saving throws and Fortitude DC against forced movement\"",
+  "record": {
+   "description": "<p>You can walk on vertical surfaces or upside down. You gain a +1 status bonus to saving throws and your Fortitude DC against forced movement.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "valueType": "string",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "forced-movement"
+      ]
+     }
+    },
+    {
+     "type": "saveDCBonus-status",
+     "field": "fortitude",
+     "valueType": "string",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "forced-movement"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Comet Charge (Comet of Ice)",
+  "from": "944d1a5ecdc78cc0d23b63f5",
+  "why": "\"takes a –15-foot circumstance penalty to its Speeds for 1 minute\"",
+  "record": {
+   "description": "<p>You take a –15-foot circumstance penalty to your Speeds.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "valueType": "string",
+     "value": "15"
+    }
+   ]
+  }
+ },
+ {
+  "id": "9696dca4a9151e52c2e5b997",
+  "name": "Blink Charge",
+  "why": "\"Heightened (+2) The spell's range increases by 60 feet, and any force damage the spell deals is increased by 1d8\"",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "4a4d7e51-f825-538b-ad09-9e9d581cb9df",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "9ef26553-3bd6-5246-ab7c-7df160afa915",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 7,
+         "range": "120 feet"
+        }
+       },
+       {
+        "_id": "c1d3f30a-6565-50ba-ae15-b77c38378320",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 9,
+         "range": "180 feet"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "1d8 force damage",
+    "kind": "damage",
+    "formula": "SCALE1",
+    "nth": 1
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('SCALE1', 'standard', '1d8 force damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank -3)/2))d8 force', 'standard', '1d8 force damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "button": "data.description",
+    "find": "1d8 force damage",
+    "kind": "damage",
+    "formula": "SCALE2",
+    "nth": 1
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('SCALE2', 'standard', '1d8 force damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank -3)/2))d8 force', 'standard', '1d8 force damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "366dca6660fb5f51c83ca321",
+  "name": "Blood Runs Cold",
+  "why": "A save for no, half, full or double damage is basic",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "7e3350fe900a48259dffb084",
+  "name": "Blood Chestnuts",
+  "why": "A save for no, half, full or double damage is basic",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f86fb1ba31b80bbf28f37a62",
+  "name": "Freezing Touch",
+  "why": "A save for no, half, full or double damage is basic",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d0f43d4d6f58b92eadb7b460",
+  "name": "Blossoming Gore",
+  "why": "\"10 persistent bleed damage\" was rolled as ordinary damage",
+  "ops": [
+   {
+    "set": "data.damage[0].data.category",
+    "to": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "47e1af02252d2bf4b2a474fd",
+  "name": "Bone Shield",
+  "why": "\"Sustained up to 1 minute\"",
+  "ops": [
+   {
+    "set": "data.duration.sustained",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "31617644f84791a56dc6f8bc",
+  "name": "Bottomless Stomach",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "5f00f52f-b16d-53fb-b3bd-5aa92d60d556",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "7f0329c5-c5e1-5b67-aec9-f4977d0d19af",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 5,
+         "duration": "8 hours"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "eaaa79a57c9bb0519192867f",
+  "name": "Breadcrumbs",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "911c2de5-3a3d-5749-be54-c8f0dbca9903",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "8087a742-fd41-563a-9a32-8820f56c792f",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 2,
+         "duration": "8 hours"
+        }
+       },
+       {
+        "_id": "d4a44ec6-6fe6-5242-a89a-7c0543f48cc2",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 3,
+         "duration": "Until your next daily preparations"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "5f756f8a90c8a38231f8f4bc",
+  "name": "Chosen Gravity",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "f1c0a526-eda0-5e17-a457-47a1bfee3d1a",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "0ca608c7-ffa6-5569-9082-fdc84ba604cc",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 6,
+         "duration": "1 hour"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "c9fea6245f5a65c2fc18e63a",
+  "name": "Cinder Scribe",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "4cfd12b2-2ff4-53bc-9a46-21c23509f635",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "eb18d158-95d0-59cf-9bfe-386dc8bb9d2b",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 2,
+         "duration": "A year and a day"
+        }
+       },
+       {
+        "_id": "01cf54e4-874e-50cb-a92e-12422d688843",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 4,
+         "duration": "Unlimited"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d9639ae6126dd95eb8eee9ba",
+  "name": "Cryostasis",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "e0442e9d-3d2e-5143-b074-ca1726bec3d4",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "9e744bda-70d0-5c5b-a3a0-51a6c5484e11",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 8,
+         "duration": "Unlimited"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "24a7eafc8b4b916027ef01a8",
+  "name": "Dome of Tranquility",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "ce96d64a-087d-5b95-af65-520b5f3d6fb8",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "ac8c1e57-9003-584a-baf9-296e1e6f00de",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 3,
+         "duration": "8 hours"
+        }
+       },
+       {
+        "_id": "813e734c-5baa-5526-87ca-becaede09c67",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 5,
+         "duration": "24 hours"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "cb4144860aa36bfa21c130bf",
+  "name": "Dread Ambience",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "60271178-171b-505a-b371-8f8edb0f3611",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "2ba1f684-d026-5422-a0f4-e8ae7352db66",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 7,
+         "duration": "10 years"
+        }
+       },
+       {
+        "_id": "3f4cffc6-3515-5509-87ef-e1350884d4ac",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 9,
+         "duration": "Unlimited"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "84af4d59355a734ed58cafc3",
+  "name": "Floating Harness",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "7b15747d-d2c5-59b8-b35e-bd7e6791ee7b",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "9a88389c-738e-50b9-bf33-c4635b4463e0",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 4,
+         "duration": "8 hours"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "1c5c0e3fdf96b9b9c71869d2",
+  "name": "Dimensional Assault",
+  "why": "\"Heightened\": its range at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "457e3909-6837-533a-8e45-dc819b287037",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "9b8fa69d-50ef-5857-ab4f-0c65e19a5214",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 5,
+         "range": "Your Speed"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e29ab1dc0ebf3026107ec355",
+  "name": "Dimensional Drop",
+  "why": "\"Heightened\": its target at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "75f1dfde-293a-5acf-a2ae-ce57a3cf26bd",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "4d0924d0-e402-5b98-8152-0f02caf4b5a4",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 5,
+         "target": "Up to 5 creatures standing on the ground"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "b7749dd3415ae4be3270d587",
+  "name": "Call of the Quenching",
+  "why": "\"whenever you Sustain this spell\"",
+  "ops": [
+   {
+    "set": "data.duration.sustained",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "40c78166cc8befbd4f61c9d2",
+  "name": "Crystallized Vapors",
+  "why": "\"the first time you Sustain this spell on subsequent turns\"",
+  "ops": [
+   {
+    "set": "data.duration.sustained",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d59fb1089c673e59936031f8",
+  "name": "Doom Mark",
+  "why": "\"the first time you Sustain this spell on subsequent turns\"",
+  "ops": [
+   {
+    "set": "data.duration.sustained",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "944d1a5ecdc78cc0d23b63f5",
+  "name": "Comet Charge",
+  "why": "The comets' damage had no buttons; its Comet of Ice slows",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "6d6 acid",
+    "kind": "damage",
+    "formula": "6d6 acid"
+   },
+   {
+    "button": "data.description",
+    "find": "4d6 persistent acid",
+    "kind": "damage",
+    "formula": "4d6 acid",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "14d6 fire",
+    "kind": "damage",
+    "formula": "14d6 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "12d6 cold",
+    "kind": "damage",
+    "formula": "12d6 cold"
+   },
+   {
+    "button": "data.description",
+    "find": "6d12 electricity",
+    "kind": "damage",
+    "formula": "6d12 electricity"
+   },
+   {
+    "button": "data.description",
+    "find": "10d8 slashing",
+    "kind": "damage",
+    "formula": "10d8 slashing"
+   },
+   {
+    "button": "data.description",
+    "find": "10d10 slashing",
+    "kind": "damage",
+    "formula": "10d10 slashing"
+   },
+   {
+    "button": "data.description",
+    "find": "10d6 piercing",
+    "kind": "damage",
+    "formula": "10d6 piercing"
+   },
+   {
+    "button": "data.description",
+    "find": "–15-foot circumstance penalty to its Speeds",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Comet Charge (Comet of Ice)"
+   }
+  ]
+ },
+ {
+  "id": "d770554e2edad43676e0de06",
+  "name": "Disorienting Flash",
+  "why": "\"its area is a 5-foot square\", \"10-foot burst\", \"20-foot burst\": two versions had no area type, and the last its damage",
+  "ops": [
+   {
+    "set": "data.overlays[0].data.area",
+    "to": {
+     "type": "square",
+     "value": 5
+    }
+   },
+   {
+    "set": "data.overlays[1].data.area.type",
+    "to": "burst"
+   },
+   {
+    "set": "data.overlays[2].data.area.type",
+    "to": "burst"
+   },
+   {
+    "set": "data.overlays[2].data.damage[0].data.formula",
+    "to": "2d10"
+   }
+  ]
+ },
+ {
+  "id": "c819628fbf012eaa34522d49",
+  "name": "Divine Armageddon",
+  "why": "The two mixed buttons' formula wasn't one the dice read",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "(@item.level+2)d6[void],(@item.level+2)d6 spirit",
+    "to": "(@item.level+2)d6 void + (@item.level+2)d6 spirit",
+    "reason": "conversion left the bracketed type"
+   },
+   {
+    "mend": "data.description",
+    "find": "(@item.level+2)d6[vitality],(@item.level+2)d6 spirit",
+    "to": "(@item.level+2)d6 vitality + (@item.level+2)d6 spirit",
+    "reason": "conversion left the bracketed type"
+   }
+  ]
+ },
+ {
+  "id": "628feb08f7259dd3d0a7d1b2",
+  "name": "Draw Blood",
+  "why": "\"you regain ... Hit Points\": the button dealt vitality damage",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "replaceWithDamageMacro('(max(2,@item.rank)) vitality', 'standard',",
+    "to": "replaceWithDamageMacro('(max(2,@item.rank)) vitality', 'healing',",
+    "reason": "the button dealt damage"
+   }
+  ]
+ },
+ {
+  "id": "d27ad86e2e70302a2a98e6f5",
+  "name": "Familiar's Call",
+  "why": "\"(7th) ... same plane of existence\", \"(9th) ... any plane of existence\": the 7th had the 9th's range and the 9th none",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[1].data.range",
+    "to": "same plane of existence"
+   },
+   {
+    "set": "data.heightening[0].data.levels[2].data.range",
+    "to": "any plane of existence"
+   }
+  ]
+ },
+ {
+  "id": "7cd4f17f86f32215285aa35d",
+  "name": "Fated Confrontation",
+  "why": "Its range had no unit",
+  "ops": [
+   {
+    "set": "data.range",
+    "to": "120 feet"
+   }
+  ]
+ },
+ {
+  "id": "b1af8d154c3092d869cd9e4c",
+  "name": "Flame Wisp",
+  "why": "\"dealing 1d4 fire damage\", 1d4 more per 2 ranks: casting it rolled untyped damage at higher ranks, and the wisp had no button",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": []
+   },
+   {
+    "button": "data.description",
+    "find": "1d4 fire damage",
+    "kind": "damage",
+    "formula": "SCALE1"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('SCALE1', 'standard', '1d4 fire damage')",
+    "to": "replaceWithDamageMacro('(floor(@item.rank/2))d4 fire', 'standard', '1d4 fire damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "350144231b3fb842d3aeca1d",
+  "name": "Asmodean Wager",
+  "why": "\"yourself and one or more additional secondary casters\": it had 0; \"a dying condition\" had no link",
+  "ops": [
+   {
+    "set": "data.ritual.secondary.casters",
+    "to": 1
+   },
+   {
+    "button": "data.description",
+    "find": "dying",
+    "kind": "link",
+    "type": "effects",
+    "name": "Dying"
+   }
+  ]
+ },
+ {
+  "id": "40bcddeab54efd04a0f17220",
+  "name": "Begone",
+  "why": "\"use the Grab an Edge reaction\" had lost its link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Grab-An-Edge",
+    "kind": "link",
+    "type": "actions",
+    "name": "Grab an Edge"
+   }
+  ]
+ }
+]

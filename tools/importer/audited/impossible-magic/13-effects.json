@@ -1,0 +1,341 @@
+[
+ {
+  "id": "740ccd53a1efbcfc1d2b88a7",
+  "name": "Topology Protoplasm",
+  "why": "\"a check to Squeeze uses the outcome one degree of success better than it rolls\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "skill-check",
+     "valueType": "object",
+     "value": {
+      "all": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:squeeze"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "c88ca2083b07ff3d734ee8c8",
+  "name": "Spell Effect: Soothing Blossoms",
+  "why": "\"When you roll a successful save against a poison or disease effect, you get a critical success instead\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "valueType": "object",
+     "value": {
+      "success": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:poison",
+         "item:trait:disease"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e50fe8a9e01b698bcc6a63d2",
+  "name": "Spell Effect: Thicket of Knives",
+  "why": "\"If you're untrained in Deception, you can use the Feint action anyway, and add your level as your proficiency bonus\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "skillBonus",
+     "field": "deception",
+     "valueType": "string",
+     "value": "@actor.level",
+     "data": {
+      "predicate": [
+       "action:feint",
+       "proficiency:untrained"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "bac09d30156b521148468e5d",
+  "name": "Trinity Geode - Armor",
+  "why": "\"(except adamantine)\"",
+  "ops": [
+   {
+    "set": "rules[2].data",
+    "to": {
+     "exceptions": [
+      "adamantine"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f2e2b2f9a91a7a830e5e24ab",
+  "name": "Spell Effect: Nudge the Odds",
+  "why": "\"if you roll a critical failure on such a check, you get a failure instead\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "lore-skill-check",
+     "valueType": "object",
+     "value": {
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "check:statistic:games-lore",
+         "check:statistic:games"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "9165f3d104c149854a3634c2",
+  "name": "Spell Effect: Thundering Dominance",
+  "why": "\"+1 status bonus to Intimidation checks\", 1 more per 2 ranks \"to a maximum of +4\": the number was never worked out",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": "{min(4,floor(@record.data.effects.thunderingDominance/2))}"
+   }
+  ]
+ },
+ {
+  "id": "4635d9241a249b4c6a1737fd",
+  "name": "Thirsty Chalice - Weapon",
+  "why": "\"until the end of your next turn\": it ended at the turn's start",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "68a8f3f02d7fa72f1ceec6be",
+  "name": "Spell Effect: Song of the Soul",
+  "why": "\"gains fast healing 1\", 1 more per rank: it had no rules",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.songOfTheSoul",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the spell's rank.",
+       "choices": [
+        {
+         "label": "1",
+         "value": 1
+        },
+        {
+         "label": "2",
+         "value": 2
+        },
+        {
+         "label": "3",
+         "value": 3
+        },
+        {
+         "label": "4",
+         "value": 4
+        },
+        {
+         "label": "5",
+         "value": 5
+        },
+        {
+         "label": "6",
+         "value": 6
+        },
+        {
+         "label": "7",
+         "value": 7
+        },
+        {
+         "label": "8",
+         "value": 8
+        },
+        {
+         "label": "9",
+         "value": 9
+        },
+        {
+         "label": "10",
+         "value": 10
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "fastHealing",
+      "field": "",
+      "valueType": "string",
+      "value": "{@record.data.effects.songOfTheSoul}"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4d6730d98fa006ef569c2ba8",
+  "name": "Spell Effect: Reinforce Eidolon",
+  "why": "\"resistance to all damage equal to half the spell's rank\": a rank 1 casting gave none (minimum 1)",
+  "ops": [
+   {
+    "set": "rules[3].value",
+    "to": "all-damage {max(1,floor(@record.data.effects.reinforceEidolon/2))}"
+   }
+  ]
+ },
+ {
+  "id": "c553f7c350f1406fbf8d79cd",
+  "name": "Spell Effect: Summoner's Visage",
+  "why": "\"can add your level to such checks even if you're untrained\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "skillBonus",
+     "field": "deception",
+     "valueType": "string",
+     "value": "@actor.level",
+     "data": {
+      "predicate": [
+       "action:impersonate",
+       "proficiency:untrained"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "df9524e620e125cfabcb3a13",
+  "name": "Spell Effect: Under Sunless Skies (Ally)",
+  "why": "\"greater darkvision\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "sense",
+      "field": "",
+      "valueType": "string",
+      "value": "Darkvision (Greater)"
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "valueType": "object",
+      "value": {
+       "tempHp": "40"
+      }
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "all",
+      "valueType": "string",
+      "value": "3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a0499a0b48c3278b426a0c8c",
+  "name": "Spell Effect: Warding Aggression",
+  "why": "\"+2 status bonus to AC\" (critical success and success), \"+1\" (failure): all gave +1, and all added the critical success's +3",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "tokenMark",
+      "field": "",
+      "valueType": "string",
+      "value": "warding-aggression"
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.wardingAggression",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the degree of success.",
+       "choices": [
+        {
+         "label": "Critical Success",
+         "value": "{\"value\": \"critical-success\", \"modifier\": 2}"
+        },
+        {
+         "label": "Success",
+         "value": "{\"value\": \"success\", \"modifier\": 2}"
+        },
+        {
+         "label": "Failure",
+         "value": "{\"value\": \"failure\", \"modifier\": 1}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "armorClassBonus-status",
+      "field": "",
+      "valueType": "string",
+      "value": "@record.data.effects.wardingAggression.modifier",
+      "data": {
+       "predicate": [
+        "origin:mark:warding-aggression"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4e79bef658a8a98663b002e7",
+  "name": "Spell Effect: Musical Accompaniment",
+  "why": "\"You take a –4 circumstance penalty to Stealth checks\"",
+  "ops": [
+   {
+    "set": "rules[0].type",
+    "to": "skillPenalty-circumstance"
+   }
+  ]
+ }
+]

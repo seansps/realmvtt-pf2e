@@ -1,0 +1,2053 @@
+[
+ {
+  "new": "effects",
+  "name": "Dragonbone Arrowhead",
+  "from": "1ec6d2ae56da41bf5ff85145",
+  "why": "\"until the end of the current turn, the affixed weapon gains the thrown 20 feet weapon trait, and ... it flies back to your hand\"",
+  "record": {
+   "description": "<p>Until the end of the current turn, the affixed weapon gains the thrown 20 feet trait, and when you make a thrown Strike with it, it flies back to your hand after the Strike.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dragonboneArrowhead",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the affixed weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "weaponTrait",
+     "field": "",
+     "valueType": "string",
+     "value": "Thrown-20",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.dragonboneArrowhead"
+      ]
+     }
+    },
+    {
+     "type": "weaponRune",
+     "field": "",
+     "valueType": "string",
+     "value": "Returning",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.dragonboneArrowhead"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fulu of the Drunken Monkey",
+  "from": "ea5d6c9f101a3bbace21d6a1",
+  "why": "\"+2 status bonus on the triggering Fortitude save and on Fortitude saves against the same poison for the next minute\"; \"+4 status bonus on saves against alcohol for 1 minute\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Fortitude saves against the triggering ingested poison, or a +4 status bonus to saves against alcohol.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.fuluOfTheDrunkenMonkey",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the poison.",
+      "choices": [
+       {
+        "label": "An ingested poison",
+        "value": 2
+       },
+       {
+        "label": "Alcohol",
+        "value": 4
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "fortitude",
+     "valueType": "string",
+     "value": "@record.data.effects.fuluOfTheDrunkenMonkey",
+     "data": {
+      "predicate": [
+       "item:trait:poison"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fulu of the Stoic Ox",
+  "from": "a787dd8024b7b237e37f4ca4",
+  "why": "\"+2 status bonus on the triggering Fortitude save and on all Fortitude saves against the same disease for the next minute\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Fortitude saves against the triggering disease.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "fortitude",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "item:trait:disease"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Invisible Chain Shirt",
+  "from": "246740146c20ce2696f6b1b1",
+  "why": "\"becoming concealed until the end of your next turn or until you use a hostile action\"",
+  "record": {
+   "description": "<p>You are concealed until the end of your next turn or until you use a hostile action, whichever comes first.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "addEffect",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Matchmaker Fulu",
+  "from": "b64c134ddd9121026d40551d",
+  "why": "\"+2 status bonus to the Diplomacy check, and if you roll a critical failure on the check, you get a failure instead\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to the Diplomacy check to Make an Impression. If you roll a critical failure, you get a failure instead.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "diplomacy",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "action:make-an-impression"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "diplomacy",
+     "valueType": "object",
+     "value": {
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:make-an-impression"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "North Wind's Night Verse",
+  "from": "024b9d4e9ca96cb4d13f7675",
+  "why": "\"It takes a –5-foot status penalty to its Speeds for 1 round\"",
+  "record": {
+   "description": "<p>You take a –5-foot status penalty to your Speeds.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "valueType": "number",
+     "value": "5"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "All-Seeing Eye - Armor",
+  "from": "43a5022605f100d91f877425",
+  "why": "\"You gain resistance 2 to damage from illusion effects\" (4)",
+  "record": {
+   "description": "<p>You gain resistance to damage from illusion effects.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.allSeeingEyeArmor",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select an item variety.",
+      "choices": [
+       {
+        "label": "All-Seeing Eye",
+        "value": 2
+       },
+       {
+        "label": "All-Seeing Eye (Greater)",
+        "value": 4
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "Custom",
+     "valueType": "string",
+     "value": "{@record.data.effects.allSeeingEyeArmor}",
+     "data": {
+      "definition": [
+       "item:trait:illusion"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Arclord Eye",
+  "from": "19aa05e765bfa5f8931b70d6",
+  "why": "\"For the next 10 minutes, you gain an imprecise magic sense with a range of 30 feet\"",
+  "record": {
+   "description": "<p>You gain an imprecise magic sense with a range of 30 feet, which detects spells, magical effects, and magical items. You learn the rank or level of such magical effects and their traits.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "sense",
+     "field": "",
+     "valueType": "string",
+     "value": "Magic Sense (Imprecise) 30 feet"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Bottled Melody",
+  "from": "f92b9519dd644a459c744c74",
+  "why": "\"You gain the Songburst action for 1 hour\"",
+  "record": {
+   "description": "<p>You gain the Songburst action.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "actions": [
+       {
+        "_id": "d9e01ec769b451b1875ba3c4",
+        "name": "Songburst",
+        "recordType": "actions",
+        "identified": true,
+        "unidentifiedName": "Unidentified Action",
+        "data": {
+         "type": "action",
+         "actions": "oneAction",
+         "actionType": "action",
+         "actionCategory": "offensive",
+         "description": "<p>You vocalize a high-pitched melody that deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 sonic', 'standard', '4d6 sonic Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 sonic Damage&quot;},&quot;tooltip&quot;:&quot;4d6 sonic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 sonic</record-link> damage to all creatures in a 10-foot emanation (<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('fortitude', 23, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Basic Fortitude Save (DC 23)&quot;},&quot;tooltip&quot;:&quot;Basic Fortitude Save (DC 23)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 23 basic Fortitude</record-link> save). A creature that fails the saving throw is also <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;eab30b63c431190f20887d3a&quot;,&quot;name&quot;:&quot;Deafened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Deafened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/deafened.webp&quot;},&quot;tooltip&quot;:&quot;Deafened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Deafened</record-link> for 1 round (or 1 minute on a critical failure). After you use Songburst, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+         "traits": [
+          "Common",
+          "Auditory",
+          "Sonic"
+         ],
+         "traitsList": [
+          {
+           "_id": "61e89b5a-b419-5b18-88bd-d802dd3908a5",
+           "name": "Common",
+           "identified": true,
+           "data": {}
+          },
+          {
+           "_id": "c4b90183-01b4-569f-a133-18a352fd5bb0",
+           "name": "Auditory",
+           "identified": true,
+           "data": {}
+          },
+          {
+           "_id": "a4fe10d5-dfb7-5c93-92b5-bd35159b11d0",
+           "name": "Sonic",
+           "identified": true,
+           "data": {}
+          }
+         ]
+        },
+        "portrait": "/icons/fantasy/consumables/potions/vial-ornet-silver-black.webp",
+        "fields": {
+         "actions": {
+          "hidden": false
+         }
+        },
+        "category": "Pathfinder Impossible Magic"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Calamity's Bane Tattoo",
+  "from": "7dd1ed4b79bed81330fcd3d1",
+  "why": "\"You gain a +1 status bonus to the check associated with the triggering action\"",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to the triggering check.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "allBonus-status",
+     "field": "all",
+     "valueType": "string",
+     "value": "1"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Deathbane Crescent - Armor",
+  "from": "ac85247dde4a65e4db37f652",
+  "why": "\"you gain resistance 2 to attacks and effects from undead creatures until the end of your next turn\" (5, 10)",
+  "record": {
+   "description": "<p>You gain resistance to attacks and effects from undead creatures.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.deathbaneCrescentArmor",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select an item variety.",
+      "choices": [
+       {
+        "label": "Deathbane Crescent",
+        "value": 2
+       },
+       {
+        "label": "Deathbane Crescent (Greater)",
+        "value": 5
+       },
+       {
+        "label": "Deathbane Crescent (Major)",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "Custom",
+     "valueType": "string",
+     "value": "{@record.data.effects.deathbaneCrescentArmor}",
+     "data": {
+      "definition": [
+       "origin:trait:undead"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Debilitating Dart",
+  "from": "7c77ed43e2ba4c7ffe8eb80d",
+  "why": "\"takes a –2 status penalty to its next saving throw against a magical effect within 1 round\"",
+  "record": {
+   "description": "<p>You take a –2 status penalty to your next saving throw against a magical effect.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "valueType": "string",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "item:magical"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dreamer's Butterfly",
+  "from": "061f79a112d733c361828fb0",
+  "why": "\"Onlookers (including yourself) gain a +1 status bonus to checks to Identify Magic ... with the dream or sleep traits for 1 round\"",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to checks to Identify Magic of spells and magical effects with the dream or sleep traits.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "valueType": "string",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "action:identify-magic"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Lockpicker's Oil",
+  "from": "19a77ce1da090274adf157e7",
+  "why": "\"gains a +1 status bonus to the Thievery check. In addition ... a critical failure on the Thievery check, they get a failure instead\" (+2, +3)",
+  "record": {
+   "description": "<p>You gain a status bonus to Thievery checks to Pick the Lock the oil is on. The first time you critically fail such a check, you get a failure instead.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.lockpickersOil",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select an item variety.",
+      "choices": [
+       {
+        "label": "Lockpicker's Oil",
+        "value": 1
+       },
+       {
+        "label": "Lockpicker's Oil (Greater)",
+        "value": 2
+       },
+       {
+        "label": "Lockpicker's Oil (Major)",
+        "value": 3
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "thievery",
+     "valueType": "string",
+     "value": "@record.data.effects.lockpickersOil",
+     "data": {
+      "predicate": [
+       "action:pick-a-lock"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "thievery",
+     "valueType": "object",
+     "value": {
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:pick-a-lock"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Look-Me-Not",
+  "from": "77fe11202dc825a1a664b424",
+  "why": "\"+2 status bonus to Deception checks to Feint. If you're untrained ... add your level\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Deception checks to Feint. If you're untrained in Deception, you can Feint anyway and add your level as your proficiency bonus. Your Strikes and damage from the affixed weapon can't trigger reactions.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "deception",
+     "valueType": "string",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "action:feint"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus",
+     "field": "deception",
+     "valueType": "string",
+     "value": "@actor.level",
+     "data": {
+      "predicate": [
+       "action:feint",
+       "proficiency:untrained"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mirrorblade",
+  "from": "c606ca9291244fd0adc9c147",
+  "why": "\"For the next 10 minutes, you aren't off-guard to melee attacks from creatures flanking you\"",
+  "record": {
+   "description": "<p>You aren't off-guard to melee attacks from creatures flanking you.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "offGuardPrevention",
+     "field": "flanking",
+     "valueType": "string",
+     "value": "99"
+    }
+   ]
+  }
+ },
+ {
+  "id": "43a5022605f100d91f877425",
+  "name": "All-Seeing Eye",
+  "why": "An item with an activation had no Use button; \"resistance ... to damage from illusion effects\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "All-Seeing Eye - Armor"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8117e5badb09bf71f04b7db0",
+  "name": "All-Seeing Eye (Greater)",
+  "why": "An item with an activation had no Use button; \"resistance ... to damage from illusion effects\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "All-Seeing Eye - Armor"
+    }
+   }
+  ]
+ },
+ {
+  "id": "790e565b923ff12465c2c05d",
+  "name": "Arclord's Codex",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b329290facbd8f5a02038aca",
+  "name": "Bestiary of Metamorphosis",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "bb98279c5bfc810a301285dd",
+  "name": "Bloodstained Treatise",
+  "why": "An item with an activation had no Use button; Its save had no button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex"
+   }
+  ]
+ },
+ {
+  "id": "fb10f1a00925490e8e51b3f1",
+  "name": "Book of Endless Walls",
+  "why": "An item with an activation had no Use button; Its save and hidden had no links",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   },
+   {
+    "button": "data.description",
+    "find": "hidden",
+    "kind": "link",
+    "type": "effects",
+    "name": "Hidden",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "hidden",
+    "kind": "link",
+    "type": "effects",
+    "name": "Hidden",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "0094ef60dc307975d55c7d2b",
+  "name": "Book of Lingering Blaze",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "65320398dcff0f4d1c50b787",
+  "name": "Calligraphic Illumination",
+  "why": "An item with an activation had no Use button; \"Attempt to Recall Knowledge ... with a +2 item bonus to the check\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "action:recall-knowledge"
+     ],
+     "active": false,
+     "name": "Inscribed Insight"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9d2e08a57eb29156bf39555f",
+  "name": "Cerebral Barbell",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "912f1745391be4abed7cfb4b",
+  "name": "Cerebral Barbell (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f3c9548e74db4bc2bef26482",
+  "name": "Cerebral Barbell (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "0db7f41651e2ed74466a81ee",
+  "name": "Chapbook of Terrors",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e0310b346449bc85e95f1fa2",
+  "name": "Chapbook of Terrors (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f979f0f3617e984be0f08fb1",
+  "name": "Chapbook of Terrors (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ebfce1c6b3817cc3e2e4c650",
+  "name": "Cheery Chime",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e77e2e97a8c60434be1eaf97",
+  "name": "Cheery Chime (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ffa71fd478e721e2fa838646",
+  "name": "Cheery Chime (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "06d403f07f2cf88dc48d2258",
+  "name": "Codex of Unimpeded Sight",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d2de05677fd1646d870b5ab0",
+  "name": "Codex of Unimpeded Sight (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e4cb5e25a5e59522cdac1624",
+  "name": "Continuum Staff",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ac85247dde4a65e4db37f652",
+  "name": "Deathbane Crescent",
+  "why": "An item with an activation had no Use button; \"resistance ... to attacks and effects from undead creatures\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deathbane Crescent - Armor"
+    }
+   }
+  ]
+ },
+ {
+  "id": "095deb2742a2606c6aece0c5",
+  "name": "Deathbane Crescent (Greater)",
+  "why": "An item with an activation had no Use button; \"resistance ... to attacks and effects from undead creatures\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deathbane Crescent - Armor"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7115691df635e9d0c740cd61",
+  "name": "Deathbane Crescent (Major)",
+  "why": "An item with an activation had no Use button; \"resistance ... to attacks and effects from undead creatures\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deathbane Crescent - Armor"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4832604e075496e6d6b37fa1",
+  "name": "Energizing Vial",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c27c8bd95a38b275ac1d21e1",
+  "name": "Energizing Vial (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "7a597336922caead255c082f",
+  "name": "Energizing Vial (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "cb313a957fcc09a3e4948466",
+  "name": "Five-Feather Wreath",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "5fee30c4726672b600db5ed3",
+  "name": "Five-Feather Wreath (Greater)",
+  "why": "An item with an activation had no Use button; \"The spell attack roll of any spell cast by Activating this item is +14\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "+14",
+    "kind": "roll",
+    "formula": "1d20+14"
+   }
+  ]
+ },
+ {
+  "id": "0ac14a2794298ae8985d1ed3",
+  "name": "Five-Feather Wreath (Major)",
+  "why": "An item with an activation had no Use button; \"The spell attack roll of any spell cast by Activating this item is +19\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "+19",
+    "kind": "roll",
+    "formula": "1d20+19"
+   }
+  ]
+ },
+ {
+  "id": "1df62a2550b72e0c05e88da1",
+  "name": "Flaming Star",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "898cc0a7944be50f4709c3be",
+  "name": "Flaming Star (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c72763222db62b4936c9cfb6",
+  "name": "Flaming Star (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "aaa69db38e66189a25a7c074",
+  "name": "Grim Sandglass",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "cfbf3e21a3fe7e755e25e416",
+  "name": "Grim Sandglass (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "0a6964a3c5ddafb38c82a744",
+  "name": "Grim Sandglass (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "1bd041c6c29b3e3eaf4be3aa",
+  "name": "Grudge Journal",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d3983eb8cd1eedb33e664f69",
+  "name": "Helping Hand",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "5fb565d6d80878955d3f655e",
+  "name": "Helping Hand (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "94e5502ed91443804a3c06f2",
+  "name": "Helping Hand (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e7bb7748ef832d99184f5413",
+  "name": "Hydrating Pinwheel",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6e5d71cb2853c54e17dbd932",
+  "name": "Hydrating Pinwheel (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "7c99cbd9943afc271e960ec6",
+  "name": "Hydrating Pinwheel (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6622789b3bb11deb910cc864",
+  "name": "Instructions for Lasting Agony",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "3ced7c827b5b95d8b5f60336",
+  "name": "Memento Mori Staff",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "461c6de78b4c503c7881850f",
+  "name": "Perfect Droplet",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "3aa0d921e1f478330fcf7ef7",
+  "name": "Energy Vulnerability",
+  "why": "Its effect had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f6b2923ee2ae342331aa014d",
+  "name": "Energy Vulnerability (Greater)",
+  "why": "Its effect had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f3a9007da932ff44bdd992ed",
+  "name": "Anointed Waterskin",
+  "why": "\"granting you the effects of bless\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Bless"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fb88f0fe548d9daf808c3260",
+  "name": "Archivist's Gaze",
+  "why": "\"you either increase your Intelligence score by 2 or increase it to 18\": the ruleset reads only \"modifier\", so the apex did nothing",
+  "ops": [
+   {
+    "set": "data.apexAttribute",
+    "to": "int"
+   }
+  ]
+ },
+ {
+  "id": "30043689be34c1300e326810",
+  "name": "Mask of Allure",
+  "why": "\"you either increase your Charisma score by 2 or increase it to 18\": the ruleset reads only \"modifier\", so the apex did nothing",
+  "ops": [
+   {
+    "set": "data.apexAttribute",
+    "to": "cha"
+   }
+  ]
+ },
+ {
+  "id": "4b3792a9912dfad419191146",
+  "name": "Emberheart",
+  "why": "\"you either increase your Constitution score by 2 or increase it to 18\": the ruleset reads only \"modifier\", so the apex did nothing; \"regains 30 Hit Points\" was a damage button that rolled nothing",
+  "ops": [
+   {
+    "set": "data.apexAttribute",
+    "to": "con"
+   }
+  ]
+ },
+ {
+  "id": "76cb81fd6650bf9560916b01",
+  "name": "Mercurial Mantle",
+  "why": "\"you either increase your Dexterity score by 2 or increase it to 18\": the ruleset reads only \"modifier\", so the apex did nothing; \"+2 circumstance bonus to AC against attacks from reactions triggered by your movement\" waited on an option nothing sets",
+  "ops": [
+   {
+    "set": "data.apexAttribute",
+    "to": "dex"
+   }
+  ]
+ },
+ {
+  "id": "071f24a8948ee74d216ace2b",
+  "name": "Backfire Mantle",
+  "why": "\"+1 circumstance bonus to Reflex saves against your own spells, as well as those of your allies\": it waited on options nothing sets, so it is ticked on the roll; \"resistance 3 to splash damage from your own alchemical items and those of your allies\" was missing: a toggle",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "backfire-mantle:friendly-splash"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "",
+     "value": "splash-damage 3",
+     "predicate": [
+      "backfire-mantle:friendly-splash"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "0a30a483b006e2dd837f52cd",
+  "name": "Backfire Mantle (Greater)",
+  "why": "\"+2 circumstance bonus to Reflex saves against your own spells, as well as those of your allies\": it waited on options nothing sets, so it is ticked on the roll; \"resistance 10 to splash damage from your own alchemical items and those of your allies\" was missing: a toggle",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "backfire-mantle:friendly-splash"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "",
+     "value": "splash-damage 10",
+     "predicate": [
+      "backfire-mantle:friendly-splash"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1ec6d2ae56da41bf5ff85145",
+  "name": "Dragonbone Arrowhead",
+  "why": "\"the affixed weapon gains the thrown 20 feet weapon trait\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dragonbone Arrowhead"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c0cca5fffd242c877fa5c80e",
+  "name": "Fulu Compendium",
+  "why": "\"+2 item bonus to any skill checks to determine a fulu's function or authenticity\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "action:identify-magic",
+      "item:trait:fulu"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ea5d6c9f101a3bbace21d6a1",
+  "name": "Fulu of the Drunken Monkey",
+  "why": "\"+2 status bonus on the triggering Fortitude save ... for the next minute\"; \"If the triggering poison was normal ...\" had lost its word, \"alcohol\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fulu of the Drunken Monkey"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a787dd8024b7b237e37f4ca4",
+  "name": "Fulu of the Stoic Ox",
+  "why": "\"+2 status bonus ... against the same disease for the next minute\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fulu of the Stoic Ox"
+    }
+   }
+  ]
+ },
+ {
+  "id": "246740146c20ce2696f6b1b1",
+  "name": "Invisible Chain Shirt",
+  "why": "\"becoming concealed until the end of your next turn\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Invisible Chain Shirt"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b64c134ddd9121026d40551d",
+  "name": "Matchmaker Fulu",
+  "why": "\"+2 status bonus to the Diplomacy check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Matchmaker Fulu"
+    }
+   }
+  ]
+ },
+ {
+  "id": "024b9d4e9ca96cb4d13f7675",
+  "name": "North Wind's Night Verse",
+  "why": "\"+2 status bonus to damage rolls against creatures that have a status penalty to their Speed or are slowed ... +3 if the weapon has a greater striking rune and +4 for major striking\" (the Speed penalty is ticked on the roll); \"–5-foot status penalty to its Speeds for 1 round\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": "ternary(gte(@weapon.system.damage.dice,4),4,ternary(gte(@weapon.system.damage.dice,3),3,2))",
+     "predicate": [
+      "target:condition:slowed"
+     ],
+     "itemOnly": true,
+     "name": "Slowed target"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": "ternary(gte(@weapon.system.damage.dice,4),4,ternary(gte(@weapon.system.damage.dice,3),3,2))",
+     "itemOnly": true,
+     "active": false,
+     "name": "Target with a status penalty to Speed"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "North Wind's Night Verse"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cfd1a2b78e523f9e40b87283",
+  "name": "Accoutrements of Bone",
+  "why": "\"This set of +1 resilient explorer's clothing\"",
+  "ops": [
+   {
+    "set": "data.runes.resilient",
+    "to": 1
+   }
+  ]
+ },
+ {
+  "id": "c606ca9291244fd0adc9c147",
+  "name": "Mirrorblade",
+  "why": "\"This +2 greater striking keen khopesh\"; \"you aren't off-guard to melee attacks from creatures flanking you\"",
+  "ops": [
+   {
+    "set": "data.runes.striking",
+    "to": 2
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Mirrorblade"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e53f1deef99abd5860f0ddc1",
+  "name": "Arcing Hand Crossbow",
+  "why": "\"This +1 hand crossbow\": it was a two-handed crossbow; \"+1 circumstance bonus to the attack roll\"",
+  "ops": [
+   {
+    "set": "data.damage.die",
+    "to": "d6"
+   },
+   {
+    "set": "data.range",
+    "to": 60
+   },
+   {
+    "set": "data.usage",
+    "to": "held-in-one-hand"
+   },
+   {
+    "set": "data.hands",
+    "to": "1"
+   },
+   {
+    "set": "data.bulk.value",
+    "to": 0.1
+   },
+   {
+    "set": "data.baseItem",
+    "to": "hand-crossbow"
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "curved-bolt"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "curved-bolt"
+     ],
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "3b58e04c1c19661b67ca4c7c",
+  "name": "Moonweave",
+  "why": "A rune adds no Bulk, as its greater versions have it; \"whenever you would be healed by a spell or magical effect, you recover an additional 2 Hit Points\"",
+  "ops": [
+   {
+    "set": "data.bulk.value",
+    "to": 0
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "healingReceivedBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "item:magical"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b8b81c0d3b363ec23112fc5b",
+  "name": "Keymaking Tools",
+  "why": "\"+1 item bonus to Thievery checks to Pick a Lock\", not to Disable a Device",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:pick-a-lock"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "213e3303c2a2be20dda1dc0b",
+  "name": "Archer's Bulwark",
+  "why": "\"the circumstance bonus to AC it grants against ranged Strikes increases to +2\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "armorClassBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "self:shield:raised",
+      "origin:item:ranged"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "76ba5c1d61dc1fcfef27ba53",
+  "name": "Birchstaff",
+  "why": "\"+2 circumstance bonus to your Fortitude DC against attempts to Reposition, Shove, or Trip you\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "circumstance",
+     "field": "fortitude",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "action:reposition",
+        "action:shove",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "75f7c1a874cde30e4ccca32c",
+  "name": "Birchstaff (Greater)",
+  "why": "\"+2 circumstance bonus to your Fortitude DC against attempts to Reposition, Shove, or Trip you\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "circumstance",
+     "field": "fortitude",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "action:reposition",
+        "action:shove",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "62d3782433bd4ea4ddc87191",
+  "name": "Birchstaff (Major)",
+  "why": "\"+2 circumstance bonus to your Fortitude DC against attempts to Reposition, Shove, or Trip you\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "circumstance",
+     "field": "fortitude",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "action:reposition",
+        "action:shove",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1a9f00fd50ad68834e356933",
+  "name": "Corrosive Staff",
+  "why": "\"you gain resistance 3 to acid damage\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Acid",
+     "value": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "0f5a29969ed610fc7b55e1e5",
+  "name": "Corrosive Staff (Greater)",
+  "why": "\"you gain resistance 6 to acid damage\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Acid",
+     "value": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "8f69c5cb02c30c0a478ca279",
+  "name": "Corrosive Staff (Major)",
+  "why": "\"you gain resistance 9 to acid damage\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Acid",
+     "value": 9
+    }
+   }
+  ]
+ },
+ {
+  "id": "1a1a0d9f02a87ee380e3383d",
+  "name": "Coward's Shield",
+  "why": "\"+1 circumstance bonus to Stealth checks to Hide while this shield is raised\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "stealth",
+     "value": 1,
+     "predicate": [
+      "action:hide",
+      "self:shield:raised"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "061f79a112d733c361828fb0",
+  "name": "Dreamer's Butterfly",
+  "why": "\"When asleep, you also gain a +2 circumstance to your Will saves against effects with the dream or sleep traits\"; \"+1 status bonus to checks to Identify Magic\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "will",
+     "value": 2,
+     "predicate": [
+      "self:condition:unconscious",
+      {
+       "or": [
+        "item:trait:dream",
+        "item:trait:sleep"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dreamer's Butterfly"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5c4d415f6ba696f8afb61f90",
+  "name": "Fanged Staff",
+  "why": "\"+2 circumstance bonus to saving throws against void effects\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "item:trait:void"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "3309a9ea6b09c730334f16fd",
+  "name": "Fey Staff",
+  "why": "\"+2 circumstance bonus to Deception and Diplomacy checks against creatures with the fey trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "deception",
+     "value": 2,
+     "predicate": [
+      "target:trait:fey"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 2,
+     "predicate": [
+      "target:trait:fey"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b4c5eb155b3f1616f4e4db0d",
+  "name": "Fey Staff (Greater)",
+  "why": "\"+2 circumstance bonus to Deception and Diplomacy checks against creatures with the fey trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "deception",
+     "value": 2,
+     "predicate": [
+      "target:trait:fey"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 2,
+     "predicate": [
+      "target:trait:fey"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b4845548ec5c6e22e17e7a33",
+  "name": "Fey Staff (Major)",
+  "why": "\"+2 circumstance bonus to Deception and Diplomacy checks against creatures with the fey trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "deception",
+     "value": 2,
+     "predicate": [
+      "target:trait:fey"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 2,
+     "predicate": [
+      "target:trait:fey"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5eb60ba85f0474a26fa3a86d",
+  "name": "Moonweave (Greater)",
+  "why": "\"whenever you would be healed by a spell or magical effect, you recover an additional 5 Hit Points\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "healingReceivedBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": 5,
+     "predicate": [
+      "item:magical"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f2ecbd2596c569a01b93cd3e",
+  "name": "Moonweave (Major)",
+  "why": "\"whenever you would be healed by a spell or magical effect, you recover an additional 10 Hit Points\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "healingReceivedBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": 10,
+     "predicate": [
+      "item:magical"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "19aa05e765bfa5f8931b70d6",
+  "name": "Arclord Eye",
+  "why": "\"you gain an imprecise magic sense\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Arclord Eye"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f92b9519dd644a459c744c74",
+  "name": "Bottled Melody",
+  "why": "\"You gain the Songburst action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Bottled Melody"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7dd1ed4b79bed81330fcd3d1",
+  "name": "Calamity's Bane Tattoo",
+  "why": "\"+1 status bonus to the check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Calamity's Bane Tattoo"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7c77ed43e2ba4c7ffe8eb80d",
+  "name": "Debilitating Dart",
+  "why": "\"–2 status penalty to its next saving throw against a magical effect\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Debilitating Dart"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "–2 status penalty",
+    "kind": "link",
+    "type": "effects",
+    "name": "Debilitating Dart"
+   }
+  ]
+ },
+ {
+  "id": "19a77ce1da090274adf157e7",
+  "name": "Lockpicker's Oil",
+  "why": "\"status bonus to the Thievery check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Lockpicker's Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a8477d65039a129ffee76dab",
+  "name": "Lockpicker's Oil (Greater)",
+  "why": "\"status bonus to the Thievery check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Lockpicker's Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "05b958cc8782bf481f650935",
+  "name": "Lockpicker's Oil (Major)",
+  "why": "\"status bonus to the Thievery check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Lockpicker's Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "77fe11202dc825a1a664b424",
+  "name": "Look-Me-Not",
+  "why": "\"+2 status bonus to Deception checks to Feint\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Look-Me-Not"
+    }
+   }
+  ]
+ },
+ {
+  "id": "795d36b67e4ac526455cf3b4",
+  "name": "Flame Layer Balm",
+  "why": "\"gains the effects of the fiery body spell\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Fiery Body"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a6632d500e14d749f77b9dba",
+  "name": "Binding Coil",
+  "why": "The sentence says \"the DC to Escape is 20\": the link repeated the DC",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Escape DC 20</record-link>",
+    "to": ">Escape</record-link>",
+    "reason": "conversion wrote the DC twice"
+   }
+  ]
+ },
+ {
+  "id": "958a0b38dd4951b6d54fa9af",
+  "name": "Binding Coil (Greater)",
+  "why": "The sentence says \"the DC to Escape is 30\": the link repeated the DC",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Escape DC 30</record-link>",
+    "to": ">Escape</record-link>",
+    "reason": "conversion wrote the DC twice"
+   }
+  ]
+ },
+ {
+  "id": "35862912d8e50319b50bd688",
+  "name": "Blessed Lantern Flail",
+  "why": "\"the DC of the flat check is 11\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "flat check is 11",
+    "kind": "flat",
+    "dc": 11
+   }
+  ]
+ },
+ {
+  "id": "ad86a72f61394f647fc278cc",
+  "name": "Ouroboros Flail",
+  "why": "\"your target Escapes (DC 31)\": conversion wrote it twice",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Escape DC 31 (Escapes)",
+    "to": "Escapes (DC 31)",
+    "reason": "conversion wrote the word twice"
+   },
+   {
+    "button": "data.description",
+    "find": "Escapes (DC 31)",
+    "kind": "link",
+    "type": "actions",
+    "name": "Escape"
+   }
+  ]
+ }
+]

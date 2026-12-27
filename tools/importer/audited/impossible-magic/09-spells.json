@@ -1,0 +1,1208 @@
+[
+ {
+  "new": "effects",
+  "name": "Spell Effect: Sudden Swarm",
+  "from": "8b77bae6cb15e97bce9a0675",
+  "why": "\"immunity to precision damage and to the grappled, prone, and restrained conditions; weakness 4 to area and splash damage; and resistance 4 to piercing and slashing damage ... the space of a Large creature\"; 1 more per rank",
+  "record": {
+   "description": "<p>You are a swarm. You are immune to precision damage and to the grabbed, prone, and restrained conditions, and you have weakness to area and splash damage and resistance to piercing and slashing damage. You occupy the space of a Large creature.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.suddenSwarm",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "choices": [
+       {
+        "label": "4",
+        "value": 4
+       },
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "immunity",
+     "field": "",
+     "valueType": "string",
+     "value": "precision"
+    },
+    {
+     "type": "immunity",
+     "field": "",
+     "valueType": "string",
+     "value": "grabbed"
+    },
+    {
+     "type": "immunity",
+     "field": "",
+     "valueType": "string",
+     "value": "prone"
+    },
+    {
+     "type": "immunity",
+     "field": "",
+     "valueType": "string",
+     "value": "restrained"
+    },
+    {
+     "type": "weakness",
+     "field": "",
+     "valueType": "string",
+     "value": "area-damage {@record.data.effects.suddenSwarm}"
+    },
+    {
+     "type": "weakness",
+     "field": "",
+     "valueType": "string",
+     "value": "splash-damage {@record.data.effects.suddenSwarm}"
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "valueType": "string",
+     "value": "piercing {@record.data.effects.suddenSwarm}"
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "valueType": "string",
+     "value": "slashing {@record.data.effects.suddenSwarm}"
+    },
+    {
+     "type": "creatureSize",
+     "field": "",
+     "valueType": "string",
+     "value": "large"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: The Everfull Moon",
+  "from": "3e30b45ca1258eb8b0b4c9ac",
+  "why": "\"You transform yourself into a Large hybrid wolf battle form\": AC 18 + level, attack +10, 20 temporary Hit Points, jaws 2d8, claw 2d6, Speed 40 feet, growing every 2 ranks",
+  "record": {
+   "description": "<p>You are a Large hybrid wolf with the beast trait. You gain temporary Hit Points, a +1 status bonus to saving throws, darkvision, and scent as an imprecise sense with a range of 30 feet, and you Strike with your jaws and claws. If you are untrained in Acrobatics or Athletics, your proficiency bonus equals your level.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.theEverfullMoon",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "choices": [
+       {
+        "label": "2nd or 3rd",
+        "value": "{\"rank\": 2, \"acBase\": 18, \"tempHp\": 20, \"attacks\": [{\"_id\": \"moon-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/jaws.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 10, \"strike1\": \"Strike +10\", \"strike2\": \"+5 (MAP -5)\", \"strike3\": \"+0 (MAP -10)\", \"traits\": [\"Magical\", \"Reach\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"moon-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d8\", \"type\": \"piercing\", \"category\": \"\"}}], \"damage\": \"2d8 piercing\", \"damageTooltip\": \"Roll 2d8 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d8 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}, {\"_id\": \"moon-claw\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/claw.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 10, \"strike1\": \"Strike +10\", \"strike2\": \"+6 (MAP -4)\", \"strike3\": \"+2 (MAP -8)\", \"traits\": [\"Agile\", \"Magical\", \"Reach\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"moon-claw-damage-1\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d6\", \"type\": \"slashing\", \"category\": \"\"}}], \"damage\": \"2d6 slashing\", \"damageTooltip\": \"Roll 2d6 slashing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d6 slashing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       },
+       {
+        "label": "4th or 5th",
+        "value": "{\"rank\": 4, \"acBase\": 20, \"tempHp\": 40, \"attacks\": [{\"_id\": \"moon-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/jaws.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 16, \"strike1\": \"Strike +16\", \"strike2\": \"+11 (MAP -5)\", \"strike3\": \"+6 (MAP -10)\", \"traits\": [\"Magical\", \"Reach\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"moon-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"3d8\", \"type\": \"piercing\", \"category\": \"\"}}], \"damage\": \"3d8 piercing\", \"damageTooltip\": \"Roll 3d8 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (3d8 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}, {\"_id\": \"moon-claw\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/claw.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 16, \"strike1\": \"Strike +16\", \"strike2\": \"+12 (MAP -4)\", \"strike3\": \"+8 (MAP -8)\", \"traits\": [\"Agile\", \"Magical\", \"Reach\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"moon-claw-damage-1\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"3d6\", \"type\": \"slashing\", \"category\": \"\"}}], \"damage\": \"3d6 slashing\", \"damageTooltip\": \"Roll 3d6 slashing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (3d6 slashing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       },
+       {
+        "label": "6th or 7th",
+        "value": "{\"rank\": 6, \"acBase\": 22, \"tempHp\": 60, \"attacks\": [{\"_id\": \"moon-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/jaws.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 22, \"strike1\": \"Strike +22\", \"strike2\": \"+17 (MAP -5)\", \"strike3\": \"+12 (MAP -10)\", \"traits\": [\"Magical\", \"Reach\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"moon-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"4d8\", \"type\": \"piercing\", \"category\": \"\"}}], \"damage\": \"4d8 piercing\", \"damageTooltip\": \"Roll 4d8 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (4d8 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}, {\"_id\": \"moon-claw\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/claw.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 22, \"strike1\": \"Strike +22\", \"strike2\": \"+18 (MAP -4)\", \"strike3\": \"+14 (MAP -8)\", \"traits\": [\"Agile\", \"Magical\", \"Reach\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"moon-claw-damage-1\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"4d6\", \"type\": \"slashing\", \"category\": \"\"}}], \"damage\": \"4d6 slashing\", \"damageTooltip\": \"Roll 4d6 slashing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (4d6 slashing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       },
+       {
+        "label": "8th or 9th",
+        "value": "{\"rank\": 8, \"acBase\": 24, \"tempHp\": 80, \"attacks\": [{\"_id\": \"moon-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/jaws.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 28, \"strike1\": \"Strike +28\", \"strike2\": \"+23 (MAP -5)\", \"strike3\": \"+18 (MAP -10)\", \"traits\": [\"Magical\", \"Reach\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"moon-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"5d8\", \"type\": \"piercing\", \"category\": \"\"}}], \"damage\": \"5d8 piercing\", \"damageTooltip\": \"Roll 5d8 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (5d8 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}, {\"_id\": \"moon-claw\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/claw.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 28, \"strike1\": \"Strike +28\", \"strike2\": \"+24 (MAP -4)\", \"strike3\": \"+20 (MAP -8)\", \"traits\": [\"Agile\", \"Magical\", \"Reach\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"moon-claw-damage-1\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"5d6\", \"type\": \"slashing\", \"category\": \"\"}}], \"damage\": \"5d6 slashing\", \"damageTooltip\": \"Roll 5d6 slashing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (5d6 slashing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       },
+       {
+        "label": "10th",
+        "value": "{\"rank\": 10, \"acBase\": 26, \"tempHp\": 100, \"attacks\": [{\"_id\": \"moon-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/jaws.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 34, \"strike1\": \"Strike +34\", \"strike2\": \"+29 (MAP -5)\", \"strike3\": \"+24 (MAP -10)\", \"traits\": [\"Magical\", \"Reach\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"moon-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"6d8\", \"type\": \"piercing\", \"category\": \"\"}}], \"damage\": \"6d8 piercing\", \"damageTooltip\": \"Roll 6d8 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (6d8 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}, {\"_id\": \"moon-claw\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/claw.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 34, \"strike1\": \"Strike +34\", \"strike2\": \"+30 (MAP -4)\", \"strike3\": \"+26 (MAP -8)\", \"traits\": [\"Agile\", \"Magical\", \"Reach\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"moon-claw-damage-1\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"6d6\", \"type\": \"slashing\", \"category\": \"\"}}], \"damage\": \"6d6 slashing\", \"damageTooltip\": \"Roll 6d6 slashing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (6d6 slashing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "ac": "{@record.data.effects.theEverfullMoon.acBase + @record.data.level}",
+      "tempHp": "@record.data.effects.theEverfullMoon.tempHp",
+      "size": "large",
+      "speed": "40 feet",
+      "senses": "Darkvision, Scent (Imprecise) 30 feet",
+      "attacks": "@record.data.effects.theEverfullMoon.attacks",
+      "traits": [
+       "Beast"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "valueType": "string",
+     "value": "1"
+    },
+    {
+     "type": "skillBonus",
+     "field": "acrobatics",
+     "valueType": "string",
+     "value": "@actor.level",
+     "data": {
+      "predicate": [
+       "proficiency:untrained"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus",
+     "field": "athletics",
+     "valueType": "string",
+     "value": "@actor.level",
+     "data": {
+      "predicate": [
+       "proficiency:untrained"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Theogeny (Ally)",
+  "from": "1d8f4cf4c16412df787d3494",
+  "why": "\"your allies gain the holy trait\", \"a fly Speed equal to their highest Speed, and their Strikes ... deal an additional 1d10 spirit damage\"",
+  "record": {
+   "description": "<p>You gain the holy or unholy trait, as the caster has, unless you already had one of them. While in the area, you have a fly Speed equal to your highest Speed, and your Strikes are sanctified and deal an additional 1d10 spirit damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.theogenyAlly",
+     "valueType": "object",
+     "value": {
+      "prompt": "Is the caster holy or unholy?",
+      "choices": [
+       {
+        "label": "Holy",
+        "value": "Holy"
+       },
+       {
+        "label": "Unholy",
+        "value": "Unholy"
+       },
+       {
+        "label": "You are already holy or unholy",
+        "value": ""
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "trait",
+     "field": "",
+     "valueType": "string",
+     "value": "@record.data.effects.theogenyAlly"
+    },
+    {
+     "type": "speed",
+     "field": "fly",
+     "valueType": "string",
+     "value": "land"
+    },
+    {
+     "type": "damageBonus",
+     "field": "",
+     "valueType": "string",
+     "value": "1d10 spirit"
+    },
+    {
+     "type": "weaponTrait",
+     "field": "",
+     "valueType": "string",
+     "value": "@record.data.effects.theogenyAlly"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Theogeny (Enemy)",
+  "from": "1d8f4cf4c16412df787d3494",
+  "why": "\"your foes gain the unholy trait and weakness 5 to holy\"",
+  "record": {
+   "description": "<p>You gain the unholy trait and weakness 5 to holy, or the holy trait and weakness 5 to unholy. If you already had the holy or unholy trait, this effect does nothing. While in the area, you take 10 spirit damage whenever you are critically hit by an attack or critically fail a saving throw.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.theogenyEnemy",
+     "valueType": "object",
+     "value": {
+      "prompt": "Is the caster holy or unholy?",
+      "choices": [
+       {
+        "label": "Holy",
+        "value": "{\"trait\": \"Unholy\", \"weakness\": \"holy 5\"}"
+       },
+       {
+        "label": "Unholy",
+        "value": "{\"trait\": \"Holy\", \"weakness\": \"unholy 5\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "trait",
+     "field": "",
+     "valueType": "string",
+     "value": "@record.data.effects.theogenyEnemy.trait"
+    },
+    {
+     "type": "weakness",
+     "field": "",
+     "valueType": "string",
+     "value": "@record.data.effects.theogenyEnemy.weakness"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Thunder Echo",
+  "from": "a6c568f5fcd428731a6f6247",
+  "why": "\"all creatures ... gain a +2 status bonus to Perception checks to locate them\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Perception checks to find hidden chambers, objects, and creatures within the area.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "perceptionBonus-status",
+     "field": "",
+     "valueType": "string",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "action:seek"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Uncover Device",
+  "from": "a4821afea3c67f7d2045eaac",
+  "why": "\"+2 status bonus to Thievery checks to Disable Device on the target and to Aid checks to help an ally\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Thievery checks to Disable a Device on the target, and to checks to Aid an ally who does.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "thievery",
+     "valueType": "string",
+     "value": "2",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:disable-a-device",
+         "action:aid"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Unfetter Eidolon",
+  "from": "36349a5cbeb9edf8968369d6",
+  "why": "\"+1 status bonus to saving throws and DCs against any effect that would make them grappled, immobilized, or restrained, plus the Reposition and Swallow Whole actions\"",
+  "record": {
+   "description": "<p>You can travel any distance from your summoner. You gain a +1 status bonus to saving throws and DCs against effects that would make you grabbed, immobilized, or restrained, and against the Reposition and Swallow Whole actions.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "valueType": "string",
+     "value": "1",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:grapple",
+         "action:reposition",
+         "action:swallow-whole",
+         "inflicts:grabbed",
+         "inflicts:immobilized",
+         "inflicts:restrained"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveDCBonus-status",
+     "field": "fortitude",
+     "valueType": "string",
+     "value": "1",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:grapple",
+         "action:reposition",
+         "action:swallow-whole",
+         "inflicts:grabbed",
+         "inflicts:immobilized",
+         "inflicts:restrained"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveDCBonus-status",
+     "field": "reflex",
+     "valueType": "string",
+     "value": "1",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:grapple",
+         "action:reposition",
+         "action:swallow-whole",
+         "inflicts:grabbed",
+         "inflicts:immobilized",
+         "inflicts:restrained"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "b4eb886fda2ff78267c185ec",
+  "name": "Shadow Raid",
+  "why": "\"dealing 3d8 damage\" to those who end their turn there (4d8 at 9th) had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "3d8 damage",
+    "kind": "damage",
+    "formula": "SCALE3"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('SCALE3', 'standard', '3d8 damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank -1)/2))d8 bludgeoning', 'standard', '3d8 damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "6fa5248ab89d911d2c51a000",
+  "name": "Shadow Strike",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('5d10 void', 'standard', '5d10 void Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank+1)d10 void', 'standard', '5d10 void Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "215192229de5d92f39f463c0",
+  "name": "Spectral Blade",
+  "why": "It is sustained",
+  "ops": [
+   {
+    "set": "data.duration.sustained",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "36a4594542882ca3cf967a11",
+  "name": "Soul Cutter",
+  "why": "\"Make a melee spell attack against your target's AC ... spirit damage\": its versions dealt bludgeoning and had no defense",
+  "ops": [
+   {
+    "set": "data.defense",
+    "to": {
+     "passive": {
+      "statistic": "ac"
+     }
+    }
+   },
+   {
+    "set": "data.overlays[0].data.defense",
+    "to": {
+     "passive": {
+      "statistic": "ac"
+     }
+    }
+   },
+   {
+    "set": "data.overlays[1].data.defense",
+    "to": {
+     "passive": {
+      "statistic": "ac"
+     }
+    }
+   },
+   {
+    "set": "data.overlays[2].data.defense",
+    "to": {
+     "passive": {
+      "statistic": "ac"
+     }
+    }
+   },
+   {
+    "set": "data.overlays[0].data.damage[0].data.type",
+    "to": "spirit"
+   },
+   {
+    "set": "data.overlays[1].data.damage[0].data.type",
+    "to": "spirit"
+   },
+   {
+    "set": "data.overlays[2].data.damage[0].data.type",
+    "to": "spirit"
+   },
+   {
+    "set": "data.overlays[2].data.range",
+    "to": "30 feet"
+   }
+  ]
+ },
+ {
+  "id": "f05164fa0180e79a4f441a21",
+  "name": "Space Fold Gate",
+  "why": "\"Heightened\": its range at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "d16cc7f7-e9b5-587c-a5a4-0c11d906f18e",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "ace18990-66e6-531a-999c-817775e109f0",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 6,
+         "range": "500 feet"
+        }
+       },
+       {
+        "_id": "bf14ee17-8da2-5534-9bdd-3de81df4b88f",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 7,
+         "range": "1,000 feet"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "09a81417713b74194f17dc2a",
+  "name": "Speak With Magic",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "a792b407-f80c-59bf-a44e-b3bbb10a6d6c",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "194b6708-76ef-5fdf-b4fa-ec67e4123611",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 6,
+         "duration": "8 hours"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "a3f5023a800e27b4f5a509da",
+  "name": "Speak With Water",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "41cdc23c-cc62-514b-b596-b40bfc865270",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "6c5d3b8b-4270-5bfc-af99-9fcc85bd3997",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 7,
+         "duration": "8 hours"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "b3bdcfae5558cedadf85a672",
+  "name": "Spontaneous Cartography",
+  "why": "\"Heightened\": its range at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "a797c5b9-82b3-5f66-9c25-75eda9e3a709",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "f77cc765-13e9-59df-9548-fd4d2c03845c",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 6,
+         "range": "10 miles"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "5ca9071c8074b526a4bd3258",
+  "name": "Summoner's Visage",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "42d4ab25-e030-596e-8de4-f2a585f92c3b",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "1db10edc-5b28-5a90-9be8-67409aeae152",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 4,
+         "duration": "1 hour"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "460dbb13388f3667172f8ede",
+  "name": "Tame",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "9908f7a5-43a2-5598-b4a0-819bd7165baa",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "90aa6ee0-bf44-5db6-b56f-4119e4cd6715",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 3,
+         "duration": "10 minutes"
+        }
+       },
+       {
+        "_id": "6bc0fe9b-f8d3-5b52-83da-b03bae570918",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 6,
+         "duration": "1 hour"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "cfa46b9dea563785050f7904",
+  "name": "Unrelenting Gravity",
+  "why": "\"Heightened\": its target at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "14985d16-2ce1-5830-819a-1e0107534240",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "a7bae637-5511-5726-9a24-100d09c40393",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 4,
+         "target": "Up to 5 creatures"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "a19563183fc542435194f883",
+  "name": "Stars of Another Sky",
+  "why": "Its range had no unit",
+  "ops": [
+   {
+    "set": "data.range",
+    "to": "100 feet"
+   }
+  ]
+ },
+ {
+  "id": "8b77bae6cb15e97bce9a0675",
+  "name": "Sudden Swarm",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank; \"(basic Reflex save)\"",
+  "ops": [
+   {
+    "set": "data.defense",
+    "to": {
+     "passive": {},
+     "save": {
+      "statistic": "reflex",
+      "basic": true
+     }
+    }
+   },
+   {
+    "set": "data.overlays[0].data.defense",
+    "to": {
+     "passive": {},
+     "save": {
+      "statistic": "reflex",
+      "basic": true
+     }
+    }
+   },
+   {
+    "set": "data.overlays[1].data.defense",
+    "to": {
+     "passive": {},
+     "save": {
+      "statistic": "reflex",
+      "basic": true
+     }
+    }
+   },
+   {
+    "set": "data.overlays[2].data.defense",
+    "to": {
+     "passive": {},
+     "save": {
+      "statistic": "reflex",
+      "basic": true
+     }
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('3d6 untyped', 'standard', '3d6 Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank -1)d6', 'standard', '3d6 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[0].data.description",
+    "find": "executeDamageMacro('3d6 untyped', 'standard', '3d6 Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank -1)d6 piercing', 'standard', '3d6 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[1].data.description",
+    "find": "executeDamageMacro('3d6 untyped', 'standard', '3d6 Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank -1)d6 slashing', 'standard', '3d6 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[2].data.description",
+    "find": "executeDamageMacro('3d6 untyped', 'standard', '3d6 Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank -1)d6 bludgeoning', 'standard', '3d6 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "button": "data.overlays[0].data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "button": "data.overlays[1].data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "button": "data.overlays[2].data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "1d8f4cf4c16412df787d3494",
+  "name": "Theogeny",
+  "why": "\"your allies gain\", \"your foes gain\": its two effects",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "your allies gain the holy trait",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Theogeny (Ally)"
+   },
+   {
+    "button": "data.description",
+    "find": "your foes gain the unholy trait and weakness 5 to holy",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Theogeny (Enemy)"
+   }
+  ]
+ },
+ {
+  "id": "84bd8a264eff8d12ac9f3b5e",
+  "name": "Tree of Life and Death",
+  "why": "\"regains ... Hit Points\": the button dealt damage; its save had no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "replaceWithDamageMacro('(@item.rank)d4 vitality', 'standard',",
+    "to": "replaceWithDamageMacro('(@item.rank)d4 vitality', 'healing',",
+    "reason": "the button dealt damage"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "73d060c2b503644790c7d195",
+  "name": "Unsettling Perspective",
+  "why": "\"2d10 mental damage\", 1d10 more per 2 ranks: it rolled nothing",
+  "ops": [
+   {
+    "set": "data.damage",
+    "to": [
+     {
+      "_id": "720bec78-20f9-5ac7-9e7a-95b45927bcab",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "2d10",
+       "type": "mental",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "e4090488-5a0d-513a-bf93-0b57a8a30e56",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "interval",
+       "interval": 2,
+       "damage": [
+        {
+         "_id": "c5f9f4e6-bfc0-5323-ade4-377a7e654175",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d10"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": false
+       },
+       "levelsBox": {
+        "hidden": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "32b69be3590a3c5791ddbe75",
+  "name": "Vital Seed",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank; its save had no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('2d12 void', 'standard', '2d12 void Damage')",
+    "to": "replaceWithDamageMacro('(floor(@item.rank/2))d12 void', 'standard', '2d12 void Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "e0cc7607416eb8c5e77062e8",
+  "name": "Warrior's Regret",
+  "why": "\"the amount of mental damage\"",
+  "ops": [
+   {
+    "set": "data.damage[0].data.type",
+    "to": "mental"
+   }
+  ]
+ },
+ {
+  "id": "3bc9e1fb9185586545228354",
+  "name": "Warshard Shot",
+  "why": "The critical hit's persistent damage had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "5 persistent spirit",
+    "kind": "damage",
+    "formula": "SCALE1"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('SCALE1', 'standard', '5 persistent spirit')",
+    "to": "replaceWithDamageMacro('(@item.rank) spirit', 'persistent', '5 persistent spirit')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "f112a4f521c79c47a90ad8e8",
+  "name": "Weapon Tide",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank; \"a 60-foot cone\" had no area type; it takes 2 actions or more, not 1",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "twoToThreeActions"
+   },
+   {
+    "set": "data.overlays[0].data.actions",
+    "to": ""
+   },
+   {
+    "set": "data.overlays[0].data.area.type",
+    "to": "cone"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('4d6 untyped', 'standard', '4d6 Damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank -1)/2)*4)d6', 'standard', '4d6 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('6d6 untyped', 'standard', '6d6 Damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank -1)/2)*4+2)d6', 'standard', '6d6 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('2d6 untyped', 'standard', '2d6 Damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank -1)/2)+1)d6', 'standard', '2d6 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[0].data.description",
+    "find": "executeDamageMacro('4d6 untyped', 'standard', '4d6 Damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank -1)/2)*4)d6', 'standard', '4d6 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[0].data.description",
+    "find": "executeDamageMacro('6d6 untyped', 'standard', '6d6 Damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank -1)/2)*4+2)d6', 'standard', '6d6 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[0].data.description",
+    "find": "executeDamageMacro('2d6 untyped', 'standard', '2d6 Damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank -1)/2)+1)d6', 'standard', '2d6 Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "1ae0d4389ab41bb6aab517e0",
+  "name": "Vampiric Revelry",
+  "why": "It takes 2 actions or more, not 1",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "twoToThreeActions"
+   },
+   {
+    "set": "data.overlays[0].data.actions",
+    "to": "twoToThreeActions"
+   },
+   {
+    "set": "data.overlays[1].data.actions",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "3e279f147bc771d07b724db1",
+  "name": "Weight of the World",
+  "why": "\"1d12 persistent bleed damage\" was rolled as ordinary damage",
+  "ops": [
+   {
+    "set": "data.damage[0].data.category",
+    "to": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "30716e0efae9780ad2a00a05",
+  "name": "Zombie Horde",
+  "why": "\"with a basic Fortitude save\"",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "bd993fcd4225dab856a932b1",
+  "name": "Warding Aggression",
+  "why": "\"+3 status bonus to AC against the foe for 1 round\" is an effect of its own",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+3 status bonus to AC against the foe",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Warding Aggression (Critical Success)"
+   }
+  ]
+ }
+]

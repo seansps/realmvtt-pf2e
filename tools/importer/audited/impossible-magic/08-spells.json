@@ -1,0 +1,1369 @@
+[
+ {
+  "new": "effects",
+  "name": "Spell Effect: Groom Companion",
+  "from": "4f875cd8b6f4b2a356fee0b5",
+  "why": "\"Your companion gains a +1 status bonus to Performance checks\"",
+  "record": {
+   "description": "<p>You stay clean and groomed, and gain a +1 status bonus to Performance checks.</p>",
+   "duration": 8,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "performance",
+     "valueType": "string",
+     "value": "1"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Patron's Protector",
+  "from": "4479c4ec996b0a9af003f13f",
+  "why": "\"Your familiar's AC becomes 28; they become large, and they gain 20 temporary Hit Points\"; 9th: AC 36, 30 temporary Hit Points",
+  "record": {
+   "description": "<p>Your AC changes, you become Large, and you gain temporary Hit Points. If you are reduced to 0 Hit Points, the spell ends and you are instead reduced to 1 Hit Point.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.patronsProtector",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "choices": [
+       {
+        "label": "6th to 8th",
+        "value": "{\"ac\": 28, \"tempHp\": 20}"
+       },
+       {
+        "label": "9th or 10th",
+        "value": "{\"ac\": 36, \"tempHp\": 30}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "ac": "@record.data.effects.patronsProtector.ac",
+      "size": "large"
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "@record.data.effects.patronsProtector.tempHp"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Patron's Protector (Protector's Shove)",
+  "from": "4479c4ec996b0a9af003f13f",
+  "why": "\"granting them a +2 status bonus to AC for 1 round\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to AC.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "valueType": "string",
+     "value": "2"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Sculpt Appearance (Critical Failure)",
+  "from": "f4bfa86a6aa3b89c2d79801f",
+  "why": "\"for the next month ... you take a –4 status penalty to Deception, Diplomacy, Intimidation, and Performance checks\"",
+  "record": {
+   "description": "<p>The features of your face change and sometimes disappear. You take a –4 status penalty to Deception, Diplomacy, Intimidation, and Performance checks.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "skillPenalty-status",
+     "field": "deception",
+     "valueType": "string",
+     "value": "4"
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "diplomacy",
+     "valueType": "string",
+     "value": "4"
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "intimidation",
+     "valueType": "string",
+     "value": "4"
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "performance",
+     "valueType": "string",
+     "value": "4"
+    }
+   ]
+  }
+ },
+ {
+  "id": "031a9a99dd4336978a27ed42",
+  "name": "Heartbolt",
+  "why": "\"healing living creatures for ... Hit Points\": the button dealt damage",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "replaceWithDamageMacro('(floor(@item.rank / 2) * 5) vitality', 'standard', 'Vitality Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Vitality Damage&quot;},&quot;tooltip&quot;:&quot;Vitality Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Vitality Damage</record-link> Hit Points",
+    "to": "replaceWithDamageMacro('(floor(@item.rank / 2) * 5) vitality', 'healing', 'Vitality Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Vitality Damage&quot;},&quot;tooltip&quot;:&quot;Vitality Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Vitality Damage</record-link> Hit Points",
+    "reason": "the button dealt damage"
+   }
+  ]
+ },
+ {
+  "id": "ec9e2910bfb739e19e114a66",
+  "name": "Horizon Thunder Sphere",
+  "why": "Its longer versions are still spell attacks; the burst's \"basic Reflex save\" had no button; it takes 2 actions or more, not 1",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "twoToThreeActions"
+   },
+   {
+    "set": "data.overlays[2].data.actions",
+    "to": ""
+   },
+   {
+    "set": "data.overlays[1].data.defense.passive.statistic",
+    "to": "ac"
+   },
+   {
+    "set": "data.overlays[2].data.defense.passive.statistic",
+    "to": "ac"
+   },
+   {
+    "set": "data.overlays[2].name",
+    "to": "Horizon Thunder Sphere (2 Rounds)"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "button": "data.overlays[0].data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "button": "data.overlays[1].data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "button": "data.overlays[2].data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "95fd9c3498cb6476743ff461",
+  "name": "Horizon's Veil",
+  "why": "\"must succeed at a Will save or become Slowed 1\"",
+  "ops": [
+   {
+    "set": "data.defense",
+    "to": {
+     "passive": {},
+     "save": {
+      "statistic": "will",
+      "basic": false
+     }
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "a6c474b4da2af0e3224d8b3e",
+  "name": "Ideal Mimicry",
+  "why": "3d6 mental, 1d6 more per 2 ranks; 9d6 is three times it",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('3d6 mental', 'standard', '3d6 mental Damage')",
+    "to": "replaceWithDamageMacro('(floor(@item.rank/2))d6 mental', 'standard', '3d6 mental Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('9d6 mental', 'standard', '9d6 mental Damage')",
+    "to": "replaceWithDamageMacro('(floor(@item.rank/2)*3)d6 mental', 'standard', '9d6 mental Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "519f78da0b8d502a27bfd71a",
+  "name": "Ignite Fireworks",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('1d4 fire', 'persistent', '1d4 fire Persistent Damage')",
+    "to": "replaceWithDamageMacro('(floor(@item.rank/2))d4 fire', 'persistent', '1d4 fire Persistent Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "d22b7db45a4fa6d432fc2403",
+  "name": "Imprinting Hand",
+  "why": "A save for no, half, full or double damage is basic; \"Heightened\": the button in the text stayed at the lowest rank",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('8 force', 'standard', '8 force Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank*4) force', 'standard', '8 force Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "730254b6d632df5dede4d5a9",
+  "name": "Incarnate Ancient Specter",
+  "why": "Its two saves had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "024c48a9216ae20049d9cdff",
+  "name": "Incarnate Draconic Legion",
+  "why": "\"takes 10d8 damage ... Arcane dragons can choose force or mental ...\": the typed buttons had no dice",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('force', 'standard', 'force')",
+    "to": "executeDamageMacro('10d8 force', 'standard', '10d8 force Damage')",
+    "reason": "the button lost its dice"
+   },
+   {
+    "mend": "data.description",
+    "find": "/record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('mental', 'standard', 'mental')",
+    "to": "/record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('10d8 mental', 'standard', '10d8 mental Damage')",
+    "reason": "the button lost its dice"
+   },
+   {
+    "mend": "data.description",
+    "find": "agons can choose <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('mental', 'standard', 'mental')",
+    "to": "agons can choose <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('10d8 mental', 'standard', '10d8 mental Damage')",
+    "reason": "the button lost its dice"
+   },
+   {
+    "mend": "data.description",
+    "find": "&quot;}\">mental</record-link>, divine dragons can choose <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('fire', 'standard', 'fire')",
+    "to": "&quot;}\">mental</record-link>, divine dragons can choose <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('10d8 fire', 'standard', '10d8 fire Damage')",
+    "reason": "the button lost its dice"
+   },
+   {
+    "mend": "data.description",
+    "find": "uot;}\">void</record-link>, and primal dragons can choose <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('fire', 'standard', 'fire')",
+    "to": "uot;}\">void</record-link>, and primal dragons can choose <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('10d8 fire', 'standard', '10d8 fire Damage')",
+    "reason": "the button lost its dice"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('spirit', 'standard', 'spirit')",
+    "to": "executeDamageMacro('10d8 spirit', 'standard', '10d8 spirit Damage')",
+    "reason": "the button lost its dice"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('void', 'standard', 'void')",
+    "to": "executeDamageMacro('10d8 void', 'standard', '10d8 void Damage')",
+    "reason": "the button lost its dice"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('poison', 'standard', 'poison')",
+    "to": "executeDamageMacro('10d8 poison', 'standard', '10d8 poison Damage')",
+    "reason": "the button lost its dice"
+   }
+  ]
+ },
+ {
+  "id": "7d9b22b540dd3e1b6045c70e",
+  "name": "Incarnate Faerie Revelers",
+  "why": "Its two saves had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "6012fac0f1eb45dc86ac9efc",
+  "name": "Incarnate Shadow Minuet",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('4d6 spirit', 'standard', '4d6 spirit Damage')",
+    "to": "replaceWithDamageMacro('((@item.rank -2)*2)d6 spirit', 'standard', '4d6 spirit Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('8d6 spirit', 'standard', '8d6 spirit Damage')",
+    "to": "replaceWithDamageMacro('((@item.rank -2)*4)d6 spirit', 'standard', '8d6 spirit Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "ebe61705c5d95c1c4a800019",
+  "name": "Incarnate Skeletal Giant",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank; its first save had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('6d6 bludgeoning', 'standard', '6d6 bludgeoning Damage')",
+    "to": "replaceWithDamageMacro('((@item.rank -2)*2)d6 bludgeoning', 'standard', '6d6 bludgeoning Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "f7a05d75e2608df6fb8e10c5",
+  "name": "Incarnate Wild Rose",
+  "why": "No, half, full or double damage: a basic save",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "rollSavingThrow('reflex');",
+    "to": "rollSavingThrow('reflex', undefined, { basic: true });",
+    "reason": "a save with those four results is basic"
+   }
+  ]
+ },
+ {
+  "id": "09cbebe20fdf7209f75c054e",
+  "name": "Incarnate Kaiju",
+  "why": "Its kaiju's saves had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true,
+    "nth": 3
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 6
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true,
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 5
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 4
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 3
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "nth": 4
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "nth": 3
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "01cd02b6a4393be000b6ae5a",
+  "name": "Inertia Lock",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "eb7eaee4-056d-5110-a9b8-2328fefcc009",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "fd6d80cc-8939-5de1-a532-2c7a0921aa1f",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 5,
+         "duration": "8 hours"
+        }
+       },
+       {
+        "_id": "f44b367f-a4a7-579b-959f-f1af3e96566a",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 7,
+         "duration": "Unlimited"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "8640c30d481bdc3bf3e632da",
+  "name": "Juvenile Companion",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "8bfe1680-ef92-5598-81a4-d6bdc324b6e9",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "eb22b3ca-b366-5ae5-8878-416af495b091",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 2,
+         "duration": "1 hour"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "30d34a4edc34153600ff7682",
+  "name": "Musical Accompaniment",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "370ca08c-9026-5b50-afb4-bcc2f2a84c64",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "e935fa70-60f8-5ddb-b145-686db06d55e0",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 2,
+         "duration": "10 minutes"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "a0c27c32416ea17aefd97e53",
+  "name": "Nudge the Odds",
+  "why": "\"Heightened\": its duration at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "0160820d-006a-5b3f-8e17-d2499579efe5",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "a26cfbac-ef96-5519-9511-a9566fd338d6",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 5,
+         "duration": "Until your next daily preparations"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "a40340e6a92f07d16e17b21e",
+  "name": "Mist Sight",
+  "why": "\"Heightened\": its range/target at the higher rank was only in the text",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "e8d2b35f-7dda-57f2-81f0-adae63f87ea8",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "6ebc9de1-6c79-5d30-9ecc-0af9c2481e01",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 4,
+         "target": "Up to 4 willing creatures",
+         "range": "30 feet"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7d42703c2e3c73d5b5be1b3",
+  "name": "Inner Radiance Torrent",
+  "why": "\"The line is 120 feet long\": two versions had no area type; it takes 2 actions or more, not 1",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "twoToThreeActions"
+   },
+   {
+    "set": "data.overlays[2].data.actions",
+    "to": ""
+   },
+   {
+    "set": "data.overlays[1].data.area",
+    "to": {
+     "type": "line",
+     "value": 120
+    }
+   },
+   {
+    "set": "data.overlays[2].data.area",
+    "to": {
+     "type": "line",
+     "value": 120
+    }
+   }
+  ]
+ },
+ {
+  "id": "3e4b0e8f67b0ea5934fd749a",
+  "name": "Metallic Meteorite Glyph",
+  "why": "It takes 2 actions or more, not 1",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "twoToThreeActions"
+   }
+  ]
+ },
+ {
+  "id": "baefac0516641367e2aa29f6",
+  "name": "Lightning Lasso",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "ng>Success</strong> The target takes <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d12 electricity', 'standard', '2d12 electricity Damage')",
+    "to": "ng>Success</strong> The target takes <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;replaceWithDamageMacro('(@item.rank -1)d12 electricity', 'standard', '2d12 electricity Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.description",
+    "find": "ng>Failure</strong> The target takes <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d12 electricity', 'standard', '2d12 electricity Damage')",
+    "to": "ng>Failure</strong> The target takes <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;replaceWithDamageMacro('(@item.rank -1)d12 electricity', 'standard', '2d12 electricity Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "149c63be933237517d6a1ba9",
+  "name": "Living Terrain",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('4d6 bludgeoning', 'standard', '4d6 bludgeoning Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank)d6 bludgeoning', 'standard', '4d6 bludgeoning Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "178752cec3186833c34b0c16",
+  "name": "Overload Connection",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('3d8 mental', 'standard', '3d8 mental Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank)d8 mental', 'standard', '3d8 mental Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "d053e5007c8c5524c2771fd8",
+  "name": "Sanguine Mist",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('6d6 void', 'standard', '6d6 void Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank*2-2)d6 void', 'standard', '6d6 void Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "2e5c75c6b015b6cb5c40a55e",
+  "name": "One with the Land",
+  "why": "\"deal 5d12 bludgeoning, piercing, or slashing damage\": the buttons had no dice",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('bludgeoning', 'standard', 'bludgeoning')",
+    "to": "executeDamageMacro('5d12 bludgeoning', 'standard', '5d12 bludgeoning Damage')",
+    "reason": "the button lost its dice"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('piercing', 'standard', 'piercing')",
+    "to": "executeDamageMacro('5d12 piercing', 'standard', '5d12 piercing Damage')",
+    "reason": "the button lost its dice"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('slashing', 'standard', 'slashing')",
+    "to": "executeDamageMacro('5d12 slashing', 'standard', '5d12 slashing Damage')",
+    "reason": "the button lost its dice"
+   }
+  ]
+ },
+ {
+  "id": "4479c4ec996b0a9af003f13f",
+  "name": "Patron's Protector",
+  "why": "\"4d10 bludgeoning damage\", \"increases by 2d10\" at 9th: it rolled 1d10 and 2d10; Protector's Shove gives a bonus",
+  "ops": [
+   {
+    "set": "data.damage[0].data.formula",
+    "to": "4d10"
+   },
+   {
+    "set": "data.heightening[0].data.levels[0].data.damage[0].data.formula",
+    "to": "6d10"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('4d10 bludgeoning', 'standard', '4d10 bludgeoning Damage')",
+    "to": "replaceWithDamageMacro('(ternary(gte(@item.rank,9),6,4))d10 bludgeoning', 'standard', '4d10 bludgeoning Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "button": "data.description",
+    "find": "+2 status bonus to AC",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Patron's Protector (Protector's Shove)"
+   }
+  ]
+ },
+ {
+  "id": "08d7a20530000d37066238c7",
+  "name": "Planar Collision",
+  "why": "\"8d6 force damage and 8d8 damage of a type depending on the chosen plane\": each plane rolled only the second",
+  "ops": [
+   {
+    "set": "data.overlays[0].data.damage",
+    "to": [
+     {
+      "_id": "6975fe8f-008c-5dab-9434-03fa9cf844f4",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d6",
+       "type": "force",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     },
+     {
+      "_id": "77c41f2e-07ce-42ba-aaa5-daad2163e947",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d8",
+       "type": "acid",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "mend": "data.overlays[0].data.description",
+    "find": "executeDamageMacro('15 untyped', 'standard', '15 Damage')",
+    "to": "executeDamageMacro('15 acid', 'standard', '15 acid Damage')",
+    "reason": "the plane's damage type"
+   },
+   {
+    "set": "data.overlays[1].data.damage",
+    "to": [
+     {
+      "_id": "d0b84920-7072-5b8f-b60d-1d3e23c0e88d",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d6",
+       "type": "force",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     },
+     {
+      "_id": "3eb6cc55-9a5f-44b8-a042-c4a3e2b265c7",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d8",
+       "type": "bludgeoning",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "mend": "data.overlays[1].data.description",
+    "find": "executeDamageMacro('15 untyped', 'standard', '15 Damage')",
+    "to": "executeDamageMacro('15 bludgeoning', 'standard', '15 bludgeoning Damage')",
+    "reason": "the plane's damage type"
+   },
+   {
+    "set": "data.overlays[2].data.damage",
+    "to": [
+     {
+      "_id": "638872b9-a372-5baf-aa13-89c69637cf03",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d6",
+       "type": "force",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     },
+     {
+      "_id": "6a886429-a72e-4d43-8e54-97343a03dc0a",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d8",
+       "type": "fire",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "mend": "data.overlays[2].data.description",
+    "find": "executeDamageMacro('15 untyped', 'standard', '15 Damage')",
+    "to": "executeDamageMacro('15 fire', 'standard', '15 fire Damage')",
+    "reason": "the plane's damage type"
+   },
+   {
+    "set": "data.overlays[3].data.damage",
+    "to": [
+     {
+      "_id": "5711267e-088d-5ed6-a27c-7042bb847f99",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d6",
+       "type": "force",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     },
+     {
+      "_id": "d559e2f4-c250-491c-abfd-caf5284c8380",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d8",
+       "type": "slashing",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "mend": "data.overlays[3].data.description",
+    "find": "executeDamageMacro('15 untyped', 'standard', '15 Damage')",
+    "to": "executeDamageMacro('15 slashing', 'standard', '15 slashing Damage')",
+    "reason": "the plane's damage type"
+   },
+   {
+    "set": "data.overlays[4].data.damage",
+    "to": [
+     {
+      "_id": "c20b4c4b-9e54-5cb7-9540-3530a6204645",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d6",
+       "type": "force",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     },
+     {
+      "_id": "1512b71c-d483-4416-b029-36b05baf52c0",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d8",
+       "type": "cold",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "mend": "data.overlays[4].data.description",
+    "find": "executeDamageMacro('15 untyped', 'standard', '15 Damage')",
+    "to": "executeDamageMacro('15 cold', 'standard', '15 cold Damage')",
+    "reason": "the plane's damage type"
+   },
+   {
+    "set": "data.overlays[5].data.damage",
+    "to": [
+     {
+      "_id": "e710535d-21bf-5bda-abd7-95c2a6209e8f",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d6",
+       "type": "force",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     },
+     {
+      "_id": "f544f83f-9a05-4cbc-8336-05b702f955f3",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d8",
+       "type": "piercing",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "mend": "data.overlays[5].data.description",
+    "find": "executeDamageMacro('15 untyped', 'standard', '15 Damage')",
+    "to": "executeDamageMacro('15 piercing', 'standard', '15 piercing Damage')",
+    "reason": "the plane's damage type"
+   }
+  ]
+ },
+ {
+  "id": "903b7b8efa6b9ae04305f8e0",
+  "name": "Plasma Whirl",
+  "why": "Two versions had no area type",
+  "ops": [
+   {
+    "set": "data.overlays[0].data.area.type",
+    "to": "cone"
+   },
+   {
+    "set": "data.overlays[2].data.area.type",
+    "to": "cone"
+   }
+  ]
+ },
+ {
+  "id": "7f2d12d2bbb72fc8969e5380",
+  "name": "Proximal Shift",
+  "why": "Its two saves had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex"
+   }
+  ]
+ },
+ {
+  "id": "d59070de1d52f7d2cd3bde37",
+  "name": "Psychic Outburst",
+  "why": "\"Heightened\": the button in the text stayed at the lowest rank; \"a 40-foot emanation\" had no area type; it takes 2 actions or more, not 1",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "twoToThreeActions"
+   },
+   {
+    "set": "data.overlays[1].data.actions",
+    "to": ""
+   },
+   {
+    "set": "data.overlays[1].data.area.type",
+    "to": "emanation"
+   },
+   {
+    "mend": "data.description",
+    "find": "line-block;\"></span> The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d10 mental', 'standard', '6d10 mental Damage')",
+    "to": "line-block;\"></span> The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;replaceWithDamageMacro('(@item.rank+1)d10 mental', 'standard', '6d10 mental Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.description",
+    "find": "nline-block;\"></span>The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d10 mental', 'standard', '6d10 mental Damage')",
+    "to": "nline-block;\"></span>The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;replaceWithDamageMacro('(@item.rank+1)d10 mental', 'standard', '6d10 mental Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('8d10 mental', 'standard', '8d10 mental Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&q",
+    "to": "replaceWithDamageMacro('(@item.rank+3)d10 mental', 'standard', '8d10 mental Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&q",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[0].data.description",
+    "find": "line-block;\"></span> The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d10 mental', 'standard', '6d10 mental Damage')",
+    "to": "line-block;\"></span> The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;replaceWithDamageMacro('(@item.rank+1)d10 mental', 'standard', '6d10 mental Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[0].data.description",
+    "find": "nline-block;\"></span>The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d10 mental', 'standard', '6d10 mental Damage')",
+    "to": "nline-block;\"></span>The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;replaceWithDamageMacro('(@item.rank+1)d10 mental', 'standard', '6d10 mental Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[0].data.description",
+    "find": "executeDamageMacro('8d10 mental', 'standard', '8d10 mental Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&q",
+    "to": "replaceWithDamageMacro('(@item.rank+3)d10 mental', 'standard', '8d10 mental Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&q",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[1].data.description",
+    "find": "line-block;\"></span> The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d10 mental', 'standard', '6d10 mental Damage')",
+    "to": "line-block;\"></span> The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;replaceWithDamageMacro('(@item.rank+1)d10 mental', 'standard', '6d10 mental Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[1].data.description",
+    "find": "nline-block;\"></span>The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d10 mental', 'standard', '6d10 mental Damage')",
+    "to": "nline-block;\"></span>The spell deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;replaceWithDamageMacro('(@item.rank+1)d10 mental', 'standard', '6d10 mental Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[1].data.description",
+    "find": "executeDamageMacro('8d10 mental', 'standard', '8d10 mental Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&q",
+    "to": "replaceWithDamageMacro('(@item.rank+3)d10 mental', 'standard', '8d10 mental Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&q",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "926463c174a0e48b0c7da537",
+  "name": "Puppet Strings",
+  "why": "The Strike it forces had no damage button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "7d6 bludgeoning",
+    "kind": "damage",
+    "formula": "7d6 bludgeoning"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   }
+  ]
+ },
+ {
+  "id": "3aa84c8067b299a9ca111685",
+  "name": "Resolute Obliteration",
+  "why": "\"Increase the damage dealt to items by 5 (or 10 ...)\", \"1d6 void ... per rank\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('10 untyped', 'standard', '10 Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank*10)', 'standard', '10 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('5 untyped', 'standard', '5 Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank*5)', 'standard', '5 Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('1d6 void', 'standard', '1d6 void Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank)d6 void', 'standard', '1d6 void Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "de1dc0fe791e636c7077d33b",
+  "name": "Retrieving Hook",
+  "why": "Its 5th-rank range had no unit",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[0].data.range",
+    "to": "30 feet"
+   }
+  ]
+ },
+ {
+  "id": "41bca0e5387533127ec72ea6",
+  "name": "Rip the Spirit",
+  "why": "\"all living creatures in a 30-foot emanation\"; \"increases by 1d6, or by 2d6 for the 2-action version\"",
+  "ops": [
+   {
+    "set": "data.overlays[2].data.area",
+    "to": {
+     "type": "emanation",
+     "value": 30
+    }
+   },
+   {
+    "set": "data.overlays[2].data.heightening[0].data.damage[0].data.formula",
+    "to": "1d6"
+   }
+  ]
+ },
+ {
+  "id": "f4bfa86a6aa3b89c2d79801f",
+  "name": "Sculpt Appearance",
+  "why": "A critical failure lasts a month",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "–4 status penalty",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Sculpt Appearance (Critical Failure)"
+   }
+  ]
+ }
+]

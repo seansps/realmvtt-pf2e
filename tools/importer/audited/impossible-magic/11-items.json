@@ -1,0 +1,1461 @@
+[
+ {
+  "new": "effects",
+  "name": "Potion of Grounding",
+  "from": "e0a92ac6b1e7deb187a20d31",
+  "why": "\"for 1 minute ... You gain the Divert Lightning reaction while the effect lasts\"",
+  "record": {
+   "description": "<p>You gain the Divert Lightning reaction.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "actions": [
+       {
+        "_id": "899cc8388da9c100e2060953",
+        "name": "Divert Lightning",
+        "recordType": "actions",
+        "identified": true,
+        "unidentifiedName": "Unidentified Action",
+        "data": {
+         "type": "reaction",
+         "actions": "reaction",
+         "actionType": "action",
+         "actionCategory": "offensive",
+         "description": "<p><strong>Requirements</strong> You aren't immune to electricity</p>\n<p><strong>Trigger</strong> A creature within 30 feet of you is targeted by an electricity effect or is in the area of an electricity effect.</p>\n<hr />\n<p><strong>Effect</strong> You draw the electricity to yourself like a lightning rod in order to shield the target. If the triggering effect was targeted, it targets you instead of the triggering creature. If it was an area effect, it leaps from the triggering creature's space to fill your space instead. This doesn't divert lightning from any other creatures targeted by or in the area of the lightning. You're automatically hit by or automatically fail your save against the effect. You then can't Divert Lightning for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll(\\&quot;rounds\\&quot;, \\&quot;1d4\\&quot;, [], {}, \\&quot;\\&quot;);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 rounds&quot;},&quot;tooltip&quot;:&quot;1d4 rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 rounds</record-link>.</p>",
+         "traits": [
+          "Common",
+          "Electricity"
+         ],
+         "traitsList": [
+          {
+           "_id": "cd3e0291-16ea-40c3-b37e-8b0393b3e1c5",
+           "name": "Common",
+           "identified": true,
+           "data": {}
+          },
+          {
+           "_id": "62758b1a-51ed-4155-a218-362f515019bb",
+           "name": "Electricity",
+           "identified": true,
+           "data": {}
+          }
+         ]
+        },
+        "portrait": "/icons/fantasy/actions/Reaction.webp",
+        "fields": {
+         "actions": {
+          "hidden": false
+         }
+        },
+        "category": "Pathfinder Impossible Magic"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Restful Sleep Fulu",
+  "from": "818d9f93c5606f20391b9a39",
+  "why": "\"you regain double the amount of Hit Points you usually gain from resting. You also gain a +2 status bonus to saves against mental effects that occur in your dreams\"",
+  "record": {
+   "description": "<p>If you fall asleep, you regain double the Hit Points you usually gain from resting, and you gain a +2 status bonus to saves against mental effects that occur in your dreams.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "restHealing",
+     "field": "",
+     "valueType": "string",
+     "value": "{max(1,@actor.abilities.con.mod)*@actor.level}"
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "self:condition:unconscious",
+       "item:trait:mental"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Stormfeather",
+  "from": "075672f8dde0a9c6af8f385d",
+  "why": "\"the talisman casts fly on you, though the duration is 1 minute\"",
+  "record": {
+   "description": "<p>You are under the effects of fly: you have a fly Speed equal to your Speed or 20 feet, whichever is greater. You can Dismiss this activation.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "valueType": "string",
+     "value": "land"
+    },
+    {
+     "type": "speed",
+     "field": "fly",
+     "valueType": "string",
+     "value": "20"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Summoning Handscroll",
+  "from": "6e642bb2cbffd3a28c612bf7",
+  "why": "\"causing it to arrive with 10 temporary Hit Points that last for up to 1 minute\"",
+  "record": {
+   "description": "<p>You arrive with 10 temporary Hit Points that last for up to 1 minute.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "10"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thunderbird Tuft (Lesser)",
+  "from": "4c663ae1fed9135d60830431",
+  "why": "\"For 1 round, any creature that touches you or that hits you with a melee unarmed attack ... takes 1d4 electricity damage\"",
+  "record": {
+   "description": "<p>Any creature that touches you or that hits you with a melee unarmed attack or non-reach melee weapon attack takes 1d4 electricity damage, or 1d6 electricity damage if the creature is using a metal weapon.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thunderbird Tuft (Moderate)",
+  "from": "9d36375c5479062a3ee28336",
+  "why": "\"For 1 minute, any creature that touches you or that hits you with a melee unarmed attack ... takes 1d4 electricity damage\"",
+  "record": {
+   "description": "<p>Any creature that touches you or that hits you with a melee unarmed attack or non-reach melee weapon attack takes 1d4 electricity damage, or 1d6 electricity damage if the creature is using a metal weapon.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thunderbird Tuft (Greater)",
+  "from": "e3b44f43e88d03ff4bc33962",
+  "why": "\"For 1 minute, any creature that touches you or that hits you with a melee unarmed attack ... takes 2d4 electricity damage\"",
+  "record": {
+   "description": "<p>Any creature that touches you or that hits you with a melee unarmed attack or non-reach melee weapon attack takes 2d4 electricity damage, or 2d6 electricity damage if the creature is using a metal weapon.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thunderbird Tuft (Major)",
+  "from": "6742e18861605897d3d9744e",
+  "why": "\"For 1 minute, any creature that touches you or that hits you with a melee unarmed attack ... takes 3d4 electricity damage\"",
+  "record": {
+   "description": "<p>Any creature that touches you or that hits you with a melee unarmed attack or non-reach melee weapon attack takes 3d4 electricity damage, or 3d6 electricity damage if the creature is using a metal weapon.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Venomous Cure Fulu",
+  "from": "622b7cfb654118aa711527e4",
+  "why": "\"granting you a +2 status bonus to the triggering saving throw\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to the triggering saving throw against an injected poison.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "item:trait:poison"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Rune of Sin",
+  "from": "c58a89290b09defbfc1cff6c",
+  "why": "\"granting you resistance 10 to damage from divine spells until the start of your next turn\"",
+  "record": {
+   "description": "<p>You gain resistance 10 to damage from divine spells.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "Custom",
+     "valueType": "string",
+     "value": "10",
+     "data": {
+      "definition": [
+       "item:type:spell",
+       "item:trait:divine"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Preserved Alecost",
+  "from": "faf2880f8d69428e7e1a11b0",
+  "why": "\"gains 1 temporary Hit Point per rank of the spell that lasts for 1 hour\"",
+  "record": {
+   "description": "<p>You gain 1 temporary Hit Point per rank of the spell.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.preservedAlecost",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "choices": [
+       {
+        "label": "2",
+        "value": 2
+       },
+       {
+        "label": "3",
+        "value": 3
+       },
+       {
+        "label": "4",
+        "value": 4
+       },
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "@record.data.effects.preservedAlecost"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Radiant Tome",
+  "from": "60c21c8104690bce71c9de05",
+  "why": "\"emitting bright light in a 15-foot emanation for 1 minute\"",
+  "record": {
+   "description": "<p>The tome emits bright light in a 15-foot emanation. Enemies that start their turn in the light must attempt a Fortitude save.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "15",
+      "intensity": 3,
+      "color": "#fff6cf",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Safeguarding",
+  "from": "7dd002014cc3914cd5baa021",
+  "why": "\"You gain resistance 5 to the triggering damage type that lasts for 10 minutes\"",
+  "record": {
+   "description": "<p>You gain resistance 5 to the chosen damage type.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.safeguarding",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the triggering damage type.",
+      "choices": [
+       {
+        "label": "Mental (turquoise)",
+        "value": "mental"
+       },
+       {
+        "label": "Poison (blue)",
+        "value": "poison"
+       },
+       {
+        "label": "Spirit (pink)",
+        "value": "spirit"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "valueType": "string",
+     "value": "@record.data.effects.safeguarding 5"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Sparking Grimoire",
+  "from": "eec334ea9ebcf32fe34b1289",
+  "why": "\"Until the end of your next turn, your Strikes deal an additional 2d6 electricity damage\"",
+  "record": {
+   "description": "<p>Your Strikes deal an additional 2d6 electricity damage. Creatures targeting you with a melee Strike or a spell with a range of touch take 2d6 electricity damage, with a basic Reflex save.</p>",
+   "duration": 2,
+   "durationUnit": "end_applier_turn",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "",
+     "valueType": "string",
+     "value": "2d6 electricity"
+    }
+   ]
+  }
+ },
+ {
+  "id": "370754824b9e3126edfffc55",
+  "name": "Perfect Droplet (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "95f4be027ae32392da09ba66",
+  "name": "Perfect Droplet (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "48d68cd38107078fb807b165",
+  "name": "Psalter of the Blessed",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "60c21c8104690bce71c9de05",
+  "name": "Radiant Tome",
+  "why": "An item with an activation had no Use button; \"emitting bright light in a 15-foot emanation for 1 minute\"; its save had no button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Radiant Tome"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   }
+  ]
+ },
+ {
+  "id": "7dd002014cc3914cd5baa021",
+  "name": "Safeguarding",
+  "why": "An item with an activation had no Use button; \"You gain resistance 5 to the triggering damage type\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Safeguarding"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7c471860ca52e113ccb9979c",
+  "name": "Silver Tongue",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "337c758525398c38ec541af5",
+  "name": "Silver Tongue (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "eec334ea9ebcf32fe34b1289",
+  "name": "Sparking Grimoire",
+  "why": "An item with an activation had no Use button; \"your Strikes deal an additional 2d6 electricity damage\"; its save had no button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sparking Grimoire"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "13945e7aa590149fce4f0047",
+  "name": "Sparking Grimoire (Greater)",
+  "why": "An item with an activation had no Use button; \"your Strikes deal an additional 2d6 electricity damage\"; its save had no button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sparking Grimoire"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "f071f3d4b12327dc1a60246c",
+  "name": "Spellbook of Redundant Enchantment",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6c8723a28676b89529161ee3",
+  "name": "Storyteller's Opus",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6e642bb2cbffd3a28c612bf7",
+  "name": "Summoning Handscroll",
+  "why": "An item with an activation had no Use button; A grimoire with an activation had no Use button; \"10 temporary Hit Points that last for up to 1 minute\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Summoning Handscroll"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c3a5b3036b0f117cb3ba69ee",
+  "name": "Sunweave",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "675ccb13f3337093bc175646",
+  "name": "Sunweave (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c2decf99bb30fc38bf5f165e",
+  "name": "Sunweave (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b3f4580f7530b51e59d96bf7",
+  "name": "Thirsty Chalice",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "2c8e035c1bf90e9951ae8d49",
+  "name": "Thirsty Chalice (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "5376dbe38f1bf2fb3b074816",
+  "name": "Thirsty Chalice (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c43b5a38c6b46f1d4ca7015e",
+  "name": "Trinity Geode",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "97237e7b6a55cd3839fed0c6",
+  "name": "Trinity Geode (Greater)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "9cdc40ddacf87ac4d446688d",
+  "name": "Trinity Geode (Major)",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e56c470c95ffe7d263b3f346",
+  "name": "Verdant Leaves",
+  "why": "An item with an activation had no Use button; \"obtain the effect of ... oaken resilience\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Oaken Resilience"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9303db4e64e5efde9c1570bc",
+  "name": "Verdant Leaves (Greater)",
+  "why": "An item with an activation had no Use button; \"obtain the effect of ... oaken resilience\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Oaken Resilience"
+    }
+   }
+  ]
+ },
+ {
+  "id": "405f3ee717172870a9cb468c",
+  "name": "Verdant Leaves (Major)",
+  "why": "An item with an activation had no Use button; \"obtain the effect of ... oaken resilience\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Oaken Resilience"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9531af9177782dba0e73427f",
+  "name": "Warding Tablets",
+  "why": "An item with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "af88dfada70f25a05426ebdb",
+  "name": "Whispering Spirit Tome",
+  "why": "An item with an activation had no Use button; \"You gain the effects of spirit sense\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Spirit Sense"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd52f4d6ac4b12c5f47fbaa3",
+  "name": "Sage's Lash",
+  "why": "\"you either increase your Wisdom score by 2 or increase it to 18\": the ruleset reads only \"modifier\", so the apex did nothing; \"regain 30 Hit Points\"",
+  "ops": [
+   {
+    "set": "data.apexAttribute",
+    "to": "wis"
+   }
+  ]
+ },
+ {
+  "id": "e0a92ac6b1e7deb187a20d31",
+  "name": "Potion of Grounding",
+  "why": "\"You gain the Divert Lightning reaction while the effect lasts\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Potion of Grounding"
+    }
+   }
+  ]
+ },
+ {
+  "id": "818d9f93c5606f20391b9a39",
+  "name": "Restful Sleep Fulu",
+  "why": "\"you regain double the amount of Hit Points you usually gain from resting\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Restful Sleep Fulu"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d955df7fae72b8344f8c56d7",
+  "name": "Singing Shortbow (Greater)",
+  "why": "\"this +3 greater striking greater thundering composite shortbow\": its potency was 2; Song of Suffering's save is basic",
+  "ops": [
+   {
+    "set": "data.runes.potency",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "5a1f1bd4ec7f16d04cbd62c5",
+  "name": "Staff of the Desert Winds",
+  "why": "\"When wielding this staff in deserts\": the bonus was on everywhere",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:desert",
+     {
+      "or": [
+       "action:subsist",
+       "action:track",
+       "action:cover-tracks"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3429c1d169446f6b989a9327",
+  "name": "Staff of the Desert Winds (Greater)",
+  "why": "\"When wielding this staff in deserts\": the bonus was on everywhere",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:desert",
+     {
+      "or": [
+       "action:subsist",
+       "action:track",
+       "action:cover-tracks"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8d5f8ba216e3efb1635a1c25",
+  "name": "Staff of the Desert Winds (Major)",
+  "why": "\"When wielding this staff in deserts\": the bonus was on everywhere; its spell list had lost names",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:desert",
+     {
+      "or": [
+       "action:subsist",
+       "action:track",
+       "action:cover-tracks"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cd54b8aabbebfea664b11112",
+  "name": "Staff of the Desert Winds (True)",
+  "why": "\"When wielding this staff in deserts\": the bonus was on everywhere; its spell list had lost names",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:desert",
+     {
+      "or": [
+       "action:subsist",
+       "action:track",
+       "action:cover-tracks"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "075672f8dde0a9c6af8f385d",
+  "name": "Stormfeather",
+  "why": "\"casts fly on you, though the duration is 1 minute\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Stormfeather"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c9d4889e45afd06fcdb4d11b",
+  "name": "Thunderbird Tuft (Lesser)",
+  "why": "\"1d4 electricity damage, or 1d6 electricity damage if the creature is using a metal weapon\"",
+  "ops": [
+   {
+    "button": "description",
+    "find": "1d4 electricity",
+    "kind": "damage",
+    "formula": "1d4 electricity"
+   },
+   {
+    "button": "description",
+    "find": "1d6 electricity",
+    "kind": "damage",
+    "formula": "1d6 electricity"
+   }
+  ]
+ },
+ {
+  "id": "4c663ae1fed9135d60830431",
+  "name": "Thunderbird Tuft (Lesser)",
+  "why": "The spell's name was lost in \"used as part of a ... spell\"; its nimbus lasts",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thunderbird Tuft (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "935adfd2f30e8110d00f1245",
+  "name": "Thunderbird Tuft (Moderate)",
+  "why": "\"1d4 electricity damage, or 1d6 electricity damage if the creature is using a metal weapon\"",
+  "ops": [
+   {
+    "button": "description",
+    "find": "1d4 electricity",
+    "kind": "damage",
+    "formula": "1d4 electricity"
+   },
+   {
+    "button": "description",
+    "find": "1d6 electricity",
+    "kind": "damage",
+    "formula": "1d6 electricity"
+   }
+  ]
+ },
+ {
+  "id": "9d36375c5479062a3ee28336",
+  "name": "Thunderbird Tuft (Moderate)",
+  "why": "The spell's name was lost in \"used as part of a ... spell\"; its nimbus lasts",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thunderbird Tuft (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5900b7b04329c022747f26aa",
+  "name": "Thunderbird Tuft (Greater)",
+  "why": "\"2d4 electricity damage, or 2d6 electricity damage if the creature is using a metal weapon\"",
+  "ops": [
+   {
+    "button": "description",
+    "find": "2d4 electricity",
+    "kind": "damage",
+    "formula": "2d4 electricity"
+   },
+   {
+    "button": "description",
+    "find": "2d6 electricity",
+    "kind": "damage",
+    "formula": "2d6 electricity"
+   }
+  ]
+ },
+ {
+  "id": "e3b44f43e88d03ff4bc33962",
+  "name": "Thunderbird Tuft (Greater)",
+  "why": "The spell's name was lost in \"used as part of a ... spell\"; its nimbus lasts",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thunderbird Tuft (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7a534218ba1ed209c46dbc85",
+  "name": "Thunderbird Tuft (Major)",
+  "why": "\"3d4 electricity damage, or 3d6 electricity damage if the creature is using a metal weapon\"",
+  "ops": [
+   {
+    "button": "description",
+    "find": "3d4 electricity",
+    "kind": "damage",
+    "formula": "3d4 electricity"
+   },
+   {
+    "button": "description",
+    "find": "3d6 electricity",
+    "kind": "damage",
+    "formula": "3d6 electricity"
+   }
+  ]
+ },
+ {
+  "id": "6742e18861605897d3d9744e",
+  "name": "Thunderbird Tuft (Major)",
+  "why": "The spell's name was lost in \"used as part of a ... spell\"; its nimbus lasts",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thunderbird Tuft (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "120fcfe53459f5d6990fe195",
+  "name": "Titan's Grasp",
+  "why": "\"Success The creature takes half damage. Failure ... full damage. Critical Failure ... double damage\"; \"increase your Strength modifier by 1 or increase it to +4\"",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 35 Fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 35 Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 35,
+    "basic": true
+   },
+   {
+    "set": "data.apexAttribute",
+    "to": "str"
+   }
+  ]
+ },
+ {
+  "id": "622b7cfb654118aa711527e4",
+  "name": "Venomous Cure Fulu",
+  "why": "\"+2 status bonus to the triggering saving throw\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Venomous Cure Fulu"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c58a89290b09defbfc1cff6c",
+  "name": "Rune of Sin",
+  "why": "\"resistance 10 to damage from divine spells until the start of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rune of Sin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7be6c435f6d4fa44af811c30",
+  "name": "Robe of Beneficence",
+  "why": "\"+2 greater resilient explorer's clothing\"",
+  "ops": [
+   {
+    "set": "data.runes.resilient",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "65973d1e530c92c9978c5ec2",
+  "name": "Void Sickle",
+  "why": "\"This +1 striking ghost touch sickle\"",
+  "ops": [
+   {
+    "set": "data.runes.property",
+    "to": [
+     "ghostTouch"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "52c9edd004cc921ea4001e82",
+  "name": "Resolute Shield",
+  "why": "\"HP 96\"",
+  "ops": [
+   {
+    "set": "data.hp.value",
+    "to": 96
+   }
+  ]
+ },
+ {
+  "id": "7417a3a45998bbfb756c20de",
+  "name": "Spellshock Shield",
+  "why": "\"(Hardness 10, HP 92, BT 46)\": it had a steel shield's",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 10
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 92,
+     "max": 92
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2df139e4a4dd3ec88f0cdc2",
+  "name": "Stifling Shield",
+  "why": "\"(Hardness 10, HP 92, BT 46)\": it had a steel shield's",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 10
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 92,
+     "max": 92
+    }
+   }
+  ]
+ },
+ {
+  "id": "b0cd60d34a8c2812611b97f2",
+  "name": "Quotidian Staff",
+  "why": "\"+2 circumstance bonus to Lore checks about food or drink\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "lore-skill-check",
+     "value": 2,
+     "active": false,
+     "name": "Food or drink"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5ca8f42716583a9e46bdfc92",
+  "name": "Quotidian Staff (Greater)",
+  "why": "\"+2 circumstance bonus to Lore checks about food or drink\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "lore-skill-check",
+     "value": 2,
+     "active": false,
+     "name": "Food or drink"
+    }
+   }
+  ]
+ },
+ {
+  "id": "985d9bcc19829f026b0f70b0",
+  "name": "Staff of Encroaching Shadows",
+  "why": "\"+2 circumstance bonus to Stealth checks while in dim light or darkness\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "stealth",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "lighting:darkness",
+        "lighting:dim-light"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "64998fa819e482e96063c7f9",
+  "name": "Staff of Encroaching Shadows (Greater)",
+  "why": "\"+2 circumstance bonus to Stealth checks while in dim light or darkness\"; Its 4th-rank darkvision opened an action, not the spell",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "stealth",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "lighting:darkness",
+        "lighting:dim-light"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;5db5b93334afeab2e950f9b4&quot;,&quot;name&quot;:&quot;Darkvision&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Darkvision&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/Passive.webp&quot;},&quot;tooltip&quot;:&quot;Darkvision&quot;,&quot;type&quot;:&quot;actions&quot;}\">Darkvision</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;abe076c7119c1b316f478be7&quot;,&quot;name&quot;:&quot;Darkvision&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Darkvision&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/darkvision.webp&quot;},&quot;tooltip&quot;:&quot;Darkvision&quot;,&quot;type&quot;:&quot;spells&quot;}\">Darkvision</record-link>",
+    "reason": "conversion linked the wrong record"
+   }
+  ]
+ },
+ {
+  "id": "1700b7ddf01b583b16ca40e9",
+  "name": "Staff of Encroaching Shadows (Major)",
+  "why": "\"+2 circumstance bonus to Stealth checks while in dim light or darkness\"; Its 4th-rank darkvision opened an action, not the spell",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "stealth",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "lighting:darkness",
+        "lighting:dim-light"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;5db5b93334afeab2e950f9b4&quot;,&quot;name&quot;:&quot;Darkvision&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Darkvision&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/Passive.webp&quot;},&quot;tooltip&quot;:&quot;Darkvision&quot;,&quot;type&quot;:&quot;actions&quot;}\">Darkvision</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;abe076c7119c1b316f478be7&quot;,&quot;name&quot;:&quot;Darkvision&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Darkvision&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/darkvision.webp&quot;},&quot;tooltip&quot;:&quot;Darkvision&quot;,&quot;type&quot;:&quot;spells&quot;}\">Darkvision</record-link>",
+    "reason": "conversion linked the wrong record"
+   }
+  ]
+ },
+ {
+  "id": "d32e77dbfe6f3336420baa32",
+  "name": "Staff of Nature's Cunning",
+  "why": "\"+2 item bonus to Nature checks to Recall Knowledge\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "nature",
+     "value": 2,
+     "predicate": [
+      "action:recall-knowledge"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2f429a04b6826282aba6d93",
+  "name": "Staff of Nature's Cunning (Greater)",
+  "why": "\"+2 item bonus to Nature checks to Recall Knowledge\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "nature",
+     "value": 2,
+     "predicate": [
+      "action:recall-knowledge"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5d2fa93245266053591cfa24",
+  "name": "Staff of Nature's Cunning (Major)",
+  "why": "\"+2 item bonus to Nature checks to Recall Knowledge\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "nature",
+     "value": 2,
+     "predicate": [
+      "action:recall-knowledge"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2c3b734d10f39c52aec8fed",
+  "name": "Wanderer’s Staff",
+  "why": "\"+2 circumstance bonus to Survival checks to Sense Direction or Subsist in the wild\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "survival",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "action:sense-direction",
+        "action:subsist"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4a91b89314271890c2a3eeae",
+  "name": "Wanderer’s Staff (Greater)",
+  "why": "\"+2 circumstance bonus to Survival checks to Sense Direction or Subsist in the wild\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "survival",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "action:sense-direction",
+        "action:subsist"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "98a329a1f29c5fe7887ed003",
+  "name": "Pick of Arcane Accuracy",
+  "why": "\"+1 status bonus to this Strike, and if you hit, you deal an additional 1d4 persistent force damage\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "mystic-strike"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "mystic-strike"
+     ],
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d4 force-persistent",
+     "predicate": [
+      "mystic-strike"
+     ],
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "faf2880f8d69428e7e1a11b0",
+  "name": "Preserved Alecost",
+  "why": "\"1 temporary Hit Point per rank of the spell\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Preserved Alecost"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e0642b8c4c3d89a12d369187",
+  "name": "Potion of Stable Form",
+  "why": "\"counteract check modifier +17\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+17",
+    "kind": "roll",
+    "formula": "1d20+17"
+   }
+  ]
+ },
+ {
+  "id": "70a22348940850ab480a0f24",
+  "name": "Potion of Stable Form (Greater)",
+  "why": "\"counteract check modifier +25\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+25",
+    "kind": "roll",
+    "formula": "1d20+25"
+   }
+  ]
+ },
+ {
+  "id": "c555491823b9359c272961dd",
+  "name": "Rebounding Breastplate",
+  "why": "\"has absorbed at least 30 damage\" is no damage roll",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "30"
+   }
+  ]
+ }
+]
