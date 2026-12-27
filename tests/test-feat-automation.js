@@ -1829,4 +1829,32 @@ section("limits: investiture, Escape");
   assert("not the Athletics DC", ctx.getAthleticsDC(wraps), 20);
 }
 
+section("backgrounds' choices and a Lore the player names");
+{
+  const terrain = { _id: "c9", name: "Terrain Lore", data: { description: "Type the terrain", isTextInput: true, flag: "terrainLore", choices: [] } };
+  const nomad = { _id: "bg", name: "Nomad", recordType: "backgrounds", data: { trainedSkills: ["Survival", "{flag:terrainLore} Lore"], choices: [terrain] } };
+  const saved = { value: ctx.api.showValuePrompt, set: ctx.api.setValues, get: ctx.api.getRecord };
+  let stored = null;
+  ctx.api.showValuePrompt = (title, text, callback) => callback("Tundra");
+  ctx.api.setValues = (values) => {
+    stored = values;
+  };
+  ctx.processChoices(pc({ backgrounds: [nomad] }));
+  assert("a background's own choice is asked", stored?.["data.flags.terrainLore"], "tundra");
+  assert("and kept on the background", stored?.["data.backgrounds"]?.[0]?.data?.choices?.[0]?.data?.choices?.length, 1);
+  Object.assign(ctx.api, { showValuePrompt: saved.value, setValues: saved.set, getRecord: saved.get });
+
+  const lores = (flags, extra = {}) => {
+    const values = {};
+    ctx.updateProficiencies(pc({ level: 3, backgrounds: [nomad], flags, ...extra }), values);
+    return (values["data.loreSkills"] || []).map((l) => `${l.name} ${l.data.rank}`).join();
+  };
+  assert("the Lore named is trained", lores({ terrainLore: "tundra" }), "Tundra Lore 1");
+  assert("none before it's named", lores({}), "");
+  const additional = feat("Additional Lore", []);
+  additional.data.proficiencies = [{ name: "Proficiency", data: { name: "{flag:additionalLore} Lore", rank: "2" } }];
+  assert("a feat's row can name it too", lores({ additionalLore: "plane-of-water" }, { backgrounds: [], feats: [additional] }), "Plane of water Lore 2");
+  assert("half the character's level in a query", ctx.processQueryActorTemplates('{"data.level":{"$lte":"{actor|halfLevel}"}}', pc({ level: 9 })), '{"data.level":{"$lte":4}}');
+}
+
 process.exitCode = summary();

@@ -6507,6 +6507,11 @@ function processChoices(record, depth = 0) {
       features: bonusFeats,
     },
     {
+      name: "Background",
+      dataPath: "data.backgrounds",
+      features: record.data?.backgrounds || [],
+    },
+    {
       // Asked when the item is put on. An item's level isn't the
       // character's: it doesn't hold the choice back.
       name: "Items",
@@ -6658,6 +6663,11 @@ function processQueryActorTemplates(queryString, record) {
     }
   }
 
+  // "Up to half your level" (Advanced Flair)
+  queryString = queryString
+    .split('"{actor|halfLevel}"')
+    .join(String(Math.floor((parseInt(record?.data?.level ?? "1", 10) || 1) / 2)));
+
   const actorClassPattern = /\{actor\|system\.details\.class\.trait\}/g;
 
   // Check if the pattern exists in the query
@@ -6720,6 +6730,23 @@ function processQueryActorTemplates(queryString, record) {
     }
   }
 }
+
+// A proficiency's name with a choice's pick in it: "{flag:terrainLore} Lore"
+// is the Lore the player typed or picked (its flag holds "plane-of-water").
+// "" until there is one.
+function resolveChosenName(name, record) {
+  let open = false;
+  const text = String(name || "").replace(/\{flag:([^}]+)\}/g, (_, flag) => {
+    const pick = String(record?.data?.flags?.[flag.trim()] || "").trim();
+    if (!pick) open = true;
+    return pick.replace(/-/g, " ").replace(/ lore$/i, "");
+  });
+  return open ? "" : text;
+}
+
+// Lists whose entries keep a choice on themselves, with nothing beside it
+const CHOICE_LISTS = new Set(["data.inventory", "data.backgrounds"]);
+const getChoiceList = (record, path) => record?.data?.[path.replace("data.", "")] || [];
 
 function promptForChoices(record, choicesToMake, index, depth = 0) {
   const MAX_CHOICE_DEPTH = 3;
@@ -6905,9 +6932,9 @@ function promptForChoices(record, choicesToMake, index, depth = 0) {
     } else if (featureDataPath === "data.bonusFeats") {
       const bonusFeats = record.data?.bonusFeats || [];
       currentFeature = bonusFeats.find((f) => f._id === feature._id) || feature;
-    } else if (featureDataPath === "data.inventory") {
-      const inventory = record.data?.inventory || [];
-      currentFeature = inventory.find((f) => f._id === feature._id) || feature;
+    } else if (CHOICE_LISTS.has(featureDataPath)) {
+      const list = getChoiceList(record, featureDataPath);
+      currentFeature = list.find((f) => f._id === feature._id) || feature;
     }
 
     // Clone the current feature (not the stale one) and update its choice
@@ -7137,12 +7164,11 @@ function promptForChoices(record, choicesToMake, index, depth = 0) {
       }
 
       valuesToSet["data.bonusFeats"] = bonusFeats;
-    } else if (featureDataPath === "data.inventory") {
-      // Items the choice gave are already at the end of the list
-      valuesToSet["data.inventory"] = (
-        valuesToSet["data.inventory"] ||
-        record.data?.inventory ||
-        []
+    } else if (CHOICE_LISTS.has(featureDataPath)) {
+      // Items the choice gave are already at the end of the inventory
+      valuesToSet[featureDataPath] = (
+        valuesToSet[featureDataPath] ||
+        getChoiceList(record, featureDataPath)
       ).map((f) => (f._id === feature._id ? updatedFeature : f));
     }
 
@@ -7270,6 +7296,9 @@ function promptForChoices(record, choicesToMake, index, depth = 0) {
         const bonusFeats = record.data?.bonusFeats || [];
         currentFeature =
           bonusFeats.find((f) => f._id === feature._id) || feature;
+      } else if (CHOICE_LISTS.has(featureDataPath)) {
+        const list = getChoiceList(record, featureDataPath);
+        currentFeature = list.find((f) => f._id === feature._id) || feature;
       }
 
       // Clone the current feature (not the stale one) and update its choice
@@ -7389,6 +7418,11 @@ function promptForChoices(record, choicesToMake, index, depth = 0) {
 
         valuesToSet["data.feats"] = feats;
         valuesToSet["data.bonusFeats"] = bonusFeats;
+      } else if (CHOICE_LISTS.has(featureDataPath)) {
+        // The typed text is kept on the item or background only
+        valuesToSet[featureDataPath] = (
+          getChoiceList(record, featureDataPath)
+        ).map((f) => (f._id === feature._id ? updatedFeature : f));
       }
 
       // Apply all changes
@@ -7958,7 +7992,8 @@ function updateProficiencies(record, valuesToSet) {
     const backgroundSkills = backgroundObj?.data?.trainedSkills || [];
     const allSkills = [...skills, ...backgroundSkills];
     for (const skill of allSkills) {
-      const skillName = skill.toLowerCase();
+      const skillName = resolveChosenName(skill, record).toLowerCase();
+      if (!skillName) continue;
       // Check if it's a lore skill (ends with " lore")
       if (skillName.endsWith(" lore")) {
         // Handle both "Farming Lore" and "<Farming> Lore" formats
@@ -8041,7 +8076,7 @@ function updateProficiencies(record, valuesToSet) {
         }
       }
 
-      const name = (proficiency?.data?.name || "").toLowerCase();
+      const name = resolveChosenName(proficiency?.data?.name, record).toLowerCase();
       const rank = parseInt(proficiency?.data?.rank || "0", 10);
       // Some proficiencies apply only to a specific group *by field* so we will not
       // apply them here if field is set
