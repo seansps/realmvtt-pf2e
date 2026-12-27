@@ -489,4 +489,23 @@ section("Orc Ferocity spends its feat's uses");
   assert("none left: no button", zero(orc(0)).some((button) => button.includes("useOrcFerocity")), false);
 }
 
+section("activated equipment");
+{
+  const item = (name, description, data = {}) => ({ _id: name, name, recordType: "items", data: { type: "equipment", carried: "equipped", description, ...data } });
+  const boots = item("Boots", "<p><strong>Activate</strong> (concentrate) <strong>Frequency</strong> once per day; <strong>Effect</strong> You Fly.</p>");
+  const holder = { ...pc(), data: { ...pc().data, inventory: [item("Rope", "<p>Rope.</p>"), boots] } };
+  const values = {};
+  ctx.syncLimitedUses(holder, values);
+  assert("an item used once per day gets a counter", `${values["data.inventory.1.data.usesMax"]}|${values["data.inventory.1.data.usesLeft"]}|${values["data.inventory.1.data.usesPeriod"]}`, "1|1|day");
+  assert("a rope doesn't", Object.keys(values).some((key) => key.startsWith("data.inventory.0")), false);
+  const two = item("Two", "<p>Frequency once per day; x</p><p>Frequency once per hour; y</p>");
+  const elixir = item("Elixir", "<p>Frequency once per day</p>", { type: "consumable" });
+  const none = {};
+  ctx.syncLimitedUses({ ...holder, data: { ...holder.data, inventory: [two, elixir] } }, none);
+  assert("nor one with two activations, or a consumable", Object.keys(none).filter((key) => key.startsWith("data.inventory")).length, 0);
+  const spent = { ...boots, data: { ...boots.data, usesMax: 1, usesLeft: 0, usesPeriod: "day", usesLabel: "per day" } };
+  assert("daily preparations bring it back", ctx.getLimitedUseRecharges({ data: { inventory: [spent] } }, "dailyPreparations")["data.inventory.0.data.usesLeft"], 1);
+  assert("an hour doesn't", ctx.getLimitedUseRecharges({ data: { inventory: [spent] } }, "hour")["data.inventory.0.data.usesLeft"], undefined);
+}
+
 process.exitCode = summary();

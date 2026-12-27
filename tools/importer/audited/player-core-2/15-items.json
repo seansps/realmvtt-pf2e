@@ -1,0 +1,383 @@
+[
+ {
+  "id": "de410b822f678644b38437b5",
+  "name": "Viper Arrow",
+  "why": "\"the arrow transforms into a viper\": the creature's name was lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "transforms into a .",
+    "to": "transforms into a Viper.",
+    "reason": "the link's text was lost in conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Viper",
+    "kind": "link",
+    "type": "npcs",
+    "name": "Viper"
+   }
+  ]
+ },
+ {
+  "id": "2e388a534688268ba3bb9f71",
+  "name": "Stunning Snare",
+  "why": "none, half, full or double damage by the save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save (DC 32)"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex Save (DC 32)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 32,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "f0dd721a4e8fcda4678b7629",
+  "name": "Storm Arrow",
+  "why": "none, half, full or double damage by the save; buffeted by winds for 1 round",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save (DC 25)"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex Save (DC 25)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 25,
+    "basic": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Storm Arrow"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fc1aea1cc4c41e30bbebd9e7",
+  "name": "Wand of the Spider (4th-Rank Spell)",
+  "why": "2d6 poison damage plus 1d6 persistent poison damage: all of it was applied as persistent",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "2d6 poison damage plus 1d6 persistent poison damage"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 poison damage plus 1d6 persistent poison damage",
+    "kind": "damage",
+    "formula": "2d6 poison and 1d6 persistent poison"
+   }
+  ]
+ },
+ {
+  "id": "d41b6c5151612a3c67fcecc8",
+  "name": "Surging Serum (Minor)",
+  "why": "an elixir, as its other versions",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Elixir"
+   }
+  ]
+ },
+ {
+  "id": "fd4633726131b271d780e50a",
+  "name": "Wand of Overflowing Life (7th-Rank Spell)",
+  "why": "a 7th-rank version is level 17 (6th 15, 8th 19), as its Price of 15,000 gp; its label",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 17
+   },
+   {
+    "set": "data.levelLabel",
+    "to": "Item 17"
+   }
+  ]
+ },
+ {
+  "id": "e4e50b3027c2ee63a92e8b1f",
+  "name": "Warleader's Bulwark (Greater)",
+  "why": "a breastplate's check penalty is -2, and the text doesn't change it; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "set": "data.checkPenalty",
+    "to": -2
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f5c0505a9b586e8ed6d45f77",
+  "name": "Versatile Vial",
+  "why": "its item bonus, dice and splash grow at 4th, 12th and 18th level; @item.level isn't worked out in a modifier, so they never did",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "ternary(gte(@actor.level,18),4,ternary(gte(@actor.level,12),3,ternary(gte(@actor.level,4),2,1)))"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Versatile Vial (damage dice)",
+     "type": "weaponDiceCount",
+     "value": "ternary(gte(@actor.level,18),4,ternary(gte(@actor.level,12),3,ternary(gte(@actor.level,4),2,1)))",
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Versatile Vial (attack)",
+     "type": "attackBonus",
+     "field": "all",
+     "modifierType": "item",
+     "value": "ternary(gte(@actor.level,18),3,ternary(gte(@actor.level,12),2,ternary(gte(@actor.level,4),1,0)))",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "119c0a7371df6ea05459b0ac",
+  "name": "Urn of Ashes",
+  "why": "Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c743cc7846628013ade9e4f9",
+  "name": "Warleader's Bulwark",
+  "why": "Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "442401bf3b3920cc80c47bce",
+  "name": "Twisting Twine (Lesser)",
+  "why": "a total of +9 to the Athletics check: no roll for it",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+9",
+    "kind": "roll",
+    "formula": "1d20+9"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e31df7d986fae90fcd9f331c",
+  "name": "Twisting Twine (Moderate)",
+  "why": "a total of +12 to the Athletics check: no roll for it",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+12",
+    "kind": "roll",
+    "formula": "1d20+12"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "0792ec11bcf2b71677a19455",
+  "name": "Twisting Twine (Greater)",
+  "why": "a total of +15 to the Athletics check: no roll for it",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+15",
+    "kind": "roll",
+    "formula": "1d20+15"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Storm Arrow",
+  "from": "f0dd721a4e8fcda4678b7629",
+  "why": "buffeted by winds for 1 round: -2 circumstance to ranged attack rolls, -10 feet to its fly Speed",
+  "record": {
+   "description": "<p>You take a -2 circumstance penalty to ranged attack rolls and a -10-foot circumstance penalty to your fly Speed.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "attackPenalty-circumstance",
+     "field": "ranged",
+     "value": 2
+    },
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "fly",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Unholy Plate",
+  "from": "4c3bb3bb325f47b7a79ceef6",
+  "why": "While wearing the armor, you can attack with the helmet's horns: 2d8 piercing, deadly d12, unholy, +2 potency",
+  "record": {
+   "description": "<p>You can attack with the helmet's horns, a martial melee weapon with the effects of a +2 weapon potency rune.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "horns",
+        "name": "Horns",
+        "unidentifiedName": "Horns",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/horn.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Martial",
+         "group": "",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 2,
+          "die": "d8"
+         },
+         "traits": [
+          "Deadly-D12",
+          "Unholy"
+         ],
+         "count": 1,
+         "carried": "equipped",
+         "runes": {
+          "potency": 2,
+          "striking": 0,
+          "property": []
+         }
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "4c3bb3bb325f47b7a79ceef6",
+  "name": "Unholy Plate",
+  "why": "While wearing the armor, you can attack with the helmet's horns; on a critical hit, a DC 30 Fortitude save or drained",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Unholy Plate"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Unholy Plate (horns)",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target must succeed at a DC 30 Fortitude save or become drained 1 (drained 2 on a critical failure).",
+     "outcome": "criticalSuccess",
+     "predicate": [
+      "item:slug:horns"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ }
+]

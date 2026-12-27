@@ -4916,6 +4916,9 @@ performDamageRollForSpellOrItem("${record._id}","${record.recordType}", "${itemD
   if (effectMacros) {
     markdownDescription += `\n${effectMacros}`;
   }
+  // Uses left of an activation with a frequency (limited-uses.js)
+  const usesLine = isConsumable ? "" : spendLimitedUse(item, itemDataPath);
+  if (usesLine) markdownDescription += `\n${usesLine}`;
   // A poison's or disease's Expose button (afflictions.js)
   markdownDescription += getAfflictionExposeButton(item);
   // A relic's level, gift DC and save buttons (relics.js)

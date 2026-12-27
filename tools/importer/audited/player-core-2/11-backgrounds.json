@@ -289,168 +289,39 @@
    {
     "set": "data.trainedSkills",
     "to": [
-     "Athletics"
+     "Athletics",
+     "{flag:backgroundLore} Lore"
     ]
    },
    {
-    "set": "data.providesItems.1",
-    "to": {
-     "_id": "4365538a2f244318353ce1bc",
-     "name": "Squire",
-     "unidentifiedName": "Unidentified Feature",
-     "recordType": "features",
-     "identified": true,
-     "data": {
-      "level": 1,
-      "levelLabel": "Level 1",
-      "actionType": "passive",
-      "actions": "",
-      "type": "ancestryfeature",
-      "description": "<p>You're trained in your choice of the Heraldry Lore or Warfare Lore skill.</p>",
-      "traits": [
-       "Common"
-      ],
-      "traitsList": [
-       {
-        "_id": "f10f2f5e1fe77af69d863ffb",
-        "name": "Common",
-        "identified": true,
-        "data": {}
+    "push": "data.choices",
+    "row": {
+     "description": "Choose Heraldry Lore or Warfare Lore",
+     "options": [
+      {
+       "_id": "32e4af7c8e523c2f2e2e48f7",
+       "name": "Heraldry Lore",
+       "label": "Heraldry Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "heraldry"
        }
-      ],
-      "publication": {
-       "license": "ORC",
-       "remaster": true,
-       "title": "Pathfinder Player Core 2"
       },
-      "choices": [
-       {
-        "_id": "7e9eee5a63d22ed72dc0d067",
-        "name": "Feature Choice",
-        "unidentifiedName": "Choice Set",
-        "recordType": "records",
-        "identified": true,
-        "data": {
-         "description": "Choose a Lore skill.",
-         "options": [
-          {
-           "_id": "e6c3244df251e51254c5fcb3",
-           "name": "Heraldry Lore",
-           "label": "Heraldry Lore",
-           "unidentifiedName": "Option",
-           "recordType": "records",
-           "identified": true,
-           "data": {
-            "slug": "heraldry-lore",
-            "value": [
-             {
-              "_id": "cc3d05582b3b037afc08546d",
-              "name": "Heraldry Lore",
-              "recordType": "features",
-              "identified": true,
-              "portrait": "/icons/fantasy/default-icons/feats.webp",
-              "data": {
-               "description": "<p>Choice from Squire.</p>",
-               "actionType": "passive",
-               "actions": "",
-               "type": "ancestryfeature",
-               "level": 1,
-               "proficiencies": [
-                {
-                 "_id": "330476bea56c962c816a5ec2",
-                 "name": "Proficiency",
-                 "unidentifiedName": "Proficiency",
-                 "recordType": "records",
-                 "identified": true,
-                 "data": {
-                  "name": "Heraldry Lore",
-                  "field": "",
-                  "rank": "1"
-                 }
-                }
-               ]
-              },
-              "fields": {
-               "actions": {
-                "hidden": true
-               },
-               "levelLabel": {
-                "hidden": true
-               }
-              }
-             }
-            ]
-           }
-          },
-          {
-           "_id": "67782ab36eba334506da3b53",
-           "name": "Warfare Lore",
-           "label": "Warfare Lore",
-           "unidentifiedName": "Option",
-           "recordType": "records",
-           "identified": true,
-           "data": {
-            "slug": "warfare-lore",
-            "value": [
-             {
-              "_id": "a78149916034bc5be5c8a28d",
-              "name": "Warfare Lore",
-              "recordType": "features",
-              "identified": true,
-              "portrait": "/icons/fantasy/default-icons/feats.webp",
-              "data": {
-               "description": "<p>Choice from Squire.</p>",
-               "actionType": "passive",
-               "actions": "",
-               "type": "ancestryfeature",
-               "level": 1,
-               "proficiencies": [
-                {
-                 "_id": "8f5ec4055af505e099cc84d9",
-                 "name": "Proficiency",
-                 "unidentifiedName": "Proficiency",
-                 "recordType": "records",
-                 "identified": true,
-                 "data": {
-                  "name": "Warfare Lore",
-                  "field": "",
-                  "rank": "1"
-                 }
-                }
-               ]
-              },
-              "fields": {
-               "actions": {
-                "hidden": true
-               },
-               "levelLabel": {
-                "hidden": true
-               }
-              }
-             }
-            ]
-           }
-          }
-         ],
-         "predicate": "",
-         "flag": "squire"
-        }
+      {
+       "_id": "5e369aa2fdb9f4233f05958e",
+       "name": "Warfare Lore",
+       "label": "Warfare Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "warfare"
        }
-      ]
-     },
-     "fields": {
-      "actions": {
-       "hidden": true
-      },
-      "keyOptions": {
-       "hidden": true
-      },
-      "levelLabel": {
-       "hidden": false
       }
-     },
-     "portrait": "/icons/fantasy/default-icons/background.svg",
-     "category": "Pathfinder Player Core 2"
+     ],
+     "flag": "backgroundLore"
     }
    }
   ]

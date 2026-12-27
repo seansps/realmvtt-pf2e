@@ -1,5 +1,5 @@
-// Limited uses: actions and feats with a frequency ("once per round", "once
-// per day"). Each one's row shows the uses left, and Use or Send to Chat
+// Limited uses: actions, feats and items with a frequency ("once per round",
+// "once per day"). Each one's row shows the uses left, and Use or Send to Chat
 // spends one. With none left it still posts, with a warning, as the reference data
 // does (createUseActionMessage). Uses come back as the reference data recharges them
 // (ActorPF2e.recharge):
@@ -47,7 +47,16 @@ const FREQUENCY_ALTERATIONS = {
 };
 
 // The character's lists whose rows have a Use or Send to Chat button
-const LIMITED_USE_LISTS = ["actions", "feats", "bonusFeats"];
+const LIMITED_USE_LISTS = ["actions", "feats", "bonusFeats", "inventory"];
+
+// An item's frequency, when its text gives exactly one ("Activate ... once
+// per day"). A consumable is used up instead, and an item with several
+// activations has a count for each, which one counter can't keep.
+function getEquipmentFrequency(item) {
+  if (item?.data?.type === "consumable") return null;
+  const text = `${item?.data?.description || ""}`.replace(/<[^>]+>/g, " ");
+  return (text.match(/\bfrequency\b/gi) || []).length === 1 ? parseFrequencyText(text) : null;
+}
 
 // A feat's or action's name to match on, without a trailing tag such as
 // "(Alchemist)", as hasFeatNamed matches
@@ -121,11 +130,12 @@ function getLimitedUses(item) {
 // The values that bring one action's or feat's uses in step with its
 // frequency, keyed by path within the item ("data.usesMax"), or null when
 // nothing changes. The counter starts full, and keeps what's left.
-function getLimitedUseChanges(record, item) {
+function getLimitedUseChanges(record, item, list = "") {
   if (!item || item.data?.type === "slot") {
     return null;
   }
-  const frequency = getItemFrequency(record, item);
+  const isItem = list === "inventory";
+  const frequency = isItem ? getEquipmentFrequency(item) : getItemFrequency(record, item);
   const changes = {};
   const current = (path) => path.split(".").reduce((value, key) => value?.[key], item);
   const set = (path, value) => {
@@ -148,12 +158,17 @@ function getLimitedUseChanges(record, item) {
     set("data.usesLeft", left);
     set("data.usesPeriod", frequency.per);
     set("data.usesLabel", FREQUENCY_LABELS[frequency.per]);
-    set("fields.usesLeft.hidden", false);
-    set("fields.usesLabel.hidden", false);
+    // An inventory row has no counter; the Use card says what's left
+    if (!isItem) {
+      set("fields.usesLeft.hidden", false);
+      set("fields.usesLabel.hidden", false);
+    }
   } else if (item.data?.usesMax) {
     set("data.usesMax", 0);
-    set("fields.usesLeft.hidden", true);
-    set("fields.usesLabel.hidden", true);
+    if (!isItem) {
+      set("fields.usesLeft.hidden", true);
+      set("fields.usesLabel.hidden", true);
+    }
   }
   return Object.keys(changes).length > 0 ? changes : null;
 }
@@ -171,7 +186,7 @@ function syncLimitedUses(record, valuesToSet) {
     const whole = Array.isArray(valuesToSet[key]) ? valuesToSet[key] : null;
     const items = whole || record.data?.[list] || [];
     items.forEach((item, index) => {
-      const changes = getLimitedUseChanges(record, item);
+      const changes = getLimitedUseChanges(record, item, list);
       if (!changes) return;
       if (whole) {
         const copy = JSON.parse(JSON.stringify(item));
