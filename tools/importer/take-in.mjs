@@ -203,6 +203,12 @@ function remaster(entry, next) {
   // A stat block's actions are a list, not a cost
   for (const k of PRINTED) if (next.data?.[k] !== undefined && !(k === "actions" && (entry.type === "npcs" || Array.isArray(entry.record.data.actions)))) now[k] = next.data[k];
   if (entry.type === "class" || entry.type === "npcs") for (const k of Object.keys(now)) if (k !== "description") delete now[k];
+  // Our tags are traits too ("Psychic-Conscious-Mind"): the choices look for them
+  if (now.traits) {
+    const tags = (entry.record.data.traits || []).filter((t) => /^(?:Psychic|Thaumaturge)-|-Multiclass-Archetype$/.test(t));
+    now.traits = [...now.traits, ...tags];
+    now.traitsList = [...now.traitsList, ...(entry.record.data.traitsList || []).filter((t) => tags.includes(t.name))];
+  }
   Object.assign(entry.record.data, now, { publication: next.data.publication });
   remastered.set(`${entry.type}|${entry.record.name}`, now);
 }

@@ -171,6 +171,7 @@ if (missing.length) {
 
 const dataDir = path.join(here, "data");
 fs.rmSync(dataDir, { recursive: true, force: true });
+fs.rmSync(path.join(here, "audited", "applied.json"), { force: true });
 for (const [file, list] of files) {
   fs.mkdirSync(path.dirname(path.join(dataDir, file)), { recursive: true });
   list.sort((a, b) => a.name.localeCompare(b.name) || a._id.localeCompare(b._id));

@@ -7,6 +7,7 @@
 //   node tools/importer/repair.mjs [--dry-run]
 // out/repair.json lists every field replaced.
 
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -128,6 +129,35 @@ for (const e of data) {
   for (const k of Object.keys(e.record)) e.record[k] = next[k];
 }
 
+// The tags choices look for ("sorcerer-bloodline") are traits in our records;
+// the converted ones have them in otherTags, and Dark Archive's update lost its own
+const tidied = { tags: 0, "spell levels": 0 };
+const title = (tag) => tag.replace(/(^|-)([a-z])/g, (_, dash, c) => dash + c.toUpperCase());
+const tag = (record, name) => {
+  const d = record.data;
+  if ((d.traits || []).some((t) => t.toLowerCase() === name.toLowerCase())) return;
+  d.traits = [...(d.traits || []), title(name)];
+  d.traitsList = [...(d.traitsList || []), { _id: crypto.randomUUID(), name: title(name), identified: true, data: {} }];
+  tidied.tags++;
+};
+const asked = new Set([...JSON.stringify(data.map((e) => e.record)).matchAll(/\^([a-z]+(?:-[a-z]+)+)\$/g)].map((m) => m[1]));
+const before = JSON.parse(fs.readFileSync(path.join(here, "out", "raw", "dark-archive.json"), "utf8"));
+const lost = new Map(Object.values(before.templates).flat().concat(Object.values(before.own).flat()).filter((r) => r?.data?.traits).map((r) => [`${r.recordType}|${r.name}`, r.data.traits.filter((t) => /^(?:Psychic|Thaumaturge)-|-Multiclass-Archetype$/.test(t))]));
+const spellRank = new Map(data.filter((e) => e.type === "spells").map((e) => [e.record._id, Number(e.record.data.level)]));
+const spellNamed = new Map(data.filter((e) => e.type === "spells").map((e) => [e.record.name.toLowerCase(), Number(e.record.data.level)]));
+for (const { book, type, record } of data) {
+  for (const t of record.data?.otherTags || []) if (["features", "feats"].includes(type) && asked.has(t)) tag(record, t);
+  if (book.slug === "dark-archive") for (const t of lost.get(`${type}|${record.name}`) || []) tag(record, t);
+  // A creature's heightened spell keeps its own rank; its list is the rank it's cast at
+  if (type === "npcs") for (const entry of record.data.spells || []) for (const [k, list] of Object.entries(entry.data || {})) {
+    if (!/^spells\d+$/.test(k) || !Array.isArray(list)) continue;
+    for (const spell of list) {
+      const own = spellRank.get(spell._id) || spellNamed.get(spell.name.toLowerCase());
+      if (own && own < Number(k.slice(6)) && Number(spell.data?.level) === Number(k.slice(6))) (spell.data.level = own), tidied["spell levels"]++;
+    }
+  }
+}
+
 // Printed facts our older records lack. Only empty fields the ruleset reads;
 // what they imply for automation is for the review.
 const FACTS = {
@@ -201,4 +231,4 @@ if (!process.argv.includes("--dry-run")) {
 }
 fs.writeFileSync(path.join(here, "out", "repair.json"), JSON.stringify({ fixed, left }, null, 1));
 const tally = (list, k) => Object.entries(list.reduce((o, x) => ({ ...o, [x[k]]: (o[x[k]] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1]).map(([n, c]) => `${c} ${n}`).join(", ");
-console.log(`${valued} condition links given their value\nFilled ${Object.entries(added).map(([k, n]) => `${n} ${k}`).join(", ") || "nothing"}\nQuotes in ${quotes} records\nRepaired ${fixed.length}: ${tally(fixed, "kind")}\nLeft ${left.length}: ${tally(left, "kind")}\n  why: ${tally(left, "why")}`);
+console.log(`${Object.entries(tidied).map(([k, n]) => `${n} ${k}`).join(", ")}\n${valued} condition links given their value\nFilled ${Object.entries(added).map(([k, n]) => `${n} ${k}`).join(", ") || "nothing"}\nQuotes in ${quotes} records\nRepaired ${fixed.length}: ${tally(fixed, "kind")}\nLeft ${left.length}: ${tally(left, "kind")}\n  why: ${tally(left, "why")}`);
