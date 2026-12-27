@@ -12175,16 +12175,19 @@ function setNPCDamageFields(record) {
 // below half its Hit Points or its Construct Armor switch says it broke
 // (Monster Core pg. 21). A hazard's or vehicle's is data.hardness.
 function getConstructArmor(creature) {
-  const match = (creature?.recordType === "characters" ? [] : creature?.data?.actions || [])
-    .map((action) => String(action?.name || "").match(/^construct armor \(hardness (\d+)\)/i))
-    .find(Boolean);
-  if (!match) return null;
+  if (!creature?.data || creature.recordType === "characters") return null;
+  const actions = Array.isArray(creature.data.actions) ? creature.data.actions : [];
   const toggles = Array.isArray(creature.data.toggles) ? creature.data.toggles : [];
   const index = toggles.findIndex((toggle) => toggle?.data?.predicateValue === "construct-armor");
+  const match = actions.map((action) => String(action?.name || "").match(/^construct armor \(hardness (\d+)\)/i)).find(Boolean);
+  // By another name ("Carapace"), the ability's data.hardness, with the switch
+  const own = index >= 0 ? actions.map((action) => parseInt(action?.data?.hardness, 10) || 0).find((value) => value > 0) : 0;
+  const hardness = match ? parseInt(match[1], 10) : own;
+  if (!hardness) return null;
   const max = parseInt(creature.data.hitpoints, 10) || 0;
   const now = parseInt(creature.data.curhp ?? max, 10);
   const broken = toggles[index]?.data?.toggled === true || (max > 0 && now * 2 < max);
-  return { hardness: parseInt(match[1], 10), broken, index };
+  return { hardness, broken, index };
 }
 
 function getCreatureHardness(creature) {
