@@ -1,5 +1,611 @@
 [
  {
+  "new": "effects",
+  "name": "Chameleon Suit",
+  "from": "8636742f0307bf43e25fce44",
+  "why": "\"For 1 minute, you can Hide without needing cover or concealment\"",
+  "record": {
+   "description": "<p>For 1 minute, you can Hide without needing cover or concealment to do so. This doesn't allow you to Sneak without ending your movement in cover or concealment.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Chameleon Suit (Greater)",
+  "from": "01bf9443505b3979414427df",
+  "why": "\"For 10 minutes, you can Hide without needing cover or concealment\"",
+  "record": {
+   "description": "<p>For 10 minutes, you can Hide without needing cover or concealment to do so. This doesn't allow you to Sneak without ending your movement in cover or concealment.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Chameleon Suit (Major)",
+  "from": "4387db81734f0023ed36c0ad",
+  "why": "\"For 1 hour, you can Hide without needing cover or concealment\"",
+  "record": {
+   "description": "<p>For 1 hour, you can Hide without needing cover or concealment to do so. This doesn't allow you to Sneak without ending your movement in cover or concealment.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Blast Boots (Greater)",
+  "from": "1b75bd9e746b025ab7010172",
+  "why": "\"for 1 minute, the greater blast boots continue to boost your jumps\"",
+  "record": {
+   "description": "<p>Every time you Leap, you can move 30 feet in any direction, or your normal Leap distance, whichever is further.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Frog Hop",
+  "from": "8ed67461873be89c9e4512ef",
+  "why": "\"For 1 minute, whenever you Leap with the wheelchair, you can jump 30 feet\"",
+  "record": {
+   "description": "<p>Whenever you Leap with the wheelchair, you can jump 30 feet in any direction without touching the ground. You must land on a space of solid ground within 30 feet of you, or else you fall after using your next action.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Darkvision Scope",
+  "from": "3a0356cf99f5326d58d3d5bd",
+  "why": "\"You gain darkvision until the beginning of your next turn\"",
+  "record": {
+   "description": "<p>You gain darkvision until the beginning of your next turn, as long as you continue to look through the scope.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "senses",
+     "field": "",
+     "value": "Darkvision"
+    },
+    {
+     "type": "sense",
+     "field": "",
+     "value": "Darkvision"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Darkvision Scope (Greater)",
+  "from": "a1a2bde7aa5c9236a19eb0fc",
+  "why": "\"You gain greater darkvision until the beginning of your next turn\"",
+  "record": {
+   "description": "<p>You gain greater darkvision until the beginning of your next turn, as long as you continue to look through the scope.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "senses",
+     "field": "",
+     "value": "Greater Darkvision"
+    },
+    {
+     "type": "sense",
+     "field": "",
+     "value": "Greater Darkvision"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Gecko Pads",
+  "from": "dc4eed938743ba46c4f0c3b0",
+  "why": "\"a climb Speed equal to your Speed\", \"lasts for 10 minutes\"",
+  "record": {
+   "description": "<p>The pads give you a climb Speed equal to your Speed for 10 minutes, as long as your hands are free.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "climb",
+     "value": "land"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Gecko Pads (Greater)",
+  "from": "30a35d4265abb075efb6f9bb",
+  "why": "\"a climb Speed equal to your Speed\", \"lasts for 1 hour\"",
+  "record": {
+   "description": "<p>The pads give you a climb Speed equal to your Speed for 1 hour, as long as your hands are free.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "climb",
+     "value": "land"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Glue Bullet",
+  "from": "c5e0feefaf4c63cfb8f15f7a",
+  "why": "\"The target takes a –10-foot circumstance penalty to its Speeds for 2d4 rounds, or until it Escapes\"",
+  "record": {
+   "description": "<p>You take a –10-foot circumstance penalty to your Speeds for 2d4 rounds, or until you Escape against a DC of 18.</p>",
+   "duration": 8,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "durationRoll": "2d4"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Deployable Cover (Ballistic Cover)",
+  "from": "faf19da787b41d78c1f7f231",
+  "why": "\"it gains resistance 2 to piercing damage from ranged weapons and ranged unarmed attacks\"",
+  "record": {
+   "description": "<p>While you have cover from Taking Cover behind the ballistic cover, you gain resistance 2 to piercing damage from ranged weapons and ranged unarmed attacks.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "piercing 2",
+     "data": {
+      "definition": [
+       "item:ranged"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Impact Foam Chassis",
+  "from": "813f0588ec4305d023d703ab",
+  "why": "\"it remains surrounding you for up to 1 minute\", \"While you're surrounded in foam, you are Immobilized\"",
+  "record": {
+   "description": "<p>You are surrounded in foam: you are immobilized and have standard cover against other creatures, and other creatures have standard cover against you. The foam has an Escape DC of 15 and an AC of 12, and three Interact actions remove it.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "count": "1",
+      "effectId": "3654d1563b28a23954e35731"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Ally)",
+  "from": "430d2820bc24d09f6237996c",
+  "why": "\"allies within a 10 ft. Emanation gain a +1 status bonus to their AC\"",
+  "record": {
+   "description": "<p>While near the attracting magnetic suit, you gain a +1 status bonus to your AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Magnetic Suit (Attract)",
+  "from": "430d2820bc24d09f6237996c",
+  "why": "\"While set to attract, you take a –1 status penalty to your AC against attacks made by metal weapons, while allies within a 10 ft. Emanation gain\" the bonus, for 10 minutes",
+  "record": {
+   "description": "<p>You take a –1 status penalty to your AC against attacks made by metal weapons, while allies within 10 feet gain a +1 status bonus to their AC. You gain a +1 status bonus to Athletics checks to Climb metal objects and Grapple metal creatures and a –1 status penalty to Athletics checks to Shove metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "10",
+      "color": "#8FA3B8",
+      "faction": "friend",
+      "effectId": "c3c6f5bdd0c4323f21de5b7e"
+     }
+    },
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Repel)",
+  "from": "430d2820bc24d09f6237996c",
+  "why": "\"If set to repel, you gain a +1 status bonus to AC against attacks made with metal weapons\", for 10 minutes",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to AC against attacks made with metal weapons and to Athletics checks to Shove metal creatures, but you take a –1 status penalty to Climb metal objects and Grapple metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": -1,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Greater) (Ally)",
+  "from": "0c04b5da4d1b6919ec3de7b5",
+  "why": "\"allies within a 15 ft. Emanation gain a +2 status bonus to their AC\"",
+  "record": {
+   "description": "<p>While near the attracting magnetic suit, you gain a +2 status bonus to your AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Magnetic Suit (Greater) (Attract)",
+  "from": "0c04b5da4d1b6919ec3de7b5",
+  "why": "\"While set to attract, you take a –2 status penalty to your AC against attacks made by metal weapons, while allies within a 15 ft. Emanation gain\" the bonus, for 10 minutes",
+  "record": {
+   "description": "<p>You take a –2 status penalty to your AC against attacks made by metal weapons, while allies within 15 feet gain a +2 status bonus to their AC. You gain a +2 status bonus to Athletics checks to Climb metal objects and Grapple metal creatures and a –2 status penalty to Athletics checks to Shove metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "15",
+      "color": "#8FA3B8",
+      "faction": "friend",
+      "effectId": "cb2235e338ae501e384eaf00"
+     }
+    },
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Greater) (Repel)",
+  "from": "0c04b5da4d1b6919ec3de7b5",
+  "why": "\"If set to repel, you gain a +2 status bonus to AC against attacks made with metal weapons\", for 10 minutes",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to AC against attacks made with metal weapons and to Athletics checks to Shove metal creatures, but you take a –2 status penalty to Climb metal objects and Grapple metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": -2,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Major) (Ally)",
+  "from": "3566f3acbd4f5802a84f5735",
+  "why": "\"allies within a 20 ft. Emanation gain a +3 status bonus to their AC\"",
+  "record": {
+   "description": "<p>While near the attracting magnetic suit, you gain a +3 status bonus to your AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 3
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Magnetic Suit (Major) (Attract)",
+  "from": "3566f3acbd4f5802a84f5735",
+  "why": "\"While set to attract, you take a –3 status penalty to your AC against attacks made by metal weapons, while allies within a 20 ft. Emanation gain\" the bonus, for 10 minutes",
+  "record": {
+   "description": "<p>You take a –3 status penalty to your AC against attacks made by metal weapons, while allies within 20 feet gain a +3 status bonus to their AC. You gain a +3 status bonus to Athletics checks to Climb metal objects and Grapple metal creatures and a –3 status penalty to Athletics checks to Shove metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "20",
+      "color": "#8FA3B8",
+      "faction": "friend",
+      "effectId": "023b2acc0b37a99123b4e10f"
+     }
+    },
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": 3,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 3,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 3,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Major) (Repel)",
+  "from": "3566f3acbd4f5802a84f5735",
+  "why": "\"If set to repel, you gain a +3 status bonus to AC against attacks made with metal weapons\", for 10 minutes",
+  "record": {
+   "description": "<p>You gain a +3 status bonus to AC against attacks made with metal weapons and to Athletics checks to Shove metal creatures, but you take a –3 status penalty to Climb metal objects and Grapple metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": -3,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 3,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 3,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Hyldarf's Venom",
+  "from": "cdc6a77cfce9a2b353efe1f4",
+  "why": "The venom's stages had no effect to track them",
+  "record": {
+   "description": "<p>Saving Throw DC 34; Maximum Duration 3 rounds. Stage 1 3d6 fire damage and sickened 1; Stage 2 6d6 fire damage and sickened 2. The stacks are the stage (2 stages).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "stackable": true
+  }
+ },
+ {
   "id": "7fd8bb8d383a0d7350da967a",
   "name": "Animate Dreamer",
   "why": "\"casts telekinetic hand\", \"casts possession\": no links",

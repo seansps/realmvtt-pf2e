@@ -97,4 +97,25 @@ section("choices, levels, items");
   assert("the player's own entries are left alone", (sync({ spells: [{ _id: "own", name: "Mine", data: { type: "innate", tradition: "Arcane", spells1: [] } }], inventory: [ring] }), store.data.spells.map((e) => e.name).join()), "Mine,Arcane Innate Spells");
 }
 
+section("printed variants");
+{
+  const rank = (text, level) => ctx.getInnateSpellRank(text, level);
+  assert("steps by level", [rank("1;7:2;9:3", 5), rank("1;7:2;9:3", 8), rank("1;7:2;9:3", 20)].join(), "1,2,3");
+  assert("one below half the level", rank("half-1", 9), 4);
+  const either = source("Playful Magic", [
+    { ...grant({ spell: { _id: "dark", name: "Darkness" }, tradition: "occult", uses: "1", pool: "day" }), _id: "a" },
+    { ...grant({ spell: { _id: "bless", name: "Bless" }, tradition: "occult", uses: "1", pool: "day" }), _id: "b" },
+  ]);
+  sync({ feats: [either] });
+  const cast = store.data.spells[0].data.spells2[0];
+  assert("casting one spends the other", JSON.stringify(ctx.getInnatePoolValues(store, cast, 0)), '{"data.spells.0.data.spells1.0.data.uses":0}');
+  const hourly = source("Astral Blink", [grant({ spell: { _id: "dark", name: "Darkness" }, tradition: "arcane", uses: "1", per: "PT1H" })]);
+  sync({ feats: [hourly] });
+  store.data.spells[0].data.spells2[0].data.uses = 0;
+  assert("an hour brings it back", ctx.getLimitedUseRecharges(store, "hour")["data.spells.0.data.spells2.0.data.uses"], 1);
+  assert("a round doesn't", ctx.getLimitedUseRecharges(store, "turnStart")["data.spells.0.data.spells2.0.data.uses"], undefined);
+  const nymph = source("One With the Earth", [grant({ spell: { _id: "dark", name: "Darkness" }, tradition: "primal", predicate: '["heritage:dryad-nymph"]' })]);
+  assert("only with its heritage", `${sync({ feats: [nymph] })}|${sync({ feats: [nymph], heritages: [{ _id: "h", name: "Dryad Nymph", data: {} }] })}`, "false|true");
+}
+
 process.exitCode = summary();

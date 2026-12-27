@@ -1,5 +1,94 @@
 [
  {
+  "new": "effects",
+  "name": "Adhesive Secretions",
+  "from": "c5e0feefaf4c63cfb8f15f7a",
+  "why": "\"take a –10-foot status penalty to its Speeds for 1 round\"",
+  "record": {
+   "description": "<p>You take a –10-foot status penalty to your Speeds for 1 round.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Prismatic Defense",
+  "from": "013bd51664e7b0b29bb0a9bf",
+  "why": "\"resistance 20 to one of the following energy damage types\", until \"next activated\"",
+  "record": {
+   "description": "<p>This vehicle gains resistance 20 to one of the following energy damage types: acid, cold, electricity, fire, force, or sonic, until Prismatic Defense is next activated.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.prismaticDefense",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Force",
+        "value": "force"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "@record.data.effects.prismaticDefense 20"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fall Apart",
+  "from": "8c090398a5efd1df6d278f33",
+  "why": "\"the armored hull fractures and the vehicle loses its Hardness and takes a -4 circumstance penalty to AC\"",
+  "record": {
+   "description": "<p>The armored hull is fractured: the vehicle loses its Hardness and takes a –4 circumstance penalty to AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassPenalty-circumstance",
+     "field": "",
+     "value": 4
+    }
+   ]
+  }
+ },
+ {
   "id": "d2f82112a481b58f8c64d58c",
   "name": "Ambling Surveyor",
   "why": "\"the base statistics of a ... if they are attacked\", ending \"the other abilities of a clockwork spy\": the link was lost",

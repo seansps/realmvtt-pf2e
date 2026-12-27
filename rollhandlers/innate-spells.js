@@ -5,8 +5,13 @@
 //       spell: { _id, name } (or its JSON), or fromChoice: <index> for the
 //         spell its own choice picked,
 //       tradition: "arcane" (or "{flag:x}", a choice's flag),
-//       rank: "" (the spell's own), "3", or "half" (half the level, rounded up),
-//       uses: "1" a day, "0" at will,
+//       rank: "" (the spell's own), "3", "half" (half the level, rounded up),
+//         "half-1", or steps by level: "1;7:2;9:3" (2nd rank from 7th level),
+//       uses: "1" a day, "0" at will; per: "PT1H" an hour, "PT10M" 10 minutes
+//         (limited-uses.js) or "P1W" a week (left to the player),
+//       pool: rows of a record with the same pool share their uses ("Charm,
+//         Command, or Sanctuary" once per day),
+//       predicate: when it's given ("heritage:dryad-nymph"),
 //       level: "9" the character level it starts at (optional) } }
 // An automatic entry per tradition ("Arcane Innate Spells", type innate,
 // Charisma, at least trained: data.innateGrants) follows them. A cast spends
@@ -46,15 +51,31 @@ function getInnateSpellSources(record) {
   ].filter((source) => (source?.data?.innateSpells || []).length > 0);
 }
 
+// A row's rank at a level (0: the spell's own)
+function getInnateSpellRank(rank, level) {
+  const text = String(rank ?? "").trim();
+  const half = text.match(/^half(?:-(\d+))?$/);
+  if (half) return Math.max(1, Math.ceil(level / 2) - (parseInt(half[1], 10) || 0));
+  return text.split(";").reduce((now, step) => {
+    const [from, to] = step.includes(":") ? step.split(":") : [0, step];
+    return level >= (parseInt(from, 10) || 0) ? parseInt(to, 10) || now : now;
+  }, 0);
+}
+
 // The innate spells the character should have:
 // [{ key, ref: { _id, name }, tradition, rank (0: the spell's own), uses,
 // source }]. One whose choice isn't made yet waits.
 function getInnateSpellGrants(record) {
   const level = parseInt(record?.data?.level, 10) || 1;
+  let atoms = null;
   return getInnateSpellSources(record).flatMap((source) =>
     source.data.innateSpells.flatMap((row, index) => {
       const grant = row?.data || {};
       if ((parseInt(grant.level, 10) || 0) > level) return [];
+      if (grant.predicate) {
+        atoms = atoms || collectTraitsAndProperties(record, {});
+        if (!evaluateEffectPredicate(parseModifierPredicate(grant.predicate), atoms, record, {})) return [];
+      }
       const picks = source.data.choices || [];
       const chosen = grant.fromChoice !== undefined && grant.fromChoice !== "" ? picks[parseInt(grant.fromChoice, 10) || 0]?.data?.choices?.[0] : null;
       const ref = parseJsonObject(chosen || (grant.fromChoice === undefined || grant.fromChoice === "" ? grant.spell : null));
@@ -65,8 +86,10 @@ function getInnateSpellGrants(record) {
           key: `${source._id || source.name}-${row._id || index}`,
           ref: { _id: ref._id || "", name: ref.name },
           tradition: INNATE_TRADITIONS.includes(tradition) ? tradition : "arcane",
-          rank: grant.rank === "half" ? Math.ceil(level / 2) : parseInt(grant.rank, 10) || 0,
+          rank: getInnateSpellRank(grant.rank, level),
           uses: grant.uses === undefined || grant.uses === "" ? 1 : parseInt(grant.uses, 10) || 0,
+          per: grant.per || "",
+          pool: grant.pool ? `${source._id || source.name}-${grant.pool}` : "",
           source: source.name || "",
         },
       ];
@@ -110,7 +133,7 @@ function buildInnateSpellRow(grant, spell, oldRow = null) {
       uses: atWill ? 0 : used,
       maxUses: grant.uses,
       ...(atWill ? { atWill: true } : {}),
-      innateGrant: { key: grant.key, spellId: spell._id || "", source: grant.source },
+      innateGrant: { key: grant.key, spellId: spell._id || "", source: grant.source, ...(grant.per ? { per: grant.per } : {}), ...(grant.pool ? { pool: grant.pool } : {}) },
     },
     fields: {
       spellDetails: { hidden: false },
@@ -134,6 +157,39 @@ function getInnateRows(entry) {
 function getInnateSpellFromRow(row) {
   const { uses, maxUses, atWill, innateGrant, ...data } = row?.data || {};
   return { _id: innateGrant?.spellId || "", name: row?.name, portrait: row?.portrait, data };
+}
+
+// What casting a row spends beside its own use: the uses of the rows that
+// share its pool. Values by path, for castSpell's one write.
+function getInnatePoolValues(record, spell, uses) {
+  const pool = spell?.data?.innateGrant?.pool;
+  const values = {};
+  if (!pool) return values;
+  (record?.data?.spells || []).forEach((entry, index) => {
+    if (!isInnateGrantsEntry(entry)) return;
+    SPELL_RANK_LISTS.forEach((list) =>
+      (entry.data[list] || []).forEach((row, at) => {
+        if (row?.data?.innateGrant?.pool === pool && row._id !== spell._id) values[`data.spells.${index}.data.${list}.${at}.data.uses`] = uses;
+      }),
+    );
+  });
+  return values;
+}
+
+// The rows a reset point brings back that daily preparations don't wait for
+// (once per hour), by path (getLimitedUseRecharges, limited-uses.js)
+function getInnateSpellRecharges(creature, periods) {
+  const values = {};
+  (creature?.data?.spells || []).forEach((entry, index) => {
+    if (!isInnateGrantsEntry(entry)) return;
+    SPELL_RANK_LISTS.forEach((list) =>
+      (entry.data[list] || []).forEach((row, at) => {
+        const per = row?.data?.innateGrant?.per;
+        if (per && periods.includes(per) && row.data.uses < row.data.maxUses) values[`data.spells.${index}.data.${list}.${at}.data.uses`] = row.data.maxUses;
+      }),
+    );
+  });
+  return values;
 }
 
 // One tradition's entry with these spells ({ [grant.key]: spell }), or null

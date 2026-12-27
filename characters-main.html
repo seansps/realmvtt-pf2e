@@ -1179,7 +1179,9 @@ ${getLevelUpSummary(gains)}`,
             spells.forEach((spell, index) => {
               const dataPathToSpell = `data.spells.${spellListIndex}.data.${spellList}.${index}`;
               if (isInnate) {
-                // If this is innate, we reset uses of the spell
+                // If this is innate, we reset uses of the spell (one cast by
+                // the week is the player's to reset)
+                if (spell.data?.innateGrant?.per === "P1W") return;
                 const maxUses = spell.data?.maxUses || 0;
                 valuesToSet[`${dataPathToSpell}.data.uses`] = maxUses;
               } else if (isPrepared) {

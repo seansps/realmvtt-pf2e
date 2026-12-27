@@ -1721,6 +1721,7 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
 
     const newSpellUses = Math.max(spellUses - 1, 0);
     valuesToSet[`${dataPathToSpell}.data.uses`] = newSpellUses;
+    Object.assign(valuesToSet, getInnatePoolValues(record, spell, newSpellUses));
   }
 
   const spellDescription = updateDamageMacros(

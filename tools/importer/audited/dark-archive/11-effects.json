@@ -289,15 +289,11 @@
          "value": 1
         },
         {
-         "label": "Adept (twice level)",
+         "label": "Adept, or intensified (twice level)",
          "value": 2
         },
         {
-         "label": "Initiate, intensified (twice level)",
-         "value": 2.0001
-        },
-        {
-         "label": "Adept, intensified (three times level)",
+         "label": "Adept and intensified (three times level)",
          "value": 3
         }
        ],
@@ -308,7 +304,7 @@
       "type": "override",
       "field": "data",
       "value": {
-       "tempHp": "{max(3,floor(@record.data.effects.drinkFromTheChalice)*@caster.data.level)}"
+       "tempHp": "{max(3,@record.data.effects.drinkFromTheChalice*@caster.data.level)}"
       }
      }
     ]
@@ -696,43 +692,43 @@
         },
         {
          "label": "1, amped",
-         "value": "1d4 precision + 1 precision"
+         "value": "1d4+1 precision"
         },
         {
          "label": "2, amped",
-         "value": "1d4 precision + 1 precision"
+         "value": "1d4+1 precision"
         },
         {
          "label": "3, amped",
-         "value": "2d4 precision + 2 precision"
+         "value": "2d4+2 precision"
         },
         {
          "label": "4, amped",
-         "value": "2d4 precision + 2 precision"
+         "value": "2d4+2 precision"
         },
         {
          "label": "5, amped",
-         "value": "3d4 precision + 3 precision"
+         "value": "3d4+3 precision"
         },
         {
          "label": "6, amped",
-         "value": "3d4 precision + 3 precision"
+         "value": "3d4+3 precision"
         },
         {
          "label": "7, amped",
-         "value": "4d4 precision + 4 precision"
+         "value": "4d4+4 precision"
         },
         {
          "label": "8, amped",
-         "value": "4d4 precision + 4 precision"
+         "value": "4d4+4 precision"
         },
         {
          "label": "9, amped",
-         "value": "5d4 precision + 5 precision"
+         "value": "5d4+5 precision"
         },
         {
          "label": "10, amped",
-         "value": "5d4 precision + 5 precision"
+         "value": "5d4+5 precision"
         }
        ],
        "valueType": "string"

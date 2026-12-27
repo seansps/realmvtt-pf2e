@@ -1,5 +1,147 @@
 [
  {
+  "new": "effects",
+  "name": "Rowan Rifle (Skymetal Shot)",
+  "from": "fbc58fb6c9d579c7ee35f27f",
+  "why": "\"A creature who fails the save takes a –15-foot circumstance penalty to their Speeds\", \"the djezet vines last for 10 minutes\"",
+  "record": {
+   "description": "<p>Djezet vines impede you: you take a –15-foot circumstance penalty to your Speeds. A successful Escape ends this effect. Otherwise, the vines last for 10 minutes.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 15
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spike Launcher (Spike Shot)",
+  "from": "4d95e32524ce5e2def17080f",
+  "why": "\"the spike causes the creature to take a –5-foot status penalty to their Speed\"",
+  "record": {
+   "description": "<p>You take a –5-foot status penalty to your Speed. You or an adjacent creature can use an Interact action to remove the spike and end the penalty.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "",
+     "value": 5
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Steamflight Pack",
+  "from": "8189c266d25811e65f1cd33a",
+  "why": "\"When active, the steamflight pack gives the user a fly Speed of 20 feet. It carries enough water for 20 minutes\"",
+  "record": {
+   "description": "<p>You gain a fly Speed of 20 feet while the pack is active. It carries enough water for 20 minutes of operation.</p>",
+   "duration": 20,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": "20"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Scope of Limning",
+  "from": "72251c533a1815c3da6ac8a0",
+  "why": "\"causing the creature to glow until the end of your next turn\"",
+  "record": {
+   "description": "<p>You glow. While visible, you can't be concealed. If you're invisible, you're concealed while glowing, rather than being undetected.</p>",
+   "duration": 2,
+   "durationUnit": "end_applier_turn",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Silver Tripod",
+  "from": "12aaefdc60541b54c8fc5fe7",
+  "why": "\"The effect lasts for 1 minute or until you Dismiss it\"",
+  "record": {
+   "description": "<p>An invisible construct of magical force stabilizes the affixed weapon in any location. The weapon can't be moved while this lasts, and it ends if you let go of the weapon.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Reaper's Grasp (Soul Shot)",
+  "from": "3818a61d3e23236b20b7467c",
+  "why": "\"The next Strike you make with the reaper's grasp before the end of your turn deals an additional void damage equal to twice the level of the creature\"",
+  "record": {
+   "description": "<p>The next Strike you make with the reaper's grasp before the end of your turn deals additional void damage equal to twice the level of the creature whose soul you chose.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "input",
+     "field": "data.effects.reapersGraspShot",
+     "valueType": "number",
+     "value": {
+      "prompt": "Level of the creature whose soul you chose",
+      "valueType": "number",
+      "placeholder": "e.g. 9"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "{2 * @record.data.effects.reapersGraspShot} void",
+     "data": {
+      "predicate": [
+       "item:slug:reapers-grasp"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Reaper's Grasp (Devour Captured Soul)",
+  "from": "3818a61d3e23236b20b7467c",
+  "why": "\"temporary Hit Points equal to three times the level of the creature whose soul you chose, which last until the end of your next turn\"",
+  "record": {
+   "description": "<p>You gain temporary Hit Points equal to three times the level of the creature whose soul you chose, which last until the end of your next turn.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "input",
+     "field": "data.effects.reapersGraspDevour",
+     "valueType": "number",
+     "value": {
+      "prompt": "Level of the creature whose soul you chose",
+      "valueType": "number",
+      "placeholder": "e.g. 9"
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "{3 * @record.data.effects.reapersGraspDevour}"
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "d73f8ea93bd45aa457f7a3cc",
   "name": "Magnifying Scope",
   "why": "The bonus needed an option nothing sets; \"You increase the range increment of the weapon to which the scope is attached by 5 feet\"",

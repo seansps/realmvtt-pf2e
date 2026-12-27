@@ -94,6 +94,16 @@ text says when nothing about it lasts or shows on a token.
 - `self:effect:untamed-form` matches "Spell Effect: Untamed Form" too.
 - The platform ignores predicates on `override`, `addEffect`, `light` and
   `choiceSet` rules.
+- An innate spell a record gives is a row of its `data.innateSpells`: don't
+  write these (a separate pass does all of them), nor report them.
+- A choice's field in a value is camelCase as the `choiceSet` names it:
+  `@record.data.effects.glueBomb.modifier`, never with hyphens.
+- A Speed change is `speedBonus`/`speedPenalty`, never an `override` of `speed`.
+- An item's own damage modifier needs `"itemOnly": true`, or it adds to every
+  weapon; critical-only damage needs `check:outcome:critical-success`.
+- `item:trait:thrown` matches "Thrown 20", `item:trait:deadly` "Deadly d8".
+- `@actor.level` works in a damage button's formula.
+- Equipment with one printed Frequency counts its uses by itself.
 - `"active": false` on a modifier is an opt-in the player ticks.
 - A heritage's grants and choices sit in a feature in its `features`; a
   background can have its own `choices`.

@@ -1,0 +1,168 @@
+[
+ {
+  "new": "effects",
+  "name": "Ward Slumber",
+  "why": "Named by its record in this file: You gain a +4 status bonus on saving throws against nightmare or other effects influencing",
+  "record": {
+   "description": "<p>You gain a +4 status bonus on saving throws against nightmare or other effects influencing dreams until the sleepwalker's next daily preparations, and heal double the usual amount of Hit Points from resting.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "inflicts:nightmares"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/treasure/dreamcatcher-blue.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Vision of Foresight",
+  "from": "090f64622a8a37a33a2e215f",
+  "why": "Named by its record in this file: Once before this ends, you can roll a saving throw or skill check twice and take the bette",
+  "record": {
+   "description": "<p>Once before this ends, you can roll a saving throw or skill check twice and take the better result. This is a fortune effect. Remove this effect once used.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "saving-throw",
+     "value": "keep-higher"
+    },
+    {
+     "type": "rollTwice",
+     "field": "skill-check",
+     "value": "keep-higher"
+    }
+   ]
+  }
+ },
+ {
+  "id": "5db142c7c439793f4880e80c",
+  "name": "Waking Dream",
+  "why": "\"you become trained in the spell attack modifier and spell DC statistics\" had no proficiency",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "2937c865cb4e7b6097bc552c",
+  "name": "Vessel's Form",
+  "why": "\"You gain 40 temporary Hit Points\", \"the status bonuses to attack and damage rolls increase to +3\" with Entity's Resurgence, and \"its damage die from 1d6 to 1d8\" weren't there",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Vessel's Form",
+     "type": "actionTempHp",
+     "field": "",
+     "value": 40,
+     "predicate": [
+      "action:vessels-form"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Vessel's Form",
+     "type": "attackBonus",
+     "modifierType": "status",
+     "field": "",
+     "value": 3,
+     "predicate": [
+      "vessels-form",
+      "self:effect:entitys-resurgence"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Vessel's Form",
+     "type": "damageBonus",
+     "modifierType": "status",
+     "field": "",
+     "value": 3,
+     "predicate": [
+      "vessels-form",
+      "self:effect:entitys-resurgence"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Vessel's Form",
+     "type": "weaponDieSize",
+     "field": "",
+     "value": "d8",
+     "predicate": [
+      "vessels-form",
+      "item:slug:entitys-strike"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f4e63d83f730277fc30effc3",
+  "name": "Vision of Foresight",
+  "why": "\"Once before the end of your next turn ... roll the saving throw or skill check twice and take the better result\" had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Vision of Foresight"
+    }
+   }
+  ]
+ },
+ {
+  "id": "79df609e14fde0461aab9d58",
+  "name": "Ward Slumber",
+  "why": "\"a +4 status bonus on saving throws against nightmare or other effects influencing dreams\" had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Ward Slumber"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c4607084cc1d283806ed6492",
+  "name": "Warped Constriction",
+  "why": "\"bludgeoning damage equal to your level and mental damage equal to your highest mental attribute modifier\" and its basic Will save had no buttons",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "bludgeoning damage equal to your level",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const formula = `${level} bludgeoning + ${Math.max(0, ...['int', 'wis', 'cha'].map((a) =&gt; parseInt(record.data?.[a], 10) || 0))} mental`; api.promptRoll('Warped Constriction', formula, [], { rollName: 'Warped Constriction', damageType: 'bludgeoning', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;bludgeoning damage equal to your level&quot;},&quot;tooltip&quot;:&quot;bludgeoning damage equal to your level&quot;,&quot;type&quot;:&quot;macro&quot;}\">bludgeoning damage equal to your level</record-link>",
+    "reason": "The button needs the character's level; the words are unchanged"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Will save",
+    "kind": "save",
+    "save": "will",
+    "basic": true
+   }
+  ]
+ }
+]

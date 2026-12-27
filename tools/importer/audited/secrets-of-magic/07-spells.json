@@ -1,0 +1,691 @@
+[
+ {
+  "id": "904b4463c666d6807df8ea7b",
+  "name": "Summoner's Visage",
+  "why": "\"Heightened (4th) The duration increases to 1 hour\"",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "b695eab3-276f-54f1-ac7c-c06a2740b656",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "da9bb97b-2ac7-5320-a5ec-ace59d6bbdbf",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 4,
+         "duration": "1 hour"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "72b2a49ca6134a4775edbc9f",
+  "name": "Tame",
+  "why": "\"Heightened (3rd) The duration becomes 10 minutes. Heightened (6th) The duration becomes 1 hour\"",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "8714f0d0-8b68-5eb2-a012-77adf2cc8c8a",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "f7fe44f5-f1a2-530d-ab60-c4ae751f242a",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 3,
+         "duration": "10 minutes"
+        }
+       },
+       {
+        "_id": "4a60e009-f602-5779-aa06-3d67b741846c",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 6,
+         "duration": "1 hour"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e8e5f3fdac72b38ba7ddf96b",
+  "name": "Variable Gravity",
+  "why": "\"Heightened (6th) The duration increases to 1 hour\"; \"You become encumbered\" had no link",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "9a1f9601-047d-5d8b-a82c-9b978b6b0eb0",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "dc885d45-b762-5b5b-ac55-cae01a32d16d",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 6,
+         "duration": "1 hour"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "encumbered",
+    "kind": "link",
+    "type": "effects",
+    "name": "Encumbered"
+   }
+  ]
+ },
+ {
+  "id": "7bcbd3984dfe481c1da87507",
+  "name": "Replicate",
+  "why": "\"Heightened (+1) The maximum level of the target increases by 2\"",
+  "ops": [
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "9bb08391-228f-5a90-a1fe-5ac43aff6910",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "10322446-4692-5e80-a20b-6283df3d3554",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 5,
+         "target": "1 willing or unconscious creature of 10th level or lower"
+        }
+       },
+       {
+        "_id": "b2223b68-5ea4-51d7-aef1-7670f5b637a2",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 6,
+         "target": "1 willing or unconscious creature of 12th level or lower"
+        }
+       },
+       {
+        "_id": "8120097f-9b9a-5601-ae11-f7d70abd7f7f",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 7,
+         "target": "1 willing or unconscious creature of 14th level or lower"
+        }
+       },
+       {
+        "_id": "fafa602f-a845-5370-a620-d0bd703054f4",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 8,
+         "target": "1 willing or unconscious creature of 16th level or lower"
+        }
+       },
+       {
+        "_id": "894133f2-8c68-5538-af37-f066293858dc",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 9,
+         "target": "1 willing or unconscious creature of 18th level or lower"
+        }
+       },
+       {
+        "_id": "b2b594d6-f88d-56b9-aca6-7ffe3335fc85",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 10,
+         "target": "1 willing or unconscious creature of 20th level or lower"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "4ce49af7dfd46dba6892232a",
+  "name": "Quick Sort",
+  "why": "\"Heightened (3rd) The spell can sort up to 400 objects ... Heightened (5th) up to 800 objects\": it said 500 at 3rd and nothing at 5th",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[0].data.target",
+    "to": "Up to 400 unattended objects in range, each of light Bulk or less"
+   },
+   {
+    "push": "data.heightening",
+    "row": {
+     "_id": "e4324514-4f92-5cf0-ae9e-8b6c0204b994",
+     "name": "Heightening",
+     "unidentifiedName": "Heightening",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fixed",
+      "levels": [
+       {
+        "_id": "af183591-688f-5355-a7ef-d355aaefd2f1",
+        "name": "Rank",
+        "unidentifiedName": "Rank",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "rank": 5,
+         "target": "Up to 800 unattended objects in range, each of light Bulk or less"
+        }
+       }
+      ]
+     },
+     "fields": {
+      "intervalBox": {
+       "hidden": true
+      },
+      "levelsBox": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "144acbe645271fd142054554",
+  "name": "Warrior's Regret",
+  "why": "\"The amount of mental damage the target takes\": it was untyped",
+  "ops": [
+   {
+    "set": "data.damage[0].data.type",
+    "to": "mental"
+   }
+  ]
+ },
+ {
+  "id": "d4846b200f18dc4f03e2d8a7",
+  "name": "Stone Lance",
+  "why": "\"the persistent bleed damage for Escapes by 1\" per rank",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('3 bleed', 'persistent', '3 bleed Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank) bleed', 'persistent', '3 bleed Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "76331828d5c50b3a20c47670",
+  "name": "Wildfire",
+  "why": "\"Increase the damage and persistent damage by 1\" per two ranks",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('1 fire', 'persistent', '1 fire Persistent Damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank+1)/2)) fire', 'persistent', '1 fire Persistent Damage')",
+    "reason": "the button has to grow with the rank"
+   }
+  ]
+ },
+ {
+  "id": "24a634cb1ebddf678809c27a",
+  "name": "Rip the Spirit",
+  "why": "\"or by 2d6 for the 2-action version\": the 10d6 button didn't grow; the 3-action version's 30-foot emanation had no shape",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('10d6 void', 'standard', '10d6 void Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank*2)d6 void', 'standard', '10d6 void Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[0].data.description",
+    "find": "executeDamageMacro('10d6 void', 'standard', '10d6 void Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank*2)d6 void', 'standard', '10d6 void Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[1].data.description",
+    "find": "executeDamageMacro('10d6 void', 'standard', '10d6 void Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank*2)d6 void', 'standard', '10d6 void Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.overlays[2].data.description",
+    "find": "executeDamageMacro('10d6 void', 'standard', '10d6 void Damage')",
+    "to": "replaceWithDamageMacro('(@item.rank*2)d6 void', 'standard', '10d6 void Damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "set": "data.overlays[2].data.area",
+    "to": {
+     "type": "emanation",
+     "value": 30
+    }
+   }
+  ]
+ },
+ {
+  "id": "b05155aecf525969ff10f306",
+  "name": "Shadow Raid",
+  "why": "\"dealing 3d8 damage\" to those who end their turn there (4d8 at 9th) had no button, and the two saves weren't basic",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "3d8 damage",
+    "kind": "damage",
+    "formula": "SCALE3"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('SCALE3', 'standard', '3d8 damage')",
+    "to": "replaceWithDamageMacro('(floor((@item.rank -1)/2))d8 bludgeoning', 'standard', '3d8 damage')",
+    "reason": "the button has to grow with the rank"
+   },
+   {
+    "mend": "data.description",
+    "find": "rollSavingThrow('reflex');",
+    "to": "rollSavingThrow('reflex', undefined, { basic: true });",
+    "reason": "a save against damage with no degrees listed is basic"
+   },
+   {
+    "mend": "data.description",
+    "find": "rollSavingThrow('will');",
+    "to": "rollSavingThrow('will', undefined, { basic: true });",
+    "reason": "a save against damage with no degrees listed is basic"
+   }
+  ]
+ },
+ {
+  "id": "4dcdab17adf7a1f5e3062310",
+  "name": "Unspeakable Shadow",
+  "why": "\"must succeed at a Fortitude save or die\"; \"the fleeing condition\" had no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "fleeing",
+    "kind": "link",
+    "type": "effects",
+    "name": "Fleeing"
+   }
+  ]
+ },
+ {
+  "id": "3cf2a4b6dbd9305811bde90b",
+  "name": "Summon Kaiju",
+  "why": "None of the kaiju's saves had a button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "6e929192a29625e765ad90a2",
+  "name": "Soothing Spring",
+  "why": "\"losing the fatigued condition\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "fatigued",
+    "kind": "link",
+    "type": "effects",
+    "name": "Fatigued"
+   }
+  ]
+ },
+ {
+  "id": "88c101cffc91d1f1f88bbcdb",
+  "name": "Web of Eyes",
+  "why": "\"if a creature is undetected to a recipient\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "undetected",
+    "kind": "link",
+    "type": "effects",
+    "name": "Undetected",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Stone Lance",
+  "from": "d4846b200f18dc4f03e2d8a7",
+  "why": "\"giving it a -10-foot circumstance penalty to its Speeds unless it Escapes\"; the spell lasts 1 minute",
+  "record": {
+   "description": "<p>The lance impales you, giving you a -10-foot circumstance penalty to your Speeds until you Escape.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Spiritual Attunement",
+  "from": "fa9a6f59bac949be248e062d",
+  "why": "\"Your Strikes and spells gain the alignment traits of the plane you chose ... You gain resistance 5 to damage of the alignments that oppose those of your chosen plane\"; \"The resistance increases by 5\" per two ranks",
+  "record": {
+   "description": "<p>Your Strikes gain the alignment traits of the plane you chose, and you gain resistance to damage of the alignments that oppose it: 5, or 5 more for every 2 ranks above 4th.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.spiritualAttunement",
+     "value": {
+      "prompt": "Select a plane.",
+      "choices": [
+       {
+        "label": "Heaven (LG)",
+        "value": "{\"value\":\"Heaven (LG)\",\"t1\":\"good\",\"t2\":\"lawful\",\"r1\":\"evil\",\"r2\":\"chaotic\"}"
+       },
+       {
+        "label": "Nirvana (NG)",
+        "value": "{\"value\":\"Nirvana (NG)\",\"t1\":\"good\",\"t2\":\"good\",\"r1\":\"evil\",\"r2\":\"evil\"}"
+       },
+       {
+        "label": "Elysium (CG)",
+        "value": "{\"value\":\"Elysium (CG)\",\"t1\":\"good\",\"t2\":\"chaotic\",\"r1\":\"evil\",\"r2\":\"lawful\"}"
+       },
+       {
+        "label": "Axis (LN)",
+        "value": "{\"value\":\"Axis (LN)\",\"t1\":\"lawful\",\"t2\":\"lawful\",\"r1\":\"chaotic\",\"r2\":\"chaotic\"}"
+       },
+       {
+        "label": "The Maelstrom (CN)",
+        "value": "{\"value\":\"The Maelstrom (CN)\",\"t1\":\"chaotic\",\"t2\":\"chaotic\",\"r1\":\"lawful\",\"r2\":\"lawful\"}"
+       },
+       {
+        "label": "Hell (LE)",
+        "value": "{\"value\":\"Hell (LE)\",\"t1\":\"evil\",\"t2\":\"lawful\",\"r1\":\"good\",\"r2\":\"chaotic\"}"
+       },
+       {
+        "label": "Abaddon (NE)",
+        "value": "{\"value\":\"Abaddon (NE)\",\"t1\":\"evil\",\"t2\":\"evil\",\"r1\":\"good\",\"r2\":\"good\"}"
+       },
+       {
+        "label": "The Abyss (CE)",
+        "value": "{\"value\":\"The Abyss (CE)\",\"t1\":\"evil\",\"t2\":\"chaotic\",\"r1\":\"good\",\"r2\":\"lawful\"}"
+       },
+       {
+        "label": "The Boneyard (N)",
+        "value": "{\"value\":\"The Boneyard (N)\",\"t1\":\"\",\"t2\":\"\",\"r1\":\"vitality\",\"r2\":\"void\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.spiritualAttunementRank",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "choices": [
+       {
+        "label": "4",
+        "value": 4
+       },
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "resistance",
+     "value": "@record.data.effects.spiritualAttunement.r1 {5*floor((@record.data.effects.spiritualAttunementRank - 2)/2)}"
+    },
+    {
+     "type": "resistance",
+     "value": "@record.data.effects.spiritualAttunement.r2 {5*floor((@record.data.effects.spiritualAttunementRank - 2)/2)}"
+    },
+    {
+     "type": "weaponTrait",
+     "value": "@record.data.effects.spiritualAttunement.t1"
+    },
+    {
+     "type": "weaponTrait",
+     "value": "@record.data.effects.spiritualAttunement.t2"
+    }
+   ]
+  }
+ }
+]

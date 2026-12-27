@@ -1,0 +1,184 @@
+[
+ {
+  "new": "effects",
+  "name": "Drain Potential",
+  "why": "Named by its record in this file: You must roll twice and use the worse result on all checks. This is a misfortune effect.",
+  "record": {
+   "description": "<p>You must roll twice and use the worse result on all checks. This is a misfortune effect.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "",
+     "value": "keep-lower"
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/debuffs/heart-of-weakness.webp"
+  }
+ },
+ {
+  "id": "cd5c5f372f1a899c50b22c6a",
+  "name": "Bounding Hounds",
+  "why": "The damage button's code didn't run",
+  "ops": [
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Bounding Hounds'); if (!targetEffect) { api.showNotification('Bounding Hounds effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.boundingHounds || '1', 10); const amount = (2d8 + 7); const ourToken = api.getToken(); api.promptRoll('(2d8 + 7) Void Damage', `${amount} void`, [], { rollName: '(2d8 + 7) Void Damage', damageType: 'void', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;void\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(2d8 + 7) Void Damage&quot;},&quot;tooltip&quot;:&quot;(2d8 + 7) Void Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">(2d8 + 7) Void</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d8+7 void', 'standard', '2d8+7 void')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(2d8 + 7) Void&quot;},&quot;tooltip&quot;:&quot;(2d8 + 7) Void&quot;,&quot;type&quot;:&quot;macro&quot;}\">(2d8 + 7) Void</record-link>",
+    "reason": "The button's code didn't run"
+   }
+  ]
+ },
+ {
+  "id": "ab3991428ec834e67eaeab62",
+  "name": "Exhaling Portal",
+  "why": "The damage buttons' code didn't run without an effect that doesn't exist",
+  "ops": [
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Exhaling Portal'); if (!targetEffect) { api.showNotification('Exhaling Portal effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.exhalingPortal || '1', 10); const amount = (2d10 + 11); const ourToken = api.getToken(); api.promptRoll('(2d10 + 11) Bludgeoning Damage', `${amount} bludgeoning`, [], { rollName: '(2d10 + 11) Bludgeoning Damage', damageType: 'bludgeoning', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(2d10 + 11) Bludgeoning Damage&quot;},&quot;tooltip&quot;:&quot;(2d10 + 11) Bludgeoning Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">(2d10 + 11) Bludgeoning</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d10+11 bludgeoning', 'standard', '2d10+11 bludgeoning')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(2d10 + 11) Bludgeoning&quot;},&quot;tooltip&quot;:&quot;(2d10 + 11) Bludgeoning&quot;,&quot;type&quot;:&quot;macro&quot;}\">(2d10 + 11) Bludgeoning</record-link>",
+    "reason": "The button's code didn't run"
+   },
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Exhaling Portal'); if (!targetEffect) { api.showNotification('Exhaling Portal effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.exhalingPortal || '1', 10); const amount = 20; const ourToken = api.getToken(); api.promptRoll('Bludgeoning Damage', `${amount} bludgeoning`, [], { rollName: 'Bludgeoning Damage', damageType: 'bludgeoning', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;fall-damage\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Bludgeoning Damage&quot;},&quot;tooltip&quot;:&quot;Bludgeoning Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Bludgeoning</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('20 bludgeoning', 'standard', '20 bludgeoning')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Bludgeoning&quot;},&quot;tooltip&quot;:&quot;Bludgeoning&quot;,&quot;type&quot;:&quot;macro&quot;}\">Bludgeoning</record-link>",
+    "reason": "The button's code didn't run"
+   }
+  ]
+ },
+ {
+  "id": "05e5999455bc4097649494a1",
+  "name": "Thalassophobic Pool",
+  "why": "The damage button looked for an effect that doesn't exist",
+  "ops": [
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Thalassophobic Pool'); if (!targetEffect) { api.showNotification('Thalassophobic Pool effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.thalassophobicPool || '1', 10); const ourToken = api.getToken(); api.promptRoll('1d6 Bludgeoning Damage', \\&quot;1d6\\&quot; + ' bludgeoning', [], { rollName: '1d6 Bludgeoning Damage', damageType: 'bludgeoning', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 Bludgeoning Damage&quot;},&quot;tooltip&quot;:&quot;1d6 Bludgeoning Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 Bludgeoning</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d6 bludgeoning', 'standard', '1d6 bludgeoning')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 Bludgeoning&quot;},&quot;tooltip&quot;:&quot;1d6 Bludgeoning&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 Bludgeoning</record-link>",
+    "reason": "The button's code didn't run"
+   }
+  ]
+ },
+ {
+  "id": "bcdaae0ce268a8e21122bfb6",
+  "name": "Clone Mirrors",
+  "why": "\"creates a [reflection] of the triggering creature\": the link to the book's Reflection was lost",
+  "ops": [
+   {
+    "mend": "data.actions[Spawn Reflection].data.description",
+    "find": "creates a  of",
+    "to": "creates a <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a2355912f00fa40ba0b814ce&quot;,&quot;name&quot;:&quot;Reflection&quot;,&quot;recordType&quot;:&quot;npcs&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Reflection&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/npc.svg&quot;},&quot;tooltip&quot;:&quot;Reflection&quot;,&quot;type&quot;:&quot;npcs&quot;}\">reflection</record-link> of",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "2bc8882ac56218a8573a4046",
+  "name": "K. H. W.'s Echo",
+  "why": "\"7d6 slashing damage and 7d6 mental damage\" rolled as one odd formula; the hazard it disables lost its link",
+  "ops": [
+   {
+    "unlink": "data.actions[Spindle's Web].data.description",
+    "find": "7d6 slashing damage and 7d6 mental damage"
+   },
+   {
+    "button": "data.actions[Spindle's Web].data.description",
+    "find": "7d6 slashing damage and 7d6 mental damage",
+    "kind": "damage",
+    "formula": "7d6 slashing + 7d6 mental"
+   },
+   {
+    "mend": "data.actions[Reconstitute from Thought].data.description",
+    "find": "disabling the  hazard",
+    "to": "disabling the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;e753a28f51f24a013dddc730&quot;,&quot;name&quot;:&quot;Call of the Void&quot;,&quot;recordType&quot;:&quot;npcs&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Call of the Void&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/hazard.svg&quot;},&quot;tooltip&quot;:&quot;Call of the Void&quot;,&quot;type&quot;:&quot;npcs&quot;}\">call of the void</record-link> hazard",
+    "reason": "A link the conversion lost, name and all"
+   },
+   {
+    "push": "data.actions[Destabilized Form].data.effects",
+    "row": {
+     "name": "Aura: Destabilized Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2692259559ddba3cf3751ca4",
+  "name": "Distortion Mirror",
+  "why": "None, half, full or double damage by the save: it's a basic save for the damage",
+  "ops": [
+   {
+    "unlink": "data.actions[Painful Transformation].data.description",
+    "find": "DC 39 Fortitude"
+   },
+   {
+    "button": "data.actions[Painful Transformation].data.description",
+    "find": "DC 39 Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 39,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "2a2c56d9a650f7ea95733dd7",
+  "name": "The Morrowkin",
+  "why": "\"must roll twice and use the worse result on all checks for 1 minute\" had no effect; Swallow Future's save gives none, half, full or double damage",
+  "ops": [
+   {
+    "push": "data.actions[Drain Potential].data.effects",
+    "row": {
+     "name": "Drain Potential"
+    }
+   },
+   {
+    "unlink": "data.actions[Swallow Future].data.description",
+    "find": "DC 39 Will"
+   },
+   {
+    "button": "data.actions[Swallow Future].data.description",
+    "find": "DC 39 Will",
+    "kind": "save",
+    "save": "will",
+    "dc": 39,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "476e196825ac0aa8f6a12c50",
+  "name": "Verdure's Moonflower",
+  "why": "Two damage types rolled as one odd formula; a lost word in Swallow Whole",
+  "ops": [
+   {
+    "unlink": "data.actions[Spray Blossoms].data.description",
+    "find": "4d6 mental damage and 4d6 poison damage"
+   },
+   {
+    "button": "data.actions[Spray Blossoms].data.description",
+    "find": "4d6 mental damage and 4d6 poison damage",
+    "kind": "damage",
+    "formula": "4d6 mental + 4d6 poison"
+   },
+   {
+    "unlink": "data.actions[Swallow Whole].data.description",
+    "find": "2d10 + 10 bludgeoning and 2d6 acid"
+   },
+   {
+    "button": "data.actions[Swallow Whole].data.description",
+    "find": "2d10 + 10 bludgeoning and 2d6 acid",
+    "kind": "damage",
+    "formula": "2d10+10 bludgeoning + 2d6 acid"
+   },
+   {
+    "mend": "data.actions[Swallow Whole].data.description",
+    "find": "If the victim  this",
+    "to": "If the victim <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b11fd6fd213a01460b29a97c&quot;,&quot;name&quot;:&quot;Escape&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Escape&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Escape&quot;,&quot;type&quot;:&quot;actions&quot;}\">Escapes</record-link> this",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ }
+]

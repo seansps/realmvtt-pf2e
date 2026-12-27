@@ -1,0 +1,768 @@
+[
+ {
+  "new": "effects",
+  "name": "Swirling Sand",
+  "from": "d9216c4a2983a8bb4c4a8126",
+  "why": "Named by its record in this file: You must spin counterclockwise at the end of your turn if you didn't take a move action th",
+  "record": {
+   "description": "<p>You must spin counterclockwise at the end of your turn if you didn't take a move action that turn. This spin is a free action that has the move trait.</p>",
+   "duration": 3,
+   "durationUnit": "rounds",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Stone of Unrivaled Skill",
+  "from": "e98453e93ebe44567949d9aa",
+  "why": "Named by its record in this file: You gain a +3 status bonus to skill checks using the skill you chose for your contract.",
+  "record": {
+   "description": "<p>You gain a +3 status bonus to skill checks using the skill you chose for your contract.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.stoneOfUnrivaledSkill",
+     "value": {
+      "prompt": "Select the skill you chose for your contract.",
+      "choices": [
+       {
+        "label": "Acrobatics",
+        "value": "acrobatics"
+       },
+       {
+        "label": "Arcana",
+        "value": "arcana"
+       },
+       {
+        "label": "Athletics",
+        "value": "athletics"
+       },
+       {
+        "label": "Crafting",
+        "value": "crafting"
+       },
+       {
+        "label": "Deception",
+        "value": "deception"
+       },
+       {
+        "label": "Diplomacy",
+        "value": "diplomacy"
+       },
+       {
+        "label": "Intimidation",
+        "value": "intimidation"
+       },
+       {
+        "label": "Medicine",
+        "value": "medicine"
+       },
+       {
+        "label": "Nature",
+        "value": "nature"
+       },
+       {
+        "label": "Occultism",
+        "value": "occultism"
+       },
+       {
+        "label": "Performance",
+        "value": "performance"
+       },
+       {
+        "label": "Religion",
+        "value": "religion"
+       },
+       {
+        "label": "Society",
+        "value": "society"
+       },
+       {
+        "label": "Stealth",
+        "value": "stealth"
+       },
+       {
+        "label": "Survival",
+        "value": "survival"
+       },
+       {
+        "label": "Thievery",
+        "value": "thievery"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "@record.data.effects.stoneOfUnrivaledSkill",
+     "value": 3
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Self-Emptying Pocket",
+  "from": "383a7453d7edec1c1fb6ae5d",
+  "why": "Named by its record in this file: The entity that holds your contract influences your performance: you gain a +2 item bonus ",
+  "record": {
+   "description": "<p>The entity that holds your contract influences your performance: you gain a +2 item bonus to your Performance check if favorably, or take a -2 item penalty if unfavorably.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.selfEmptyingPocket",
+     "value": {
+      "prompt": "How does the entity influence your performance?",
+      "choices": [
+       {
+        "label": "Favorably (+2)",
+        "value": 2
+       },
+       {
+        "label": "Unfavorably (-2)",
+        "value": -2
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "performance",
+     "value": "@record.data.effects.selfEmptyingPocket"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Horn of the Aoyin",
+  "from": "8d382dfc350b5682f7357558",
+  "why": "Named by its record in this file: You're overwhelmed with an animalistic rage and indiscriminately attack the nearest target",
+  "record": {
+   "description": "<p>You're overwhelmed with an animalistic rage and indiscriminately attack the nearest target unaffected by the horn. This lasts 1 round, or 1 minute on a critical failure. You gain a jaws unarmed attack, deal 2 more damage with unarmed attacks, can't use weapons or concentrate actions other than Seeking, gain a +2 status bonus to saves against mental effects and a +10-foot status bonus to your Speed, and take a –1 penalty to AC.</p>",
+   "duration": 1,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "override",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "jaws",
+        "name": "Jaws",
+        "unidentifiedName": "Jaws",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-long-red.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 1,
+          "die": "d8"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:category:unarmed"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:mental"
+      ]
+     }
+    },
+    {
+     "type": "speedBonus-status",
+     "field": "",
+     "value": 10
+    },
+    {
+     "type": "armorClassPenalty",
+     "field": "",
+     "value": 1
+    },
+    {
+     "type": "sense",
+     "value": "Bleeding Creatures and Open Wounds (Imprecise) 30 feet"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Conrasu Coin (Bythos)",
+  "from": "f7ad363d13e2c5d55bb5a857",
+  "why": "Named by its record in this file: You gain a +2 circumstance bonus to AC against the attack. Remove this effect after resolv",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to AC against the attack. Remove this effect after resolving the attack.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Conrasu Coin (Arbiter)",
+  "from": "3e94dd4f88708ea0be6deade",
+  "why": "Named by its record in this file: You gain a +2 circumstance bonus on the Diplomacy check, or +3 to Make an Impression on a ",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus on the Diplomacy check, or +3 to Make an Impression on a creature with the aeon trait.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "diplomacy",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:make-an-impression"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "diplomacy",
+     "value": 3,
+     "data": {
+      "predicate": [
+       "action:make-an-impression",
+       "target:trait:aeon"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "e34edce01161dc7f303e80fe",
+  "name": "Amulet Implement",
+  "why": "While held, it should turn on what needs an implement in hand (Implement's Flight)",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Amulet Implement",
+     "type": "rollOption",
+     "option": "implement-held"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Amulet Implement",
+     "type": "rollOption",
+     "option": "implement:amulet:equipped"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ce1173cde53a16f37515c29c",
+  "name": "Bell Implement",
+  "why": "While held, it should turn on what needs an implement in hand (Implement's Flight)",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bell Implement",
+     "type": "rollOption",
+     "option": "implement-held"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Bell Implement",
+     "type": "rollOption",
+     "option": "implement:bell:equipped"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4820f6c8d4621f4c763976a5",
+  "name": "Lantern Implement",
+  "why": "While held, it should turn on what needs an implement in hand (Implement's Flight)",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Lantern Implement",
+     "type": "rollOption",
+     "option": "implement-held"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Lantern Implement",
+     "type": "rollOption",
+     "option": "implement:lantern:equipped"
+    }
+   }
+  ]
+ },
+ {
+  "id": "074090f20dd01d7fd201b879",
+  "name": "Mirror Implement",
+  "why": "While held, it should turn on what needs an implement in hand (Implement's Flight)",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mirror Implement",
+     "type": "rollOption",
+     "option": "implement-held"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mirror Implement",
+     "type": "rollOption",
+     "option": "implement:mirror:equipped"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0e1dc1517e91b4884a2325ca",
+  "name": "Regalia Implement",
+  "why": "While held, it should turn on what needs an implement in hand (Implement's Flight, its own bonuses)",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Regalia Implement",
+     "type": "rollOption",
+     "option": "implement-held"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Regalia Implement",
+     "type": "rollOption",
+     "option": "implement:regalia:equipped"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1a969521829dbd066a315ae5",
+  "name": "Tome Implement",
+  "why": "While held, it should turn on what needs an implement in hand (Implement's Flight, its own bonuses)",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Tome Implement",
+     "type": "rollOption",
+     "option": "implement-held"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Tome Implement",
+     "type": "rollOption",
+     "option": "implement:tome:equipped"
+    }
+   }
+  ]
+ },
+ {
+  "id": "177161c3fce3058be6de6c3b",
+  "name": "Wand Implement",
+  "why": "While held, it should turn on what needs an implement in hand (Implement's Flight)",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Wand Implement",
+     "type": "rollOption",
+     "option": "implement-held"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Wand Implement",
+     "type": "rollOption",
+     "option": "implement:wand:equipped"
+    }
+   }
+  ]
+ },
+ {
+  "id": "44945a6d98a1d1c1df90334a",
+  "name": "Chalice Implement",
+  "why": "While held, it should turn on what needs an implement in hand (Implement's Flight)",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Chalice Implement",
+     "type": "rollOption",
+     "option": "implement-held"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Chalice Implement",
+     "type": "rollOption",
+     "option": "implement:chalice:equipped"
+    }
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Equipment"
+   }
+  ]
+ },
+ {
+  "id": "3e94dd4f88708ea0be6deade",
+  "name": "Conrasu Coin (Arbiter)",
+  "why": "\"you gain a +2 circumstance bonus on the Diplomacy check, which increases to a +3\" had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Conrasu Coin (Arbiter)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f7ad363d13e2c5d55bb5a857",
+  "name": "Conrasu Coin (Bythos)",
+  "why": "\"You gain a +2 circumstance bonus to AC against the attack\" had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Conrasu Coin (Bythos)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "569b07cad3d4c2a50d629833",
+  "name": "Cryolite Eye",
+  "why": "\"when you succeed at a Perception check against an illusion, you get a critical success instead\" wasn't shown",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Cryolite Eye",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "perception",
+     "value": "Against an illusion, you get a critical success instead.",
+     "outcome": "success",
+     "predicate": [
+      "item:trait:illusion"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "0a31fc8534c6da59f5fe22dd",
+  "name": "Hoax-Hunter's Kit",
+  "why": "Its item bonus waited on a roll option nothing turned on: \"When you use this kit\" is now its toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "hoax-hunter"
+   }
+  ]
+ },
+ {
+  "id": "09200c9dc1c695ba895c8e68",
+  "name": "Taleteller's Ring",
+  "why": "\"a +2 item bonus to Deception checks to Lie ... and Performance checks for storytelling\": it was a circumstance bonus, and storytelling had nothing to turn it on",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.modifierType",
+    "to": "item"
+   },
+   {
+    "set": "data.modifiers[1].data.modifierType",
+    "to": "item"
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "storytelling"
+   }
+  ]
+ },
+ {
+  "id": "8d382dfc350b5682f7357558",
+  "name": "Horn of the Aoyin",
+  "why": "What the horn does to those who fail had no effect to apply; \"Frequency once per hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Horn of the Aoyin"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "383a7453d7edec1c1fb6ae5d",
+  "name": "Self-Emptying Pocket",
+  "why": "\"you gain a +2 item bonus to your Performance check ... you take a -2 item penalty\" had no effect; \"Frequency once per day\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Self-Emptying Pocket"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "e98453e93ebe44567949d9aa",
+  "name": "Stone of Unrivaled Skill",
+  "why": "\"For the next 10 minutes, you gain a +3 status bonus to skill checks using the skill you chose\" had no effect; \"Frequency once per day\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Stone of Unrivaled Skill"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "d9216c4a2983a8bb4c4a8126",
+  "name": "Swirling Sand",
+  "why": "\"This effect lasts for 3 rounds\" had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Swirling Sand"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a41a7af691b74ef94d333185",
+  "name": "Bottomless Purse",
+  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "23b942ed63b7109bb9003cd9",
+  "name": "Cloak of the False Foe",
+  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "fd41e41285dcb58355dbf34a",
+  "name": "Golden Goose",
+  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "8f805457c78ed9c2d66c753c",
+  "name": "Key to the Stomach",
+  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "5d271b9f3c28a3f80507a922",
+  "name": "Lost Ember",
+  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7c74c97d5ef50ee45fcdf48",
+  "name": "Silent Bell",
+  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "183a0a0a09866b24471db9ab",
+  "name": "Vial of the Immortal Wellspring",
+  "why": "\"Frequency once per day\": its uses weren't counted and it had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ }
+]

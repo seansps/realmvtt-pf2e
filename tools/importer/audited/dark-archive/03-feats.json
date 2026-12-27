@@ -1,0 +1,2693 @@
+[
+ {
+  "new": "effects",
+  "name": "Target of Psychic Ire",
+  "from": "2621d850be180b6264b097c9",
+  "why": "Named by its record in this file: At the beginning of each of your turns, you take 1d4 bludgeoning damage for each rank of t",
+  "record": {
+   "description": "<p>At the beginning of each of your turns, you take 1d4 bludgeoning damage for each rank of the psi cantrip, with a basic Reflex save.</p>",
+   "duration": 3,
+   "durationUnit": "start_applier_turn",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Shatter Space",
+  "why": "Named by its record in this file: You're surrounded by a spiral of torn space until the beginning of the psychic's next turn",
+  "record": {
+   "description": "<p>You're surrounded by a spiral of torn space until the beginning of the psychic's next turn. The emanation is up to 20 feet.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.shatterSpace",
+     "value": {
+      "prompt": "Select the radius.",
+      "choices": [
+       {
+        "label": "5 feet",
+        "value": "5"
+       },
+       {
+        "label": "10 feet",
+        "value": "10"
+       },
+       {
+        "label": "15 feet",
+        "value": "15"
+       },
+       {
+        "label": "20 feet",
+        "value": "20"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "aura",
+     "value": {
+      "range": "{@record.data.effects.shatterSpace}",
+      "color": "#7A4FB0",
+      "faction": "all",
+      "effectId": "dd774fac6967d342b30e33c2"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/splash/rift-in-reality.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Shatter Space (In the Aura)",
+  "why": "Named by its record in this file: You're in a spiral of torn space. If you start your turn in the aura or enter it during yo",
+  "record": {
+   "description": "<p>You're in a spiral of torn space. If you start your turn in the aura or enter it during your turn, you take 1d6 slashing damage for every rank of the amped psi cantrip, with a basic Reflex save, and fall prone on a critical failure.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/magic/splash/rift-in-reality.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Scour the Library",
+  "from": "54825170e1b5838d1690f0b7",
+  "why": "Named by its record in this file: Apply this to the creature and to yourself. You gain a circumstance bonus to your next att",
+  "record": {
+   "description": "<p>Apply this to the creature and to yourself. You gain a circumstance bonus to your next attack roll against the creature and to your AC against its next attack: +1, or +2 on a critical success. Remove this effect once used.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.scourTheLibrary",
+     "value": {
+      "prompt": "Select the result of your check.",
+      "choices": [
+       {
+        "label": "Success (+1)",
+        "value": 1
+       },
+       {
+        "label": "Critical success (+2)",
+        "value": 2
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "tokenMark",
+     "value": "scour-the-library"
+    },
+    {
+     "type": "attackBonus-circumstance",
+     "field": "all",
+     "value": "@record.data.effects.scourTheLibrary",
+     "data": {
+      "predicate": [
+       "target:mark:scour-the-library"
+      ]
+     }
+    },
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": "@record.data.effects.scourTheLibrary",
+     "data": {
+      "predicate": [
+       "origin:mark:scour-the-library"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Propulsive Leap (Speed Awakening)",
+  "from": "8a13e506aa86c16bea349560",
+  "why": "Named by its record in this file: You gain a +15-foot status bonus to your Fly speed from Propulsive Leap.",
+  "record": {
+   "description": "<p>You gain a +15-foot status bonus to your Fly speed from Propulsive Leap.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedBonus-status",
+     "field": "fly",
+     "value": 15
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Muscle Mimicry",
+  "why": "Named by its record in this file: The next time you take the same action the enemy did, you gain a +1 circumstance bonus to ",
+  "record": {
+   "description": "<p>The next time you take the same action the enemy did, you gain a +1 circumstance bonus to your Athletics check, or +2 if the enemy critically succeeded. Remove this effect once used.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.muscleMimicry",
+     "value": {
+      "prompt": "Select the enemy's result.",
+      "choices": [
+       {
+        "label": "Success (+1)",
+        "value": 1
+       },
+       {
+        "label": "Critical success (+2)",
+        "value": 2
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "athletics",
+     "value": "@record.data.effects.muscleMimicry",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:disarm",
+         "action:escape",
+         "action:grapple",
+         "action:shove",
+         "action:trip"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/buff-strength-muscle-damage.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Runic Mind Smithing",
+  "why": "Named by its record in this file: Your mind weapon has the chosen property rune until your next daily preparations.",
+  "record": {
+   "description": "<p>Your mind weapon has the chosen property rune until your next daily preparations.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.runicMindSmithing",
+     "value": {
+      "prompt": "Select a rune.",
+      "choices": [
+       {
+        "label": "Corrosive",
+        "value": "Corrosive"
+       },
+       {
+        "label": "Flaming",
+        "value": "Flaming"
+       },
+       {
+        "label": "Frost",
+        "value": "Frost"
+       },
+       {
+        "label": "Shock",
+        "value": "Shock"
+       },
+       {
+        "label": "Thundering",
+        "value": "Thundering"
+       },
+       {
+        "label": "Vitalizing",
+        "value": "Vitalizing"
+       },
+       {
+        "label": "Greater Corrosive (Advanced)",
+        "value": "Greater Corrosive"
+       },
+       {
+        "label": "Greater Flaming (Advanced)",
+        "value": "Greater Flaming"
+       },
+       {
+        "label": "Greater Frost (Advanced)",
+        "value": "Greater Frost"
+       },
+       {
+        "label": "Greater Shock (Advanced)",
+        "value": "Greater Shock"
+       },
+       {
+        "label": "Greater Thundering (Advanced)",
+        "value": "Greater Thundering"
+       },
+       {
+        "label": "Greater Vitalizing (Advanced)",
+        "value": "Greater Vitalizing"
+       },
+       {
+        "label": "Holy (Advanced)",
+        "value": "Holy"
+       },
+       {
+        "label": "Unholy (Advanced)",
+        "value": "Unholy"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weaponRune",
+     "field": "",
+     "value": "@record.data.effects.runicMindSmithing",
+     "data": {
+      "predicate": [
+       "item:slug:mind-weapon"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/melee/sword-echo-stylized-tan.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Living Vessel Dedication",
+  "from": "704645ebabbd37a9de260e4c",
+  "why": "Named by its record in this file: You didn't assuage the entity within you: you take a –1 penalty to Will saves for 24 hours",
+  "record": {
+   "description": "<p>You didn't assuage the entity within you: you take a –1 penalty to Will saves for 24 hours.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "savePenalty",
+     "field": "will",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Homing Beacon",
+  "why": "Named by its record in this file: A psychic beacon emits from your location. If you would be invisible, you're instead merel",
+  "record": {
+   "description": "<p>A psychic beacon emits from your location. If you would be invisible, you're instead merely concealed, and if you would be concealed, you're no longer concealed.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [],
+   "portrait": "/icons/fantasy/spells/tether.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Ghost Blade",
+  "why": "Named by its record in this file: Your mind weapon gains the effects of a ghost touch property rune.",
+  "record": {
+   "description": "<p>Your mind weapon gains the effects of a ghost touch property rune.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "weaponRune",
+     "field": "",
+     "value": "Ghost Touch",
+     "data": {
+      "predicate": [
+       "item:slug:mind-weapon"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/rogue/phantom-dagger.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fake It Till You Make It",
+  "why": "Named by its record in this file: You gain a +1 circumstance bonus to skill checks with two skills associated with your role",
+  "record": {
+   "description": "<p>You gain a +1 circumstance bonus to skill checks with two skills associated with your role, and if you're untrained in them, you can use your level as your proficiency bonus.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.fakeItFirst",
+     "value": {
+      "prompt": "Select the first skill.",
+      "choices": [
+       {
+        "label": "Acrobatics",
+        "value": "acrobatics"
+       },
+       {
+        "label": "Arcana",
+        "value": "arcana"
+       },
+       {
+        "label": "Athletics",
+        "value": "athletics"
+       },
+       {
+        "label": "Crafting",
+        "value": "crafting"
+       },
+       {
+        "label": "Deception",
+        "value": "deception"
+       },
+       {
+        "label": "Diplomacy",
+        "value": "diplomacy"
+       },
+       {
+        "label": "Intimidation",
+        "value": "intimidation"
+       },
+       {
+        "label": "Medicine",
+        "value": "medicine"
+       },
+       {
+        "label": "Nature",
+        "value": "nature"
+       },
+       {
+        "label": "Occultism",
+        "value": "occultism"
+       },
+       {
+        "label": "Performance",
+        "value": "performance"
+       },
+       {
+        "label": "Religion",
+        "value": "religion"
+       },
+       {
+        "label": "Society",
+        "value": "society"
+       },
+       {
+        "label": "Stealth",
+        "value": "stealth"
+       },
+       {
+        "label": "Survival",
+        "value": "survival"
+       },
+       {
+        "label": "Thievery",
+        "value": "thievery"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.fakeItSecond",
+     "value": {
+      "prompt": "Select the second skill.",
+      "choices": [
+       {
+        "label": "Acrobatics",
+        "value": "acrobatics"
+       },
+       {
+        "label": "Arcana",
+        "value": "arcana"
+       },
+       {
+        "label": "Athletics",
+        "value": "athletics"
+       },
+       {
+        "label": "Crafting",
+        "value": "crafting"
+       },
+       {
+        "label": "Deception",
+        "value": "deception"
+       },
+       {
+        "label": "Diplomacy",
+        "value": "diplomacy"
+       },
+       {
+        "label": "Intimidation",
+        "value": "intimidation"
+       },
+       {
+        "label": "Medicine",
+        "value": "medicine"
+       },
+       {
+        "label": "Nature",
+        "value": "nature"
+       },
+       {
+        "label": "Occultism",
+        "value": "occultism"
+       },
+       {
+        "label": "Performance",
+        "value": "performance"
+       },
+       {
+        "label": "Religion",
+        "value": "religion"
+       },
+       {
+        "label": "Society",
+        "value": "society"
+       },
+       {
+        "label": "Stealth",
+        "value": "stealth"
+       },
+       {
+        "label": "Survival",
+        "value": "survival"
+       },
+       {
+        "label": "Thievery",
+        "value": "thievery"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "@record.data.effects.fakeItFirst",
+     "value": 1
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "@record.data.effects.fakeItSecond",
+     "value": 1
+    },
+    {
+     "type": "skillBonus",
+     "field": "@record.data.effects.fakeItFirst",
+     "value": "@actor.level",
+     "data": {
+      "predicate": [
+       "proficiency:untrained"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus",
+     "field": "@record.data.effects.fakeItSecond",
+     "value": "@actor.level",
+     "data": {
+      "predicate": [
+       "proficiency:untrained"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/adventuring-gear/disguisekit-cosmetics.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Esoteric Warden",
+  "why": "Named by its record in this file: You gain a status bonus to your AC against the creature's next attack and to your next sav",
+  "record": {
+   "description": "<p>You gain a status bonus to your AC against the creature's next attack and to your next saving throw against the creature: +1, or +2 if you critically succeeded. Remove this effect once used.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.esotericWarden",
+     "value": {
+      "prompt": "Select the result of your Exploit Vulnerability check.",
+      "choices": [
+       {
+        "label": "Success (+1)",
+        "value": 1
+       },
+       {
+        "label": "Critical success (+2)",
+        "value": 2
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": "@record.data.effects.esotericWarden",
+     "data": {
+      "predicate": [
+       "origin:mark:exploit-vulnerability"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": "@record.data.effects.esotericWarden",
+     "data": {
+      "predicate": [
+       "origin:mark:exploit-vulnerability"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/held-items/warding-tablets.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Distant Wandering (Quickened Awakening)",
+  "from": "bad0adfbcb73facad440e1ac",
+  "why": "Named by its record in this file: You are quickened while in spirit form and can use the extra action only to Recall Knowled",
+  "record": {
+   "description": "<p>You are quickened while in spirit form and can use the extra action only to Recall Knowledge or Seek.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "d76a7550eeaaf770aa2b2f26"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Distant Wandering (Speed Awakening)",
+  "from": "bad0adfbcb73facad440e1ac",
+  "why": "Named by its record in this file: You gain a fly Speed and a +20-foot status bonus to your Speed while in spirit form.",
+  "record": {
+   "description": "<p>You gain a fly Speed and a +20-foot status bonus to your Speed while in spirit form.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": "land"
+    },
+    {
+     "type": "speedBonus-status",
+     "field": "all-speeds",
+     "value": 20
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dark Persona's Presence (In the Aura)",
+  "why": "Named by its record in this file: You're in the Dark Persona's Presence aura. The first time you enter it, you must attempt ",
+  "record": {
+   "description": "<p>You're in the Dark Persona's Presence aura. The first time you enter it, you must attempt a Will save against the psychic's spell DC. If you're frightened by it, you can't decrease your frightened value below 1 while you're in it.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/magic/perception/eye-ringed-glow-angry-large-red.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Dark Persona's Presence",
+  "why": "Named by its record in this file: The force of your dark persona's negativity batters all creatures in a 30-foot emanation f",
+  "record": {
+   "description": "<p>The force of your dark persona's negativity batters all creatures in a 30-foot emanation for as long as your Psyche is Unleashed.</p>",
+   "duration": 2,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#8B1A1A",
+      "faction": "all",
+      "effectId": "18923cd195068f4c5a8cc5b8"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/perception/eye-ringed-glow-angry-large-red.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Cursed Effigy",
+  "why": "Named by its record in this file: You take a -2 status penalty to your saving throws against the thaumaturge's thaumaturge a",
+  "record": {
+   "description": "<p>You take a -2 status penalty to your saving throws against the thaumaturge's thaumaturge abilities or items that use their thaumaturge class DC, as long as they're Exploiting Vulnerability against you.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:thaumaturge"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/treasure/doll-voodoo.webp"
+  }
+ },
+ {
+  "id": "21b069c6a40af8cf44a73e52",
+  "name": "Accursed Magic",
+  "why": "\"you become trained in the spell attack modifier and spell DC statistics\" had no proficiency",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "45578afcadb6fca008a4cbc7",
+  "name": "Dream Magic",
+  "why": "\"you become trained in the spell attack modifier and spell DC statistics\" had no proficiency",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "0fad96b93b6530f63be9048c",
+  "name": "Sound Mirror",
+  "why": "\"you become trained in the spell attack modifier and spell DC statistics\" had no proficiency",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "fc2ca2da0159b40f4f9fd93a",
+  "name": "Advanced Thaumaturgy",
+  "why": "\"You gain one thaumaturge feat\": it didn't ask which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a class feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^thaumaturge$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedThaumaturgy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a87c5144fba008d367a35b9f",
+  "name": "Advanced Thoughtform",
+  "why": "\"You gain one psychic feat\": it didn't ask which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a class feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^psychic$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedThoughtform"
+    }
+   }
+  ]
+ },
+ {
+  "id": "681e25ef5dcc97b51668a7d7",
+  "name": "Crystal Healing",
+  "why": "\"you gain a +1 item bonus ... increases to +2 ... +3\" by the gems' value and your Occultism rank: nothing gave it",
+  "ops": [
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "bf0904ab4b88005726d645f3",
+      "name": "Gems worth 50 gp or more",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "crystal-healing:50",
+       "group": "crystal-healing"
+      }
+     },
+     {
+      "_id": "40e2752f92947f602486a06d",
+      "name": "Gems worth 700 gp or more",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "crystal-healing:700",
+       "group": "crystal-healing"
+      }
+     },
+     {
+      "_id": "974242b6b03083e3761de013",
+      "name": "Gems worth 15,000 gp or more",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "crystal-healing:15000",
+       "group": "crystal-healing"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Crystal Healing",
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "occultism",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "action:treat-disease",
+        "action:treat-poison"
+       ]
+      },
+      {
+       "or": [
+        "crystal-healing:50",
+        "crystal-healing:700",
+        "crystal-healing:15000"
+       ]
+      },
+      {
+       "gte": [
+        "skill:occultism:rank",
+        2
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Crystal Healing",
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "occultism",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "action:treat-disease",
+        "action:treat-poison"
+       ]
+      },
+      {
+       "or": [
+        "crystal-healing:700",
+        "crystal-healing:15000"
+       ]
+      },
+      {
+       "gte": [
+        "skill:occultism:rank",
+        3
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Crystal Healing",
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "occultism",
+     "value": 3,
+     "predicate": [
+      {
+       "or": [
+        "action:treat-disease",
+        "action:treat-poison"
+       ]
+      },
+      {
+       "or": [
+        "crystal-healing:15000"
+       ]
+      },
+      {
+       "gte": [
+        "skill:occultism:rank",
+        4
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f16deec67523a811900dbd83",
+  "name": "Cursed Effigy",
+  "why": "\"it takes a -2 status penalty to its saving throws against thaumaturge abilities\" had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Cursed Effigy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6a4a6dfa2296da666a9bd7fc",
+  "name": "Dark Persona's Presence",
+  "why": "\"all creatures in a 30-foot emanation when you Unleash your Psyche and for as long as your Psyche is Unleashed\": the aura had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Dark Persona's Presence"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5bea8251ae70fe82979559f0",
+  "name": "Devil's Eye",
+  "why": "\"You also become an expert in Legal Lore ... At 7th level you become a master ... and at 15th level you become legendary\" had no proficiency",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Legal Lore",
+     "rank": 2,
+     "ability": "int"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Legal Lore",
+     "rank": 3,
+     "ability": "int",
+     "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "Legal Lore",
+     "rank": 4,
+     "ability": "int",
+     "predicate": "[{\"gte\": [\"self:level\", 15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6115c736104606690cc8d49b",
+  "name": "Distant Wandering",
+  "why": "Its two awakenings are separate benefits: each now has an effect of its own",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Distant Wandering (Speed Awakening)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Distant Wandering (Quickened Awakening)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ec2c847200e93a01f9c8500b",
+  "name": "Eerie Proclamation",
+  "why": "\"must attempt a Will save\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "cc3b9cce845a5002a40e403d",
+  "name": "Eerie Traces",
+  "why": "\"must attempt a Will save\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "27edfc32ea90abfe45bdb010",
+  "name": "Elysium's Cadence",
+  "why": "\"a +2 circumstance bonus if the target is holy\": it still asked for the older printing's chaotic and good traits",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "action:make-an-impression",
+     "target:trait:holy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8fec3c74cc21d06a2551234c",
+  "name": "Entity's Strike",
+  "why": "\"You gain an unarmed attack of your choice ... It deals 1d6 damage of a damage type appropriate for the unarmed attack\": it gave none",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your unarmed attack's damage type.",
+     "flag": "entitysStrike",
+     "options": [
+      {
+       "_id": "123fcb62fa64dde5dc25cde8",
+       "name": "Bludgeoning",
+       "label": "Bludgeoning",
+       "data": {
+        "slug": "bludgeoning",
+        "value": [
+         {
+          "_id": "f70c8d40cf5edfce0cc133f7",
+          "name": "Entity's Strike",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Agile",
+            "Finesse",
+            "Magical",
+            "Unarmed"
+           ],
+           "traitsList": [
+            {
+             "_id": "806b9bb9cc78e427d6f79849",
+             "name": "Agile",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "1873673ec60d09d35de560c0",
+             "name": "Finesse",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "98745ddcd3de07fd49f130cb",
+             "name": "Magical",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "1da0699ab7f8ac88b3b41121",
+             "name": "Unarmed",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Unarmed attack from Entity's Strike</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d6",
+            "damageType": "bludgeoning"
+           },
+           "itemCategory": "Unarmed",
+           "group": "Brawling",
+           "range": ""
+          },
+          "portrait": "/icons/fantasy/commodities/biological/tentacle-purple-white.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "1bbd1e177efa9c5c33c65935",
+       "name": "Piercing",
+       "label": "Piercing",
+       "data": {
+        "slug": "piercing",
+        "value": [
+         {
+          "_id": "fa3fa392f5d59e1344790968",
+          "name": "Entity's Strike",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Agile",
+            "Finesse",
+            "Magical",
+            "Unarmed"
+           ],
+           "traitsList": [
+            {
+             "_id": "6c371d5d042378c0b9a1066a",
+             "name": "Agile",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "b52d6b46300ae04813787453",
+             "name": "Finesse",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "2cef418438960029520eef59",
+             "name": "Magical",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "3ba5aba7e859003b4145f2cb",
+             "name": "Unarmed",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Unarmed attack from Entity's Strike</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d6",
+            "damageType": "piercing"
+           },
+           "itemCategory": "Unarmed",
+           "group": "Brawling",
+           "range": ""
+          },
+          "portrait": "/icons/fantasy/commodities/biological/tentacle-purple-white.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "9f931d38b64809b05f4ad291",
+       "name": "Slashing",
+       "label": "Slashing",
+       "data": {
+        "slug": "slashing",
+        "value": [
+         {
+          "_id": "2b34dc7909c99c9a11e9ce1d",
+          "name": "Entity's Strike",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Agile",
+            "Finesse",
+            "Magical",
+            "Unarmed"
+           ],
+           "traitsList": [
+            {
+             "_id": "e2ffe496b41a083f5c087c86",
+             "name": "Agile",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "e0bd9882de544d2b796b1218",
+             "name": "Finesse",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "d8a81a04c1183457a9472b5c",
+             "name": "Magical",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "4b79987f4056ed1a4678156a",
+             "name": "Unarmed",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Unarmed attack from Entity's Strike</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d6",
+            "damageType": "slashing"
+           },
+           "itemCategory": "Unarmed",
+           "group": "Brawling",
+           "range": ""
+          },
+          "portrait": "/icons/fantasy/commodities/biological/tentacle-purple-white.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cb38d8f7bb330229587d26b9",
+  "name": "Esoteric Warden",
+  "why": "\"you gain a +1 status bonus to your AC against the creature's next attack and a +1 status bonus to your next saving throw\" (+2 on a critical success) had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Esoteric Warden"
+    }
+   }
+  ]
+ },
+ {
+  "id": "432959703cee892aa22bd326",
+  "name": "Shared Warding",
+  "why": "\"you can choose to grant the same benefit to all allies within 30 feet\": the effect wasn't offered",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Esoteric Warden"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4581a2d4d023fa63f24fee62",
+  "name": "Fake It Till You Make It",
+  "why": "\"you gain a +1 circumstance bonus to skill checks with those skills as long as you remain in that role\" had no effect and didn't ask which",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Fake It Till You Make It"
+    }
+   }
+  ]
+ },
+ {
+  "id": "60f961e32d8cdaac830000b2",
+  "name": "Ghost Blade",
+  "why": "\"Your mind weapon gains the effects of a ghost touch property rune for 1 minute\" had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Ghost Blade"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4b6799e5e1920b5eb9c0d06e",
+  "name": "Homing Beacon",
+  "why": "\"For 1 minute\" the target is easier to notice: it had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Homing Beacon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6d684cf36ba015efa5a83a8",
+  "name": "Living Vessel Dedication",
+  "why": "\"or you take a –1 penalty to Will saves for 24 hours\" had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Living Vessel Dedication"
+    }
+   }
+  ]
+ },
+ {
+  "id": "facff9be0f9abd388af66008",
+  "name": "Magical Knowledge",
+  "why": "\"Increase your proficiency rank in one ... from expert to master and in another from trained to expert\": it didn't ask which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the skill you become a master in.",
+     "flag": "magicalKnowledgeMaster",
+     "options": [
+      {
+       "_id": "a8d1063024a77ee8f6706e97",
+       "name": "Arcana",
+       "label": "Arcana",
+       "data": {
+        "slug": "arcana",
+        "value": [
+         {
+          "_id": "3c1c0a57a887f5bb4765f1b3",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "unidentifiedName": "Unidentified Feature",
+          "data": {
+           "description": "<p>Choice From: Magical Knowledge</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 8,
+           "proficiencies": [
+            {
+             "_id": "86e232f6780e501b60f7179e",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "3"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "2aa424f20681c2b25a7349d7",
+       "name": "Nature",
+       "label": "Nature",
+       "data": {
+        "slug": "nature",
+        "value": [
+         {
+          "_id": "9eb67c92e5e51d30e5cba308",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "unidentifiedName": "Unidentified Feature",
+          "data": {
+           "description": "<p>Choice From: Magical Knowledge</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 8,
+           "proficiencies": [
+            {
+             "_id": "d6b35636ccf796011e946de3",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "3"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "24aec327e7ef07cface8d98b",
+       "name": "Occultism",
+       "label": "Occultism",
+       "data": {
+        "slug": "occultism",
+        "value": [
+         {
+          "_id": "6b7d715273cf726f50d4cf77",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "unidentifiedName": "Unidentified Feature",
+          "data": {
+           "description": "<p>Choice From: Magical Knowledge</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 8,
+           "proficiencies": [
+            {
+             "_id": "22681d9fc56118540a34caf1",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "3"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "8e2da55b0a93f5ebd475375d",
+       "name": "Religion",
+       "label": "Religion",
+       "data": {
+        "slug": "religion",
+        "value": [
+         {
+          "_id": "a7fa6fbeaf0fa72706e749e0",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "unidentifiedName": "Unidentified Feature",
+          "data": {
+           "description": "<p>Choice From: Magical Knowledge</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 8,
+           "proficiencies": [
+            {
+             "_id": "9debe14b9e61495a65011dea",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "3"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the skill you become an expert in.",
+     "flag": "magicalKnowledgeExpert",
+     "options": [
+      {
+       "_id": "a8d1063024a77ee8f6706e97",
+       "name": "Arcana",
+       "label": "Arcana",
+       "data": {
+        "slug": "arcana",
+        "value": [
+         {
+          "_id": "6bf10d8ffcbf781ad51a786c",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "unidentifiedName": "Unidentified Feature",
+          "data": {
+           "description": "<p>Choice From: Magical Knowledge</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 8,
+           "proficiencies": [
+            {
+             "_id": "402cef6bba91a2912a69dc62",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "2"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "2aa424f20681c2b25a7349d7",
+       "name": "Nature",
+       "label": "Nature",
+       "data": {
+        "slug": "nature",
+        "value": [
+         {
+          "_id": "06ca29ffef6d59a32c8d32c9",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "unidentifiedName": "Unidentified Feature",
+          "data": {
+           "description": "<p>Choice From: Magical Knowledge</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 8,
+           "proficiencies": [
+            {
+             "_id": "89faca68b72801db5139c7b6",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "2"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "24aec327e7ef07cface8d98b",
+       "name": "Occultism",
+       "label": "Occultism",
+       "data": {
+        "slug": "occultism",
+        "value": [
+         {
+          "_id": "eba18f23120f480100fca502",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "unidentifiedName": "Unidentified Feature",
+          "data": {
+           "description": "<p>Choice From: Magical Knowledge</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 8,
+           "proficiencies": [
+            {
+             "_id": "64a341042a8427d38478f70c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "2"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "8e2da55b0a93f5ebd475375d",
+       "name": "Religion",
+       "label": "Religion",
+       "data": {
+        "slug": "religion",
+        "value": [
+         {
+          "_id": "a42206e1e25f3b2e659eb53e",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "unidentifiedName": "Unidentified Feature",
+          "data": {
+           "description": "<p>Choice From: Magical Knowledge</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 8,
+           "proficiencies": [
+            {
+             "_id": "8899b81d9c06e7794f369557",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "2"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1aabb6882d0cb32d87f15890",
+  "name": "Mind Smith Dedication",
+  "why": "\"You gain a single melee weapon of your choosing, called a mind weapon\", one of four, with a damage type picked each day: it gave no weapon and asked nothing",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your mind weapon's statistics.",
+     "flag": "mindWeapon",
+     "options": [
+      {
+       "_id": "33c64abcf2f9233225604782",
+       "name": "One-handed, 1d4, agile and finesse",
+       "label": "One-handed, 1d4, agile and finesse",
+       "data": {
+        "slug": "agile-finesse",
+        "value": [
+         {
+          "_id": "fd6376db09543b240e4cb520",
+          "name": "Mind Weapon",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Agile",
+            "Finesse"
+           ],
+           "traitsList": [
+            {
+             "_id": "d0cb6143236d2c4d8a9f7c30",
+             "name": "Agile",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "a9a85c9518ad49c3082ad1e3",
+             "name": "Finesse",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Your mind weapon, from Mind Smith Dedication.</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d4",
+            "damageType": "slashing"
+           },
+           "itemCategory": "Martial",
+           "group": "Sword",
+           "range": "",
+           "usage": "held-in-one-hand",
+           "hands": 1,
+           "bulk": 0
+          },
+          "portrait": "/icons/fantasy/equipment/swords/magic-energy-sword.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "4d7620b52e1693084230bc07",
+       "name": "One-handed, 1d6, finesse",
+       "label": "One-handed, 1d6, finesse",
+       "data": {
+        "slug": "finesse",
+        "value": [
+         {
+          "_id": "b4be8e4b8b07dd54c5f7a537",
+          "name": "Mind Weapon",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Finesse"
+           ],
+           "traitsList": [
+            {
+             "_id": "97efdaf227a1d40d0d5987c5",
+             "name": "Finesse",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Your mind weapon, from Mind Smith Dedication.</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d6",
+            "damageType": "slashing"
+           },
+           "itemCategory": "Martial",
+           "group": "Sword",
+           "range": "",
+           "usage": "held-in-one-hand",
+           "hands": 1,
+           "bulk": 0
+          },
+          "portrait": "/icons/fantasy/equipment/swords/magic-energy-sword.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "83bb71fc70472d5df7dc971e",
+       "name": "One-handed, 1d8",
+       "label": "One-handed, 1d8",
+       "data": {
+        "slug": "one-handed",
+        "value": [
+         {
+          "_id": "7e65b2f72cb5b9306c740312",
+          "name": "Mind Weapon",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [],
+           "traitsList": [],
+           "description": "<p>Your mind weapon, from Mind Smith Dedication.</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d8",
+            "damageType": "slashing"
+           },
+           "itemCategory": "Martial",
+           "group": "Sword",
+           "range": "",
+           "usage": "held-in-one-hand",
+           "hands": 1,
+           "bulk": 0
+          },
+          "portrait": "/icons/fantasy/equipment/swords/magic-energy-sword.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "db4ac84c146c83f15580776e",
+       "name": "Two-handed, 1d10, reach",
+       "label": "Two-handed, 1d10, reach",
+       "data": {
+        "slug": "reach",
+        "value": [
+         {
+          "_id": "147b52b85447772af66cb87e",
+          "name": "Mind Weapon",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Reach"
+           ],
+           "traitsList": [
+            {
+             "_id": "4078b84dfd85ffd3603cdf5d",
+             "name": "Reach",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Your mind weapon, from Mind Smith Dedication.</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d10",
+            "damageType": "slashing"
+           },
+           "itemCategory": "Martial",
+           "group": "Sword",
+           "range": "",
+           "usage": "held-in-two-hands",
+           "hands": 2,
+           "bulk": 0
+          },
+          "portrait": "/icons/fantasy/equipment/swords/magic-energy-sword.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "6ae64e2c360e51d487c97aea",
+      "name": "Mind Weapon: Bludgeoning (club)",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "mind-weapon:bludgeoning",
+       "group": "mind-weapon"
+      }
+     },
+     {
+      "_id": "9880f348fd04e8c6a36554e3",
+      "name": "Mind Weapon: Piercing (spear)",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "mind-weapon:piercing",
+       "group": "mind-weapon"
+      }
+     },
+     {
+      "_id": "032c5f75b121b031029eea26",
+      "name": "Mind Weapon: Slashing (sword)",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "mind-weapon:slashing",
+       "group": "mind-weapon"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mind Weapon",
+     "type": "weaponDamageType",
+     "field": "",
+     "value": "bludgeoning",
+     "predicate": [
+      "item:slug:mind-weapon",
+      "mind-weapon:bludgeoning"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mind Weapon",
+     "type": "weaponDamageType",
+     "field": "",
+     "value": "piercing",
+     "predicate": [
+      "item:slug:mind-weapon",
+      "mind-weapon:piercing"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "811e489f9d6bbe05aa48c4ae",
+  "name": "Mental Forge",
+  "why": "\"Choose two of the following weapon traits to give your mind weapon\": it asked nothing and gave none",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the first weapon trait.",
+     "rollOption": "mental-forge",
+     "options": [
+      {
+       "_id": "f7b31a712918c44ea256ae00",
+       "name": "Grapple",
+       "label": "Grapple",
+       "data": {
+        "slug": "grapple",
+        "value": []
+       }
+      },
+      {
+       "_id": "56a02eeaaeb9f737e4b358fc",
+       "name": "Modular (B, P, or S)",
+       "label": "Modular (B, P, or S)",
+       "data": {
+        "slug": "modular",
+        "value": []
+       }
+      },
+      {
+       "_id": "1920db582dda61301bc87930",
+       "name": "Nonlethal",
+       "label": "Nonlethal",
+       "data": {
+        "slug": "nonlethal",
+        "value": []
+       }
+      },
+      {
+       "_id": "3305cff6c20216ee18d93d94",
+       "name": "Shove",
+       "label": "Shove",
+       "data": {
+        "slug": "shove",
+        "value": []
+       }
+      },
+      {
+       "_id": "ac0c41a3af85adc7a636faf5",
+       "name": "Trip",
+       "label": "Trip",
+       "data": {
+        "slug": "trip",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the second weapon trait.",
+     "rollOption": "mental-forge",
+     "options": [
+      {
+       "_id": "f7b31a712918c44ea256ae00",
+       "name": "Grapple",
+       "label": "Grapple",
+       "data": {
+        "slug": "grapple",
+        "value": []
+       }
+      },
+      {
+       "_id": "56a02eeaaeb9f737e4b358fc",
+       "name": "Modular (B, P, or S)",
+       "label": "Modular (B, P, or S)",
+       "data": {
+        "slug": "modular",
+        "value": []
+       }
+      },
+      {
+       "_id": "1920db582dda61301bc87930",
+       "name": "Nonlethal",
+       "label": "Nonlethal",
+       "data": {
+        "slug": "nonlethal",
+        "value": []
+       }
+      },
+      {
+       "_id": "3305cff6c20216ee18d93d94",
+       "name": "Shove",
+       "label": "Shove",
+       "data": {
+        "slug": "shove",
+        "value": []
+       }
+      },
+      {
+       "_id": "ac0c41a3af85adc7a636faf5",
+       "name": "Trip",
+       "label": "Trip",
+       "data": {
+        "slug": "trip",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mental Forge",
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Grapple",
+     "predicate": [
+      "item:slug:mind-weapon",
+      "mental-forge:grapple"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mental Forge",
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Modular",
+     "predicate": [
+      "item:slug:mind-weapon",
+      "mental-forge:modular"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mental Forge",
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Nonlethal",
+     "predicate": [
+      "item:slug:mind-weapon",
+      "mental-forge:nonlethal"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mental Forge",
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Shove",
+     "predicate": [
+      "item:slug:mind-weapon",
+      "mental-forge:shove"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mental Forge",
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Trip",
+     "predicate": [
+      "item:slug:mind-weapon",
+      "mental-forge:trip"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "989de17ca78a007df2fbc112",
+  "name": "Metallic Envisionment",
+  "why": "\"Choose between cold iron or silver; all your mind weapon Strikes are treated as the chosen type of metal\": it asked nothing",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a metal.",
+     "rollOption": "metallic-envisionment",
+     "options": [
+      {
+       "_id": "f5893f312b6e1a8f993a9299",
+       "name": "Cold Iron",
+       "label": "Cold Iron",
+       "data": {
+        "slug": "cold-iron",
+        "value": []
+       }
+      },
+      {
+       "_id": "ee32f06f80ddb0b58ad6eeb4",
+       "name": "Silver",
+       "label": "Silver",
+       "data": {
+        "slug": "silver",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Metallic Envisionment",
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "cold-iron",
+     "predicate": [
+      "item:slug:mind-weapon",
+      "metallic-envisionment:cold-iron"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Metallic Envisionment",
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "silver",
+     "predicate": [
+      "item:slug:mind-weapon",
+      "metallic-envisionment:silver"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a4e7fea0043bdf9cf213b5d9",
+  "name": "Runic Mind Smithing",
+  "why": "\"During your daily preparations, choose one rune ... until your next daily preparations\" had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Runic Mind Smithing"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ea0f40caa8c9ec930dea441b",
+  "name": "Advanced Runic Mind Smithing",
+  "why": "\"add them to the list of options you can choose\": the effect with the greater forms wasn't offered",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Runic Mind Smithing"
+    }
+   }
+  ]
+ },
+ {
+  "id": "84598d3742ea314d9a126da3",
+  "name": "Morph-Risen",
+  "why": "\"+1 circumstance bonus to saving throws against morph and polymorph effects\": the bonus waited on the transmutation trait, which the remaster dropped, and the better success reached every check",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:trait:polymorph",
+       "item:trait:morph"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.field",
+    "to": "saving-throw"
+   },
+   {
+    "set": "data.modifiers[1].data.fieldAdjust",
+    "to": "saving-throw"
+   }
+  ]
+ },
+ {
+  "id": "3cb8637941b14d2fa7c6d630",
+  "name": "Muscle Mimicry",
+  "why": "\"you gain a +1 circumstance bonus to your Athletics check, or a +2 ... You lose this benefit if you don't use it before the end of your next turn\" had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Muscle Mimicry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "57b62b5610d34ccc28337d8b",
+  "name": "On Borrowed Time",
+  "why": "\"the persistent damage increases to 4d6 ... to 5d6\" had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "4d6",
+    "kind": "damage",
+    "formula": "4d6 mental",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "5d6",
+    "kind": "damage",
+    "formula": "5d6 mental",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "4c7fad34a919cc747a1d7a49",
+  "name": "Parallel Breakthrough",
+  "why": "Imaginary weapon's amp still added d8s; the picked cantrip's bludgeoning, piercing and slashing versions were missed; telekinetic rend's amp wasn't there",
+  "ops": [
+   {
+    "set": "data.choices[0].data.rollOption",
+    "to": "parallel-breakthrough"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "parallel-breakthrough:telekinetic-projectile",
+     "amp-spell",
+     {
+      "not": "alternate-amp"
+     },
+     {
+      "or": [
+       "item:slug:telekinetic-projectile",
+       "item:slug:telekinetic-projectile-bludgeoning",
+       "item:slug:telekinetic-projectile-piercing",
+       "item:slug:telekinetic-projectile-slashing"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "parallel-breakthrough:frostbite",
+     "amp-spell",
+     {
+      "not": "alternate-amp"
+     },
+     {
+      "or": [
+       "item:slug:frostbite"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "parallel-breakthrough:daze",
+     "amp-spell",
+     {
+      "not": "alternate-amp"
+     },
+     {
+      "or": [
+       "item:slug:daze"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     "parallel-breakthrough:daze",
+     "amp-spell",
+     {
+      "not": "alternate-amp"
+     },
+     {
+      "or": [
+       "item:slug:daze"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     "parallel-breakthrough:imaginary-weapon",
+     "amp-spell",
+     {
+      "not": "alternate-amp"
+     },
+     {
+      "or": [
+       "item:slug:imaginary-weapon"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[5].data.predicate",
+    "to": [
+     "parallel-breakthrough:phase-bolt",
+     "amp-spell",
+     {
+      "not": "alternate-amp"
+     },
+     {
+      "or": [
+       "item:slug:phase-bolt"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.value",
+    "to": "ternary(gte(@spell.rank, 2), {@spell.rank - 1}d6, 0)"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Amp",
+     "type": "cantripDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "{ceil(@spell.rank / 2)}d6 slashing",
+     "predicate": [
+      "parallel-breakthrough:telekinetic-rend",
+      "amp-spell",
+      {
+       "not": "alternate-amp"
+      },
+      "item:slug:telekinetic-rend-bludgeoning"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Amp",
+     "type": "cantripDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "{ceil(@spell.rank / 2)}d6 bludgeoning",
+     "predicate": [
+      "parallel-breakthrough:telekinetic-rend",
+      "amp-spell",
+      {
+       "not": "alternate-amp"
+      },
+      "item:slug:telekinetic-rend-slashing"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8eca147d651652e8021ca7ca",
+  "name": "Propulsive Leap",
+  "why": "\"gaining a +15-foot status bonus to your Fly speed\" had no effect; \"All abilities you gain from this deviation deal this type of damage\", but its damage had no type",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Propulsive Leap (Speed Awakening)"
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const formula = `${Math.floor(level/2)}d4`; api.promptRoll('1d4 damage for every 2 levels', formula, [], { rollName: '1d4 damage for every 2 levels', damageType: '', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;area-damage\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 damage for every 2 levels&quot;},&quot;tooltip&quot;:&quot;1d4 damage for every 2 levels&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 damage for every 2 levels</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const dynType = String(record.data?.flags?.['deviantAbilities'] || '').split('-')[0]; const formula = `${Math.floor(level/2)}d4` + (dynType ? ' ' + dynType : ''); api.promptRoll('1d4 damage for every 2 levels', formula, [], { rollName: '1d4 damage for every 2 levels', damageType: '', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 damage for every 2 levels&quot;},&quot;tooltip&quot;:&quot;1d4 damage for every 2 levels&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 damage for every 2 levels</record-link>",
+    "reason": "The button rolled untyped damage"
+   }
+  ]
+ },
+ {
+  "id": "49064848571e9fbd80aa1d0d",
+  "name": "Storming Breath",
+  "why": "\"All abilities you gain from this deviation deal this type of damage\": its damage had no type",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const formula = `${-2+level}d6`; api.promptRoll('Damage', formula, [], { rollName: 'Damage', damageType: '', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;area-damage\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Damage&quot;},&quot;tooltip&quot;:&quot;Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const dynType = String(record.data?.flags?.['deviantAbilities'] || '').split('-')[0]; const formula = `${Math.max(4, level - 2)}d6` + (dynType ? ' ' + dynType : ''); api.promptRoll('Damage', formula, [], { rollName: 'Damage', damageType: '', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Damage&quot;},&quot;tooltip&quot;:&quot;Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Damage</record-link>",
+    "reason": "The button rolled untyped damage"
+   }
+  ]
+ },
+ {
+  "id": "b1730478fa4ccf8747c40f4c",
+  "name": "Sacral Lord",
+  "why": "\"you gain a +1 circumstance bonus to Make an Impression on creatures that have the celestial, fiend, fey, monitor, or spirit traits\" wasn't there",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sacral Lord",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 1,
+     "predicate": [
+      "action:make-an-impression",
+      {
+       "or": [
+        "target:trait:celestial",
+        "target:trait:fiend",
+        "target:trait:fey",
+        "target:trait:monitor",
+        "target:trait:spirit"
+       ]
+      },
+      "terrain:your-territory"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "888a8aaa258df13cdf91a960",
+  "name": "Scour the Library",
+  "why": "\"you gain a +1 circumstance bonus to your next attack roll against that creature and to your AC against the creature's next attack\" (+2 on a critical success) had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Scour the Library"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e08b7aa56310864fc0ea64aa",
+  "name": "Shatter Space",
+  "why": "\"This is an aura ... until the beginning of your next turn\" had no aura; \"1d6 slashing damage for every rank of the amped psi cantrip\" had no button",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Shatter Space"
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "1d6 slashing damage for every rank",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const formula = `${Math.ceil(level/2)}d6 slashing`; api.promptRoll('Shatter Space', formula, [], { rollName: 'Shatter Space', damageType: 'slashing', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 slashing damage for every rank&quot;},&quot;tooltip&quot;:&quot;1d6 slashing damage for every rank&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 slashing damage for every rank</record-link>",
+    "reason": "The button needs the character's level; the words are unchanged"
+   }
+  ]
+ },
+ {
+  "id": "dd6dbbb7b4dce84c1be85648",
+  "name": "Siphon Life",
+  "why": "\"depending on its Fortitude save\": none, half, full or double damage, and no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "c7784d257b3eaafefd04dda6",
+  "name": "Sociable Vow",
+  "why": "\"The circumstance bonus from your Binding Vow also applies to attempts to Gather Information, Make an Impression, or Demoralize\": it wasn't there",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sociable Vow",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 1,
+     "predicate": [
+      "binding-vow",
+      "action:gather-information"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sociable Vow",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 1,
+     "predicate": [
+      "binding-vow",
+      "action:make-an-impression"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sociable Vow",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "intimidation",
+     "value": 1,
+     "predicate": [
+      "binding-vow",
+      "action:demoralize"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ddbf3b7d0ee2994ab02ba4eb",
+  "name": "Target of Psychic Ire",
+  "why": "\"The target remains marked by psychic ire for 3 rounds\" had no effect; its basic Reflex save had no button",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Target of Psychic Ire"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "30b46636da96969773a98a2b",
+  "name": "Thaumaturge Dedication",
+  "why": "\"You become trained in thaumaturge class DC\" had no proficiency",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "eac27fa6291e784cc1345b00",
+  "name": "Thaumaturge's Investiture",
+  "why": "\"You gain the Incredible Investiture skill feat\" at 10th level: the copy waited for 11th",
+  "ops": [
+   {
+    "set": "data.providesItems[0].data.level",
+    "to": 10
+   },
+   {
+    "set": "data.providesItems[0].data.levelLabel",
+    "to": "Level 10"
+   }
+  ]
+ },
+ {
+  "id": "dbc660e46d6896defdbac81a",
+  "name": "Thaumaturgic Ritualist",
+  "why": "\"You gain a +2 circumstance bonus to all primary checks to perform a ritual\" wasn't there",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Thaumaturgic Ritualist",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "action:cast-ritual"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bf2b52dd6e3b3bb1e8783cb5",
+  "name": "Titan Swing",
+  "why": "Its awakenings (bleed damage, the doubled push and prone) waited on roll options nothing turned on",
+  "ops": [
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "65f8189c8eec57c45bb1244e",
+      "name": "Titan Swing: Knock Prone Awakening",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "awakening:titan-swing:prone"
+      }
+     },
+     {
+      "_id": "6a3478953536de1ac2a5fe26",
+      "name": "Titan Swing: Bleed Awakening",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "awakening:titan-swing:bleed"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "835d1a653d4ae19288569199",
+  "name": "Sacral Monarch",
+  "why": "A named spell",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Inevitable Disaster",
+    "kind": "link",
+    "type": "spells",
+    "name": "Inevitable Disaster"
+   }
+  ]
+ }
+]

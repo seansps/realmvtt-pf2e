@@ -255,6 +255,7 @@ function getLimitedUseRecharges(creature, point) {
       }
     });
   }
+  if (point !== "dailyPreparations") Object.assign(values, getInnateSpellRecharges(creature, periods));
   // A night's rest also brings back all Stamina and Resolve (stamina.js)
   if (point === "dailyPreparations") Object.assign(values, getRestStaminaValues(creature));
   return values;

@@ -1,0 +1,1768 @@
+[
+ {
+  "new": "effects",
+  "name": "Spell Effect: Time Sense",
+  "from": "d0d71d358a6f07dfc3c775af",
+  "why": "Named by its record in this file: You gain a +1 status bonus to one attack roll, Perception check, saving throw, or skill ch",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to one attack roll, Perception check, saving throw, or skill check you take this turn that requires extremely precise timing. Remove this effect once used.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "perceptionBonus-status",
+     "field": "",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Shaken Confidence",
+  "from": "ec5553a6935898755ad7caad",
+  "why": "Named by its record in this file: You must roll twice and take the worse result on your next roll of the same type as the cr",
+  "record": {
+   "description": "<p>You must roll twice and take the worse result on your next roll of the same type as the critical failure that triggered the spell. This is a misfortune effect. Remove this effect once used.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.shakenConfidence",
+     "value": {
+      "prompt": "Select the kind of roll.",
+      "choices": [
+       {
+        "label": "Attack roll",
+        "value": "attack-roll"
+       },
+       {
+        "label": "Perception",
+        "value": "perception"
+       },
+       {
+        "label": "Acrobatics",
+        "value": "acrobatics"
+       },
+       {
+        "label": "Arcana",
+        "value": "arcana"
+       },
+       {
+        "label": "Athletics",
+        "value": "athletics"
+       },
+       {
+        "label": "Crafting",
+        "value": "crafting"
+       },
+       {
+        "label": "Deception",
+        "value": "deception"
+       },
+       {
+        "label": "Diplomacy",
+        "value": "diplomacy"
+       },
+       {
+        "label": "Intimidation",
+        "value": "intimidation"
+       },
+       {
+        "label": "Medicine",
+        "value": "medicine"
+       },
+       {
+        "label": "Nature",
+        "value": "nature"
+       },
+       {
+        "label": "Occultism",
+        "value": "occultism"
+       },
+       {
+        "label": "Performance",
+        "value": "performance"
+       },
+       {
+        "label": "Religion",
+        "value": "religion"
+       },
+       {
+        "label": "Society",
+        "value": "society"
+       },
+       {
+        "label": "Stealth",
+        "value": "stealth"
+       },
+       {
+        "label": "Survival",
+        "value": "survival"
+       },
+       {
+        "label": "Thievery",
+        "value": "thievery"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "rollTwice",
+     "field": "@record.data.effects.shakenConfidence",
+     "value": "keep-lower"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Moth's Supper",
+  "from": "fa7447a271d036cfb101ba43",
+  "why": "Named by its record in this file: You heal 2d4 Hit Points every 10 minutes (1d4 more for each rank above 3rd) and gain an im",
+  "record": {
+   "description": "<p>You heal 2d4 Hit Points every 10 minutes (1d4 more for each rank above 3rd) and gain an imprecise sense out to 30 feet that senses only freshly spilled blood and rotten flesh.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "sense",
+     "value": "Blood and Rotten Flesh (Imprecise) 30 feet"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Morass of Ages",
+  "from": "44bcf916325e155f9acb8ab3",
+  "why": "Named by its record in this file: Temporal eddies draw out time for those around you. Each stack is 5 feet of the emanation'",
+  "record": {
+   "description": "<p>Temporal eddies draw out time for those around you. Each stack is 5 feet of the emanation's radius, to a maximum of 60 feet.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "{min(@effect.count*5, 60)}",
+      "color": "#8C7AA9",
+      "faction": "all",
+      "effectId": "e2c833cae45f53722f4ad2dc"
+     }
+    }
+   ],
+   "stackable": true
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Morass of Ages (In the Aura)",
+  "from": "44bcf916325e155f9acb8ab3",
+  "why": "Named by its record in this file: You're in the Morass of Ages. You must attempt a Fortitude save. On a success, squares in ",
+  "record": {
+   "description": "<p>You're in the Morass of Ages. You must attempt a Fortitude save. On a success, squares in the area are difficult terrain for you. On a failure, you're also slowed 1 when you start your turn in the area, and on a critical failure, you also become restrained.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Inevitable Destination",
+  "from": "b8f4397def94d0fb701a9301",
+  "why": "Named by its record in this file: You take a –10-foot circumstance penalty to your Speeds until the end of your next turn.",
+  "record": {
+   "description": "<p>You take a –10-foot circumstance penalty to your Speeds until the end of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Implement of Destruction (Target)",
+  "from": "a324df251facf0d64208ecf7",
+  "why": "Named by its record in this file: You have an irrational fear of the target weapon. It deals additional damage to you.",
+  "record": {
+   "description": "<p>You have an irrational fear of the target weapon. It deals additional damage to you.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Implement of Destruction",
+  "from": "a324df251facf0d64208ecf7",
+  "why": "Named by its record in this file: The target weapon deals additional damage to the target enemy: mental damage the first tim",
+  "record": {
+   "description": "<p>The target weapon deals additional damage to the target enemy: mental damage the first time it hits if the enemy succeeded at its save (remove this effect then), or persistent mental damage if it failed.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.implementOfDestruction",
+     "value": {
+      "prompt": "Select the spell's rank and the enemy's save.",
+      "choices": [
+       {
+        "label": "4: Success",
+        "value": "2d6 mental"
+       },
+       {
+        "label": "4: Failure",
+        "value": "2d6 mental-persistent"
+       },
+       {
+        "label": "4: Critical failure",
+        "value": "4d6 mental-persistent"
+       },
+       {
+        "label": "6: Success",
+        "value": "3d6 mental"
+       },
+       {
+        "label": "6: Failure",
+        "value": "3d6 mental-persistent"
+       },
+       {
+        "label": "6: Critical failure",
+        "value": "6d6 mental-persistent"
+       },
+       {
+        "label": "8: Success",
+        "value": "4d6 mental"
+       },
+       {
+        "label": "8: Failure",
+        "value": "4d6 mental-persistent"
+       },
+       {
+        "label": "8: Critical failure",
+        "value": "8d6 mental-persistent"
+       },
+       {
+        "label": "10: Success",
+        "value": "5d6 mental"
+       },
+       {
+        "label": "10: Failure",
+        "value": "5d6 mental-persistent"
+       },
+       {
+        "label": "10: Critical failure",
+        "value": "10d6 mental-persistent"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.implementOfDestructionWeapon",
+     "value": {
+      "prompt": "Select the target weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "@record.data.effects.implementOfDestruction",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.implementOfDestructionWeapon",
+       "target:effect:implement-of-destruction-target"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Foresee the Path",
+  "from": "090f64622a8a37a33a2e215f",
+  "why": "Named by its record in this file: You forgo gaining the temporary reaction to instead gain a status bonus to melee Strikes y",
+  "record": {
+   "description": "<p>You forgo gaining the temporary reaction to instead gain a status bonus to melee Strikes you make as reactions against the target enemy: +2 on a critical success, or +1 on a success.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.foreseeThePath",
+     "value": {
+      "prompt": "Select the result of the Perception check.",
+      "choices": [
+       {
+        "label": "Critical success (+2)",
+        "value": 2
+       },
+       {
+        "label": "Success (+1)",
+        "value": 1
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "attackBonus-status",
+     "field": "melee",
+     "value": "@record.data.effects.foreseeThePath",
+     "data": {
+      "predicate": [
+       "action:reactive-strike"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Focusing Hum",
+  "from": "21a35f9921ebd1dc061f6fb1",
+  "why": "Named by its record in this file: You take a -2 penalty to Stealth checks to Hide and Sneak.",
+  "record": {
+   "description": "<p>You take a -2 penalty to Stealth checks to Hide and Sneak.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillPenalty",
+     "field": "stealth",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:hide",
+         "action:sneak"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Sea of Thought",
+  "from": "714b6e090d8896816aa5e756",
+  "why": "Named by its record in this file: You take a –10-foot circumstance penalty to your Speeds until you leave the area.",
+  "record": {
+   "description": "<p>You take a –10-foot circumstance penalty to your Speeds until you leave the area.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "0f339ac906d99479790d8ea8",
+  "name": "Cinder Gaze",
+  "why": "\"roll 1d4 for your prediction\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d4",
+    "kind": "roll",
+    "formula": "1d4"
+   }
+  ]
+ },
+ {
+  "id": "c7573c6926f9f2296bccc234",
+  "name": "Contagious Idea",
+  "why": "\"The target must attempt a Will save\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "1867157d2492cb80fb54b96c",
+  "name": "Dancing Blade",
+  "why": "\"3d6 damage, of a type determined by the weapon\": it always dealt bludgeoning",
+  "ops": [
+   {
+    "set": "data.damage[0].data.type",
+    "to": "untyped"
+   },
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "6a691cf65deac3885a5bd7ed",
+      "name": "Dancing Blade (Bludgeoning)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dancing-blade.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Dark Archive (Remastered)"
+       },
+       "description": "<p>You telekinetically animate a weapon that's unattended or on your person. It brandishes itself at a foe of your choice as if wielded by an invisible duelist. When you first Cast the Spell, the weapon automatically flies to the target and Strikes. It moves along with its target, always remaining within reach. Each time you Sustain the Spell, the weapon either Changes Partners or Strikes. The weapon's attacks use and contribute to your multiple attack penalty.</p><ul><li><strong>Change Partners</strong> Change the weapon's target to a different creature within 30 feet. The weapon flies to its new target.</li><li><strong>Strike</strong> (attack) The weapon attacks its target using your spell attack modifier. On a hit, the weapon deals 3d6 damage, of a type determined by the weapon (if the weapon has the versatile trait or can otherwise deal multiple types of damage, you choose each time you attack).</li></ul><hr /><p><strong>Heightened (+2)</strong> The damage increases by 1d6.</p>",
+       "source": "Pathfinder Dark Archive",
+       "level": 5,
+       "range": "30 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Cantrip",
+        "Concentrate",
+        "Manipulate",
+        "Psychic"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Cantrip 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "1 minute",
+        "sustained": true
+       },
+       "traitsList": [
+        {
+         "_id": "79659c7a98a911b0c2f57efb",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9d1eddac3883db72b1ba7d98",
+         "name": "Cantrip",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "6ef8891f223dc0537424d30c",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "93aca4c2cf727451e3a9ea3d",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "d93ece8140558dd6c20c7610",
+         "name": "Psychic",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "ca044b47c792cfd901b095ad",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "3d6",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "4f4383c063419e3110f66187",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 2,
+          "damage": [
+           {
+            "_id": "caabee32ff4faf9888140c44",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "actionType": "action",
+       "requirements": "",
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "40e6f5f82f024797aca1f5fd",
+      "name": "Dancing Blade (Piercing)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dancing-blade.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Dark Archive (Remastered)"
+       },
+       "description": "<p>You telekinetically animate a weapon that's unattended or on your person. It brandishes itself at a foe of your choice as if wielded by an invisible duelist. When you first Cast the Spell, the weapon automatically flies to the target and Strikes. It moves along with its target, always remaining within reach. Each time you Sustain the Spell, the weapon either Changes Partners or Strikes. The weapon's attacks use and contribute to your multiple attack penalty.</p><ul><li><strong>Change Partners</strong> Change the weapon's target to a different creature within 30 feet. The weapon flies to its new target.</li><li><strong>Strike</strong> (attack) The weapon attacks its target using your spell attack modifier. On a hit, the weapon deals 3d6 damage, of a type determined by the weapon (if the weapon has the versatile trait or can otherwise deal multiple types of damage, you choose each time you attack).</li></ul><hr /><p><strong>Heightened (+2)</strong> The damage increases by 1d6.</p>",
+       "source": "Pathfinder Dark Archive",
+       "level": 5,
+       "range": "30 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Cantrip",
+        "Concentrate",
+        "Manipulate",
+        "Psychic"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Cantrip 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "1 minute",
+        "sustained": true
+       },
+       "traitsList": [
+        {
+         "_id": "79659c7a98a911b0c2f57efb",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9d1eddac3883db72b1ba7d98",
+         "name": "Cantrip",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "6ef8891f223dc0537424d30c",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "93aca4c2cf727451e3a9ea3d",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "d93ece8140558dd6c20c7610",
+         "name": "Psychic",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "ca044b47c792cfd901b095ad",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "3d6",
+          "type": "piercing",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "4f4383c063419e3110f66187",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 2,
+          "damage": [
+           {
+            "_id": "caabee32ff4faf9888140c44",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "actionType": "action",
+       "requirements": "",
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "c19b64aada313708f63305ab",
+      "name": "Dancing Blade (Slashing)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dancing-blade.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Dark Archive (Remastered)"
+       },
+       "description": "<p>You telekinetically animate a weapon that's unattended or on your person. It brandishes itself at a foe of your choice as if wielded by an invisible duelist. When you first Cast the Spell, the weapon automatically flies to the target and Strikes. It moves along with its target, always remaining within reach. Each time you Sustain the Spell, the weapon either Changes Partners or Strikes. The weapon's attacks use and contribute to your multiple attack penalty.</p><ul><li><strong>Change Partners</strong> Change the weapon's target to a different creature within 30 feet. The weapon flies to its new target.</li><li><strong>Strike</strong> (attack) The weapon attacks its target using your spell attack modifier. On a hit, the weapon deals 3d6 damage, of a type determined by the weapon (if the weapon has the versatile trait or can otherwise deal multiple types of damage, you choose each time you attack).</li></ul><hr /><p><strong>Heightened (+2)</strong> The damage increases by 1d6.</p>",
+       "source": "Pathfinder Dark Archive",
+       "level": 5,
+       "range": "30 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Cantrip",
+        "Concentrate",
+        "Manipulate",
+        "Psychic"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Cantrip 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "1 minute",
+        "sustained": true
+       },
+       "traitsList": [
+        {
+         "_id": "79659c7a98a911b0c2f57efb",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9d1eddac3883db72b1ba7d98",
+         "name": "Cantrip",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "6ef8891f223dc0537424d30c",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "93aca4c2cf727451e3a9ea3d",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "d93ece8140558dd6c20c7610",
+         "name": "Psychic",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "ca044b47c792cfd901b095ad",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "3d6",
+          "type": "slashing",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "4f4383c063419e3110f66187",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 2,
+          "damage": [
+           {
+            "_id": "caabee32ff4faf9888140c44",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "actionType": "action",
+       "requirements": "",
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "adace74ca5291cf6e4046bc0",
+  "name": "Empty Pack",
+  "why": "\"Heightened (4th) The duration is until the next time you make your daily preparations\" wasn't in the heightening",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[0].data.duration",
+    "to": "until the next time you make your daily preparations"
+   }
+  ]
+ },
+ {
+  "id": "8705a28d98135e813ebeb53a",
+  "name": "Etheric Shards",
+  "why": "\"The spell's area increases by 5 feet\" wasn't in the heightening",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.area",
+    "to": 5
+   }
+  ]
+ },
+ {
+  "id": "714b6e090d8896816aa5e756",
+  "name": "Sea of Thought",
+  "why": "\"The radius of the spell's area increases by 5 feet\" wasn't in the heightening",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.area",
+    "to": 5
+   }
+  ]
+ },
+ {
+  "id": "d788e80bc6da4dfc8a48df4d",
+  "name": "Frenzied Revelry",
+  "why": "\"The emanation's radius is 10 feet ... 15 feet\": heightened, it was a burst",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[0].data.area.type",
+    "to": "emanation"
+   },
+   {
+    "set": "data.heightening[0].data.levels[1].data.area.type",
+    "to": "emanation"
+   }
+  ]
+ },
+ {
+  "id": "54223ce19046683b0618fd47",
+  "name": "Ghostly Shift",
+  "why": "\"Your body becomes insubstantial\": the spell affects you, not 1 creature within 30 feet",
+  "ops": [
+   {
+    "set": "data.range",
+    "to": ""
+   },
+   {
+    "set": "data.target",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "24baa82ac2711cdadc10fcae",
+  "name": "Imaginary Weapon",
+  "why": "\"you deal 2d6 force damage\": its two versions kept the older printing's 2d8 bludgeoning or slashing",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "4561c450ec9787e93489a96c",
+  "name": "Kinetic Ram",
+  "why": "\"takes 1d6 bludgeoning damage\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d6 bludgeoning damage",
+    "kind": "damage",
+    "formula": "1d6 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "fa7447a271d036cfb101ba43",
+  "name": "Moth's Supper",
+  "why": "\"you regain an additional 4d4 Hit Points\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "4d4",
+    "kind": "heal",
+    "formula": "4d4 healing"
+   }
+  ]
+ },
+ {
+  "id": "fe3e9390a0c7b723fbf9f1a1",
+  "name": "Over the Coals",
+  "why": "Its Uncommon trait and its rarity disagreed",
+  "ops": [
+   {
+    "set": "data.rarity",
+    "to": "uncommon"
+   }
+  ]
+ },
+ {
+  "id": "e0db74c81b6b0a98b4d82152",
+  "name": "Redistribute Potential",
+  "why": "\"dealing cold damage, and the other ... dealing fire damage\": it had no version of either type",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "f9343a03e5e142fa626dbb6e",
+      "name": "Redistribute Potential (Cold)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/magic/fire/orbs-silhouette-sun.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Dark Archive (Remastered)"
+       },
+       "description": "<p><strong>Area</strong> two adjacent 5-foot squares</p>\n<hr />\n<p>Energy attempts to balance out, but with your magic, you can shunt all the energy in one area to another. Creatures in either area take 4d4 damage with a basic Fortitude save. Choose one of the squares to steal heat, dealing cold damage, and the other to concentrate the stolen heat, dealing fire damage. A creature that fails its save also becomes <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;ab20e046ce336fc42c227445&quot;,&quot;name&quot;:&quot;Clumsy 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clumsy&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/clumsy.webp&quot;},&quot;tooltip&quot;:&quot;Clumsy 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Clumsy 1</record-link> from numbness if it's in the area of stolen heat or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8b925989d7f23bd9a9e5334c&quot;,&quot;name&quot;:&quot;Enfeebled 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Enfeebled&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/enfeebled.webp&quot;},&quot;tooltip&quot;:&quot;Enfeebled 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Enfeebled 1</record-link> from heat stroke if it's in the area of concentrated heat; these conditions last until the start of your next turn. If a creature is large enough to be in both squares, you choose only one of the areas for it to attempt its save against; it's unaffected by the other area.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 1d4.</p>",
+       "source": "Pathfinder Dark Archive",
+       "level": 5,
+       "range": "60 feet",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Cantrip",
+        "Cold",
+        "Concentrate",
+        "Fire",
+        "Manipulate",
+        "Psychic"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Cantrip 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "6c342afa-038b-4322-99ae-a9e445e582f3",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e78009ac-4b49-474b-ab9e-47de5c831c49",
+         "name": "Cantrip",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "1a470774-6f41-48e1-a770-4ab5f33e60bb",
+         "name": "Cold",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "6573a9b5-f3dd-437a-8c1f-5a9e6e63ceec",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "a58e8425-867c-43f4-bf43-2eca06149745",
+         "name": "Fire",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "83e0bfaf-dd73-4df1-87e5-85187237d7ac",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "eab29eaa-fb39-4ab8-9f36-8ae7548caed8",
+         "name": "Psychic",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "67252ed2-6e63-47ad-a650-06d535c750f4",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "4d4",
+          "type": "cold",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "fortitude",
+         "basic": true
+        }
+       },
+       "area": {
+        "type": "square",
+        "value": 5
+       },
+       "heightening": [
+        {
+         "_id": "fe089203-44d4-432d-98ea-c653440c7ddf",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "7a981654-8b5b-4109-bdf8-9090fdbf71b4",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d4"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "385f12bf54f0af7cbbb232c8",
+      "name": "Redistribute Potential (Fire)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/magic/fire/orbs-silhouette-sun.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Dark Archive (Remastered)"
+       },
+       "description": "<p><strong>Area</strong> two adjacent 5-foot squares</p>\n<hr />\n<p>Energy attempts to balance out, but with your magic, you can shunt all the energy in one area to another. Creatures in either area take 4d4 damage with a basic Fortitude save. Choose one of the squares to steal heat, dealing cold damage, and the other to concentrate the stolen heat, dealing fire damage. A creature that fails its save also becomes <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;ab20e046ce336fc42c227445&quot;,&quot;name&quot;:&quot;Clumsy 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clumsy&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/clumsy.webp&quot;},&quot;tooltip&quot;:&quot;Clumsy 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Clumsy 1</record-link> from numbness if it's in the area of stolen heat or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8b925989d7f23bd9a9e5334c&quot;,&quot;name&quot;:&quot;Enfeebled 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Enfeebled&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/enfeebled.webp&quot;},&quot;tooltip&quot;:&quot;Enfeebled 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Enfeebled 1</record-link> from heat stroke if it's in the area of concentrated heat; these conditions last until the start of your next turn. If a creature is large enough to be in both squares, you choose only one of the areas for it to attempt its save against; it's unaffected by the other area.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 1d4.</p>",
+       "source": "Pathfinder Dark Archive",
+       "level": 5,
+       "range": "60 feet",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Cantrip",
+        "Cold",
+        "Concentrate",
+        "Fire",
+        "Manipulate",
+        "Psychic"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Cantrip 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "6c342afa-038b-4322-99ae-a9e445e582f3",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e78009ac-4b49-474b-ab9e-47de5c831c49",
+         "name": "Cantrip",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "1a470774-6f41-48e1-a770-4ab5f33e60bb",
+         "name": "Cold",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "6573a9b5-f3dd-437a-8c1f-5a9e6e63ceec",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "a58e8425-867c-43f4-bf43-2eca06149745",
+         "name": "Fire",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "83e0bfaf-dd73-4df1-87e5-85187237d7ac",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "eab29eaa-fb39-4ab8-9f36-8ae7548caed8",
+         "name": "Psychic",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "67252ed2-6e63-47ad-a650-06d535c750f4",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "4d4",
+          "type": "fire",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "fortitude",
+         "basic": true
+        }
+       },
+       "area": {
+        "type": "square",
+        "value": 5
+       },
+       "heightening": [
+        {
+         "_id": "fe089203-44d4-432d-98ea-c653440c7ddf",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "7a981654-8b5b-4109-bdf8-9090fdbf71b4",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d4"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e0009b365e9140bdc881439f",
+  "name": "Suspended Retribution",
+  "why": "The last trigger was printed twice by the conversion",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "The target uses a specific ability you name. If the target",
+    "to": "If the target",
+    "reason": "A list item repeated at the start of the next paragraph"
+   }
+  ]
+ },
+ {
+  "id": "4694b016cefe7da97eefc1e3",
+  "name": "Telekinetic Bombardment",
+  "why": "\"either a 10-foot burst ... or a 30-foot line\": the line wasn't there",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "3f78636c876b541ec3305216",
+      "name": "Telekinetic Bombardment (10-foot Burst)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/magic/earth/rock-manipulation.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Dark Archive (Remastered)"
+       },
+       "description": "<p>You grasp a piece of the landscape-such as a tree, carriage, or piece of masonry-and lob it in your foe's direction. Your missile crashes down in either a 10-foot burst (for most missiles) or a 30-foot line (for something long and tall, like a tree or a ship's mast), dealing <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('14d6 bludgeoning', 'standard', '14d6 bludgeoning Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;14d6 bludgeoning&quot;},&quot;tooltip&quot;:&quot;14d6 bludgeoning&quot;,&quot;type&quot;:&quot;macro&quot;}\">14d6 bludgeoning</record-link> damage and turning its area into difficult terrain as it breaks into rubble. All creatures in the area must attempt a Reflex save. If the area is a line, it doesn't have to start from your square but can instead start anywhere in range, as long as the entire area remains within range.</p>\n<hr />\n<p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes half damage.</p>\n<p><strong>Failure</strong> The creature takes full damage and is knocked <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7cbbe1d9fdd1c5a4142e1b09&quot;,&quot;name&quot;:&quot;Prone&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Prone&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/prone.webp&quot;},&quot;tooltip&quot;:&quot;Prone&quot;,&quot;type&quot;:&quot;effects&quot;}\">Prone</record-link>.</p>\n<p><strong>Critical Failure</strong> The creature takes double damage, is knocked prone, and is <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f1b2e858b16fa2cceb7551bb&quot;,&quot;name&quot;:&quot;Stunned 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Stunned&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/stunned.webp&quot;},&quot;tooltip&quot;:&quot;Stunned 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Stunned 1</record-link>.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Dark Archive",
+       "level": 7,
+       "range": "500 feet",
+       "target": "",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Concentrate",
+        "Manipulate"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 7",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "63167938-d41e-4cde-9468-93d800f742f5",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "a7e1537d-6266-447b-9ad2-1afaf3424a58",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e9fbca86-c6ea-4495-a0dd-dde05f7ca16c",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "5b96af60-5b50-4b07-8679-8542e012e049",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "14d6",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "area": {
+        "type": "burst",
+        "value": 10
+       },
+       "heightening": [
+        {
+         "_id": "9818dd5f-b065-4532-bc93-b8050db2c0fc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "93c1279c-1fa9-4606-8f47-fe7799dac0d9",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "33d32b6e30075fa37905b8b8",
+      "name": "Telekinetic Bombardment (30-foot Line)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/magic/earth/rock-manipulation.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Dark Archive (Remastered)"
+       },
+       "description": "<p>You grasp a piece of the landscape-such as a tree, carriage, or piece of masonry-and lob it in your foe's direction. Your missile crashes down in either a 10-foot burst (for most missiles) or a 30-foot line (for something long and tall, like a tree or a ship's mast), dealing <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('14d6 bludgeoning', 'standard', '14d6 bludgeoning Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;14d6 bludgeoning&quot;},&quot;tooltip&quot;:&quot;14d6 bludgeoning&quot;,&quot;type&quot;:&quot;macro&quot;}\">14d6 bludgeoning</record-link> damage and turning its area into difficult terrain as it breaks into rubble. All creatures in the area must attempt a Reflex save. If the area is a line, it doesn't have to start from your square but can instead start anywhere in range, as long as the entire area remains within range.</p>\n<hr />\n<p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes half damage.</p>\n<p><strong>Failure</strong> The creature takes full damage and is knocked <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7cbbe1d9fdd1c5a4142e1b09&quot;,&quot;name&quot;:&quot;Prone&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Prone&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/prone.webp&quot;},&quot;tooltip&quot;:&quot;Prone&quot;,&quot;type&quot;:&quot;effects&quot;}\">Prone</record-link>.</p>\n<p><strong>Critical Failure</strong> The creature takes double damage, is knocked prone, and is <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f1b2e858b16fa2cceb7551bb&quot;,&quot;name&quot;:&quot;Stunned 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Stunned&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/stunned.webp&quot;},&quot;tooltip&quot;:&quot;Stunned 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Stunned 1</record-link>.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Dark Archive",
+       "level": 7,
+       "range": "500 feet",
+       "target": "",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Concentrate",
+        "Manipulate"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 7",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "63167938-d41e-4cde-9468-93d800f742f5",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "a7e1537d-6266-447b-9ad2-1afaf3424a58",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e9fbca86-c6ea-4495-a0dd-dde05f7ca16c",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "5b96af60-5b50-4b07-8679-8542e012e049",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "14d6",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "area": {
+        "type": "line",
+        "value": 30
+       },
+       "heightening": [
+        {
+         "_id": "9818dd5f-b065-4532-bc93-b8050db2c0fc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "93c1279c-1fa9-4606-8f47-fe7799dac0d9",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9a89682454d23b8e78cfc1bb",
+  "name": "Tesseract Tunnel",
+  "why": "\"Until the beginning of your next turn, any creature that enters the first portal ...\"; 1 minute is its amp's duration",
+  "ops": [
+   {
+    "set": "data.duration",
+    "to": {
+     "value": "until the start of your next turn",
+     "sustained": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "8b959fb32cd3c355ce95d7b6",
+  "name": "Victory Cry",
+  "why": "\"an additional 1d6 sonic damage\", \"Heightened (+2) The sonic damage increases by 1d6\": the spell had no damage",
+  "ops": [
+   {
+    "set": "data.damage",
+    "to": [
+     {
+      "_id": "22a8fb8ed1eb31975cdfa2ed",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "1d6",
+       "type": "sonic",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "9000abc6eb94d93d23d39e35",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "interval",
+       "interval": 2,
+       "damage": [
+        {
+         "_id": "7d6c5f2c22b2a837e99ee300",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d6"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": false
+       },
+       "levelsBox": {
+        "hidden": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ba071004684d31104b4481b9",
+  "name": "Weaponize Secret",
+  "why": "\"7d6 mental damage\", \"Heightened (+1) The mental damage increases by 2d6\": the heightening wasn't there",
+  "ops": [
+   {
+    "set": "data.damage",
+    "to": [
+     {
+      "_id": "93fd66d1f07df213f66027e9",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "7d6",
+       "type": "mental",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "e32878766ad4812e206129cf",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "interval",
+       "interval": 1,
+       "damage": [
+        {
+         "_id": "de544a716546c2b12f80a4b9",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "2d6"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": false
+       },
+       "levelsBox": {
+        "hidden": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+]
