@@ -1,0 +1,406 @@
+[
+ {
+  "new": "effects",
+  "name": "Absorb Shadows",
+  "from": "",
+  "why": "\"You gain a number of temporary Hit Points equal to four times the effect's counteract rank. These temporary Hit Points last for 1 hour\"",
+  "record": {
+   "description": "<p>You gain a number of temporary Hit Points equal to four times the effect's counteract rank. If the effect was causing darkness, that darkness is counteracted within 15 feet of you for as long as you have them.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.absorbShadows",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the effect's counteract rank.",
+      "choices": [
+       {
+        "label": "1",
+        "value": 1
+       },
+       {
+        "label": "2",
+        "value": 2
+       },
+       {
+        "label": "3",
+        "value": 3
+       },
+       {
+        "label": "4",
+        "value": 4
+       },
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "{4*@record.data.effects.absorbShadows}"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/weapons/polearms/spear-ice-crystal-blue.webp"
+  }
+ },
+ {
+  "id": "fc544aab9ae64ebf839bcff9",
+  "name": "Bands of Imprisonment",
+  "why": "The transcendence's text is behind its link; the page showed raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>@Embed[Compendium.pf2e.actionspf2e.Item.ZL5o9c4jV5fRwTGR inline]</p>",
+    "to": "",
+    "reason": "raw code left by the conversion; the action it embeds is linked right above it"
+   }
+  ]
+ },
+ {
+  "id": "049a16a0b53efb9ff7228b8b",
+  "name": "Fetching Bangles",
+  "why": "The transcendence's text is behind its link; the page showed raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>@Embed[Compendium.pf2e.actionspf2e.Item.V4HToYPQlkw8AW50 inline]</p>",
+    "to": "",
+    "reason": "raw code left by the conversion; the action it embeds is linked right above it"
+   }
+  ]
+ },
+ {
+  "id": "5114f74b8d404e5e564e2450",
+  "name": "Horn of Plenty",
+  "why": "The transcendence's text is behind its link; the page showed raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>@Embed[Compendium.pf2e.actionspf2e.Item.PdEJEiPUP0FDaBki inline]</p>",
+    "to": "",
+    "reason": "raw code left by the conversion; the action it embeds is linked right above it"
+   }
+  ]
+ },
+ {
+  "id": "33e4cb2d14e3463a3a8909ad",
+  "name": "Pelt of the Beast",
+  "why": "The transcendence's text is behind its link; the page showed raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>@Embed[Compendium.pf2e.actionspf2e.Item.NdMSHDtV9G7MbdP2 inline]</p>",
+    "to": "",
+    "reason": "raw code left by the conversion; the action it embeds is linked right above it"
+   }
+  ]
+ },
+ {
+  "id": "4ad5f177222e7fcfa306558e",
+  "name": "Skybearer's Belt",
+  "why": "The transcendence's text is behind its link; the page showed raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>@Embed[Compendium.pf2e.actionspf2e.Item.ukt9Dr4qmj9pUQII inline]</p>",
+    "to": "",
+    "reason": "raw code left by the conversion; the action it embeds is linked right above it"
+   }
+  ]
+ },
+ {
+  "id": "a93a970d2655b2f300618e4f",
+  "name": "Thousand-League Sandals",
+  "why": "The transcendence's text is behind its link; the page showed raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>@Embed[Compendium.pf2e.actionspf2e.Item.AZt0m0EHRmtDCd5s inline]</p>",
+    "to": "",
+    "reason": "raw code left by the conversion; the action it embeds is linked right above it"
+   }
+  ]
+ },
+ {
+  "id": "41d10d87ccce4e395d377925",
+  "name": "Victor's Wreath",
+  "why": "The transcendence's text is behind its link; the page showed raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<p>@Embed[Compendium.pf2e.actionspf2e.Item.IEBBHnI7wWRt44KG inline]</p>",
+    "to": "",
+    "reason": "raw code left by the conversion; the action it embeds is linked right above it"
+   }
+  ]
+ },
+ {
+  "id": "2e7e769d33f3a7cb802f2fc3",
+  "name": "Dragon-Lotus Drum",
+  "why": "\"Each creature it moves through takes 20d8 bludgeoning, piercing, or slashing damage\": the buttons rolled no dice",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "bludgeoning"
+   },
+   {
+    "button": "data.description",
+    "find": "20d8 bludgeoning",
+    "kind": "damage",
+    "formula": "20d8 bludgeoning"
+   },
+   {
+    "unlink": "data.description",
+    "find": "piercing"
+   },
+   {
+    "button": "data.description",
+    "find": "piercing",
+    "kind": "damage",
+    "formula": "20d8 piercing"
+   },
+   {
+    "unlink": "data.description",
+    "find": "slashing"
+   },
+   {
+    "button": "data.description",
+    "find": "slashing",
+    "kind": "damage",
+    "formula": "20d8 slashing"
+   }
+  ]
+ },
+ {
+  "id": "1aa2d3632a8c9ad852260661",
+  "name": "Final Scalecloak",
+  "why": "\"grants you ... a Fly speed of 60 feet\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": 60
+    }
+   }
+  ]
+ },
+ {
+  "id": "9a1e534df7a34edc7679b03a",
+  "name": "Immaculate Instrument",
+  "why": "\"they treat any critical failures with these skills as failures\": Perform and Craft",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "performance",
+     "fieldAdjust": "performance",
+     "adjustment": {
+      "all": "none",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     }
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "crafting",
+     "fieldAdjust": "crafting",
+     "adjustment": {
+      "all": "none",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "109a9260b9dbd9fd0507de69",
+  "name": "Shadowpiercer",
+  "why": "\"Shadowpiercer ignores immunity and resistance to precision damage of creatures with the incorporeal or shadow trait, and deals an additional 2d6 precision damage\"; \"You gain a number of temporary Hit Points\"; the save bonus \"also applies to allies within 60 feet\": the damage went to every weapon",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "itemOnly": true,
+     "value": "ignore precision immunity",
+     "predicate": [
+      {
+       "or": [
+        "target:trait:incorporeal",
+        "target:trait:shadow"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "itemOnly": true,
+     "value": "ignore precision resistance",
+     "predicate": [
+      {
+       "or": [
+        "target:trait:incorporeal",
+        "target:trait:shadow"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "item:trait:darkness",
+        "item:trait:shadow"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Absorb Shadows"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c41c7702e1b7791c0cdea57e",
+  "name": "Shard of Self-Destruction",
+  "why": "\"Whenever you critically hit with the weapon, you deal an additional 1d6 persistent bleed damage\"; \"the spirit damage increases to 2d6\"; stage 3 is \"as stage 2\", enfeebled 2 and fatigued; the spirit damage comes \"each time you would take persistent bleed damage\", not at each stage's save",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "check:outcome:critical-success"
+    ]
+   },
+   {
+    "unlink": "data.description",
+    "find": "2d6"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6",
+    "kind": "damage",
+    "formula": "2d6 spirit"
+   },
+   {
+    "set": "data.affliction.stages[1].damage",
+    "to": []
+   },
+   {
+    "set": "data.affliction.stages[2].damage",
+    "to": []
+   },
+   {
+    "set": "data.affliction.stages[3].damage",
+    "to": []
+   },
+   {
+    "set": "data.affliction.stages[2].conditions",
+    "to": [
+     {
+      "name": "Enfeebled",
+      "value": 2
+     },
+     {
+      "name": "Fatigued",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7c0751230a0801c629f3409f",
+  "name": "Sling Darts",
+  "why": "\"special ammunition\" for the kestros: it was filed as Other, so the sling couldn't load it",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "set": "data.baseItem",
+    "to": "sling-darts"
+   }
+  ]
+ },
+ {
+  "id": "03d0017c41aa3f7c092317c7",
+  "name": "Wandering Pipe",
+  "why": "\"-1 circumstance penalty to Stealth checks made to Hide or Sneak\": it applied to every Stealth check",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:hide",
+       "action:sneak"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

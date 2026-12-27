@@ -1,0 +1,91 @@
+[
+ {
+  "id": "a4ce9af386e88a817635cf12",
+  "name": "Blackaxe",
+  "why": "\"deals an extra 2d6 damage to plants\" is the axe's own damage; \"you heal 250 Hit Points\" had no button",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "250 Hit Points",
+    "kind": "heal",
+    "formula": "250"
+   }
+  ]
+ },
+ {
+  "id": "45b99d6c9d197d755fcd4cdd",
+  "name": "Darkening Poison",
+  "why": "\"an uncommon injury poison\"; stages 2 and 3 are \"1d6 poison and creatures you can see only with darkvision are concealed [hidden] from you\": the poisoned creature took no damage and became concealed itself",
+  "ops": [
+   {
+    "set": "data.affliction.kind",
+    "to": "poison"
+   },
+   {
+    "set": "data.affliction.stages",
+    "to": [
+     {
+      "text": "1d6 poison (1 round)",
+      "damage": [
+       "1d6 poison"
+      ],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      }
+     },
+     {
+      "text": "1d6 poison and creatures you can see only with darkvision are Concealed from you (1 round)",
+      "damage": [
+       "1d6 poison"
+      ],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      }
+     },
+     {
+      "text": "1d6 poison and creatures you can see only with darkvision are Hidden from you (1 round)",
+      "damage": [
+       "1d6 poison"
+      ],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.traits",
+    "to": [
+     "Uncommon",
+     "Consumable",
+     "Injury",
+     "Poison"
+    ]
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 poison",
+    "kind": "damage",
+    "formula": "1d6 poison",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 poison",
+    "kind": "damage",
+    "formula": "1d6 poison",
+    "nth": 1
+   }
+  ]
+ }
+]

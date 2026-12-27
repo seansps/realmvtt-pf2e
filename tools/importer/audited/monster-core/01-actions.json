@@ -1,0 +1,315 @@
+[
+ {
+  "id": "5bc6b2dc8e5be7dd4cc00e49",
+  "name": "(Bulwark) Serpentstone Breath",
+  "why": "\"a 60-foot cone\"; \"The creature becomes petrified for 1 minute\" had no condition to apply",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "60- foot",
+    "to": "60-foot",
+    "reason": "A stray space from the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "petrified",
+    "kind": "link",
+    "type": "effects",
+    "name": "Petrified",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "petrified",
+    "kind": "link",
+    "type": "effects",
+    "name": "Petrified",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "d05b8202e38ddb0b6a5be8f9",
+  "name": "(Ghost) Corrupting Gaze",
+  "why": "\"1d6 void damage + 1d6 per 2 levels\": the button rolled 1d6 at every level",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "1d6 void"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 void",
+    "kind": "damage",
+    "formula": "(1+floor(@actor.level/2))d6 void"
+   }
+  ]
+ },
+ {
+  "id": "4239e5787818dff170eae336",
+  "name": "(Ghost) Telekinetic Assault",
+  "why": "\"1d6 bludgeoning damage + 1d6 per 2 levels\": the button rolled 1d6 at every level",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "1d6 bludgeoning"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 bludgeoning",
+    "kind": "damage",
+    "formula": "(1+floor(@actor.level/2))d6 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "4ea8269e2b111e6f8613c44d",
+  "name": "(Skeleton) Explosive Death",
+  "why": "\"1d6 slashing damage per 2 levels (minimum 1d6)\": the button rolled 1d6 at every level",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "1d6 slashing"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 slashing",
+    "kind": "damage",
+    "formula": "max(1,floor(@actor.level/2))d6 slashing"
+   }
+  ]
+ },
+ {
+  "id": "5fc4fa8304ea9b4e2e555706",
+  "name": "(Zombie) Rotting Aura",
+  "why": "\"This damage increases by 1d6 for every 6 levels the zombie has\": the button rolled 1d6 at every level",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "1d6 void"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 void",
+    "kind": "damage",
+    "formula": "(1+floor(@actor.level/6))d6 void"
+   }
+  ]
+ },
+ {
+  "id": "7cf436ab4200f92b04f38718",
+  "name": "(Skeleton) Bloody",
+  "why": "\"fast healing equal to its level\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "fastHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": "@actor.level"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b0af3bbc484dba6e691557eb",
+  "name": "(Graveknight) Betrayed Revivification",
+  "why": "\"it is immune to mental damage, its weapons deal 1d6 mental damage\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Mental",
+     "value": ""
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6 mental"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d25d939fee82f3e44074ee6b",
+  "name": "(Graveknight) Devastating Blast",
+  "why": "\"once every 1d4 rounds\": the roll was raw text",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "1d4 #recharge Devastating Blast rounds",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 rounds&quot;},&quot;tooltip&quot;:&quot;1d4 rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 rounds</record-link>",
+    "reason": "Raw roll code, not a button"
+   }
+  ]
+ },
+ {
+  "id": "bc3fbbc584564a800ba1c9c7",
+  "name": "(Lich) Drain Soul Cage",
+  "why": "\"Frequency once per day\"; \"taps into their soul cage's power\"",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "<em></em>'s power",
+    "to": "<em>soul cage</em>'s power",
+    "reason": "The conversion lost the words of a link"
+   }
+  ]
+ },
+ {
+  "id": "74f22c81fa00f7a12888fa70",
+  "name": "(Lich) Rejuvenation",
+  "why": "\"its soul immediately transfers to their soul cage\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "to their <em></em>",
+    "to": "to their <em>soul cage</em>",
+    "reason": "The conversion lost the words of a link"
+   }
+  ]
+ },
+ {
+  "id": "288cecfa81cc826dc043a888",
+  "name": "(Zombie) Plague-Ridden",
+  "why": "\"Saving Throw Fortitude. Use the high spell DC for the zombie's level\": the button rolled a skill named type:fortitude",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSkillCheck(\\&quot;type:fortitude\\&quot;);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Type:fortitude Check&quot;},&quot;tooltip&quot;:&quot;Type:fortitude Check&quot;,&quot;type&quot;:&quot;macro&quot;}\">Type:fortitude Check</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('fortitude');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Fortitude&quot;},&quot;tooltip&quot;:&quot;Fortitude&quot;,&quot;type&quot;:&quot;macro&quot;}\">Fortitude</record-link>",
+    "reason": "Raw check code for a Fortitude save"
+   }
+  ]
+ },
+ {
+  "id": "c65b3e20dc2dc85a8c6772d9",
+  "name": "(Zombie) Unkillable",
+  "why": "\"loses its weakness to slashing\": a weakness of 0 takes nothing away; \"(minimum 3)\" and \"(minimum 6)\" didn't work out",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.type",
+    "to": "suppressIWR"
+   },
+   {
+    "set": "data.modifiers[0].data.field",
+    "to": "weakness"
+   },
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "slashing"
+   },
+   {
+    "set": "data.modifiers[0].data.valueType",
+    "to": "string"
+   },
+   {
+    "set": "data.modifiers[1].data.value",
+    "to": "{max(3,@actor.level)}"
+   },
+   {
+    "set": "data.modifiers[2].data.value",
+    "to": "{max(6,@actor.level*2)}"
+   }
+  ]
+ },
+ {
+  "id": "d5bb63a649b0d1b7a6b2d32d",
+  "name": "+1 Status to All Saves vs. Magic",
+  "why": "\"+1 Status to All Saves vs. Magic\" gave nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "magical"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1a7176dc1f9cdb4f73fe06c4",
+  "name": "All-Around Vision",
+  "why": "\"therefore can't be flanked\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "offGuardPrevention",
+     "field": "flanking",
+     "value": 99
+    }
+   }
+  ]
+ },
+ {
+  "id": "3304457054a643cbfd50b54b",
+  "name": "Void Healing",
+  "why": "\"damaged by vitality damage and is not healed by vitality healing effects\": nothing made it so",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "voidHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "be450f090daac4c032bae170",
+  "name": "Coven",
+  "why": "\"All covens grant ... all the following spells\": the nine names were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "up to 5th: , , , , , , , , and . Individual",
+    "to": "up to 5th: <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6645192348fb3d8b75cc86a&quot;,&quot;name&quot;:&quot;Augury&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Augury&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/augury.webp&quot;},&quot;tooltip&quot;:&quot;Augury&quot;,&quot;type&quot;:&quot;spells&quot;}\">augury</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;46f712ecb1de0af339dd793e&quot;,&quot;name&quot;:&quot;Charm&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Charm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/charm.webp&quot;},&quot;tooltip&quot;:&quot;Charm&quot;,&quot;type&quot;:&quot;spells&quot;}\">charm</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d80c5575b9a7e2453e2fb42e&quot;,&quot;name&quot;:&quot;Clairaudience&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairaudience&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/orb-hand-green.webp&quot;},&quot;tooltip&quot;:&quot;Clairaudience&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairaudience</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0a980eadbc6ccf665a9a3665&quot;,&quot;name&quot;:&quot;Clairvoyance&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairvoyance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/clairvoyance.webp&quot;},&quot;tooltip&quot;:&quot;Clairvoyance&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairvoyance</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f2e947bb9917b849502638d1&quot;,&quot;name&quot;:&quot;Dream Message&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dream Message&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/trades/music-singing-voice-blue.webp&quot;},&quot;tooltip&quot;:&quot;Dream Message&quot;,&quot;type&quot;:&quot;spells&quot;}\">dream message</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8941b7a86d75ce87f2bc612d&quot;,&quot;name&quot;:&quot;Illusory Disguise&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Disguise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/illusory-disguise.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Disguise&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory disguise</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d06db9937d258e39e8ce2058&quot;,&quot;name&quot;:&quot;Illusory Scene&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Scene&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/environment/wilderness/cave-entrance-vulcano.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Scene&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory scene</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;998e18ddfe1403b21b88c3c6&quot;,&quot;name&quot;:&quot;Scouting Eye&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Scouting Eye&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/prying-eye.webp&quot;},&quot;tooltip&quot;:&quot;Scouting Eye&quot;,&quot;type&quot;:&quot;spells&quot;}\">scouting eye</record-link></em>, and <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8631ebbc6ff79bce72a97b3b&quot;,&quot;name&quot;:&quot;Talking Corpse&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Talking Corpse&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/talking-corpse.webp&quot;},&quot;tooltip&quot;:&quot;Talking Corpse&quot;,&quot;type&quot;:&quot;spells&quot;}\">talking corpse</record-link></em>. Individual",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "015bafac9bfa4584dd24f5b6",
+  "name": "Aura: Blasphemous Utterances",
+  "why": "\"A creature in the aura takes a -2 circumstance penalty to saves against mental effects\": the aura gave no one the effect that holds it",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "d5c31a86111c1ba6ee1d7b8f"
+   }
+  ]
+ },
+ {
+  "id": "fd41d01b597314685634d1b6",
+  "name": "Aura: Lich Void Shroud",
+  "why": "\"Living creatures in the emanation take a -2 status penalty to saves against fear and death effects\": the aura gave no one the effect that holds it",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "2572fd044370d79221826e40"
+   }
+  ]
+ }
+]

@@ -1,0 +1,879 @@
+[
+ {
+  "new": "effects",
+  "name": "Chipping Scales",
+  "from": "dc8d7eeb887876533def00d3",
+  "why": "\"their AC is reduced by 2 for 1 day, when the shed scales regrow\"",
+  "record": {
+   "description": "<p>Your AC is reduced by 2 until your shed scales regrow.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "armorClassPenalty",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "6b5c4cfa5ca765a9a0d9ae63",
+  "name": "Aapoph Granitescale",
+  "why": "\"their AC is reduced by 2 for 1 day\": a creature has no switch to turn the penalty on, so it gets an effect",
+  "ops": [
+   {
+    "remove": "data.actions[Chipping Scales].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Chipping Scales].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Chipping Scales].data.effects",
+    "row": {
+     "name": "Chipping Scales"
+    }
+   }
+  ]
+ },
+ {
+  "id": "98a04ba7f940146e82af02c4",
+  "name": "Adamantine Dragon (Adult, Spellcaster)",
+  "why": "\"The dragon's unarmed melee Strikes are adamantine\"; its physical resistance is \"except adamantine\", which was only a note",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Tail].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.actions[Abandon Armor].data.modifiers[1].data.exceptions",
+    "to": "adamantine"
+   },
+   {
+    "set": "data.actions[Abandon Armor].data.modifiers[2].data.exceptions",
+    "to": "adamantine"
+   }
+  ]
+ },
+ {
+  "id": "2566d746c9ed295ee4a98440",
+  "name": "Adamantine Dragon (Adult)",
+  "why": "\"The dragon's unarmed melee Strikes are adamantine\"; its physical resistance is \"except adamantine\", which was only a note",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Tail].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.actions[Abandon Armor].data.modifiers[1].data.exceptions",
+    "to": "adamantine"
+   },
+   {
+    "set": "data.actions[Abandon Armor].data.modifiers[2].data.exceptions",
+    "to": "adamantine"
+   }
+  ]
+ },
+ {
+  "id": "4db0c6f6c34ec9c81005448e",
+  "name": "Adamantine Dragon (Ancient, Spellcaster)",
+  "why": "\"The dragon's unarmed melee Strikes are adamantine\"; its physical resistance is \"except adamantine\", which was only a note",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Tail].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.actions[Abandon Armor].data.modifiers[1].data.exceptions",
+    "to": "adamantine"
+   },
+   {
+    "set": "data.actions[Abandon Armor].data.modifiers[2].data.exceptions",
+    "to": "adamantine"
+   }
+  ]
+ },
+ {
+  "id": "e1288ee869c6f2d2fa540b11",
+  "name": "Adamantine Dragon (Ancient)",
+  "why": "\"The dragon's unarmed melee Strikes are adamantine\"; its physical resistance is \"except adamantine\", which was only a note",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Tail].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.actions[Abandon Armor].data.modifiers[1].data.exceptions",
+    "to": "adamantine"
+   },
+   {
+    "set": "data.actions[Abandon Armor].data.modifiers[2].data.exceptions",
+    "to": "adamantine"
+   }
+  ]
+ },
+ {
+  "id": "b7191b314dc7a67f0ab73c16",
+  "name": "Adamantine Dragon (Young, Spellcaster)",
+  "why": "\"The dragon's unarmed melee Strikes are adamantine\"; its physical resistance is \"except adamantine\", which was only a note",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Tail].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.actions[Abandon Armor].data.modifiers[1].data.exceptions",
+    "to": "adamantine"
+   }
+  ]
+ },
+ {
+  "id": "a2d8348d95538aa833a6d2d8",
+  "name": "Adamantine Dragon (Young)",
+  "why": "\"The dragon's unarmed melee Strikes are adamantine\"; its physical resistance is \"except adamantine\", which was only a note",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.attacks[Tail].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   },
+   {
+    "set": "data.actions[Abandon Armor].data.modifiers[1].data.exceptions",
+    "to": "adamantine"
+   }
+  ]
+ },
+ {
+  "id": "1f9272a5da590331738eec50",
+  "name": "Aesra",
+  "why": "\"On a critical hit, the target also takes 2d6 persistent fire damage\": every hit dealt it",
+  "ops": [
+   {
+    "set": "data.actions[Flame of Justice].data.modifiers[0].data.predicate",
+    "to": [
+     "check:outcome:critical-success"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "19e109277d5e53e90be53f61",
+  "name": "Aiuvarin Elementalist",
+  "why": "Its attribute modifiers were all 0: Str +1, Dex +3, Int +4, Wis +2",
+  "ops": [
+   {
+    "set": "data.str",
+    "to": 1
+   },
+   {
+    "set": "data.dex",
+    "to": 3
+   },
+   {
+    "set": "data.int",
+    "to": 4
+   },
+   {
+    "set": "data.wis",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "cb477cdd13d9a59e0e8f3a95",
+  "name": "Akhana",
+  "why": "\"The creature takes 4d10 void damage\"; \"preserved as peaceful rest\"",
+  "ops": [
+   {
+    "button": "data.actions[Reclaim Life].data.description",
+    "find": "4d10 void",
+    "kind": "damage",
+    "formula": "4d10 void"
+   },
+   {
+    "button": "data.actions[Reclaim Life].data.description",
+    "find": "peaceful rest",
+    "kind": "link",
+    "type": "spells",
+    "name": "Peaceful Rest"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Roll (Aolaz)",
+  "from": "c2000c90867511537d8b692f",
+  "why": "\"While Rolling, an aolaz has AC 44, Fort +37, Ref +29, Will +33, and Speed 100 feet\"",
+  "record": {
+   "description": "<p>While rolled up, you have AC 44, Fort +37, Ref +29, Will +33, and Speed 100 feet, but you can't use your trunk Strikes or your Ultrasonic Blast.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus",
+     "value": 2
+    },
+    {
+     "type": "saveBonus",
+     "field": "all",
+     "value": 2
+    },
+    {
+     "type": "speed",
+     "field": "land",
+     "value": 100
+    }
+   ]
+  }
+ },
+ {
+  "id": "09e9a623e0811c9a6ed60848",
+  "name": "Aolaz",
+  "why": "\"While Rolling, an aolaz has AC 44 ... and Speed 100 feet\": only AC changed, by a switch a creature doesn't have; \"only as part of a Trample\"",
+  "ops": [
+   {
+    "remove": "data.actions[Roll].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Roll].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Roll].data.effects",
+    "row": {
+     "name": "Roll (Aolaz)"
+    }
+   },
+   {
+    "mend": "data.actions[Roll].data.description",
+    "find": "part of a .",
+    "to": "part of a <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;265148f9962e393cd05c5d32&quot;,&quot;name&quot;:&quot;Trample&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Trample&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/ThreeActions.webp&quot;},&quot;tooltip&quot;:&quot;Trample&quot;,&quot;type&quot;:&quot;actions&quot;}\">Trample</record-link>.",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Cooperative Hunting",
+  "from": "49b46304d7cac08da45b7076",
+  "why": "\"the next Strike one of the hunter's allies makes against the same target gains a +2 circumstance bonus to the attack roll\"",
+  "record": {
+   "description": "<p>Your next Strike against the hunter's target gains a +2 circumstance bonus to the attack roll. Remove this effect after that Strike.</p>",
+   "duration": 1,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "attackBonus-circumstance",
+     "field": "all",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "8757112ecbe447d8fed377f4",
+  "name": "Athamaru Hunter",
+  "why": "Its people are athamarus, not locathahs; \"The first time the athamaru hits their designated prey in a round, they deal an additional 1d8 precision damage\": it waited for a roll option nothing sets",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Medium",
+     "Common",
+     "Amphibious",
+     "Humanoid",
+     "Athamaru"
+    ]
+   },
+   {
+    "set": "data.actions[Hunt Prey].data.modifiers[2].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Hunt Prey].data.modifiers[2].data.active",
+    "to": false
+   },
+   {
+    "push": "data.actions[Cooperative Hunting].data.effects",
+    "row": {
+     "name": "Cooperative Hunting"
+    }
+   }
+  ]
+ },
+ {
+  "id": "49b46304d7cac08da45b7076",
+  "name": "Fan Bolt",
+  "why": "\"a -10-foot status penalty to its swim Speed\": the rule wrote text over the creature's Speed",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedPenalty-status",
+      "field": "swim",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ce5f674f97656f160d8245b7",
+  "name": "Augnagar",
+  "why": "Stage 2 is \"drained 2\"; sickened 1 is only for creatures that fail a save \"when the victim takes piercing or slashing damage\"",
+  "ops": [
+   {
+    "set": "data.actions[Rotting Curse].data.affliction.stages",
+    "to": [
+     {
+      "text": "Drained 1 (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Drained",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "drained 2 and the creature displays hideous, festering wounds exuding a horrific stench. When the victim takes piercing or slashing damage, creatures within 30 feet must succeed at a Fortitude Save (DC 32) save or become Sickened 1. The victim automatically fails this save (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Drained",
+        "value": 2
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c2000c90867511537d8b692f",
+  "name": "Crystalline Dust Form",
+  "why": "\"They gain a fly Speed of 40 feet\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": 40
+    }
+   }
+  ]
+ },
+ {
+  "id": "dd0e97076de304be46814216",
+  "name": "Banshee",
+  "why": "Immunity to paralyzed was listed twice; \"can't Wail again for 1d4 rounds\"",
+  "ops": [
+   {
+    "remove": "data.immunities[4]"
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "bleed, death-effects, disease, paralyzed, poison, precision, unconscious"
+   },
+   {
+    "mend": "data.actions[Wail].data.description",
+    "find": " #recharge Wail rounds",
+    "to": " rounds",
+    "reason": "Raw roll label"
+   }
+  ]
+ },
+ {
+  "id": "04c0b93f0d6be657d73d8ffa",
+  "name": "Barghest",
+  "why": "Change Shape changes the claw's damage type; it adds no damage die",
+  "ops": [
+   {
+    "remove": "data.actions[Change Shape].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "8afee3905ba32f7e54c0cb7c",
+  "name": "Basilisk",
+  "why": "\"enough blood to coat 1d4 Medium creatures\"; \"the creature to be petrified permanently\"",
+  "ops": [
+   {
+    "mend": "data.actions[Petrifying Gaze].data.description",
+    "find": "1d4 #medium Creatures Medium",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4&quot;},&quot;tooltip&quot;:&quot;1d4&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4</record-link> Medium",
+    "reason": "Raw roll label"
+   },
+   {
+    "button": "data.actions[Petrifying Gaze].data.description",
+    "find": "petrified",
+    "kind": "link",
+    "type": "effects",
+    "name": "Petrified",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "06621da7f094418c5eddf910",
+  "name": "Benthic Worm",
+  "why": "The stinger delivers \"Benthic Worm Venom\"; \"It can use Improved Grab on this Strike\"",
+  "ops": [
+   {
+    "set": "data.attacks[Stinger].data.attackEffects",
+    "to": [
+     "Benthic Worm Venom"
+    ]
+   },
+   {
+    "set": "data.attacks[Stinger].data.attackEffectsLabel",
+    "to": "(plus Benthic Worm Venom)"
+   },
+   {
+    "mend": "data.actions[Breach].data.description",
+    "find": "It can use  on",
+    "to": "It can use <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;89f5ff6a6aecf756f2ecb392&quot;,&quot;name&quot;:&quot;Improved Grab&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Improved Grab&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/FreeAction.webp&quot;},&quot;tooltip&quot;:&quot;Improved Grab&quot;,&quot;type&quot;:&quot;actions&quot;}\">Improved Grab</record-link> on",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "46589da9ee5dd522af3caf7b",
+  "name": "Boar",
+  "why": "\"As long as it moved at least 20 feet, it gains a +2 circumstance bonus to its attack roll\"",
+  "ops": [
+   {
+    "push": "data.actions[Boar Charge].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "active": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "08d22e5d7973009aa16ee497",
+  "name": "Boggard Scout",
+  "why": "The tongue Strike deals no damage, only Tongue Grab: it rolled 1d6 bludgeoning",
+  "ops": [
+   {
+    "set": "data.attacks[Tongue].data.damageRolls",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Tongue].data.damage",
+    "to": ""
+   },
+   {
+    "set": "data.attacks[Tongue].data.damageTooltip",
+    "to": "Roll damage"
+   },
+   {
+    "set": "data.attacks[Tongue].data.criticalTooltip",
+    "to": "Critical damage"
+   },
+   {
+    "set": "data.attacks[Tongue].fields.critical.hidden",
+    "to": true
+   },
+   {
+    "set": "data.attacks[Tongue].fields.damage.hidden",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "8d6c0b08de5a99bbf78eeb3a",
+  "name": "Boggard Swampseer",
+  "why": "The tongue Strike deals no damage, only Tongue Grab: it rolled 1d6 bludgeoning",
+  "ops": [
+   {
+    "set": "data.attacks[Tongue].data.damageRolls",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Tongue].data.damage",
+    "to": ""
+   },
+   {
+    "set": "data.attacks[Tongue].data.damageTooltip",
+    "to": "Roll damage"
+   },
+   {
+    "set": "data.attacks[Tongue].data.criticalTooltip",
+    "to": "Critical damage"
+   },
+   {
+    "set": "data.attacks[Tongue].fields.critical.hidden",
+    "to": true
+   },
+   {
+    "set": "data.attacks[Tongue].fields.damage.hidden",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "2bb85a44d1f3c63ee4dc96b8",
+  "name": "Boggard Warrior",
+  "why": "The tongue Strike deals no damage, only Tongue Grab: it rolled 1d6 bludgeoning",
+  "ops": [
+   {
+    "set": "data.attacks[Tongue].data.damageRolls",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Tongue].data.damage",
+    "to": ""
+   },
+   {
+    "set": "data.attacks[Tongue].data.damageTooltip",
+    "to": "Roll damage"
+   },
+   {
+    "set": "data.attacks[Tongue].data.criticalTooltip",
+    "to": "Critical damage"
+   },
+   {
+    "set": "data.attacks[Tongue].fields.critical.hidden",
+    "to": true
+   },
+   {
+    "set": "data.attacks[Tongue].fields.damage.hidden",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "94f1c729e764cb43a50c1d88",
+  "name": "Bogwid",
+  "why": "Stage 4 is \"1d8 persistent bleed damage\"; \"attempt to Escape (DC 21)\"",
+  "ops": [
+   {
+    "set": "data.actions[Bogwid Fever].data.affliction.stages",
+    "to": [
+     {
+      "text": "Enfeebled 1 (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Enfeebled",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "Enfeebled 2, and the DC to recover from persistent bleed is increased by 2 (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Enfeebled",
+        "value": 2
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "Enfeebled 3, and the DC to recover from persistent bleed is increased by 5 (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Enfeebled",
+        "value": 3
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "Enfeebled 4, the DC to recover from persistent bleed is increased by 5, and you take 1d8 persistent bleed damage every 1d4 Hours (1 day)",
+      "damage": [
+       "1d8 persistent bleed"
+      ],
+      "conditions": [
+       {
+        "name": "Enfeebled",
+        "value": 4
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     }
+    ]
+   },
+   {
+    "unlink": "data.actions[Bogwid Fever].data.description",
+    "find": "1d8 persistent bleed damage"
+   },
+   {
+    "button": "data.actions[Bogwid Fever].data.description",
+    "find": "1d8 persistent bleed",
+    "kind": "damage",
+    "formula": "1d8 bleed",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.actions[Ravenous Young].data.description",
+    "find": "Escape",
+    "kind": "link",
+    "type": "actions",
+    "name": "Escape"
+   }
+  ]
+ },
+ {
+  "id": "5847450d8fbeb7048e15f724",
+  "name": "Bone Prophet",
+  "why": "\"+4 status to Will saves vs. mental, +1 status to all saves vs. magic\" had no ability to give them; \"a -2 circumstance penalty to ... saving throws against afflictions\"",
+  "ops": [
+   {
+    "push": "data.actions",
+    "row": {
+     "_id": "8464bce4f9414230a9255000",
+     "name": "+4 Status to Will Saves vs. Mental",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "portrait": "/icons/fantasy/actions/Passive.webp",
+     "category": "Pathfinder Monster Core",
+     "fields": {
+      "actions": {
+       "hidden": true
+      }
+     },
+     "data": {
+      "type": "passive",
+      "actions": "",
+      "actionType": "passive",
+      "actionCategory": "defensive",
+      "description": "<p>+4 Status to Will Saves vs. Mental.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "1ad49f0de4a196ab3dd69520",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "modifiers": [
+       {
+        "_id": "d0a7318871429b8a967346a4",
+        "name": "New Modifier",
+        "unidentifiedName": "Modifier",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "active": true,
+         "valueType": "number",
+         "type": "saveBonus",
+         "modifierType": "status",
+         "field": "will",
+         "value": "4",
+         "predicate": "[\"mental\"]"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "data.actions",
+    "row": {
+     "_id": "3f10890fd5d315fd0671f85b",
+     "name": "+1 Status to All Saves vs. Magic",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "portrait": "/icons/fantasy/actions/Passive.webp",
+     "category": "Pathfinder Monster Core",
+     "fields": {
+      "actions": {
+       "hidden": true
+      }
+     },
+     "data": {
+      "type": "passive",
+      "actions": "",
+      "actionType": "passive",
+      "actionCategory": "defensive",
+      "description": "<p>+1 Status to All Saves vs. Magic.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "4eb8f7a71e5336a66271ae59",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "modifiers": [
+       {
+        "_id": "243100551872da5ec49f31b8",
+        "name": "New Modifier",
+        "unidentifiedName": "Modifier",
+        "recordType": "records",
+        "identified": true,
+        "data": {
+         "active": true,
+         "valueType": "number",
+         "type": "saveBonus",
+         "modifierType": "status",
+         "field": "all",
+         "value": "1",
+         "predicate": "[\"magical\"]"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "data.actions[Thin of Blood].data.modifiers",
+    "row": {
+     "type": "savePenalty",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "curse",
+        "disease",
+        "poison"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "670d42bb39b490dcd3678704",
+  "name": "Bottlenose Dolphin",
+  "why": "\"As long as it moved at least 20 feet, it gains a +1 circumstance bonus to its attack roll\"",
+  "ops": [
+   {
+    "push": "data.actions[Ramming Speed].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "active": false
+    }
+   }
+  ]
+ }
+]

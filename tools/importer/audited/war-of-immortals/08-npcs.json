@@ -1,0 +1,983 @@
+[
+ {
+  "new": "effects",
+  "name": "Aura: Suffocated by a Thousand Breaths",
+  "from": "",
+  "why": "\"30 feet. Vulot's breath-stealing influence radiates out from their body\": it shared a nameless effect with another creature's aura",
+  "record": {
+   "description": "<p>A creature that starts its turn within the 30-foot aura must attempt a Fortitude save or be short of breath, unable to speak, or suffocating.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "30",
+      "color": "#26D88E",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/unholy/silhouette-robe-evil-glow.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Spilled Secrets",
+  "from": "",
+  "why": "\"Any creature that speaks within this aura must succeed at a DC 34 Will save\": it shared a nameless effect with another creature's aura",
+  "record": {
+   "description": "<p>A creature that speaks within the 60-foot aura must succeed at a Will save or divulge some kind of secret instead.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "60",
+      "color": "#26D88E",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/unholy/silhouette-robe-evil-power.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Weaver Venom",
+  "from": "",
+  "why": "A poison (\"Saving Throw DC 34 ... Maximum Duration 6 rounds\") needs an effect to keep its stage",
+  "record": {
+   "description": "<p><strong>Saving Throw</strong> DC 34 Fortitude</p><p><strong>Maximum Duration</strong> 6 rounds</p><p><strong>Stage 1</strong> 2d10 poison (1 round)</p><p><strong>Stage 2</strong> 2d10 poison and Slowed 1 (2 rounds)</p><p><strong>Stage 3</strong> 3d10 poison and Slowed 2 (1 round)</p><p><strong>Stage 4</strong> 4d10 poison (1 round) and the target permanently forgets the Weaver exists, including any previous mention of her.</p><p>The stacks are the stage (4 stages).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "stackable": true,
+   "portrait": "/icons/fantasy/creatures/abilities/fang-tooth-venomous.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Bond with Mortals",
+  "from": "",
+  "why": "\"increase their current and maximum Hit Points by 10 and gain a +2 status bonus to their attack and damage rolls, as well as to skill checks they make using Deception, Stealth, or Thievery\"",
+  "record": {
+   "description": "<p>Your current and maximum Hit Points increase by 10, and you gain a +2 status bonus to your attack and damage rolls, and to skill checks you make using Deception, Stealth, or Thievery, while the bond lasts.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "hitpoints",
+     "field": "",
+     "valueType": "number",
+     "value": "10"
+    },
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "valueType": "number",
+     "value": "2"
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "valueType": "number",
+     "value": "2"
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "deception",
+     "valueType": "number",
+     "value": "2"
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "stealth",
+     "valueType": "number",
+     "value": "2"
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "thievery",
+     "valueType": "number",
+     "value": "2"
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/telepathic-bond.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Bloodboils",
+  "from": "",
+  "why": "\"gain weakness 10 to physical damage for 1 day\"",
+  "record": {
+   "description": "<p>You have weakness 10 to physical damage for 1 day, as the boils explode messily each time you sustain another wound. The disease also ends if you receive magical healing that brings you to your Hit Point maximum.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "weakness",
+     "field": "",
+     "valueType": "string",
+     "value": "physical 10"
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/boil-blood.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Nightmare Cocoon",
+  "from": "",
+  "why": "\"imparts a -2 circumstance penalty to any Will saves the target attempts against the Weaver's spells until the beginning of the Weaver's next turn\"",
+  "record": {
+   "description": "<p>You take a –2 circumstance penalty to any Will saves you attempt against the Weaver's spells until the beginning of the Weaver's next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "will",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "magical"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/fear-fright-mask-orange.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Change Shape (Sublime Breath)",
+  "from": "",
+  "why": "\"the observer gains a +1 circumstance bonus to Crafting and Performance checks and takes a -1 circumstance penalty to Will saves against the sublime breath or to any check or DC that would attempt to capture or restrain them\"",
+  "record": {
+   "description": "<p>While you can observe the sublime breath in this shape, you gain a +1 circumstance bonus to Crafting and Performance checks and take a –1 circumstance penalty to Will saves against the sublime breath and to any check that would attempt to capture or restrain them.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "crafting",
+     "valueType": "number",
+     "value": "1"
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "performance",
+     "valueType": "number",
+     "value": "1"
+    },
+    {
+     "type": "savePenalty-circumstance",
+     "field": "will",
+     "valueType": "number",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "environment:against-the-sublime-breath"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-circumstance",
+     "field": "athletics",
+     "valueType": "number",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "action:grapple",
+       "environment:against-the-sublime-breath"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/divine-inspiration.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Change Shape (Immortal Trickster)",
+  "from": "",
+  "why": "\"his Speed increases to 35 feet, and he gains a bite\"; \"In raven form, he is Tiny, gains a fly Speed of 25 feet, and gains a beak\": the ability had no form to choose",
+  "record": {
+   "description": "<p>You take the shape of a coyote, fox, or raven. You lose your innate spells, attacks, and special actions, but your statistics don't otherwise change and you can still speak.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.changeShapeImmortalTrickster",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select a shape.",
+      "choices": [
+       {
+        "label": "Coyote",
+        "value": "{\"size\": \"small\", \"speed\": \"35 feet\", \"attacks\": [{\"_id\": \"coyote-bite\", \"name\": \"Bite\", \"unidentifiedName\": \"Bite\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/default-icons/melee.svg\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 23, \"strike1\": \"Strike +23\", \"strike2\": \"+18 (MAP -5)\", \"strike3\": \"+13 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"coyote-bite-damage-1\", \"name\": \"Bite\", \"unidentifiedName\": \"Bite\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d6\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 4}}], \"damage\": \"2d6+4 piercing\", \"damageTooltip\": \"Roll 2d6+4 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d6+4 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       },
+       {
+        "label": "Fox",
+        "value": "{\"size\": \"tiny\", \"speed\": \"35 feet\", \"attacks\": [{\"_id\": \"fox-bite\", \"name\": \"Bite\", \"unidentifiedName\": \"Bite\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/default-icons/melee.svg\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 23, \"strike1\": \"Strike +23\", \"strike2\": \"+18 (MAP -5)\", \"strike3\": \"+13 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fox-bite-damage-1\", \"name\": \"Bite\", \"unidentifiedName\": \"Bite\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d6\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 4}}], \"damage\": \"2d6+4 piercing\", \"damageTooltip\": \"Roll 2d6+4 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d6+4 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       },
+       {
+        "label": "Raven",
+        "value": "{\"size\": \"tiny\", \"speed\": \"30 feet, Fly 25 feet\", \"attacks\": [{\"_id\": \"raven-beak\", \"name\": \"Beak\", \"unidentifiedName\": \"Beak\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/beak.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 23, \"strike1\": \"Strike +23\", \"strike2\": \"+19 (MAP -4)\", \"strike3\": \"+15 (MAP -8)\", \"traits\": [\"Agile\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"raven-beak-damage-1\", \"name\": \"Beak\", \"unidentifiedName\": \"Beak\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d4\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 4}}], \"damage\": \"2d4+4 piercing\", \"damageTooltip\": \"Roll 2d4+4 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d4+4 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "size": "@record.data.effects.changeShapeImmortalTrickster.size",
+      "speed": "@record.data.effects.changeShapeImmortalTrickster.speed",
+      "attacks": "@record.data.effects.changeShapeImmortalTrickster.attacks"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/abilities/wolf-howl-moon-white.webp"
+  }
+ },
+ {
+  "id": "e202e44e7d018cbd3ac23b5e",
+  "name": "Agyra",
+  "why": "Regeneration 30 \"regains the listed number of Hit Points\": the number was nowhere on the sheet, and the spike is a ranged Strike (60 feet)",
+  "ops": [
+   {
+    "set": "data.hpDetails",
+    "to": "regeneration 30"
+   },
+   {
+    "set": "data.attacks[Spike].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.attacks[Spike].data.traits",
+    "to": [
+     "Magical",
+     "Range-Increment-60"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "85cca2baf2e62262ceca9626",
+  "name": "Boneburst",
+  "why": "\"takes 2d10+18 slashing damage and 1d10 spirit damage\": the button could not run; \"it is reduced to a 10 ft. Square when it reaches its BT\", 45; Reflex +28",
+  "ops": [
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Boneburst'); if (!targetEffect) { api.showNotification('Boneburst effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.boneburst || '1', 10); const amount = (2d10+18)[slashing],1d10; const ourToken = api.getToken(); api.promptRoll('2d10+18 slashing damage and 1d10 spirit damage', `${amount} spirit`, [], { rollName: '2d10+18 slashing damage and 1d10 spirit damage', damageType: 'spirit', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;area-damage\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d10+18 slashing damage and 1d10 spirit damage&quot;},&quot;tooltip&quot;:&quot;2d10+18 slashing damage and 1d10 spirit damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d10+18 slashing damage and 1d10 spirit damage</record-link>",
+    "to": "2d10+18 slashing damage and 1d10 spirit damage",
+    "reason": "broken button: its code looked for an effect that does not exist and could not run"
+   },
+   {
+    "button": "data.routine",
+    "find": "2d10+18 slashing damage and 1d10 spirit damage",
+    "kind": "damage",
+    "formula": "2d10+18 slashing, 1d10 spirit"
+   },
+   {
+    "set": "data.hpDetails",
+    "to": "BT 45"
+   },
+   {
+    "set": "data.reflexMod",
+    "to": 28
+   }
+  ]
+ },
+ {
+  "id": "2388200f82a2ba36b52b8ad1",
+  "name": "Immortal Trickster",
+  "why": "Change Shape has a coyote, fox and raven form and none could be chosen; it added 2d6 fire to every attack, printed nowhere. \"resistance 11 to all damage from attacks and spells from non-mythic creatures\": the resistance to \"mythic\" matched nothing. \"the mortals bonded ... increase their current and maximum Hit Points by 10\"",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Change Shape].data.effects",
+    "row": {
+     "name": "Change Shape (Immortal Trickster)"
+    }
+   },
+   {
+    "push": "data.actions[Bond with Mortals].data.effects",
+    "row": {
+     "name": "Bond with Mortals"
+    }
+   },
+   {
+    "set": "data.actions[Mythic Resistance].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Mythic Resistance].data.predicateValue",
+    "to": "non-mythic-attacker"
+   },
+   {
+    "push": "data.actions[Mythic Resistance].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "",
+     "value": "all-damage 11",
+     "predicate": [
+      "non-mythic-attacker",
+      {
+       "not": "origin:trait:mythic"
+      }
+     ]
+    }
+   },
+   {
+    "mend": "data.actions[Pull].data.description",
+    "find": "attempts to  the creature",
+    "to": "attempts to Reposition the creature",
+    "reason": "a link lost by the conversion; Pull is a Reposition, as Push is a Shove"
+   },
+   {
+    "button": "data.actions[Pull].data.description",
+    "find": "Reposition",
+    "kind": "link",
+    "type": "actions",
+    "name": "Reposition"
+   }
+  ]
+ },
+ {
+  "id": "9cc489e087023e2445d7f64b",
+  "name": "Lightning's Dance",
+  "why": "\"two lightning bolt Strikes at two different creatures within 120 feet\": a ranged Strike",
+  "ops": [
+   {
+    "set": "data.attacks[Lightning Bolt].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.attacks[Lightning Bolt].data.traits",
+    "to": [
+     "Range-Increment-120"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e845276a482d99137aa7e1af",
+  "name": "Mythic Lich",
+  "why": "\"+1 Status to All Saves vs. Vitality\" gave nothing; its physical resistance leaves out magical bludgeoning; \"their soul cage\" lost its words",
+  "ops": [
+   {
+    "push": "data.actions[+1 Status to All Saves vs. Vitality].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "vitality"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Frightful Presence].data.auraEffect.rules[0].value.effectId",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Void Healing].data.modifiers[0].data.exceptions",
+    "to": "[{\"definition\": [\"item:magical\", \"item:damage:type:bludgeoning\"]}]"
+   },
+   {
+    "set": "data.actions[Void Healing].data.modifiers[0].data.note",
+    "to": "except magical bludgeoning"
+   },
+   {
+    "mend": "data.actions[Rejuvenation].data.description",
+    "find": "to their <em></em>",
+    "to": "to their <em>soul cage</em>",
+    "reason": "a link lost by the conversion; the same paragraph says \"soul cage\" again"
+   },
+   {
+    "mend": "data.actions[Drain Soul Cage].data.description",
+    "find": "into their <em></em>",
+    "to": "into their <em>soul cage</em>",
+    "reason": "a link lost by the conversion; the same paragraph says \"soul cage\" again"
+   }
+  ]
+ },
+ {
+  "id": "b8f8d62b7be5ece094bec63a",
+  "name": "Mythic Ogre Boss",
+  "why": "The javelin is thrown: a ranged Strike",
+  "ops": [
+   {
+    "set": "data.attacks[Javelin].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "4b676c60b69b81658dbcd493",
+  "name": "Oliphaunt of Jandelay",
+  "why": "Regeneration 30 \"regains the listed number of Hit Points\": the number was nowhere on the sheet. \"recovers 50% of its maximum Hit Points\": the button could not run. Trample \"deals the damage of the listed Strike\", its foot. \"the DC becomes 51\". Debris toss is a ranged Strike (150 feet)",
+  "ops": [
+   {
+    "set": "data.hpDetails",
+    "to": "regeneration 30"
+   },
+   {
+    "set": "data.attacks[Debris Toss].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.attacks[Debris Toss].data.traits",
+    "to": [
+     "Deadly-2d8",
+     "Propulsive",
+     "Range-Increment-150"
+    ]
+   },
+   {
+    "set": "data.actions[Frightful Presence].data.auraEffect.rules[0].value.effectId",
+    "to": ""
+   },
+   {
+    "unlink": "data.actions[Undying Myth].data.description",
+    "find": "50% of its maximum Hit Points"
+   },
+   {
+    "button": "data.actions[Undying Myth].data.description",
+    "find": "50% of its maximum Hit Points",
+    "kind": "heal",
+    "formula": "340"
+   },
+   {
+    "set": "data.actions[Mythic Power].data.toggleable",
+    "to": false
+   },
+   {
+    "button": "data.actions[Trample].data.description",
+    "find": "foot",
+    "kind": "damage",
+    "formula": "4d6+22 bludgeoning"
+   },
+   {
+    "button": "data.actions[Trumpeting Blast].data.description",
+    "find": "the DC becomes 51",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 51
+   }
+  ]
+ },
+ {
+  "id": "b3b4b1aa1c7b5979fb96957c",
+  "name": "Primal Chaos Aura",
+  "why": "\"Roll 1d6 to determine the type of energy gathered\"; \"gains 2d4 temporary Hit Points\": rolls' leftover notes showed as text, and the second only rolled dice",
+  "ops": [
+   {
+    "mend": "data.routine",
+    "find": "1d6 #energy Gathered to determine",
+    "to": "1d6 to determine",
+    "reason": "a roll's note printed as text"
+   },
+   {
+    "button": "data.routine",
+    "find": "1d6",
+    "kind": "roll",
+    "formula": "1d6"
+   },
+   {
+    "mend": "data.actions[Wild Surge].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll('2d4');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d4&quot;},&quot;tooltip&quot;:&quot;2d4&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d4</record-link> #temporary Hit Points temporary Hit Points",
+    "to": "2d4 temporary Hit Points",
+    "reason": "a roll's note printed as text"
+   },
+   {
+    "button": "data.actions[Wild Surge].data.description",
+    "find": "2d4 temporary Hit Points",
+    "kind": "heal",
+    "formula": "2d4 temp"
+   }
+  ]
+ },
+ {
+  "id": "ad2d2b841aa850eeb37cc143",
+  "name": "Sublime Breath",
+  "why": "\"+2 Status to All Saves vs. Emotion\" gave nothing; \"the observer gains a +1 circumstance bonus to Crafting and Performance checks\"; the feigned Strike is a ranged one (60 feet); \"hidden desires\" is not the condition",
+  "ops": [
+   {
+    "push": "data.actions[+2 Status to All Saves vs. Emotion].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "emotion"
+     ]
+    }
+   },
+   {
+    "set": "data.attacks[Feigned Strike].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.attacks[Feigned Strike].data.traits",
+    "to": [
+     "Mental",
+     "Spirit",
+     "Range-60"
+    ]
+   },
+   {
+    "push": "data.actions[Change Shape].data.effects",
+    "row": {
+     "name": "Change Shape (Sublime Breath)"
+    }
+   },
+   {
+    "unlink": "data.actions[Change Shape].data.description",
+    "find": "Hidden"
+   }
+  ]
+ },
+ {
+  "id": "d2e11db395baca55b0fd2d7f",
+  "name": "Trump of the Oliphaunt",
+  "why": "\"takes (2d6+6) Sonic\", \"(4d6+13) Sonic\" and \"(8d6+26) Sonic damage\": the buttons could not run",
+  "ops": [
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Trump of the Oliphaunt'); if (!targetEffect) { api.showNotification('Trump of the Oliphaunt effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.trumpOfTheOliphaunt || '1', 10); const amount = (2d6+6); const ourToken = api.getToken(); api.promptRoll('(2d6+6) Sonic Damage', `${amount} sonic`, [], { rollName: '(2d6+6) Sonic Damage', damageType: 'sonic', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(2d6+6) Sonic Damage&quot;},&quot;tooltip&quot;:&quot;(2d6+6) Sonic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">(2d6+6) Sonic</record-link>",
+    "to": "(2d6+6) Sonic",
+    "reason": "broken button: its code looked for an effect that does not exist and could not run"
+   },
+   {
+    "button": "data.routine",
+    "find": "(2d6+6) Sonic",
+    "kind": "damage",
+    "formula": "2d6+6 sonic"
+   },
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Trump of the Oliphaunt'); if (!targetEffect) { api.showNotification('Trump of the Oliphaunt effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.trumpOfTheOliphaunt || '1', 10); const amount = (4d6+13); const ourToken = api.getToken(); api.promptRoll('(4d6+13) Sonic Damage', `${amount} sonic`, [], { rollName: '(4d6+13) Sonic Damage', damageType: 'sonic', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(4d6+13) Sonic Damage&quot;},&quot;tooltip&quot;:&quot;(4d6+13) Sonic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">(4d6+13) Sonic</record-link>",
+    "to": "(4d6+13) Sonic",
+    "reason": "broken button: its code looked for an effect that does not exist and could not run"
+   },
+   {
+    "button": "data.routine",
+    "find": "(4d6+13) Sonic",
+    "kind": "damage",
+    "formula": "4d6+13 sonic"
+   },
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Trump of the Oliphaunt'); if (!targetEffect) { api.showNotification('Trump of the Oliphaunt effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.trumpOfTheOliphaunt || '1', 10); const amount = (8d6+26); const ourToken = api.getToken(); api.promptRoll('(8d6+26) Sonic Damage', `${amount} sonic`, [], { rollName: '(8d6+26) Sonic Damage', damageType: 'sonic', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(8d6+26) Sonic Damage&quot;},&quot;tooltip&quot;:&quot;(8d6+26) Sonic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">(8d6+26) Sonic</record-link>",
+    "to": "(8d6+26) Sonic",
+    "reason": "broken button: its code looked for an effect that does not exist and could not run"
+   },
+   {
+    "button": "data.routine",
+    "find": "(8d6+26) Sonic",
+    "kind": "damage",
+    "formula": "8d6+26 sonic"
+   }
+  ]
+ },
+ {
+  "id": "196625da4143661b16a41396",
+  "name": "Verex-That-Was",
+  "why": "\"gain weakness 10 to physical damage for 1 day\" had no effect; \"50% of its maximum Hit Points\": the button could not run; the teeth are a ranged Strike (60 feet); \"the victim Escapes\" lost its word; a switch on Regeneration did nothing",
+  "ops": [
+   {
+    "set": "data.attacks[Teeth].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.attacks[Teeth].data.traits",
+    "to": [
+     "Magical",
+     "Unholy",
+     "Range-60"
+    ]
+   },
+   {
+    "set": "data.actions[Frightful Presence].data.auraEffect.rules[0].value.effectId",
+    "to": ""
+   },
+   {
+    "unlink": "data.actions[Undying Myth].data.description",
+    "find": "50% of its maximum Hit Points"
+   },
+   {
+    "button": "data.actions[Undying Myth].data.description",
+    "find": "50% of its maximum Hit Points",
+    "kind": "heal",
+    "formula": "275"
+   },
+   {
+    "push": "data.actions[Bloodboils].data.effects",
+    "row": {
+     "name": "Bloodboils"
+    }
+   },
+   {
+    "set": "data.actions[Regeneration (Deactivated by Sloughstone Weapons)].data.toggleable",
+    "to": false
+   },
+   {
+    "mend": "data.actions[Swallow Whole].data.description",
+    "find": "If the victim  this",
+    "to": "If the victim Escapes this",
+    "reason": "a link lost by the conversion; the text goes on to \"either Escaping or cutting itself free\""
+   },
+   {
+    "button": "data.actions[Swallow Whole].data.description",
+    "find": "Escapes",
+    "kind": "link",
+    "type": "actions",
+    "name": "Escape"
+   }
+  ]
+ },
+ {
+  "id": "a0237041ad16bdfe7752c7ee",
+  "name": "Vulot",
+  "why": "The aura had no name of its own and shared its effect with another creature; \"is offguard until the beginning of its next turn\"; the thought spike is a ranged Strike (120 feet)",
+  "ops": [
+   {
+    "set": "data.actions[Suffocated by a Thousand Breaths].data.auraEffect",
+    "to": {
+     "_id": "c23e0802d71143cffb206ffa",
+     "name": "Aura: Suffocated by a Thousand Breaths",
+     "recordType": "effects",
+     "identified": true,
+     "portrait": "/icons/fantasy/magic/unholy/silhouette-robe-evil-glow.webp",
+     "category": "",
+     "description": "<p><strong>Aura</strong> 30 feet; affects all creatures</p>",
+     "duration": 0,
+     "durationUnit": "indefinite",
+     "stackable": false,
+     "tokenMenu": false,
+     "rules": [
+      {
+       "type": "aura",
+       "field": "",
+       "valueType": "object",
+       "value": {
+        "range": "30",
+        "color": "#26D88E",
+        "faction": "all",
+        "effectId": ""
+       }
+      }
+     ],
+     "_auraData": {
+      "radius": "30",
+      "faction": "all",
+      "color": "#26D88E",
+      "traits": []
+     }
+    }
+   },
+   {
+    "unlink": "data.actions[Suffocated by a Thousand Breaths].data.description",
+    "find": "Aura: Aura"
+   },
+   {
+    "mend": "data.actions[Suffocated by a Thousand Breaths].data.description",
+    "find": "See Aura: Aura",
+    "to": "See Aura: Suffocated by a Thousand Breaths",
+    "reason": "our own link line: the aura now has a name"
+   },
+   {
+    "button": "data.actions[Suffocated by a Thousand Breaths].data.description",
+    "find": "Aura: Suffocated by a Thousand Breaths",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Suffocated by a Thousand Breaths"
+   },
+   {
+    "button": "data.actions[Suffocated by a Thousand Breaths].data.description",
+    "find": "offguard",
+    "kind": "link",
+    "type": "effects",
+    "name": "Off-Guard"
+   },
+   {
+    "button": "data.actions[Steal Thoughts].data.description",
+    "find": "offguard",
+    "kind": "link",
+    "type": "effects",
+    "name": "Off-Guard"
+   },
+   {
+    "set": "data.attacks[Thought Spike].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.attacks[Thought Spike].data.traits",
+    "to": [
+     "Magical",
+     "Mental",
+     "Unholy",
+     "Range-Increment-120"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "88f236d9d2f14eebb7a95b8c",
+  "name": "Weaver of Webs",
+  "why": "Weaver Venom is a poison (\"Saving Throw DC 34 ... Stage 1 2d10 poison\") that didn't run as one; \"+1 Status to All Saves vs. Magic\" gave nothing; \"resistance 15 to all attacks made with non-mythic weapons and unarmed attacks\": the resistance to \"mythic\" matched nothing; \"-2 circumstance penalty to any Will saves\"; the web is a ranged Strike (120 feet)",
+  "ops": [
+   {
+    "set": "data.actions[Weaver Venom].data.affliction",
+    "to": {
+     "effectId": "ab19148150749d0bf9b1049c",
+     "name": "Weaver Venom",
+     "kind": "poison",
+     "virulent": false,
+     "level": 15,
+     "save": "fortitude",
+     "dc": 34,
+     "onset": null,
+     "maxDuration": {
+      "value": 6,
+      "unit": "round"
+     },
+     "stages": [
+      {
+       "text": "2d10 poison (1 round)",
+       "damage": [
+        "2d10 poison"
+       ],
+       "conditions": [],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      },
+      {
+       "text": "2d10 poison and Slowed 1 (2 rounds)",
+       "damage": [
+        "2d10 poison"
+       ],
+       "conditions": [
+        {
+         "name": "Slowed",
+         "value": 1
+        }
+       ],
+       "interval": {
+        "value": 2,
+        "unit": "round"
+       }
+      },
+      {
+       "text": "3d10 poison and Slowed 2 (1 round)",
+       "damage": [
+        "3d10 poison"
+       ],
+       "conditions": [
+        {
+         "name": "Slowed",
+         "value": 2
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      },
+      {
+       "text": "4d10 poison (1 round) and the target permanently forgets the Weaver exists, including any previous mention of her.",
+       "damage": [
+        "4d10 poison"
+       ],
+       "conditions": [],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "button": "data.actions[Weaver Venom].data.description",
+    "find": "DC 34",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 34
+   },
+   {
+    "button": "data.actions[Weaver Venom].data.description",
+    "find": "2d10 poison",
+    "kind": "damage",
+    "formula": "2d10 poison",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Weaver Venom].data.description",
+    "find": "2d10 poison",
+    "kind": "damage",
+    "formula": "2d10 poison",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Weaver Venom].data.description",
+    "find": "3d10 poison",
+    "kind": "damage",
+    "formula": "3d10 poison"
+   },
+   {
+    "button": "data.actions[Weaver Venom].data.description",
+    "find": "4d10 poison",
+    "kind": "damage",
+    "formula": "4d10 poison"
+   },
+   {
+    "push": "data.actions[+1 Status to All Saves vs. Magic].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "magical"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Mythic Resistance].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Mythic Resistance].data.predicateValue",
+    "to": "non-mythic-attacker"
+   },
+   {
+    "push": "data.actions[Mythic Resistance].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "",
+     "value": "all-damage 15",
+     "predicate": [
+      "non-mythic-attacker",
+      "origin:action:trait:attack",
+      {
+       "not": "item:type:spell"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Nightmare Cocoon].data.effects",
+    "row": {
+     "name": "Nightmare Cocoon"
+    }
+   },
+   {
+    "set": "data.attacks[Web].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.attacks[Web].data.traits",
+    "to": [
+     "Magical",
+     "Nonlethal",
+     "Range-120"
+    ]
+   },
+   {
+    "set": "data.actions[Spilled Secrets].data.auraEffect",
+    "to": {
+     "_id": "3bb5c0646b387b416d31415e",
+     "name": "Aura: Spilled Secrets",
+     "recordType": "effects",
+     "identified": true,
+     "portrait": "/icons/fantasy/magic/unholy/silhouette-robe-evil-power.webp",
+     "category": "",
+     "description": "<p><strong>Aura</strong> 60 feet; affects all creatures</p><p><strong>Traits:</strong> mental</p>",
+     "duration": 0,
+     "durationUnit": "indefinite",
+     "stackable": false,
+     "tokenMenu": false,
+     "rules": [
+      {
+       "type": "aura",
+       "field": "",
+       "valueType": "object",
+       "value": {
+        "range": "60",
+        "color": "#26D88E",
+        "faction": "all",
+        "effectId": ""
+       }
+      }
+     ],
+     "_auraData": {
+      "radius": "60",
+      "faction": "all",
+      "color": "#26D88E",
+      "traits": [
+       "mental"
+      ]
+     }
+    }
+   },
+   {
+    "unlink": "data.actions[Spilled Secrets].data.description",
+    "find": "Aura: Aura"
+   },
+   {
+    "mend": "data.actions[Spilled Secrets].data.description",
+    "find": "See Aura: Aura",
+    "to": "See Aura: Spilled Secrets",
+    "reason": "our own link line: the aura now has a name"
+   },
+   {
+    "button": "data.actions[Spilled Secrets].data.description",
+    "find": "Aura: Spilled Secrets",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Spilled Secrets"
+   }
+  ]
+ },
+ {
+  "id": "08525b9a37c4dc36d89d8be1",
+  "name": "Wind Surge",
+  "why": "\"a line that is 120 feet long and 30 feet wide and 30 feet tall\": raw code around the words",
+  "ops": [
+   {
+    "mend": "data.actions[Hurricane Flyby].data.description",
+    "find": "@Template[line|distance:120|width:30]{120 feet long and 30 feet wide and 30 feet tall}",
+    "to": "120 feet long and 30 feet wide and 30 feet tall",
+    "reason": "raw code left by the conversion"
+   }
+  ]
+ }
+]

@@ -1,0 +1,860 @@
+[
+ {
+  "id": "470f3ef1ff3f471366d6e9d8",
+  "name": "Bugbear Prowler",
+  "why": "\"circumstance bonus to damage rolls against creatures they have [it has] grabbed\": it applied to every target",
+  "ops": [
+   {
+    "set": "data.actions[Mauler].data.modifiers[0].data.predicate",
+    "to": [
+     "target:condition:grabbed"
+    ]
+   },
+   {
+    "set": "data.actions[Mauler].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "74c3b94989211a95de9a1fae",
+  "name": "Cave Bear",
+  "why": "\"circumstance bonus to damage rolls against creatures they have [it has] grabbed\": it applied to every target",
+  "ops": [
+   {
+    "set": "data.actions[Mauler].data.modifiers[0].data.predicate",
+    "to": [
+     "target:condition:grabbed"
+    ]
+   },
+   {
+    "set": "data.actions[Mauler].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "272a2eca782e8fb2671ef474",
+  "name": "Cacodaemon",
+  "why": "The octopus's beak deals \"plus 2 poison\" and the scorpion's stinger \"plus 1d4 poison\", with no way to pick the shape; \"1d8+1 bludgeoning plus Grab\"",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Change Shape].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "push": "data.actions[Change Shape].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2 poison",
+     "active": false
+    }
+   },
+   {
+    "mend": "data.actions[Change Shape].data.description",
+    "find": "1d8+1 bludgeoning plus </li>",
+    "to": "1d8+1 bludgeoning plus <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;522a91054887adb9d70be7d2&quot;,&quot;name&quot;:&quot;Grab&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grab&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Grab&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grab</record-link></li>",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Bean Panic",
+  "from": "1090bc02a582872a77189d3d",
+  "why": "\"While frightened this way, their weakness to spirit damage is increased by 5\"",
+  "record": {
+   "description": "<p>While frightened by the beans, your weakness to spirit damage is 20. Remove this effect when you're no longer frightened.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weakness",
+     "value": "spirit 20"
+    }
+   ]
+  }
+ },
+ {
+  "id": "d4015e0d9808c581d12d1cd9",
+  "name": "Caldera Oni",
+  "why": "\"While frightened this way, their weakness to spirit damage is increased by 5\": it was 20 at all times",
+  "ops": [
+   {
+    "remove": "data.actions[Bean Panic].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Bean Panic].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Bean Panic].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Bean Panic].data.effects",
+    "row": {
+     "name": "Bean Panic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5990076b90acf6d0c3bf0044",
+  "name": "Distracting Frolic",
+  "why": "\"The target ally can roll the save twice and take the better result\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "field": "saving-throw",
+     "value": "keep-higher"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b1bdd6d617521defd6c79682",
+  "name": "Soul Lock (Healing)",
+  "why": "\"The fiend gains fast healing 5 for 1 minute\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "fastHealing",
+     "value": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "6ae5f50a2476a04c9499475f",
+  "name": "Cassisian",
+  "why": "\"dealing 2d6 cold or fire damage\": the buttons had no dice; the dog has \"Scent (imprecise) 30 feet\" and \"piercing plus Knockdown\"",
+  "ops": [
+   {
+    "unlink": "data.actions[Eye Beams].data.description",
+    "find": "cold"
+   },
+   {
+    "button": "data.actions[Eye Beams].data.description",
+    "find": "cold",
+    "kind": "damage",
+    "formula": "2d6 cold",
+    "nth": 2
+   },
+   {
+    "unlink": "data.actions[Eye Beams].data.description",
+    "find": "fire"
+   },
+   {
+    "button": "data.actions[Eye Beams].data.description",
+    "find": "fire",
+    "kind": "damage",
+    "formula": "2d6 fire"
+   },
+   {
+    "mend": "data.actions[Change Shape].data.description",
+    "find": "<li>,</li>",
+    "to": "<li>Scent (Imprecise) 30 feet,</li>",
+    "reason": "A link the conversion lost, name and all"
+   },
+   {
+    "mend": "data.actions[Change Shape].data.description",
+    "find": "Athletics 1d20+6 (",
+    "to": "Athletics (",
+    "reason": "Raw roll code beside its button"
+   },
+   {
+    "mend": "data.actions[Change Shape].data.description",
+    "find": "1d6+2 piercing plus </li>",
+    "to": "1d6+2 piercing plus <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b63098f707bc705e0d26a243&quot;,&quot;name&quot;:&quot;Knockdown&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Knockdown&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Knockdown&quot;,&quot;type&quot;:&quot;actions&quot;}\">Knockdown</record-link></li>",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "63e403498bde9b21dde51ab0",
+  "name": "Cave Worm",
+  "why": "\"The Strike deals bludgeoning damage depending on the size of the projectile\": the buttons were untyped and the Strike rolled 1d6; the stinger delivers \"Cave Worm Venom\"",
+  "ops": [
+   {
+    "set": "data.attacks[Regurgitate].data.damageRolls",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Regurgitate].data.damage",
+    "to": ""
+   },
+   {
+    "set": "data.attacks[Regurgitate].data.damageTooltip",
+    "to": "Roll damage"
+   },
+   {
+    "set": "data.attacks[Regurgitate].data.criticalTooltip",
+    "to": "Critical damage"
+   },
+   {
+    "set": "data.attacks[Regurgitate].fields.critical.hidden",
+    "to": true
+   },
+   {
+    "set": "data.attacks[Regurgitate].fields.damage.hidden",
+    "to": true
+   },
+   {
+    "unlink": "data.actions[Regurgitate].data.description",
+    "find": "2d6+13"
+   },
+   {
+    "button": "data.actions[Regurgitate].data.description",
+    "find": "2d6+13",
+    "kind": "damage",
+    "formula": "2d6+13 bludgeoning"
+   },
+   {
+    "unlink": "data.actions[Regurgitate].data.description",
+    "find": "3d6+13"
+   },
+   {
+    "button": "data.actions[Regurgitate].data.description",
+    "find": "3d6+13",
+    "kind": "damage",
+    "formula": "3d6+13 bludgeoning"
+   },
+   {
+    "unlink": "data.actions[Regurgitate].data.description",
+    "find": "4d6+13"
+   },
+   {
+    "button": "data.actions[Regurgitate].data.description",
+    "find": "4d6+13",
+    "kind": "damage",
+    "formula": "4d6+13 bludgeoning"
+   },
+   {
+    "unlink": "data.actions[Regurgitate].data.description",
+    "find": "5d6+13"
+   },
+   {
+    "button": "data.actions[Regurgitate].data.description",
+    "find": "5d6+13",
+    "kind": "damage",
+    "formula": "5d6+13 bludgeoning"
+   },
+   {
+    "unlink": "data.actions[Regurgitate].data.description",
+    "find": "6d6+13"
+   },
+   {
+    "button": "data.actions[Regurgitate].data.description",
+    "find": "6d6+13",
+    "kind": "damage",
+    "formula": "6d6+13 bludgeoning"
+   },
+   {
+    "set": "data.attacks[Stinger].data.attackEffects",
+    "to": [
+     "Cave Worm Venom"
+    ]
+   },
+   {
+    "set": "data.attacks[Stinger].data.attackEffectsLabel",
+    "to": "(plus Cave Worm Venom)"
+   }
+  ]
+ },
+ {
+  "id": "eb5828818a1117b1292a5fe7",
+  "name": "Charnel Creation",
+  "why": "\"it gains 2d4 HP\": the button dealt damage",
+  "ops": [
+   {
+    "unlink": "data.actions[Electric Healing].data.description",
+    "find": "2d4 HP"
+   },
+   {
+    "button": "data.actions[Electric Healing].data.description",
+    "find": "2d4 HP",
+    "kind": "heal",
+    "formula": "2d4"
+   }
+  ]
+ },
+ {
+  "id": "2a8489e3ff2c09c6147f683a",
+  "name": "Chimera",
+  "why": "\"an extra 2d6 damage of a type matching the damage dealt by its Dragon Breath\": no head could be picked, so it dealt nothing; \"deals 9d6 damage\": the buttons had no dice",
+  "ops": [
+   {
+    "remove": "data.actions[Draconic Bite].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Draconic Bite].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Draconic Bite].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Draconic Bite].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Draconic Bite].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 force",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Draconic Bite].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 spirit",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Draconic Bite].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 mental",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Draconic Bite].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 acid",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Draconic Bite].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 cold",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Draconic Bite].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 electricity",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Draconic Bite].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 fire",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Draconic Bite].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 sonic",
+     "active": false
+    }
+   },
+   {
+    "push": "data.actions[Draconic Bite].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 poison",
+     "active": false
+    }
+   },
+   {
+    "set": "data.actions[Draconic Bite].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Dragon Breath].data.toggleable",
+    "to": false
+   },
+   {
+    "unlink": "data.actions[Dragon Breath].data.description",
+    "find": "force"
+   },
+   {
+    "button": "data.actions[Dragon Breath].data.description",
+    "find": "force",
+    "kind": "damage",
+    "formula": "9d6 force"
+   },
+   {
+    "unlink": "data.actions[Dragon Breath].data.description",
+    "find": "spirit"
+   },
+   {
+    "button": "data.actions[Dragon Breath].data.description",
+    "find": "spirit",
+    "kind": "damage",
+    "formula": "9d6 spirit"
+   },
+   {
+    "unlink": "data.actions[Dragon Breath].data.description",
+    "find": "mental"
+   },
+   {
+    "button": "data.actions[Dragon Breath].data.description",
+    "find": "mental",
+    "kind": "damage",
+    "formula": "9d6 mental"
+   },
+   {
+    "unlink": "data.actions[Dragon Breath].data.description",
+    "find": "acid"
+   },
+   {
+    "button": "data.actions[Dragon Breath].data.description",
+    "find": "acid",
+    "kind": "damage",
+    "formula": "9d6 acid"
+   },
+   {
+    "unlink": "data.actions[Dragon Breath].data.description",
+    "find": "cold"
+   },
+   {
+    "button": "data.actions[Dragon Breath].data.description",
+    "find": "cold",
+    "kind": "damage",
+    "formula": "9d6 cold"
+   },
+   {
+    "unlink": "data.actions[Dragon Breath].data.description",
+    "find": "electricity"
+   },
+   {
+    "button": "data.actions[Dragon Breath].data.description",
+    "find": "electricity",
+    "kind": "damage",
+    "formula": "9d6 electricity"
+   },
+   {
+    "unlink": "data.actions[Dragon Breath].data.description",
+    "find": "fire"
+   },
+   {
+    "button": "data.actions[Dragon Breath].data.description",
+    "find": "fire",
+    "kind": "damage",
+    "formula": "9d6 fire"
+   },
+   {
+    "unlink": "data.actions[Dragon Breath].data.description",
+    "find": "sonic"
+   },
+   {
+    "button": "data.actions[Dragon Breath].data.description",
+    "find": "sonic",
+    "kind": "damage",
+    "formula": "9d6 sonic"
+   },
+   {
+    "unlink": "data.actions[Dragon Breath].data.description",
+    "find": "poison"
+   },
+   {
+    "button": "data.actions[Dragon Breath].data.description",
+    "find": "poison",
+    "kind": "damage",
+    "formula": "9d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "ff23118a3dc2d4742e3cf572",
+  "name": "Aura: Harmonizing Aura",
+  "why": "\"Enemies in the aura take a -2 status penalty to sonic damage rolls and a -1 status penalty to AC and all saves against sonic and auditory effects\" was missing; the allies' bonuses belong to the allies' effect",
+  "ops": [
+   {
+    "remove": "rules[3]"
+   },
+   {
+    "remove": "rules[2]"
+   },
+   {
+    "remove": "rules[1]"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "20",
+      "color": "#4426D8",
+      "faction": "enemy",
+      "effectId": "eb748b9002accd221b8b02ac"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "43f9b761886cada81f1ee44f",
+  "name": "Coil Spy",
+  "why": "\"a -2 circumstance penalty to ... saving throws against afflictions\"",
+  "ops": [
+   {
+    "push": "data.actions[Thin of Blood].data.modifiers",
+    "row": {
+     "type": "savePenalty",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "curse",
+        "disease",
+        "poison"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "17132702771e80fc9fdfd0c4",
+  "name": "Con Rit",
+  "why": "\"2d10 poison\" at stage 3 did nothing; Spit Venom deals 2d10 poison and 2d10 bludgeoning, and its button's formula didn't work",
+  "ops": [
+   {
+    "set": "data.actions[Con Rit Venom].data.affliction.stages",
+    "to": [
+     {
+      "text": "1d10 poison Damage (1 round)",
+      "damage": [
+       "1d10 poison"
+      ],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      }
+     },
+     {
+      "text": "2d10 poison Damage and Off-Guard (1 round)",
+      "damage": [
+       "2d10 poison"
+      ],
+      "conditions": [
+       {
+        "name": "Off-Guard",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      }
+     },
+     {
+      "text": "2d10 poison, off-guard, and Slowed 1 (1 round)",
+      "damage": [
+       "2d10 poison"
+      ],
+      "conditions": [
+       {
+        "name": "Slowed",
+        "value": 1
+       },
+       {
+        "name": "Off-Guard",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      }
+     }
+    ]
+   },
+   {
+    "button": "data.actions[Con Rit Venom].data.description",
+    "find": "2d10 poison",
+    "kind": "damage",
+    "formula": "2d10 poison",
+    "nth": 1
+   },
+   {
+    "mend": "data.actions[Spit Venom].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d10[poison],2d10 bludgeoning', 'standard', '2d10[poison],2d10 bludgeoning Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d10[poison],2d10 bludgeoning Damage&quot;},&quot;tooltip&quot;:&quot;2d10[poison],2d10 bludgeoning Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d10[poison],2d10 bludgeoning</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d10 poison + 2d10 bludgeoning', 'standard', '2d10 poison plus 2d10 bludgeoning')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d10 poison plus 2d10 bludgeoning&quot;},&quot;tooltip&quot;:&quot;2d10 poison plus 2d10 bludgeoning&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d10 poison plus 2d10 bludgeoning</record-link>",
+    "reason": "Raw damage code in the button"
+   }
+  ]
+ },
+ {
+  "id": "12f435869155e2b287fb5bf1",
+  "name": "Conspirator Dragon (Adult, Spellcaster)",
+  "why": "\"The transformation has the effects of Change Shape, except...\"",
+  "ops": [
+   {
+    "mend": "data.actions[Conjure Disguise].data.description",
+    "find": "the effects of , except",
+    "to": "the effects of <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d61eb73bbfb00b28a52b6f77&quot;,&quot;name&quot;:&quot;Change Shape&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Change Shape&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Change Shape&quot;,&quot;type&quot;:&quot;actions&quot;}\">Change Shape</record-link>, except",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "6715f91ae9930b7529958f5c",
+  "name": "Conspirator Dragon (Adult)",
+  "why": "\"The transformation has the effects of Change Shape, except...\"",
+  "ops": [
+   {
+    "mend": "data.actions[Conjure Disguise].data.description",
+    "find": "the effects of , except",
+    "to": "the effects of <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d61eb73bbfb00b28a52b6f77&quot;,&quot;name&quot;:&quot;Change Shape&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Change Shape&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Change Shape&quot;,&quot;type&quot;:&quot;actions&quot;}\">Change Shape</record-link>, except",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "8ba085889b105fd923327c1c",
+  "name": "Conspirator Dragon (Ancient, Spellcaster)",
+  "why": "\"The transformation has the effects of Change Shape, except...\"",
+  "ops": [
+   {
+    "mend": "data.actions[Conjure Disguise].data.description",
+    "find": "the effects of , except",
+    "to": "the effects of <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d61eb73bbfb00b28a52b6f77&quot;,&quot;name&quot;:&quot;Change Shape&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Change Shape&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Change Shape&quot;,&quot;type&quot;:&quot;actions&quot;}\">Change Shape</record-link>, except",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "4556d2b119cbe47d980429aa",
+  "name": "Conspirator Dragon (Ancient)",
+  "why": "\"The transformation has the effects of Change Shape, except...\"",
+  "ops": [
+   {
+    "mend": "data.actions[Conjure Disguise].data.description",
+    "find": "the effects of , except",
+    "to": "the effects of <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d61eb73bbfb00b28a52b6f77&quot;,&quot;name&quot;:&quot;Change Shape&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Change Shape&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Change Shape&quot;,&quot;type&quot;:&quot;actions&quot;}\">Change Shape</record-link>, except",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "a06c54bbf51a88c5a54f8276",
+  "name": "Conspirator Dragon (Young, Spellcaster)",
+  "why": "\"The transformation has the effects of Change Shape, except...\"",
+  "ops": [
+   {
+    "mend": "data.actions[Conjure Disguise].data.description",
+    "find": "the effects of , except",
+    "to": "the effects of <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d61eb73bbfb00b28a52b6f77&quot;,&quot;name&quot;:&quot;Change Shape&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Change Shape&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Change Shape&quot;,&quot;type&quot;:&quot;actions&quot;}\">Change Shape</record-link>, except",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "841e05af2b5a3afc6960c18f",
+  "name": "Conspirator Dragon (Young)",
+  "why": "\"The transformation has the effects of Change Shape, except...\"",
+  "ops": [
+   {
+    "mend": "data.actions[Conjure Disguise].data.description",
+    "find": "the effects of , except",
+    "to": "the effects of <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d61eb73bbfb00b28a52b6f77&quot;,&quot;name&quot;:&quot;Change Shape&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Change Shape&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Change Shape&quot;,&quot;type&quot;:&quot;actions&quot;}\">Change Shape</record-link>, except",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "b3e28595c44a5508f7814249",
+  "name": "Crawling Hand",
+  "why": "\"a +1 circumstance bonus to Perception checks ... to Survival checks\": both were untyped",
+  "ops": [
+   {
+    "set": "data.actions[Mark Quarry].data.modifiers[0].data.modifierType",
+    "to": "circumstance"
+   },
+   {
+    "set": "data.actions[Mark Quarry].data.modifiers[1].data.modifierType",
+    "to": "circumstance"
+   }
+  ]
+ },
+ {
+  "id": "a59f1c1179c9f09a7f8ef97a",
+  "name": "Crocodile",
+  "why": "\"a jaws Strike with a +2 circumstance bonus to the attack roll\"",
+  "ops": [
+   {
+    "push": "data.actions[Death Roll].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "active": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "f6787b7605d1dcc6cd7267a8",
+  "name": "Cuckoo Hag",
+  "why": "\"have a +4 circumstance bonus to this check\"; Change Shape adds no damage die; the coven's spell names were lost",
+  "ops": [
+   {
+    "push": "data.actions[Sound Imitation].data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "deception",
+     "value": 4,
+     "active": false
+    }
+   },
+   {
+    "remove": "data.actions[Change Shape].data.modifiers[0]"
+   },
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "up to 5th: , , , , , , , , and . Individual",
+    "to": "up to 5th: <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6645192348fb3d8b75cc86a&quot;,&quot;name&quot;:&quot;Augury&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Augury&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/augury.webp&quot;},&quot;tooltip&quot;:&quot;Augury&quot;,&quot;type&quot;:&quot;spells&quot;}\">augury</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;46f712ecb1de0af339dd793e&quot;,&quot;name&quot;:&quot;Charm&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Charm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/charm.webp&quot;},&quot;tooltip&quot;:&quot;Charm&quot;,&quot;type&quot;:&quot;spells&quot;}\">charm</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d80c5575b9a7e2453e2fb42e&quot;,&quot;name&quot;:&quot;Clairaudience&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairaudience&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/orb-hand-green.webp&quot;},&quot;tooltip&quot;:&quot;Clairaudience&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairaudience</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0a980eadbc6ccf665a9a3665&quot;,&quot;name&quot;:&quot;Clairvoyance&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairvoyance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/clairvoyance.webp&quot;},&quot;tooltip&quot;:&quot;Clairvoyance&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairvoyance</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f2e947bb9917b849502638d1&quot;,&quot;name&quot;:&quot;Dream Message&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dream Message&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/trades/music-singing-voice-blue.webp&quot;},&quot;tooltip&quot;:&quot;Dream Message&quot;,&quot;type&quot;:&quot;spells&quot;}\">dream message</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8941b7a86d75ce87f2bc612d&quot;,&quot;name&quot;:&quot;Illusory Disguise&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Disguise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/illusory-disguise.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Disguise&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory disguise</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d06db9937d258e39e8ce2058&quot;,&quot;name&quot;:&quot;Illusory Scene&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Scene&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/environment/wilderness/cave-entrance-vulcano.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Scene&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory scene</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;998e18ddfe1403b21b88c3c6&quot;,&quot;name&quot;:&quot;Scouting Eye&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Scouting Eye&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/prying-eye.webp&quot;},&quot;tooltip&quot;:&quot;Scouting Eye&quot;,&quot;type&quot;:&quot;spells&quot;}\">scouting eye</record-link></em>, and <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8631ebbc6ff79bce72a97b3b&quot;,&quot;name&quot;:&quot;Talking Corpse&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Talking Corpse&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/talking-corpse.webp&quot;},&quot;tooltip&quot;:&quot;Talking Corpse&quot;,&quot;type&quot;:&quot;spells&quot;}\">talking corpse</record-link></em>. Individual",
+    "reason": "A link the conversion lost, name and all"
+   },
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "the 8th-rank  spell and all",
+    "to": "the 8th-rank <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;339e0ce9620d35baa14df783&quot;,&quot;name&quot;:&quot;Cursed Metamorphosis&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Cursed Metamorphosis&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/creatures/amphibians/frog-confused-green-blue.webp&quot;},&quot;tooltip&quot;:&quot;Cursed Metamorphosis&quot;,&quot;type&quot;:&quot;spells&quot;}\">cursed metamorphosis</record-link></em> spell and all",
+    "reason": "A link the conversion lost, name and all"
+   },
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "can also cast the  ritual",
+    "to": "can also cast the <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;62bfd081ec9f3afd8f5af69d&quot;,&quot;name&quot;:&quot;Control Weather&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Control Weather&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/lightning/bolts-salvo-clouds-sky.webp&quot;},&quot;tooltip&quot;:&quot;Control Weather&quot;,&quot;type&quot;:&quot;spells&quot;}\">control weather</record-link></em> ritual",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "7747babae419fdafefd35ffb",
+  "name": "Daeodon",
+  "why": "\"As long as it moved at least 20 feet, it gains a +2 circumstance bonus to its attack roll\"",
+  "ops": [
+   {
+    "push": "data.actions[Daeodon Charge].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "active": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "337bac4e702fce4b0c63f79c",
+  "name": "Deadly Mantis",
+  "why": "\"If it hits, it automatically Grabs the target\"",
+  "ops": [
+   {
+    "mend": "data.actions[Leaping Grab].data.description",
+    "find": "automatically  the",
+    "to": "automatically <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;522a91054887adb9d70be7d2&quot;,&quot;name&quot;:&quot;Grab&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grab&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Grab&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grabs</record-link> the",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "697a9fd854e66129aa357d56",
+  "name": "Dero Magister",
+  "why": "\"healing themself or an ally in reach\": the button dealt damage",
+  "ops": [
+   {
+    "unlink": "data.actions[Dero Medicine].data.description",
+    "find": "2d8+10 Hit Points"
+   },
+   {
+    "button": "data.actions[Dero Medicine].data.description",
+    "find": "2d8+10 Hit Points",
+    "kind": "heal",
+    "formula": "2d8+10"
+   }
+  ]
+ },
+ {
+  "id": "b96f39d559901a79d744e781",
+  "name": "Dero Stalker",
+  "why": "\"healing themself or an ally in reach\": the button dealt damage",
+  "ops": [
+   {
+    "unlink": "data.actions[Dero Medicine].data.description",
+    "find": "2d8 Hit Points"
+   },
+   {
+    "button": "data.actions[Dero Medicine].data.description",
+    "find": "2d8 Hit Points",
+    "kind": "heal",
+    "formula": "2d8"
+   }
+  ]
+ },
+ {
+  "id": "5ace42d27ba587607820e6ca",
+  "name": "Dero Strangler",
+  "why": "\"healing themself or an ally in reach\": the button dealt damage; Strangle's \"+2 circumstance bonus\" asked for two actions at once",
+  "ops": [
+   {
+    "unlink": "data.actions[Dero Medicine].data.description",
+    "find": "2d8 Hit Points"
+   },
+   {
+    "button": "data.actions[Dero Medicine].data.description",
+    "find": "2d8 Hit Points",
+    "kind": "heal",
+    "formula": "2d8"
+   },
+   {
+    "set": "data.actions[Strangle].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Strangle].data.modifiers[0].data.active",
+    "to": false
+   }
+  ]
+ }
+]

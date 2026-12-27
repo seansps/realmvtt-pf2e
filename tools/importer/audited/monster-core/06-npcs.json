@@ -1,0 +1,681 @@
+[
+ {
+  "id": "919794a10068efb90336c281",
+  "name": "Dezullon",
+  "why": "Stage 4 is \"as Stage 3 and permanently forget the last hour\": it took stage 3's conditions away",
+  "ops": [
+   {
+    "set": "data.actions[Amnesia Venom].data.affliction.stages",
+    "to": [
+     {
+      "text": "Off-Guard (1 round)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Off-Guard",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      }
+     },
+     {
+      "text": "off-guard and Clumsy 1 (1 round)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Clumsy",
+        "value": 1
+       },
+       {
+        "name": "Off-Guard",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      }
+     },
+     {
+      "text": "Confused, off-guard, and Clumsy 2 (1 round)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Confused",
+        "value": 1
+       },
+       {
+        "name": "Clumsy",
+        "value": 2
+       },
+       {
+        "name": "Off-Guard",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      }
+     },
+     {
+      "text": "as Stage 3 and permanently forget the last hour (1 round)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Confused",
+        "value": 1
+       },
+       {
+        "name": "Clumsy",
+        "value": 2
+       },
+       {
+        "name": "Off-Guard",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "13e08f2907fde9ffd1eebb49",
+  "name": "Dhampir Wizard",
+  "why": "Void healing did nothing: it was healed by vitality and harmed by void",
+  "ops": [
+   {
+    "push": "data.actions[Void Healing].data.modifiers",
+    "row": {
+     "type": "voidHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "3c078d82906b8bbba2072c53",
+  "name": "Dire Wolf",
+  "why": "\"A creature Mounts or uses the Command an Animal action while riding the monster\"",
+  "ops": [
+   {
+    "mend": "data.actions[Buck].data.description",
+    "find": "A creature  or uses the  action",
+    "to": "A creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;1282df88e257493b38d0e3d8&quot;,&quot;name&quot;:&quot;Mount&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Mount&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Mount&quot;,&quot;type&quot;:&quot;actions&quot;}\">Mounts</record-link> or uses the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;000443d0d3a6fac5aa6862a2&quot;,&quot;name&quot;:&quot;Command an Animal&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Command an Animal&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Command an Animal&quot;,&quot;type&quot;:&quot;actions&quot;}\">Command an Animal</record-link> action",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "c3ec88332a50d74a33695a66",
+  "name": "Duskwalker Ghost Hunter",
+  "why": "\"+1 status to all saves vs. death effects\" was an immunity to nothing; \"an additional 2 spirit damage\" was untyped",
+  "ops": [
+   {
+    "remove": "data.actions[+1 Status to All Saves vs. Death Effects].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[+1 Status to All Saves vs. Death Effects].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "death"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Spirit Hunter].data.modifiers[3].data.value",
+    "to": "2 spirit"
+   },
+   {
+    "set": "data.actions[Spirit Hunter].data.modifiers[3].data.valueType",
+    "to": "string"
+   }
+  ]
+ },
+ {
+  "id": "ad30ecebb8877342abdebc55",
+  "name": "Elemental Inferno",
+  "why": "\"to each creature in a 10-foot emanation\"; the 3d6 added to fire damage was untyped",
+  "ops": [
+   {
+    "mend": "data.actions[Explosion].data.description",
+    "find": "@Template[emanation|distance:10|traits:fire,damaging-effect]",
+    "to": "10 ft. Emanation",
+    "reason": "Raw template code"
+   },
+   {
+    "unlink": "data.actions[Blue Flames].data.description",
+    "find": "3d6"
+   },
+   {
+    "button": "data.actions[Blue Flames].data.description",
+    "find": "3d6",
+    "kind": "damage",
+    "formula": "3d6 fire"
+   }
+  ]
+ },
+ {
+  "id": "407275baf0b0dd62f1a4576d",
+  "name": "Elemental Tsunami",
+  "why": "\"The monster attempts to Reposition the creature\"",
+  "ops": [
+   {
+    "mend": "data.actions[Push or Pull 10 feet].data.description",
+    "find": "attempts to  the creature, moving",
+    "to": "attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fb7993176bfc88f72b8b18c0&quot;,&quot;name&quot;:&quot;Reposition&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Reposition&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Reposition&quot;,&quot;type&quot;:&quot;actions&quot;}\">Reposition</record-link> the creature, moving",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "822f2391893efba2fa7a6615",
+  "name": "Elephant",
+  "why": "The trunk Strike deals no damage, only Grabbing Trunk: it rolled 1d6 bludgeoning",
+  "ops": [
+   {
+    "set": "data.attacks[Trunk].data.damageRolls",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Trunk].data.damage",
+    "to": ""
+   },
+   {
+    "set": "data.attacks[Trunk].data.damageTooltip",
+    "to": "Roll damage"
+   },
+   {
+    "set": "data.attacks[Trunk].data.criticalTooltip",
+    "to": "Critical damage"
+   },
+   {
+    "set": "data.attacks[Trunk].fields.critical.hidden",
+    "to": true
+   },
+   {
+    "set": "data.attacks[Trunk].fields.damage.hidden",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "7fbcc3bc2a8e66ced2655d4c",
+  "name": "Elf Ranger",
+  "why": "\"each strike takes a -2 penalty\"",
+  "ops": [
+   {
+    "push": "data.actions[Double Shot].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "none",
+     "field": "all",
+     "value": 2,
+     "active": false
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Inspiring Presence (20 ft)",
+  "from": "5ffdca27d21d10752681d666",
+  "why": "\"20 feet ... Creatures within the aura gain a +1 status bonus to saving throws and skill checks\"",
+  "record": {
+   "description": "<p>20 feet. Creatures within the aura gain a +1 status bonus to saving throws and skill checks. The dragon can't gain the benefit of their own aura.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "20",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "5ffdca27d21d10752681d666"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Inspiring Presence (40 ft)",
+  "from": "5ffdca27d21d10752681d666",
+  "why": "\"40 feet ... Creatures within the aura gain a +1 status bonus to saving throws and skill checks\"",
+  "record": {
+   "description": "<p>40 feet. Creatures within the aura gain a +1 status bonus to saving throws and skill checks. The dragon can't gain the benefit of their own aura.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "40",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "5ffdca27d21d10752681d666"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Inspiring Presence (60 ft)",
+  "from": "5ffdca27d21d10752681d666",
+  "why": "\"60 feet ... Creatures within the aura gain a +1 status bonus to saving throws and skill checks\"",
+  "record": {
+   "description": "<p>60 feet. Creatures within the aura gain a +1 status bonus to saving throws and skill checks. The dragon can't gain the benefit of their own aura.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "60",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "5ffdca27d21d10752681d666"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "df7965f35022c207e9a87ab1",
+  "name": "Empyreal Dragon (Adult, Spellcaster)",
+  "why": "\"Creatures within the aura gain a +1 status bonus to saving throws and skill checks\": its aura was another creature's, and gave nothing; \"Each creature recovers 7d8 Hit Points\" dealt damage",
+  "ops": [
+   {
+    "mend": "data.actions[Inspiring Presence].data.description",
+    "find": " <em>(See <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b726df35226f4a9b582ba31b&quot;,&quot;name&quot;:&quot;Aura: Aura&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Aura&quot;},&quot;tooltip&quot;:&quot;Aura: Aura&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Aura</record-link>)</em>",
+    "to": "",
+    "reason": "A link the conversion added, to the wrong aura"
+   },
+   {
+    "push": "data.actions[Inspiring Presence].data.effects",
+    "row": {
+     "name": "Aura: Inspiring Presence (40 ft)"
+    }
+   },
+   {
+    "unlink": "data.actions[Halo Pulse].data.description",
+    "find": "7d8 Hit Points"
+   },
+   {
+    "button": "data.actions[Halo Pulse].data.description",
+    "find": "7d8 Hit Points",
+    "kind": "heal",
+    "formula": "7d8"
+   }
+  ]
+ },
+ {
+  "id": "f31ce8d9619b2d27887b2241",
+  "name": "Empyreal Dragon (Adult)",
+  "why": "\"Creatures within the aura gain a +1 status bonus to saving throws and skill checks\": its aura was another creature's, and gave nothing; \"Each creature recovers 7d8 Hit Points\" dealt damage",
+  "ops": [
+   {
+    "mend": "data.actions[Inspiring Presence].data.description",
+    "find": " <em>(See <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b726df35226f4a9b582ba31b&quot;,&quot;name&quot;:&quot;Aura: Aura&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Aura&quot;},&quot;tooltip&quot;:&quot;Aura: Aura&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Aura</record-link>)</em>",
+    "to": "",
+    "reason": "A link the conversion added, to the wrong aura"
+   },
+   {
+    "push": "data.actions[Inspiring Presence].data.effects",
+    "row": {
+     "name": "Aura: Inspiring Presence (40 ft)"
+    }
+   },
+   {
+    "unlink": "data.actions[Halo Pulse].data.description",
+    "find": "7d8 Hit Points"
+   },
+   {
+    "button": "data.actions[Halo Pulse].data.description",
+    "find": "7d8 Hit Points",
+    "kind": "heal",
+    "formula": "7d8"
+   }
+  ]
+ },
+ {
+  "id": "88c89afce9933925ba2e417f",
+  "name": "Empyreal Dragon (Ancient, Spellcaster)",
+  "why": "\"Creatures within the aura gain a +1 status bonus to saving throws and skill checks\": its aura was another creature's, and gave nothing; \"Each creature recovers 9d8 Hit Points\" dealt damage",
+  "ops": [
+   {
+    "mend": "data.actions[Inspiring Presence].data.description",
+    "find": " <em>(See <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b726df35226f4a9b582ba31b&quot;,&quot;name&quot;:&quot;Aura: Aura&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Aura&quot;},&quot;tooltip&quot;:&quot;Aura: Aura&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Aura</record-link>)</em>",
+    "to": "",
+    "reason": "A link the conversion added, to the wrong aura"
+   },
+   {
+    "push": "data.actions[Inspiring Presence].data.effects",
+    "row": {
+     "name": "Aura: Inspiring Presence (60 ft)"
+    }
+   },
+   {
+    "unlink": "data.actions[Halo Pulse].data.description",
+    "find": "9d8 Hit Points"
+   },
+   {
+    "button": "data.actions[Halo Pulse].data.description",
+    "find": "9d8 Hit Points",
+    "kind": "heal",
+    "formula": "9d8"
+   }
+  ]
+ },
+ {
+  "id": "6728ae89928bf36a210d73dc",
+  "name": "Empyreal Dragon (Ancient)",
+  "why": "\"Creatures within the aura gain a +1 status bonus to saving throws and skill checks\": its aura was another creature's, and gave nothing; \"Each creature recovers 9d8 Hit Points\" dealt damage",
+  "ops": [
+   {
+    "mend": "data.actions[Inspiring Presence].data.description",
+    "find": " <em>(See <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b726df35226f4a9b582ba31b&quot;,&quot;name&quot;:&quot;Aura: Aura&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Aura&quot;},&quot;tooltip&quot;:&quot;Aura: Aura&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Aura</record-link>)</em>",
+    "to": "",
+    "reason": "A link the conversion added, to the wrong aura"
+   },
+   {
+    "push": "data.actions[Inspiring Presence].data.effects",
+    "row": {
+     "name": "Aura: Inspiring Presence (60 ft)"
+    }
+   },
+   {
+    "unlink": "data.actions[Halo Pulse].data.description",
+    "find": "9d8 Hit Points"
+   },
+   {
+    "button": "data.actions[Halo Pulse].data.description",
+    "find": "9d8 Hit Points",
+    "kind": "heal",
+    "formula": "9d8"
+   }
+  ]
+ },
+ {
+  "id": "4a460e75984bee2698cf1b7e",
+  "name": "Empyreal Dragon (Young, Spellcaster)",
+  "why": "\"Creatures within the aura gain a +1 status bonus to saving throws and skill checks\": its aura was another creature's, and gave nothing; \"Each creature recovers 5d8 Hit Points\" dealt damage",
+  "ops": [
+   {
+    "mend": "data.actions[Inspiring Presence].data.description",
+    "find": " <em>(See <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b726df35226f4a9b582ba31b&quot;,&quot;name&quot;:&quot;Aura: Aura&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Aura&quot;},&quot;tooltip&quot;:&quot;Aura: Aura&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Aura</record-link>)</em>",
+    "to": "",
+    "reason": "A link the conversion added, to the wrong aura"
+   },
+   {
+    "push": "data.actions[Inspiring Presence].data.effects",
+    "row": {
+     "name": "Aura: Inspiring Presence (20 ft)"
+    }
+   },
+   {
+    "unlink": "data.actions[Halo Pulse].data.description",
+    "find": "5d8 Hit Points"
+   },
+   {
+    "button": "data.actions[Halo Pulse].data.description",
+    "find": "5d8 Hit Points",
+    "kind": "heal",
+    "formula": "5d8"
+   }
+  ]
+ },
+ {
+  "id": "4db8b1382ffbdee2ef6d76bc",
+  "name": "Empyreal Dragon (Young)",
+  "why": "\"Creatures within the aura gain a +1 status bonus to saving throws and skill checks\": its aura was another creature's, and gave nothing; \"Each creature recovers 5d8 Hit Points\" dealt damage",
+  "ops": [
+   {
+    "mend": "data.actions[Inspiring Presence].data.description",
+    "find": " <em>(See <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b726df35226f4a9b582ba31b&quot;,&quot;name&quot;:&quot;Aura: Aura&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Aura&quot;},&quot;tooltip&quot;:&quot;Aura: Aura&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Aura</record-link>)</em>",
+    "to": "",
+    "reason": "A link the conversion added, to the wrong aura"
+   },
+   {
+    "push": "data.actions[Inspiring Presence].data.effects",
+    "row": {
+     "name": "Aura: Inspiring Presence (20 ft)"
+    }
+   },
+   {
+    "unlink": "data.actions[Halo Pulse].data.description",
+    "find": "5d8 Hit Points"
+   },
+   {
+    "button": "data.actions[Halo Pulse].data.description",
+    "find": "5d8 Hit Points",
+    "kind": "heal",
+    "formula": "5d8"
+   }
+  ]
+ },
+ {
+  "id": "40f4d2d6098f57c8829954ef",
+  "name": "Faydhaan",
+  "why": "\"(4d6 on a critical hit)\" is persistent bleed too",
+  "ops": [
+   {
+    "unlink": "data.actions[Skewer].data.description",
+    "find": "4d6"
+   },
+   {
+    "button": "data.actions[Skewer].data.description",
+    "find": "4d6",
+    "kind": "damage",
+    "formula": "4d6 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "7c30081b36a1fca116fc69bc",
+  "name": "Fire Scamp",
+  "why": "A fire elemental healed by touching fire: its immunity to fire was missing",
+  "ops": [
+   {
+    "set": "data.immunities",
+    "to": [
+     {
+      "_id": "574e4d3d-0cbb-40ca-97d0-4fd41f3f5f49",
+      "name": "New IWR",
+      "unidentifiedName": "IWR",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "bleed"
+      },
+      "fields": {
+       "doubleVs": {
+        "hidden": true
+       },
+       "valueBox": {
+        "hidden": true
+       }
+      }
+     },
+     {
+      "_id": "dcc8c30709e93843807d6609",
+      "name": "New IWR",
+      "unidentifiedName": "IWR",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fire"
+      },
+      "fields": {
+       "doubleVs": {
+        "hidden": true
+       },
+       "valueBox": {
+        "hidden": true
+       }
+      }
+     },
+     {
+      "_id": "5c0e5448-c031-4630-99e8-b1fa5a464f6f",
+      "name": "New IWR",
+      "unidentifiedName": "IWR",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "paralyzed"
+      },
+      "fields": {
+       "doubleVs": {
+        "hidden": true
+       },
+       "valueBox": {
+        "hidden": true
+       }
+      }
+     },
+     {
+      "_id": "0cdcedd5-e343-48ca-bc2d-1454a403cc9b",
+      "name": "New IWR",
+      "unidentifiedName": "IWR",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "poison"
+      },
+      "fields": {
+       "doubleVs": {
+        "hidden": true
+       },
+       "valueBox": {
+        "hidden": true
+       }
+      }
+     },
+     {
+      "_id": "5b3dd75d-6510-4acc-8bc8-1b5e82b5bde2",
+      "name": "New IWR",
+      "unidentifiedName": "IWR",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "sleep"
+      },
+      "fields": {
+       "doubleVs": {
+        "hidden": true
+       },
+       "valueBox": {
+        "hidden": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "bleed, fire, paralyzed, poison, sleep"
+   }
+  ]
+ },
+ {
+  "id": "1112a25cf16eb89cac8d8fe4",
+  "name": "Firewyrm",
+  "why": "7d6 fire and 2d8 persistent fire: the button's formula didn't work, and all of it was persistent",
+  "ops": [
+   {
+    "mend": "data.actions[Breath Fire].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('7d6[fire],2d8 fire', 'persistent', '7d6[fire],2d8 fire Persistent Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;7d6[fire],2d8 fire Persistent Damage&quot;},&quot;tooltip&quot;:&quot;7d6[fire],2d8 fire Persistent Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">7d6[fire],2d8 fire Persistent</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('7d6 fire and 2d8 persistent fire', 'standard', '7d6 fire plus 2d8 persistent fire')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;7d6 fire plus 2d8 persistent fire&quot;},&quot;tooltip&quot;:&quot;7d6 fire plus 2d8 persistent fire&quot;,&quot;type&quot;:&quot;macro&quot;}\">7d6 fire plus 2d8 persistent fire</record-link>",
+    "reason": "Raw damage code in the button"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Luminescent Aura",
+  "from": "18115e48049062c748f3a996",
+  "why": "\"The flash beetle's bioluminescent organs fill the area with bright light\"",
+  "record": {
+   "description": "<p>You fill a 10-foot emanation with bright light.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "value": {
+      "range": "10",
+      "intensity": 3,
+      "color": "#fff9a3",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "ccac4ffd9a0b6302bf2e0bce",
+  "name": "Flash Beetle",
+  "why": "\"fill the area with bright light\"",
+  "ops": [
+   {
+    "push": "data.actions[Luminescent Aura].data.effects",
+    "row": {
+     "name": "Luminescent Aura"
+    }
+   },
+   {
+    "set": "data.actions[Luminescent Aura].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "a40ec9b062a091bfb6c1788a",
+  "name": "Forest Troll",
+  "why": "\"a -4 circumstance penalty to their Perception DC against Deception checks\"",
+  "ops": [
+   {
+    "push": "data.actions[Easily Misled].data.modifiers",
+    "row": {
+     "type": "saveDCPenalty",
+     "modifierType": "circumstance",
+     "field": "perception",
+     "value": 4,
+     "predicate": [
+      {
+       "or": [
+        "action:create-a-diversion",
+        "action:feint",
+        "action:impersonate",
+        "action:lie"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
