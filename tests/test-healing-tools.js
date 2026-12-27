@@ -241,7 +241,7 @@ section("Fast healing, regeneration and ferocity (Q10)");
   assert("the button: dying 2, Dead off, then unconscious and prone", calls, [
     ["set", "troll", { "data.dying": 2 }],
     ["remove", "dead", "troll", undefined],
-    ["add", "Unconscious", "Prone", "troll"],
+    ["add", "Unconscious", "Blinded", "Off-Guard", "Prone", "troll"],
   ]);
   assertIncludes("... the chat says so", state.messages[0], "Forest Troll's regeneration");
 

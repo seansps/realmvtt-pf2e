@@ -2011,4 +2011,26 @@ section("creatures: construct armor, a Strike's die and type, words compared");
   assert("numbers as numbers", [same("self:level", 3), same("self:level", 4)].join(), "true,false");
 }
 
+section("a condition's button adds what it brings");
+{
+  const has = (...names) => ({ _id: "t", effects: names.map((name) => ({ _id: name, name })), effectIds: names });
+  const add = (names, token) => ctx.getMissingConditions(names, token).join(",");
+  assert("Prone brings off-guard", add(["Prone"], has()), "Prone,Off-Guard");
+  assert("already off-guard: still prone", add(["Prone"], has("Off-Guard")), "Prone");
+  assert("grabbed, then prone", add(["Prone"], has("Grabbed", "Off-Guard", "Immobilized")), "Prone");
+  assert("Grabbed and Restrained", [add(["Grabbed"], has()), add(["Restrained"], has("Off-Guard"))].join(" | "), "Grabbed,Off-Guard,Immobilized | Restrained,Immobilized");
+  assert("already prone: nothing", add(["Prone"], has("Prone", "Off-Guard")), "");
+  assert("values keep their stacks", add(["Frightened", "Frightened"], has("Frightened")), "Frightened,Frightened");
+  // The table matches the module's own effects
+  const fs = require("fs"), path = require("path");
+  const effects = fs.readFileSync(path.join(__dirname, "../tools/importer/data/player-core/effects.ndjson"), "utf8").trim().split("\n").map(JSON.parse);
+  const byId = new Map(effects.map((effect) => [effect._id, effect.name]));
+  const wrong = effects.filter((effect) => effect._condition).filter((effect) => {
+    const parts = (effect.rules || []).filter((rule) => rule.type === "addEffect").map((rule) => byId.get(rule.value.effectId)).sort().join();
+    const ours = ctx.getMissingConditions([effect.name], has()).slice(1).sort().join();
+    return effect.name !== "Dying" && parts !== ours;
+  }).map((effect) => effect.name);
+  assert("the same as the conditions' own rules", wrong.join(), "");
+}
+
 process.exitCode = summary();

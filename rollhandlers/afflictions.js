@@ -274,7 +274,7 @@ function applyAfflictionEffects(token, changes, stacks) {
     const list = Array(Math.max(0, count)).fill(name);
     if (!list.length) return;
     // A gain confirmed after the chain (immunity's Apply Anyway) adds alone
-    if (sent) api.addEffects(list, token);
+    if (sent) addConditionEffects(list, token);
     else conditionNames.push(...list);
   };
   const removals = changes.remove
@@ -288,7 +288,7 @@ function applyAfflictionEffects(token, changes, stacks) {
     changes.add.forEach(({ name, value }) => conditionNames.push(...Array(value).fill(name)));
     changes.gain.forEach(({ name, value }) => addConditionGain(token, name, value, addStacks(name)));
     sent = true;
-    if (conditionNames.length) api.addEffects(conditionNames, token);
+    if (conditionNames.length) addConditionEffects(conditionNames, token);
     if (stacks && stacks.to > stacks.from) {
       for (let i = stacks.from; i < stacks.to; i++) api.addEffect(stacks.name, token, stacks.duration);
     }

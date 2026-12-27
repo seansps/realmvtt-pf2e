@@ -270,7 +270,7 @@ section("Aquatic combat and drowning (Q39)");
   ctx.loseAir(token("h", "Hana", {}, { "Holding Breath": 2 }), 2);
   assert("out of air: both stacks spent, then unconscious and suffocating", calls.map((call) => call[0]), ["remove", "remove", "adds"]);
   assert("... one instance at a time", calls[0][3], { instanceIndex: 1 });
-  assert("... adds the conditions", calls[2], ["adds", "h", ["Unconscious", "Suffocating"]]);
+  assert("... adds the conditions", calls[2], ["adds", "h", ["Unconscious", "Blinded", "Off-Guard", "Prone", "Suffocating"]]);
 
   // The removals don't update the token passed in (as live)
   reset();

@@ -534,7 +534,7 @@ function useRegeneration(token, dying) {
   api.setValuesOnTokenById(token._id, token.recordType, { "data.dying": value });
   removeAddedConditions(token, { addedDead: true }, () => {
     if (!getTokenCondition(token, "unconscious")) {
-      api.addEffects(["Unconscious", "Prone"], token);
+      addConditionEffects(["Unconscious", "Prone"], token);
     }
   });
   const name = getCreatureName(token);

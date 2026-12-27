@@ -264,7 +264,7 @@ function getZeroHitPointsChanges(target, { critical = false, criticalLabel = "cr
     effects.push("Unconscious", "Prone");
   }
   if (effects.length > 0) {
-    api.addEffects(effects, target);
+    addConditionEffects(effects, target);
   }
 
   // Heroic Recovery: when the dying value would increase

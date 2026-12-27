@@ -126,7 +126,7 @@ function getTroopRoutLines(metadata, degree) {
 // Frightened as one gain: it takes the higher value, after Bravery-type
 // conditionGain modifiers and the immunity question
 function applyTroopFrightened(token, value) {
-  addConditionGain(token, "Frightened", value, (stacks) => api.addEffects(Array(stacks).fill("Frightened"), token));
+  addConditionGain(token, "Frightened", value, (stacks) => addConditionEffects(Array(stacks).fill("Frightened"), token));
 }
 
 // ----------------------------------------------------------- The GM panel

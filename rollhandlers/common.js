@@ -4680,6 +4680,41 @@ function updateAllAttributes(record, callback = undefined) {
   }
 }
 
+// The conditions a condition brings with it (their effects' addEffect rules)
+const CONDITION_PARTS = {
+  confused: ["Off-Guard"],
+  encumbered: ["Clumsy"],
+  grabbed: ["Off-Guard", "Immobilized"],
+  paralyzed: ["Off-Guard"],
+  prone: ["Off-Guard"],
+  restrained: ["Off-Guard", "Immobilized"],
+  unconscious: ["Blinded", "Off-Guard", "Prone"],
+};
+
+// The conditions to add for these: each with its parts, less those the
+// creature has. Ones with a value (frightened) stay as listed.
+function getMissingConditions(names, token) {
+  const list = [];
+  const add = (name, part) => {
+    const key = String(name).toLowerCase();
+    const single = part || CONDITION_PARTS[key] || ["off-guard", "immobilized", "blinded"].includes(key);
+    if (single && (list.includes(name) || getTokenCondition(token, name))) return;
+    list.push(name);
+    (CONDITION_PARTS[key] || []).forEach((other) => add(other, true));
+  };
+  names.forEach((name) => add(name, false));
+  return list;
+}
+
+// Adds effects by name in one write. api.addEffects leaves out what an
+// effect's addEffect rules add (Prone's Off-Guard), and api.addEffect adds
+// nothing at all when the creature already has one of them, so conditions are
+// listed in full, without those it has.
+function addConditionEffects(names, token, duration = undefined, value = undefined) {
+  const list = getMissingConditions(names, token);
+  if (list.length > 0) api.addEffects(list, token, duration, value);
+}
+
 // Get an effect macro for a given effect by its name and apply it a given number of times (max 4)
 function applyEffect(
   effectName,
@@ -4695,7 +4730,7 @@ function applyEffect(
       for (let i = 0; i < Math.min(gained, 4); i++) {
         effects.push(effectName);
       }
-      api.addEffects(effects, target, duration, value);
+      addConditionEffects(effects, target, duration, value);
     });
   });
 }
@@ -4898,7 +4933,7 @@ function confirmMagicAccepted(target, sourceName, apply, effectId = null) {
       apply();
       conditions.forEach((condition) => {
         addConditionGain(target, condition.name, condition.value, (stacks) =>
-          api.addEffects(Array(stacks).fill(condition.name), target),
+          addConditionEffects(Array(stacks).fill(condition.name), target),
         );
       });
       const frightened = conditions.find((c) => c.name.toLowerCase() === "frightened");
@@ -17901,7 +17936,7 @@ function applyDamage(
           };
           if (isNonlethalDamage(traits) && !isObject) {
             if (!getTokenCondition(target, "unconscious")) {
-              api.addEffects(["Unconscious", "Prone"], target);
+              addConditionEffects(["Unconscious", "Prone"], target);
             }
             message += `\n${targetName} is knocked out by nonlethal damage.`;
           } else {
@@ -21916,10 +21951,11 @@ function applyEffectButton(
 ) {
   const add = () =>
     addConditionGain(target, effectName, value, (stacks) => {
-      if (stacks === 1) {
+      const parts = CONDITION_PARTS[String(effectName || "").toLowerCase()] || [];
+      if (stacks === 1 && !parts.some((part) => getTokenCondition(target, part))) {
         api.addEffectById(effectId, target, undefined, appliedBy);
       } else {
-        api.addEffects(Array(stacks).fill(effectName), target);
+        addConditionEffects(Array(stacks).fill(effectName), target);
       }
     });
   // Entering a stance ends the creature's other stance (action-limits.js)

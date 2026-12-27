@@ -162,7 +162,7 @@ section("The buttons");
   ctx.api.getSelectedOrDroppedToken = () => [{ token: pcToken }];
   const self = buttonCode(ctx.getManeuverResultLines({ action: "Trip", targetId: "goblin", targetName: "Goblin", actorId: "pc", actorName: "Valeros" }, -1).join("\n"), "Apply_Prone");
   new vm.Script(self).runInContext(ctx);
-  assert("a character's token is matched by its record", added, [[["Prone"], "pc-token"]]);
+  assert("a character's token is matched by its record", added, [[["Prone", "Off-Guard"], "pc-token"]]);
   added.length = 0;
   const prone = { _id: "prone", name: "Prone", stackable: false, rules: [] };
   ctx.api.getSelectedOrDroppedToken = () => [{ token: { ...pcToken, effects: [prone], effectIds: ["prone"] } }];

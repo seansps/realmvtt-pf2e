@@ -583,7 +583,7 @@ function toggleUnderwater() {
       return;
     }
     const swims = hasSwimSpeed(token);
-    api.addEffects(swims ? ["Underwater"] : ["Underwater", "Off-Guard"], token);
+    addConditionEffects(swims ? ["Underwater"] : ["Underwater", "Off-Guard"], token);
     entering.push(`${getTokenDisplayName(token)}${swims ? "" : " (off-guard: no swim Speed)"}`);
   });
   const lines = [];
@@ -612,7 +612,7 @@ function holdBreathSelected() {
     const current = getTokenCondition(token, "Holding Breath")?.value || 0;
     const air = getAirRounds(token);
     if (current >= air) return;
-    api.addEffects(Array(air - current).fill("Holding Breath"), token);
+    addConditionEffects(Array(air - current).fill("Holding Breath"), token);
     api.sendMessage(`**${getTokenDisplayName(token)} holds their breath:** ${air} rounds of air.`, undefined, [], [], token);
   });
 }
@@ -668,7 +668,7 @@ function loseAir(token, rounds = 1) {
       api.sendMessage(`${name}: ${left} round${left > 1 ? "s" : ""} of air left.`, undefined, [], [], token);
       return;
     }
-    api.addEffects(["Unconscious", "Suffocating"], token);
+    addConditionEffects(["Unconscious", "Suffocating"], token);
     api.sendMessage(
       `**${name} is out of air:** unconscious and suffocating, and can't recover while suffocating. A Fortitude save (DC 20) at the end of each turn.`,
       undefined,

@@ -188,7 +188,7 @@ section("0 Hit Points (Manifest Eidolon, pg. 64)");
   const sumWrite = tokenWrites.find(([id]) => id === "t-sum")?.[1];
   assert("the eidolon: 0 HP, no dying of its own", [eidWrite["data.curhp"], eidWrite["data.dying"]], [0, undefined]);
   assert("the summoner gains dying 1", sumWrite?.["data.dying"], 1);
-  assert("... and the conditions, on the summoner", effects, [["t-sum", "Unconscious", "Prone"]]);
+  assert("... and the conditions, on the summoner", effects, [["t-sum", "Unconscious", "Blinded", "Off-Guard", "Prone"]]);
   assert("the card: the eidolon unmanifests", ctx.__state.messages[0].includes("Lumen unmanifests: its summoner drops to 0 HP."), true);
   assert("the Undo restores the summoner's HP and dying too", [ctx.__state.messages[0].includes('restoreSharedHitPoints("sum", {"data.curhp":5,"data.tempHp":0})'), ctx.__state.messages[0].includes('api.setValuesOnTokenById("t-sum", "characters", {"data.dying":0})')], [true, true]);
 

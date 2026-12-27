@@ -309,7 +309,7 @@ function freeFromManeuvers(token) {
 // Demoralize), after the creature's own conditionGain modifiers
 function applyManeuverCondition(token, name, value = 1) {
   addConditionGain(token, name, value, (stacks) =>
-    api.addEffects(Array(stacks).fill(name), token),
+    addConditionEffects(Array(stacks).fill(name), token),
   );
 }
 

@@ -54,7 +54,7 @@ if (damage > 0) {
       if (token.recordType === "npcs" || diesNow) {
         api.addEffect("Dead", token);
       } else if (!getTokenCondition(token, "unconscious")) {
-        api.addEffects(["Unconscious", "Prone"], token);
+        addConditionEffects(["Unconscious", "Prone"], token);
       }
     }
     api.floatText(token, `-${value}`, "#FF0000");

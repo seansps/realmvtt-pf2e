@@ -477,7 +477,7 @@ function getEncumbranceMessage(record, oldTotal, newTotal) {
     return `**${name}** carries ${newTotal} Bulk, over ${encumberedAt}: encumbered (clumsy 1, -10 feet to Speeds).
 \`\`\`Apply_Encumbered
 api.getSelectedOrDroppedToken().forEach((token) => {
-  if (!getTokenCondition(token, 'Encumbered')) api.addEffect('Encumbered', token);
+  addConditionEffects(['Encumbered'], token);
 });
 \`\`\``;
   }

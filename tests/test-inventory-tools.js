@@ -170,7 +170,7 @@ section("Bulk limits and Encumbered (Q16)");
   assert("7 is not over 7", ctx.getEncumbranceMessage(pc, 6, 7), "");
   const over = ctx.getEncumbranceMessage(pc, 7, 8);
   assertIncludes("8 is: encumbered", over, "encumbered (clumsy 1, -10 feet to Speeds)");
-  assertIncludes("... with an Apply button", over, "api.addEffect('Encumbered', token)");
+  assertIncludes("... with an Apply button", over, "addConditionEffects(['Encumbered'], token)");
   assert("still encumbered: no new card", ctx.getEncumbranceMessage(pc, 8, 9), "");
   assertIncludes("back to 7: no longer", ctx.getEncumbranceMessage(pc, 8, 7), "no longer encumbered");
   assertIncludes("over 12: can't carry that much", ctx.getEncumbranceMessage(pc, 10, 13), "more than the most they can carry (12)");
