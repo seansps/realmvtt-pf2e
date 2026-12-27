@@ -1963,4 +1963,17 @@ section("a creature's switches");
   Object.assign(ctx.api, saved);
 }
 
+section("the sheet's fist, and elemental blasts");
+{
+  const strike = { _id: "u", name: "Unarmed Strike", recordType: "items", data: { type: "weapon", itemCategory: "Unarmed", traits: ["Unarmed"] } };
+  const atoms = ctx.getFoundryItemAtoms(strike);
+  assertIncludes("Unarmed Strike is a fist", atoms, "item:slug:fist");
+  assertIncludes("and its base", atoms, "item:base:fist");
+  assert("a sword isn't", ctx.getFoundryItemAtoms(weapon("Longsword")).includes("item:slug:fist"), false);
+  const bender = (className, level, feats = []) => ({ recordType: "characters", data: { level, classes: [{ name: className, data: { features: [] } }], feats: feats.map((name) => ({ name, data: {} })) } });
+  assert("a kineticist's dice grow with level", [1, 5, 17].map((level) => ctx.getElementalBlastDice(bender("Kineticist", level))).join(), "1,2,5");
+  assert("the archetype's with its feat", [ctx.getElementalBlastDice(bender("Fighter", 17, ["Kineticist Dedication"])), ctx.getElementalBlastDice(bender("Fighter", 17, ["Kineticist Dedication", "Improved Elemental Blast", "Improved Elemental Blast"]))].join(), "1,3");
+  assert("Versatile Blasts and Weapon Infusion add types", ctx.getElementalBlastTypes(bender("Kineticist", 1, ["Versatile Blasts", "Weapon Infusion"]), "fire", ["fire"]).join(), "fire,cold,bludgeoning,piercing,slashing");
+}
+
 process.exitCode = summary();

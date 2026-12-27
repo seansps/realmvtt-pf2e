@@ -1,0 +1,1464 @@
+[
+ {
+  "id": "a1d5589741ce66694ab240bb",
+  "name": "Imentesh",
+  "why": "\"it gains the listed amount of resistance to that damage type\" (15): the effect's own rule reads a field that doesn't exist",
+  "ops": [
+   {
+    "push": "data.actions[Protean Anatomy 15].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Acid",
+     "modifierType": "none",
+     "value": 15,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "acid"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Protean Anatomy 15].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Electricity",
+     "modifierType": "none",
+     "value": 15,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "electricity"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Protean Anatomy 15].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Sonic",
+     "modifierType": "none",
+     "value": 15,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "sonic"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "475f9cef2e70c63bba20955e",
+  "name": "Izfiitar",
+  "why": "\"it gains the listed amount of resistance to that damage type\" (25): the effect's own rule reads a field that doesn't exist",
+  "ops": [
+   {
+    "push": "data.actions[Protean Anatomy 25].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Acid",
+     "modifierType": "none",
+     "value": 25,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "acid"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Protean Anatomy 25].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Electricity",
+     "modifierType": "none",
+     "value": 25,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "electricity"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Protean Anatomy 25].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Sonic",
+     "modifierType": "none",
+     "value": 25,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "sonic"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "280cfadd4819fcce1edc1404",
+  "name": "Incutilis",
+  "why": "\"gains dying 2\"",
+  "ops": [
+   {
+    "button": "data.actions[Puppetmaster].data.description",
+    "find": "dying 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Dying",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Surgical Rend",
+  "why": "\"Until the creature is restored to its maximum Hit Points ... Strikes against the creature deal an additional 1d6 precision damage\"",
+  "record": {
+   "description": "<p>Strikes against you deal an additional 1d6 precision damage until you're restored to your maximum Hit Points.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "damageTargetBonus",
+     "field": "",
+     "value": "1d6 precision"
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/wounds/blood-spurt-spray-red.webp"
+  }
+ },
+ {
+  "id": "ee86b44fc6a4a93372e0c339",
+  "name": "Interlocutor",
+  "why": "\"The creature must immediately attempt a Will save against glimpse of stolen flesh\" (DC 29); the precise wound lasts",
+  "ops": [
+   {
+    "button": "data.actions[Focus Gaze].data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 29
+   },
+   {
+    "push": "data.actions[Surgical Rend].data.effects",
+    "row": {
+     "name": "Surgical Rend"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Iivlar Weaving",
+  "why": "\"This thread glows with dim light in a 10 ft. Emanation\"",
+  "record": {
+   "description": "<p>The planar thread woven into your skin glows with dim light in a 10-foot emanation.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "10",
+      "intensity": 1.5,
+      "color": "#b8a2ff",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/cloth/thread-spindle-light-green.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Plane-Hopper Dash",
+  "why": "\"a +5-status bonus to their Speed until the start of their next turn\"",
+  "record": {
+   "description": "<p>You gain a +5-foot status bonus to your Speed.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "speedBonus-status",
+     "field": "",
+     "value": 5
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/movement/feet-winged-boots-blue.webp"
+  }
+ },
+ {
+  "id": "aedc9bfe4a0997f05ee53640",
+  "name": "Jotunborn Sage",
+  "why": "\"once per day\"; \"+5-status bonus to their Speed until the start of their next turn\"; the thread \"glows with dim light\"",
+  "ops": [
+   {
+    "set": "data.actions[Plane-Hopper Dash].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day",
+     "value": 1
+    }
+   },
+   {
+    "push": "data.actions[Plane-Hopper Dash].data.effects",
+    "row": {
+     "name": "Plane-Hopper Dash"
+    }
+   },
+   {
+    "push": "data.actions[Iivlar Weaving].data.effects",
+    "row": {
+     "name": "Iivlar Weaving"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d6596e49e7125105b792cc5c",
+  "name": "Jyoti",
+  "why": "Its innate spells had DC 0 and attack +0; Breath of Burning Life gives its DC, 28",
+  "ops": [
+   {
+    "set": "data.spells[0].data.dc",
+    "to": 28
+   },
+   {
+    "set": "data.spells[0].data.mod",
+    "to": 20
+   }
+  ]
+ },
+ {
+  "id": "b5a9a3db4c275bc47e27f233",
+  "name": "Kadamel",
+  "why": "A level 17 creature with AC 40 and +32 Strikes has 300 Hit Points, not its shield's 120; \"a failed save causes it to be petrifed\"",
+  "ops": [
+   {
+    "set": "data.hitpoints",
+    "to": 300
+   },
+   {
+    "set": "data.curhp",
+    "to": 300
+   },
+   {
+    "button": "data.actions[Calcifying Cloud].data.description",
+    "find": "petrifed",
+    "kind": "link",
+    "type": "effects",
+    "name": "Petrified"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Head Bowl (Spilled)",
+  "why": "\"removing all the water from the top of a kappa's head reduces all their Speeds to 5 feet until the basin is again filled with water\"",
+  "record": {
+   "description": "<p>Your head bowl is empty: all your Speeds are 5 feet until it's filled with water again.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "value": 35
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/stone-age-loot/stone-bowl-with-water.webp"
+  }
+ },
+ {
+  "id": "ed676c50072c69c74e7b22ae",
+  "name": "Kappa",
+  "why": "\"reduces all their Speeds to 5 feet\": it waited for an option nothing sets, and gave a swim Speed",
+  "ops": [
+   {
+    "remove": "data.actions[Head Bowl].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Head Bowl].data.effects",
+    "row": {
+     "name": "Head Bowl (Spilled)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4e26e690959313cea7950e64",
+  "name": "Katpaskir",
+  "why": "\"a melee Strike that deals three extra dice of damage\": a creature's Strike has no weapon die to read",
+  "ops": [
+   {
+    "remove": "data.actions[Dimensional Ambush].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Dimensional Ambush].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "3d12 slashing",
+     "predicate": [
+      "power-attack",
+      "item:slug:claw"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Dimensional Ambush].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "3d8 slashing",
+     "predicate": [
+      "power-attack",
+      "item:slug:talon"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "29279d9a5ff2ce4e143ac60c",
+  "name": "Kitsune Trickster",
+  "why": "Its spontaneous spells had DC 0 and attack +0: a level 2 trickster with Charisma +4 has DC 18 and +10",
+  "ops": [
+   {
+    "set": "data.spells[0].data.dc",
+    "to": 18
+   },
+   {
+    "set": "data.spells[0].data.mod",
+    "to": 10
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spiritual Rope",
+  "why": "\"resistance 5 to damage from unholy creatures and effects and a +1 status bonus to AC and saving throws against unholy effects and attacks and effects from unholy creatures\"",
+  "record": {
+   "description": "<p>You gain resistance 5 to damage from unholy creatures and effects, and a +1 status bonus to AC and saving throws against unholy effects and attacks and effects from unholy creatures.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "unholy 5"
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "origin:trait:unholy"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "unholy",
+         "origin:trait:unholy"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/adventuring-gear/rope.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Crush Chitin",
+  "why": "\"the target also takes a -2 circumstance penalty to AC for 1 round\" (copied from the legacy book its creature linked)",
+  "record": {
+   "description": "<p>The creature takes a -2 circumstance penalty to AC.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "armorClassPenalty-circumstance",
+     "field": "",
+     "valueType": "number",
+     "value": "2"
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-sharp.webp",
+   "stackable": false
+  }
+ },
+ {
+  "id": "78f2dd6c7754af5854705cec",
+  "name": "Khravgodon",
+  "why": "The linked effect is a legacy book's",
+  "ops": [
+   {
+    "mend": "data.actions[Crush Chitin].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d34d8dccd47f44c0faca265d&quot;,&quot;name&quot;:&quot;Effect: Crush Chitin&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Crush Chitin&quot;},&quot;tooltip&quot;:&quot;Effect: Crush Chitin&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Crush Chitin</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;5002ecfe884be13eb4e8c3cb&quot;,&quot;name&quot;:&quot;Crush Chitin&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Crush Chitin&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/creatures/abilities/mouth-teeth-sharp.webp&quot;},&quot;tooltip&quot;:&quot;Crush Chitin&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Crush Chitin</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   }
+  ]
+ },
+ {
+  "id": "a75ac9e3e31e5461bbddb22e",
+  "name": "Kodama",
+  "why": "\"A kodama always wears a spiritual rope\": +1 status to AC and saves against the unholy; another kami can wear one",
+  "ops": [
+   {
+    "push": "data.actions[Spiritual Rope].data.modifiers",
+    "row": {
+     "type": "armorClassBonus",
+     "field": "ac",
+     "modifierType": "status",
+     "value": 1,
+     "predicate": [
+      "origin:trait:unholy"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Spiritual Rope].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "field": "all",
+     "modifierType": "status",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "unholy",
+        "origin:trait:unholy"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Spiritual Rope].data.effects",
+    "row": {
+     "name": "Spiritual Rope"
+    }
+   }
+  ]
+ },
+ {
+  "id": "da5dff40497234baf6bc49ed",
+  "name": "Kuribu",
+  "why": "\"makes a powerful jaws Strike ... +12 attack\": the button rolled a skill nobody has; \"4d6 piercing damage plus 1d4 persistent bleed\": it was all persistent; the bow pins as its critical specialization does",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "66ec5734e930f50da283daf5",
+     "name": "Jaws (Lion Aspect)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 12,
+      "strike1": "Strike +12",
+      "strike2": "+7 (MAP -5)",
+      "strike3": "+2 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "8b73efdd5700feffa0edd25b",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "4d6",
+         "type": "piercing",
+         "category": ""
+        }
+       },
+       {
+        "_id": "e57ba602e1c6e92680fc1001",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4",
+         "type": "bleed",
+         "category": "persistent"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (4d6 piercing + 1d4 bleed) damage",
+      "damage": "4d6 piercing + 1d4 bleed",
+      "damageTooltip": "Roll 4d6 piercing + 1d4 bleed damage",
+      "traits": [
+       "Holy",
+       "Magical"
+      ],
+      "attackEffects": [],
+      "traitsList": [
+       {
+        "_id": "1eebfa06cc084b1cc97c7e85",
+        "name": "Holy",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "a457fbd32d1da916b50e4e2b",
+        "name": "Magical",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "mend": "data.actions[Blessed Aspect].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSkillCheck(\\&quot;kuribu-jaws-attack\\&quot;);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Kuribu-jaws-attack Check&quot;},&quot;tooltip&quot;:&quot;Kuribu-jaws-attack Check&quot;,&quot;type&quot;:&quot;macro&quot;}\">Kuribu-jaws-attack Check</record-link>{<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const loreName = 'Kuribu Jaws Attack Lore'; const tokens = api.getSelectedOrDroppedToken() || []; tokens.forEach((token) =&gt; { if (typeof rollNamedSkill === 'function') { rollNamedSkill(token, loreName, null, {}); } else { const lore = typeof findLoreSkill === 'function' ? findLoreSkill(token, loreName) : null; const mod = lore ? parseInt(lore.data?.mod, 10) || 0 : parseInt(token?.data?.intMod ?? token?.data?.int ?? 0, 10) || 0; const rank = lore ? parseInt(lore.data?.rank, 10) || 0 : 0; rollSkill(token, lore?.name || loreName, null, true, mod, rank, lore?.data?.ability || 'int', true, false, undefined, {}); } });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+12&quot;},&quot;tooltip&quot;:&quot;+12&quot;,&quot;type&quot;:&quot;macro&quot;}\">+12</record-link>}",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('Jaws (Lion Aspect)', '1d20+12', [], {}, '');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+12&quot;},&quot;tooltip&quot;:&quot;+12&quot;,&quot;type&quot;:&quot;macro&quot;}\">+12</record-link>",
+    "reason": "raw roll label and a button for a skill that doesn't exist"
+   },
+   {
+    "mend": "data.actions[Blessed Aspect].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 piercing damage plus 1d4 bleed damage', 'persistent', '4d6 piercing damage plus 1d4 persistent bleed damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 piercing damage plus 1d4 persistent bleed damage&quot;},&quot;tooltip&quot;:&quot;4d6 piercing damage plus 1d4 persistent bleed damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 piercing damage plus 1d4 persistent bleed damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 piercing', 'standard', '4d6 piercing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 piercing&quot;},&quot;tooltip&quot;:&quot;4d6 piercing&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 piercing</record-link> damage plus <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d4 bleed', 'persistent', '1d4 persistent bleed')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 persistent bleed&quot;},&quot;tooltip&quot;:&quot;1d4 persistent bleed&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 persistent bleed</record-link> damage",
+    "reason": "the formula didn't work and made all of it persistent"
+   }
+  ]
+ },
+ {
+  "id": "c57b3e6a7fdf8dfb5e28dd1d",
+  "name": "Aura: Sentinel's Aura (30 ft)",
+  "why": "\"The kuribu and any other creature in the aura defending the same holy site gain a +1 status bonus to AC\": the aura gave nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "3987810e5fe79375af44897b"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Weeping Aura",
+  "why": "\"On a failure, the creature takes a –2 status penalty to Survival checks to Sense Direction (–4 on a critical failure) for 1 day\"",
+  "record": {
+   "description": "<p>You take a –2 status penalty to Survival checks to Sense Direction (–4 on a critical failure).</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.weepingAura",
+     "value": {
+      "prompt": "Result of the save",
+      "choices": [
+       {
+        "label": "Failure",
+        "value": "2"
+       },
+       {
+        "label": "Critical Failure",
+        "value": "4"
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "survival",
+     "value": "@record.data.effects.weepingAura",
+     "data": {
+      "predicate": [
+       "action:sense-direction"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/adventuring-gear/compass.webp"
+  }
+ },
+ {
+  "id": "22d56c66689d9b53b8f4fdfd",
+  "name": "Lacridaemon",
+  "why": "The –2 (–4) to Sense Direction lasts 1 day; \"Steal Bearings\" isn't the Steal action",
+  "ops": [
+   {
+    "push": "data.actions[Weeping Aura].data.effects",
+    "row": {
+     "name": "Weeping Aura"
+    }
+   },
+   {
+    "unlink": "data.actions[Steal Bearings].data.description",
+    "find": "Steal"
+   }
+  ]
+ },
+ {
+  "id": "02ab205c969823221e8c1534",
+  "name": "Larabay",
+  "why": "\"A creature hit by befuddling gaze must attempt a Will save\"; \"becomes clumsy\"; \"+4 status bonus to the Athletics check\" to Disarm",
+  "ops": [
+   {
+    "button": "data.actions[Befuddling Visions].data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   },
+   {
+    "button": "data.actions[Befuddling Visions].data.description",
+    "find": "clumsy",
+    "kind": "link",
+    "type": "effects",
+    "name": "Clumsy",
+    "nth": 1
+   },
+   {
+    "set": "data.actions[Mischief].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Mischief].data.predicateValue",
+    "to": "mischief"
+   },
+   {
+    "push": "data.actions[Mischief].data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "athletics",
+     "modifierType": "status",
+     "value": 4,
+     "predicate": [
+      "mischief",
+      "action:disarm"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Barbed Net",
+  "why": "\"becomes clumsy 1 and takes a -10-foot circumstance penalty to its Speeds\"",
+  "record": {
+   "description": "<p>You're clumsy 1 and take a –10-foot circumstance penalty to your Speeds until you Escape the net (DC 22).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ab20e046ce336fc42c227445"
+     }
+    },
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/environment/traps/net.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Phalanx Fighter",
+  "why": "\"All devils of equal or lower level adjacent to a levaloch gain a +1 circumstance bonus to their AC\" (copied from the legacy book its creature linked)",
+  "record": {
+   "description": "<p>The creature gains a +1 circumstance bonus to AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "valueType": "number",
+     "value": "1"
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/shield/wardoor-wooden-boss-brown.webp",
+   "stackable": false
+  }
+ },
+ {
+  "id": "a4ddcae313b9cdce18f749c0",
+  "name": "Levaloch",
+  "why": "\"If the Strike was a critical success, the target is also immobilized\": the legacy effect immobilized on every hit; \"+2 circumstance bonus to their Fortitude DC against being Shoved\"; \"melee trident Strike\"",
+  "ops": [
+   {
+    "mend": "data.actions[Barbed Net].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;079b600ca7c05a9c5a76ba32&quot;,&quot;name&quot;:&quot;Effect: Barbed Net&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Barbed Net&quot;},&quot;tooltip&quot;:&quot;Effect: Barbed Net&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Barbed Net</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0ebcfda45031ef7f02bc9e74&quot;,&quot;name&quot;:&quot;Barbed Net&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Barbed Net&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/equipment/adventuring-gear/net.webp&quot;},&quot;tooltip&quot;:&quot;Barbed Net&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Barbed Net</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   },
+   {
+    "mend": "data.actions[Phalanx Fighter].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;c84793304968cd9ffc5db8fc&quot;,&quot;name&quot;:&quot;Effect: Phalanx Fighter&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Phalanx Fighter&quot;},&quot;tooltip&quot;:&quot;Effect: Phalanx Fighter&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Phalanx Fighter</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;dc36a91357ff73a7a1bf3fb6&quot;,&quot;name&quot;:&quot;Phalanx Fighter&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Phalanx Fighter&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/equipment/shield/wardoor-wooden-boss-brown.webp&quot;},&quot;tooltip&quot;:&quot;Phalanx Fighter&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Phalanx Fighter</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   },
+   {
+    "push": "data.actions[Stable Stance].data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "field": "fortitude",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "action:shove"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Stable Stance].data.modifiers[0].data.predicate",
+    "to": [
+     "forced-movement"
+    ]
+   },
+   {
+    "set": "data.actions[Merciless Thrust].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:trident",
+     {
+      "not": "item:trait:thrown"
+     },
+     {
+      "or": [
+       "target:condition:clumsy",
+       "target:condition:enfeebled",
+       "target:condition:immobilized",
+       "target:condition:restrained"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "616a22e933ec80189bd54e58",
+  "name": "Living Boulder",
+  "why": "\"This jaws Strike gains Knockdown\": the note ran its two sentences together",
+  "ops": [
+   {
+    "set": "data.actions[Rolling Charge].data.modifiers[0].data.value",
+    "to": "Knockdown: the monster attempts to Trip the creature. This attempt neither applies nor counts toward the monster's multiple attack penalty."
+   }
+  ]
+ },
+ {
+  "id": "a83c2565f0f837af8fe7578b",
+  "name": "Aura: Gloom Aura",
+  "why": "\"Creatures within the aura take a -1 circumstance penalty to saving throws made to resist emotion effects\": the aura's effect was never named",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "fd8c511c966f7b2c98b6fb4d"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Gloom Aura",
+  "why": "\"Creatures within the aura take a -1 circumstance penalty to saving throws made to resist emotion effects\"",
+  "record": {
+   "description": "<p>You take a –1 circumstance penalty to saving throws made to resist emotion effects.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "emotion"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/abilities/wolf-heads-swirl-purple.webp"
+  }
+ },
+ {
+  "id": "3d2ebae13b52f11bb75cb3d8",
+  "name": "Lovelorn",
+  "why": "The fangs' bleed damage is persistent; its aura's effect is its own book's",
+  "ops": [
+   {
+    "mend": "data.actions[Gloom Aura].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;eb3b40b24fca1db8b8ddcc43&quot;,&quot;name&quot;:&quot;Effect: Gloom Aura&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Gloom Aura&quot;},&quot;tooltip&quot;:&quot;Effect: Gloom Aura&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Gloom Aura</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fd8c511c966f7b2c98b6fb4d&quot;,&quot;name&quot;:&quot;Gloom Aura&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Gloom Aura&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/creatures/abilities/wolf-heads-swirl-purple.webp&quot;},&quot;tooltip&quot;:&quot;Gloom Aura&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Gloom Aura</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   },
+   {
+    "set": "data.attacks[Fangs].data.damageRolls[1].data.category",
+    "to": "persistent"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Runic Resistance",
+  "why": "\"granting them resistance 5 to one damage type dealt by the triggering attack ... lasts for 1 minute\"",
+  "record": {
+   "description": "<p>You gain resistance 5 to one damage type.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.runicResistance",
+     "value": {
+      "prompt": "Damage type",
+      "choices": [
+       {
+        "label": "Bludgeoning",
+        "value": "bludgeoning"
+       },
+       {
+        "label": "Piercing",
+        "value": "piercing"
+       },
+       {
+        "label": "Slashing",
+        "value": "slashing"
+       },
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Force",
+        "value": "force"
+       },
+       {
+        "label": "Vitality",
+        "value": "vitality"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       },
+       {
+        "label": "Spirit",
+        "value": "spirit"
+       },
+       {
+        "label": "Mental",
+        "value": "mental"
+       },
+       {
+        "label": "Poison",
+        "value": "poison"
+       },
+       {
+        "label": "Bleed",
+        "value": "bleed"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "@record.data.effects.runicResistance 5"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/defensive/shield-barrier-blue.webp"
+  }
+ },
+ {
+  "id": "ba2f57273a005e3cd764b5e7",
+  "name": "Maftet Guardian",
+  "why": "\"resistance 5 to one damage type\": the legacy effect read a field its choice doesn't have",
+  "ops": [
+   {
+    "mend": "data.actions[Runic Resistance].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;587c20746cf942cfabd1c7c8&quot;,&quot;name&quot;:&quot;Effect: Runic Resistance&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Runic Resistance&quot;},&quot;tooltip&quot;:&quot;Effect: Runic Resistance&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Runic Resistance</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;780b9c373628c063c9a3d5e7&quot;,&quot;name&quot;:&quot;Runic Resistance&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Runic Resistance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/symbols/rune-sigil-black-pink.webp&quot;},&quot;tooltip&quot;:&quot;Runic Resistance&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Runic Resistance</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Fascination of Flame (Success)",
+  "why": "\"The creature loses any resistance to fire for 1 round\"",
+  "record": {
+   "description": "<p>You lose any resistance to fire.</p>",
+   "duration": 1,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "suppressIWR",
+     "field": "resistance",
+     "value": "fire"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/fire/flame-burning-eye.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fascination of Flame (Failure)",
+  "why": "\"The creature loses any resistance to fire for 1 hour\"",
+  "record": {
+   "description": "<p>You lose any resistance to fire.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "suppressIWR",
+     "field": "resistance",
+     "value": "fire"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/fire/flame-burning-eye.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fascination of Flame (Critical Failure)",
+  "why": "\"loses any resistance to fire for 1 hour and gains weakness 15 to fire for the same duration\"",
+  "record": {
+   "description": "<p>You lose any resistance to fire and gain weakness 15 to fire.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "suppressIWR",
+     "field": "resistance",
+     "value": "fire"
+    },
+    {
+     "type": "weakness",
+     "field": "",
+     "value": "fire 15"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/fire/flame-burning-eye.webp"
+  }
+ },
+ {
+  "id": "e951983f139c502fcdeff846",
+  "name": "Marrmora",
+  "why": "Losing fire resistance (and weakness 15 on a critical failure) had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Fascination of Flame].data.effects",
+    "row": {
+     "name": "Fascination of Flame (Success)"
+    }
+   },
+   {
+    "push": "data.actions[Fascination of Flame].data.effects",
+    "row": {
+     "name": "Fascination of Flame (Failure)"
+    }
+   },
+   {
+    "push": "data.actions[Fascination of Flame].data.effects",
+    "row": {
+     "name": "Fascination of Flame (Critical Failure)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fd3f968308be497455ff758e",
+  "name": "Meladaemon",
+  "why": "Stage 4 is \"as stage 3\" (enfeebled 2): it took the condition away",
+  "ops": [
+   {
+    "set": "data.actions[Daemonic Famine].data.affliction.stages[3].conditions",
+    "to": [
+     {
+      "name": "Enfeebled",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Fettering Fedora",
+  "why": "\"takes a -10-foot circumstance penalty to their Speeds\" (copied from the legacy book its creature linked)",
+  "record": {
+   "description": "<p>The creature takes a –10-foot circumstance penalty to their Speeds.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "valueType": "number",
+     "value": "10"
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/head/hat-belted-grey.webp",
+   "stackable": false
+  }
+ },
+ {
+  "id": "163a6868c7253447f57f3349",
+  "name": "Millindemalion",
+  "why": "\"a +27 modifier and a range increment of 20 feet\": the button rolled a Lore it doesn't have, at +7",
+  "ops": [
+   {
+    "mend": "data.actions[Hat Toss].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;1ec6c5263c54764f79040dcd&quot;,&quot;name&quot;:&quot;Fettering Fedora&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Fettering Fedora&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/equipment/head/hat-belted-grey.webp&quot;},&quot;tooltip&quot;:&quot;Fettering Fedora&quot;,&quot;type&quot;:&quot;effects&quot;}\">Fettering Fedora</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;1514cdad8f3702665d21a3d4&quot;,&quot;name&quot;:&quot;Fettering Fedora&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Fettering Fedora&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/equipment/head/hat-belted-grey.webp&quot;},&quot;tooltip&quot;:&quot;Fettering Fedora&quot;,&quot;type&quot;:&quot;effects&quot;}\">Fettering Fedora</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "d337059342798080c3a73308",
+     "name": "Hat Toss",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "(plus Hat Toss)",
+      "bonus": 27,
+      "strike1": "Strike +27",
+      "strike2": "+22 (MAP -5)",
+      "strike3": "+17 (MAP -10)",
+      "damageRolls": [],
+      "critical": "Critical",
+      "criticalTooltip": "Critical damage",
+      "damage": "",
+      "damageTooltip": "Roll damage",
+      "traits": [
+       "Magical",
+       "Mental",
+       "Primal",
+       "Range Increment 20"
+      ],
+      "attackEffects": [
+       "Hat Toss"
+      ],
+      "traitsList": [
+       {
+        "_id": "a38afd89517d460e44600a9f",
+        "name": "Magical",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "93073e05a17c697b5026cc60",
+        "name": "Mental",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "3336d46d6a4470583bb2d13f",
+        "name": "Primal",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "d24b6e1831a26d9992f3cbef",
+        "name": "Range Increment 20",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": true
+      },
+      "damage": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "mend": "data.actions[Hat Toss].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const loreName = 'Millindemalion Hat Toss Lore'; const tokens = api.getSelectedOrDroppedToken() || []; tokens.forEach((token) =&gt; { if (typeof rollNamedSkill === 'function') { rollNamedSkill(token, loreName, null, {}); } else { const lore = typeof findLoreSkill === 'function' ? findLoreSkill(token, loreName) : null; const mod = lore ? parseInt(lore.data?.mod, 10) || 0 : parseInt(token?.data?.intMod ?? token?.data?.int ?? 0, 10) || 0; const rank = lore ? parseInt(lore.data?.rank, 10) || 0 : 0; rollSkill(token, lore?.name || loreName, null, true, mod, rank, lore?.data?.ability || 'int', true, false, undefined, {}); } });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+27&quot;},&quot;tooltip&quot;:&quot;+27&quot;,&quot;type&quot;:&quot;macro&quot;}\">+27</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('Hat Toss', '1d20+27', [], {}, '');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+27&quot;},&quot;tooltip&quot;:&quot;+27&quot;,&quot;type&quot;:&quot;macro&quot;}\">+27</record-link>",
+    "reason": "a button for a skill that doesn't exist"
+   },
+   {
+    "mend": "data.actions[Reactive Strike].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const loreName = 'Millindemalion Hat Toss Lore'; const tokens = api.getSelectedOrDroppedToken() || []; tokens.forEach((token) =&gt; { if (typeof rollNamedSkill === 'function') { rollNamedSkill(token, loreName, null, {}); } else { const lore = typeof findLoreSkill === 'function' ? findLoreSkill(token, loreName) : null; const mod = lore ? parseInt(lore.data?.mod, 10) || 0 : parseInt(token?.data?.intMod ?? token?.data?.int ?? 0, 10) || 0; const rank = lore ? parseInt(lore.data?.rank, 10) || 0 : 0; rollSkill(token, lore?.name || loreName, null, true, mod, rank, lore?.data?.ability || 'int', true, false, undefined, {}); } });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+27&quot;},&quot;tooltip&quot;:&quot;+27&quot;,&quot;type&quot;:&quot;macro&quot;}\">+27</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('Hat Toss', '1d20+27', [], {}, '');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+27&quot;},&quot;tooltip&quot;:&quot;+27&quot;,&quot;type&quot;:&quot;macro&quot;}\">+27</record-link>",
+    "reason": "a button for a skill that doesn't exist"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Mobile Morph",
+  "why": "\"Until the end of their turn, they gain a climb, fly, or swim Speed of 40 feet\"",
+  "record": {
+   "description": "<p>You gain a climb, fly, or swim Speed of 40 feet (20 feet if you've swallowed a creature).</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.mobileMorph",
+     "value": {
+      "prompt": "Speed",
+      "choices": [
+       {
+        "label": "Climb",
+        "value": "climb"
+       },
+       {
+        "label": "Fly",
+        "value": "fly"
+       },
+       {
+        "label": "Swim",
+        "value": "swim"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "speed",
+     "field": "data.effects.mobileMorph",
+     "value": 40
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/abilities/paw-glowing-yellow.webp"
+  }
+ },
+ {
+  "id": "d712583fa25f314aab8460c5",
+  "name": "Mimic",
+  "why": "\"until the end of their turn, they gain a climb, fly, or swim Speed of 40 feet\"; one modifier changed another creature's ability",
+  "ops": [
+   {
+    "remove": "data.actions[Mimic Object].data.modifiers[1]"
+   },
+   {
+    "push": "data.actions[Mobile Morph].data.effects",
+    "row": {
+     "name": "Mobile Morph"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Mist Cloud (In the Aura)",
+  "why": "\"Creatures in the aura are concealed\"",
+  "record": {
+   "description": "<p>You're concealed by the mist.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  },
+  "from": "be116838b4a5af2b0a5058da"
+ },
+ {
+  "id": "be116838b4a5af2b0a5058da",
+  "name": "Aura: Mist Cloud",
+  "why": "\"Creatures in the aura are concealed\": the aura gave nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "51fb12045b18f2765b4d7b2e"
+   }
+  ]
+ },
+ {
+  "id": "c97b382d13ef415490805829",
+  "name": "Mix Coatl",
+  "why": "The venom has 3 stages; \"Against unholy\" repeats them with spirit damage and was run on as stages 4 to 6; the jaws named a venom it doesn't have",
+  "ops": [
+   {
+    "set": "data.actions[Mix Coatl Venom].data.affliction.stages",
+    "to": [
+     {
+      "text": "1d6 poison Damage damage and Stupefied 1 (1 round)",
+      "damage": [
+       "1d6 poison"
+      ],
+      "conditions": [
+       {
+        "name": "Stupefied",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      },
+      "note": "Against an unholy creature this is a curse, and the damage is spirit."
+     },
+     {
+      "text": "2d6 poison Damage damage, Stunned 1, and stupefied 1 (1 round)",
+      "damage": [
+       "2d6 poison"
+      ],
+      "conditions": [
+       {
+        "name": "Stunned",
+        "value": 1
+       },
+       {
+        "name": "Stupefied",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      },
+      "note": "Against an unholy creature this is a curse, and the damage is spirit."
+     },
+     {
+      "text": "2d8 poison Damage damage, stunned 1, and Stupefied 2 (1 round)",
+      "damage": [
+       "2d8 poison"
+      ],
+      "conditions": [
+       {
+        "name": "Stupefied",
+        "value": 2
+       },
+       {
+        "name": "Stunned",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      },
+      "note": "Against an unholy creature this is a curse, and the damage is spirit."
+     }
+    ]
+   },
+   {
+    "set": "data.attacks[Jaws].data.attackEffects",
+    "to": [
+     "Grab",
+     "Mix Coatl Venom"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "14439a371c2b6bb0145537c5",
+  "name": "Mix Coatl Venom",
+  "why": "The venom has 3 stages, printed twice",
+  "ops": [
+   {
+    "mend": "description",
+    "find": "(6 stages)",
+    "to": "(3 stages)",
+    "reason": "the spirit version was counted as stages 4 to 6"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Song of the Swamp",
+  "why": "\"a +2 status bonus to damage rolls and saves against fear for 1 round\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to damage rolls and saves against fear.</p>",
+   "duration": 1,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": 2
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "fear"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/soothing-words.webp"
+  }
+ },
+ {
+  "id": "bea47c29c7f0d7ad3afe4ca1",
+  "name": "Mobogo",
+  "why": "\"+2 status bonus to damage rolls and saves against fear for 1 round\": the legacy effect gave +1 to saves and never ended",
+  "ops": [
+   {
+    "mend": "data.actions[Song of the Swamp].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6b2e0de3ab858facfa14903&quot;,&quot;name&quot;:&quot;Effect: Song of the Swamp&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Song of the Swamp&quot;},&quot;tooltip&quot;:&quot;Effect: Song of the Swamp&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Song of the Swamp</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6c41f47f6e945c597b895791&quot;,&quot;name&quot;:&quot;Song of the Swamp&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Song of the Swamp&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/soothing-words.webp&quot;},&quot;tooltip&quot;:&quot;Song of the Swamp&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Song of the Swamp</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Ride the Moonbeams",
+  "why": "\"They then gain a 25-foot fly Speed until the end of their next turn\"",
+  "record": {
+   "description": "<p>You gain a 25-foot fly Speed.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": 25
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/wings/winged-boots.webp"
+  }
+ },
+ {
+  "id": "5645542753e438bb8cef7ca4",
+  "name": "Moon Hag",
+  "why": "\"+2 status bonus to AC and initiative rolls\"; \"once per round\"; a fly Speed until the end of its next turn; the coven's spells",
+  "ops": [
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "up to 5th: , , , , , , , , and . Individual",
+    "to": "up to 5th: <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6645192348fb3d8b75cc86a&quot;,&quot;name&quot;:&quot;Augury&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Augury&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/augury.webp&quot;},&quot;tooltip&quot;:&quot;Augury&quot;,&quot;type&quot;:&quot;spells&quot;}\">augury</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;46f712ecb1de0af339dd793e&quot;,&quot;name&quot;:&quot;Charm&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Charm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/charm.webp&quot;},&quot;tooltip&quot;:&quot;Charm&quot;,&quot;type&quot;:&quot;spells&quot;}\">charm</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d80c5575b9a7e2453e2fb42e&quot;,&quot;name&quot;:&quot;Clairaudience&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairaudience&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/orb-hand-green.webp&quot;},&quot;tooltip&quot;:&quot;Clairaudience&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairaudience</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0a980eadbc6ccf665a9a3665&quot;,&quot;name&quot;:&quot;Clairvoyance&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairvoyance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/clairvoyance.webp&quot;},&quot;tooltip&quot;:&quot;Clairvoyance&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairvoyance</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f2e947bb9917b849502638d1&quot;,&quot;name&quot;:&quot;Dream Message&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dream Message&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/trades/music-singing-voice-blue.webp&quot;},&quot;tooltip&quot;:&quot;Dream Message&quot;,&quot;type&quot;:&quot;spells&quot;}\">dream message</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8941b7a86d75ce87f2bc612d&quot;,&quot;name&quot;:&quot;Illusory Disguise&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Disguise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/illusory-disguise.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Disguise&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory disguise</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d06db9937d258e39e8ce2058&quot;,&quot;name&quot;:&quot;Illusory Scene&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Scene&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/environment/wilderness/cave-entrance-vulcano.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Scene&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory scene</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;998e18ddfe1403b21b88c3c6&quot;,&quot;name&quot;:&quot;Scouting Eye&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Scouting Eye&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/prying-eye.webp&quot;},&quot;tooltip&quot;:&quot;Scouting Eye&quot;,&quot;type&quot;:&quot;spells&quot;}\">scouting eye</record-link></em>, and <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8631ebbc6ff79bce72a97b3b&quot;,&quot;name&quot;:&quot;Talking Corpse&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Talking Corpse&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/talking-corpse.webp&quot;},&quot;tooltip&quot;:&quot;Talking Corpse&quot;,&quot;type&quot;:&quot;spells&quot;}\">talking corpse</record-link></em>. Individual",
+    "reason": "the nine links lost their labels"
+   },
+   {
+    "push": "data.actions[Moonlight's Kiss].data.modifiers",
+    "row": {
+     "type": "initiativeBonus",
+     "field": "",
+     "modifierType": "status",
+     "value": 2,
+     "predicate": [
+      "moonlights-kiss"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Ride the Moonbeams].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "round",
+     "value": 1
+    }
+   },
+   {
+    "push": "data.actions[Ride the Moonbeams].data.effects",
+    "row": {
+     "name": "Ride the Moonbeams"
+    }
+   }
+  ]
+ }
+]

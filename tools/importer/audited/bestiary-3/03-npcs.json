@@ -1,0 +1,920 @@
+[
+ {
+  "id": "2fb80ac40b45b9613abd24df",
+  "name": "Cunning Fox",
+  "why": "\"gains a +2 status bonus to their attack and damage rolls\": the attack bonus was missing; \"While bonded, the spirit guide ... loses their immunities\"; the resistance had no exceptions",
+  "ops": [
+   {
+    "set": "data.actions[Bond with Mortal].data.modifiers[4].data.exceptions",
+    "to": [
+     "force",
+     "ghost-touch",
+     "vitality"
+    ]
+   },
+   {
+    "set": "data.actions[Bond with Mortal].data.modifiers[4].data.doubleVs",
+    "to": [
+     "non-magical"
+    ]
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[3]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[2]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "immunity",
+     "type": "suppressIWR",
+     "value": "bleed,disease,paralyzed,poison,precision",
+     "predicate": [
+      "bond-with-mortal"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "modifierType": "status",
+     "field": "all",
+     "type": "attackBonus",
+     "value": 2,
+     "predicate": [
+      "bond-with-mortal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "6d869f796bee39f8d91b2b41",
+  "name": "Feathered Bear",
+  "why": "\"gains a +2 status bonus to their attack and damage rolls\": the attack bonus was missing; \"While bonded, the spirit guide ... loses their immunities\"; the resistance had no exceptions; \"against creatures they have grabbed\"",
+  "ops": [
+   {
+    "set": "data.actions[Bond with Mortal].data.modifiers[4].data.exceptions",
+    "to": [
+     "force",
+     "ghost-touch",
+     "vitality"
+    ]
+   },
+   {
+    "set": "data.actions[Bond with Mortal].data.modifiers[4].data.doubleVs",
+    "to": [
+     "non-magical"
+    ]
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[3]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[2]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "immunity",
+     "type": "suppressIWR",
+     "value": "bleed,disease,paralyzed,poison,precision",
+     "predicate": [
+      "bond-with-mortal"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "modifierType": "status",
+     "field": "all",
+     "type": "attackBonus",
+     "value": 2,
+     "predicate": [
+      "bond-with-mortal"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Mauler].data.modifiers[0].data.predicate",
+    "to": [
+     "target:condition:grabbed"
+    ]
+   },
+   {
+    "set": "data.actions[Mauler].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "77c125533d3bed19ebeec2b6",
+  "name": "Guardian's Aegis",
+  "why": "\"a +1 status bonus to saves against magical effects. The bonus increases to +2 if the effect originated from a demon or other chaotic evil fiend\": the value read a choice nobody was asked",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": "1"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "magical",
+       {
+        "or": [
+         "origin:trait:demon",
+         {
+          "and": [
+           "origin:trait:fiend",
+           "origin:trait:chaotic"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "magical"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "df2197b6e8b1207e8fbf8fad",
+  "name": "Aura: Guardians Aegis",
+  "why": "The aura carried the allies' bonus itself, with a value nobody sets",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Whisper Earworm",
+  "from": "7e45eba9002d63b2e34797d2",
+  "why": "\"takes a -4 status penalty to Will saves against effects from evil creatures. These effects last until the target unlearns the truth\"",
+  "record": {
+   "description": "<p>You take a -4 status penalty to Will saves against effects from evil creatures until you unlearn the truth spoken by the deimavigga.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "will",
+     "value": 4,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:evil",
+         "origin:trait:unholy"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/demon/shadowy-whisperer.webp"
+  }
+ },
+ {
+  "id": "4e39f3eda021de62fda657a8",
+  "name": "Deimavigga",
+  "why": "\"takes a -4 status penalty to Will saves against effects from evil creatures\"",
+  "ops": [
+   {
+    "push": "data.actions[Whisper Earworm].data.effects",
+    "row": {
+     "name": "Whisper Earworm"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4f0fdb4576bf04dd5e77ea15",
+  "name": "Desert Giant",
+  "why": "The rock Strike named an ability it doesn't have",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.attackEffects",
+    "to": []
+   },
+   {
+    "set": "data.attacks[1].data.attackEffectsLabel",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "eede78cff963bcefdef6e559",
+  "name": "Bittersweet Dreams",
+  "why": "\"For 1 round\" from the dramofir's turn",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "42ad79487198cfc5a905f212",
+  "name": "Duende",
+  "why": "\"a successful DC 20 check with Crafting\": the button rolled against DC 18",
+  "ops": [
+   {
+    "mend": "data.actions[Fool's Gold].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSkillCheck(\\&quot;crafting\\&quot;, 18);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Crafting Check (DC 18)&quot;},&quot;tooltip&quot;:&quot;Crafting Check (DC 18)&quot;,&quot;type&quot;:&quot;macro&quot;}\">Crafting Check (DC 18)</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSkillCheck(\\&quot;crafting\\&quot;, 20);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Crafting&quot;},&quot;tooltip&quot;:&quot;Crafting&quot;,&quot;type&quot;:&quot;macro&quot;}\">Crafting</record-link>",
+    "reason": "The button's DC wasn't the printed one"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Resonance (Earth)",
+  "from": "578d58b19a75f50a523e71c8",
+  "why": "\"a +1 status bonus to attack and damage rolls for effects with the earth trait\": the aura gave nothing",
+  "record": {
+   "description": "<p>A creature in the area gains a +1 status bonus to attack and damage rolls for effects with the earth trait; a creature with the elemental and earth traits gains this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           "self:trait:earth"
+          ]
+         },
+         "item:trait:earth"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           "self:trait:earth"
+          ]
+         },
+         "item:trait:earth"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Resonance (Earth)",
+  "from": "578d58b19a75f50a523e71c8",
+  "why": "Each wisp's resonance is its own element's",
+  "record": {
+   "description": "<p><strong>Aura</strong> 30 feet; affects all creatures</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#2CD826",
+      "faction": "all",
+      "effectId": "2f5543cd835096e97d942f6d"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "bdc0bb9d25f966462d04dac0",
+  "name": "Earth Wisp",
+  "why": "\"effects with the earth trait\": the aura gave nothing; \"a critical failure on a check to Aid\": it changed every check",
+  "ops": [
+   {
+    "mend": "data.actions[Resonance].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;578d58b19a75f50a523e71c8&quot;,&quot;name&quot;:&quot;Aura: Resonance&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;80d8b3c221d4923b0c257281&quot;,&quot;name&quot;:&quot;Aura: Resonance (Earth)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance (Earth)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance (Earth)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance (Earth)</record-link>",
+    "reason": "The aura's own effect for this element"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.predicate",
+    "to": [
+     "action:aid"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Resonance (Fire)",
+  "from": "578d58b19a75f50a523e71c8",
+  "why": "\"a +1 status bonus to attack and damage rolls for effects with the fire trait\": the aura gave nothing",
+  "record": {
+   "description": "<p>A creature in the area gains a +1 status bonus to attack and damage rolls for effects with the fire trait; a creature with the elemental and fire traits gains this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           "self:trait:fire"
+          ]
+         },
+         "item:trait:fire"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           "self:trait:fire"
+          ]
+         },
+         "item:trait:fire"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Resonance (Fire)",
+  "from": "578d58b19a75f50a523e71c8",
+  "why": "Each wisp's resonance is its own element's",
+  "record": {
+   "description": "<p><strong>Aura</strong> 30 feet; affects all creatures</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#2CD826",
+      "faction": "all",
+      "effectId": "5fea1d275bb5736db68f99b7"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "fa721390f127e40be63e30e2",
+  "name": "Fire Wisp",
+  "why": "\"effects with the fire trait\": the aura gave nothing; \"a critical failure on a check to Aid\": it changed every check",
+  "ops": [
+   {
+    "mend": "data.actions[Resonance].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;578d58b19a75f50a523e71c8&quot;,&quot;name&quot;:&quot;Aura: Resonance&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;1c250f94d6922018a7e17a69&quot;,&quot;name&quot;:&quot;Aura: Resonance (Fire)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance (Fire)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance (Fire)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance (Fire)</record-link>",
+    "reason": "The aura's own effect for this element"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.predicate",
+    "to": [
+     "action:aid"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cdaef7c18eeb15c179cb68ed",
+  "name": "Challenge Foe",
+  "why": "\"against their designated foe\": the foe wasn't marked, so the einherji's bonus never applied",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "tokenMark",
+     "value": "challenge-foe"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d79c0cf14850f026a90a80bd",
+  "name": "Einherji",
+  "why": "\"an equivalent circumstance penalty to damage against any other creature\": it asked for the foe's mark on the einherji",
+  "ops": [
+   {
+    "set": "data.actions[Challenge Foe].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Challenge Foe].data.predicateValue",
+    "to": "challenge-foe"
+   },
+   {
+    "set": "data.actions[Challenge Foe].data.modifiers[1].data.predicate",
+    "to": [
+     "challenge-foe",
+     {
+      "not": "target:mark:challenge-foe"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[+4 to Will Saves vs. Fear].data.modifiers[0].data.field",
+    "to": "will"
+   }
+  ]
+ },
+ {
+  "id": "f428fd302890a6492d1a9a0e",
+  "name": "Elder Sphinx",
+  "why": "\"In stone form, the sphinx ... gains immunity\": it was immune at all times; \"a +2 circumstance bonus to attack rolls and damage rolls against any creature that answers incorrectly\"; \"stone to flesh turns the elder sphinx from stone form back to flesh\"",
+  "ops": [
+   {
+    "set": "data.actions[Guardian Monolith].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.predicateValue",
+    "to": "guardian-monolith"
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[0].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[1].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[2].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[3].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[4].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[5].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[6].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[7].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[8].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[9].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "set": "data.actions[Guardian Monolith].data.modifiers[10].data.predicate",
+    "to": [
+     "guardian-monolith"
+    ]
+   },
+   {
+    "mend": "data.actions[Guardian Monolith].data.description",
+    "find": "<p> turns the elder sphinx",
+    "to": "<p><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d8dc2dc5d61afabcd705317b&quot;,&quot;name&quot;:&quot;Stone to Flesh&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Stone to Flesh&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/stone-to-flesh.webp&quot;},&quot;tooltip&quot;:&quot;Stone to Flesh&quot;,&quot;type&quot;:&quot;spells&quot;}\">Stone to Flesh</record-link> turns the elder sphinx",
+    "reason": "A link the conversion lost, name and all"
+   },
+   {
+    "set": "data.actions[Pose a Riddle].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Pose a Riddle].data.predicateValue",
+    "to": "pose-a-riddle"
+   },
+   {
+    "push": "data.actions[Pose a Riddle].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "all",
+     "type": "attackBonus",
+     "value": 2,
+     "predicate": [
+      "pose-a-riddle"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Pose a Riddle].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "all",
+     "type": "damageBonus",
+     "value": 2,
+     "predicate": [
+      "pose-a-riddle"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "434450aac82c1ea2fa9575ef",
+  "name": "Elder Wyrmwraith",
+  "why": "\"the elder wyrmwraith's AC increases to 52\", \"125 temporary Hit Points\", \"They lose their immunity to precision damage\"; \"slashing and piercing damage, respectively, instead of void damage\": the claw dealt acid; \"gains 24 temporary Hit Points\"",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.damageRolls[0].data.formula",
+    "to": "4d8+23"
+   },
+   {
+    "set": "data.attacks[1].data.damageRolls[0].data.type",
+    "to": "void"
+   },
+   {
+    "set": "data.attacks[1].data.damageRolls[0].data.category",
+    "to": ""
+   },
+   {
+    "set": "data.attacks[1].data.damage",
+    "to": "4d8+23 void"
+   },
+   {
+    "set": "data.attacks[1].data.damageTooltip",
+    "to": "Roll 4d8+23 void damage"
+   },
+   {
+    "set": "data.attacks[1].data.criticalTooltip",
+    "to": "Roll 2 * (4d8+23 void) damage"
+   },
+   {
+    "set": "data.actions[Ectoplasmic Form].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "self:effect:ectoplasmic-form-physical"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Ectoplasmic Form].data.modifiers[1].data.exceptions",
+    "to": [
+     "force",
+     "ghost-touch",
+     "vitality"
+    ]
+   },
+   {
+    "set": "data.actions[Ectoplasmic Form].data.modifiers[1].data.doubleVs",
+    "to": [
+     "non-magical"
+    ]
+   },
+   {
+    "push": "data.actions[Ectoplasmic Form].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "ac",
+     "type": "armorClassBonus",
+     "value": 3,
+     "predicate": [
+      "self:effect:ectoplasmic-form-physical"
+     ]
+    }
+   },
+   {
+    "button": "data.actions[Ectoplasmic Form].data.description",
+    "find": "125 temporary Hit Points",
+    "kind": "heal",
+    "formula": "125 temp"
+   },
+   {
+    "button": "data.actions[Drain Life].data.description",
+    "find": "24 temporary Hit Points",
+    "kind": "heal",
+    "formula": "24 temp"
+   }
+  ]
+ },
+ {
+  "id": "d284355b8312b9cdda481fa8",
+  "name": "Elysian Titan",
+  "why": "\"throws it, making a ranged Strike\"",
+  "ops": [
+   {
+    "set": "data.attacks[Rock].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "5929178280e72ec8285b6081",
+  "name": "Esipil",
+  "why": "\"with the effects of ethereal jaunt except that\"",
+  "ops": [
+   {
+    "mend": "data.actions[Skip Between].data.description",
+    "find": "effects of  except",
+    "to": "effects of <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;80d3040b72fa5f9f0620d839&quot;,&quot;name&quot;:&quot;Ethereal Jaunt&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Ethereal Jaunt&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/etheral-jaunt.webp&quot;},&quot;tooltip&quot;:&quot;Ethereal Jaunt&quot;,&quot;type&quot;:&quot;spells&quot;}\">ethereal jaunt</record-link></em> except",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "08ea75986308a78de889f12c",
+  "name": "Death Gasp (Etioling)",
+  "why": "\"a fly Speed of 25 feet, resistance 10 to all damage (except force, ghost touch, or vitality; double this resistance vs. non-magical)\"",
+  "ops": [
+   {
+    "set": "rules[6].data",
+    "to": {
+     "exceptions": [
+      "force",
+      "ghost-touch",
+      "vitality"
+     ],
+     "doubleVs": [
+      "non-magical"
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": 25
+    }
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_turn"
+   }
+  ]
+ },
+ {
+  "id": "6f88be8c4303826d88734f1d",
+  "name": "Eunemvro",
+  "why": "\"damage that's either bludgeoning or vitality\": the switch behind the extra die doesn't exist, and it added a die instead of changing the type",
+  "ops": [
+   {
+    "remove": "data.actions[Blessed Strikes].data.modifiers[0]"
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "6559d3eaa56cfd25c820eea0",
+     "name": "Fist (Vitality)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+10 (MAP -4)",
+      "strike3": "+6 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "6dd4f12c50b43e873ef82100",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6+6",
+         "type": "vitality",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6+6 vitality) damage",
+      "damage": "2d6+6 vitality",
+      "damageTooltip": "Roll 2d6+6 vitality damage",
+      "traits": [
+       "Agile",
+       "Magical",
+       "Unarmed"
+      ],
+      "attackEffects": [],
+      "description": "<p>The Strike deals damage that's either bludgeoning or vitality - whichever deals more damage to the target creature.</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "3b7deaaa004591484611173c",
+     "name": "Foot (Vitality)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Knockdown)",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+9 (MAP -5)",
+      "strike3": "+4 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "e51713bf8be05450b5425266",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8+6",
+         "type": "vitality",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8+6 vitality) damage",
+      "damage": "2d8+6 vitality",
+      "damageTooltip": "Roll 2d8+6 vitality damage",
+      "traits": [
+       "Magical",
+       "Unarmed"
+      ],
+      "attackEffects": [
+       "Knockdown"
+      ],
+      "description": "<p>The Strike deals damage that's either bludgeoning or vitality - whichever deals more damage to the target creature.</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "536c6183aaa193e0355c605f",
+  "name": "Feral Sea Skull Swarm",
+  "why": "\"2d6 bludgeoning damage, 2d6 piercing damage, and 2d6 slashing damage\": the commas broke the roll",
+  "ops": [
+   {
+    "unlink": "data.actions[Feral Gnaw].data.description",
+    "find": "2d6 bludgeoning damage, 2d6 piercing damage, and 2d6 slashing damage"
+   },
+   {
+    "button": "data.actions[Feral Gnaw].data.description",
+    "find": "2d6 bludgeoning damage, 2d6 piercing damage, and 2d6 slashing damage",
+    "kind": "damage",
+    "formula": "2d6 bludgeoning + 2d6 piercing + 2d6 slashing"
+   }
+  ]
+ },
+ {
+  "id": "ce4f525d61b01217bf5d622d",
+  "name": "Feral Skull Swarm",
+  "why": "\"2d6 bludgeoning damage, 2d6 piercing damage, and 2d6 slashing damage\": the commas broke the roll",
+  "ops": [
+   {
+    "unlink": "data.actions[Feral Gnaw].data.description",
+    "find": "2d6 bludgeoning damage, 2d6 piercing damage, and 2d6 slashing damage"
+   },
+   {
+    "button": "data.actions[Feral Gnaw].data.description",
+    "find": "2d6 bludgeoning damage, 2d6 piercing damage, and 2d6 slashing damage",
+    "kind": "damage",
+    "formula": "2d6 bludgeoning + 2d6 piercing + 2d6 slashing"
+   }
+  ]
+ },
+ {
+  "id": "1509868f254bf70af0e4efc7",
+  "name": "Flaming Skull",
+  "why": "\"On a critical hit with a Strike, the target catches fire\": every hit did",
+  "ops": [
+   {
+    "set": "data.actions[Flaming Shroud].data.modifiers[0].data.predicate",
+    "to": [
+     "check:outcome:critical-success"
+    ]
+   }
+  ]
+ }
+]

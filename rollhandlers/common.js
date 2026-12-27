@@ -1711,6 +1711,10 @@ function getFoundryItemAtoms(item) {
   if (slug) atoms.push(`item:slug:${slug}`);
   const base = getBaseItemSlug(item);
   if (base) atoms.push(`item:base:${base}`);
+  // The sheet's own "Unarmed Strike" is a fist
+  if (/^(?:unarmed(?:-strike|-attack)?|strike|fists?)$/.test(slug) && item.recordType !== "npc_attacks") {
+    atoms.push("item:slug:fist", "item:base:fist", "item:slug:unarmed-strike", "item:slug:strike");
+  }
   const type = String(item.data?.type || "").toLowerCase();
   if (type) atoms.push(`item:type:${type}`);
   if (item.recordType === "spells") {
@@ -18519,6 +18523,31 @@ function treatWounds(kind = "treatWounds") {
   );
 }
 
+// A blast's damage dice: 1, and 1 more every four levels for a kineticist. The
+// archetype's grow only with Improved Elemental Blast (Rage of Elements)
+function getElementalBlastDice(record, level = record?.data?.level || 1) {
+  const kineticist = (record?.data?.classes || []).some((entry) => /^kineticist$/i.test(String(entry?.name || "").trim()));
+  if (kineticist || !hasFeatNamed(record, "Kineticist Dedication")) return 1 + Math.floor((level - 1) / 4);
+  const improved = [...(record.data?.feats || []), ...(record.data?.bonusFeats || [])].filter(
+    (feat) => feat?.data?.type !== "slot" && /^improved elemental blast/i.test(String(feat?.name || "")),
+  ).length;
+  return 1 + Math.min(3, improved);
+}
+
+// The damage types a blast can deal: the element's, those of Versatile
+// Blasts, and a weapon shape's (Weapon Infusion)
+const VERSATILE_BLASTS = { air: ["cold"], earth: ["poison"], fire: ["cold"], metal: ["electricity"], water: ["acid"], wood: ["poison"] };
+
+function getElementalBlastTypes(record, element, types) {
+  return [
+    ...new Set([
+      ...types,
+      ...(hasFeatNamed(record, "Versatile Blasts") ? VERSATILE_BLASTS[element] || [] : []),
+      ...(hasFeatNamed(record, "Weapon Infusion") ? ["bludgeoning", "piercing", "slashing"] : []),
+    ]),
+  ];
+}
+
 // Elemental Blast - Kineticist impulse attack
 function elementalBlast() {
   const record = api.getToken();
@@ -18587,12 +18616,16 @@ function elementalBlast() {
       return;
     }
 
-    const chosenElement = elementData[elementKey];
+    const chosenElement = {
+      ...elementData[elementKey],
+      types: getElementalBlastTypes(record, elementKey, elementData[elementKey].types),
+    };
     const level = record.data?.level || 1;
 
     // Number of damage dice: heightened (+4), so 2 at 5th, 3 at 9th, 4 at
-    // 13th and 5 at 17th
-    const damageDice = 1 + Math.floor((level - 1) / 4);
+    // 13th and 5 at 17th. The archetype's don't grow: Improved Elemental Blast
+    // adds one each time it's taken
+    const damageDice = getElementalBlastDice(record, level);
 
     // Helper function to continue with the selected damage type
     const continueWithDamageType = (selectedDamageType) => {
