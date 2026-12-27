@@ -1926,4 +1926,11 @@ section("item bonuses to AC, bulwark, Speed penalties, tripods");
   assert("so does a Silver Tripod", kick(silver).active, false);
 }
 
+section("a creature's save bonus text");
+{
+  const bonus = (saveBonus) => ctx.getNpcSaveBonus({ data: { saveBonus } });
+  assert("a plain number counts on every save", [bonus("+1"), bonus("2"), bonus("")].join(), "1,2,0");
+  assert("one against magic is only a note", [bonus("+1 status to all saves vs. magic"), bonus("mythic resilience (all saves)")].join(), "0,0");
+}
+
 process.exitCode = summary();

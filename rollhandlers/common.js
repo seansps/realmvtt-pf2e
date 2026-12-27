@@ -5513,6 +5513,13 @@ function syncInventoryItemValue(itemDataPath, key, value) {
   entry.data = { ...(entry.data || {}), [key]: value };
 }
 
+// A creature's bonus to every save: only a plain number counts. "+1 status
+// to all saves vs. magic" is a note, and its ability's modifier gives it
+function getNpcSaveBonus(record) {
+  const text = String(record?.data?.saveBonus ?? "").trim();
+  return /^[+-]?\d+$/.test(text) ? parseInt(text, 10) : 0;
+}
+
 // The names of the effects on a creature
 function getEffectNames(record) {
   const effects = Array.isArray(record?.effects) ? record.effects : record?.data?.effects;
@@ -5768,7 +5775,7 @@ function getSaveDCForToken(token, saveType, context = {}) {
 
   // An NPC's bonus to all saves, as rollSave adds to the roll
   if (token.recordType === "npcs" || token.recordType === "tokens") {
-    saveDC += parseInt(token.data?.saveBonus || "0", 10) || 0;
+    saveDC += getNpcSaveBonus(token);
   }
 
   mergeModifierLists(mergeModifierLists(saveMods, attributeMods), defenseDCMods).forEach((mod) => {
@@ -9635,7 +9642,7 @@ function rollSave(
     modifierName = `${saveDisplay} (${proficiencyName})`;
   } else {
     // Get the bonus
-    npcSaveBonus = parseInt(record.data?.saveBonus || "0", 10);
+    npcSaveBonus = getNpcSaveBonus(record);
   }
 
   // Build modifiers array for the roll
