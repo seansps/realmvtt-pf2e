@@ -1731,6 +1731,7 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
       level: castingRank,
       creature: record,
       tradition: spellCastingEntry?.data?.tradition || "",
+      saveDC: spellCastingEntry?.data?.dc || 0,
     }
   );
 

@@ -73,6 +73,21 @@ function tidyText(html, name, theirs, basics, where) {
     note("basic saves", name);
     return all.replace(attr, fixed);
   });
+  // Scaled by the level of the creature it's dropped on: the user's instead
+  out = out.replace(/const record = records\?\.\[0\](?: \|\| ourToken)?;(?= if \(record\) \{ const (?:level|str|dex|con|int|wis|cha) )/g, () => {
+    note("buttons that read the target's level", name);
+    return "const record = [ourToken, records?.[0]].filter(Boolean).map((own) => ({ ...own, data: own.data || own.record?.data || {} }))[0];";
+  });
+  // "[Fortitude Save] saving throw"
+  out = out.replace(/(<record-link\b[^>]*>(?:Basic |basic )?(?:Fortitude|Reflex|Will)) (?:Save|save)(<\/record-link>\s*sav(?:e|ing throw))/g, (_, open, rest) => {
+    note("labels that doubled a word", name);
+    return open + rest;
+  });
+  // "regains [2d4 Hit Points]" that rolled damage
+  out = out.replace(/executeDamageMacro\('([\dd+ -]+) Hit Points', 'standard', '([^']*)'\)/g, (_, dice, label) => {
+    note("healing rolled as damage", name);
+    return `executeDamageMacro('${dice}', 'healing', '${label}')`;
+  });
   // "1d4 poison Damage damage", "1d6 fire Persistent Damage"
   out = out.replace(/(<record-link\b[^>]*>)([^<]*?) (\w+) Persistent Damage(<\/record-link>)(\s*damage\b)?/g, (_, open, dice, kind, close, after) => {
     note("damage said twice", name);

@@ -18169,10 +18169,51 @@ function hasAreaText(text) {
   );
 }
 
+// A save button with no DC ("a Reflex save against your class DC") gets the
+// DC of whoever uses the ability when the card is made: the click runs with
+// the saving creature selected, which can't tell. Which DC comes from the
+// words around the button, then from the whole text: class DC, spell DC, or
+// the higher of the two. castDC is the spell's own on a spell's card.
+function fillSaveDCs(description, creature, castDC = 0) {
+  if (!/rollSavingThrow\(/.test(description)) return description;
+  const data = creature?.data || creature?.record?.data || {};
+  const classDC = parseInt(data.classDC, 10) || 0;
+  const spellDC = Math.max(
+    parseInt(castDC, 10) || 0,
+    0,
+    ...(Array.isArray(data.spells) ? data.spells : [])
+      .filter((entry) => entry?.data?.type !== "item")
+      .map((entry) => parseInt(entry?.data?.dc, 10) || 0),
+  );
+  const read = (text) => {
+    const words = text.replace(/[*_]/g, "").replace(/\s+/g, " ");
+    const byClass = /\bclass DC\b/i.test(words);
+    const bySpell = /\bspell DC\b/i.test(words);
+    return byClass && bySpell ? Math.max(classDC, spellDC) : byClass ? classDC : bySpell ? spellDC : 0;
+  };
+  // A button is a fenced block in the card's Markdown. Older imports worked
+  // the DC out in the click ("const caster = api.getToken(); ... dc, ...")
+  return description.replace(/```([^\n`]*)\n([\s\S]*?)```/g, (all, label, code, at) => {
+    const roll = code.match(/rollSavingThrow\(\s*(['"])(\w+)\1\s*(?:,\s*(undefined|null|dc|\d+)\s*)?(,\s*\{[^}]*\}\s*)?\)/);
+    if (!roll || /^\d+$/.test(roll[3] || "")) return all;
+    if (code.trim().replace(/;$/, "") !== roll[0] && !/^\s*const caster = /.test(code)) return all;
+    const after = description.slice(at + all.length).split(/```|\n/)[0].slice(0, 220);
+    const dc =
+      read(after) ||
+      read(description.slice(Math.max(0, at - 160), at)) ||
+      read(description) ||
+      parseInt(castDC, 10) ||
+      0;
+    return `\`\`\`${label}\nrollSavingThrow('${roll[2]}', ${dc || "undefined"}${(roll[4] || "").trimEnd()});\n\`\`\``;
+  });
+}
+
 function updateDamageMacros(description, context = {}) {
   if (!description || typeof description !== "string") {
     return description;
   }
+
+  description = fillSaveDCs(description, context.creature || api.getToken(), context.saveDC);
 
   const token = api.getToken();
   const tokenId = token?._id;

@@ -252,4 +252,20 @@ section("A minimum roll (minRoll) changes the d20 the card shows");
   ctx.api.sendMessage = send;
 }
 
+section("a save against the user's own DC");
+{
+  const feat = { _id: "feat", recordType: "feats", name: "Trample", data: {} };
+  const user = { _id: "pc", recordType: "characters", data: { classDC: 24, spells: [{ data: { type: "prepared", dc: 27 } }, { data: { type: "item", dc: 40 } }] } };
+  const card = (text, extra = {}) => ctx.updateDamageMacros(text, { item: feat, creature: user, ...extra }).match(/rollSavingThrow\([^\n]*/)[0];
+  const button = "```Reflex_Save\nrollSavingThrow('reflex', undefined, { basic: true });\n```";
+  assert("class DC", card(`must attempt a ${button} save against your class DC.`), "rollSavingThrow('reflex', 24, { basic: true });");
+  assert("the higher of class DC and spell DC", card(`a ${button} save against your class DC or spell DC, whichever is higher.`), "rollSavingThrow('reflex', 27, { basic: true });");
+  assert("named before the button", card("Using your spell DC, each attempts a ```Will_Save\nrollSavingThrow('will');\n``` save."), "rollSavingThrow('will', 27);");
+  assert("a printed DC stays", card("```Will_Save\nrollSavingThrow('will', 20);\n``` save against your class DC"), "rollSavingThrow('will', 20);");
+  const older = "```Reflex\nconst caster = api.getToken(); const cData = caster?.data || {}; const dc = Math.max(cData.classDC, 0) || undefined; rollSavingThrow('reflex', dc, { basic: true });\n``` save against your class DC";
+  assert("an older button that asked the saving creature", card(older), "rollSavingThrow('reflex', 24, { basic: true });");
+  assert("a spell's second save is at the spell's DC", card("```Will_Save\nrollSavingThrow('will');\n``` save", { saveDC: 25 }), "rollSavingThrow('will', 25);");
+  assert("no DC named: as it was", card("```Will_Save\nrollSavingThrow('will');\n``` save"), "rollSavingThrow('will', undefined);");
+}
+
 process.exitCode = summary() > 0 ? 1 : 0;

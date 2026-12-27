@@ -107,6 +107,19 @@ text says when nothing about it lasts or shows on a token.
 - Darkvision from an effect takes two rules, `senses` (lights the map) and
   `sense` (writes the sheet). Give one; a script adds the other. Any other
   sense is `sense` alone. Greater darkvision is "Darkvision (Greater)".
+- Creatures: `creatures.mjs` has already compared every one with the reference
+  and put back ranged Strikes and ranges, spell ranks, rituals, Lore skills,
+  gear, immunities, dropped modifiers and sized auras. Don't recheck those by
+  hand; read what each ability does.
+- A creature's abilities have switches now: `toggleable: true` with a
+  `predicateValue` that a modifier's predicate names is listed on its sheet
+  (`data.toggles`, written by the script). Use one for a state the GM turns on
+  (a raised shell, Pack Attack). Never a predicate that is only the ability's
+  own name without `toggleable`: it's always on. A condition the roll knows
+  (`target:condition:off-guard`) needs no switch.
+- `hp-percent` and `hp-remaining` work in predicates.
+- `data.saveBonus` is a note unless it's a plain number; the ability named
+  "+1 Status to All Saves vs. Magic" carries the modifier.
 - An aura that changes what creatures inside can do (a penalty, a condition, a
   bonus, with no save first) is a pair: "Aura: X" with an `aura` rule whose
   `effectId` is the id of a second effect holding the rules. An aura that only
