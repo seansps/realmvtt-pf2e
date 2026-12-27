@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Repairs fields the content audit finds broken, in data/. A broken field (one
+// Fills printed facts our older records lack, then repairs fields the content
+// audit finds broken, in data/. A broken field (one
 // description, one rules list, one creature ability) takes the version from
 // the converted reference data when that one is clean; nothing else in the
 // record changes. Run after icons.mjs and a build:
@@ -103,6 +104,27 @@ for (const e of data) {
   quotes++;
 }
 
+// Printed facts our older records lack. Only empty fields the ruleset reads;
+// what they imply for automation is for the review.
+const FACTS = {
+  npcs: ["languages", "languagesList", "saveBonus"],
+  items: ["baseItem", "hands", "levelLabel", "propertyRunes", "isSpecific", "itemCategory", "spell"],
+  feats: ["frequency"], features: ["frequency"], actions: ["frequency"],
+};
+const blank = (v) => v == null || v === "" || (typeof v === "object" && !Object.keys(v).length);
+const added = {};
+for (const { book, type, record } of data) {
+  if (!FACTS[type]) continue;
+  const from = (theirByKey.get(`${type}|${nameKey(record.name)}`) || []).find((c) => c.record.category === book.title);
+  for (const field of from ? FACTS[type] : []) {
+    if (!blank(record.data[field]) || blank(from.record.data[field])) continue;
+    const value = carry(from.record.data[field]);
+    if (field === "spell" && value === from.record.data[field]) continue; // a spell we lack
+    record.data[field] = value;
+    added[`${type}.${field}`] = (added[`${type}.${field}`] || 0) + 1;
+  }
+}
+
 const fixed = [], left = [], done = new Set();
 for (const issue of runAudit(path.join(here, "dist")).issues) {
   if (!BROKEN.has(issue.kind)) continue;
@@ -155,4 +177,4 @@ if (!process.argv.includes("--dry-run")) {
 }
 fs.writeFileSync(path.join(here, "out", "repair.json"), JSON.stringify({ fixed, left }, null, 1));
 const tally = (list, k) => Object.entries(list.reduce((o, x) => ({ ...o, [x[k]]: (o[x[k]] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1]).map(([n, c]) => `${c} ${n}`).join(", ");
-console.log(`Quotes in ${quotes} records\nRepaired ${fixed.length}: ${tally(fixed, "kind")}\nLeft ${left.length}: ${tally(left, "kind")}\n  why: ${tally(left, "why")}`);
+console.log(`Filled ${Object.entries(added).map(([k, n]) => `${n} ${k}`).join(", ") || "nothing"}\nQuotes in ${quotes} records\nRepaired ${fixed.length}: ${tally(fixed, "kind")}\nLeft ${left.length}: ${tally(left, "kind")}\n  why: ${tally(left, "why")}`);
