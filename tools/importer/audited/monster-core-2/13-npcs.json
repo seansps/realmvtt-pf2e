@@ -1,0 +1,965 @@
+[
+ {
+  "new": "effects",
+  "name": "Aura: Alien Harmonics (60 ft)",
+  "why": "\"60 feet. Volnagur constantly emits a cacophony\"",
+  "record": {
+   "description": "<p>60 feet. Creatures that enter the aura must attempt a Fortitude save or be deafened against all sources other than Volnagur while they remain within it.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#7A3FC4",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/conditions/deafened.webp"
+  }
+ },
+ {
+  "id": "0944e8a24c083b684795880a",
+  "name": "Volnagur",
+  "why": "Alien Harmonics had no aura to show",
+  "ops": [
+   {
+    "push": "data.actions[Alien Harmonics].data.effects",
+    "row": {
+     "name": "Aura: Alien Harmonics (60 ft)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e42847a4564015a26fdcd9f4",
+  "name": "War Wraith",
+  "why": "Stage 3 is \"as stage 2, but the creature also has void healing\": it took the blinded condition away",
+  "ops": [
+   {
+    "set": "data.actions[Void's Embrace].data.affliction.stages[2].conditions",
+    "to": [
+     {
+      "name": "Blinded",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "86209ef5c6d4a591e8ca33bf",
+  "name": "Water Orm",
+  "why": "\"a water orm's swim Speed increases to 600 feet\"",
+  "ops": [
+   {
+    "push": "data.actions[Water Travel].data.modifiers",
+    "row": {
+     "type": "speed",
+     "field": "swim",
+     "modifierType": "none",
+     "value": 600,
+     "predicate": [
+      "water-travel"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8c34f7a05f9942359fb6b931",
+  "name": "Water Wisp",
+  "why": "\"rolls a critical failure on a check to Aid\": it changed the result of every check",
+  "ops": [
+   {
+    "set": "data.actions[In Concert].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[In Concert].data.predicateValue",
+    "to": "in-concert"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.predicate",
+    "to": [
+     "in-concert"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d35d2f838ed69b067a2dad6e",
+  "name": "Wayang Whisperblade",
+  "why": "The +2 to Tumble Through is this action's only",
+  "ops": [
+   {
+    "set": "data.actions[Shadowplay].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Shadowplay].data.predicateValue",
+    "to": "shadowplay"
+   },
+   {
+    "set": "data.actions[Shadowplay].data.modifiers[0].data.predicate",
+    "to": [
+     "shadowplay",
+     "action:tumble-through"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Steal Knowledge (Creature)",
+  "why": "\"For the next minute, the creature takes a –1 [–2] status penalty to checks using that skill\"",
+  "record": {
+   "description": "<p>You take a status penalty to checks using the chosen skill.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.stealKnowledgeSkill",
+     "value": {
+      "prompt": "Choose the skill",
+      "choices": [
+       {
+        "label": "Acrobatics",
+        "value": "acrobatics"
+       },
+       {
+        "label": "Arcana",
+        "value": "arcana"
+       },
+       {
+        "label": "Athletics",
+        "value": "athletics"
+       },
+       {
+        "label": "Crafting",
+        "value": "crafting"
+       },
+       {
+        "label": "Deception",
+        "value": "deception"
+       },
+       {
+        "label": "Diplomacy",
+        "value": "diplomacy"
+       },
+       {
+        "label": "Intimidation",
+        "value": "intimidation"
+       },
+       {
+        "label": "Medicine",
+        "value": "medicine"
+       },
+       {
+        "label": "Nature",
+        "value": "nature"
+       },
+       {
+        "label": "Occultism",
+        "value": "occultism"
+       },
+       {
+        "label": "Performance",
+        "value": "performance"
+       },
+       {
+        "label": "Religion",
+        "value": "religion"
+       },
+       {
+        "label": "Society",
+        "value": "society"
+       },
+       {
+        "label": "Stealth",
+        "value": "stealth"
+       },
+       {
+        "label": "Survival",
+        "value": "survival"
+       },
+       {
+        "label": "Thievery",
+        "value": "thievery"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.stealKnowledgePenalty",
+     "value": {
+      "prompt": "Result of the save",
+      "choices": [
+       {
+        "label": "Failure",
+        "value": "1"
+       },
+       {
+        "label": "Critical Failure",
+        "value": "2"
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "data.effects.stealKnowledgeSkill",
+     "value": "@record.data.effects.stealKnowledgePenalty"
+    }
+   ],
+   "portrait": "/icons/fantasy/conditions/stupefied.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Steal Knowledge (Dragon)",
+  "why": "\"the dragon gets a +1 [+2] status bonus to using that skill\"",
+  "record": {
+   "description": "<p>You gain a status bonus to checks using the chosen skill.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.stolenKnowledgeSkill",
+     "value": {
+      "prompt": "Choose the skill",
+      "choices": [
+       {
+        "label": "Acrobatics",
+        "value": "acrobatics"
+       },
+       {
+        "label": "Arcana",
+        "value": "arcana"
+       },
+       {
+        "label": "Athletics",
+        "value": "athletics"
+       },
+       {
+        "label": "Crafting",
+        "value": "crafting"
+       },
+       {
+        "label": "Deception",
+        "value": "deception"
+       },
+       {
+        "label": "Diplomacy",
+        "value": "diplomacy"
+       },
+       {
+        "label": "Intimidation",
+        "value": "intimidation"
+       },
+       {
+        "label": "Medicine",
+        "value": "medicine"
+       },
+       {
+        "label": "Nature",
+        "value": "nature"
+       },
+       {
+        "label": "Occultism",
+        "value": "occultism"
+       },
+       {
+        "label": "Performance",
+        "value": "performance"
+       },
+       {
+        "label": "Religion",
+        "value": "religion"
+       },
+       {
+        "label": "Society",
+        "value": "society"
+       },
+       {
+        "label": "Stealth",
+        "value": "stealth"
+       },
+       {
+        "label": "Survival",
+        "value": "survival"
+       },
+       {
+        "label": "Thievery",
+        "value": "thievery"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.stolenKnowledgeBonus",
+     "value": {
+      "prompt": "Result of the creature's save",
+      "choices": [
+       {
+        "label": "Failure",
+        "value": "1"
+       },
+       {
+        "label": "Critical Failure",
+        "value": "2"
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "data.effects.stolenKnowledgeSkill",
+     "value": "@record.data.effects.stolenKnowledgeBonus"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/air/fog-gas-smoke-gray.webp"
+  }
+ },
+ {
+  "id": "2e9debff58686c353e93be79",
+  "name": "Whisper Dragon (Adult, Spellcaster)",
+  "why": "Steal Knowledge's penalty and bonus had nothing to apply; \"+2 to Sense Motive\" gave nothing",
+  "ops": [
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Creature)"
+    }
+   },
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Dragon)"
+    }
+   },
+   {
+    "push": "data.actions[+2 to Sense Motive].data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "field": "perception",
+     "modifierType": "none",
+     "value": 2,
+     "predicate": [
+      "action:sense-motive"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Distracting Whisper].data.effects",
+    "row": {
+     "name": "Distracting Whisper"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f208ce4f4425e4f0a7c52875",
+  "name": "Whisper Dragon (Adult)",
+  "why": "Steal Knowledge's penalty and bonus had nothing to apply; \"+2 to Sense Motive\" gave nothing",
+  "ops": [
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Creature)"
+    }
+   },
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Dragon)"
+    }
+   },
+   {
+    "push": "data.actions[+2 to Sense Motive].data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "field": "perception",
+     "modifierType": "none",
+     "value": 2,
+     "predicate": [
+      "action:sense-motive"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "eef744ec33abb737bee23489",
+  "name": "Whisper Dragon (Ancient, Spellcaster)",
+  "why": "Steal Knowledge's penalty and bonus had nothing to apply; \"+2 to Sense Motive\" gave nothing",
+  "ops": [
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Creature)"
+    }
+   },
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Dragon)"
+    }
+   },
+   {
+    "push": "data.actions[+2 to Sense Motive].data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "field": "perception",
+     "modifierType": "none",
+     "value": 2,
+     "predicate": [
+      "action:sense-motive"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Distracting Whisper].data.effects",
+    "row": {
+     "name": "Distracting Whisper"
+    }
+   }
+  ]
+ },
+ {
+  "id": "049e5e63f16ae8680af9f2d6",
+  "name": "Whisper Dragon (Ancient)",
+  "why": "Steal Knowledge's penalty and bonus had nothing to apply; \"+2 to Sense Motive\" gave nothing",
+  "ops": [
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Creature)"
+    }
+   },
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Dragon)"
+    }
+   },
+   {
+    "push": "data.actions[+2 to Sense Motive].data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "field": "perception",
+     "modifierType": "none",
+     "value": 2,
+     "predicate": [
+      "action:sense-motive"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b9db98a8d6bb399eb58ddc4f",
+  "name": "Whisper Dragon (Young, Spellcaster)",
+  "why": "Steal Knowledge's penalty and bonus had nothing to apply; \"+2 to Sense Motive\" gave nothing",
+  "ops": [
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Creature)"
+    }
+   },
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Dragon)"
+    }
+   },
+   {
+    "push": "data.actions[Distracting Whisper].data.effects",
+    "row": {
+     "name": "Distracting Whisper"
+    }
+   }
+  ]
+ },
+ {
+  "id": "48a84062c0157c19827ddea6",
+  "name": "Whisper Dragon (Young)",
+  "why": "Steal Knowledge's penalty and bonus had nothing to apply; \"+2 to Sense Motive\" gave nothing",
+  "ops": [
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Creature)"
+    }
+   },
+   {
+    "push": "data.actions[Steal Knowledge].data.effects",
+    "row": {
+     "name": "Steal Knowledge (Dragon)"
+    }
+   },
+   {
+    "push": "data.actions[+2 to Sense Motive].data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "field": "perception",
+     "modifierType": "none",
+     "value": 2,
+     "predicate": [
+      "action:sense-motive"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "e67c73dd2bfa8df422813ca4",
+  "name": "Winter Hag",
+  "why": "The coven's spells",
+  "ops": [
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "up to 5th: , , , , , , , , and . Individual",
+    "to": "up to 5th: <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6645192348fb3d8b75cc86a&quot;,&quot;name&quot;:&quot;Augury&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Augury&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/augury.webp&quot;},&quot;tooltip&quot;:&quot;Augury&quot;,&quot;type&quot;:&quot;spells&quot;}\">augury</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;46f712ecb1de0af339dd793e&quot;,&quot;name&quot;:&quot;Charm&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Charm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/charm.webp&quot;},&quot;tooltip&quot;:&quot;Charm&quot;,&quot;type&quot;:&quot;spells&quot;}\">charm</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d80c5575b9a7e2453e2fb42e&quot;,&quot;name&quot;:&quot;Clairaudience&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairaudience&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/orb-hand-green.webp&quot;},&quot;tooltip&quot;:&quot;Clairaudience&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairaudience</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0a980eadbc6ccf665a9a3665&quot;,&quot;name&quot;:&quot;Clairvoyance&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairvoyance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/clairvoyance.webp&quot;},&quot;tooltip&quot;:&quot;Clairvoyance&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairvoyance</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f2e947bb9917b849502638d1&quot;,&quot;name&quot;:&quot;Dream Message&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dream Message&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/trades/music-singing-voice-blue.webp&quot;},&quot;tooltip&quot;:&quot;Dream Message&quot;,&quot;type&quot;:&quot;spells&quot;}\">dream message</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8941b7a86d75ce87f2bc612d&quot;,&quot;name&quot;:&quot;Illusory Disguise&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Disguise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/illusory-disguise.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Disguise&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory disguise</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d06db9937d258e39e8ce2058&quot;,&quot;name&quot;:&quot;Illusory Scene&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Scene&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/environment/wilderness/cave-entrance-vulcano.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Scene&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory scene</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;998e18ddfe1403b21b88c3c6&quot;,&quot;name&quot;:&quot;Scouting Eye&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Scouting Eye&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/prying-eye.webp&quot;},&quot;tooltip&quot;:&quot;Scouting Eye&quot;,&quot;type&quot;:&quot;spells&quot;}\">scouting eye</record-link></em>, and <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8631ebbc6ff79bce72a97b3b&quot;,&quot;name&quot;:&quot;Talking Corpse&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Talking Corpse&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/talking-corpse.webp&quot;},&quot;tooltip&quot;:&quot;Talking Corpse&quot;,&quot;type&quot;:&quot;spells&quot;}\">talking corpse</record-link></em>. Individual",
+    "reason": "the nine links lost their labels"
+   }
+  ]
+ },
+ {
+  "id": "ba2a1ccf6eb23737c9be59fe",
+  "name": "Curse of the Frozen Heart",
+  "why": "\"resistance 5 to cold\", \"resistance 10 to cold\", \"immune to cold\": the stages gave nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "cold 5",
+      "data": {
+       "predicate": [
+        {
+         "gte": [
+          "self:condition:curse-of-the-frozen-heart",
+          2
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "cold 10",
+      "data": {
+       "predicate": [
+        {
+         "gte": [
+          "self:condition:curse-of-the-frozen-heart",
+          3
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "immunity",
+      "field": "",
+      "value": "cold",
+      "data": {
+       "predicate": [
+        {
+         "gte": [
+          "self:condition:curse-of-the-frozen-heart",
+          4
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "immunity",
+      "field": "",
+      "value": "emotion",
+      "data": {
+       "predicate": [
+        {
+         "gte": [
+          "self:condition:curse-of-the-frozen-heart",
+          5
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "533c1206f8dd5bd0b3219c9c",
+  "name": "Thaw the Heart",
+  "why": "\"loses their immunity to emotion effects\": the effect gave the immunity",
+  "ops": [
+   {
+    "set": "rules[0].type",
+    "to": "suppressIWR"
+   },
+   {
+    "set": "rules[0].field",
+    "to": "immunity"
+   }
+  ]
+ },
+ {
+  "id": "6a0c8b4b2d6375a23ae63e30",
+  "name": "Worm Prophet",
+  "why": "\"They regain 15 HP\" dealt damage; the remnants never applied: a creature's Strike has no item:melee",
+  "ops": [
+   {
+    "mend": "data.actions[Draw Bugs].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('15', 'standard', '15 Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;15 Damage&quot;},&quot;tooltip&quot;:&quot;15 Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">15 Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('15 Hit Points', '15', [], { rollName: '15 Hit Points', damageType: 'healing' }, 'healing');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;15&quot;},&quot;tooltip&quot;:&quot;15&quot;,&quot;type&quot;:&quot;macro&quot;}\">15</record-link>",
+    "reason": "the healing was a damage button"
+   },
+   {
+    "set": "data.actions[Clinging Remnants].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "item:trait:thrown"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fc5f8d978f50eee776ae25d5",
+  "name": "Ximtal",
+  "why": "\"Stage1\" was run together, so the first of the five stages was lost",
+  "ops": [
+   {
+    "set": "data.actions[Sensory Fever].data.affliction.stages",
+    "to": [
+     {
+      "text": "creature loses one sense determined randomly: taste, smell, hearing, or sight (1 day)",
+      "damage": [],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "creature loses an additional sense from the stage 1 list (1 day)",
+      "damage": [],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "creature loses an additional sense from the stage 1 list (1 day)",
+      "damage": [],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "creature loses the last sense from the stage 1 list and any special senses, such as tremorsense or lifesense (1 day)",
+      "damage": [],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "all lost senses are permanent unless restored via Sound Body or a similar effect.",
+      "damage": [],
+      "conditions": [],
+      "interval": null
+     }
+    ]
+   },
+   {
+    "mend": "data.actions[Sensory Fever].data.description",
+    "find": "<strong>Stage1</strong>",
+    "to": "<strong>Stage 1</strong>",
+    "reason": "the space was lost"
+   }
+  ]
+ },
+ {
+  "id": "62d17a708180615dbc22285b",
+  "name": "Sensory Fever",
+  "why": "The disease has 5 stages: the first was lost",
+  "ops": [
+   {
+    "mend": "description",
+    "find": "(4 stages)",
+    "to": "(5 stages)",
+    "reason": "the first stage was not counted"
+   },
+   {
+    "mend": "description",
+    "find": "<p><strong>Stage 2</strong>",
+    "to": "<p><strong>Stage 1</strong> creature loses one sense determined randomly: taste, smell, hearing, or sight (1 day)</p><p><strong>Stage 2</strong>",
+    "reason": "the first stage was lost"
+   }
+  ]
+ },
+ {
+  "id": "1b2d66044edb729d3feeb648",
+  "name": "Xiuh Coatl",
+  "why": "The venom has 3 stages; \"Against unholy\" repeats them with spirit damage and was run on as stages 4 to 6; the jaws named a venom it doesn't have",
+  "ops": [
+   {
+    "set": "data.actions[Xiuh Coatl Venom].data.affliction.stages",
+    "to": [
+     {
+      "text": "2d8 poison Damage damage and Enfeebled 1 (1 round)",
+      "damage": [
+       "2d8 poison"
+      ],
+      "conditions": [
+       {
+        "name": "Enfeebled",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      },
+      "note": "Against an unholy creature this is a curse, and the damage is spirit."
+     },
+     {
+      "text": "2d10 poison Damage damage, enfeebled 1, and –5-foot status penalty to all Speeds (1 round)",
+      "damage": [
+       "2d10 poison"
+      ],
+      "conditions": [
+       {
+        "name": "Enfeebled",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      },
+      "note": "Against an unholy creature this is a curse, and the damage is spirit."
+     },
+     {
+      "text": "3d8 poison Damage damage, Enfeebled 2, and –10-foot status penalty to all Speeds (1 round)",
+      "damage": [
+       "3d8 poison"
+      ],
+      "conditions": [
+       {
+        "name": "Enfeebled",
+        "value": 2
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "round"
+      },
+      "note": "Against an unholy creature this is a curse, and the damage is spirit."
+     }
+    ]
+   },
+   {
+    "set": "data.attacks[Jaws].data.attackEffects",
+    "to": [
+     "Grab",
+     "Xiuh Coatl Venom"
+    ]
+   },
+   {
+    "set": "data.attacks[Jaws].data.attackEffectsLabel",
+    "to": "(plus Grab and Xiuh Coatl Venom)"
+   }
+  ]
+ },
+ {
+  "id": "b8fb047f4536ff5bbdcd468f",
+  "name": "Xiuh Coatl Venom",
+  "why": "The venom has 3 stages, printed twice; \"–5-foot status penalty to all Speeds\", then –10",
+  "ops": [
+   {
+    "mend": "description",
+    "find": "(6 stages)",
+    "to": "(3 stages)",
+    "reason": "the spirit version was counted as stages 4 to 6"
+   },
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedPenalty-status",
+      "field": "all-speeds",
+      "value": 5,
+      "data": {
+       "predicate": [
+        {
+         "gte": [
+          "self:condition:xiuh-coatl-venom",
+          2
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "speedPenalty-status",
+      "field": "all-speeds",
+      "value": 10,
+      "data": {
+       "predicate": [
+        {
+         "gte": [
+          "self:condition:xiuh-coatl-venom",
+          3
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Free Mind",
+  "why": "\"gains a +4 status bonus to the saving throw. If the ally rolls a success, they get a critical success instead\"",
+  "record": {
+   "description": "<p>You gain a +4 status bonus to the triggering saving throw against a mental effect. If you roll a success, you get a critical success instead.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "mental"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/biological/organ-brain-red.webp"
+  }
+ },
+ {
+  "id": "e5e03cac6518e25e57d2c353",
+  "name": "Yamah",
+  "why": "\"Their next starknife Strike\"; Free Mind had nothing to apply; words lost letters",
+  "ops": [
+   {
+    "set": "data.actions[Crystallized Attack].data.modifiers[0].data.predicate",
+    "to": [
+     "crystallized-attack",
+     "item:slug:starknife"
+    ]
+   },
+   {
+    "push": "data.actions[Free Mind].data.effects",
+    "row": {
+     "name": "Free Mind"
+    }
+   },
+   {
+    "mend": "data.actions[Free Mind].data.description",
+    "find": "against an efect that",
+    "to": "against an effect that",
+    "reason": "a lost ligature"
+   },
+   {
+    "mend": "data.actions[Steal Magic].data.description",
+    "find": "under the efects of",
+    "to": "under the effects of",
+    "reason": "a lost ligature"
+   },
+   {
+    "mend": "data.actions[Steal Magic].data.description",
+    "find": "counteract modifer",
+    "to": "counteract modifier",
+    "reason": "a lost ligature"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Revealing Hypothesis (Target)",
+  "why": "\"The zhuraita's Strikes against that creature deal an additional 2d6 precision damage\": the damage waits for a mark on the creature",
+  "record": {
+   "description": "<p>You're the focus of the zhuraita's Revealing Hypothesis: its Strikes against you deal an additional 2d6 precision damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "field": "",
+     "value": "revealing-hypothesis"
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/books/book-open-brown.webp"
+  }
+ },
+ {
+  "id": "d281c5d132a9e7300539e8ad",
+  "name": "Zhuraita",
+  "why": "\"a counteract check with a bonus of +28\" was raw roll code; nothing marked the creature for Revealing Hypothesis; words lost letters",
+  "ops": [
+   {
+    "mend": "data.actions[Deconstruct].data.description",
+    "find": "1d20+28#counteract",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('Counteract', '1d20+28', [], {}, 'counteract');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+28&quot;},&quot;tooltip&quot;:&quot;+28&quot;,&quot;type&quot;:&quot;macro&quot;}\">+28</record-link>",
+    "reason": "raw roll code"
+   },
+   {
+    "mend": "data.actions[Deconstruct].data.description",
+    "find": "by an efect with",
+    "to": "by an effect with",
+    "reason": "a lost ligature"
+   },
+   {
+    "mend": "data.actions[Deconstruct].data.description",
+    "find": "If the efect is",
+    "to": "If the effect is",
+    "reason": "a lost ligature"
+   },
+   {
+    "mend": "data.actions[Revealing Hypothesis].data.description",
+    "find": "pages futtering",
+    "to": "pages fluttering",
+    "reason": "a lost ligature"
+   },
+   {
+    "push": "data.actions[Revealing Hypothesis].data.effects",
+    "row": {
+     "name": "Revealing Hypothesis (Target)"
+    }
+   }
+  ]
+ }
+]

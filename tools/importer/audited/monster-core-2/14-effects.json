@@ -1,0 +1,507 @@
+[
+ {
+  "id": "55ebe4316f770af548c1cfcc",
+  "name": "Archon's Protection",
+  "why": "Kadamel: \"The ally gains resistance 20 to all damage against the triggering damage\": the value never worked out",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "all-damage 20"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d3bc8bd2953feccf080aaa5c",
+  "name": "Okenevem",
+  "why": "\"The ally gains resistance 15 to all damage\": the effect is Kadamel's, 20",
+  "ops": [
+   {
+    "mend": "data.actions[Archon's Protection].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;55ebe4316f770af548c1cfcc&quot;,&quot;name&quot;:&quot;Effect: Archon's Protection&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Archon's Protection&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/defensive/shield-barrier-blades-teal.webp&quot;},&quot;tooltip&quot;:&quot;Effect: Archon's Protection&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Archon's Protection</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;10c0139f47d9d02d35714fac&quot;,&quot;name&quot;:&quot;Archon's Protection (Resistance 15)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Archon's Protection (Resistance 15)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/cleric/holy-barrier.webp&quot;},&quot;tooltip&quot;:&quot;Archon's Protection (Resistance 15)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Archon's Protection</record-link>",
+    "reason": "the link was to an effect for another creature"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Despoiler",
+  "why": "\"Creatures within the aura take a –2 circumstance penalty to all saving throws against poisons, diseases, and drugs\" (copied from the legacy book its creature linked)",
+  "record": {
+   "description": "<p>The creature takes a –2 circumstance penalty to all saving throws against poisons, diseases, and drugs.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:poison",
+         "item:trait:disease",
+         "item:trait:drug"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/light/explosion-glow-spiral-teal.webp",
+   "stackable": false
+  }
+ },
+ {
+  "id": "023e6cc2372a9f8d0fcf184e",
+  "name": "Aura: Despoiler",
+  "why": "The aura gave nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "eabe7b52a7ca7f67cf8a3599"
+   }
+  ]
+ },
+ {
+  "id": "fc5f8d978f50eee776ae25d5",
+  "name": "Ximtal",
+  "why": "The linked effect was a legacy book's",
+  "ops": [
+   {
+    "mend": "data.actions[Despoiler].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;29d089204b127c89613f7aed&quot;,&quot;name&quot;:&quot;Effect: Despoiler&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Despoiler&quot;},&quot;tooltip&quot;:&quot;Effect: Despoiler&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Despoiler</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;eabe7b52a7ca7f67cf8a3599&quot;,&quot;name&quot;:&quot;Despoiler&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Despoiler&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/explosion-glow-spiral-teal.webp&quot;},&quot;tooltip&quot;:&quot;Despoiler&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Despoiler</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Resonance (Air)",
+  "why": "\"A creature in the area gains a +1 status bonus to attack and damage rolls for effects with the air trait; a creature with the elemental and air traits gains this bonus to all attack and damage rolls\": one effect for all four wisps asked each creature for the element, and its own rules couldn't be read",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to attack and damage rolls for effects with the air trait. If you have the elemental and air traits, you gain this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:air",
+         {
+          "and": [
+           "self:trait:air",
+           "self:trait:elemental"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:air",
+         {
+          "and": [
+           "self:trait:air",
+           "self:trait:elemental"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Resonance (Air)",
+  "why": "The air wisp's Resonance, 30 feet",
+  "record": {
+   "description": "<p>30 feet. Creatures in the aura gain a +1 status bonus to attack and damage rolls for effects with the air trait; a creature with the elemental and air traits gains it to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#BFE3FF",
+      "faction": "all",
+      "effectId": "aa66235025bdf75d52d30d39"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp"
+  }
+ },
+ {
+  "id": "2577c128d7659b9ed39c15d9",
+  "name": "Air Wisp",
+  "why": "Its aura is the air one",
+  "ops": [
+   {
+    "mend": "data.actions[Resonance].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;cc284417dd7474680645b57f&quot;,&quot;name&quot;:&quot;Aura: Resonance&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d3fa43319a10547df945521e&quot;,&quot;name&quot;:&quot;Aura: Resonance (Air)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance (Air)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance (Air)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance (Air)</record-link>",
+    "reason": "the link was to an effect for another creature"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Resonance (Earth)",
+  "why": "\"A creature in the area gains a +1 status bonus to attack and damage rolls for effects with the earth trait; a creature with the elemental and earth traits gains this bonus to all attack and damage rolls\": one effect for all four wisps asked each creature for the element, and its own rules couldn't be read",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to attack and damage rolls for effects with the earth trait. If you have the elemental and earth traits, you gain this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:earth",
+         {
+          "and": [
+           "self:trait:earth",
+           "self:trait:elemental"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:earth",
+         {
+          "and": [
+           "self:trait:earth",
+           "self:trait:elemental"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Resonance (Earth)",
+  "why": "The earth wisp's Resonance, 30 feet",
+  "record": {
+   "description": "<p>30 feet. Creatures in the aura gain a +1 status bonus to attack and damage rolls for effects with the earth trait; a creature with the elemental and earth traits gains it to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#8A6B3D",
+      "faction": "all",
+      "effectId": "9baba75d9d9b34a7c3409dd1"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp"
+  }
+ },
+ {
+  "id": "6d02a7c90d4cadf093a5ebcf",
+  "name": "Earth Wisp",
+  "why": "Its aura is the earth one",
+  "ops": [
+   {
+    "mend": "data.actions[Resonance].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;cc284417dd7474680645b57f&quot;,&quot;name&quot;:&quot;Aura: Resonance&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8f9cda693189d5b457d990d2&quot;,&quot;name&quot;:&quot;Aura: Resonance (Earth)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance (Earth)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance (Earth)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance (Earth)</record-link>",
+    "reason": "the link was to an effect for another creature"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Resonance (Fire)",
+  "why": "\"A creature in the area gains a +1 status bonus to attack and damage rolls for effects with the fire trait; a creature with the elemental and fire traits gains this bonus to all attack and damage rolls\": one effect for all four wisps asked each creature for the element, and its own rules couldn't be read",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to attack and damage rolls for effects with the fire trait. If you have the elemental and fire traits, you gain this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:fire",
+         {
+          "and": [
+           "self:trait:fire",
+           "self:trait:elemental"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:fire",
+         {
+          "and": [
+           "self:trait:fire",
+           "self:trait:elemental"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Resonance (Fire)",
+  "why": "The fire wisp's Resonance, 30 feet",
+  "record": {
+   "description": "<p>30 feet. Creatures in the aura gain a +1 status bonus to attack and damage rolls for effects with the fire trait; a creature with the elemental and fire traits gains it to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#E2591B",
+      "faction": "all",
+      "effectId": "205876b52519d2f5cfe51132"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp"
+  }
+ },
+ {
+  "id": "a9fe172988f5efc32a03fb9a",
+  "name": "Fire Wisp",
+  "why": "Its aura is the fire one",
+  "ops": [
+   {
+    "mend": "data.actions[Resonance].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;cc284417dd7474680645b57f&quot;,&quot;name&quot;:&quot;Aura: Resonance&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;5e39937511566513332ef735&quot;,&quot;name&quot;:&quot;Aura: Resonance (Fire)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance (Fire)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance (Fire)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance (Fire)</record-link>",
+    "reason": "the link was to an effect for another creature"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Resonance (Water)",
+  "why": "\"A creature in the area gains a +1 status bonus to attack and damage rolls for effects with the water trait; a creature with the elemental and water traits gains this bonus to all attack and damage rolls\": one effect for all four wisps asked each creature for the element, and its own rules couldn't be read",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to attack and damage rolls for effects with the water trait. If you have the elemental and water traits, you gain this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:water",
+         {
+          "and": [
+           "self:trait:water",
+           "self:trait:elemental"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:water",
+         {
+          "and": [
+           "self:trait:water",
+           "self:trait:elemental"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Resonance (Water)",
+  "why": "The water wisp's Resonance, 30 feet",
+  "record": {
+   "description": "<p>30 feet. Creatures in the aura gain a +1 status bonus to attack and damage rolls for effects with the water trait; a creature with the elemental and water traits gains it to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#2664D8",
+      "faction": "all",
+      "effectId": "f17fce5c60fa1241e5f36ade"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp"
+  }
+ },
+ {
+  "id": "8c34f7a05f9942359fb6b931",
+  "name": "Water Wisp",
+  "why": "Its aura is the water one",
+  "ops": [
+   {
+    "mend": "data.actions[Resonance].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;cc284417dd7474680645b57f&quot;,&quot;name&quot;:&quot;Aura: Resonance&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;37aba53e7449e385ae31099a&quot;,&quot;name&quot;:&quot;Aura: Resonance (Water)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance (Water)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance (Water)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance (Water)</record-link>",
+    "reason": "the link was to an effect for another creature"
+   }
+  ]
+ },
+ {
+  "id": "eec350f582a4c4a7bfab68dc",
+  "name": "Cockroach Swarm",
+  "why": "26 Hit Points (reference)",
+  "ops": [
+   {
+    "set": "data.hitpoints",
+    "to": 26
+   },
+   {
+    "set": "data.curhp",
+    "to": 26
+   }
+  ]
+ },
+ {
+  "id": "eaac7a759d9cffb0f21b5dfe",
+  "name": "Clockwork Spy",
+  "why": "AC 15, 7 Hit Points (reference)",
+  "ops": [
+   {
+    "set": "data.ac",
+    "to": 15
+   },
+   {
+    "set": "data.hitpoints",
+    "to": 7
+   },
+   {
+    "set": "data.curhp",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "56990ea22e7b5d51e0e6eb1e",
+  "name": "Amphisbaena",
+  "why": "AC 20 (reference)",
+  "ops": [
+   {
+    "set": "data.ac",
+    "to": 20
+   }
+  ]
+ },
+ {
+  "id": "c934df31f48e02588fde5e9f",
+  "name": "Giant Amoeba",
+  "why": "Pseudopod +9 (reference)",
+  "ops": [
+   {
+    "set": "data.attacks[Pseudopod].data.bonus",
+    "to": 9
+   },
+   {
+    "set": "data.attacks[Pseudopod].data.strike1",
+    "to": "Strike +9"
+   },
+   {
+    "set": "data.attacks[Pseudopod].data.strike2",
+    "to": "+4 (MAP -5)"
+   },
+   {
+    "set": "data.attacks[Pseudopod].data.strike3",
+    "to": "-1 (MAP -10)"
+   }
+  ]
+ }
+]

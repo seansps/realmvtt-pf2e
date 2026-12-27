@@ -595,5 +595,320 @@
     "reason": "the linked effect is another book's, which may not be imported"
    }
   ]
+ },
+ {
+  "id": "467dd411998368dc9cb908a1",
+  "name": "Tyrannosaurus Skeleton",
+  "why": "\"until it either Escapes or someone uses Force Open to break the rib\"",
+  "ops": [
+   {
+    "mend": "data.actions[Rib Skewer].data.description",
+    "find": "either Escape (Escapes) or someone uses Force-Open to",
+    "to": "either <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b11fd6fd213a01460b29a97c&quot;,&quot;name&quot;:&quot;Escape&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Escape&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Escape&quot;,&quot;type&quot;:&quot;actions&quot;}\">Escapes</record-link> or someone uses <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;ceb4a40caef8fefcb048be00&quot;,&quot;name&quot;:&quot;Force Open&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Force Open&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Force Open&quot;,&quot;type&quot;:&quot;actions&quot;}\">Force Open</record-link> to",
+    "reason": "raw action codes"
+   }
+  ]
+ },
+ {
+  "id": "ef2c868d5efb9b6d37dd47e2",
+  "name": "Tzitzimitl",
+  "why": "Its innate spells had DC 0 and attack +0: DC 38 and +30, as in its first printing, whose level and Charisma it keeps; \"gains 20 temporary Hit Points\"",
+  "ops": [
+   {
+    "set": "data.spells[0].data.dc",
+    "to": 38
+   },
+   {
+    "set": "data.spells[0].data.mod",
+    "to": 30
+   },
+   {
+    "set": "data.spells[1].data.dc",
+    "to": 38
+   },
+   {
+    "set": "data.spells[1].data.mod",
+    "to": 30
+   },
+   {
+    "push": "data.actions[Drain Life].data.modifiers",
+    "row": {
+     "type": "actionTempHp",
+     "field": "",
+     "modifierType": "none",
+     "value": 20,
+     "predicate": [
+      "action:drain-life"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f292b60d1ba7018399d89655",
+  "name": "Unrisen",
+  "why": "Its resurrection vulnerability was a weakness to \"Custom\" damage",
+  "ops": [
+   {
+    "remove": "data.actions[Resurrection Vulnerability].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Stoke the Fervent",
+  "why": "\"gains a +1 status bonus to attack rolls, damage rolls, and saving throws, and takes a –1 status penalty to AC ... This lasts for 2d4 rounds\"",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to attack rolls, damage rolls, and saving throws, and take a –1 status penalty to AC. You must use at least one of your actions to Strike each round, if you're able. Remove this effect after 2d4 rounds.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "armorClassPenalty-status",
+     "field": "",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/inspire-courage.webp"
+  }
+ },
+ {
+  "id": "ca76505353d818c91fad78d6",
+  "name": "Urdefhan Tormentor",
+  "why": "Stoke the Fervent had nothing to apply; \"regains 5 HP (or, on a critical failure ... 10 HP)\"",
+  "ops": [
+   {
+    "push": "data.actions[Stoke the Fervent].data.effects",
+    "row": {
+     "name": "Stoke the Fervent"
+    }
+   },
+   {
+    "button": "data.actions[Wicked Bite].data.description",
+    "find": "5 HP",
+    "kind": "heal",
+    "formula": "5"
+   },
+   {
+    "button": "data.actions[Wicked Bite].data.description",
+    "find": "10 HP",
+    "kind": "heal",
+    "formula": "10"
+   }
+  ]
+ },
+ {
+  "id": "6362eface8bcd10b8ded2cda",
+  "name": "Urdefhan Warrior",
+  "why": "\"regains 5 HP (or, on a critical failure ... 10 HP)\"",
+  "ops": [
+   {
+    "button": "data.actions[Wicked Bite].data.description",
+    "find": "5 HP",
+    "kind": "heal",
+    "formula": "5"
+   },
+   {
+    "button": "data.actions[Wicked Bite].data.description",
+    "find": "10 HP",
+    "kind": "heal",
+    "formula": "10"
+   }
+  ]
+ },
+ {
+  "id": "f9a8c476e6e5b4f89263b0ee",
+  "name": "Consecration Vulnerability",
+  "why": "\"the demon's weakness to holy increases to 30 for 1 round\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "rounds"
+   }
+  ]
+ },
+ {
+  "id": "6776af53604f5e41be648946",
+  "name": "Urglid",
+  "why": "\"Ravenous Earth\" had its unholy trait run on to its name",
+  "ops": [
+   {
+    "set": "data.actions[Ravenous Earthunholy].data.traits",
+    "to": [
+     "Concentrate",
+     "Earth",
+     "Unholy"
+    ]
+   },
+   {
+    "set": "data.actions[Ravenous Earthunholy].data.traitsList",
+    "to": [
+     {
+      "_id": "e29ef7108c3bb44f3268eecb",
+      "name": "Concentrate",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "3cb6c42b8c4e8d42de2be969",
+      "name": "Earth",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "658a39b7c681a4ce0be12c8b",
+      "name": "Unholy",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Ravenous Earthunholy].name",
+    "to": "Ravenous Earth"
+   }
+  ]
+ },
+ {
+  "id": "54c9553cc336cbca0469cb0c",
+  "name": "Urveth",
+  "why": "Each stage deals 3d6 void and 2d6 poison: it was one formula no roll could read",
+  "ops": [
+   {
+    "set": "data.actions[Urveth Venom].data.affliction.stages[0].damage",
+    "to": [
+     "3d6 void",
+     "2d6 poison"
+    ]
+   },
+   {
+    "set": "data.actions[Urveth Venom].data.affliction.stages[1].damage",
+    "to": [
+     "3d6 void",
+     "2d6 poison"
+    ]
+   },
+   {
+    "set": "data.actions[Urveth Venom].data.affliction.stages[2].damage",
+    "to": [
+     "3d6 void",
+     "2d6 poison"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "84ce8467b197db809d19b4d0",
+  "name": "Velociraptor Pack",
+  "why": "\"piercing or slashing damage and 1d4 precision damage\": the formula couldn't be read",
+  "ops": [
+   {
+    "mend": "data.actions[Bites and Talons].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d6 piercing or slashing damage and 1d4 precision damage', 'standard', '1d6 piercing or slashing damage and 1d4 precision damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 piercing or slashing damage and 1d4 precision damage&quot;},&quot;tooltip&quot;:&quot;1d6 piercing or slashing damage and 1d4 precision damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 piercing or slashing damage and 1d4 precision damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d6 piercing + 1d4 precision', 'standard', '1d6 piercing or slashing damage and 1d4 precision damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 piercing or slashing damage and 1d4 precision damage&quot;},&quot;tooltip&quot;:&quot;1d6 piercing or slashing damage and 1d4 precision damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 piercing or slashing damage and 1d4 precision damage</record-link>",
+    "reason": "the formula had two damage types for one roll"
+   },
+   {
+    "mend": "data.actions[Bites and Talons].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 piercing or slashing damage and 2d4 precision damage', 'standard', '2d6 piercing or slashing damage and 2d4 precision damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 piercing or slashing damage and 2d4 precision damage&quot;},&quot;tooltip&quot;:&quot;2d6 piercing or slashing damage and 2d4 precision damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 piercing or slashing damage and 2d4 precision damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 piercing + 2d4 precision', 'standard', '2d6 piercing or slashing damage and 2d4 precision damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 piercing or slashing damage and 2d4 precision damage&quot;},&quot;tooltip&quot;:&quot;2d6 piercing or slashing damage and 2d4 precision damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 piercing or slashing damage and 2d4 precision damage</record-link>",
+    "reason": "the formula had two damage types for one roll"
+   },
+   {
+    "mend": "data.actions[Bites and Talons].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6 piercing or slashing damage and 2d4 precision damage', 'standard', '3d6 piercing or slashing damage and 2d4 precision damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 piercing or slashing damage and 2d4 precision damage&quot;},&quot;tooltip&quot;:&quot;3d6 piercing or slashing damage and 2d4 precision damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 piercing or slashing damage and 2d4 precision damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6 piercing + 2d4 precision', 'standard', '3d6 piercing or slashing damage and 2d4 precision damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 piercing or slashing damage and 2d4 precision damage&quot;},&quot;tooltip&quot;:&quot;3d6 piercing or slashing damage and 2d4 precision damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 piercing or slashing damage and 2d4 precision damage</record-link>",
+    "reason": "the formula had two damage types for one roll"
+   }
+  ]
+ },
+ {
+  "id": "255c7bc424010b88f79f0f74",
+  "name": "Venator",
+  "why": "\"a successful DC 30 Reflex save\", \"DC 33 basic Reflex\": the buttons rolled a skill called refex; words lost letters",
+  "ops": [
+   {
+    "mend": "data.actions[Mark Target].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSkillCheck(\\&quot;refex\\&quot;, 30);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Refex Check (DC 30)&quot;},&quot;tooltip&quot;:&quot;Refex Check (DC 30)&quot;,&quot;type&quot;:&quot;macro&quot;}\">Refex Check (DC 30)</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 30);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;DC 30 Reflex&quot;},&quot;tooltip&quot;:&quot;DC 30 Reflex&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 30 Reflex</record-link>",
+    "reason": "a lost \"fl\" ligature broke the save button"
+   },
+   {
+    "mend": "data.actions[Overloaded Arc].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSkillCheck(\\&quot;refex\\&quot;, 33);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Refex Check (DC 33)&quot;},&quot;tooltip&quot;:&quot;Refex Check (DC 33)&quot;,&quot;type&quot;:&quot;macro&quot;}\">Refex Check (DC 33)</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 33, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;DC 33 basic Reflex&quot;},&quot;tooltip&quot;:&quot;DC 33 basic Reflex&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 33 basic Reflex</record-link>",
+    "reason": "a lost \"fl\" ligature broke the save button"
+   },
+   {
+    "mend": "data.actions[Mark Target].data.description",
+    "find": "target fnds it difcult to",
+    "to": "target finds it difficult to",
+    "reason": "a lost ligature"
+   },
+   {
+    "mend": "data.actions[Mark Target].data.description",
+    "find": "against efects from",
+    "to": "against effects from",
+    "reason": "a lost ligature"
+   },
+   {
+    "mend": "data.actions[Mark Target].data.description",
+    "find": "this efect to",
+    "to": "this effect to",
+    "reason": "a lost ligature"
+   }
+  ]
+ },
+ {
+  "id": "ea41500ad5301a2ae414f51c",
+  "name": "Vermlek",
+  "why": "\"+3 circumstance bonus to Deception checks to Impersonate the creature they are inhabiting\": it waited for an option nothing sets",
+  "ops": [
+   {
+    "set": "data.actions[Inhabit Body].data.modifiers[1].data.predicate",
+    "to": [
+     "action:impersonate",
+     "inhabit-body"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ec120645933c7c96f7c80949",
+  "name": "Vigilia",
+  "why": "\"DC 30 basic Reflex\": the buttons rolled a skill called refex",
+  "ops": [
+   {
+    "mend": "data.actions[Electrical Purge].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSkillCheck(\\&quot;refex\\&quot;, 30);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Refex Check (DC 30)&quot;},&quot;tooltip&quot;:&quot;Refex Check (DC 30)&quot;,&quot;type&quot;:&quot;macro&quot;}\">Refex Check (DC 30)</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 30, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;DC 30 basic Reflex&quot;},&quot;tooltip&quot;:&quot;DC 30 basic Reflex&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 30 basic Reflex</record-link>",
+    "reason": "a lost \"fl\" ligature broke the save button"
+   },
+   {
+    "mend": "data.actions[Lightning Chain].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSkillCheck(\\&quot;refex\\&quot;, 30);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Refex Check (DC 30)&quot;},&quot;tooltip&quot;:&quot;Refex Check (DC 30)&quot;,&quot;type&quot;:&quot;macro&quot;}\">Refex Check (DC 30)</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 30, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;DC 30 basic Reflex&quot;},&quot;tooltip&quot;:&quot;DC 30 basic Reflex&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 30 basic Reflex</record-link>",
+    "reason": "a lost \"fl\" ligature broke the save button"
+   }
+  ]
  }
 ]
