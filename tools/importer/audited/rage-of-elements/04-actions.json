@@ -1,0 +1,147 @@
+[
+ {
+  "id": "eca8bfc3376ea6a1d6122c5e",
+  "name": "Elemental Familiar (Earth)",
+  "why": "'resistance to physical damage (except adamantine)': the exception was only a note",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.exceptions",
+    "to": "adamantine"
+   }
+  ]
+ },
+ {
+  "id": "33f9779d6205a662cc4f9bc2",
+  "name": "Elemental Familiar (Fire)",
+  "why": "'sheds bright light in a 20-foot radius (and dim light for the next 20 feet)': no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Elemental Familiar (Fire)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Elemental Familiar (Fire)",
+  "why": "'sheds bright light in a 20-foot radius (and dim light for the next 20 feet)'",
+  "record": {
+   "description": "<p>You shed bright light in a 20-foot radius (and dim light for the next 20 feet) and emit warmth.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "value": {
+      "range": "40",
+      "intensity": 3,
+      "color": "#ffae3d",
+      "flicker": 0.5,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/fire/elemental-creature-horse.webp"
+  }
+ },
+ {
+  "id": "6119babf92dd80e51ce4e59e",
+  "name": "Elemental Familiar (Wood)",
+  "why": "'it gains fast healing equal to half your level': no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Elemental Familiar (Wood)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Elemental Familiar (Wood)",
+  "why": "'If your familiar remains in bright light for 1 round, it gains fast healing equal to half your level'",
+  "record": {
+   "description": "<p>You gain fast healing equal to half your master's level until you're out of bright light.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "field": "",
+     "value": "{floor(@actor.level/2)}"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/nature/leaf-glow-triple-green.webp"
+  }
+ },
+ {
+  "id": "493a7e82b47e64498dc6a04b",
+  "name": "Extract Element",
+  "why": "'takes no / half / full / double damage' is a basic save's result: its save and damage buttons didn't say so; 'the target takes a -1 circumstance penalty to its saves and AC against your impulses' had no effect",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "traits: [] }, 'damage');",
+    "to": "traits: [], basicSave: { saveType: 'fortitude', source: 'Extract Element' } }, 'damage');",
+    "reason": "only the button's code changes; the words stay"
+   },
+   {
+    "mend": "data.description",
+    "find": "rollSavingThrow('fortitude');",
+    "to": "rollSavingThrow('fortitude', undefined, { basic: true });",
+    "reason": "only the button's code changes; the words stay"
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Extract Element"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Extract Element (target's AC -1)",
+     "type": "attackBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "item:trait:impulse",
+      "target:effect:extract-element",
+      {
+       "not": "target:condition:off-guard"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Extract Element",
+  "why": "'the target takes a -1 circumstance penalty to its saves and AC against your impulses ... last for 5 minutes'",
+  "record": {
+   "description": "<p>The kineticist holds some of your elemental matter. You take a -1 circumstance penalty to saves and AC against their impulses, which bypass your immunity to their elemental traits and ignore your resistance to their damage. If you would be immune to that damage type, you instead have resistance equal to your level.</p>",
+   "duration": 5,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:impulse"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/elf/elemental-swirl.webp"
+  }
+ }
+]

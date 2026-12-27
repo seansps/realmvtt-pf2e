@@ -1,0 +1,586 @@
+[
+ {
+  "id": "114882ce52c6950de3e3d3e1",
+  "name": "Alloysmith",
+  "why": "'You gain the Specialty Crafting skill feat with the blacksmithing specialty'",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Specialty Crafting"
+    }
+   },
+   {
+    "set": "data.providesItems[0].data.choices",
+    "to": []
+   },
+   {
+    "set": "data.providesItems[0].name",
+    "to": "Specialty Crafting (blacksmithing)"
+   }
+  ]
+ },
+ {
+  "id": "bb385ba7ca113aaab45b4ef3",
+  "name": "Concordance Researcher",
+  "why": "'You're trained in four of the following': nothing asked",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "{flag:planeLore1} Lore",
+     "{flag:planeLore2} Lore",
+     "{flag:planeLore3} Lore",
+     "{flag:planeLore4} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your first Lore skill.",
+     "flag": "planeLore1",
+     "options": [
+      {
+       "_id": "dd478278d27ae380ccec0897",
+       "name": "Plane of Air Lore",
+       "label": "Plane of Air Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-air"
+       }
+      },
+      {
+       "_id": "f1f735dc0f3f66ba5ac7771a",
+       "name": "Plane of Earth Lore",
+       "label": "Plane of Earth Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-earth"
+       }
+      },
+      {
+       "_id": "056d3e935b00d58877d99fb5",
+       "name": "Plane of Fire Lore",
+       "label": "Plane of Fire Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-fire"
+       }
+      },
+      {
+       "_id": "036fa253b88ec50f1b03c9e4",
+       "name": "Plane of Metal Lore",
+       "label": "Plane of Metal Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-metal"
+       }
+      },
+      {
+       "_id": "70ce469baa597e1bc8bc131d",
+       "name": "Plane of Water Lore",
+       "label": "Plane of Water Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-water"
+       }
+      },
+      {
+       "_id": "b50dc83f02800a030910b568",
+       "name": "Plane of Wood Lore",
+       "label": "Plane of Wood Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-wood"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your second Lore skill.",
+     "flag": "planeLore2",
+     "options": [
+      {
+       "_id": "3f9dd48594b9cf1e33d35e37",
+       "name": "Plane of Air Lore",
+       "label": "Plane of Air Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-air"
+       }
+      },
+      {
+       "_id": "543eed1f9242ac0e461ed1f6",
+       "name": "Plane of Earth Lore",
+       "label": "Plane of Earth Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-earth"
+       }
+      },
+      {
+       "_id": "85b10eefef2aa51aa3a6d454",
+       "name": "Plane of Fire Lore",
+       "label": "Plane of Fire Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-fire"
+       }
+      },
+      {
+       "_id": "39d293c7465f1fb452a6c352",
+       "name": "Plane of Metal Lore",
+       "label": "Plane of Metal Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-metal"
+       }
+      },
+      {
+       "_id": "ffb89714c98e71b296bbc04f",
+       "name": "Plane of Water Lore",
+       "label": "Plane of Water Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-water"
+       }
+      },
+      {
+       "_id": "242eff4997dbe54df8c828dd",
+       "name": "Plane of Wood Lore",
+       "label": "Plane of Wood Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-wood"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your third Lore skill.",
+     "flag": "planeLore3",
+     "options": [
+      {
+       "_id": "d239109c9f76596f927763af",
+       "name": "Plane of Air Lore",
+       "label": "Plane of Air Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-air"
+       }
+      },
+      {
+       "_id": "f51e205742cd02a13ff9b78b",
+       "name": "Plane of Earth Lore",
+       "label": "Plane of Earth Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-earth"
+       }
+      },
+      {
+       "_id": "dbb19345f81343997a22756c",
+       "name": "Plane of Fire Lore",
+       "label": "Plane of Fire Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-fire"
+       }
+      },
+      {
+       "_id": "822a89aa961fea1056d58325",
+       "name": "Plane of Metal Lore",
+       "label": "Plane of Metal Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-metal"
+       }
+      },
+      {
+       "_id": "063a5708b11eb68b78228ace",
+       "name": "Plane of Water Lore",
+       "label": "Plane of Water Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-water"
+       }
+      },
+      {
+       "_id": "2000f45d3fe56fdb9d401053",
+       "name": "Plane of Wood Lore",
+       "label": "Plane of Wood Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-wood"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your fourth Lore skill.",
+     "flag": "planeLore4",
+     "options": [
+      {
+       "_id": "4889a0b0c92f8cfcfc14a062",
+       "name": "Plane of Air Lore",
+       "label": "Plane of Air Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-air"
+       }
+      },
+      {
+       "_id": "90ce19107849ea6537f68677",
+       "name": "Plane of Earth Lore",
+       "label": "Plane of Earth Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-earth"
+       }
+      },
+      {
+       "_id": "14df0d69c8550d4f43167117",
+       "name": "Plane of Fire Lore",
+       "label": "Plane of Fire Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-fire"
+       }
+      },
+      {
+       "_id": "1d7cf540edda9d95f6885707",
+       "name": "Plane of Metal Lore",
+       "label": "Plane of Metal Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-metal"
+       }
+      },
+      {
+       "_id": "170c6d59b25eca6dbc418b0a",
+       "name": "Plane of Water Lore",
+       "label": "Plane of Water Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-water"
+       }
+      },
+      {
+       "_id": "88bd46bdee25e4aa94729a91",
+       "name": "Plane of Wood Lore",
+       "label": "Plane of Wood Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-wood"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "91c8ee061d82811ac3d16545",
+  "name": "Concordance Scout",
+  "why": "'and one of the following lore skills': nothing asked",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Diplomacy",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a Lore skill.",
+     "flag": "backgroundLore",
+     "options": [
+      {
+       "_id": "6ce64acb4d4a8c341491734f",
+       "name": "Plane of Air Lore",
+       "label": "Plane of Air Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-air"
+       }
+      },
+      {
+       "_id": "56f8be88d5e355ebffad3e1c",
+       "name": "Plane of Earth Lore",
+       "label": "Plane of Earth Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-earth"
+       }
+      },
+      {
+       "_id": "404213d8b35e92fdf9aed23b",
+       "name": "Plane of Fire Lore",
+       "label": "Plane of Fire Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-fire"
+       }
+      },
+      {
+       "_id": "0d84f5b0432e55529d4eceaa",
+       "name": "Plane of Metal Lore",
+       "label": "Plane of Metal Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-metal"
+       }
+      },
+      {
+       "_id": "7b9c186e6dfc0cc4a3e41e4d",
+       "name": "Plane of Water Lore",
+       "label": "Plane of Water Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-water"
+       }
+      },
+      {
+       "_id": "a41be52ce4e5f1417462ecdb",
+       "name": "Plane of Wood Lore",
+       "label": "Plane of Wood Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-wood"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "32eb76152f630610d18544d9",
+  "name": "Planar Migrant",
+  "why": "'one of the following lore skills' wasn't asked, and Prescient Planner wasn't given",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Athletics",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a Lore skill.",
+     "flag": "backgroundLore",
+     "options": [
+      {
+       "_id": "d60fc671295e1986d5ba2f24",
+       "name": "Plane of Air Lore",
+       "label": "Plane of Air Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-air"
+       }
+      },
+      {
+       "_id": "f8e146cfe59e80f97f359aea",
+       "name": "Plane of Earth Lore",
+       "label": "Plane of Earth Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-earth"
+       }
+      },
+      {
+       "_id": "e62e6c98ce18dd81d588dbff",
+       "name": "Plane of Fire Lore",
+       "label": "Plane of Fire Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-fire"
+       }
+      },
+      {
+       "_id": "774529048b7c1aa30c46c308",
+       "name": "Plane of Metal Lore",
+       "label": "Plane of Metal Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-metal"
+       }
+      },
+      {
+       "_id": "5245c585fb7e8e1d4b5d1668",
+       "name": "Plane of Water Lore",
+       "label": "Plane of Water Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-water"
+       }
+      },
+      {
+       "_id": "9c5ccb7c812fb1c88ad0325f",
+       "name": "Plane of Wood Lore",
+       "label": "Plane of Wood Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plane-of-wood"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Prescient Planner"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3d57fc7b39c50bcedf77b85d",
+  "name": "Dendrologist",
+  "why": "'the Terrain Expertise skill feat for forests': it asked for any terrain",
+  "ops": [
+   {
+    "set": "data.providesItems[0].data.choices",
+    "to": []
+   },
+   {
+    "set": "data.providesItems[0].data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:forest"
+    ]
+   },
+   {
+    "set": "data.providesItems[0].data.modifiers[0].data.field",
+    "to": "survival"
+   },
+   {
+    "set": "data.providesItems[0].data.modifiers[0].name",
+    "to": "Terrain Expertise (forest)"
+   }
+  ]
+ }
+]

@@ -42,8 +42,10 @@ const load = (name) => import(pathToFileURL(path.join(__dirname, "..", "tools", 
     for (const r of list) {
       const key = `${file}|${r.name}`;
       const other = seen.get(key);
-      if (other && other !== r.category && (added.has(r.category) || added.has(other)) && legacy.has(r.category) === legacy.has(other)) twice.push(`${r.name}: ${other}, ${r.category}`);
-      seen.set(key, r.category);
+      // Two books can have different things by one name (two Blood Frenzies)
+      const words = String(r.data?.description || r.description || "").replace(/<[^>]+>/g, "").slice(0, 200);
+      if (other && other.category !== r.category && other.words === words && (added.has(r.category) || added.has(other.category)) && legacy.has(r.category) === legacy.has(other.category)) twice.push(`${r.name}: ${other.category}, ${r.category}`);
+      seen.set(key, { category: r.category, words });
     }
   }
   assert("no added book repeats another's record", twice.slice(0, 5), []);
@@ -79,6 +81,11 @@ const load = (name) => import(pathToFileURL(path.join(__dirname, "..", "tools", 
   const tags = [...new Set([...JSON.stringify(records.map((r) => r.data?.choices || r.data?.features || [])).matchAll(/\^([a-z]+(?:-[a-z]+)+)\$/g)].map((m) => m[1]))];
   assert("every tag a choice looks for is on a record", tags.length > 20 && tags.filter((t) => !traits.has(t)), []);
 
+  const shared = effects.filter((e) => {
+    const fields = (e.rules || []).filter((rule) => rule.type === "choiceSet").map((rule) => rule.field);
+    return new Set(fields).size < fields.length;
+  });
+  assert("an effect's choices each keep their own field", shared.map((e) => e.name).slice(0, 3), []);
   assert("nothing is in a folder", records.filter((r) => r.folderId || r.folder || r.folderPath).length, 0);
   assert("every record has an icon", records.filter((r) => r.recordType !== "journals" && !r.pages && !r.portrait).map((r) => r.name).slice(0, 3), []);
 

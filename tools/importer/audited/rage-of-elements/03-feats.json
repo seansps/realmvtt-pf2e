@@ -1,0 +1,969 @@
+[
+ {
+  "id": "67cacc64be6229647161d30d",
+  "name": "Add Element",
+  "why": "'your kineticist level is equal to half your level': it stayed at 5 past 10th level",
+  "ops": [
+   {
+    "set": "data.choices[1].data.query",
+    "to": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":{\"$lte\":\"{actor|halfLevel}\"}}}"
+   }
+  ]
+ },
+ {
+  "id": "ff55b4d4096389fff6a8d878",
+  "name": "Advanced Element Control",
+  "why": "'You gain one kineticist feat ... your kineticist level is equal to half your level': nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a kineticist feat.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^kineticist$",
+         "$options": "i"
+        }
+       },
+       "data.type": "class",
+       "data.level": {
+        "$lte": "{actor|halfLevel}"
+       }
+      }
+     },
+     "flag": "advancedElementControl"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fa1a3d0bacdd82cf28a3b403",
+  "name": "Elemental Overlap",
+  "why": "'Gain a composite impulse feat ... The feat's level must be lower': nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a composite impulse feat that includes your kinetic element.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^impulse$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^composite$",
+           "$options": "i"
+          }
+         }
+        }
+       ],
+       "data.level": {
+        "$lt": "{actor|level}"
+       }
+      }
+     },
+     "flag": "elementalOverlap"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0fb2f04d84413e532836f190",
+  "name": "Ambersoul",
+  "why": "'a -1 circumstance penalty on attack rolls ... until the end of its turn'",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Ambersoul"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Ambersoul",
+  "why": "'The creature takes a -1 circumstance penalty on attack rolls with that weapon or unarmed attack until the end of its turn'",
+  "record": {
+   "description": "<p>Sap coats your weapon or unarmed attack. You take a -1 circumstance penalty on attack rolls with it until the end of your turn.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "attackPenalty-circumstance",
+     "field": "melee",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/liquids/glossy-amber-droplets.webp"
+  }
+ },
+ {
+  "id": "18924300b26b73048986e668",
+  "name": "Calcifying Sand",
+  "why": "'You gain resistance equal to your level to physical damage from the triggering attack': no way to switch it on",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "calcifying-sand-active"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Calcifying Sand",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Physical",
+     "value": "@actor.level",
+     "predicate": [
+      "calcifying-sand-active"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "42343b981e8b72b73b6c4048",
+  "name": "Expanded Elemental Magic",
+  "why": "'Add to your elemental philosophy any of the following elements it doesn't already include': it asked for one, and offered air to those who have it",
+  "ops": [
+   {
+    "set": "data.choices",
+    "to": []
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Expanded Elemental Magic (air)",
+     "type": "rollOption",
+     "option": "expanded-elemental-magic:air",
+     "predicate": [
+      "elementalist:elemental-cycle"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Expanded Elemental Magic (metal)",
+     "type": "rollOption",
+     "option": "expanded-elemental-magic:metal",
+     "predicate": [
+      "elementalist:inner-sea-elementalism"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Expanded Elemental Magic (wood)",
+     "type": "rollOption",
+     "option": "expanded-elemental-magic:wood",
+     "predicate": [
+      "elementalist:inner-sea-elementalism"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "63c024201c5d178d24941207",
+  "name": "Expert Kinetic Control",
+  "why": "'You become an expert in kineticist class DC and impulse attack rolls': no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "kineticist",
+     "rank": "2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2b9ff74e909e18ec5cf8550a",
+  "name": "Kineticist Dedication",
+  "why": "'You become trained in kineticist class DC': no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "kineticist",
+     "rank": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "408526f9222a71b323713c4d",
+  "name": "Glacial Prison",
+  "why": "'its AC is 9, it has Hardness 5, and it's immune to other cold effects, critical hits, and precision damage'",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Glacial Prison"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Glacial Prison",
+  "why": "'The target is frozen solid ... until the end of your next turn'",
+  "record": {
+   "description": "<p>You are frozen solid. You can't act, your AC is 9, you have Hardness 5, and you're immune to other cold effects, critical hits, and precision damage. If you're affected by a hostile action, this effect ends immediately after that action.</p>",
+   "duration": 2,
+   "durationUnit": "end_applier_turn",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "ac": "9",
+      "hardness": "5"
+     }
+    },
+    {
+     "type": "immunity",
+     "field": "",
+     "value": "cold"
+    },
+    {
+     "type": "immunity",
+     "field": "",
+     "value": "critical-hits"
+    },
+    {
+     "type": "immunity",
+     "field": "",
+     "value": "precision"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/ice/frozen-in-ice.webp"
+  }
+ },
+ {
+  "id": "2bc6b7e35544d3f0a680ac77",
+  "name": "Ignite the Sun",
+  "why": "'deal an additional 1d6 fire damage with all Strikes, spells that deal fire damage, and impulses that deal fire damage': no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Ignite the Sun"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Ignite the Sun",
+  "why": "'You and each of your allies within the sun's light deal an additional 1d6 fire damage'",
+  "record": {
+   "description": "<p>While you're within the sun's light, you deal an additional 1d6 fire damage with all Strikes, spells that deal fire damage, and impulses that deal fire damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d6 fire",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "not": "item:trait:impulse"
+         },
+         "item:trait:fire"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "spellDamageBonus",
+     "field": "all",
+     "value": "1d6 fire",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:damage:type:fire",
+         "item:trait:fire"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "cantripDamageBonus",
+     "field": "all",
+     "value": "1d6 fire",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:damage:type:fire",
+         "item:trait:fire"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/fire/orb-lightning-sun.webp"
+  }
+ },
+ {
+  "id": "92071b8f1744d047e92aa3a8",
+  "name": "Kindle Inner Flames",
+  "why": "'When an affected creature takes a move action, its Strikes deal an extra 2 fire damage until the end of its turn': no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Kindle Inner Flames (Move)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Kindle Inner Flames (Move)",
+  "why": "'its Strikes deal an extra 2 fire damage until the end of its turn'; 12th: 'the Strikes gain the flaming rune instead'",
+  "record": {
+   "description": "<p>Your Strikes deal an extra 2 fire damage until the end of your turn. At 12th level, they gain the <em>flaming</em> rune instead.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "2 fire",
+     "data": {
+      "predicate": [
+       {
+        "lt": [
+         "self:level",
+         12
+        ]
+       },
+       {
+        "not": "item:trait:impulse"
+       }
+      ]
+     }
+    },
+    {
+     "type": "weaponRune",
+     "field": "",
+     "value": "Flaming",
+     "data": {
+      "predicate": [
+       {
+        "gte": [
+         "self:level",
+         12
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/fire/blast-jet-stream-embers-yellow.webp"
+  }
+ },
+ {
+  "id": "028ccc7b13bd7f2ed75d03aa",
+  "name": "Lightning Rod",
+  "why": "'a -1 circumstance penalty to AC and saves against electricity; the penalty is -2 if the creature also has the metal trait'",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Lightning Rod"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Lightning Rod",
+  "why": "'skewered with a metal rod, which gives it a -1 circumstance penalty to AC and saves against electricity'",
+  "record": {
+   "description": "<p>You're skewered with a metal rod. You take a -1 circumstance penalty to AC and saves against electricity, or -2 if you have the metal trait, are made of metal, or are wearing metal armor. You can pull the rod free with an Interact action and a successful DC 10 Athletics check.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "electricity",
+       {
+        "not": "self:trait:metal"
+       }
+      ]
+     }
+    },
+    {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "electricity",
+       "self:trait:metal"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/lightning/bolt-strike-sparks-yellow.webp"
+  }
+ },
+ {
+  "id": "4f0ef849d19102a5684d0f80",
+  "name": "Magnetic Field",
+  "why": "The 60-foot aura belongs to the living lodestone and zuhra shuyookh; the stance is the feat's own",
+  "ops": [
+   {
+    "set": "data.effects",
+    "to": [
+     {
+      "name": "Stance: Magnetic Field"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aac39455b5dfa77d828c8cdf",
+  "name": "Metallic Skin",
+  "why": "'If you take fire damage while this ability is active ... an additional 2d6 fire damage': its effect waits for a switch nothing had",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "metallic-skin-fire"
+   }
+  ]
+ },
+ {
+  "id": "99ffa2f154d37d74c013c57a",
+  "name": "Molten Wire",
+  "why": "'takes fire damage at the start of each of its turns, with a basic Reflex save': no save button, and the damage didn't know its save",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": " isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;F",
+    "to": " isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [], basicSave: { saveType: 'reflex', source: 'Molten Wire' } }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;F",
+    "reason": "only the button's code changes; the words stay"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "f6a0c41ed7a64418211dd277",
+  "name": "Moldersoul",
+  "why": "The day's use is Decompose's own, counted on the action",
+  "ops": [
+   {
+    "remove": "data.frequency"
+   }
+  ]
+ },
+ {
+  "id": "c5675ba62569b78d72a336e1",
+  "name": "Quicksoul",
+  "why": "'or takes 2d6 persistent poison' had no button; the day's use is Toxic Touch's own, counted on the action",
+  "ops": [
+   {
+    "remove": "data.frequency"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 persistent poison",
+    "kind": "damage",
+    "formula": "2d6 poison",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "de786e3599965c58ccc8034a",
+  "name": "Ravel of Thorns",
+  "why": "'A creature that starts its turn in the thorns takes a -10-foot circumstance penalty to its Speeds until it leaves the area': no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Ravel of Thorns"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Ravel of Thorns",
+  "why": "'a -10-foot circumstance penalty to its Speeds until it leaves the area'",
+  "record": {
+   "description": "<p>You take a -10-foot circumstance penalty to your Speeds until you leave the thorns.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/nature/vines-thorned-curled-glow-green.webp"
+  }
+ },
+ {
+  "id": "5c6b055c47b1e57fd9c9b577",
+  "name": "Reflective Defense",
+  "why": "'it must succeed at a Reflex save' had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex"
+   }
+  ]
+ },
+ {
+  "id": "28813b52078021a3a9be1fd4",
+  "name": "Return to the Sea",
+  "why": "'For 10 minutes, it gains the effects of a feet to fins spell ... and gets a +1 status bonus to AC and saves': no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Return to the Sea"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Return to the Sea",
+  "why": "'gets a +1 status bonus to AC and saves against any creature with the amphibious, aquatic, or water trait'",
+  "record": {
+   "description": "<p>You gain a swim Speed equal to your normal land Speed, but your land Speed becomes 5 feet. You can breathe water, and you gain a +1 status bonus to AC and saves against any creature with the amphibious, aquatic, or water trait. Your attacks ignore the effects water normally has on bludgeoning and slashing attacks.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "swim",
+     "value": "land"
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:amphibious",
+         "origin:trait:aquatic",
+         "origin:trait:water"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:amphibious",
+         "origin:trait:aquatic",
+         "origin:trait:water"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/features/ancestry/aquatic-adaptation.webp"
+  }
+ },
+ {
+  "id": "f3bd558060bab72026c2ef28",
+  "name": "Reverberating Spell",
+  "why": "'the spell deals an additional 1d8 sonic damage': the toggle changed nothing",
+  "ops": [
+   {
+    "set": "data.predicateValue",
+    "to": "spellshape:reverberating-spell"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Reverberating Spell",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "1d8 sonic",
+     "predicate": [
+      "spellshape:reverberating-spell",
+      {
+       "not": "item:trait:cantrip"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "984a7621b2ab63d79ce556c8",
+  "name": "Swim Through Earth",
+  "why": "'You gain a burrow Speed equal to your land Speed': no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Swim Through Earth"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Swim Through Earth",
+  "why": "'You gain a burrow Speed equal to your land Speed ... you can Sustain it up to 1 minute'",
+  "record": {
+   "description": "<p>You gain a burrow Speed equal to your land Speed. You must hold your breath while in the earth.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "burrow",
+     "value": "land"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/earth/emerging-from-the-ground.webp"
+  }
+ },
+ {
+  "id": "d56f491b65c110bcf014fefa",
+  "name": "Roiling Mudslide",
+  "why": "A basic Fortitude save: the damage button didn't know it",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "traits: [\\&quot;area-damage\\&quot;] }, 'damage');",
+    "to": "traits: [\\&quot;area-damage\\&quot;], basicSave: { saveType: 'fortitude', source: 'Roiling Mudslide' } }, 'damage');",
+    "reason": "only the button's code changes; the words stay"
+   }
+  ]
+ },
+ {
+  "id": "ef1c6abeea1959acb8744be7",
+  "name": "Solar Detonation",
+  "why": "'takes no / half / full / double damage' is a basic save's result: its save and damage buttons didn't say so",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "traits: [\\&quot;area-damage\\&quot;,\\&quot;vitality\\&quot;] }, 'damage');",
+    "to": "traits: [\\&quot;area-damage\\&quot;,\\&quot;vitality\\&quot;], basicSave: { saveType: 'reflex', source: 'Solar Detonation' } }, 'damage');",
+    "reason": "only the button's code changes; the words stay"
+   },
+   {
+    "mend": "data.description",
+    "find": "rollSavingThrow('reflex');",
+    "to": "rollSavingThrow('reflex', undefined, { basic: true });",
+    "reason": "only the button's code changes; the words stay"
+   }
+  ]
+ },
+ {
+  "id": "7c3be7cc7f895a1aeb88e697",
+  "name": "Tumbling Lumber",
+  "why": "'takes no / half / full / double damage' is a basic save's result: its save and damage buttons didn't say so",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "traits: [\\&quot;area-damage\\&quot;] }, 'damage');",
+    "to": "traits: [\\&quot;area-damage\\&quot;], basicSave: { saveType: 'reflex', source: 'Tumbling Lumber' } }, 'damage');",
+    "reason": "only the button's code changes; the words stay"
+   },
+   {
+    "mend": "data.description",
+    "find": "rollSavingThrow('reflex');",
+    "to": "rollSavingThrow('reflex', undefined, { basic: true });",
+    "reason": "only the button's code changes; the words stay"
+   }
+  ]
+ },
+ {
+  "id": "fa83a210832a883ee8f35da5",
+  "name": "Weight of Stone",
+  "why": "'takes no / half / full / double damage' is a basic save's result: its save and damage buttons didn't say so",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "traits: [\\&quot;area-damage\\&quot;] }, 'damage');",
+    "to": "traits: [\\&quot;area-damage\\&quot;], basicSave: { saveType: 'reflex', source: 'Weight of Stone' } }, 'damage');",
+    "reason": "only the button's code changes; the words stay"
+   },
+   {
+    "mend": "data.description",
+    "find": "rollSavingThrow('reflex');",
+    "to": "rollSavingThrow('reflex', undefined, { basic: true });",
+    "reason": "only the button's code changes; the words stay"
+   }
+  ]
+ },
+ {
+  "id": "101242349758f168cc2040e7",
+  "name": "Witchwood Seed",
+  "why": "'takes no / half / full / double damage' is a basic save's result: its save and damage buttons didn't say so; 'a -10-foot status penalty to all its Speeds until the end of its next turn' had no effect",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "traits: [] }, 'damage');",
+    "to": "traits: [], basicSave: { saveType: 'fortitude', source: 'Witchwood Seed' } }, 'damage');",
+    "reason": "only the button's code changes; the words stay"
+   },
+   {
+    "mend": "data.description",
+    "find": "rollSavingThrow('fortitude');",
+    "to": "rollSavingThrow('fortitude', undefined, { basic: true });",
+    "reason": "only the button's code changes; the words stay"
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Witchwood Seed"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Witchwood Seed",
+  "why": "Success: 'takes a -10-foot status penalty to all its Speeds until the end of its next turn'",
+  "record": {
+   "description": "<p>You take a -10-foot status penalty to all your Speeds until the end of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/fey/fey-seed-sprout.webp"
+  }
+ },
+ {
+  "id": "5abf6cf023310c1230f0cf12",
+  "name": "Hell of 1,000,000 Needles",
+  "why": "'A creature takes piercing damage for every square of the area it moves through': no save against it, but its button offered to apply it by the last save",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "[] , basicSave: { saveType: 'reflex', source: 'Hell of 1,000,000 Needles' } }, 'damage'); ",
+    "to": "[] }, 'damage'); ",
+    "reason": "only the button's code changes; the words stay"
+   }
+  ]
+ },
+ {
+  "id": "bc23c2a7ae9c585663ae7e88",
+  "name": "Rain of Razors",
+  "why": "'takes slashing damage for every square of the area it moves into': no save against it, but its button offered to apply it by the last save",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "[] , basicSave: { saveType: 'reflex', source: 'Rain of Razors' } }, 'damage'); ",
+    "to": "[] }, 'damage'); ",
+    "reason": "only the button's code changes; the words stay"
+   }
+  ]
+ },
+ {
+  "id": "8f7a0f8eec4d46f901d6644f",
+  "name": "Scorching Column",
+  "why": "'A creature takes fire damage each time it moves into one of these squares': no save against it, but its button offered to apply it by the last save",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "[] , basicSave: { saveType: 'reflex', source: 'Scorching Column' } }, 'damage'); ",
+    "to": "[] }, 'damage'); ",
+    "reason": "only the button's code changes; the words stay"
+   }
+  ]
+ },
+ {
+  "id": "528f4791188e8cee83ada438",
+  "name": "The Shattered Mountain Weeps",
+  "why": "'dealing bludgeoning damage to any creature that ends its turn in the area': no save against it, but its button offered to apply it by the last save",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": " `${damage} bludgeoning`, [], { rollName: 'Bludgeoning Damage', damageType: 'bludgeoning', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;area-damage\\&quot;] , basicSave: { saveType: 'fortitude', source: 'The Shattered Mountain Weeps' } }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Bludgeoning Damage&quot;},&quot;tooltip&quot;:&quot;Bludgeoning Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Bludgeoning ",
+    "to": " `${damage} bludgeoning`, [], { rollName: 'Bludgeoning Damage', damageType: 'bludgeoning', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;area-damage\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Bludgeoning Damage&quot;},&quot;tooltip&quot;:&quot;Bludgeoning Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Bludgeoning ",
+    "reason": "only the button's code changes; the words stay"
+   }
+  ]
+ },
+ {
+  "id": "82208589a17bff5f49dcbe6e",
+  "name": "Turn the Wheel of Seasons",
+  "why": "'gains 20 temporary HP' had no button; summer's Reflex save deals no damage, so it isn't a basic save",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "rollSavingThrow('reflex', undefined, {\\&quot;basic\\&quot;:true});",
+    "to": "rollSavingThrow('reflex');",
+    "reason": "only the button's code changes; the words stay"
+   },
+   {
+    "button": "data.description",
+    "find": "20 temporary HP",
+    "kind": "heal",
+    "formula": "20 temp"
+   }
+  ]
+ },
+ {
+  "id": "3b67ed478a778d2109fe1614",
+  "name": "Whirling Grindstone",
+  "why": "'a +2 circumstance bonus to the next damage roll made with that weapon within 1 minute': no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Whirling Grindstone"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Whirling Grindstone",
+  "why": "'a +2 circumstance bonus to the next damage roll made with that weapon within 1 minute'; Level (+5): 'the bonus to weapons increases by 1'",
+  "record": {
+   "description": "<p>You gain a circumstance bonus to the next damage roll you make with the sharpened weapon: +2, or 1 more for every 5 levels above 4th.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.whirlingGrindstone",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "damageBonus-circumstance",
+     "field": "@record.data.effects.whirlingGrindstone",
+     "value": "{2+floor(max(0,@record.data.level -4)/5)}"
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/blacksmith/grinding-wheel.webp"
+  }
+ },
+ {
+  "id": "07c81f9c2c03d73cbfd087a5",
+  "name": "Wood Ward",
+  "why": "'a natural lattice of wood that grants standard cover ... the ward reduces the damage by 30': no way to switch it on",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "wood-ward-active"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Wood Ward",
+     "type": "armorClassBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "wood-ward-active"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Wood Ward",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Physical",
+     "value": "30",
+     "predicate": [
+      "wood-ward-active"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cff85d0e717d42d1fd1497fc",
+  "name": "Woodworker",
+  "why": "'the Specialty Crafting skill feat for woodworking': it asked which",
+  "ops": [
+   {
+    "set": "data.providesItems[0].data.choices",
+    "to": []
+   },
+   {
+    "set": "data.providesItems[0].name",
+    "to": "Specialty Crafting (woodworking)"
+   }
+  ]
+ }
+]

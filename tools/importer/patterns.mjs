@@ -36,7 +36,7 @@ for (const { type, record } of converted) if (record.data?.description) theirTex
 
 // ---- Texts, wherever they are
 const LAST = { save: /^(basic )?(fortitude|reflex|will) save(?: \(dc (\d+)\))?$/i, check: /^(.+?) check(?: \(dc (\d+)\))?$/i, damage: /^(.+?) damage$/i };
-function tidyText(html, name, theirs, basics) {
+function tidyText(html, name, theirs, basics, where) {
   let out = html.replace(/(<record-link\b[^>]*?recordlink=")([^"]*)("[^>]*>)([\s\S]*?)(<\/record-link>)(\s+)(save|check|damage)\b/gi, (all, open, attr, mid, label, close, gap, word) => {
     const m = label.trim().match(LAST[word.toLowerCase()]);
     if (!m || !/&quot;type&quot;:&quot;macro&quot;/.test(attr)) return all;
@@ -53,6 +53,14 @@ function tidyText(html, name, theirs, basics) {
     if (fixed === attr) return all;
     note("basic saves", name);
     return all.replace(attr, fixed);
+  });
+  // An old button that rolls "(@item.level)d6 fire" as it stands: the level
+  // of the item, spell or creature it's on
+  out = out.replace(/const ourToken = api\.getToken\(\); api\.promptRoll\('((?:[^'\\]|\\.)*)', '([^']*@item\.(?:level|rank)[^']*)', \[\], \{[^}]*\}, '(damage|healing)'\);/g, (all, label, formula, kind) => {
+    note("buttons that never read the level", name);
+    if (kind === "damage") return where === "spells" ? `replaceWithDamageMacro('${formula}', 'standard', '${label}')` : `executeDamageMacro('${formula.replace(/@item\.(?:level|rank)/g, where === "npcs" ? "@actor.level" : "@item.level")}', 'standard', '${label}')`;
+    const js = formula.replace(/@item\.(?:level|rank)/g, "level").replace(/\b(floor|ceil|max|min)\(/g, "Math.$1(").replace(/^\((.*)\)(d\d+)?( healing)?$/, (_, sum, die) => "${" + sum + "}" + (die || "") + " healing");
+    return `const level = parseInt((api.getToken()?.data || {}).level, 10) || 1; api.promptRoll('${label}', \`${js}\`, [], { rollName: '${label}', damageType: 'healing' }, 'healing');`;
   });
   // A bleed button deals persistent damage
   out = out.replace(/executeDamageMacro\((['"]|&#x27;|&#39;)([^'"&]*\bbleed)\1, \1standard\1/g, (all, q, formula) => {
@@ -71,10 +79,10 @@ function tidyText(html, name, theirs, basics) {
   }
   return out;
 }
-function tidy(value, name, theirs, basics) {
-  if (typeof value === "string") return value.includes("<record-link") || / ft\. [A-Z]/.test(value) ? tidyText(value, name, theirs, basics) : value;
-  if (Array.isArray(value)) return value.map((v) => tidy(v, name, theirs, basics));
-  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, tidy(v, name, theirs, basics)]));
+function tidy(value, name, theirs, basics, where) {
+  if (typeof value === "string") return value.includes("<record-link") || / ft\. [A-Z]/.test(value) ? tidyText(value, name, theirs, basics, where) : value;
+  if (Array.isArray(value)) return value.map((v) => tidy(v, name, theirs, basics, where));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, tidy(v, name, theirs, basics, where)]));
   return value;
 }
 
@@ -140,7 +148,7 @@ for (const e of data) if (e.type === "effects") {
 for (const e of data) {
   const { book, type, record } = e;
   const theirs = theirText.get(`${type}|${nameKey(record.name)}|${book.title}`);
-  const tidied = tidy(record, record.name, theirs, theirBasic.get(`${type}|${nameKey(record.name)}|${book.title}`));
+  const tidied = tidy(record, record.name, theirs, theirBasic.get(`${type}|${nameKey(record.name)}|${book.title}`), type);
   for (const k of Object.keys(record)) record[k] = tidied[k];
   if (record.data?.description) record.data.description = fillGaps(record.data.description, record.name, theirs);
   if (type !== "effects") {
@@ -267,8 +275,10 @@ const elsewhere = JSON.stringify(data.filter((e) => e.type !== "effects").map((e
 for (const { record } of effects.values()) for (const rule of record.rules || []) {
   if (rule.type !== "choiceSet" || !(holders.get(rule.field)?.size > 1)) continue;
   const old = rule.field.slice("data.effects.".length), name = camel(record.name);
+  // An effect with several choices keeps them apart from each other too
+  const taken = new Set(record.rules.filter((r) => r !== rule && r.type === "choiceSet").map((r) => r.field));
   if (old === name || elsewhere.includes(`data.effects.${old}`)) continue;
-  const free = !holders.has(`data.effects.${name}`) || [...holders.get(`data.effects.${name}`)].every((n) => n === base(record.name)) ? name : `${name}${old[0].toUpperCase()}${old.slice(1)}`;
+  const free = (!holders.has(`data.effects.${name}`) || [...holders.get(`data.effects.${name}`)].every((n) => n === base(record.name))) && !taken.has(`data.effects.${name}`) ? name : `${name}${old[0].toUpperCase()}${old.slice(1)}`;
   record.rules = JSON.parse(JSON.stringify(record.rules).replace(new RegExp(`data\\.effects\\.${old}(?![A-Za-z0-9])`, "g"), `data.effects.${free}`));
   note("choices kept apart", `${record.name}: ${old}`);
 }

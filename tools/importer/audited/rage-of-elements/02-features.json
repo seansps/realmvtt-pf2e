@@ -1,0 +1,349 @@
+[
+ {
+  "id": "13b94b98a860c29e19086cce",
+  "name": "Kinetic Aura",
+  "why": "'You have the Channel Elements action, which lets you activate your kinetic aura': it offered a second aura no rule looks for; every gate rule asks for the Kinetic Aura effect",
+  "ops": [
+   {
+    "set": "data.effects",
+    "to": [
+     {
+      "name": "Kinetic Aura"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4264668cd91f03dd2d2beab9",
+  "name": "Air Gate",
+  "why": "'select two 1st-level impulse feats': the gate you start with offered impulses up to your level",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^air$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":1}}"
+   },
+   {
+    "set": "data.choices[0].data.predicate",
+    "to": "[\"class:kineticist\",{\"or\":[\"kinetic-gate:first-element:air-gate\",\"kinetic-gate:second-element:air-gate\"]}]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an impulse feat.",
+     "query": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^air$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":{\"$lte\":\"{actor|level}\"}}}",
+     "predicate": [
+      "class:kineticist",
+      {
+       "not": {
+        "or": [
+         "kinetic-gate:first-element:air-gate",
+         "kinetic-gate:second-element:air-gate"
+        ]
+       }
+      }
+     ],
+     "flag": "impulseFork"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3ce0bc7b6d1b4b3940b383f6",
+  "name": "Earth Gate",
+  "why": "'select two 1st-level impulse feats': the gate you start with offered impulses up to your level; 'a +1 circumstance bonus to AC': no one could apply the junction's effect",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^earth$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":1}}"
+   },
+   {
+    "set": "data.choices[0].data.predicate",
+    "to": "[\"class:kineticist\",{\"or\":[\"kinetic-gate:first-element:earth-gate\",\"kinetic-gate:second-element:earth-gate\"]}]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an impulse feat.",
+     "query": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^earth$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":{\"$lte\":\"{actor|level}\"}}}",
+     "predicate": [
+      "class:kineticist",
+      {
+       "not": {
+        "or": [
+         "kinetic-gate:first-element:earth-gate",
+         "kinetic-gate:second-element:earth-gate"
+        ]
+       }
+      }
+     ],
+     "flag": "impulseFork"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Earth Impulse Junction"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e26c95774098fab592cf3c12",
+  "name": "Fire Gate",
+  "why": "'select two 1st-level impulse feats': the gate you start with offered impulses up to your level; 'an item bonus to this persistent damage equal to your item bonus to impulse attack rolls'",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^fire$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":1}}"
+   },
+   {
+    "set": "data.choices[0].data.predicate",
+    "to": "[\"class:kineticist\",{\"or\":[\"kinetic-gate:first-element:fire-gate\",\"kinetic-gate:second-element:fire-gate\"]}]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an impulse feat.",
+     "query": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^fire$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":{\"$lte\":\"{actor|level}\"}}}",
+     "predicate": [
+      "class:kineticist",
+      {
+       "not": {
+        "or": [
+         "kinetic-gate:first-element:fire-gate",
+         "kinetic-gate:second-element:fire-gate"
+        ]
+       }
+      }
+     ],
+     "flag": "impulseFork"
+    }
+   },
+   {
+    "set": "data.modifiers[9].data.predicate",
+    "to": "[\"junction:fire:critical\",\"item:trait:impulse\",\"item:trait:fire\",{\"nor\":[\"gate-attenuator\",\"gate-attenuator-greater\",\"gate-attenuator-major\"]}]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Fire Critical Blast (gate attenuator)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6+1 fire-persistent",
+     "critical": true,
+     "predicate": [
+      "junction:fire:critical",
+      "item:trait:impulse",
+      "item:trait:fire",
+      "gate-attenuator",
+      {
+       "nor": [
+        "gate-attenuator-greater",
+        "gate-attenuator-major"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Fire Critical Blast (gate attenuator)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6+2 fire-persistent",
+     "critical": true,
+     "predicate": [
+      "junction:fire:critical",
+      "item:trait:impulse",
+      "item:trait:fire",
+      {
+       "or": [
+        "gate-attenuator-greater",
+        "gate-attenuator-major"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bf38c1d93a170f28f1fbedb5",
+  "name": "Metal Gate",
+  "why": "'select two 1st-level impulse feats': the gate you start with offered impulses up to your level; 'an item bonus to this persistent damage equal to your item bonus to impulse attack rolls'",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^metal$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":1}}"
+   },
+   {
+    "set": "data.choices[0].data.predicate",
+    "to": "[\"class:kineticist\",{\"or\":[\"kinetic-gate:first-element:metal-gate\",\"kinetic-gate:second-element:metal-gate\"]}]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an impulse feat.",
+     "query": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^metal$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":{\"$lte\":\"{actor|level}\"}}}",
+     "predicate": [
+      "class:kineticist",
+      {
+       "not": {
+        "or": [
+         "kinetic-gate:first-element:metal-gate",
+         "kinetic-gate:second-element:metal-gate"
+        ]
+       }
+      }
+     ],
+     "flag": "impulseFork"
+    }
+   },
+   {
+    "set": "data.modifiers[7].data.predicate",
+    "to": "[\"junction:metal:critical\",\"item:trait:impulse\",\"item:trait:metal\",{\"nor\":[\"gate-attenuator\",\"gate-attenuator-greater\",\"gate-attenuator-major\"]}]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Metal Critical Blast (gate attenuator)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6+1 bleed-persistent",
+     "critical": true,
+     "predicate": [
+      "junction:metal:critical",
+      "item:trait:impulse",
+      "item:trait:metal",
+      "gate-attenuator",
+      {
+       "nor": [
+        "gate-attenuator-greater",
+        "gate-attenuator-major"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Metal Critical Blast (gate attenuator)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6+2 bleed-persistent",
+     "critical": true,
+     "predicate": [
+      "junction:metal:critical",
+      "item:trait:impulse",
+      "item:trait:metal",
+      {
+       "or": [
+        "gate-attenuator-greater",
+        "gate-attenuator-major"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cffb3aff2cbadd585a1939a7",
+  "name": "Water Gate",
+  "why": "'select two 1st-level impulse feats': the gate you start with offered impulses up to your level",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^water$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":1}}"
+   },
+   {
+    "set": "data.choices[0].data.predicate",
+    "to": "[\"class:kineticist\",{\"or\":[\"kinetic-gate:first-element:water-gate\",\"kinetic-gate:second-element:water-gate\"]}]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an impulse feat.",
+     "query": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^water$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":{\"$lte\":\"{actor|level}\"}}}",
+     "predicate": [
+      "class:kineticist",
+      {
+       "not": {
+        "or": [
+         "kinetic-gate:first-element:water-gate",
+         "kinetic-gate:second-element:water-gate"
+        ]
+       }
+      }
+     ],
+     "flag": "impulseFork"
+    }
+   }
+  ]
+ },
+ {
+  "id": "78f5eced0c34eed743c18a27",
+  "name": "Wood Gate",
+  "why": "'select two 1st-level impulse feats': the gate you start with offered impulses up to your level; 'temporary Hit Points equal to your level': no one could apply the junction's effect; Terrain Expertise is for forests",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^wood$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":1}}"
+   },
+   {
+    "set": "data.choices[0].data.predicate",
+    "to": "[\"class:kineticist\",{\"or\":[\"kinetic-gate:first-element:wood-gate\",\"kinetic-gate:second-element:wood-gate\"]}]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an impulse feat.",
+     "query": "{\"type\":\"feats\",\"query\":{\"$and\":[{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^impulse$\",\"$options\":\"i\"}}},{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^wood$\",\"$options\":\"i\"}}}],\"data.traits\":{\"$not\":{\"$elemMatch\":{\"$regex\":\"^composite$\",\"$options\":\"i\"}}},\"data.level\":{\"$lte\":\"{actor|level}\"}}}",
+     "predicate": [
+      "class:kineticist",
+      {
+       "not": {
+        "or": [
+         "kinetic-gate:first-element:wood-gate",
+         "kinetic-gate:second-element:wood-gate"
+        ]
+       }
+      }
+     ],
+     "flag": "impulseFork"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Wood Impulse Junction"
+    }
+   },
+   {
+    "set": "data.providesItems[0].data.choices",
+    "to": []
+   },
+   {
+    "set": "data.providesItems[0].data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:forest"
+    ]
+   },
+   {
+    "set": "data.providesItems[0].data.modifiers[0].data.field",
+    "to": "survival"
+   },
+   {
+    "set": "data.providesItems[0].data.modifiers[0].name",
+    "to": "Terrain Expertise (forest)"
+   }
+  ]
+ }
+]
