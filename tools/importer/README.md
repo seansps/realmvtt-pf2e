@@ -1,6 +1,6 @@
 # Content importer
 
-**`data/` is the source of truth.** The books have been reviewed record by record since they were pulled, and scripts and reviewers' fixes (`audited/`, `applied.json`) are already in it. Don't run `extract.mjs`, `take-in.mjs` or `repair.mjs` again: they start over from the pulled copies. To change content, write a fix file (REVIEW.md) and run `apply-audited.mjs`, or edit `data/`; then `patterns.mjs`, `build-module.mjs`, `push-module.mjs`.
+**`data/` is the source of truth.** The books have been reviewed record by record since they were pulled, and scripts and reviewers' fixes (`audited/`, `applied.json`) are already in it. Don't run `extract.mjs`, `take-in.mjs` or `repair.mjs` again: they start over from the pulled copies. To change content, write a fix file (REVIEW.md) and run `apply-audited.mjs`, or edit `data/`; then `creatures.mjs`, `patterns.mjs`, `build-module.mjs`, `push-module.mjs`. [LIVE-TESTS.md](LIVE-TESTS.md) is what to try after an upload; [BOOK-CHECKS.md](BOOK-CHECKS.md) is what only the printed books can settle.
 
 Builds the one Pathfinder 2e content module (selective import: a GM picks the books).
 

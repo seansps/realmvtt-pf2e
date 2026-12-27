@@ -413,6 +413,10 @@ Items in use (equipped, and invested if they must be: `getActiveInventoryItems`,
 
 A creature's abilities are switched on and off on its sheet, under Attacks: `data.toggles`, the list characters have. `updateTogglesList` works for both; module creatures ship with theirs, and `syncCreatureToggles` (the ability's Rules tab) keeps it current. An ability whose modifier waits on its own name (`["pack-attack"]`) needs `toggleable: true` and that `predicateValue`, or it's always on. `hp-percent` and `hp-remaining` in a comparison read the creature's Hit Points. `data.saveBonus` counts only when it's a plain number (`getNpcSaveBonus`).
 
+- "Construct Armor (Hardness 9)" gives its Hardness in `applyDamage` (`getCreatureHardness`) until half Hit Points or its switch is on; a damaging critical hit turns the switch on.
+- A creature's Strike has its damage in rows: the first standard row is its weapon's (`getCreatureStrikeRow`), which `weaponDieSize` and `weaponDamageType` change and whose die `@dieSize` and `@weaponDie` read. Strikes give `item:melee` or `item:ranged`; one named for an axe, or a weapon of the axe group, adds the `axe-vulnerability` damage category (`isAxe`).
+- `{"eq": ["@record.data.effects.x", "acid"]}` compares words as words.
+
 ### Healing tools (Treat Wounds and Battle Medicine, persistent damage, rest, regeneration)
 
 `rollhandlers/healing-tools.js`:
