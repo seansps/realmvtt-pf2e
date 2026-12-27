@@ -1,5 +1,166 @@
 [
  {
+  "new": "effects",
+  "name": "Hunter's Onslaught (Target)",
+  "why": "The bonus is against the designated enemy: it needs a mark",
+  "record": {
+   "description": "<p>The monster hunter gains a +8 status bonus to damage rolls against you, and allies within 30 feet of the hunter gain half that bonus.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "hunters-onslaught"
+    }
+   ]
+  },
+  "from": "c73ddc4b4a4dc9691af883cb"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Kinetic Aura",
+  "why": "\"10 feet\"",
+  "record": {
+   "description": "<p>Pieces of rock and earth float within 10 feet. The aura must be active for the guardian to use impulse actions.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Stench of Decay",
+  "why": "\"in a 5-foot emanation\"",
+  "record": {
+   "description": "<p>A living creature that enters or begins its turn within 5 feet is sickened 1.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "5",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Threatening Aura",
+  "why": "\"60 feet\"",
+  "record": {
+   "description": "<p>Any enemy that enters or starts its turn within 60 feet must succeed at a DC 30 Will save or be stunned 1. The creature is then temporarily immune for 1 day.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#39c5bb",
+      "faction": "enemy",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Sage's Analysis (Target)",
+  "why": "The bonuses are against one creature: it needs a mark",
+  "record": {
+   "description": "<p>The sage gains a +2 circumstance bonus to attack rolls and AC against you and deals an additional 2d6 damage to you with weapon attacks.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "sages-analysis"
+    }
+   ]
+  },
+  "from": "6860269ab54392d9f5a302e1"
+ },
+ {
+  "new": "effects",
+  "name": "Ambulatory Oration",
+  "why": "\"+1 circumstance bonus to all Recall Knowledge checks and Gather Information checks for 4 hours\"",
+  "record": {
+   "description": "<p>You gain a +1 circumstance bonus to Recall Knowledge and Gather Information checks related to any topics discussed with the pilgrim.</p>",
+   "duration": 4,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:recall-knowledge",
+         "action:gather-information"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/other/pilgrims-token.webp"
+  }
+ },
+ {
+  "id": "656e2e80e9dc249a4b48d4a2",
+  "name": "Poacher",
+  "why": "\"The first time ... in a round\": a switch; the text gives nothing about range",
+  "ops": [
+   {
+    "set": "data.actions[On the Hunt].data.modifiers[3].data.predicate",
+    "to": [
+     "hunted-prey",
+     "first-attack"
+    ]
+   },
+   {
+    "set": "data.actions[On the Hunt].data.toggleOptions",
+    "to": [
+     {
+      "_id": "cfb241b9b577d390e2da303f",
+      "name": "First hit this round",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "first-attack",
+       "group": "hit"
+      }
+     }
+    ]
+   },
+   {
+    "remove": "data.actions[On the Hunt].data.modifiers[2]"
+   }
+  ]
+ },
+ {
   "id": "e959a0546ccb6ebe73b94777",
   "name": "Mercenary Band",
   "why": "Each amount is \"bludgeoning, piercing, or slashing\": the last two had no dice",
@@ -398,46 +559,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Hunter's Onslaught (Ally)",
-  "why": "\"allies in a 30-foot aura around the hunter gain half that bonus\"",
-  "record": {
-   "description": "<p>You gain a +4 status bonus to damage rolls against the enemy the monster hunter designated.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "damageBonus-status",
-     "field": "all",
-     "value": 4,
-     "data": {
-      "predicate": [
-       "target:effect:hunters-onslaught-target"
-      ]
-     }
-    }
-   ]
-  },
-  "from": "c73ddc4b4a4dc9691af883cb"
- },
- {
-  "new": "effects",
-  "name": "Hunter's Onslaught (Target)",
-  "why": "The bonus is against the designated enemy: it needs a mark",
-  "record": {
-   "description": "<p>The monster hunter gains a +8 status bonus to damage rolls against you, and allies within 30 feet of the hunter gain half that bonus.</p>",
-   "duration": 1,
-   "durationUnit": "minutes",
-   "rules": [
-    {
-     "type": "tokenMark",
-     "value": "hunters-onslaught"
-    }
-   ]
-  },
-  "from": "c73ddc4b4a4dc9691af883cb"
- },
- {
   "id": "3605e415ab2c014368043634",
   "name": "Monster Hunter",
   "why": "The onslaught marks one enemy",
@@ -449,28 +570,6 @@
     }
    }
   ]
- },
- {
-  "new": "effects",
-  "name": "Aura: Kinetic Aura",
-  "why": "\"10 feet\"",
-  "record": {
-   "description": "<p>Pieces of rock and earth float within 10 feet. The aura must be active for the guardian to use impulse actions.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "10",
-      "color": "#39c5bb",
-      "faction": "all",
-      "effectId": ""
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
-  }
  },
  {
   "id": "10b24345d925eb0b9dbde0d4",
@@ -561,28 +660,6 @@
     "reason": "link doubled by the conversion"
    }
   ]
- },
- {
-  "new": "effects",
-  "name": "Aura: Stench of Decay",
-  "why": "\"in a 5-foot emanation\"",
-  "record": {
-   "description": "<p>A living creature that enters or begins its turn within 5 feet is sickened 1.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "5",
-      "color": "#39c5bb",
-      "faction": "all",
-      "effectId": ""
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
-  }
  },
  {
   "id": "048e767093b91f9a77ca3abf",
@@ -744,28 +821,6 @@
     }
    }
   ]
- },
- {
-  "new": "effects",
-  "name": "Aura: Threatening Aura",
-  "why": "\"60 feet\"",
-  "record": {
-   "description": "<p>Any enemy that enters or starts its turn within 60 feet must succeed at a DC 30 Will save or be stunned 1. The creature is then temporarily immune for 1 day.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "60",
-      "color": "#39c5bb",
-      "faction": "enemy",
-      "effectId": ""
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
-  }
  },
  {
   "id": "066b346308f8e912929aee48",
@@ -1064,14 +1119,6 @@
     ]
    },
    {
-    "set": "data.actions[Puppet Type].data.toggleable",
-    "to": true
-   },
-   {
-    "set": "data.actions[Puppet Type].data.predicateValue",
-    "to": "puppet-type"
-   },
-   {
     "set": "data.actions[Puppet Type].data.modifiers[0].data.predicate",
     "to": [
      "puppet-type:strong"
@@ -1113,7 +1160,7 @@
      "recordType": "npc_attacks",
      "identified": true,
      "icon": "GiBarbedNails",
-     "portrait": "/icons/fantasy/default-icons/ranged.svg",
+     "portrait": "/icons/fantasy/magic/control/control-influence-puppet.webp",
      "data": {
       "weaponType": "Ranged",
       "attackEffectsLabel": "",
@@ -1172,7 +1219,7 @@
      "recordType": "npc_attacks",
      "identified": true,
      "icon": "GiBarbedNails",
-     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "portrait": "/icons/fantasy/magic/control/control-influence-puppet.webp",
      "data": {
       "weaponType": "Melee",
       "attackEffectsLabel": "",
@@ -1229,7 +1276,7 @@
      "recordType": "npc_attacks",
      "identified": true,
      "icon": "GiBarbedNails",
-     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "portrait": "/icons/fantasy/magic/control/control-influence-puppet.webp",
      "data": {
       "weaponType": "Melee",
       "attackEffectsLabel": "",
@@ -1286,7 +1333,7 @@
      "recordType": "npc_attacks",
      "identified": true,
      "icon": "GiBarbedNails",
-     "portrait": "/icons/fantasy/default-icons/ranged.svg",
+     "portrait": "/icons/fantasy/magic/control/control-influence-puppet.webp",
      "data": {
       "weaponType": "Ranged",
       "attackEffectsLabel": "",
@@ -1345,7 +1392,7 @@
      "recordType": "npc_attacks",
      "identified": true,
      "icon": "GiBarbedNails",
-     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "portrait": "/icons/fantasy/magic/control/control-influence-puppet.webp",
      "data": {
       "weaponType": "Melee",
       "attackEffectsLabel": "",
@@ -1414,7 +1461,7 @@
      "recordType": "npc_attacks",
      "identified": true,
      "icon": "GiBarbedNails",
-     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "portrait": "/icons/fantasy/magic/control/control-influence-puppet.webp",
      "data": {
       "weaponType": "Melee",
       "attackEffectsLabel": "",
@@ -1777,6 +1824,497 @@
    {
     "set": "data.spells[0].data.mod",
     "to": 5
+   }
+  ]
+ },
+ {
+  "id": "09d86a431ffe8b5ecff5aa99",
+  "name": "Puppet",
+  "why": "\"making the target frightened 1 (or frightened 2 on a critical hit)\"",
+  "ops": [
+   {
+    "push": "data.actions[Puppet Type].data.modifiers",
+    "row": {
+     "name": "Puppet Type",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "On a hit, the target is Frightened 1.",
+     "outcome": "success",
+     "predicate": [
+      "item:slug:undead-strike"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Puppet Type].data.modifiers",
+    "row": {
+     "name": "Puppet Type",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "On a critical hit, the target is Frightened 2.",
+     "outcome": "criticalSuccess",
+     "predicate": [
+      "item:slug:undead-strike"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "936c95f033f84b01ba27e5ca",
+  "name": "Ruffian",
+  "why": "A requirement, not a trigger: \"Requirements The ruffian has one hand free\"",
+  "ops": [
+   {
+    "mend": "data.actions[Combat Grab].data.description",
+    "find": "<strong>Trigger</strong> The ruffian has one hand free",
+    "to": "<strong>Requirements</strong> The ruffian has one hand free",
+    "reason": "the label was changed by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "bd820c75b4e6326e88749002",
+  "name": "Saboteur",
+  "why": "+10 is against traps only: a switch; the text gives no bonus type",
+  "ops": [
+   {
+    "set": "data.actions[Perception +10 to Find Traps].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Perception +10 to Find Traps].data.predicateValue",
+    "to": "find-traps"
+   },
+   {
+    "set": "data.actions[Perception +10 to Find Traps].data.modifiers[0].data.predicate",
+    "to": [
+     "find-traps"
+    ]
+   },
+   {
+    "set": "data.actions[Reflex +11 and AC 19 vs. Traps].data.modifiers[0].data.modifierType",
+    "to": "none"
+   },
+   {
+    "set": "data.actions[Reflex +11 and AC 19 vs. Traps].data.modifiers[1].data.modifierType",
+    "to": "none"
+   }
+  ]
+ },
+ {
+  "id": "a64473aae3a9665e9437b371",
+  "name": "Sage",
+  "why": "The analysis marks one creature",
+  "ops": [
+   {
+    "push": "data.actions[Sage's Analysis].data.effects",
+    "row": {
+     "name": "Sage's Analysis (Target)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ba75789d02b11807da9caf8d",
+  "name": "Sibyl",
+  "why": "\"+2 circumstance bonus to their saving throw or AC against the spell\": a switch for the reaction",
+  "ops": [
+   {
+    "set": "data.actions[Foresight].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Foresight].data.predicateValue",
+    "to": "foresight"
+   },
+   {
+    "set": "data.actions[Foresight].data.modifiers[0].data.predicate",
+    "to": [
+     "foresight"
+    ]
+   },
+   {
+    "push": "data.actions[Foresight].data.modifiers",
+    "row": {
+     "name": "Foresight",
+     "type": "saveBonus",
+     "field": "all",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "foresight"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "467eea2a7f7835bf19f27157",
+  "name": "Siegebreaker",
+  "why": "\"either acid, cold, or fire damage plus 10 persistent damage and 10 splash damage of the same type\": the Strike had no type",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "d87ef7164dd889e1782ba7e8",
+     "name": "Alchemical Grenade (Acid)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/skills/goblin/explosive-bomb.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 27,
+      "strike1": "Strike +27",
+      "strike2": "+22 (MAP -5)",
+      "strike3": "+17 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "cca7b79e00684d191ae0a72d",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "3d6",
+         "type": "acid",
+         "category": ""
+        }
+       },
+       {
+        "_id": "4bbee6136ae0bb4db9ed9d58",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "10",
+         "type": "acid",
+         "category": "persistent"
+        }
+       },
+       {
+        "_id": "4f50319f4fc6b188d6644fc0",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "10",
+         "type": "acid",
+         "category": "splash"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (3d6 acid + 10 persistent acid + 10 splash acid) damage",
+      "damage": "3d6 acid + 10 persistent acid + 10 splash acid",
+      "damageTooltip": "Roll 3d6 acid + 10 persistent acid + 10 splash acid damage",
+      "traits": [
+       "Range-increment-60",
+       "Splash"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "6cc9e07b1afca162caf0455d",
+     "name": "Alchemical Grenade (Cold)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/skills/goblin/explosive-bomb.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 27,
+      "strike1": "Strike +27",
+      "strike2": "+22 (MAP -5)",
+      "strike3": "+17 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "84cf0a7a745896f36abdb44b",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "3d6",
+         "type": "cold",
+         "category": ""
+        }
+       },
+       {
+        "_id": "38414dbe05650c6e3e0d54e9",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "10",
+         "type": "cold",
+         "category": "persistent"
+        }
+       },
+       {
+        "_id": "7b5fea7e7dad7d3651b067ca",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "10",
+         "type": "cold",
+         "category": "splash"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (3d6 cold + 10 persistent cold + 10 splash cold) damage",
+      "damage": "3d6 cold + 10 persistent cold + 10 splash cold",
+      "damageTooltip": "Roll 3d6 cold + 10 persistent cold + 10 splash cold damage",
+      "traits": [
+       "Range-increment-60",
+       "Splash"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "0a2351d07583672054a5d895",
+     "name": "Alchemical Grenade (Fire)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/skills/goblin/explosive-bomb.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 27,
+      "strike1": "Strike +27",
+      "strike2": "+22 (MAP -5)",
+      "strike3": "+17 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "1514996c549ec9b8fce9e5a8",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "3d6",
+         "type": "fire",
+         "category": ""
+        }
+       },
+       {
+        "_id": "cacff5e1cb50b67b1bd8ed41",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "10",
+         "type": "fire",
+         "category": "persistent"
+        }
+       },
+       {
+        "_id": "0d1c1edccd1d23c33b5017bb",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "10",
+         "type": "fire",
+         "category": "splash"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (3d6 fire + 10 persistent fire + 10 splash fire) damage",
+      "damage": "3d6 fire + 10 persistent fire + 10 splash fire",
+      "damageTooltip": "Roll 3d6 fire + 10 persistent fire + 10 splash fire damage",
+      "traits": [
+       "Range-increment-60",
+       "Splash"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "remove": "data.attacks[Alchemical Grenade]"
+   },
+   {
+    "set": "data.actions[Resistance 10 to Alchemical Items].data.modifiers[0].data.definition",
+    "to": "[\"item:trait:alchemical\"]"
+   },
+   {
+    "unlink": "data.actions[The Wall Must Fall].data.description",
+    "find": "cold"
+   },
+   {
+    "button": "data.actions[The Wall Must Fall].data.description",
+    "find": "cold",
+    "kind": "damage",
+    "formula": "20d6 cold"
+   },
+   {
+    "unlink": "data.actions[The Wall Must Fall].data.description",
+    "find": "fire"
+   },
+   {
+    "button": "data.actions[The Wall Must Fall].data.description",
+    "find": "fire",
+    "kind": "damage",
+    "formula": "20d6 fire"
+   }
+  ]
+ },
+ {
+  "id": "dba5b59aa0fcbff3e5901f41",
+  "name": "Smith",
+  "why": "A fist is not \"a weapon they created\"",
+  "ops": [
+   {
+    "set": "data.actions[Smith's Fury].data.modifiers[0].data.predicate",
+    "to": [
+     "smiths-fury",
+     {
+      "not": "item:slug:fist"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1fe1146a4407e6a90b2557be",
+  "name": "Sniper",
+  "why": "\"The sniper's ranged Strikes\"",
+  "ops": [
+   {
+    "set": "data.actions[Sniper's Edge].data.modifiers[0].data.field",
+    "to": "ranged"
+   }
+  ]
+ },
+ {
+  "id": "134f7fa74228c8636df355d6",
+  "name": "Spirit Priest",
+  "why": "\"the spell deals additional spirit damage equal to the spell's rank\"",
+  "ops": [
+   {
+    "set": "data.actions[Spiritual Edge].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Spiritual Edge].data.predicateValue",
+    "to": "spiritual-edge"
+   },
+   {
+    "push": "data.actions[Spiritual Edge].data.modifiers",
+    "row": {
+     "name": "Spiritual Edge",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "value": "@spell.rank spirit",
+     "predicate": [
+      "spiritual-edge"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "24d087305d1368985248d62a",
+  "name": "Orc Skullcrushers",
+  "why": "\"also takes 1d6 persistent spirit damage\"",
+  "ops": [
+   {
+    "button": "data.actions[Chant of Dominance].data.description",
+    "find": "1d6 persistent spirit",
+    "kind": "damage",
+    "formula": "1d6 spirit",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "1adb9a2877dc728e0406c8ae",
+  "name": "Pilgrim of Irori",
+  "why": "A bonus for 4 hours",
+  "ops": [
+   {
+    "push": "data.actions[Ambulatory Oration].data.effects",
+    "row": {
+     "name": "Ambulatory Oration"
+    }
    }
   ]
  }

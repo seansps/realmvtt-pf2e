@@ -1,6 +1,56 @@
 [
  {
   "new": "effects",
+  "name": "Change Formation (Marching Column)",
+  "why": "\"+10 foot circumstance bonus to all its Speeds\"; off-guard and -2 to Reflex saves",
+  "record": {
+   "description": "<p>The troop gains a +10-foot circumstance bonus to all its Speeds, but is off-guard and takes a -2 penalty to Reflex saves.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedBonus-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    },
+    {
+     "type": "savePenalty",
+     "field": "reflex",
+     "value": 2
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/features/ancestry/warmarch-hobgoblin.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Change Formation (Wedge)",
+  "why": "\"They're slowed 1 and can't voluntarily move away from their leader\"",
+  "record": {
+   "description": "<p>The troop follows its chosen leader as a free action each time it Strides, but is slowed 1 and can't voluntarily move away from its leader.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "d960aeedc85443aef37e9696"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/goblin/goblin-war-formation.webp"
+  }
+ },
+ {
+  "new": "effects",
   "name": "Guiding Words (Guide) (Target)",
   "why": "The bonuses are against one creature: it needs a mark",
   "record": {
@@ -17,6 +67,111 @@
   "from": "b63a570d19dc49783de4bd97"
  },
  {
+  "new": "effects",
+  "name": "Aura: Mesmerizing Tale",
+  "why": "\"in a 20-foot emanation or starts its turn in the aura\"; lasts until the end of the next turn",
+  "record": {
+   "description": "<p>Any creature within 20 feet, or that starts its turn there, must attempt a DC 24 Will save. The aura grows by 10 feet each time it is Sustained, to 60 feet.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "20",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Steward of the Faithful",
+  "why": "\"30 feet\": allies in the aura who worship Pharasma",
+  "record": {
+   "description": "<p>Steward of the Faithful: aura (30 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "18ec049052de190c224c2b24"
+     }
+    }
+   ]
+  },
+  "from": "18ec049052de190c224c2b24"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Starry Presence",
+  "why": "\"30 feet\"; lasts until the start of the next turn",
+  "record": {
+   "description": "<p>An enemy that enters or starts its turn within 30 feet must succeed at a DC 25 Will save or become dazzled until the start of its next turn.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "enemy",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Never off the Hook",
+  "why": "\"60 feet\": those who owe the loan shark money",
+  "record": {
+   "description": "<p>Never off the Hook: aura (60 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "c6c800225cddac0ab5b5094f"
+     }
+    }
+   ]
+  },
+  "from": "c6c800225cddac0ab5b5094f"
+ },
+ {
+  "new": "effects",
+  "name": "Warning Ears",
+  "why": "\"granting allies within 10 feet a +2 circumstance bonus to initiative rolls\"",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to your initiative roll.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "initiativeBonus-circumstance",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/biological/ear-grey-brown.webp"
+  }
+ },
+ {
   "id": "5965ed78d7e29cd69de63e30",
   "name": "Guide",
   "why": "The guiding words are about one creature",
@@ -25,6 +180,31 @@
     "push": "data.actions[Guiding Words].data.effects",
     "row": {
      "name": "Guiding Words (Guide) (Target)"
+    }
+   },
+   {
+    "set": "data.actions[Guiding Words].data.modifiers[0].data.predicate",
+    "to": [
+     "target:effect:guiding-words-guide-target"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "94f0cae233aae7cb01e3b80b",
+  "name": "Line Infantry",
+  "why": "\"typically knows the marching column and wedge formations\"",
+  "ops": [
+   {
+    "push": "data.actions[Drilled in Formations].data.effects",
+    "row": {
+     "name": "Change Formation (Marching Column)"
+    }
+   },
+   {
+    "push": "data.actions[Drilled in Formations].data.effects",
+    "row": {
+     "name": "Change Formation (Wedge)"
     }
    }
   ]
@@ -133,28 +313,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Aura: Mesmerizing Tale",
-  "why": "\"in a 20-foot emanation or starts its turn in the aura\"; lasts until the end of the next turn",
-  "record": {
-   "description": "<p>Any creature within 20 feet, or that starts its turn there, must attempt a DC 24 Will save. The aura grows by 10 feet each time it is Sustained, to 60 feet.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "20",
-      "color": "#39c5bb",
-      "faction": "all",
-      "effectId": ""
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
-  }
- },
- {
   "id": "940f76902d8727e438e9979a",
   "name": "Halfling Yarnspinner",
   "why": "An aura of 20 feet; \"Strikes with magic weapons\"; hidden and undetected are conditions",
@@ -244,28 +402,6 @@
     }
    }
   ]
- },
- {
-  "new": "effects",
-  "name": "Aura: Steward of the Faithful",
-  "why": "\"30 feet\": allies in the aura who worship Pharasma",
-  "record": {
-   "description": "<p>Steward of the Faithful: aura (30 feet).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "30",
-      "color": "#39c5bb",
-      "faction": "friend",
-      "effectId": "18ec049052de190c224c2b24"
-     }
-    }
-   ]
-  },
-  "from": "18ec049052de190c224c2b24"
  },
  {
   "id": "70735ffc52b5bdf55561e4c8",
@@ -506,28 +642,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Aura: Starry Presence",
-  "why": "\"30 feet\"; lasts until the start of the next turn",
-  "record": {
-   "description": "<p>An enemy that enters or starts its turn within 30 feet must succeed at a DC 25 Will save or become dazzled until the start of its next turn.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "30",
-      "color": "#39c5bb",
-      "faction": "enemy",
-      "effectId": ""
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
-  }
- },
- {
   "id": "62a39193f7bddb9a848728eb",
   "name": "Iruxi Masked Mummer",
   "why": "An aura of 30 feet",
@@ -666,6 +780,13 @@
     "formula": "10d6"
    },
    {
+    "button": "data.actions[Self-Destruct].data.description",
+    "find": "DC 33 Thievery",
+    "kind": "skill",
+    "skill": "Thievery",
+    "dc": 33
+   },
+   {
     "unlink": "data.actions[Energy Projector].data.description",
     "find": "14d6 @actor.flags.pf2e.powerSource"
    },
@@ -783,28 +904,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Aura: Never off the Hook",
-  "why": "\"60 feet\": those who owe the loan shark money",
-  "record": {
-   "description": "<p>Never off the Hook: aura (60 feet).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "60",
-      "color": "#39c5bb",
-      "faction": "all",
-      "effectId": "c6c800225cddac0ab5b5094f"
-     }
-    }
-   ]
-  },
-  "from": "c6c800225cddac0ab5b5094f"
- },
- {
   "id": "107a546e17093ecd5688df3a",
   "name": "Loan Shark",
   "why": "The +8 is also to the Perception DC; an aura of 60 feet",
@@ -846,23 +945,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Warning Ears",
-  "why": "\"granting allies within 10 feet a +2 circumstance bonus to initiative rolls\"",
-  "record": {
-   "description": "<p>You gain a +2 circumstance bonus to your initiative roll.</p>",
-   "duration": 1,
-   "durationUnit": "end_turn",
-   "rules": [
-    {
-     "type": "initiativeBonus-circumstance",
-     "value": 2
-    }
-   ],
-   "portrait": "/icons/fantasy/commodities/biological/ear-grey-brown.webp"
-  }
- },
- {
   "id": "34062ec65a2962cff7b90abe",
   "name": "Lucky Courser",
   "why": "The bolts are gear, not abilities; Warning Ears has no effect to give",
@@ -885,11 +967,11 @@
     }
    },
    {
-    "set": "data.attacks[2].data.attackEffects",
+    "set": "data.attacks[Arbalest].data.attackEffects",
     "to": []
    },
    {
-    "set": "data.attacks[2].data.attackEffectsLabel",
+    "set": "data.attacks[Arbalest].data.attackEffectsLabel",
     "to": ""
    }
   ]
@@ -1138,6 +1220,10 @@
     "to": "2d6 force"
    },
    {
+    "set": "data.actions[Bespell Strikes].data.modifiers[0].data.damageType",
+    "to": "force"
+   },
+   {
     "push": "data.actions[Bespell Strikes].data.modifiers",
     "row": {
      "name": "Bespell Strikes",
@@ -1179,6 +1265,30 @@
    {
     "set": "data.actions[Deep Cover].data.modifiers[0].data.modifierType",
     "to": "circumstance"
+   }
+  ]
+ },
+ {
+  "id": "6de30d14eb54663663a3a126",
+  "name": "Hero Hunter",
+  "why": "\"If the hunter gets a critical hit with a weapon Strike\": an effect can't wait for a critical hit",
+  "ops": [
+   {
+    "push": "data.actions[Hunter's Precision].data.modifiers",
+    "row": {
+     "name": "Hunter's Precision",
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "2d6 bleed-persistent",
+     "predicate": [
+      "self:effect:stance-hunters-precision",
+      "check:outcome:critical-success",
+      {
+       "not": "item:trait:unarmed"
+      }
+     ]
+    }
    }
   ]
  }

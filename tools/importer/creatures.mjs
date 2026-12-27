@@ -278,6 +278,17 @@ for (const { book, type, record } of data) {
     }
   }
 
+  // ---- A spell's scaling button rolled by the creature's level: by the
+  // spell's rank
+  if (d.spells?.length) {
+    const before = JSON.stringify(d.spells);
+    d.spells = JSON.parse(before.replace(/const ourToken = api\.getToken\(\);(?:(?!&quot;,|const ourToken).){0,300}? const level = record\.data\?\.level \|\| 1; const formula = `([^`]*)`(?: \+ '([^']*)')?; api\.promptRoll\('([^']*)', formula,.*?'damage'\); \}/g, (_, formula, kind, label) => {
+      const math = formula.replace(/\$\{((?:[^{}])*)\}(d\d+)?/g, (all, sum, die) => `(${sum.replace(/Math\./g, "").replace(/\blevel\b/g, "@item.rank")})${die || ""}`);
+      note("creature spells that scaled by its level", who);
+      return `replaceWithDamageMacro('${math}${kind || ""}', '${/bleed/.test(kind || "") ? "persistent" : "standard"}', '${label}')`;
+    }));
+  }
+
   // ---- Bleed is always persistent
   for (const attack of d.attacks || []) for (const roll of attack.data.damageRolls || []) {
     if (roll.data.type !== "bleed" || roll.data.category) continue;

@@ -1,0 +1,694 @@
+[
+ {
+  "new": "effects",
+  "name": "Aura: Inspiring Aura",
+  "why": "\"60 feet\": the bearer and each ally in the aura",
+  "record": {
+   "description": "<p>Inspiring Aura: aura (60 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "2e40926dfb2fe4df962875db"
+     }
+    }
+   ]
+  },
+  "from": "2e40926dfb2fe4df962875db"
+ },
+ {
+  "new": "effects",
+  "name": "Medical Malpractice (Target)",
+  "why": "The extra damage is against one creature: it needs a mark",
+  "record": {
+   "description": "<p>The surgeon's melee Strikes deal extra precision damage to you until the surgeon critically hits you.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "medical-malpractice"
+    }
+   ]
+  },
+  "from": "da2259ac756a9853a9e0ec28"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Inspirational Presence",
+  "why": "\"50 feet\": the teacher's students in the aura",
+  "record": {
+   "description": "<p>Inspirational Presence: aura (50 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "50",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "ac678d8ab8f1d47d4f6f28ab"
+     }
+    }
+   ]
+  },
+  "from": "ac678d8ab8f1d47d4f6f28ab"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Hurricane Cloak",
+  "why": "\"10 feet\"",
+  "record": {
+   "description": "<p>A creature that enters the area within 10 feet must succeed at a DC 38 Athletics check, or an Acrobatics check if flying, or end its movement. Ranged projectile and thrown attacks through the area need a DC 5 flat check.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Traveler's Lesson",
+  "why": "\"+2 circumstance bonus to all Recall Knowledge checks and Gather Information checks for 4 hours\"",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to Recall Knowledge and Gather Information checks related to any topics discussed with the traveling priest.</p>",
+   "duration": 4,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:recall-knowledge",
+         "action:gather-information"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/other/pilgrims-token.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Verdant Aria",
+  "why": "\"creating an aura in a 30-foot emanation\"",
+  "record": {
+   "description": "<p>Verdant Aria: aura (30 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "1f3d37465f405e53d6ca967b"
+     }
+    }
+   ]
+  },
+  "from": "1f3d37465f405e53d6ca967b"
+ },
+ {
+  "new": "effects",
+  "name": "Sight Prey (Target)",
+  "why": "The bonuses are against one enemy: it needs a mark",
+  "record": {
+   "description": "<p>The warmonger's ranged Strikes against you gain a +1 circumstance bonus to the attack roll and deal an extra 3d6 precision damage.</p>",
+   "duration": 1,
+   "durationUnit": "end_applier_turn",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "sight-prey"
+    }
+   ]
+  },
+  "from": "5091036533da655d5656654b"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Air of Authority",
+  "why": "\"10 feet\"",
+  "record": {
+   "description": "<p>Air of Authority: aura (10 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "71efb90bc369b61f5ac29209"
+     }
+    }
+   ]
+  },
+  "from": "71efb90bc369b61f5ac29209"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Uneven Footing",
+  "why": "\"10 feet\"",
+  "record": {
+   "description": "<p>While the woolly wrangler is mounted on a Huge or Gargantuan creature, squares within 10 feet are difficult terrain for Medium or smaller creatures.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "id": "8af1e8cbde953a4b08c4021f",
+  "name": "Tracker",
+  "why": "\"The first time ... in a round\": a switch; the text gives nothing about range",
+  "ops": [
+   {
+    "set": "data.actions[On the Hunt].data.modifiers[3].data.predicate",
+    "to": [
+     "hunted-prey",
+     "first-attack"
+    ]
+   },
+   {
+    "set": "data.actions[On the Hunt].data.toggleOptions",
+    "to": [
+     {
+      "_id": "b502c264598bf11f503d6bf3",
+      "name": "First hit this round",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "first-attack",
+       "group": "hit"
+      }
+     }
+    ]
+   },
+   {
+    "remove": "data.actions[On the Hunt].data.modifiers[2]"
+   }
+  ]
+ },
+ {
+  "id": "8dfec95be0bd7e5bc51d2150",
+  "name": "Standard Bearer",
+  "why": "An aura of 60 feet",
+  "ops": [
+   {
+    "push": "data.actions[Inspiring Aura].data.effects",
+    "row": {
+     "name": "Aura: Inspiring Aura"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e1da47aaa6c537dc3522e1a5",
+  "name": "Street Musician",
+  "why": "1d6 when off-guard from \"the street musician's Feint or distracting drone\": a switch",
+  "ops": [
+   {
+    "set": "data.actions[Sneak Attack].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Sneak Attack].data.predicateValue",
+    "to": "off-guard-feint-distracting-drone"
+   }
+  ]
+ },
+ {
+  "id": "ce168c884e77a63158bdfd9d",
+  "name": "Subaquatic Marauder",
+  "why": "\"3d6 sonic plus 3d6 bludgeoning\", left as raw code; an immunity to nothing",
+  "ops": [
+   {
+    "unlink": "data.actions[Depth Charge].data.description",
+    "find": "3d6[sonic],3d6 bludgeoning"
+   },
+   {
+    "mend": "data.actions[Depth Charge].data.description",
+    "find": "3d6[sonic],3d6 bludgeoning",
+    "to": "3d6 sonic plus 3d6 bludgeoning",
+    "reason": "damaged by the conversion"
+   },
+   {
+    "button": "data.actions[Depth Charge].data.description",
+    "find": "3d6 sonic plus 3d6 bludgeoning",
+    "kind": "damage",
+    "formula": "3d6 sonic + 3d6 bludgeoning"
+   },
+   {
+    "remove": "data.actions[Sealed Diving Suit].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "03a103284296aff5e9fb90df",
+  "name": "Surgeon",
+  "why": "\"Treat Disease, Treat Poison, or Treat Wounds\"; the malpractice marks one creature",
+  "ops": [
+   {
+    "set": "data.actions[Doctor's Hand].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:treat-wounds",
+       "action:treat-disease",
+       "action:treat-poison"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Medical Malpractice].data.effects",
+    "row": {
+     "name": "Medical Malpractice (Target)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5d1a78e4a3648debf3387534",
+  "name": "Therapeutic Healer",
+  "why": "\"Treat Disease, Treat Poison, or Treat Wounds\"; checks at DC 20 and DC 30",
+  "ops": [
+   {
+    "set": "data.actions[Doctor's Hand].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:treat-wounds",
+       "action:treat-disease",
+       "action:treat-poison"
+      ]
+     }
+    ]
+   },
+   {
+    "button": "data.actions[Therapeutic Care].data.description",
+    "find": "DC 20 check",
+    "kind": "skill",
+    "skill": "Medicine",
+    "dc": 20
+   },
+   {
+    "button": "data.actions[Therapeutic Care].data.description",
+    "find": "DC 30 check",
+    "kind": "skill",
+    "skill": "Medicine",
+    "dc": 30
+   }
+  ]
+ },
+ {
+  "id": "d302ad4df431a7f3ff3a80ca",
+  "name": "Teacher",
+  "why": "\"with a +10 modifier\" is the whole modifier, not a bonus to every skill; an aura of 50 feet",
+  "ops": [
+   {
+    "remove": "data.actions[Font of Knowledge].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Font of Knowledge].data.toggleable",
+    "to": false
+   },
+   {
+    "button": "data.actions[Font of Knowledge].data.description",
+    "find": "+10",
+    "kind": "roll",
+    "formula": "1d20+10"
+   },
+   {
+    "push": "data.actions[Inspirational Presence].data.effects",
+    "row": {
+     "name": "Aura: Inspirational Presence"
+    }
+   }
+  ]
+ },
+ {
+  "id": "17e397463764bb85e743f359",
+  "name": "Tempest Incarnate",
+  "why": "An aura of 10 feet",
+  "ops": [
+   {
+    "push": "data.actions[Hurricane Cloak].data.effects",
+    "row": {
+     "name": "Aura: Hurricane Cloak"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8a053d6aed1c4e448a5f08f4",
+  "name": "Traveling Priest of Desna",
+  "why": "A bonus for 4 hours",
+  "ops": [
+   {
+    "push": "data.actions[Traveler's Lesson].data.effects",
+    "row": {
+     "name": "Traveler's Lesson"
+    }
+   }
+  ]
+ },
+ {
+  "id": "43b5beb187fc99c01c45c14a",
+  "name": "Tree Singer",
+  "why": "An aura of 30 feet",
+  "ops": [
+   {
+    "push": "data.actions[Verdant Aria].data.effects",
+    "row": {
+     "name": "Aura: Verdant Aria"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ca924607aff3e7872a55d9e9",
+  "name": "Tripkee Fiend-Keeper",
+  "why": "AC 25, not 125; the condition is a requirement",
+  "ops": [
+   {
+    "set": "data.ac",
+    "to": 25
+   },
+   {
+    "mend": "data.actions[Harness Wickedness].data.description",
+    "find": "<p>The tripkee fiend keeper isn't stupefied</p>",
+    "to": "<p><strong>Requirements</strong> The tripkee fiend keeper isn't stupefied</p>",
+    "reason": "the label was lost by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "afcbdd6ce25c57b9daadee9c",
+  "name": "Tripkee Scout",
+  "why": "A ranged Strike at +9, left as raw code",
+  "ops": [
+   {
+    "mend": "data.actions[Hurl Net].data.description",
+    "find": "1d20+9 #hurl Net (+9)",
+    "to": "+9",
+    "reason": "raw roll code"
+   },
+   {
+    "button": "data.actions[Hurl Net].data.description",
+    "find": "+9",
+    "kind": "roll",
+    "formula": "1d20+9"
+   }
+  ]
+ },
+ {
+  "id": "374c2f357a9007e78ba75347",
+  "name": "Tumbleweed Leshy Courier",
+  "why": "DC 17 with a spell attack of 0: +9",
+  "ops": [
+   {
+    "set": "data.spells[0].data.mod",
+    "to": 9
+   }
+  ]
+ },
+ {
+  "id": "e33538303e50fa590eb4ccca",
+  "name": "Vermin Catcher",
+  "why": "The save isn't basic: \"On a failure, the creature takes 1d4 persistent bleed damage\"",
+  "ops": [
+   {
+    "unlink": "data.actions[Giant Rat Trap].data.description",
+    "find": "DC 18 Reflex"
+   },
+   {
+    "button": "data.actions[Giant Rat Trap].data.description",
+    "find": "DC 18 Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 18
+   }
+  ]
+ },
+ {
+  "id": "85332ec064a04b0afbaee231",
+  "name": "Warmonger",
+  "why": "\"Frequency once per hour\"",
+  "ops": [
+   {
+    "set": "data.actions[War Cry].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "PT1H",
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "85332ec064a04b0afbaee231",
+  "name": "Warmonger",
+  "why": "The marked enemy",
+  "ops": [
+   {
+    "push": "data.actions[Sight Prey].data.effects",
+    "row": {
+     "name": "Sight Prey (Target)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c67bf1d86d0c026ae19bbb92",
+  "name": "Watch Officer",
+  "why": "An aura of 10 feet; Bravery is against fear only and takes 1 off frightened",
+  "ops": [
+   {
+    "push": "data.actions[Air of Authority].data.effects",
+    "row": {
+     "name": "Aura: Air of Authority"
+    }
+   },
+   {
+    "set": "data.actions[Bravery].data.modifiers[0].data.predicate",
+    "to": [
+     "item:trait:fear"
+    ]
+   },
+   {
+    "push": "data.actions[Bravery].data.modifiers",
+    "row": {
+     "name": "Bravery",
+     "type": "conditionGain",
+     "field": "Frightened",
+     "modifierType": "none",
+     "value": "-1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7f4c8a5f43339d6cc6b45af9",
+  "name": "Watchmage",
+  "why": "\"Strikes the watchmage makes with that weapon\": one weapon; a counteract modifier of +11",
+  "ops": [
+   {
+    "set": "data.actions[Eldritch Arms].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:shortbow"
+    ]
+   },
+   {
+    "unlink": "data.actions[Counter Escape].data.description",
+    "find": "+11"
+   },
+   {
+    "mend": "data.actions[Counter Escape].data.description",
+    "find": "1d20+11 #counteract (+11)",
+    "to": "+11",
+    "reason": "raw roll code"
+   },
+   {
+    "button": "data.actions[Counter Escape].data.description",
+    "find": "+11",
+    "kind": "roll",
+    "formula": "1d20+11"
+   }
+  ]
+ },
+ {
+  "id": "5da2d4a50674949dc4f6a2cc",
+  "name": "Wealthy Vigilante",
+  "why": "Three linked talismans were lost",
+  "ops": [
+   {
+    "mend": "data.actions[Talisman Prepper].data.description",
+    "find": "with a , , , and",
+    "to": "with a Dragon Turtle Scale, Effervescent Ampoule, Feather Step Stone, and",
+    "reason": "words lost by the conversion"
+   },
+   {
+    "button": "data.actions[Talisman Prepper].data.description",
+    "find": "Dragon Turtle Scale",
+    "kind": "link",
+    "type": "items",
+    "name": "Dragon Turtle Scale"
+   },
+   {
+    "button": "data.actions[Talisman Prepper].data.description",
+    "find": "Effervescent Ampoule",
+    "kind": "link",
+    "type": "items",
+    "name": "Effervescent Ampoule"
+   },
+   {
+    "button": "data.actions[Talisman Prepper].data.description",
+    "find": "Feather Step Stone",
+    "kind": "link",
+    "type": "items",
+    "name": "Feather Step Stone"
+   }
+  ]
+ },
+ {
+  "id": "8c91f8c0987396d752517cd3",
+  "name": "Tonic Merchant",
+  "why": "\"Antiplague (Moderate)\" goes with the moderate antidote",
+  "ops": [
+   {
+    "mend": "data.actions[Healing Bomb].data.description",
+    "find": ", Antiplague (Lesser), or",
+    "to": ", Antiplague (Moderate), or",
+    "reason": "the wrong version of the item"
+   },
+   {
+    "button": "data.actions[Healing Bomb].data.description",
+    "find": "Antiplague (Moderate)",
+    "kind": "link",
+    "type": "items",
+    "name": "Antiplague (Moderate)"
+   }
+  ]
+ },
+ {
+  "id": "3c403907b355b90782cb4f35",
+  "name": "Woodland Scouts",
+  "why": "The barrage is rolled from its button, which no modifier reaches",
+  "ops": [
+   {
+    "remove": "data.actions[Longbow Barrage].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Longbow Barrage].data.toggleable",
+    "to": false
+   },
+   {
+    "button": "data.actions[Longbow Barrage].data.description",
+    "find": "2d6 precision",
+    "kind": "damage",
+    "formula": "2d6 precision"
+   }
+  ]
+ },
+ {
+  "id": "0438cab8b2d5945bf0db308a",
+  "name": "Woolly Wrangler",
+  "why": "\"on a Recall Knowledge check using Nature or Mountain Lore\"; an aura of 10 feet",
+  "ops": [
+   {
+    "set": "data.actions[In Balance].data.modifiers[0].data.predicate",
+    "to": [
+     "action:recall-knowledge"
+    ]
+   },
+   {
+    "set": "data.actions[In Balance].data.modifiers[1].data.predicate",
+    "to": [
+     "action:recall-knowledge"
+    ]
+   },
+   {
+    "set": "data.actions[In Balance].data.modifiers[1].data.field",
+    "to": "mountain lore"
+   },
+   {
+    "set": "data.actions[In Balance].data.modifiers[1].data.fieldAdjust",
+    "to": "mountain lore"
+   },
+   {
+    "push": "data.actions[Uneven Footing].data.effects",
+    "row": {
+     "name": "Aura: Uneven Footing"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5d4da98b644a291d9ac789a0",
+  "name": "Zealot of Asmodeus",
+  "why": "\"1d8 damage with their mace instead of 1d6\": a creature's Strike keeps its own dice",
+  "ops": [
+   {
+    "remove": "data.actions[Deadly Simplicity].data.modifiers[0]"
+   },
+   {
+    "set": "data.attacks[Mace].data.damageRolls[0].data.formula",
+    "to": "1d8+4"
+   },
+   {
+    "set": "data.attacks[Mace].data.damageRolls[0].data.type",
+    "to": "bludgeoning"
+   },
+   {
+    "set": "data.attacks[Mace].data.damage",
+    "to": "1d8+4 bludgeoning"
+   },
+   {
+    "set": "data.attacks[Mace].data.damageTooltip",
+    "to": "Roll 1d8+4 bludgeoning damage"
+   },
+   {
+    "set": "data.attacks[Mace].data.criticalTooltip",
+    "to": "Roll 2 * (1d8+4 bludgeoning) damage"
+   }
+  ]
+ }
+]

@@ -1,5 +1,219 @@
 [
  {
+  "new": "effects",
+  "name": "Aura: Aura of Command",
+  "why": "\"30 feet\": the bonuses reach the guards under their command",
+  "record": {
+   "description": "<p>Aura of Command: aura (30 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "ac1402e949ed60cd013cad94"
+     }
+    }
+   ]
+  },
+  "from": "ac1402e949ed60cd013cad94"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Champion's Aura (Champion of Rovagug)",
+  "why": "\"15 feet\": enemies take -1 to saves against fear",
+  "record": {
+   "description": "<p>Champion's Aura (Champion of Rovagug): aura (15 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "15",
+      "color": "#39c5bb",
+      "faction": "enemy",
+      "effectId": "709e67101b5780826b8311fb"
+     }
+    }
+   ]
+  },
+  "from": "709e67101b5780826b8311fb"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Champion's Aura (15 ft)",
+  "why": "\"15 feet\"",
+  "record": {
+   "description": "<p>At the end of the champion's turn, each ally within 15 feet reduces its frightened value by 1.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "15",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Evoke Pity",
+  "why": "\"a -2 circumstance penalty to damaging attacks without the nonlethal trait they make against the conspiracist for 10 minutes\"",
+  "record": {
+   "description": "<p>You take a -2 circumstance penalty to damaging attacks without the nonlethal trait that you make against the conspiracist.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackPenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "target:conspiracist",
+       {
+        "not": "item:trait:nonlethal"
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/fey/prayer-of-the-fey.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Beguiling Presence",
+  "why": "\"10 feet\": the penalty is to creatures in the aura",
+  "record": {
+   "description": "<p>Beguiling Presence: aura (10 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "3c844545e861ddaf158c4ec6"
+     }
+    }
+   ]
+  },
+  "from": "3c844545e861ddaf158c4ec6"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Kingpin's Presence",
+  "why": "\"30 feet\": allies in the aura gain the bonus",
+  "record": {
+   "description": "<p>Kingpin's Presence: aura (30 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "0d749a8b4fccd38e9ed40542"
+     }
+    }
+   ]
+  },
+  "from": "0d749a8b4fccd38e9ed40542"
+ },
+ {
+  "new": "effects",
+  "name": "You'll Pay for That (Target)",
+  "why": "The bonus is against one enemy: it needs a mark",
+  "record": {
+   "description": "<p>The crime kingpin issued a vendetta against you: the next damage roll of each of the kingpin's allies against you gains a +5 status bonus.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "youll-pay-for-that"
+    }
+   ]
+  },
+  "from": "69b21427332eb434770696ba"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Cursed Aura",
+  "why": "\"30 feet\"",
+  "record": {
+   "description": "<p>Any creature who enters or starts their turn within 30 feet must succeed at a DC 31 Will save or be doomed 1 (doomed 2 on a critical failure).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/default-icons/action.svg"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Void Tendrils",
+  "why": "\"30 feet\": healing by vitality effects falls by 15",
+  "record": {
+   "description": "<p>Void Tendrils: aura (30 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "478aaec0eebf438bb88e0176"
+     }
+    }
+   ]
+  },
+  "from": "478aaec0eebf438bb88e0176"
+ },
+ {
+  "new": "effects",
+  "name": "Stab it! Stab it! Stab it! (Target)",
+  "why": "The extra die is against one creature: it needs a mark",
+  "record": {
+   "description": "<p>Attacks led by the big boss goblin deal 1 additional damage die to you.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "stab-it-stab-it-stab-it"
+    }
+   ]
+  },
+  "from": "64a04a2ced727eee5ba55766"
+ },
+ {
   "id": "dd6a96c3865bf49e02300012",
   "name": "Aiuvarin Translator",
   "why": "Decipher Writing is the action; the better degree is only for that action",
@@ -334,28 +548,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Aura: Aura of Command",
-  "why": "\"30 feet\": the bonuses reach the guards under their command",
-  "record": {
-   "description": "<p>Aura of Command: aura (30 feet).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "30",
-      "color": "#39c5bb",
-      "faction": "friend",
-      "effectId": "ac1402e949ed60cd013cad94"
-     }
-    }
-   ]
-  },
-  "from": "ac1402e949ed60cd013cad94"
- },
- {
   "id": "704ebfe977eced8860b89ec2",
   "name": "Captain Of The Guard",
   "why": "An aura of 30 feet; Bravery is against fear only and takes 1 off frightened; a skill row without a value",
@@ -386,28 +578,6 @@
     "remove": "data.skills[Athletics+15]"
    }
   ]
- },
- {
-  "new": "effects",
-  "name": "Aura: Champion's Aura (Champion of Rovagug)",
-  "why": "\"15 feet\": enemies take -1 to saves against fear",
-  "record": {
-   "description": "<p>Champion's Aura (Champion of Rovagug): aura (15 feet).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "15",
-      "color": "#39c5bb",
-      "faction": "enemy",
-      "effectId": "709e67101b5780826b8311fb"
-     }
-    }
-   ]
-  },
-  "from": "709e67101b5780826b8311fb"
  },
  {
   "id": "b1bfcbae48fa133edb65259d",
@@ -441,28 +611,6 @@
     }
    }
   ]
- },
- {
-  "new": "effects",
-  "name": "Aura: Champion's Aura (15 ft)",
-  "why": "\"15 feet\"",
-  "record": {
-   "description": "<p>At the end of the champion's turn, each ally within 15 feet reduces its frightened value by 1.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "15",
-      "color": "#39c5bb",
-      "faction": "friend",
-      "effectId": ""
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
-  }
  },
  {
   "id": "ca3300ac415b078501a16c7e",
@@ -531,32 +679,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Evoke Pity",
-  "why": "\"a -2 circumstance penalty to damaging attacks without the nonlethal trait they make against the conspiracist for 10 minutes\"",
-  "record": {
-   "description": "<p>You take a -2 circumstance penalty to damaging attacks without the nonlethal trait that you make against the conspiracist.</p>",
-   "duration": 10,
-   "durationUnit": "minutes",
-   "rules": [
-    {
-     "type": "attackPenalty-circumstance",
-     "field": "all",
-     "value": 2,
-     "data": {
-      "predicate": [
-       "target:conspiracist",
-       {
-        "not": "item:trait:nonlethal"
-       }
-      ]
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/skills/fey/prayer-of-the-fey.webp"
-  }
- },
- {
   "id": "57616d323b3531d15d2e0323",
   "name": "Conspiracist",
   "why": "The penalty lasts 10 minutes; a skill row without a value",
@@ -586,28 +708,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Aura: Beguiling Presence",
-  "why": "\"10 feet\": the penalty is to creatures in the aura",
-  "record": {
-   "description": "<p>Beguiling Presence: aura (10 feet).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "10",
-      "color": "#39c5bb",
-      "faction": "all",
-      "effectId": "3c844545e861ddaf158c4ec6"
-     }
-    }
-   ]
-  },
-  "from": "3c844545e861ddaf158c4ec6"
- },
- {
   "id": "8c61469b7be427ebb20a22b8",
   "name": "Courtesan",
   "why": "An aura of 10 feet",
@@ -619,45 +719,6 @@
     }
    }
   ]
- },
- {
-  "new": "effects",
-  "name": "Aura: Kingpin's Presence",
-  "why": "\"30 feet\": allies in the aura gain the bonus",
-  "record": {
-   "description": "<p>Kingpin's Presence: aura (30 feet).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "30",
-      "color": "#39c5bb",
-      "faction": "friend",
-      "effectId": "0d749a8b4fccd38e9ed40542"
-     }
-    }
-   ]
-  },
-  "from": "0d749a8b4fccd38e9ed40542"
- },
- {
-  "new": "effects",
-  "name": "You'll Pay for That (Target)",
-  "why": "The bonus is against one enemy: it needs a mark",
-  "record": {
-   "description": "<p>The crime kingpin issued a vendetta against you: the next damage roll of each of the kingpin's allies against you gains a +5 status bonus.</p>",
-   "duration": 1,
-   "durationUnit": "minutes",
-   "rules": [
-    {
-     "type": "tokenMark",
-     "value": "youll-pay-for-that"
-    }
-   ]
-  },
-  "from": "69b21427332eb434770696ba"
  },
  {
   "id": "9f9f1c965cb8459e193f294a",
@@ -689,28 +750,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Aura: Cursed Aura",
-  "why": "\"30 feet\"",
-  "record": {
-   "description": "<p>Any creature who enters or starts their turn within 30 feet must succeed at a DC 31 Will save or be doomed 1 (doomed 2 on a critical failure).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "30",
-      "color": "#39c5bb",
-      "faction": "all",
-      "effectId": ""
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/default-icons/action.svg"
-  }
- },
- {
   "id": "daccadea5dddf4e51313a999",
   "name": "Curse Monger",
   "why": "\"30 feet\"",
@@ -735,28 +774,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Aura: Void Tendrils",
-  "why": "\"30 feet\": healing by vitality effects falls by 15",
-  "record": {
-   "description": "<p>Void Tendrils: aura (30 feet).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "30",
-      "color": "#39c5bb",
-      "faction": "all",
-      "effectId": "478aaec0eebf438bb88e0176"
-     }
-    }
-   ]
-  },
-  "from": "478aaec0eebf438bb88e0176"
- },
- {
   "id": "b1084941440cc858f83ca774",
   "name": "Deific Vessel of Urgathoa",
   "why": "\"30 feet\": a pair",
@@ -766,6 +783,32 @@
     "row": {
      "name": "Aura: Void Tendrils"
     }
+   }
+  ]
+ },
+ {
+  "id": "a11e27f425fb93153cd08445",
+  "name": "Big Boss Goblin",
+  "why": "The goblins' target",
+  "ops": [
+   {
+    "push": "data.actions[Stab it! Stab it! Stab it!].data.effects",
+    "row": {
+     "name": "Stab it! Stab it! Stab it! (Target)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b3cec4edfbaf91e8001b0b6a",
+  "name": "Bone Mother",
+  "why": "The reaction's trigger lost its label",
+  "ops": [
+   {
+    "mend": "data.actions[Rattling Bones].data.description",
+    "find": "<p>The bone mother or another ratfolk in their square takes damage",
+    "to": "<p><strong>Trigger</strong> The bone mother or another ratfolk in their square takes damage",
+    "reason": "the label was lost by the conversion"
    }
   ]
  }

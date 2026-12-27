@@ -1,0 +1,1406 @@
+[
+ {
+  "new": "effects",
+  "name": "Hunter's Onslaught (Ally)",
+  "why": "\"allies in a 30-foot aura around the hunter gain half that bonus\"",
+  "record": {
+   "description": "<p>You gain a +4 status bonus to damage rolls against the enemy the monster hunter designated.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "damageBonus-status",
+     "field": "all",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "target:effect:hunters-onslaught-target"
+      ]
+     }
+    }
+   ]
+  },
+  "from": "c73ddc4b4a4dc9691af883cb"
+ },
+ {
+  "id": "71efb90bc369b61f5ac29209",
+  "name": "Air of Authority",
+  "why": "\"-2 status penalty to your Will DC ... to Coerce or Demoralize\": the DC others roll against",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "saveDCPenalty-status",
+      "field": "will",
+      "valueType": "number",
+      "value": "2",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "action:coerce",
+          "action:demoralize"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8770af122d642b92b8df6f45",
+  "name": "Apprentice's Ambition",
+  "why": "\"until the end of their next turn\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "031b8acdee4f29ede618e662",
+  "name": "Avenge the Fallen",
+  "why": "\"You roll the attack roll twice and use the higher result\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "rollTwice",
+      "field": "attack-roll",
+      "valueType": "string",
+      "value": "keep-higher"
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 1
+   }
+  ]
+ },
+ {
+  "id": "3c844545e861ddaf158c4ec6",
+  "name": "Beguiling Presence",
+  "why": "\"-2 status penalty on their Will DC against the courtesan's attempts to make a Request\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "saveDCPenalty-status",
+      "field": "will",
+      "valueType": "number",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "action:request"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "06db2fec15eebb8eebef503e",
+  "name": "Beseech the Spirits",
+  "why": "\"You gain lifesense 60 feet and all-around vision\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "sense",
+      "field": "",
+      "valueType": "string",
+      "value": "Lifesense 60 feet"
+     },
+     {
+      "type": "offGuardPrevention",
+      "field": "flanking",
+      "valueType": "number",
+      "value": "99"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eb7969f2345408ad92c8bc27",
+  "name": "Bosun's Command",
+  "why": "\"+2 status bonus to your attack rolls or a +10 status bonus to your Speeds\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.bosunsCommand",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an option",
+       "choices": [
+        {
+         "label": "Attack (+2)",
+         "value": 1
+        },
+        {
+         "label": "Speeds (+10 feet)",
+         "value": 2
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "attackBonus-status",
+      "field": "all",
+      "valueType": "string",
+      "value": "ternary(eq(@record.data.effects.bosunsCommand,1),2,0)"
+     },
+     {
+      "type": "speedBonus-status",
+      "field": "all-speeds",
+      "valueType": "string",
+      "value": "ternary(eq(@record.data.effects.bosunsCommand,2),10,0)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "86665ed942debca21db52e29",
+  "name": "Breach the Outer Rifts",
+  "why": "\"Roll 1d20 to determine the type\": the rules read a value nothing sets",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.breachTheOuterRifts",
+      "valueType": "object",
+      "value": {
+       "prompt": "Roll 1d20 for the type.",
+       "choices": [
+        {
+         "label": "1-7: Acid",
+         "value": "acid"
+        },
+        {
+         "label": "8-9: Cold",
+         "value": "cold"
+        },
+        {
+         "label": "10-11: Electricity",
+         "value": "electricity"
+        },
+        {
+         "label": "12-18: Fire",
+         "value": "fire"
+        },
+        {
+         "label": "19-20: Void",
+         "value": "void"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "all",
+      "valueType": "string",
+      "value": "2d6 @record.data.effects.breachTheOuterRifts"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ba244c8aea5ebd18c55ff914",
+  "name": "Break Legs!",
+  "why": "\"weakness 5 to the origin's Strikes\": it covered nothing; the legbreaker's Strikes are a maul and a fist",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "addEffect",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "count": "1",
+       "effectId": "ab20e046ce336fc42c227445"
+      }
+     },
+     {
+      "type": "speedPenalty",
+      "field": "all-speeds",
+      "valueType": "number",
+      "value": "5"
+     },
+     {
+      "type": "weakness",
+      "field": "",
+      "valueType": "string",
+      "value": "custom 5",
+      "data": {
+       "definition": "[{\"or\": [\"item:slug:maul\", \"item:slug:fist\"]}]"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0d5b506f4e739177c4cff5bf",
+  "name": "Chant of Dominance",
+  "why": "Nothing reads the field \"inline\"",
+  "ops": [
+   {
+    "set": "rules[0].field",
+    "to": "all"
+   }
+  ]
+ },
+ {
+  "id": "b3f07056d87aa96d97eba1f8",
+  "name": "Cite Precedent",
+  "why": "No roll knows \"a legal argument\": the effect is on for the next Diplomacy check",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "skillPenalty-circumstance",
+      "field": "diplomacy",
+      "valueType": "number",
+      "value": "2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0cb4fb2b0a0486ba6dae8cc2",
+  "name": "Conduct the Experiment",
+  "why": "The mark is an effect on the target: \"(Target)\"",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "target:effect:conduct-the-experiment-target"
+    ]
+   },
+   {
+    "remove": "rules[0].predicate"
+   }
+  ]
+ },
+ {
+  "id": "3dcb4e9a9254ee95cd88be6d",
+  "name": "Debilitating Sneak Attack",
+  "why": "\"either becomes enfeebled 1 or takes a -10-foot status penalty\": it gave enfeebled always; \"until the end of the agent's next turn\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.debilitatingSneakAttack",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an option",
+       "choices": [
+        {
+         "label": "Enfeebled 1",
+         "value": 1
+        },
+        {
+         "label": "Speed Penalty",
+         "value": 2
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "allPenalty-status",
+      "field": "str",
+      "valueType": "string",
+      "value": "ternary(eq(@record.data.effects.debilitatingSneakAttack,1),1,0)"
+     },
+     {
+      "type": "damagePenalty-status",
+      "field": "str",
+      "valueType": "string",
+      "value": "ternary(eq(@record.data.effects.debilitatingSneakAttack,1),1,0)"
+     },
+     {
+      "type": "speedPenalty-status",
+      "field": "all-speeds",
+      "valueType": "string",
+      "value": "ternary(eq(@record.data.effects.debilitatingSneakAttack,2),10,0)"
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "02da90b8e21aaedb9b01998f",
+  "name": "Depth Charge",
+  "why": "Deafened is for a critical failure only: it was always added, and the ability links it",
+  "ops": [
+   {
+    "remove": "rules[3]"
+   },
+   {
+    "remove": "rules[0]"
+   }
+  ]
+ },
+ {
+  "id": "ec0be73896ed8749ea954337",
+  "name": "Diplomatic Immunity",
+  "why": "\"Until the end of the envoy's next turn\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "b657c8a574dc881eec242f37",
+  "name": "Don Mask",
+  "why": "Each mask gives its own boon; the Speeds of Zalok were always on, by an override",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.donMask",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an option",
+       "choices": [
+        {
+         "label": "Fiery Akkarok",
+         "value": {
+          "isAkkarok": "self:effect:don-mask"
+         }
+        },
+        {
+         "label": "Hazi Zephyr-Borne",
+         "value": {
+          "isHazi": "self:effect:don-mask"
+         }
+        },
+        {
+         "label": "King of Storms",
+         "value": {
+          "isKing": "self:effect:don-mask"
+         }
+        },
+        {
+         "label": "Nessek, the Wave Dancer",
+         "value": {
+          "isNessek": "self:effect:don-mask"
+         }
+        },
+        {
+         "label": "Zalok, Who was Called to Black Harbor",
+         "value": {
+          "isZalok": "self:effect:don-mask"
+         }
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "melee",
+      "valueType": "string",
+      "value": "2d6 fire",
+      "data": {
+       "predicate": [
+        "@record.data.effects.donMask.isAkkarok"
+       ]
+      }
+     },
+     {
+      "type": "speed",
+      "field": "fly",
+      "valueType": "number",
+      "value": "20",
+      "data": {
+       "predicate": [
+        "@record.data.effects.donMask.isHazi"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "all",
+      "valueType": "string",
+      "value": "2d4 bleed-persistent",
+      "data": {
+       "predicate": [
+        "@record.data.effects.donMask.isNessek",
+        "item:slug:claw"
+       ]
+      }
+     },
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "valueType": "number",
+      "value": "10",
+      "data": {
+       "predicate": [
+        "@record.data.effects.donMask.isZalok"
+       ]
+      }
+     },
+     {
+      "type": "speedBonus-status",
+      "field": "swim",
+      "valueType": "number",
+      "value": "10",
+      "data": {
+       "predicate": [
+        "@record.data.effects.donMask.isZalok"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "94fc7e0e3b133e2f9b254f91",
+  "name": "Fickle Prophecy",
+  "why": "\"1d8+4 temporary Hit Points\": it gave 1; the ability's text rolls them",
+  "ops": [
+   {
+    "set": "rules",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "8cdc2c2b19d70000e27d1e25",
+  "name": "Flesh Mutation",
+  "why": "The four mutations are one roll of 1d4: this one is \"1 Spongy Flesh\", the others have their own effects",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "weakness",
+      "field": "",
+      "valueType": "string",
+      "value": "physical 5"
+     }
+    ]
+   },
+   {
+    "set": "name",
+    "to": "Flesh Mutation (Spongy Flesh)"
+   }
+  ]
+ },
+ {
+  "id": "cdb3833ac7847e037b8d1b33",
+  "name": "Greased Palms",
+  "why": "Nothing knows the settlement: the effect is on while it applies",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "action:gather-information"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "639891ef91d26b4501902655",
+  "name": "Guide's Warning",
+  "why": "\"+1 circumstance bonus ... increases to +2 if the guide was Scouting\": it read a value nothing sets",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.guidesWarning",
+      "valueType": "object",
+      "value": {
+       "prompt": "Was the guide Scouting?",
+       "choices": [
+        {
+         "label": "No (+1)",
+         "value": 1
+        },
+        {
+         "label": "Yes (+2)",
+         "value": 2
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "initiativeBonus-circumstance",
+      "field": "",
+      "valueType": "string",
+      "value": "@record.data.effects.guidesWarning"
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 1
+   }
+  ]
+ },
+ {
+  "id": "b63a570d19dc49783de4bd97",
+  "name": "Guiding Words (Guide)",
+  "why": "The mark is an effect on the target: \"(Target)\"",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "target:effect:guiding-words-guide-target"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2a2fe89303aab8ccaaf29e3d",
+  "name": "Harness Wickedness",
+  "why": "\"an additional die of damage and gain the unholy trait\": a creature's Strike has no die to read; the cruuk is d6, the fist d4",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "damageBonus",
+      "field": "all",
+      "valueType": "string",
+      "value": "1d6",
+      "data": {
+       "predicate": [
+        {
+         "not": "item:slug:fist"
+        }
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "all",
+      "valueType": "string",
+      "value": "1d4",
+      "data": {
+       "predicate": [
+        "item:slug:fist"
+       ]
+      }
+     },
+     {
+      "type": "weaponTrait",
+      "field": "",
+      "valueType": "string",
+      "value": "Unholy"
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "valueType": "object",
+      "value": {
+       "tempHp": "10"
+      }
+     },
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "valueType": "number",
+      "value": "5"
+     },
+     {
+      "type": "weakness",
+      "field": "",
+      "valueType": "string",
+      "value": "holy 5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c73ddc4b4a4dc9691af883cb",
+  "name": "Hunter's Onslaught",
+  "why": "Its aura gave allies all of the hunter's effect; \"allies ... gain half that bonus\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "30",
+       "color": "#505050",
+       "faction": "friend",
+       "effectId": "d88998c35dab7e0325f89815"
+      }
+     },
+     {
+      "type": "addEffect",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "count": "1",
+       "effectId": "10d79508d06cb6ffe9909a71"
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "valueType": "object",
+      "value": {
+       "tempHp": "10"
+      }
+     },
+     {
+      "type": "damageBonus-status",
+      "field": "all",
+      "valueType": "number",
+      "value": "8",
+      "data": {
+       "predicate": [
+        "target:effect:hunters-onslaught-target"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8f245d499fd2045f86d2775d",
+  "name": "Hurl Net",
+  "why": "On a hit, off-guard and -10 feet; a critical hit restrains instead: it gave both, and the ability links Restrained",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "addEffect",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "count": "1",
+       "effectId": "76f40be87177d3df8fe60ff5"
+      }
+     },
+     {
+      "type": "speedPenalty-circumstance",
+      "field": "all-speeds",
+      "valueType": "number",
+      "value": "10"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "36f72665e0baed099cc9a339",
+  "name": "Imbue Righteousness",
+  "why": "\"gain the holy trait and deal an additional 1d6 spirit damage to unholy creatures\"; the spear's name is Cold Iron Elven Branched Spear",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.imbueRighteousness",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a weapon",
+       "choices": [
+        {
+         "label": "Cold Iron Elven Branched Spear",
+         "value": "item:slug:cold-iron-elven-branched-spear"
+        },
+        {
+         "label": "Composite Shortbow",
+         "value": "item:slug:composite-shortbow"
+        },
+        {
+         "label": "Fist",
+         "value": "item:slug:fist"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "all",
+      "valueType": "string",
+      "value": "1d6 spirit",
+      "data": {
+       "predicate": [
+        "@record.data.effects.imbueRighteousness",
+        "target:trait:unholy"
+       ]
+      }
+     },
+     {
+      "type": "weaponTrait",
+      "field": "",
+      "valueType": "string",
+      "value": "Holy",
+      "data": {
+       "predicate": [
+        "@record.data.effects.imbueRighteousness"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ac678d8ab8f1d47d4f6f28ab",
+  "name": "Inspirational Presence",
+  "why": "The aura gives the effect: nothing sets \"inspirational-presence\"",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "action:recall-knowledge"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2e40926dfb2fe4df962875db",
+  "name": "Inspiring Aura",
+  "why": "\"+1 status bonus to initiative rolls and saves against fear\"; \"reduce the frightened value by 1\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "initiativeBonus-status",
+      "field": "",
+      "valueType": "number",
+      "value": "1"
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "all",
+      "valueType": "number",
+      "value": "1",
+      "data": {
+       "predicate": [
+        "item:trait:fear"
+       ]
+      }
+     },
+     {
+      "type": "conditionGain",
+      "field": "Frightened",
+      "valueType": "string",
+      "value": "-1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "785ff4d9a3f24de92cce645c",
+  "name": "Keep Up With Me!",
+  "why": "A troop's offensive activity is a save button, which no bonus reaches; nothing sets the switch",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   }
+  ]
+ },
+ {
+  "id": "f7d420ec06777ed45de272cc",
+  "name": "Magnificent…!",
+  "why": "The mark is an effect on the target: \"(Target)\"; the 3d6 is the scholar's own, on its ability",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "target:effect:magnificent-target"
+    ]
+   },
+   {
+    "set": "rules[1].data.predicate",
+    "to": [
+     "target:effect:magnificent-target"
+    ]
+   },
+   {
+    "remove": "rules[2]"
+   }
+  ]
+ },
+ {
+  "id": "bbdac78fa4117499d7180d8f",
+  "name": "Mark of Fate",
+  "why": "\"-2 circumstance penalty to Charisma-based skill checks against followers of Urgathoa\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "skillPenalty-circumstance",
+      "field": "cha",
+      "valueType": "number",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "target:follower-of-urgathoa"
+       ]
+      }
+     },
+     {
+      "type": "weakness",
+      "field": "",
+      "valueType": "string",
+      "value": "unholy 10"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "da2259ac756a9853a9e0ec28",
+  "name": "Medical Malpractice",
+  "why": "\"1d6 precision damage against that creature (2d6 on a critical success)\": the value read nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.medicalMalpractice",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the degree of success.",
+       "choices": [
+        {
+         "label": "Success",
+         "value": "1d6"
+        },
+        {
+         "label": "Critical Success",
+         "value": "2d6"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "melee",
+      "valueType": "string",
+      "value": "@record.data.effects.medicalMalpractice precision",
+      "data": {
+       "predicate": [
+        "target:effect:medical-malpractice-target"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a8eff026a7d73f0b6f3803ef",
+  "name": "Monologue",
+  "why": "\"+2 status bonus to damage rolls with your spells\"",
+  "ops": [
+   {
+    "set": "rules[1].type",
+    "to": "spellDamageBonus-status"
+   },
+   {
+    "set": "rules[1].value",
+    "to": "{2*@effect.count}"
+   }
+  ]
+ },
+ {
+  "id": "e67ed02bcd09a1ec62878838",
+  "name": "Natural Disguise",
+  "why": "No roll knows the terrain by \"in-natural-terrain\": terrain:natural is offered on the roll",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "terrain:natural"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c6c800225cddac0ab5b5094f",
+  "name": "Never off the Hook",
+  "why": "\"-3 circumstance penalty to your Will DC\"; only for creatures \"who owe the loan shark money\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "saveDCPenalty-circumstance",
+      "field": "will",
+      "valueType": "number",
+      "value": "3",
+      "data": {
+       "predicate": [
+        "self:effect:owe-money",
+        {
+         "or": [
+          "action:coerce",
+          "action:demoralize"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "07254f5b7aaa365618254765",
+  "name": "No Fight Fair",
+  "why": "\"-5-foot status penalty to its speed (-10-foot on a critical hit)\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.noFightFair",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the degree of success.",
+       "choices": [
+        {
+         "label": "Hit",
+         "value": 5
+        },
+        {
+         "label": "Critical Hit",
+         "value": 10
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "speedPenalty-status",
+      "field": "",
+      "valueType": "string",
+      "value": "@record.data.effects.noFightFair"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "84a611b569c9fd3159a8b29f",
+  "name": "No Quarter!",
+  "why": "\"until the end of the ship captain's next turn\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "16b9239fa2380c900022e1ca",
+  "name": "Perfect Formation",
+  "why": "\"+2 status bonus to Reflex saves\"",
+  "ops": [
+   {
+    "set": "rules[1].type",
+    "to": "saveBonus-status"
+   }
+  ]
+ },
+ {
+  "id": "3e4023b8a1d494cc50eb2067",
+  "name": "Remember, You're Under Oath",
+  "why": "\"-2 status penalty to Deception checks to Lie (or a -4 status penalty on a critical success)\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.rememberYoureUnderOath",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the degree of success.",
+       "choices": [
+        {
+         "label": "Success (-2)",
+         "value": 2
+        },
+        {
+         "label": "Critical Success (-4)",
+         "value": 4
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "skillPenalty-status",
+      "field": "deception",
+      "valueType": "string",
+      "value": "@record.data.effects.rememberYoureUnderOath",
+      "data": {
+       "predicate": [
+        "action:lie"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6860269ab54392d9f5a302e1",
+  "name": "Sage's Analysis",
+  "why": "The mark is an effect on the target: \"(Target)\"; \"with weapon attacks\"",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "target:effect:sages-analysis-target"
+    ]
+   },
+   {
+    "set": "rules[2].data.predicate",
+    "to": [
+     "target:effect:sages-analysis-target",
+     {
+      "not": "item:trait:unarmed"
+     }
+    ]
+   },
+   {
+    "remove": "rules[2].predicate"
+   }
+  ]
+ },
+ {
+  "id": "82bf264c2478ef551e2f4b52",
+  "name": "Scent of Blood",
+  "why": "\"+4 status bonus to damage rolls with your unarmed attacks\"",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "item:trait:unarmed"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8e3e06cd49671574c6d47707",
+  "name": "Sic 'Em!",
+  "why": "\"Until the end of the gamekeeper's next turn\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "5091036533da655d5656654b",
+  "name": "Sight Prey",
+  "why": "The mark is an effect on the target: \"(Target)\"; \"ranged Strikes\"; \"until the end of the current turn\"",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "target:effect:sight-prey-target"
+    ]
+   },
+   {
+    "set": "rules[1].data.predicate",
+    "to": [
+     "target:effect:sight-prey-target"
+    ]
+   },
+   {
+    "remove": "rules[1].predicate"
+   },
+   {
+    "set": "rules[0].field",
+    "to": "ranged"
+   },
+   {
+    "set": "duration",
+    "to": 1
+   }
+  ]
+ },
+ {
+  "id": "2cee53ebe45c8ffdce439abb",
+  "name": "Sight Prey (Speed Penalty)",
+  "why": "\"-10-foot penalty to its Speeds\": it lowered every check and DC",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedPenalty",
+      "field": "all-speeds",
+      "valueType": "string",
+      "value": "{10*@effect.count}"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "64a04a2ced727eee5ba55766",
+  "name": "Stab it! Stab it! Stab it!",
+  "why": "\"1 additional damage dice\": a creature's Strike has no die to read, so it asks",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.stabItStabItStabIt",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the Strike's damage die",
+       "choices": [
+        {
+         "label": "d4",
+         "value": "1d4"
+        },
+        {
+         "label": "d6",
+         "value": "1d6"
+        },
+        {
+         "label": "d8",
+         "value": "1d8"
+        },
+        {
+         "label": "d10",
+         "value": "1d10"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "all",
+      "valueType": "string",
+      "value": "@record.data.effects.stabItStabItStabIt",
+      "data": {
+       "predicate": [
+        "target:effect:stab-it-stab-it-stab-it-target"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bd9f957d8f3ddf4f930e9928",
+  "name": "Stance: Hunter's Precision",
+  "why": "The bleed is on a critical hit only, which an effect can't wait for: it is on the hero hunter's ability",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   }
+  ]
+ },
+ {
+  "id": "c3d355ac7a3ff07c5b1e045d",
+  "name": "Stay Strong!",
+  "why": "A bonus to one save",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   }
+  ]
+ },
+ {
+  "id": "9f868f1790d8e6f6cfb7e45e",
+  "name": "Super Qi Blast",
+  "why": "\"for the next minute, dealing an additional +9 damage with their melee Strikes\"",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "melee"
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "minutes"
+   }
+  ]
+ },
+ {
+  "id": "d7f4067951e6d6fad67bcc97",
+  "name": "Swig",
+  "why": "\"+2 item bonus to melee damage rolls\"",
+  "ops": [
+   {
+    "set": "rules[0].field",
+    "to": "melee"
+   }
+  ]
+ },
+ {
+  "id": "686101fbf6ce91c26b6ae712",
+  "name": "Temper Armament",
+  "why": "\"Tempering a weapon grants the weapon\": the one chosen",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "@record.data.effects.temperArmament"
+   }
+  ]
+ },
+ {
+  "id": "d47b199f002f594ac263b41f",
+  "name": "Tip the Scales",
+  "why": "\"roll twice on your next d20 roll before the end of your next turn and take the better result\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "rollTwice",
+      "field": "",
+      "valueType": "string",
+      "value": "keep-higher"
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "aa276045f500615ec296e6d3",
+  "name": "Unbelievable Connection",
+  "why": "\"The marked creature is off-guard against your attacks\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "offGuardTarget",
+      "field": "",
+      "valueType": "string",
+      "data": {
+       "predicate": [
+        "target:effect:unbelievable-connection-target"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "478aaec0eebf438bb88e0176",
+  "name": "Void Tendrils",
+  "why": "\"the healing is reduced by 15\": it lowered every check and DC by 15",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "healingReceivedPenalty",
+      "field": "",
+      "valueType": "number",
+      "value": "15",
+      "data": {
+       "predicate": [
+        "item:trait:vitality"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "69b21427332eb434770696ba",
+  "name": "You'll Pay for That",
+  "why": "The mark is an effect on the target: \"(Target)\"",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "target:effect:youll-pay-for-that-target"
+    ]
+   }
+  ]
+ }
+]

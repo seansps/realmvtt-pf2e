@@ -1,5 +1,287 @@
 [
  {
+  "new": "effects",
+  "name": "Tongue of Flame",
+  "why": "\"the despot gains a +2 status bonus to Deception checks for 1 round\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Deception checks.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "deception",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/weapons/specific-magic-weapons/flame-tongue.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Drunken Rage",
+  "why": "\"They gain 6 temporary Hit Points ... 4 additional damage with melee attacks and take a -1 penalty to AC\"",
+  "record": {
+   "description": "<p>You gain 6 temporary Hit Points, deal 4 additional damage with melee attacks, and take a -1 penalty to AC. You can't use concentrate actions except Seek.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": "6"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "melee",
+     "value": 4
+    },
+    {
+     "type": "armorClassPenalty",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/wounds/injury-face-impact-orange.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Follow Me",
+  "why": "\"20 feet\": allies in the aura gain the bonus",
+  "record": {
+   "description": "<p>Follow Me: aura (20 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "20",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "dde14bf7cab4b660ae94c353"
+     }
+    }
+   ]
+  },
+  "from": "dde14bf7cab4b660ae94c353"
+ },
+ {
+  "new": "effects",
+  "name": "Flesh Mutation (Caustic Blood)",
+  "why": "The mutation is one of four, by 1d4: one effect gave them all",
+  "record": {
+   "description": "<p>You take 2d4 persistent acid damage that can't be removed normally, but ends when the mutation does.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  },
+  "from": "8cdc2c2b19d70000e27d1e25"
+ },
+ {
+  "new": "effects",
+  "name": "Flesh Mutation (Sprouting Eyes)",
+  "why": "The mutation is one of four, by 1d4: one effect gave them all",
+  "record": {
+   "description": "<p>You are dazzled, but also immune to flanking.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "e89eaec9a0fe8c5bad02b7ab"
+     }
+    },
+    {
+     "type": "offGuardPrevention",
+     "field": "flanking",
+     "value": 99
+    }
+   ]
+  },
+  "from": "8cdc2c2b19d70000e27d1e25"
+ },
+ {
+  "new": "effects",
+  "name": "Flesh Mutation (Mutated Mind)",
+  "why": "The mutation is one of four, by 1d4: one effect gave them all",
+  "record": {
+   "description": "<p>You are confused. You can still recover as noted in the condition, but if you do you remain off-guard until the mutation ends.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "f4c9a19b99e411c0fac72e5a"
+     }
+    }
+   ]
+  },
+  "from": "8cdc2c2b19d70000e27d1e25"
+ },
+ {
+  "new": "effects",
+  "name": "Conduct the Experiment (Target)",
+  "why": "The extra damage is against one creature: it needs a mark",
+  "record": {
+   "description": "<p>The fleshwarper's melee Strikes deal an extra 2d8 precision damage against you until the fleshwarper critically hits you.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "conduct-the-experiment"
+    }
+   ]
+  },
+  "from": "0cb4fb2b0a0486ba6dae8cc2"
+ },
+ {
+  "new": "effects",
+  "name": "Magnificent…! (Target)",
+  "why": "The bonuses are against one creature: it needs a mark",
+  "record": {
+   "description": "<p>The globetrotting scholar and the allies that heard them gain a +1 status bonus to attack and damage rolls against you.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "magnificent"
+    }
+   ]
+  },
+  "from": "f7d420ec06777ed45de272cc"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Goblins Chant and Goblins Sing!",
+  "why": "\"30 feet\"",
+  "record": {
+   "description": "<p>Any creature performing a concentrate action within 30 feet must succeed at a DC 19 Will save or the action is lost.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Symbol of Loyalty",
+  "why": "\"60 feet\": allies in the aura gain the bonus",
+  "record": {
+   "description": "<p>Symbol of Loyalty: aura (60 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "c2e8b32914558d4a38590c34"
+     }
+    }
+   ]
+  },
+  "from": "c2e8b32914558d4a38590c34"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Searching Gaze",
+  "why": "\"30 feet\"",
+  "record": {
+   "description": "<p>An opponent that ends its turn within 30 feet must attempt a DC 36 Will save or become frightened 1 (frightened 2 on a critical failure).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "enemy",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Commanding Aura",
+  "why": "\"60 feet\"",
+  "record": {
+   "description": "<p>An ally that starts its turn within 60 feet gains 8 temporary Hit Points until the start of its next turn.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spill Secrets (Target)",
+  "why": "The bonus is against the creature whose mind is read: it needs a mark",
+  "record": {
+   "description": "<p>The enigmatic conspirant reads your surface thoughts and gains a +1 circumstance bonus to AC and saving throws against you.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "spill-secrets"
+    }
+   ]
+  },
+  "from": "396ca0054003030bc4550e2d"
+ },
+ {
+  "new": "effects",
+  "name": "Unbelievable Connection (Target)",
+  "why": "The target is off-guard to the conspirant only: it needs a mark",
+  "record": {
+   "description": "<p>You are off-guard against the enigmatic conspirant's attacks until you are no longer stupefied.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "unbelievable-connection"
+    }
+   ]
+  },
+  "from": "aa276045f500615ec296e6d3"
+ },
+ {
   "id": "3e0120a7aaae152977cdb5b3",
   "name": "Deluded Mob",
   "why": "The modifiers change a \"surrounded-damage\" that nothing gives; the text's buttons carry the damage",
@@ -101,24 +383,6 @@
     }
    }
   ]
- },
- {
-  "new": "effects",
-  "name": "Tongue of Flame",
-  "why": "\"the despot gains a +2 status bonus to Deception checks for 1 round\"",
-  "record": {
-   "description": "<p>You gain a +2 status bonus to Deception checks.</p>",
-   "duration": 1,
-   "durationUnit": "start_turn",
-   "rules": [
-    {
-     "type": "skillBonus-status",
-     "field": "deception",
-     "value": 2
-    }
-   ],
-   "portrait": "/icons/fantasy/equipment/weapons/specific-magic-weapons/flame-tongue.webp"
-  }
  },
  {
   "id": "379b4dd08719730fa73ebd8b",
@@ -235,35 +499,6 @@
     "to": 9
    }
   ]
- },
- {
-  "new": "effects",
-  "name": "Drunken Rage",
-  "why": "\"They gain 6 temporary Hit Points ... 4 additional damage with melee attacks and take a -1 penalty to AC\"",
-  "record": {
-   "description": "<p>You gain 6 temporary Hit Points, deal 4 additional damage with melee attacks, and take a -1 penalty to AC. You can't use concentrate actions except Seek.</p>",
-   "duration": 1,
-   "durationUnit": "minutes",
-   "rules": [
-    {
-     "type": "override",
-     "field": "data",
-     "value": {
-      "tempHp": "6"
-     }
-    },
-    {
-     "type": "damageBonus",
-     "field": "melee",
-     "value": 4
-    },
-    {
-     "type": "armorClassPenalty",
-     "value": 1
-    }
-   ],
-   "portrait": "/icons/fantasy/skills/wounds/injury-face-impact-orange.webp"
-  }
  },
  {
   "id": "d806263238036b3578ad73ee",
@@ -657,28 +892,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Aura: Follow Me",
-  "why": "\"20 feet\": allies in the aura gain the bonus",
-  "record": {
-   "description": "<p>Follow Me: aura (20 feet).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "20",
-      "color": "#39c5bb",
-      "faction": "friend",
-      "effectId": "dde14bf7cab4b660ae94c353"
-     }
-    }
-   ]
-  },
-  "from": "dde14bf7cab4b660ae94c353"
- },
- {
   "id": "8880e8c79c5e45a58f48992a",
   "name": "Exiled Revolutionary",
   "why": "An aura of 20 feet; a DC 30 Diplomacy check",
@@ -849,85 +1062,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Flesh Mutation (Caustic Blood)",
-  "why": "The mutation is one of four, by 1d4: one effect gave them all",
-  "record": {
-   "description": "<p>You take 2d4 persistent acid damage that can't be removed normally, but ends when the mutation does.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "persistentDamage",
-     "value": "2d4 acid"
-    }
-   ]
-  },
-  "from": "8cdc2c2b19d70000e27d1e25"
- },
- {
-  "new": "effects",
-  "name": "Flesh Mutation (Sprouting Eyes)",
-  "why": "The mutation is one of four, by 1d4: one effect gave them all",
-  "record": {
-   "description": "<p>You are dazzled, but also immune to flanking.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "addEffect",
-     "value": {
-      "count": "1",
-      "effectId": "e89eaec9a0fe8c5bad02b7ab"
-     }
-    },
-    {
-     "type": "offGuardPrevention",
-     "field": "flanking",
-     "value": 99
-    }
-   ]
-  },
-  "from": "8cdc2c2b19d70000e27d1e25"
- },
- {
-  "new": "effects",
-  "name": "Flesh Mutation (Mutated Mind)",
-  "why": "The mutation is one of four, by 1d4: one effect gave them all",
-  "record": {
-   "description": "<p>You are confused. You can still recover as noted in the condition, but if you do you remain off-guard until the mutation ends.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "addEffect",
-     "value": {
-      "count": "1",
-      "effectId": "f4c9a19b99e411c0fac72e5a"
-     }
-    }
-   ]
-  },
-  "from": "8cdc2c2b19d70000e27d1e25"
- },
- {
-  "new": "effects",
-  "name": "Conduct the Experiment (Target)",
-  "why": "The extra damage is against one creature: it needs a mark",
-  "record": {
-   "description": "<p>The fleshwarper's melee Strikes deal an extra 2d8 precision damage against you until the fleshwarper critically hits you.</p>",
-   "duration": 1,
-   "durationUnit": "minutes",
-   "rules": [
-    {
-     "type": "tokenMark",
-     "value": "conduct-the-experiment"
-    }
-   ]
-  },
-  "from": "0cb4fb2b0a0486ba6dae8cc2"
- },
- {
   "id": "9d3c6baba128d21e3f185ab5",
   "name": "Fleshwarper",
   "why": "The experiment marks a target; each mutation has its own effect",
@@ -1029,23 +1163,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Magnificent…! (Target)",
-  "why": "The bonuses are against one creature: it needs a mark",
-  "record": {
-   "description": "<p>The globetrotting scholar and the allies that heard them gain a +1 status bonus to attack and damage rolls against you.</p>",
-   "duration": 1,
-   "durationUnit": "start_applier_turn",
-   "rules": [
-    {
-     "type": "tokenMark",
-     "value": "magnificent"
-    }
-   ]
-  },
-  "from": "f7d420ec06777ed45de272cc"
- },
- {
   "id": "62d929fad9f4055cef80170c",
   "name": "Globetrotting Scholar",
   "why": "The scholar alone deals the extra 3d6 against that creature",
@@ -1133,28 +1250,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Aura: Goblins Chant and Goblins Sing!",
-  "why": "\"30 feet\"",
-  "record": {
-   "description": "<p>Any creature performing a concentrate action within 30 feet must succeed at a DC 19 Will save or the action is lost.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "30",
-      "color": "#39c5bb",
-      "faction": "all",
-      "effectId": ""
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
-  }
- },
- {
   "id": "a53a961bf24e8aebd8aff868",
   "name": "Goblin Scavenger",
   "why": "\"1d10 fire plus 1d10 sonic\", left as raw code",
@@ -1191,50 +1286,6 @@
     "to": 16
    }
   ]
- },
- {
-  "new": "effects",
-  "name": "Aura: Symbol of Loyalty",
-  "why": "\"60 feet\": allies in the aura gain the bonus",
-  "record": {
-   "description": "<p>Symbol of Loyalty: aura (60 feet).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "60",
-      "color": "#39c5bb",
-      "faction": "friend",
-      "effectId": "c2e8b32914558d4a38590c34"
-     }
-    }
-   ]
-  },
-  "from": "c2e8b32914558d4a38590c34"
- },
- {
-  "new": "effects",
-  "name": "Aura: Searching Gaze",
-  "why": "\"30 feet\"",
-  "record": {
-   "description": "<p>An opponent that ends its turn within 30 feet must attempt a DC 36 Will save or become frightened 1 (frightened 2 on a critical failure).</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "30",
-      "color": "#39c5bb",
-      "faction": "enemy",
-      "effectId": ""
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
-  }
  },
  {
   "id": "e7bf0e9f5dd5028b21649c40",
@@ -1324,28 +1375,6 @@
   ]
  },
  {
-  "new": "effects",
-  "name": "Aura: Commanding Aura",
-  "why": "\"60 feet\"",
-  "record": {
-   "description": "<p>An ally that starts its turn within 60 feet gains 8 temporary Hit Points until the start of its next turn.</p>",
-   "duration": 0,
-   "durationUnit": "indefinite",
-   "rules": [
-    {
-     "type": "aura",
-     "value": {
-      "range": "60",
-      "color": "#39c5bb",
-      "faction": "friend",
-      "effectId": ""
-     }
-    }
-   ],
-   "portrait": "/icons/fantasy/magic/control/silhouette-aura-energy.webp"
-  }
- },
- {
   "id": "e144256fd40acd6fd723e9af",
   "name": "Drill Sergeant",
   "why": "An aura of 60 feet; a counteract modifier of +18, left as raw code",
@@ -1371,6 +1400,38 @@
     "find": "+18",
     "kind": "roll",
     "formula": "1d20+18"
+   }
+  ]
+ },
+ {
+  "id": "a144ab644ecda8f7d86978a4",
+  "name": "False Priest",
+  "why": "\"1d8+4 temporary Hit Points\"",
+  "ops": [
+   {
+    "button": "data.actions[Fickle Prophecy].data.description",
+    "find": "1d8+4",
+    "kind": "heal",
+    "formula": "1d8 temp + 4 temp"
+   }
+  ]
+ },
+ {
+  "id": "78223f3d13535c88582dddaa",
+  "name": "Enigmatic Conspirant",
+  "why": "Both effects are against one creature",
+  "ops": [
+   {
+    "push": "data.actions[Spill Secrets].data.effects",
+    "row": {
+     "name": "Spill Secrets (Target)"
+    }
+   },
+   {
+    "push": "data.actions[Unbelievable Connection].data.effects",
+    "row": {
+     "name": "Unbelievable Connection (Target)"
+    }
    }
   ]
  }
