@@ -6732,14 +6732,24 @@ function processQueryActorTemplates(queryString, record) {
 }
 
 // A proficiency's name with a choice's pick in it: "{flag:terrainLore} Lore"
-// is the Lore the player typed or picked (its flag holds "plane-of-water").
-// "" until there is one.
-function resolveChosenName(name, record) {
+// is the Lore the player typed or picked (its flag holds "plane-of-water"),
+// "{choice} Lore" the pick of the feature's own first choice (a feat that can
+// be taken twice). "" until there is one.
+function resolveChosenName(name, record, feature = null) {
   let open = false;
   const text = String(name || "").replace(/\{flag:([^}]+)\}/g, (_, flag) => {
     const pick = String(record?.data?.flags?.[flag.trim()] || "").trim();
     if (!pick) open = true;
     return pick.replace(/-/g, " ").replace(/ lore$/i, "");
+  }).replace(/\{choice\}/g, () => {
+    let pick = feature?.data?.choices?.[0]?.data?.choices?.[0] || "";
+    try {
+      pick = (typeof pick === "string" ? JSON.parse(pick) : pick)?.name || "";
+    } catch (e) {
+      pick = "";
+    }
+    if (!pick) open = true;
+    return pick.replace(/ lore$/i, "");
   });
   return open ? "" : text;
 }
@@ -8076,7 +8086,7 @@ function updateProficiencies(record, valuesToSet) {
         }
       }
 
-      const name = resolveChosenName(proficiency?.data?.name, record).toLowerCase();
+      const name = resolveChosenName(proficiency?.data?.name, record, feature).toLowerCase();
       const rank = parseInt(proficiency?.data?.rank || "0", 10);
       // Some proficiencies apply only to a specific group *by field* so we will not
       // apply them here if field is set

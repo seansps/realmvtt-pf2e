@@ -1,0 +1,4741 @@
+[
+ {
+  "id": "aeba5eecb1828650e0aca95a",
+  "name": "Puff of Poison",
+  "why": "the initial damage is none, half, full or double by the save: the Basic box",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "5f5d369aeacfd13605d8c696",
+  "name": "Blistering Invective",
+  "why": "none, half, full or double damage by the save: the Basic box; Heightened (+2) You can target two additional creatures",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   },
+   {
+    "set": "data.heightening[0].data.levels[0].data.target",
+    "to": "3 creatures"
+   },
+   {
+    "set": "data.heightening[0].data.levels[1].data.target",
+    "to": "5 creatures"
+   },
+   {
+    "set": "data.heightening[0].data.levels[2].data.target",
+    "to": "7 creatures"
+   },
+   {
+    "set": "data.heightening[0].data.levels[3].data.target",
+    "to": "9 creatures"
+   }
+  ]
+ },
+ {
+  "id": "bea1b1f9de5f0ef6ee9d26be",
+  "name": "Fungal Infestation",
+  "why": "none, half, full or double damage by the save: the Basic box",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "259724640897c6f7a17b52ce",
+  "name": "Qi Blast",
+  "why": "unaffected, half, full, double damage: the 1-, 2- and 3-action versions weren't basic",
+  "ops": [
+   {
+    "set": "data.overlays[0].data.defense.save.basic",
+    "to": true
+   },
+   {
+    "set": "data.overlays[1].data.defense.save.basic",
+    "to": true
+   },
+   {
+    "set": "data.overlays[2].data.defense.save.basic",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ba2733495431cf02137b69ae",
+  "name": "Nature's Enmity",
+  "why": "The target attempts a basic Reflex save: the spell's only save is basic",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f35420a5a850abde9a72cf95",
+  "name": "Angelic Wings",
+  "why": "Heightened (5th) The duration increases to 1 minute",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "28669bc52f4ba0a54c1ee886",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "5f44724d3071334659cbf2e5",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 5,
+          "duration": "1 minute"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5cb243bcb86a6fc617fa3564",
+  "name": "Dragon Wings",
+  "why": "Heightened (8th) The duration increases to 10 minutes",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "9043827498db46d42a2cda69",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "1e93acc3e996a48b4d3a5a1f",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 8,
+          "duration": "10 minutes"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e8e7e4129bae6c81aacd3e18",
+  "name": "Dismantle",
+  "why": "Heightened (4th) The spell lasts for 10 minutes. Heightened (6th) The spell lasts until your next daily preparations",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "4394e79a2605b4fdcab168ae",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "a6be19a712b3bbf69746ba56",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 4,
+          "duration": "10 minutes"
+         }
+        },
+        {
+         "_id": "ecb3c7ff3e7f62e987b2238f",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 6,
+          "duration": "Until your next daily preparations"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f0bf240ed44f9b3898929f4b",
+  "name": "Invisible Item",
+  "why": "Heightened (3rd) until the next time you make your daily preparations. Heightened (7th) The duration is unlimited",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "8da2967477d954f096461bf1",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "7553f055e5e7b664ceffa68a",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 3,
+          "duration": "Until the next time you make your daily preparations"
+         }
+        },
+        {
+         "_id": "5bc5e74ffb3bcd6e06e88eb9",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 7,
+          "duration": "Unlimited"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e48f8d765d4edf14eed851d8",
+  "name": "Shared Invisibility",
+  "why": "Heightened (5th) The targets increase to you and up to 10 willing creatures. The duration increases to 1 hour",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "0b71bc75b9784cd7f91ed833",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "a193f293e6503107e134b46c",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 5,
+          "target": "You and up to 10 willing creatures",
+          "duration": "1 hour"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9fc190c126b7541f8ed0b373",
+  "name": "Spirit Sense",
+  "why": "Heightened (6th) lasts until the next time you make your daily preparations",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "9a6a55bf3d2a5d6b272eda49",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "d4b0c09f4b21b1d2e27daf29",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 6,
+          "duration": "Until the next time you make your daily preparations"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9f164e0052329352b66067e3",
+  "name": "Teleportation Circle",
+  "why": "Heightened (9th) the duration is 1 month. Heightened (10th) the duration is unlimited; a stray semicolon in the cost",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "bdd46f364c79be713f8f14c3",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "8c9728c3cbadeae0b3eead60",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 9,
+          "duration": "1 month"
+         }
+        },
+        {
+         "_id": "790c85a3ab7640f0c482e20a",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 10,
+          "duration": "Unlimited"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.cost",
+    "to": "rare incense, precious metals, and purified chalk worth 500 gp"
+   }
+  ]
+ },
+ {
+  "id": "13975c02ca5daa692df1691e",
+  "name": "Clone",
+  "why": "a stray semicolon in the cost",
+  "ops": [
+   {
+    "set": "data.cost",
+    "to": "rare laboratory supplies and reagents worth the target's level (minimum 1) × 100 gp"
+   }
+  ]
+ },
+ {
+  "id": "984b1ff33c14f393ab579cf5",
+  "name": "Rest Eternal",
+  "why": "a stray semicolon in the cost",
+  "ops": [
+   {
+    "set": "data.cost",
+    "to": "rare oils to anoint the body worth a total value of the target's level (minimum 1) × 25 gp"
+   }
+  ]
+ },
+ {
+  "id": "e99fb16e511f5eb4fd1f8cdb",
+  "name": "Cloak of Colors",
+  "why": "A creature that hits the target with a melee attack must attempt a Will save",
+  "ops": [
+   {
+    "set": "data.defense",
+    "to": {
+     "passive": {
+      "statistic": ""
+     },
+     "save": {
+      "statistic": "will",
+      "basic": false
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "1b372742ff6a87bbadf56a06",
+  "name": "Flurry of Claws",
+  "why": "arcane force, divine spirit, occult mental, or primal fire: one version for each",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "6bbb940326271d7c6f5b2ded",
+      "name": "Flurry of Claws (Arcane)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dragon-claws.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>Vicious dragon claws appear and slash at two nearby foes. Make a spell attack roll against each creature. This counts as two attacks for your multiple attack penalty, but the penalty doesn't increase until you've made both attacks. On a hit, the creatures takes 1d8 slashing plus 1d4 additional damage of a type determined by the magical tradition related to the dragon that influenced your bloodline: <strong>arcane</strong> force, <strong>divine</strong> spirit, <strong>occult</strong> mental, or <strong>primal</strong> fire.</p><hr /><p><strong>Heightened (+1)</strong> The initial damage increases by 1d8 and the additional damage increases by 1d4.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 1,
+       "range": "30 feet",
+       "target": "2 creatures no more than 10 feet from each other",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Attack",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 1",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "fb91b33f-f1cd-4866-8abd-19a9df95bf58",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "28747e06-7ffc-47d3-9f9b-72220c06f56a",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9111edbb-4f56-4066-b5fd-d36791c3a1b0",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "dcefcffc-c789-4fb7-9b61-ec479a94b9bf",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "3944dd0c-a96c-4099-aaee-ca2b9491bc41",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7eb4350a-34ac-48b1-8aca-ef2d08b362ab",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "2ad72123-a64b-41a5-8048-101ce38ab13e",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d8",
+          "type": "slashing",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        },
+        {
+         "_id": "7e79a94a5d4931afbf7dfaac",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d4",
+          "type": "force",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "9d771e9c-6aa7-4e77-9d63-4465cb45187b",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "5d7d67a9-d0cc-4ad3-a493-73562a24a552",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d8"
+            }
+           },
+           {
+            "_id": "25fde0a3-2d26-47e3-a66d-f1ffced177b7",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d4"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "b8eb639c1b003067db0bafba",
+      "name": "Flurry of Claws (Divine)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dragon-claws.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>Vicious dragon claws appear and slash at two nearby foes. Make a spell attack roll against each creature. This counts as two attacks for your multiple attack penalty, but the penalty doesn't increase until you've made both attacks. On a hit, the creatures takes 1d8 slashing plus 1d4 additional damage of a type determined by the magical tradition related to the dragon that influenced your bloodline: <strong>arcane</strong> force, <strong>divine</strong> spirit, <strong>occult</strong> mental, or <strong>primal</strong> fire.</p><hr /><p><strong>Heightened (+1)</strong> The initial damage increases by 1d8 and the additional damage increases by 1d4.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 1,
+       "range": "30 feet",
+       "target": "2 creatures no more than 10 feet from each other",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Attack",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 1",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "fb91b33f-f1cd-4866-8abd-19a9df95bf58",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "28747e06-7ffc-47d3-9f9b-72220c06f56a",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9111edbb-4f56-4066-b5fd-d36791c3a1b0",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "dcefcffc-c789-4fb7-9b61-ec479a94b9bf",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "3944dd0c-a96c-4099-aaee-ca2b9491bc41",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7eb4350a-34ac-48b1-8aca-ef2d08b362ab",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "2ad72123-a64b-41a5-8048-101ce38ab13e",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d8",
+          "type": "slashing",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        },
+        {
+         "_id": "538eb76794eccf38e16ba917",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d4",
+          "type": "spirit",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "9d771e9c-6aa7-4e77-9d63-4465cb45187b",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "5d7d67a9-d0cc-4ad3-a493-73562a24a552",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d8"
+            }
+           },
+           {
+            "_id": "25fde0a3-2d26-47e3-a66d-f1ffced177b7",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d4"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "3bcdf5964d9ebeecd6e989bf",
+      "name": "Flurry of Claws (Occult)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dragon-claws.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>Vicious dragon claws appear and slash at two nearby foes. Make a spell attack roll against each creature. This counts as two attacks for your multiple attack penalty, but the penalty doesn't increase until you've made both attacks. On a hit, the creatures takes 1d8 slashing plus 1d4 additional damage of a type determined by the magical tradition related to the dragon that influenced your bloodline: <strong>arcane</strong> force, <strong>divine</strong> spirit, <strong>occult</strong> mental, or <strong>primal</strong> fire.</p><hr /><p><strong>Heightened (+1)</strong> The initial damage increases by 1d8 and the additional damage increases by 1d4.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 1,
+       "range": "30 feet",
+       "target": "2 creatures no more than 10 feet from each other",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Attack",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 1",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "fb91b33f-f1cd-4866-8abd-19a9df95bf58",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "28747e06-7ffc-47d3-9f9b-72220c06f56a",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9111edbb-4f56-4066-b5fd-d36791c3a1b0",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "dcefcffc-c789-4fb7-9b61-ec479a94b9bf",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "3944dd0c-a96c-4099-aaee-ca2b9491bc41",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7eb4350a-34ac-48b1-8aca-ef2d08b362ab",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "2ad72123-a64b-41a5-8048-101ce38ab13e",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d8",
+          "type": "slashing",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        },
+        {
+         "_id": "06440336f07a00cb8d2ce2e1",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d4",
+          "type": "mental",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "9d771e9c-6aa7-4e77-9d63-4465cb45187b",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "5d7d67a9-d0cc-4ad3-a493-73562a24a552",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d8"
+            }
+           },
+           {
+            "_id": "25fde0a3-2d26-47e3-a66d-f1ffced177b7",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d4"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "9a6fcffbf245046948ca6065",
+      "name": "Flurry of Claws (Primal)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dragon-claws.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>Vicious dragon claws appear and slash at two nearby foes. Make a spell attack roll against each creature. This counts as two attacks for your multiple attack penalty, but the penalty doesn't increase until you've made both attacks. On a hit, the creatures takes 1d8 slashing plus 1d4 additional damage of a type determined by the magical tradition related to the dragon that influenced your bloodline: <strong>arcane</strong> force, <strong>divine</strong> spirit, <strong>occult</strong> mental, or <strong>primal</strong> fire.</p><hr /><p><strong>Heightened (+1)</strong> The initial damage increases by 1d8 and the additional damage increases by 1d4.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 1,
+       "range": "30 feet",
+       "target": "2 creatures no more than 10 feet from each other",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Attack",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 1",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "fb91b33f-f1cd-4866-8abd-19a9df95bf58",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "28747e06-7ffc-47d3-9f9b-72220c06f56a",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9111edbb-4f56-4066-b5fd-d36791c3a1b0",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "dcefcffc-c789-4fb7-9b61-ec479a94b9bf",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "3944dd0c-a96c-4099-aaee-ca2b9491bc41",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7eb4350a-34ac-48b1-8aca-ef2d08b362ab",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "2ad72123-a64b-41a5-8048-101ce38ab13e",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d8",
+          "type": "slashing",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        },
+        {
+         "_id": "17d442fa767706b9f0203d04",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d4",
+          "type": "fire",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "9d771e9c-6aa7-4e77-9d63-4465cb45187b",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "5d7d67a9-d0cc-4ad3-a493-73562a24a552",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d8"
+            }
+           },
+           {
+            "_id": "25fde0a3-2d26-47e3-a66d-f1ffced177b7",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d4"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6ca3d716703d5e6e4d8a19b6",
+  "name": "Dragon Breath",
+  "why": "The damage type depends on the magical tradition (force, spirit, mental or fire, as Flurry of Claws): one version for each",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "37bb83205a08721c309e49d8",
+      "name": "Dragon Breath (Arcane)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dragon-breath.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>You spew energy from your mouth, dealing 5d6 damage with a basic Reflex save. The damage type depends on the magical tradition related to the dragon that influenced your bloodline.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 3,
+       "range": "",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 3",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "f7dc0739-a91c-45e6-a4d2-6d172090d801",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "078c0da8-4f92-4f19-8abb-6653ec223645",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "402eb0ef-1799-46d3-bd06-f96b67ebe785",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "3b786ec5-774d-4f35-80b7-4cb1adf6b3f5",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "43a7c387-52b7-4b50-97e9-e69f06135795",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "f26f390861ebdc7bf9270f00",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "force",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "area": {
+        "type": "cone",
+        "value": 30
+       },
+       "heightening": [
+        {
+         "_id": "022838b7-9138-47ec-a780-766f8df60bcc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "2a78aadb-a417-413a-8594-ca355b925e3e",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "f63bbb99a001a3b6c41b09c9",
+      "name": "Dragon Breath (Divine)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dragon-breath.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>You spew energy from your mouth, dealing 5d6 damage with a basic Reflex save. The damage type depends on the magical tradition related to the dragon that influenced your bloodline.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 3,
+       "range": "",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 3",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "f7dc0739-a91c-45e6-a4d2-6d172090d801",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "078c0da8-4f92-4f19-8abb-6653ec223645",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "402eb0ef-1799-46d3-bd06-f96b67ebe785",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "3b786ec5-774d-4f35-80b7-4cb1adf6b3f5",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "43a7c387-52b7-4b50-97e9-e69f06135795",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "5af73bc7a49b931d71d81b44",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "spirit",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "area": {
+        "type": "cone",
+        "value": 30
+       },
+       "heightening": [
+        {
+         "_id": "022838b7-9138-47ec-a780-766f8df60bcc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "2a78aadb-a417-413a-8594-ca355b925e3e",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "1aac25afe4b6cd4c25e19e24",
+      "name": "Dragon Breath (Occult)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dragon-breath.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>You spew energy from your mouth, dealing 5d6 damage with a basic Reflex save. The damage type depends on the magical tradition related to the dragon that influenced your bloodline.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 3,
+       "range": "",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 3",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "f7dc0739-a91c-45e6-a4d2-6d172090d801",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "078c0da8-4f92-4f19-8abb-6653ec223645",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "402eb0ef-1799-46d3-bd06-f96b67ebe785",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "3b786ec5-774d-4f35-80b7-4cb1adf6b3f5",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "43a7c387-52b7-4b50-97e9-e69f06135795",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "a7af4732c6b27a6a95536e76",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "mental",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "area": {
+        "type": "cone",
+        "value": 30
+       },
+       "heightening": [
+        {
+         "_id": "022838b7-9138-47ec-a780-766f8df60bcc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "2a78aadb-a417-413a-8594-ca355b925e3e",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "d717be79c9803327be0ae7f4",
+      "name": "Dragon Breath (Primal)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/dragon-breath.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>You spew energy from your mouth, dealing 5d6 damage with a basic Reflex save. The damage type depends on the magical tradition related to the dragon that influenced your bloodline.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 3,
+       "range": "",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 3",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "f7dc0739-a91c-45e6-a4d2-6d172090d801",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "078c0da8-4f92-4f19-8abb-6653ec223645",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "402eb0ef-1799-46d3-bd06-f96b67ebe785",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "3b786ec5-774d-4f35-80b7-4cb1adf6b3f5",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "43a7c387-52b7-4b50-97e9-e69f06135795",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "a73bb6bb0b297e99cb77cc64",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "fire",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "area": {
+        "type": "cone",
+        "value": 30
+       },
+       "heightening": [
+        {
+         "_id": "022838b7-9138-47ec-a780-766f8df60bcc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "2a78aadb-a417-413a-8594-ca355b925e3e",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6586bdff46c8847691c3e9ff",
+  "name": "Elemental Toss",
+  "why": "damage according to your elemental influence (slashing for air, fire for fire, as Bloodline: Elemental lists) and has your element's trait: one version for each",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "8f558fd23db4a99340823e4e",
+      "name": "Elemental Toss (Air)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-toss.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>With a flick of your wrist, you fling a chunk of your elemental matter at your foe. Make a ranged spell attack roll, dealing 1d8 damage on a success and double damage on a critical success. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d8.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 1,
+       "range": "30 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Attack",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Air"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 1",
+       "actions": "oneAction",
+       "time": "1",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "64cba4a1a40f7638c09543a1",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "515279fc39a5e6c2d8a55be4",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "8369727a21c656b1fe57f9c6",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "ebbfdd81207b37132b5e09c5",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "da3b0a48ddb076eea47b932f",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "84e29c4d5e549342e9c7446f",
+         "name": "Air",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "22252734440ce782378120ac",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d8",
+          "type": "slashing",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "12eee930-eb9b-46ef-811f-fa1840f2a206",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "8f3d3be0-9701-44ef-b68f-87a8585c42b3",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d8"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "2642c48b8776783c7446fba2",
+      "name": "Elemental Toss (Earth)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-toss.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>With a flick of your wrist, you fling a chunk of your elemental matter at your foe. Make a ranged spell attack roll, dealing 1d8 damage on a success and double damage on a critical success. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d8.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 1,
+       "range": "30 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Attack",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Earth"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 1",
+       "actions": "oneAction",
+       "time": "1",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "ff634300e0004f67cc8cca01",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "238b20bd60c03d3ba4ba595d",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "09ca9eb3b0b0e3b3c55790e2",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "2e9cbd67f2f9602347b7e691",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "6a8ec15428cb1702458d6e4d",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "69374aa50d80ee522a9f9319",
+         "name": "Earth",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "b4c2d365bffcf2a9104ee58d",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d8",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "12eee930-eb9b-46ef-811f-fa1840f2a206",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "8f3d3be0-9701-44ef-b68f-87a8585c42b3",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d8"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "e12235e96a82764eb28c84d2",
+      "name": "Elemental Toss (Fire)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-toss.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>With a flick of your wrist, you fling a chunk of your elemental matter at your foe. Make a ranged spell attack roll, dealing 1d8 damage on a success and double damage on a critical success. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d8.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 1,
+       "range": "30 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Attack",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Fire"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 1",
+       "actions": "oneAction",
+       "time": "1",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "0cfa278f8e62b3ba5b149a17",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "ec55cb21eb3ee0aaba27ed4f",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "b481359a1a845423e1de8e00",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "4a2965d473f2ce27092e49a6",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "295d4917cc1d447afe7597ce",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "4b33dc3c062b1c097f458d78",
+         "name": "Fire",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "cd574b66b6555c4caec4c462",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d8",
+          "type": "fire",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "12eee930-eb9b-46ef-811f-fa1840f2a206",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "8f3d3be0-9701-44ef-b68f-87a8585c42b3",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d8"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "251ea4639e17b06c625c7080",
+      "name": "Elemental Toss (Metal)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-toss.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>With a flick of your wrist, you fling a chunk of your elemental matter at your foe. Make a ranged spell attack roll, dealing 1d8 damage on a success and double damage on a critical success. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d8.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 1,
+       "range": "30 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Attack",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Metal"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 1",
+       "actions": "oneAction",
+       "time": "1",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "36e36f9df6204bb1a8252629",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "8bb7524e6a1ba26677889b49",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "ff50eb62ad978394afe4d564",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "b3fc86e272ffa7bf9429b2eb",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "487ae7cac3a0e1075688efcf",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e2be1cdf3de426ce74e8e9db",
+         "name": "Metal",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "3dccb67417f1f51342ff4569",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d8",
+          "type": "piercing",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "12eee930-eb9b-46ef-811f-fa1840f2a206",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "8f3d3be0-9701-44ef-b68f-87a8585c42b3",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d8"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "5b69db77cf487ee11192818a",
+      "name": "Elemental Toss (Water)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-toss.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>With a flick of your wrist, you fling a chunk of your elemental matter at your foe. Make a ranged spell attack roll, dealing 1d8 damage on a success and double damage on a critical success. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d8.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 1,
+       "range": "30 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Attack",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Water"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 1",
+       "actions": "oneAction",
+       "time": "1",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "460285d10a13993810cff843",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "23a6f1dd38c45e3ce174c245",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "a53d6227898ee4a66721fda2",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "3f623a8ff8277134764b6b1f",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "c03011498c5f879be1fab437",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "c0d44cc23f3130c62a21a8c6",
+         "name": "Water",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "b4c2d365bffcf2a9104ee58d",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d8",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "12eee930-eb9b-46ef-811f-fa1840f2a206",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "8f3d3be0-9701-44ef-b68f-87a8585c42b3",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d8"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "76bd459c4173b012fa9018ac",
+      "name": "Elemental Toss (Wood)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-toss.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>With a flick of your wrist, you fling a chunk of your elemental matter at your foe. Make a ranged spell attack roll, dealing 1d8 damage on a success and double damage on a critical success. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d8.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 1,
+       "range": "30 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Attack",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Wood"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 1",
+       "actions": "oneAction",
+       "time": "1",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "83c41a57d1ae17c457972945",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "c981092e8b84199076a441a1",
+         "name": "Attack",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "239d1cdbf98c8779942f42fd",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "bfaff57259ef86d0244eda65",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7201d1e425b6a4c9f9014ad1",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "8d2f0fed9c786d18c557e7b6",
+         "name": "Wood",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "b4c2d365bffcf2a9104ee58d",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d8",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": "ac"
+        }
+       },
+       "heightening": [
+        {
+         "_id": "12eee930-eb9b-46ef-811f-fa1840f2a206",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "8f3d3be0-9701-44ef-b68f-87a8585c42b3",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d8"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "28711002c1437eaeef0e1f68",
+  "name": "Elemental Blast",
+  "why": "damage according to your elemental influence (slashing for air, fire for fire, as Bloodline: Elemental lists) and has your element's trait: one version for each; 10 ft. Burst, 30 ft. Cone, or 60 ft. Line: area damage whatever the shape",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "2f4a88702abe55445f9d36fa",
+      "name": "Elemental Blast (Air)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-blast.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p><strong>Area</strong> 10-foot burst, 30-foot cone, or 60-foot line</p><hr /><p>You gather elemental energy and blast your foes in one of the various listed shapes of your choosing, dealing 8d6 damage. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 5,
+       "range": "30 feet (burst only)",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Air"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "998edf89018ca43428d39b8f",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "000fb60db83bb680a6f5a418",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "126d1c7d56ca5309b172d445",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "bda55405defb198c9a9f3c83",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "068a0ab6ba8a680666f6f9c4",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "4c9fe4ace2bf47215cfef345",
+         "name": "Air",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "1043e6fe9f770ceca8df51d9",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "8d6",
+          "type": "slashing",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "heightening": [
+        {
+         "_id": "b77aa87a-4020-471d-938d-5886c56f33fc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "a18e85be-0bb7-4f3d-a4ac-645fc902d915",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": [],
+       "area": {
+        "type": "burst",
+        "value": 10
+       }
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "7a49788e09e8e69368d07ab7",
+      "name": "Elemental Blast (Earth)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-blast.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p><strong>Area</strong> 10-foot burst, 30-foot cone, or 60-foot line</p><hr /><p>You gather elemental energy and blast your foes in one of the various listed shapes of your choosing, dealing 8d6 damage. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 5,
+       "range": "30 feet (burst only)",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Earth"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "6008c464351da8c7ded223ec",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "5c88cb0fe659085d68707efb",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "b8d1e31c9500bb646fa603e5",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "987bda7656025ffa27c2ed08",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "45a3e69c06dc2c46689574b4",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "f2db008958eace66bdec513f",
+         "name": "Earth",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "056a5fac29a78bb759fc9beb",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "8d6",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "heightening": [
+        {
+         "_id": "b77aa87a-4020-471d-938d-5886c56f33fc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "a18e85be-0bb7-4f3d-a4ac-645fc902d915",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": [],
+       "area": {
+        "type": "burst",
+        "value": 10
+       }
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "bafe2b254395f6c38f7b1c68",
+      "name": "Elemental Blast (Fire)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-blast.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p><strong>Area</strong> 10-foot burst, 30-foot cone, or 60-foot line</p><hr /><p>You gather elemental energy and blast your foes in one of the various listed shapes of your choosing, dealing 8d6 damage. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 5,
+       "range": "30 feet (burst only)",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Fire"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "ca4dc291d6b4928309c79661",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "14190a442db60d641b11ab88",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "37c5b7551a99dbadf9932551",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "e3031710939bf98abeece86e",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "a0e47920f1ceca8edb2f7435",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "77169fbade33e156457e24cf",
+         "name": "Fire",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "a3017869d6112d544a38c589",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "8d6",
+          "type": "fire",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "heightening": [
+        {
+         "_id": "b77aa87a-4020-471d-938d-5886c56f33fc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "a18e85be-0bb7-4f3d-a4ac-645fc902d915",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": [],
+       "area": {
+        "type": "burst",
+        "value": 10
+       }
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "0bd70c064a075b3df8d15395",
+      "name": "Elemental Blast (Metal)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-blast.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p><strong>Area</strong> 10-foot burst, 30-foot cone, or 60-foot line</p><hr /><p>You gather elemental energy and blast your foes in one of the various listed shapes of your choosing, dealing 8d6 damage. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 5,
+       "range": "30 feet (burst only)",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Metal"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "59b0fcd02bd5471ef32af291",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "200c472616627e178e2955ea",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "14da58459e7590882740f7fe",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "4699c8e3df3bc8b1c15ab9a4",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "ec2960410f5ff0b6534d7483",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "9df67c2d4be34dae42a49a3a",
+         "name": "Metal",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "cefe115ec6363c4a785ebfc9",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "8d6",
+          "type": "piercing",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "heightening": [
+        {
+         "_id": "b77aa87a-4020-471d-938d-5886c56f33fc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "a18e85be-0bb7-4f3d-a4ac-645fc902d915",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": [],
+       "area": {
+        "type": "burst",
+        "value": 10
+       }
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "1c1ec5fa05bb1da44ea2997b",
+      "name": "Elemental Blast (Water)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-blast.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p><strong>Area</strong> 10-foot burst, 30-foot cone, or 60-foot line</p><hr /><p>You gather elemental energy and blast your foes in one of the various listed shapes of your choosing, dealing 8d6 damage. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 5,
+       "range": "30 feet (burst only)",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Water"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "e501b1792b9bc1115c8a5c34",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "555047ebae73cc5ca7c4e294",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "776eeaa9eedd99791e39395e",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "fcafb6a1e5ac3826f40b1b45",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "d99452bb46e4b07533dc2f69",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "5726607bcd931a3b8009b9ae",
+         "name": "Water",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "056a5fac29a78bb759fc9beb",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "8d6",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "heightening": [
+        {
+         "_id": "b77aa87a-4020-471d-938d-5886c56f33fc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "a18e85be-0bb7-4f3d-a4ac-645fc902d915",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": [],
+       "area": {
+        "type": "burst",
+        "value": 10
+       }
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "8c446757ff5e28627892d5e0",
+      "name": "Elemental Blast (Wood)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/elemental-blast.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p><strong>Area</strong> 10-foot burst, 30-foot cone, or 60-foot line</p><hr /><p>You gather elemental energy and blast your foes in one of the various listed shapes of your choosing, dealing 8d6 damage. This spell deals damage according to your elemental influence (for instance, slashing for air or fire for fire) and has your element's trait.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 5,
+       "range": "30 feet (burst only)",
+       "target": "",
+       "cost": "",
+       "rarity": "uncommon",
+       "traits": [
+        "Uncommon",
+        "Concentrate",
+        "Focus",
+        "Manipulate",
+        "Sorcerer",
+        "Wood"
+       ],
+       "traditions": [],
+       "type": "spell",
+       "levelLabel": "Focus 5",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "8716d8b3405be5e0306689fb",
+         "name": "Uncommon",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "cd51d2b55da731ffbf0ab744",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "472433f12082c4bacad8aa5c",
+         "name": "Focus",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "6a30b75a23e4bae2aaf76163",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "623bbb3fb0424ad3c1d8f459",
+         "name": "Sorcerer",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "4bbfcc84af055f676607e2d4",
+         "name": "Wood",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "056a5fac29a78bb759fc9beb",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "8d6",
+          "type": "bludgeoning",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "reflex",
+         "basic": true
+        }
+       },
+       "heightening": [
+        {
+         "_id": "b77aa87a-4020-471d-938d-5886c56f33fc",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "a18e85be-0bb7-4f3d-a4ac-645fc902d915",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "2d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": [],
+       "area": {
+        "type": "burst",
+        "value": 10
+       }
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.area",
+    "to": {
+     "type": "burst",
+     "value": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "e06fd4b366bc437e78daa665",
+  "name": "Blister",
+  "why": "the 7d6 is dealt when a blister is popped (1 action, 15 ft. Cone, basic Fortitude save), not by the first save: its own version",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "27a6078a7b6c6f43182c0745",
+      "name": "Blister (Pop a Blister)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/magic/acid/dissolve-arm-flesh.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>You point at a target in range, and its skin grows searing blisters filled with caustic fluid. The target must attempt a Fortitude save.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target grows one blister. You can spend a single action, which has the concentrate trait, to pop a blister. The target and each creature in a 15-foot cone originating from the target takes 7d6 acid damage (basic Fortitude save). You choose the direction of the cone, which can't include the target. When no blisters are left, the spell ends.</p>\n<p><strong>Failure</strong> As success, but the target grows two blisters.</p>\n<p><strong>Critical Failure</strong> As success, but the target grows four blisters.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage of a popped blister increases by 1d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 5,
+       "range": "60 feet",
+       "target": "1 creature",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Concentrate"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult",
+        "Primal"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 5",
+       "actions": "oneAction",
+       "time": "1",
+       "duration": {
+        "value": "1 minute",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "8c70f8fb665244c6df463b78",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "eb771ff400f810bf147bea79",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "7badba2c-7b9d-460e-947c-e935175a7e45",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "7d6",
+          "type": "acid",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "fortitude",
+         "basic": true
+        }
+       },
+       "heightening": [
+        {
+         "_id": "a517f75b-b786-48ee-9b71-a94d954584bb",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "4102516a-a93a-4908-bfb4-20800683a4d0",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": [],
+       "area": {
+        "type": "cone",
+        "value": 15
+       }
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "remove": "data.damage"
+   },
+   {
+    "remove": "data.heightening"
+   }
+  ]
+ },
+ {
+  "id": "777cca8ac2d60437d6d730a1",
+  "name": "Curse of Lost Time",
+  "why": "only an object or a construct takes the 4d6, the construct by a basic Fortitude save: one version for each kind of target",
+  "ops": [
+   {
+    "set": "data.overlays",
+    "to": [
+     {
+      "_id": "4fffbf4f998427ee64667e03",
+      "name": "Curse of Lost Time (Object)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/curse-of-lost-time.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>You curse the target with rapid aging or erosion. The effect depends on whether the target is an object, a construct, or a living creature. Artifacts, along with objects and constructs made of precious materials (as determined by the GM), are immune.</p>\n<hr />\n<ul>\n<li><strong>Object</strong> If the object is attended, its bearer can attempt a Fortitude save. If the bearer fails or the object is unattended, the object immediately takes 4d6 damage (applying Hardness normally) and the item is cursed with an unlimited duration. Until the curse ends, the item becomes shoddy and can't be <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fcd3e15b3b72695666a9c072&quot;,&quot;name&quot;:&quot;Repaired&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Repair&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/Passive.webp&quot;},&quot;tooltip&quot;:&quot;Repaired&quot;,&quot;type&quot;:&quot;actions&quot;}\">Repaired</record-link>, and the curse attempts to counteract any spell that would restore the object's Hit Points. <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;941bb6acfc564a0369cc6c53&quot;,&quot;name&quot;:&quot;Cleanse Affliction&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Cleanse Affliction&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/consumables/fruit/berry-clustered-white.webp&quot;},&quot;tooltip&quot;:&quot;Cleanse Affliction&quot;,&quot;type&quot;:&quot;spells&quot;}\">Cleanse Affliction</record-link> can target an item affected by this spell.</li>\n<li><strong>Construct</strong> The construct takes 4d6 damage (basic Fortitude save). On a failure, for 1 hour the construct is <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;ab20e046ce336fc42c227445&quot;,&quot;name&quot;:&quot;Clumsy 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clumsy&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/clumsy.webp&quot;},&quot;tooltip&quot;:&quot;Clumsy 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Clumsy 1</record-link>, is <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8b925989d7f23bd9a9e5334c&quot;,&quot;name&quot;:&quot;Enfeebled 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Enfeebled&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/enfeebled.webp&quot;},&quot;tooltip&quot;:&quot;Enfeebled 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Enfeebled 1</record-link>, and can't be Repaired, and the curse attempts to counteract any spell that would restore the construct's Hit Points. On a critical failure, these effects have an unlimited duration.</li>\n<li><strong>Living Creature</strong> The living creature must attempt a Fortitude save. Ageless creatures are immune.\n<ul>\n<li><strong>Critical Success</strong> The living creature is unaffected.</li>\n<li><strong>Success</strong> The living creature briefly ages, becoming clumsy 1 and enfeebled 1 for 1 round.</li>\n<li><strong>Failure</strong> As success, with a duration of 1 hour.</li>\n<li><strong>Critical Failure</strong> As success, with an unlimited duration.</li>\n</ul>\n</li>\n</ul>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 1d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 3,
+       "range": "Touch",
+       "target": "1 large or smaller object",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Concentrate",
+        "Curse",
+        "Manipulate",
+        "Void"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult",
+        "Primal"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 3",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "Varies",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "9a9df0d1-bbd1-45dc-b757-455c2eb2983f",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "bfda98d1-5ce1-4d96-8876-2bd7fd1fd2c4",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7f13910a-b1b6-4b9f-abaf-ef0b8386ffd8",
+         "name": "Curse",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "c1cb35df-c6a9-4963-a2ff-201f3a59d687",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7bfaf2ca-0588-41bf-8e22-6bbadfa64a21",
+         "name": "Void",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "cc98a8bd-4d30-4a2d-985f-a5e448209fa1",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "4d6",
+          "type": "untyped",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "fortitude",
+         "basic": false
+        }
+       },
+       "heightening": [
+        {
+         "_id": "40550275-2108-4864-be43-0013c0adfe4c",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "8e4fcb29-d566-4c40-a562-14e05f5c41ba",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "448daec18a89e7995eb8f20b",
+      "name": "Curse of Lost Time (Construct)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/curse-of-lost-time.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>You curse the target with rapid aging or erosion. The effect depends on whether the target is an object, a construct, or a living creature. Artifacts, along with objects and constructs made of precious materials (as determined by the GM), are immune.</p>\n<hr />\n<ul>\n<li><strong>Object</strong> If the object is attended, its bearer can attempt a Fortitude save. If the bearer fails or the object is unattended, the object immediately takes 4d6 damage (applying Hardness normally) and the item is cursed with an unlimited duration. Until the curse ends, the item becomes shoddy and can't be <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fcd3e15b3b72695666a9c072&quot;,&quot;name&quot;:&quot;Repaired&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Repair&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/Passive.webp&quot;},&quot;tooltip&quot;:&quot;Repaired&quot;,&quot;type&quot;:&quot;actions&quot;}\">Repaired</record-link>, and the curse attempts to counteract any spell that would restore the object's Hit Points. <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;941bb6acfc564a0369cc6c53&quot;,&quot;name&quot;:&quot;Cleanse Affliction&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Cleanse Affliction&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/consumables/fruit/berry-clustered-white.webp&quot;},&quot;tooltip&quot;:&quot;Cleanse Affliction&quot;,&quot;type&quot;:&quot;spells&quot;}\">Cleanse Affliction</record-link> can target an item affected by this spell.</li>\n<li><strong>Construct</strong> The construct takes 4d6 damage (basic Fortitude save). On a failure, for 1 hour the construct is <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;ab20e046ce336fc42c227445&quot;,&quot;name&quot;:&quot;Clumsy 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clumsy&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/clumsy.webp&quot;},&quot;tooltip&quot;:&quot;Clumsy 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Clumsy 1</record-link>, is <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8b925989d7f23bd9a9e5334c&quot;,&quot;name&quot;:&quot;Enfeebled 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Enfeebled&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/enfeebled.webp&quot;},&quot;tooltip&quot;:&quot;Enfeebled 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Enfeebled 1</record-link>, and can't be Repaired, and the curse attempts to counteract any spell that would restore the construct's Hit Points. On a critical failure, these effects have an unlimited duration.</li>\n<li><strong>Living Creature</strong> The living creature must attempt a Fortitude save. Ageless creatures are immune.\n<ul>\n<li><strong>Critical Success</strong> The living creature is unaffected.</li>\n<li><strong>Success</strong> The living creature briefly ages, becoming clumsy 1 and enfeebled 1 for 1 round.</li>\n<li><strong>Failure</strong> As success, with a duration of 1 hour.</li>\n<li><strong>Critical Failure</strong> As success, with an unlimited duration.</li>\n</ul>\n</li>\n</ul>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 1d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 3,
+       "range": "Touch",
+       "target": "1 large or smaller construct",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Concentrate",
+        "Curse",
+        "Manipulate",
+        "Void"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult",
+        "Primal"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 3",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "Varies",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "9a9df0d1-bbd1-45dc-b757-455c2eb2983f",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "bfda98d1-5ce1-4d96-8876-2bd7fd1fd2c4",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7f13910a-b1b6-4b9f-abaf-ef0b8386ffd8",
+         "name": "Curse",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "c1cb35df-c6a9-4963-a2ff-201f3a59d687",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7bfaf2ca-0588-41bf-8e22-6bbadfa64a21",
+         "name": "Void",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "damage": [
+        {
+         "_id": "cc98a8bd-4d30-4a2d-985f-a5e448209fa1",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "4d6",
+          "type": "untyped",
+          "category": "",
+          "applyMod": false,
+          "kinds": [
+           "damage"
+          ]
+         }
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "fortitude",
+         "basic": true
+        }
+       },
+       "heightening": [
+        {
+         "_id": "40550275-2108-4864-be43-0013c0adfe4c",
+         "name": "Heightening",
+         "unidentifiedName": "Heightening",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "type": "interval",
+          "interval": 1,
+          "damage": [
+           {
+            "_id": "8e4fcb29-d566-4c40-a562-14e05f5c41ba",
+            "name": "Damage",
+            "unidentifiedName": "Damage",
+            "recordType": "records",
+            "identified": true,
+            "data": {
+             "formula": "1d6"
+            }
+           }
+          ]
+         },
+         "fields": {
+          "intervalBox": {
+           "hidden": false
+          },
+          "levelsBox": {
+           "hidden": true
+          }
+         }
+        }
+       ],
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "19d31eb0737986cf3f331bc2",
+      "name": "Curse of Lost Time (Living Creature)",
+      "unidentifiedName": "Unidentified Spell",
+      "recordType": "spells",
+      "identified": true,
+      "icon": "IconWand",
+      "portrait": "/icons/fantasy/spells/curse-of-lost-time.webp",
+      "data": {
+       "publication": {
+        "license": "ORC",
+        "remaster": true,
+        "title": "Pathfinder Player Core 2"
+       },
+       "description": "<p>You curse the target with rapid aging or erosion. The effect depends on whether the target is an object, a construct, or a living creature. Artifacts, along with objects and constructs made of precious materials (as determined by the GM), are immune.</p>\n<hr />\n<ul>\n<li><strong>Object</strong> If the object is attended, its bearer can attempt a Fortitude save. If the bearer fails or the object is unattended, the object immediately takes 4d6 damage (applying Hardness normally) and the item is cursed with an unlimited duration. Until the curse ends, the item becomes shoddy and can't be <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fcd3e15b3b72695666a9c072&quot;,&quot;name&quot;:&quot;Repaired&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Repair&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/Passive.webp&quot;},&quot;tooltip&quot;:&quot;Repaired&quot;,&quot;type&quot;:&quot;actions&quot;}\">Repaired</record-link>, and the curse attempts to counteract any spell that would restore the object's Hit Points. <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;941bb6acfc564a0369cc6c53&quot;,&quot;name&quot;:&quot;Cleanse Affliction&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Cleanse Affliction&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/consumables/fruit/berry-clustered-white.webp&quot;},&quot;tooltip&quot;:&quot;Cleanse Affliction&quot;,&quot;type&quot;:&quot;spells&quot;}\">Cleanse Affliction</record-link> can target an item affected by this spell.</li>\n<li><strong>Construct</strong> The construct takes 4d6 damage (basic Fortitude save). On a failure, for 1 hour the construct is <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;ab20e046ce336fc42c227445&quot;,&quot;name&quot;:&quot;Clumsy 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clumsy&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/clumsy.webp&quot;},&quot;tooltip&quot;:&quot;Clumsy 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Clumsy 1</record-link>, is <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8b925989d7f23bd9a9e5334c&quot;,&quot;name&quot;:&quot;Enfeebled 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Enfeebled&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/enfeebled.webp&quot;},&quot;tooltip&quot;:&quot;Enfeebled 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Enfeebled 1</record-link>, and can't be Repaired, and the curse attempts to counteract any spell that would restore the construct's Hit Points. On a critical failure, these effects have an unlimited duration.</li>\n<li><strong>Living Creature</strong> The living creature must attempt a Fortitude save. Ageless creatures are immune.\n<ul>\n<li><strong>Critical Success</strong> The living creature is unaffected.</li>\n<li><strong>Success</strong> The living creature briefly ages, becoming clumsy 1 and enfeebled 1 for 1 round.</li>\n<li><strong>Failure</strong> As success, with a duration of 1 hour.</li>\n<li><strong>Critical Failure</strong> As success, with an unlimited duration.</li>\n</ul>\n</li>\n</ul>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 1d6.</p>",
+       "source": "Pathfinder Player Core 2",
+       "level": 3,
+       "range": "Touch",
+       "target": "1 large or smaller living creature",
+       "cost": "",
+       "rarity": "common",
+       "traits": [
+        "Common",
+        "Concentrate",
+        "Curse",
+        "Manipulate",
+        "Void"
+       ],
+       "traditions": [
+        "Arcane",
+        "Occult",
+        "Primal"
+       ],
+       "type": "spell",
+       "levelLabel": "Spell 3",
+       "actions": "twoActions",
+       "time": "2",
+       "duration": {
+        "value": "Varies",
+        "sustained": false
+       },
+       "traitsList": [
+        {
+         "_id": "9a9df0d1-bbd1-45dc-b757-455c2eb2983f",
+         "name": "Common",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "bfda98d1-5ce1-4d96-8876-2bd7fd1fd2c4",
+         "name": "Concentrate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7f13910a-b1b6-4b9f-abaf-ef0b8386ffd8",
+         "name": "Curse",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "c1cb35df-c6a9-4963-a2ff-201f3a59d687",
+         "name": "Manipulate",
+         "identified": true,
+         "data": {}
+        },
+        {
+         "_id": "7bfaf2ca-0588-41bf-8e22-6bbadfa64a21",
+         "name": "Void",
+         "identified": true,
+         "data": {}
+        }
+       ],
+       "defense": {
+        "passive": {
+         "statistic": ""
+        },
+        "save": {
+         "statistic": "fortitude",
+         "basic": false
+        }
+       },
+       "overlays": []
+      },
+      "fields": {
+       "actions": {
+        "hidden": false
+       },
+       "levelLabel": {
+        "hidden": false
+       },
+       "ritualBox": {
+        "hidden": true
+       },
+       "spellBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "remove": "data.damage"
+   },
+   {
+    "remove": "data.heightening"
+   }
+  ]
+ },
+ {
+  "id": "02a5eda533e85dba20ac32bb",
+  "name": "Corrosive Muck",
+  "why": "all squares in two 10 ft. Burst: area damage",
+  "ops": [
+   {
+    "set": "data.area",
+    "to": {
+     "type": "burst",
+     "value": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "44a6e22bd32e33caafdfe2bb",
+  "name": "Astral Projection",
+  "why": "named conditions and spells weren't links",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "enfeebled 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Enfeebled",
+    "value": 2
+   },
+   {
+    "button": "data.description",
+    "find": "dying",
+    "kind": "link",
+    "type": "effects",
+    "name": "Dying",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "dispel magic",
+    "kind": "link",
+    "type": "spells",
+    "name": "Dispel Magic"
+   },
+   {
+    "button": "data.description",
+    "find": "interplanar teleport",
+    "kind": "link",
+    "type": "spells",
+    "name": "Interplanar Teleport"
+   }
+  ]
+ },
+ {
+  "id": "fe76d6c88dab9e0b79bc9b56",
+  "name": "Claim Undead",
+  "why": "The target becomes controlled by you: not a link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "controlled",
+    "kind": "link",
+    "type": "effects",
+    "name": "Controlled",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "id": "fed9636e1dcf6f878ee58dc8",
+  "name": "Fantastic Facade",
+  "why": "illusory disguise wasn't a link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "illusory disguise",
+    "kind": "link",
+    "type": "spells",
+    "name": "Illusory Disguise"
+   }
+  ]
+ },
+ {
+  "id": "15d0aa00553176314ed95c8d",
+  "name": "Final Sacrifice",
+  "why": "bind undead wasn't a link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "bind undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Bind Undead"
+   }
+  ]
+ },
+ {
+  "id": "60d46b038736d952728e5fb3",
+  "name": "Heartbond",
+  "why": "message and telepathy weren't links",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "message",
+    "kind": "link",
+    "type": "spells",
+    "name": "Message",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "telepathy",
+    "kind": "link",
+    "type": "spells",
+    "name": "Telepathy"
+   }
+  ]
+ },
+ {
+  "id": "3f2350a7ca53f621aff8a8dc",
+  "name": "Hero's Defiance",
+  "why": "disintegrate wasn't a link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "disintegrate",
+    "kind": "link",
+    "type": "spells",
+    "name": "Disintegrate"
+   }
+  ]
+ },
+ {
+  "id": "2d7ea0905e7513b4571dc422",
+  "name": "Telepathic Demand",
+  "why": "telepathy wasn't a link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "telepathy",
+    "kind": "link",
+    "type": "spells",
+    "name": "Telepathy"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Chilling Spray",
+  "from": "56273b917194ed6ee779ca08",
+  "why": "a -5-foot (or -10-foot) status penalty to its Speeds for 2 rounds",
+  "record": {
+   "description": "<p>You take a -5-foot status penalty to your Speeds, or -10 feet on a critical failure.</p>",
+   "duration": 2,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.chillingSpray",
+     "value": {
+      "prompt": "Select the degree of success.",
+      "choices": [
+       {
+        "label": "Failure",
+        "value": 5
+       },
+       {
+        "label": "Critical Failure",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": "@record.data.effects.chillingSpray"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Grasping Grave",
+  "from": "4acdce3fb55e5457bb4e5825",
+  "why": "a -10-foot circumstance penalty to its Speeds for 1 round",
+  "record": {
+   "description": "<p>You take a -10-foot circumstance penalty to your Speeds.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Synesthesia",
+  "from": "d84f2148081ac8e6a058bf38",
+  "why": "a -10-foot status penalty to its Speeds (clumsy 3 is the text's own link)",
+  "record": {
+   "description": "<p>You take a -10-foot status penalty to your Speeds, and must succeed at a DC 5 flat check each time you use a concentrate action. All creatures and objects are concealed from you. This lasts 1 round if you succeeded at your save.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Blanket of Stars",
+  "from": "9019bcfab7d908215b1f19e9",
+  "why": "a +2 status bonus to Stealth checks to Hide and Sneak for 10 minutes",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Stealth checks to Hide and Sneak.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "stealth",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:hide",
+         "action:sneak"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Chameleon Coat",
+  "from": "1e19a1fafca0dbc78fb1866e",
+  "why": "a +3 status bonus to Stealth checks to Hide (+4 at 8th); at 6th a critical failure to Sneak within 30 feet is a failure",
+  "record": {
+   "description": "<p>You gain a +3 status bonus to Stealth checks to Hide, or +4 if the spell is 8th rank or higher. At 6th rank or higher, a critical failure on a Stealth check to Sneak within 30 feet of a creature that would spot you is a failure instead.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.chameleonCoat",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "choices": [
+       {
+        "label": "5th",
+        "value": {
+         "bonus": 3
+        }
+       },
+       {
+        "label": "6th or 7th",
+        "value": {
+         "bonus": 3,
+         "isSixth": "self:effect:spell-effect-chameleon-coat"
+        }
+       },
+       {
+        "label": "8th or higher",
+        "value": {
+         "bonus": 4,
+         "isSixth": "self:effect:spell-effect-chameleon-coat"
+        }
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "stealth",
+     "value": "@record.data.effects.chameleonCoat.bonus",
+     "data": {
+      "predicate": [
+       "action:hide"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "stealth",
+     "value": {
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:sneak",
+       "@record.data.effects.chameleonCoat.isSixth",
+       {
+        "lte": [
+         "target:distance",
+         30
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Ancestral Defense",
+  "from": "fbd52ebf3f6cfcd275a1760a",
+  "why": "You roll the triggering save twice and use the better result",
+  "record": {
+   "description": "<p>You roll the triggering Will save twice and use the better result.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "will",
+     "value": "keep-higher"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Dull Ambition (Success)",
+  "from": "53e333647c84e72285fd5da0",
+  "why": "For 1 hour, the target rolls twice and uses the lower result on initiative rolls",
+  "record": {
+   "description": "<p>You roll twice and use the lower result on initiative rolls.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "initiative",
+     "value": "keep-lower"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Dull Ambition (Failure)",
+  "from": "53e333647c84e72285fd5da0",
+  "why": "For 1 day, the lower of two rolls on initiative and downtime checks",
+  "record": {
+   "description": "<p>You roll twice and use the lower result on initiative rolls and any check to determine the success of a downtime activity. The duration is unlimited on a critical failure.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "initiative",
+     "value": "keep-lower"
+    },
+    {
+     "type": "rollTwice",
+     "field": "skill-check",
+     "value": "keep-lower",
+     "data": {
+      "predicate": [
+       "item:trait:downtime"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Flaming Fusillade",
+  "from": "2e7930670ba7a6a3a3f4ee34",
+  "why": "Heightened (9th) a status bonus to damage dealt by ignition equal to the spell's rank",
+  "record": {
+   "description": "<p>Ignition's casting time is reduced from 2 actions to 1. If the spell is 9th rank or higher, you also gain a status bonus to damage dealt by ignition equal to its rank.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.flamingFusillade",
+     "value": {
+      "prompt": "Select Level",
+      "choices": [
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "cantripDamageBonus-status",
+     "field": "all",
+     "value": "ternary(gte(@record.data.effects.flamingFusillade,9),@record.data.effects.flamingFusillade,0)",
+     "data": {
+      "predicate": [
+       "item:slug:ignition"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Dread Secret",
+  "from": "6ea07dee2871c6c831e20fc0",
+  "why": "loses its resistance until the end of your next turn if you chose a resistance",
+  "record": {
+   "description": "<p>You lose your resistance to the chosen damage type.</p>",
+   "duration": 1,
+   "durationUnit": "end_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dreadSecret",
+     "value": {
+      "prompt": "Select the resistance it loses.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Bludgeoning",
+        "value": "bludgeoning"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Force",
+        "value": "force"
+       },
+       {
+        "label": "Mental",
+        "value": "mental"
+       },
+       {
+        "label": "Physical",
+        "value": "physical"
+       },
+       {
+        "label": "Piercing",
+        "value": "piercing"
+       },
+       {
+        "label": "Poison",
+        "value": "poison"
+       },
+       {
+        "label": "Slashing",
+        "value": "slashing"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Spirit",
+        "value": "spirit"
+       },
+       {
+        "label": "Vitality",
+        "value": "vitality"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "suppressIWR",
+     "field": "resistance",
+     "value": "@record.data.effects.dreadSecret"
+    }
+   ]
+  }
+ }
+]

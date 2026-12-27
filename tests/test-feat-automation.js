@@ -1854,6 +1854,8 @@ section("backgrounds' choices and a Lore the player names");
   const additional = feat("Additional Lore", []);
   additional.data.proficiencies = [{ name: "Proficiency", data: { name: "{flag:additionalLore} Lore", rank: "2" } }];
   assert("a feat's row can name it too", lores({ additionalLore: "plane-of-water" }, { backgrounds: [], feats: [additional] }), "Plane of water Lore 2");
+  const taken = (id, pick) => ({ ...feat("Additional Lore", []), _id: id, data: { type: "general", level: 1, choices: [{ _id: `c${id}`, data: { isTextInput: true, choices: [JSON.stringify({ name: pick })] } }], proficiencies: [{ data: { name: "{choice} Lore", rank: "1" } }] } });
+  assert("a feat taken twice trains both Lores", lores({}, { backgrounds: [], feats: [taken("a", "Fishing"), taken("b", "Circus Lore")] }), "Fishing Lore 1,Circus Lore 1");
   assert("half the character's level in a query", ctx.processQueryActorTemplates('{"data.level":{"$lte":"{actor|halfLevel}"}}', pc({ level: 9 })), '{"data.level":{"$lte":4}}');
 }
 

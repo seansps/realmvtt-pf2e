@@ -1,0 +1,87 @@
+[
+ {
+  "id": "7f4dadbd5ce6f33198d4fce0",
+  "name": "Anti-Magical",
+  "why": "\"You're trained in a Lore skill of your choice, though it can't be about a magical subject (as determined by the GM if it\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill of your choice",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "23e05528a92fcd38112d47c8",
+  "name": "Eidolon Contact",
+  "why": "\"You're trained in your choice of Arcana, Nature, Occultism, or Religion, and a Lore skill for the creature associated wi\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill for the creature associated with your contacted eidolon (Angel Lore or Dragon Lore)",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fc3e1221946a5f1c015a532e",
+  "name": "Energy Scarred",
+  "why": "\"You are trained in a Lore skill associated with the chosen energy (such as Fire Lore) and you gain resistance to that en\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill associated with the chosen energy (Fire Lore)",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d41680faba57e2aeec8e9878",
+  "name": "Street Preacher",
+  "why": "\"You're trained in the Religion skill and the Lore skill for your patron deity.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Religion",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill for your patron deity",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ }
+]

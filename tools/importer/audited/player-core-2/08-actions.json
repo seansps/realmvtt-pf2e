@@ -1,0 +1,344 @@
+[
+ {
+  "id": "5d151cf68af1ee63fb6ac487",
+  "name": "Basic Finisher",
+  "why": "\"you deal the full 1d6 damage from precise strike\": precision damage, rolled as damage of type \"damage\"",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "1d6 damage"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 damage",
+    "kind": "damage",
+    "formula": "1d6 precision",
+    "damageKind": "precision"
+   }
+  ]
+ },
+ {
+  "id": "97f861f1b055dbbdd15a28d4",
+  "name": "Boarding Assault",
+  "why": "\"the Strike deals one additional weapon damage die\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "boarding-assault"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Boarding Assault (boarded or disembarked)",
+     "type": "damageBonus",
+     "value": "1d@weaponDie",
+     "predicate": [
+      "boarding-assault"
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9583c1cc9708441c16907ea1",
+  "name": "Destructive Vengeance",
+  "why": "\"You increase the amount of damage you take by 1d6, and you deal 1d6 spirit damage to the triggering enemy\": the only button was code that can't run, and half the sentence was lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = record.data?.level || 1; const damage = `${ternary(gte(level,19),6,ternary(gte(level,16),5,ternary(gte(level,12),4,ternary(gte(level,9),3,ternary(gte(level,5),2,1)))))}d6`; const damageType = (ternary(gte(level; api.promptRoll(`${damageType} Damage`, `${damage} ${damageType}`, [], { rollName: `${damageType} Damage`, damageType: damageType, isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;destructive-vengeance:enemy\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Dynamic Damage&quot;},&quot;tooltip&quot;:&quot;Dynamic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Dynamic</record-link> damage to the triggering enemy",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const creature = api.getToken() || api.getSelectedOrDroppedToken()?.[0]; const level = parseInt(creature?.data?.level, 10) || 1; const dice = level &gt;= 19 ? 6 : level &gt;= 16 ? 5 : level &gt;= 12 ? 4 : level &gt;= 9 ? 3 : level &gt;= 5 ? 2 : 1; executeDamageMacro(`${dice}d6`, 'standard', 'Destructive Vengeance (damage you take)');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Extra Damage You Take&quot;},&quot;tooltip&quot;:&quot;Extra Damage You Take&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6</record-link>, and you deal <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const creature = api.getToken() || api.getSelectedOrDroppedToken()?.[0]; const level = parseInt(creature?.data?.level, 10) || 1; const dice = level &gt;= 19 ? 6 : level &gt;= 16 ? 5 : level &gt;= 12 ? 4 : level &gt;= 9 ? 3 : level &gt;= 5 ? 2 : 1; executeDamageMacro(`${dice}d6 spirit`, 'standard', 'Destructive Vengeance');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Spirit Damage&quot;},&quot;tooltip&quot;:&quot;Spirit Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 spirit</record-link> damage to the triggering enemy",
+    "reason": "broken button that swallowed half the sentence; restored from the reference text"
+   }
+  ]
+ },
+ {
+  "id": "f66c1225c48452b7ff799710",
+  "name": "Fey's Fortune",
+  "why": "\"Roll the skill check twice and use the better result\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "feys-fortune"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Fey's Fortune",
+     "type": "rollTwice",
+     "value": "keep-higher",
+     "predicate": [
+      "feys-fortune"
+     ],
+     "field": "skill-check",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c9d5b927fd8aea3024565ee0",
+  "name": "Influence Rumor",
+  "why": "\"You need to succeed at a Diplomacy check\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Diplomacy check",
+    "kind": "skill",
+    "skill": "diplomacy"
+   }
+  ]
+ },
+ {
+  "id": "6f51f91faa3b814d0fe2477e",
+  "name": "Mark for Death",
+  "why": "\"At 6th level, the damage increases to 1d6\": it stayed 1d4",
+  "ops": [
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "not": "feature:sneak-attack"
+     },
+     "marked-for-death",
+     "target:condition:off-guard",
+     {
+      "or": [
+       "item:trait:agile",
+       "item:trait:finesse",
+       {
+        "and": [
+         "item:ranged",
+         {
+          "not": "item:thrown-melee"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "lt": [
+       "self:level",
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mark for Death (6th level)",
+     "type": "damageBonus",
+     "value": "1d6 precision",
+     "predicate": [
+      {
+       "not": "feature:sneak-attack"
+      },
+      "marked-for-death",
+      "target:condition:off-guard",
+      {
+       "or": [
+        "item:trait:agile",
+        "item:trait:finesse",
+        {
+         "and": [
+          "item:ranged",
+          {
+           "not": "item:thrown-melee"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gte": [
+        "self:level",
+        6
+       ]
+      }
+     ],
+     "field": "all",
+     "modifierType": "none",
+     "slug": "sneak-attack"
+    }
+   }
+  ]
+ },
+ {
+  "id": "204c04177616bc9321e5a3f8",
+  "name": "Opportune Riposte",
+  "why": "The action has the bravado trait: its Disarm and its Strike gain panache",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Opportune Riposte (Disarm has bravado)",
+     "type": "rollOption",
+     "predicate": [
+      "opportune-riposte",
+      "action:disarm"
+     ],
+     "option": "item:trait:bravado"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Opportune Riposte (Strike has bravado)",
+     "type": "weaponTrait",
+     "value": "Bravado",
+     "predicate": [
+      "item:melee",
+      "opportune-riposte"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1f1dd70eb08e28e5e33d28fa",
+  "name": "Quick-Tempered",
+  "why": "\"You Rage\": entering the rage gives its temporary Hit Points",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Quick-Tempered (temporary Hit Points from Rage)",
+     "type": "actionTempHp",
+     "value": "@actor.level+@actor.abilities.con.mod",
+     "predicate": [
+      "action:quick-tempered",
+      {
+       "not": "self:effect:rage-temporary-hit-points-immunity"
+      }
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c4790b7a01b3fbab3ad2cfe6",
+  "name": "Resist Elf Magic",
+  "why": "\"You gain a +1 circumstance bonus to the triggering saving throw\": the bonus itself was missing, so the +1 for arcane had nothing to add to",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Resist Elf Magic",
+     "type": "saveBonus",
+     "value": 1,
+     "predicate": [
+      "resist-elf-magic"
+     ],
+     "field": "all",
+     "fieldSave": "all",
+     "modifierType": "circumstance",
+     "slug": "resist-elf-magic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7e59920e0fdd80c5ef6726ec",
+  "name": "Toxic Skin",
+  "why": "A basic Fortitude save: the button had lost \"basic\", so the damage card had no Apply by Saves",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = record.data?.level || 1; const damage = `${Math.ceil(level/2)}d4`; api.promptRoll('Poison Damage', `${damage} poison`, [], { rollName: 'Poison Damage', damageType: 'poison', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Poison Damage&quot;},&quot;tooltip&quot;:&quot;Poison Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Poison Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const creature = api.getToken() || api.getSelectedOrDroppedToken()?.[0]; const level = parseInt(creature?.data?.level, 10) || 1; executeDamageMacro(`${Math.ceil(level / 2)}d4 poison`, 'standard', 'Toxic Skin', {\\&quot;basicSave\\&quot;: {\\&quot;saveType\\&quot;: \\&quot;fortitude\\&quot;, \\&quot;source\\&quot;: \\&quot;Toxic Skin\\&quot;}});&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Poison Damage&quot;},&quot;tooltip&quot;:&quot;Poison Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Poison Damage</record-link>",
+    "reason": "the converted damage button dropped its basic save, so the damage card had no Apply by Saves"
+   }
+  ]
+ },
+ {
+  "id": "2f194a6e5f8153913e414359",
+  "name": "Transform Ammunition",
+  "why": "\"for example, you can use climbing bolt on an arrow\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "you can use  on an arrow",
+    "to": "you can use climbing bolt on an arrow",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "climbing bolt",
+    "kind": "link",
+    "type": "items",
+    "name": "Climbing Bolt"
+   }
+  ]
+ },
+ {
+  "id": "7d86bf1559a91bdf81d1be31",
+  "name": "Warding Sign",
+  "why": "\"You gain a +2 circumstance bonus to the triggering saving throw, or a +3 circumstance bonus if the effect is a curse\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "warding-sign"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Warding Sign",
+     "type": "saveBonus",
+     "value": 2,
+     "predicate": [
+      "warding-sign"
+     ],
+     "field": "all",
+     "fieldSave": "all",
+     "modifierType": "circumstance"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Warding Sign (curse)",
+     "type": "saveBonus",
+     "value": 3,
+     "predicate": [
+      "warding-sign",
+      "item:trait:curse"
+     ],
+     "field": "all",
+     "fieldSave": "all",
+     "modifierType": "circumstance"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,1793 @@
+[
+ {
+  "new": "effects",
+  "name": "Savior Spike",
+  "from": "c286bfbb1b6136761109d189",
+  "why": "\"giving you a +1 item bonus to the check. If you roll a success ... you get a critical success instead\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to the attempt to Grab an Edge. A success is a critical success instead, and a critical failure is a failure instead.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "reflex",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "action:grab-an-edge"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "acrobatics",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "action:grab-an-edge"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "reflex",
+     "value": {
+      "all": "none",
+      "success": "one-degree-better",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:grab-an-edge"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "acrobatics",
+     "value": {
+      "all": "none",
+      "success": "one-degree-better",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:grab-an-edge"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Shark Tooth Charm",
+  "from": "36bc4cad9483b2bdda4b6d7e",
+  "why": "\"Escape using Acrobatics with a +1 item bonus to the check. If you roll a success, you get a critical success instead\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to the Acrobatics check to Escape. A success is a critical success instead, and a critical failure is a failure instead.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "acrobatics",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "action:escape"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "acrobatics",
+     "value": {
+      "all": "none",
+      "success": "one-degree-better",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:escape"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Tideplate",
+  "from": "cd95311967f09a9c1afd9178",
+  "why": "\"You merge with the water for 10 minutes. While merged, you can't move\"",
+  "record": {
+   "description": "<p>You merge with the water for 10 minutes. While merged, you can't move, you can see through the water if it's clear enough, and you can hear what's going on outside of the water.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "3654d1563b28a23954e35731"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Time Shield Potion",
+  "from": "00d738b8a4d3d97cd71abce8",
+  "why": "\"you are frozen in time for 2d4 Rounds\"; the rounds are rolled, so the effect has no fixed duration",
+  "record": {
+   "description": "<p>You are frozen in time for 2d4 rounds. You can't act or be targeted, and you become immune to all effects. The durations of any effects targeting you are suspended.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Truesight Potion",
+  "from": "b205df76327c74987b598d6d",
+  "why": "\"the benefits of a 7th-rank Truesight spell\", which lasts 10 minutes",
+  "record": {
+   "description": "<p>You gain the benefits of a 7th-rank truesight spell, with a counteract modifier of 1d20+25.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Truth Potion",
+  "from": "d70b406edaaaba6f56c6cef1",
+  "why": "\"For 10 minutes after drinking this astringent potion, you can't intentionally lie\"",
+  "record": {
+   "description": "<p>When you speak, you must tell the truth. On a critical failure, you must also attempt a DC 19 Will save or answer when someone asks you a question.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Vanishing Coin",
+  "from": "8d15f250d560389b85ecea5e",
+  "why": "\"casts a 2nd-rank Invisibility spell on you, lasting until the end of your next turn\"",
+  "record": {
+   "description": "<p>You are invisible until the end of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "e2c98107f0c3479cfd259205"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Vine Arrow",
+  "from": "55059f6d415a0c4e45839491",
+  "why": "\"takes a –10-foot circumstance penalty to its Speeds for 2d4 rounds\"; the rounds are rolled, so the effect has no fixed duration",
+  "record": {
+   "description": "<p>You take a –10-foot circumstance penalty to your Speeds for 2d4 rounds, or until you Escape against a DC of 19.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": "10"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Winged",
+  "from": "ea5220c839158f23876af538",
+  "why": "\"a fly Speed of 25 feet or your land Speed, whichever is slower. This effect lasts for 5 minutes\"",
+  "record": {
+   "description": "<p>You have a fly Speed of 25 feet or your land Speed, whichever is slower, for 5 minutes or until you Dismiss it.</p>",
+   "duration": 5,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": "{min(25,@record.data.speed)}"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Winged (Greater)",
+  "from": "805e60cdadb122dfb784aac6",
+  "why": "\"Once activated, the wings remain tangible indefinitely\"",
+  "record": {
+   "description": "<p>You have a fly Speed of 25 feet or your land Speed, whichever is slower, until you Dismiss it.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": "{min(25,@record.data.speed)}"
+    }
+   ]
+  }
+ },
+ {
+  "id": "723994eae8a0e7c39114f9e9",
+  "name": "Retrieval Belt",
+  "why": "\"Activate—Store Item\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6ad3e8eefecf9ebc7fbc1b58",
+  "name": "Retrieval Belt (Greater)",
+  "why": "\"Activate—Store Item\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b848f45850d8337890ee6e6d",
+  "name": "Retrieval Belt (Major)",
+  "why": "\"Activate—Store Item\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "de85abfad31dd2193bb445ae",
+  "name": "Ring of Lies",
+  "why": "\"Activate—Sweeten Lies\" needs a Use button; \"cast Honeyed Words on you\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Honeyed Words"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ddacf57d1afc37b8f75e55af",
+  "name": "Ring of Sigils",
+  "why": "\"Activate—Track Sigil\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "596b81afad88177cb3150f1a",
+  "name": "Ring of Sigils (Greater)",
+  "why": "\"Activate—Track Sigil\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f6c6e2526a5218c0d5b40744",
+  "name": "Searing Blade",
+  "why": "\"Activate—Shoot Fire\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f8cc805d2ce671f6eda78787",
+  "name": "Searing Blade (Greater)",
+  "why": "\"Activate—Shoot Fire\" needs a Use button; An empty link at the end of the text; the light is applied when it is worn or wielded",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "mend": "data.description",
+    "find": "<p><record-link recordlink=\"{&quot;value&quot;: {&quot;_id&quot;: &quot;210b88b771534dec70818598&quot;, &quot;name&quot;: &quot;Item Effect: Searing Blade (Greater)&quot;, &quot;portrait&quot;: &quot;/icons/fantasy/weapons/swords/sword-guard-red.webp&quot;, &quot;duration&quot;: 0, &quot;durationUnit&quot;: &quot;indefinite&quot;, &quot;stackable&quot;: false, &quot;locked&quot;: false, &quot;tokenMenu&quot;: false}, &quot;tooltip&quot;: &quot;Item Effect: Searing Blade (Greater)&quot;, &quot;type&quot;: &quot;effects&quot;}\"></record-link></p>",
+    "to": "",
+    "reason": "an empty link left by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "baaf783bb84118bf67594371",
+  "name": "Serithtial",
+  "why": "\"Activate—Grace of the Inheritor\" needs a Use button; The glow's toggle was missing; \"also treated as cold iron and silver\"; the damage is this sword's and only \"against creatures that are worshippers of Zon-Kuthon\", and the saves and void resistance 10 only against his followers: a second toggle",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "lit-serithtial"
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "serithtial:zon-kuthon"
+    }
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": "[\"serithtial:zon-kuthon\"]"
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[1].data.field",
+    "to": "Void"
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": "[\"serithtial:zon-kuthon\"]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 4,
+     "predicate": [
+      "serithtial:zon-kuthon",
+      {
+       "or": [
+        "item:trait:death",
+        "item:trait:void"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponMaterial",
+     "modifierType": "none",
+     "field": "",
+     "value": "cold-iron,silver",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "e95d2e26ff782ce4f92c7016",
+  "name": "Serpent Dagger",
+  "why": "\"Activate—Drip Poison\" needs a Use button; \"the target becomes Sickened 1 unless it succeeds\" on a critical hit; the venom's one stage had no interval, so its save never came round",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target becomes sickened 1 unless it succeeds at a DC 19 Fortitude save. This is a poison effect.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   },
+   {
+    "set": "data.affliction.stages[0].interval",
+    "to": {
+     "value": 1,
+     "unit": "round"
+    }
+   }
+  ]
+ },
+ {
+  "id": "07b373953c65d6f0a2dfaefe",
+  "name": "Shadow Signet",
+  "why": "\"Activate\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "58b6673d51810d3b286196f0",
+  "name": "Shining Symbol",
+  "why": "\"Activate—Spiritual Light\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "8d1bac7f4385363cdf4be2b9",
+  "name": "Shining Symbol (Greater)",
+  "why": "\"Activate—Spiritual Light\" needs a Use button; An empty link at the end of the text; the light is applied when it is worn or wielded",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "mend": "data.description",
+    "find": "<p><record-link recordlink=\"{&quot;value&quot;: {&quot;_id&quot;: &quot;b55a64e9dd47261d3512552e&quot;, &quot;name&quot;: &quot;Item Effect: Shining Symbol (Greater)&quot;, &quot;portrait&quot;: &quot;/icons/fantasy/commodities/treasure/brooch-jewel-gold-blue.webp&quot;, &quot;duration&quot;: 0, &quot;durationUnit&quot;: &quot;indefinite&quot;, &quot;stackable&quot;: false, &quot;locked&quot;: false, &quot;tokenMenu&quot;: false}, &quot;tooltip&quot;: &quot;Item Effect: Shining Symbol (Greater)&quot;, &quot;type&quot;: &quot;effects&quot;}\"></record-link></p>",
+    "to": "",
+    "reason": "an empty link left by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "b13ede6753e03c977dfe15e9",
+  "name": "Shining Symbol (Major)",
+  "why": "\"Activate—Spiritual Light\" needs a Use button; An empty link at the end of the text; the light is applied when it is worn or wielded",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "mend": "data.description",
+    "find": "<p><record-link recordlink=\"{&quot;value&quot;: {&quot;_id&quot;: &quot;5e86318963a1300499b70a24&quot;, &quot;name&quot;: &quot;Item Effect: Shining Symbol (Major)&quot;, &quot;portrait&quot;: &quot;/icons/fantasy/commodities/treasure/brooch-jewel-gold-blue.webp&quot;, &quot;duration&quot;: 0, &quot;durationUnit&quot;: &quot;indefinite&quot;, &quot;stackable&quot;: false, &quot;locked&quot;: false, &quot;tokenMenu&quot;: false}, &quot;tooltip&quot;: &quot;Item Effect: Shining Symbol (Major)&quot;, &quot;type&quot;: &quot;effects&quot;}\"></record-link></p>",
+    "to": "",
+    "reason": "an empty link left by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "0f1bb873b71d692a23e237b1",
+  "name": "Shot of the First Vault",
+  "why": "\"Activate—Reload Order\" needs a Use button; \"10 persistent bleed damage\"; \"15 persistent bleed damage\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "10 persistent bleed damage",
+    "kind": "damage",
+    "formula": "10 bleed",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "15 persistent bleed damage",
+    "kind": "damage",
+    "formula": "15 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "bda384e1bfb3eb9072300657",
+  "name": "Singing Sword",
+  "why": "\"Activate—Courageous Anthem\" needs a Use button; It casts Courageous Anthem and Rallying Anthem",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Courageous Anthem"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Rallying Anthem"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ca020a7e02af9b0ccbfbfc68",
+  "name": "Size-Changing",
+  "why": "\"Activate—Change Size\" needs a Use button; \"casts your choice of Enlarge or Shrink on you\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Enlarge"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Shrink"
+    }
+   }
+  ]
+ },
+ {
+  "id": "782e44334ad78c334d990c80",
+  "name": "Skeleton Key",
+  "why": "\"Activate—Loosen Lock\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e19fda5002934d5bd2133096",
+  "name": "Skeleton Key (Greater)",
+  "why": "\"Activate—Loosen Lock\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "71fe05ee8641a13c5fec861a",
+  "name": "Sky Hammer",
+  "why": "\"Activate—Comet Fall\" needs a Use button; \"The spell DC is 45\": Fireball",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "DC is 45",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 45,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "d8cdee1fe615bb38321a114a",
+  "name": "Slates of Distant Letters",
+  "why": "\"Activate—Send a Message\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d4a53a6087592a70a3211fe1",
+  "name": "Storm Flash",
+  "why": "\"Activate—Lightning Stab\" needs a Use button; \"6th-rank Lightning Bolt (DC 33)\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "DC 33",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 33,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "39ae7de6ba320fd03056317a",
+  "name": "Storm Flash (Greater)",
+  "why": "\"Activate—Lightning Stab\" needs a Use button; \"8th-rank Lightning Bolt (DC 38)\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "DC 38",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 38,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "0d9831776008afe5ed2425c2",
+  "name": "Symbol of Conflict",
+  "why": "\"Activate—Presence\" needs a Use button; \"+1 circumstance bonus to saves against holy and unholy effects\"; it casts Bane or Bless",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "item:trait:holy",
+        "item:trait:unholy"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Bless"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Bane"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0679caa54b99cfd7ff318b48",
+  "name": "Symbol of Conflict (Greater)",
+  "why": "\"Activate—Presence\" needs a Use button; \"+1 circumstance bonus to saves against holy and unholy effects\"; it casts Bane or Bless",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "item:trait:holy",
+        "item:trait:unholy"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Bless"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Bane"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5b417f2dac2fcdada4e5b0c8",
+  "name": "Symbol of Conflict (Major)",
+  "why": "\"Activate—Presence\" needs a Use button; \"+3 item bonus to Religion\", not +2; \"+1 circumstance bonus to saves against holy and unholy effects\"; it casts Bane or Bless",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "3"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "item:trait:holy",
+        "item:trait:unholy"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Bless"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Bane"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9b78f8459982ae9c7a1aa234",
+  "name": "Third Eye",
+  "why": "\"Activate—Truesight\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "409788b171296c5d2f63cde9",
+  "name": "Thurible of Revelation (Greater)",
+  "why": "\"Activate—Burn Incense\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "db2883a07a0029d163aceb96",
+  "name": "Thurible of Revelation (Lesser)",
+  "why": "\"Activate—Burn Incense\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "0204e71d42b9b46a08e831fd",
+  "name": "Thurible of Revelation (Moderate)",
+  "why": "\"Activate—Burn Incense\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "cd95311967f09a9c1afd9178",
+  "name": "Tideplate",
+  "why": "\"Activate—Ride the Waves\" needs a Use button; Submerge lasts 10 minutes",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tideplate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ce4172e3556878e18c07b1d8",
+  "name": "Traveler's Any-Tool",
+  "why": "\"Activate—Tap\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "8f74c97336428d7a76268065",
+  "name": "Twining Staff",
+  "why": "\"Activate—Form Staff\" needs a Use button; \"makes the Athletics check with a 1d20+15 modifier\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "1d20+15",
+    "kind": "roll",
+    "formula": "1d20+15"
+   }
+  ]
+ },
+ {
+  "id": "74e26e7e60975f35f89aca7f",
+  "name": "Ventriloquist's Ring",
+  "why": "\"Activate—Throw Voice\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "8a8cdf71e39169bc9563b1a2",
+  "name": "Ventriloquist's Ring (Greater)",
+  "why": "\"Activate—Throw Voice\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "4600d8fbfdbd04c36e0f9554",
+  "name": "Voyager's Pack",
+  "why": "\"Activate—Group Voyage\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "33c8ffcaf78461db8d986db2",
+  "name": "Wayfinder",
+  "why": "\"Activate—Light\" needs a Use button; \"targeted by a 1st-rank Light spell\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Light"
+    }
+   }
+  ]
+ },
+ {
+  "id": "40df7cc9d10c663861b8b49f",
+  "name": "Whisper of the First Lie",
+  "why": "\"Activate—Release the Lie\" needs a Use button; \"a counteract modifier of 1d20+35\"; \"a Fabricated Truth (DC 47)\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "1d20+35",
+    "kind": "roll",
+    "formula": "1d20+35"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 47",
+    "kind": "save",
+    "save": "will",
+    "dc": 47
+   }
+  ]
+ },
+ {
+  "id": "ea5220c839158f23876af538",
+  "name": "Winged",
+  "why": "\"Activate—Take to the Skies\" needs a Use button; \"granting you a fly Speed of 25 feet or your land Speed\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Winged"
+    }
+   }
+  ]
+ },
+ {
+  "id": "805e60cdadb122dfb784aac6",
+  "name": "Winged (Greater)",
+  "why": "\"Activate—Take to the Skies\" needs a Use button; \"granting you a fly Speed of 25 feet or your land Speed\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Winged (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "50e13b4bb8897e6192e0979b",
+  "name": "Winged Sandals",
+  "why": "\"Activate—Awaken Wings\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d426702d801967227af0ee0a",
+  "name": "Unholy Water",
+  "why": "\"can damage only creatures with the holy trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "damage",
+     "value": "Can damage only creatures with the holy trait.",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "9ca927bfcbb238907dbfd21c",
+  "name": "Retribution Axe",
+  "why": "\"+2 circumstance bonus to your next damage roll against that creature\": a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "retribution-axe"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "itemOnly": true,
+     "predicate": [
+      "retribution-axe"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "6d672e1db4eeead59bfea035",
+  "name": "Ring of Climbing",
+  "why": "\"a climb Speed equal to half your land Speed\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speed",
+     "modifierType": "none",
+     "field": "climb",
+     "value": "half"
+    }
+   }
+  ]
+ },
+ {
+  "id": "39359ed5c1f347f9e6532218",
+  "name": "Ring of Swimming",
+  "why": "\"a swim Speed equal to half your land Speed\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speed",
+     "modifierType": "none",
+     "field": "swim",
+     "value": "half"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c286bfbb1b6136761109d189",
+  "name": "Savior Spike",
+  "why": "\"giving you a +1 item bonus to the check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Savior Spike"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b6b14bb1df5064bd06be60a1",
+  "name": "Viper's Fang",
+  "why": "The venom's one stage had no interval, so its save never came round (\"Maximum Duration 4 rounds\")",
+  "ops": [
+   {
+    "set": "data.affliction.stages[0].interval",
+    "to": {
+     "value": 1,
+     "unit": "round"
+    }
+   }
+  ]
+ },
+ {
+  "id": "36bc4cad9483b2bdda4b6d7e",
+  "name": "Shark Tooth Charm",
+  "why": "\"with a +1 item bonus to the check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Shark Tooth Charm"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6a611b3fff171ef3e760c0ce",
+  "name": "Snake Oil",
+  "why": "An alchemical tool, not a toolkit",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Other"
+   }
+  ]
+ },
+ {
+  "id": "1d9addaa55403aa18d495674",
+  "name": "Spellguard Shield",
+  "why": "\"While you have this steel shield raised, you gain its circumstance bonus to saving throws against spells that target you\": a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "spellguard-shield"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "self:shield:raised",
+      "spellguard-shield"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "97f5bc410199ecc821af1881",
+  "name": "Spirit Bulb",
+  "why": "\"cast a ... Plant Form spell affecting you\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Plant Form (Arboreal)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Plant Form (Flytrap)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b80e2a5281ea7772e87fd112",
+  "name": "Spirit Bulb (Greater)",
+  "why": "\"cast a ... Plant Form spell affecting you\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Plant Form (Arboreal)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Plant Form (Flytrap)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4d8f2a66d80f5a2b79483fd7",
+  "name": "Spirit Bulb (Major)",
+  "why": "\"cast a ... Plant Form spell affecting you\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Plant Form (Arboreal)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Plant Form (Flytrap)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2ec59035383617109feb2e07",
+  "name": "Staff of Healing",
+  "why": "\"a +1 item bonus to the Hit Points you restore anytime you cast the heal spell\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "healingBonus",
+     "modifierType": "item",
+     "field": "",
+     "value": 1,
+     "predicate": [
+      "item:slug:heal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5a93da68ddf9acd31c4bb5f1",
+  "name": "Staff of Healing (Greater)",
+  "why": "\"a +2 item bonus to the Hit Points you restore anytime you cast the heal spell\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "healingBonus",
+     "modifierType": "item",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "item:slug:heal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "eb9c5de6888f334301e4cdf1",
+  "name": "Staff of Healing (Major)",
+  "why": "\"a +3 item bonus to the Hit Points you restore anytime you cast the heal spell\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "healingBonus",
+     "modifierType": "item",
+     "field": "",
+     "value": 3,
+     "predicate": [
+      "item:slug:heal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2da536fdf4e998758c1c7462",
+  "name": "Staff of Healing (True)",
+  "why": "\"a +4 item bonus to the Hit Points you restore anytime you cast the heal spell\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "healingBonus",
+     "modifierType": "item",
+     "field": "",
+     "value": 4,
+     "predicate": [
+      "item:slug:heal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ea4a8830d5b48e8f1cd624c9",
+  "name": "Staff of Protection",
+  "why": "\"+1 circumstance bonus to your DC to avoid being shoved or tripped\": the DC, not saves",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.type",
+    "to": "saveDCBonus"
+   },
+   {
+    "set": "data.modifiers[1].data.type",
+    "to": "saveDCBonus"
+   }
+  ]
+ },
+ {
+  "id": "385f9f22a400ec70b18f010c",
+  "name": "Staff of Protection (Greater)",
+  "why": "\"+1 circumstance bonus to your DC to avoid being shoved or tripped\": the DC, not saves",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.type",
+    "to": "saveDCBonus"
+   },
+   {
+    "set": "data.modifiers[1].data.type",
+    "to": "saveDCBonus"
+   }
+  ]
+ },
+ {
+  "id": "a55231acb3f1c74f61036aca",
+  "name": "Staff of Protection (Major)",
+  "why": "\"+1 circumstance bonus to your DC to avoid being shoved or tripped\": the DC, not saves",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.type",
+    "to": "saveDCBonus"
+   },
+   {
+    "set": "data.modifiers[1].data.type",
+    "to": "saveDCBonus"
+   }
+  ]
+ },
+ {
+  "id": "00d738b8a4d3d97cd71abce8",
+  "name": "Time Shield Potion",
+  "why": "It lasts the rolled rounds",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Time Shield Potion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b205df76327c74987b598d6d",
+  "name": "Truesight Potion",
+  "why": "\"a counteract modifier of 1d20+25\"; truesight lasts 10 minutes",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d20+25",
+    "kind": "roll",
+    "formula": "1d20+25"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Truesight Potion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d70b406edaaaba6f56c6cef1",
+  "name": "Truth Potion",
+  "why": "A failed save lasts 10 minutes",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Truth Potion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8d15f250d560389b85ecea5e",
+  "name": "Vanishing Coin",
+  "why": "\"Invisibility spell on you, lasting until the end of your next turn\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Vanishing Coin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "55059f6d415a0c4e45839491",
+  "name": "Vine Arrow",
+  "why": "\"a –10-foot circumstance penalty to its Speeds for 2d4 rounds\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Vine Arrow"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "2d4",
+    "kind": "roll",
+    "formula": "2d4"
+   }
+  ]
+ },
+ {
+  "id": "5b81f195d15d0034259d35c7",
+  "name": "Vitalizing (Greater)",
+  "why": "The same rune as Vitalizing, \"etched onto a weapon\", not a melee weapon only",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "etched-onto-a-weapon"
+   }
+  ]
+ },
+ {
+  "id": "13a2f3c944173605585e5bd3",
+  "name": "Wand of Continuation (1st-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "af6f7c8d375baaf2626a4c40",
+  "name": "Wand of Continuation (2nd-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "aa142605345774719c3550ae",
+  "name": "Wand of Continuation (3rd-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "f7ef217870c32bd7a0b96039",
+  "name": "Wand of Continuation (4th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "63b73d9507ab9f16c1b7fa46",
+  "name": "Wand of Continuation (5th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "44bf84e4eb5f0d45b7629828",
+  "name": "Wand of Continuation (6th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "4e2b2bc14a80f96b91b7d17c",
+  "name": "Wand of Continuation (7th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "4621a88635abaa547e92abd1",
+  "name": "Wand of Continuation (8th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "7c1149043ff0d7fc8b79ed26",
+  "name": "Wand of Widening (1st-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "a4cf3c4fc9c4813a28a60eef",
+  "name": "Wand of Widening (2nd-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "d0cb22d88dcf1c915151daae",
+  "name": "Wand of Widening (3rd-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "079f6e2135f0327be6625e4b",
+  "name": "Wand of Widening (4th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "17fa12d5e466c1947f3900a6",
+  "name": "Wand of Widening (5th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "1e308cd714d5505354cec418",
+  "name": "Wand of Widening (6th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "33100f70e311b2d3f4702f2c",
+  "name": "Wand of Widening (7th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "4c9ca8236a82e1eb1cfa4a48",
+  "name": "Wand of Widening (8th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "79e3ed29f79b9c2fc346cfc1",
+  "name": "Wand of Widening (9th-Rank Spell)",
+  "why": "\"Once per day, plus overcharge\": nothing counted the use; the other wands are consumables of the Wand category with one use a day",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "consumable"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Wand"
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1,
+     "autoDestroy": false
+    }
+   }
+  ]
+ }
+]

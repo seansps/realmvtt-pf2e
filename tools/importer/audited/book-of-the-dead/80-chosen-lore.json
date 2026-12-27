@@ -1,0 +1,46 @@
+[
+ {
+  "id": "4e4d34940eb0f587c8021653",
+  "name": "Haunted Citizen",
+  "why": "\"You're trained in the Diplomacy skill and the Lore skill for your home settlement.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "diplomacy",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill for your home settlement",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6d5ddde320db6876d230659f",
+  "name": "Night Watch",
+  "why": "\"You're trained in the Intimidation skill and either Legal Lore or the Lore skill for your home settlement.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "intimidation",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill for your home settlement",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ }
+]

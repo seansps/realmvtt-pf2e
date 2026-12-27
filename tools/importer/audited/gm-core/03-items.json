@@ -1,0 +1,5179 @@
+[
+ {
+  "new": "effects",
+  "name": "Aeon Stone (Peering)",
+  "from": "1d07e9a9f63704fee5920108",
+  "why": "\"shades of purple light provide dim light in a 30-foot radius\"",
+  "record": {
+   "description": "<p>While the aeon stone is in an area of bright light, shades of purple light provide dim light in a 30-foot radius.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "30",
+      "intensity": 1.5,
+      "color": "#8a4fd3",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Antimagic Oil",
+  "from": "99ab7f53a6706ce18295bbc6",
+  "why": "\"immune to all spells, effects of magic items ... and effects with the magical trait for 1 minute\"",
+  "record": {
+   "description": "<p>The wearer of the armor is immune to all spells, effects of magic items, and effects with the magical trait for 1 minute.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "immunity",
+     "field": "",
+     "value": "spells"
+    },
+    {
+     "type": "immunity",
+     "field": "",
+     "value": "magical"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Belt of Long Life",
+  "from": "d2c29aacdd933c28473c95bc",
+  "why": "\"at the start of your turn each round, you recover 15 Hit Points\"; the rounds are rolled, so the effect has no fixed duration",
+  "record": {
+   "description": "<p>For 2d4 rounds, at the start of your turn each round, you recover 15 Hit Points.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "field": "",
+     "value": "15"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Candle of Truth",
+  "from": "41ccb6967a2f062f248effa1",
+  "why": "\"Creatures in the area receive a –4 status penalty to Lie\"",
+  "record": {
+   "description": "<p>Creatures within 10 feet of the lit candle receive a –4 status penalty to Lie.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillPenalty-status",
+     "field": "deception",
+     "value": "4",
+     "data": {
+      "predicate": [
+       "action:lie"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Candle of Truth",
+  "from": "41ccb6967a2f062f248effa1",
+  "why": "\"creatures within 10 feet of the candle\"; \"burns for 10 minutes\"",
+  "record": {
+   "description": "<p>Creatures within 10 feet of the candle find it difficult to tell falsehoods. Once lit, the candle burns for 10 minutes, and it cannot be extinguished.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#e8d9a0",
+      "faction": "all",
+      "effectId": "129ddeee895438046b04b999"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Cat's Eye Elixir",
+  "from": "785a27dd02a9e5ad3f4b2196",
+  "why": "\"For the next minute\"",
+  "record": {
+   "description": "<p>The flat check to target hidden creatures is DC 5, and you don't need a flat check to target concealed creatures. These benefits apply only against creatures within 30 feet of you.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Crying Angel Pendant",
+  "from": "c3048c310f8d9f1996a7f7c0",
+  "why": "\"using Medicine with a +1 item bonus to the check\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to the Medicine check to Administer First Aid.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "medicine",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "action:administer-first-aid"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dancing Scarf",
+  "from": "5a38ddaeb1f8b69861a5abab",
+  "why": "\"You become Concealed until the beginning of your next turn\"",
+  "record": {
+   "description": "<p>You are concealed until the beginning of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Acid, Lesser)",
+  "from": "507a1b42cb0e1f3d6d8cb89a",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 30-foot line of acid which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 acid', 'standard', '4d6 acid Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 acid Damage&quot;},&quot;tooltip&quot;:&quot;4d6 acid Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 acid</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 23, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 23)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 23)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 23 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Acid, Moderate)",
+  "from": "2832d67d488f74edfae33aa9",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 30-foot line of acid which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d6 acid', 'standard', '6d6 acid Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;6d6 acid Damage&quot;},&quot;tooltip&quot;:&quot;6d6 acid Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">6d6 acid</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 29, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 29)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 29)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 29 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Acid, Greater)",
+  "from": "15445c691ac24d2f17f08298",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 30-foot line of acid which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('10d6 acid', 'standard', '10d6 acid Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;10d6 acid Damage&quot;},&quot;tooltip&quot;:&quot;10d6 acid Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">10d6 acid</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 37, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 37)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 37)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 37 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Cold, Lesser)",
+  "from": "7611d41489ede3a27e3dc8d1",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 15-foot cone of cold which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 cold', 'standard', '4d6 cold Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 cold Damage&quot;},&quot;tooltip&quot;:&quot;4d6 cold Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 cold</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 23, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 23)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 23)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 23 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Cold, Moderate)",
+  "from": "4d5494cc5aa0f97c5ada5dc4",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 15-foot cone of cold which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d6 cold', 'standard', '6d6 cold Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;6d6 cold Damage&quot;},&quot;tooltip&quot;:&quot;6d6 cold Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">6d6 cold</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 29, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 29)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 29)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 29 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Cold, Greater)",
+  "from": "cb763750c3c997a40c2f5055",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 15-foot cone of cold which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('10d6 cold', 'standard', '10d6 cold Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;10d6 cold Damage&quot;},&quot;tooltip&quot;:&quot;10d6 cold Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">10d6 cold</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 37, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 37)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 37)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 37 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Electricity, Lesser)",
+  "from": "45bf006a58a6f5681caf28ee",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 30-foot line of electricity which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 electricity', 'standard', '4d6 electricity Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 electricity Damage&quot;},&quot;tooltip&quot;:&quot;4d6 electricity Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 electricity</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 23, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 23)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 23)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 23 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Electricity, Moderate)",
+  "from": "1d7b98f76def1ef52d314736",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 30-foot line of electricity which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d6 electricity', 'standard', '6d6 electricity Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;6d6 electricity Damage&quot;},&quot;tooltip&quot;:&quot;6d6 electricity Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">6d6 electricity</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 29, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 29)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 29)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 29 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Electricity, Greater)",
+  "from": "8f14b28fb99709c7c92ee450",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 30-foot line of electricity which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('10d6 electricity', 'standard', '10d6 electricity Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;10d6 electricity Damage&quot;},&quot;tooltip&quot;:&quot;10d6 electricity Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">10d6 electricity</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 37, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 37)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 37)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 37 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Fire, Lesser)",
+  "from": "2313a90d9f86f79dd9af14ed",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 15-foot cone of fire which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 fire', 'standard', '4d6 fire Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 fire Damage&quot;},&quot;tooltip&quot;:&quot;4d6 fire Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 fire</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 23, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 23)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 23)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 23 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Fire, Moderate)",
+  "from": "1c0aa9d8edac0c0626ab6837",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 15-foot cone of fire which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d6 fire', 'standard', '6d6 fire Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;6d6 fire Damage&quot;},&quot;tooltip&quot;:&quot;6d6 fire Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">6d6 fire</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 29, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 29)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 29)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 29 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Fire, Greater)",
+  "from": "48bab8f953b3c2decacb2661",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 15-foot cone of fire which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('10d6 fire', 'standard', '10d6 fire Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;10d6 fire Damage&quot;},&quot;tooltip&quot;:&quot;10d6 fire Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">10d6 fire</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('reflex', 37, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Reflex Save (DC 37)&quot;},&quot;tooltip&quot;:&quot;Reflex Save (DC 37)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 37 Reflex</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Sonic, Lesser)",
+  "from": "f8760fc9d77f87f452de60f7",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 15-foot cone of sound which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 sonic', 'standard', '4d6 sonic Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 sonic Damage&quot;},&quot;tooltip&quot;:&quot;4d6 sonic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 sonic</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('fortitude', 23, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Fortitude Save (DC 23)&quot;},&quot;tooltip&quot;:&quot;Fortitude Save (DC 23)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 23 Fortitude</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Sonic, Moderate)",
+  "from": "9e72675be1ecfb94cea2f921",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 15-foot cone of sound which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d6 sonic', 'standard', '6d6 sonic Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;6d6 sonic Damage&quot;},&quot;tooltip&quot;:&quot;6d6 sonic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">6d6 sonic</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('fortitude', 29, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Fortitude Save (DC 29)&quot;},&quot;tooltip&quot;:&quot;Fortitude Save (DC 29)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 29 Fortitude</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Energy Breath Potion (Sonic, Greater)",
+  "from": "6e524782a61d5065d104c952",
+  "why": "\"grants you the Energy Breath action for 1 hour\": the effect keeps its buttons after the potion is used up",
+  "record": {
+   "description": "<p><strong>Energy Breath</strong> <span data-icon-type=\"one-action\" class=\"pathfinder-icon-one-action\" contenteditable=\"false\" style=\"display: inline-block;\"></span> You create a 15-foot cone of sound which deals <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('10d6 sonic', 'standard', '10d6 sonic Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;10d6 sonic Damage&quot;},&quot;tooltip&quot;:&quot;10d6 sonic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">10d6 sonic</record-link> damage. All creatures in the area must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('fortitude', 37, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Fortitude Save (DC 37)&quot;},&quot;tooltip&quot;:&quot;Fortitude Save (DC 37)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 37 Fortitude</record-link> save.</p>\n<p>After you use Energy Breath, you can't do so again for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.roll(\\&quot;1d4\\&quot;)&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 Rounds&quot;},&quot;tooltip&quot;:&quot;1d4 Rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 Rounds</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Eye of Apprehension",
+  "from": "ec835336eaac72dc3cf7dd3d",
+  "why": "\"roll Perception twice and use the higher result\"",
+  "record": {
+   "description": "<p>Roll Perception for initiative twice and use the higher result.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "initiative",
+     "value": "keep-higher"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Beacon Shot",
+  "from": "c8cea290a524ebbf7738bce5",
+  "why": "\"spews sparks for 1 minute\"",
+  "record": {
+   "description": "<p>Sparks spew from you for 1 minute. While invisible you are merely hidden to creatures who couldn't otherwise see you, and you lose the benefit of being concealed.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "id": "05e8a247f36821801647d688",
+  "name": "Accolade Robe",
+  "why": "\"Activate—Review\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "3bba42b38ae61c536cca510c",
+  "name": "Accolade Robe (Greater)",
+  "why": "\"Activate—Review\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "2a01f79557f43a67450944fa",
+  "name": "Aeon Stone (Amplifying)",
+  "why": "\"Activate—Amplify\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "02b89b8041aca3e794ffb163",
+  "name": "Aeon Stone (Sprouting)",
+  "why": "\"Activate—Flow of Life\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "7a1a223e0f7708e1a1c15e64",
+  "name": "Bands of Force",
+  "why": "\"Activate—Return Force\" needs a Use button; \"+1 item bonus to AC and saving throws, and a maximum Dexterity modifier of +5\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 1
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "dexCap",
+     "modifierType": "none",
+     "field": "",
+     "value": 5
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "D20+14 (+14)",
+    "to": "+14",
+    "reason": "the modifier was doubled by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "+14",
+    "kind": "roll",
+    "formula": "1d20+14"
+   }
+  ]
+ },
+ {
+  "id": "5b6a1b1070c0190c63d0fa61",
+  "name": "Bands of Force (Greater)",
+  "why": "\"Activate—Return Force\" needs a Use button; \"+2 item bonus to AC and saving throws, and a maximum Dexterity modifier of +5\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 2
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "dexCap",
+     "modifierType": "none",
+     "field": "",
+     "value": 5
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "D20+21 (+21)",
+    "to": "+21",
+    "reason": "the modifier was doubled by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "+21",
+    "kind": "roll",
+    "formula": "1d20+21"
+   }
+  ]
+ },
+ {
+  "id": "f3282489224dddb1c26b1e02",
+  "name": "Bands of Force (Major)",
+  "why": "\"Activate—Return Force\" needs a Use button; \"+3 item bonus to AC and saving throws, and a maximum Dexterity modifier of +5\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 3
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "dexCap",
+     "modifierType": "none",
+     "field": "",
+     "value": 5
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "D20+33 (+33)",
+    "to": "+33",
+    "reason": "the modifier was doubled by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "+33",
+    "kind": "roll",
+    "formula": "1d20+33"
+   }
+  ]
+ },
+ {
+  "id": "35934a3720c518ad756de42f",
+  "name": "Barding of the Zephyr",
+  "why": "\"Activate—Take Flight\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d2c29aacdd933c28473c95bc",
+  "name": "Belt of Long Life",
+  "why": "\"Activate—Call Upon the Ancient Life\" needs a Use button; \"You gain 15 temporary Hit Points\"; \"you recover 15 Hit Points\" each round",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Belt of Long Life"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "15 temporary Hit Points",
+    "kind": "heal",
+    "formula": "15 temp"
+   }
+  ]
+ },
+ {
+  "id": "1c9f66ff84f963cac2781c84",
+  "name": "Bottled Air",
+  "why": "\"Activate—Breathe In\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "52eecca0c9ade3935c557dc5",
+  "name": "Bracelet of Dashing",
+  "why": "\"Activate—Jangling Dash\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "68a9c8e2b79e0ec5f4ef7294",
+  "name": "Bracers of Missile Deflection",
+  "why": "\"Activate\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ac925695fa7ba01ad9a03d37",
+  "name": "Bracers of Missile Deflection (Greater)",
+  "why": "\"Activate\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "9cebcba64c6c59c993802f00",
+  "name": "Bracers of Strength",
+  "why": "\"Activate—Bear Hug\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "73a117c37d5e8c87d7ac366b",
+  "name": "Caterwaul Sling",
+  "why": "\"Activate—Unleash Roar\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "317d616ee36222be3d1e5347",
+  "name": "Chaplain's Cudgel",
+  "why": "\"Activate—Bow to a Higher Power\" needs a Use button; \"the next Strike you make with this weapon ... gets a status bonus to its damage roll equal to the weapon's number of damage dice\" after a 2-action spell: a toggle; its old predicate could never pass",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "chaplains-cudgel:two-action-spell"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": "[\"chaplains-cudgel:two-action-spell\"]"
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.valueType",
+    "to": "string"
+   }
+  ]
+ },
+ {
+  "id": "635f5a658abf91818827b25a",
+  "name": "Charlatan's Cape",
+  "why": "\"Activate—Puff of Smoke\" needs a Use button; \"make anyone within Concealed\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Concealed"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ae82015ad5af645948da8e5e",
+  "name": "Clandestine Cloak",
+  "why": "\"Activate—Cloak Identity\" needs a Use button; \"When you pull up the hood\": the bonuses need the hood toggle, which nothing switched on",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "clandestine-cloak"
+   }
+  ]
+ },
+ {
+  "id": "99742fea6b5eec6378976f5b",
+  "name": "Clandestine Cloak (Greater)",
+  "why": "\"Activate—Cloak Identity\" needs a Use button; \"When you pull up the hood\": the bonuses need the hood toggle, which nothing switched on",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "clandestine-cloak"
+   }
+  ]
+ },
+ {
+  "id": "1f93c346aa5512fb2fad9631",
+  "name": "Clawed Bracers",
+  "why": "\"Activate—Extend Claws\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "abf5cc3a07096815f212e432",
+  "name": "Cloak of Illusions",
+  "why": "\"Activate—Draw Hood\" needs a Use button; \"gain the effects of Invisibility\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Invisible"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1f7f8caa2142f4c5d4a54b08",
+  "name": "Cloak of Illusions (Greater)",
+  "why": "\"Activate—Draw Hood\" needs a Use button; \"gain the effects of Invisibility\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Invisible"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b77afc613fb30b708054565b",
+  "name": "Cloak of Swiftness",
+  "why": "\"Activate—Ride the Wind\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6a877ee1fa9be3709e4f08c5",
+  "name": "Cloud Pouch",
+  "why": "\"Activate—Disperse\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "20eb5fffba9f59e092931368",
+  "name": "Collar of Empathy",
+  "why": "\"Activate—Empathic Link\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "20c6be8977561af7c6cba82b",
+  "name": "Collar of Inconspicuousness",
+  "why": "\"Activate—Adorable Guise\" needs a Use button; \"This has the effects of Pest Form\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Pest Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3770c15a2ad3397009f05d6d",
+  "name": "Countering Charm",
+  "why": "\"Activate—Counter\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e0964e7205ca180211124c90",
+  "name": "Countering Charm (Greater)",
+  "why": "\"Activate—Counter\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e29c45d6535fa7151837646a",
+  "name": "Countering Charm (Major)",
+  "why": "\"Activate—Counter\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "500def9c4de5566f037f6dd3",
+  "name": "Crafter's Eyepiece (Greater)",
+  "why": "\"Activate—Prototype\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "bcc9e658a05be1390c2f4969",
+  "name": "Crown of Intellect",
+  "why": "\"Activate—Search Your Mind\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "fb51e04283afcc1b20249a40",
+  "name": "Crown of Witchcraft",
+  "why": "\"Activate—Defiant Hex\" needs a Use button; \"if you're a witch, you gain a +2 item bonus to your patron skill\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your patron skill.",
+     "predicate": "[\"class:witch\"]",
+     "flag": "crownOfWitchcraft",
+     "options": [
+      {
+       "_id": "04cfd5f19b5dab7d981726bd",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcana",
+        "value": [
+         {
+          "_id": "3159a9d9d6c4532ff6a8b729",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Crown of Witchcraft.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "47ecf6b7a5c5f799d7e1d697",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "arcana",
+              "fieldSkill": "arcana",
+              "value": "2"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "3f20adf10e712c2f110534bf",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature",
+        "value": [
+         {
+          "_id": "9cbb65ca269429778f8d0c77",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Crown of Witchcraft.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "156427a5d66f063c27595b89",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "nature",
+              "fieldSkill": "nature",
+              "value": "2"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "3ed1897ee20822daadaaf4ae",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism",
+        "value": [
+         {
+          "_id": "699d9a856e9f77bb892b9344",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Crown of Witchcraft.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "34e48f28590f2059273b978e",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "occultism",
+              "fieldSkill": "occultism",
+              "value": "2"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "2f1d7032bf7796a6b55b86fb",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion",
+        "value": [
+         {
+          "_id": "66fa5d97259ae14dfa001193",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Crown of Witchcraft.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "8929b52c79384eac387cc405",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "religion",
+              "fieldSkill": "religion",
+              "value": "2"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a946fb7b35baf3645b1d2549",
+  "name": "Crown of Witchcraft (Greater)",
+  "why": "\"Activate—Defiant Hex\" needs a Use button; \"if you're a witch, you gain a +3 item bonus to your patron skill\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your patron skill.",
+     "predicate": "[\"class:witch\"]",
+     "flag": "crownOfWitchcraft",
+     "options": [
+      {
+       "_id": "95f25c7e6517aaf5453f080c",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcana",
+        "value": [
+         {
+          "_id": "f52d86873139ac71fbb19281",
+          "name": "Arcana",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Crown of Witchcraft (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 18,
+           "modifiers": [
+            {
+             "_id": "3dd07ba442f14c95d8200c9f",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "arcana",
+              "fieldSkill": "arcana",
+              "value": "3"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "7efb235f6e05554bff711f4c",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature",
+        "value": [
+         {
+          "_id": "dd58a5441aeff35a91505f54",
+          "name": "Nature",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Crown of Witchcraft (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 18,
+           "modifiers": [
+            {
+             "_id": "12c71fee49b962e58654ce1a",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "nature",
+              "fieldSkill": "nature",
+              "value": "3"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "345b59da16fc98e317a18fe9",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism",
+        "value": [
+         {
+          "_id": "958398587deaedd1e13b95a1",
+          "name": "Occultism",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Crown of Witchcraft (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 18,
+           "modifiers": [
+            {
+             "_id": "13e5e199dcd599159a0834c8",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "occultism",
+              "fieldSkill": "occultism",
+              "value": "3"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "057142034f18fe4eac4278c2",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion",
+        "value": [
+         {
+          "_id": "48a995beea1bb0e22f145626",
+          "name": "Religion",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Crown of Witchcraft (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 18,
+           "modifiers": [
+            {
+             "_id": "e5b86240fd410e6b34a9bc4f",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "religion",
+              "fieldSkill": "religion",
+              "value": "3"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bf81ad2177603a1e4a5cbde0",
+  "name": "Crystal Ball (Clear Quartz)",
+  "why": "\"Activate—Clairvoyance\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "fc9ba882a0971743c8dcc6ba",
+  "name": "Crystal Ball (Moonstone)",
+  "why": "\"Activate—Clairvoyance\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "989cdb74dcaba39aab0d0754",
+  "name": "Crystal Ball (Obsidian)",
+  "why": "\"Activate—Clairvoyance\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "1b3e060b0c4e58938b2f80a3",
+  "name": "Crystal Ball (Peridot)",
+  "why": "\"Activate—Clairvoyance\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "8a173ea5864daa42bcb11204",
+  "name": "Crystal Ball (Selenite)",
+  "why": "\"Activate—Clairvoyance\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "5a38ddaeb1f8b69861a5abab",
+  "name": "Dancing Scarf",
+  "why": "\"Activate—Swirling Scarf\" needs a Use button; \"Concealed until the beginning of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dancing Scarf"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b8e51466dcc493b2b15b1ad7",
+  "name": "Dancing Scarf (Greater)",
+  "why": "\"Activate—Swirling Scarf\" needs a Use button; \"Concealed until the beginning of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dancing Scarf"
+    }
+   }
+  ]
+ },
+ {
+  "id": "53c5255567471589d973af17",
+  "name": "Daredevil Boots (Greater)",
+  "why": "\"Activate—Daredevil Impulse\" needs a Use button; \"The boots cast Unfettered Movement on you\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Unfettered Movement"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3fbdbf6c7ebb41cc0bd1a523",
+  "name": "Demon Mask",
+  "why": "\"Activate—Leering Mask\" needs a Use button; \"casts a Fear spell with a DC of 20\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "DC of 20",
+    "kind": "save",
+    "save": "will",
+    "dc": 20
+   }
+  ]
+ },
+ {
+  "id": "cd0b996637ede68fceac947d",
+  "name": "Demon Mask (Greater)",
+  "why": "\"Activate—Leering Mask\" needs a Use button; \"casts a 3rd-rank Fear spell with a DC of 29\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "DC of 29",
+    "kind": "save",
+    "save": "will",
+    "dc": 29
+   }
+  ]
+ },
+ {
+  "id": "33c2b51ec1e6cac05121f68c",
+  "name": "Devoted Vestments",
+  "why": "\"Activate—Domain Devotion\" needs a Use button; \"When you cast harm or heal, healing granted to followers of that deity is increased by the rank of the spell\": a toggle for a follower",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "devoted-vestments-follower"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "healingBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank",
+     "predicate": [
+      "devoted-vestments-follower",
+      {
+       "or": [
+        "item:slug:heal",
+        "item:slug:harm"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "e66401494cc73f6dc827b996",
+  "name": "Diplomat's Badge",
+  "why": "\"Activate—Diplomat's Bearing\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "7008d6a285e9d7c8ab25f278",
+  "name": "Dread Blindfold",
+  "why": "\"Activate—Visions of Terror\" needs a Use button; \"darkvision\": the low-light-or-darkvision type gave low-light vision only; \"a DC 37 vision of death spell\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[1].data.type",
+    "to": "sense"
+   },
+   {
+    "set": "data.modifiers[1].data.field",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[1].data.valueType",
+    "to": "string"
+   },
+   {
+    "set": "data.modifiers[1].data.value",
+    "to": "Darkvision"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 37",
+    "kind": "save",
+    "save": "will",
+    "dc": 37,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "vision of death",
+    "kind": "link",
+    "type": "spells",
+    "name": "Vision of Death"
+   }
+  ]
+ },
+ {
+  "id": "542cce819178d892419b2c21",
+  "name": "Earthglide Cloak",
+  "why": "\"Activate—Glide through Earth\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "10e65855b228758df68aea20",
+  "name": "Electric Eelskin",
+  "why": "\"Activate—Unleash Charge\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ca2e45e24e2a4c9c77a64f9a",
+  "name": "Entertainer's Cincture",
+  "why": "\"Activate—Encore!\" needs a Use button; \"choose Deception, Diplomacy, Intimidation, or Performance; you gain a +2 item bonus to that skill\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a skill.",
+     "predicate": "",
+     "flag": "entertainersCincture",
+     "options": [
+      {
+       "_id": "234367f7adbfbf2d42bc9018",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deception",
+        "value": [
+         {
+          "_id": "82a7405de7a004a41553f3b2",
+          "name": "Deception",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Entertainer's Cincture.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "3b316b8e12b41e66db84c4a3",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "deception",
+              "fieldSkill": "deception",
+              "value": "2"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "5979739f94bf6f5ae11bc60f",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "diplomacy",
+        "value": [
+         {
+          "_id": "f214a4d67fc56ed856277240",
+          "name": "Diplomacy",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Entertainer's Cincture.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "76d98ccef7c8319703a385b1",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "diplomacy",
+              "fieldSkill": "diplomacy",
+              "value": "2"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "0a10ea9b061872ba2f0f7afc",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "intimidation",
+        "value": [
+         {
+          "_id": "fdfa4b553b3333abc9b53206",
+          "name": "Intimidation",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Entertainer's Cincture.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "0c79ac28418702bd76662336",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "intimidation",
+              "fieldSkill": "intimidation",
+              "value": "2"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "c6f4dc8e362fa947bc73e355",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "performance",
+        "value": [
+         {
+          "_id": "86d180db724201c385dfa1ee",
+          "name": "Performance",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Entertainer's Cincture.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "803be04de54657c39baa376f",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "performance",
+              "fieldSkill": "performance",
+              "value": "2"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b38064e09486e0913019e0fd",
+  "name": "Entertainer's Cincture (Greater)",
+  "why": "\"Activate—Encore!\" needs a Use button; \"choose Deception, Diplomacy, Intimidation, or Performance; you gain a +3 item bonus to that skill\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a skill.",
+     "predicate": "",
+     "flag": "entertainersCincture",
+     "options": [
+      {
+       "_id": "6ea16fa0e27c0946b0d6b7ea",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deception",
+        "value": [
+         {
+          "_id": "f96f2304726e324c925e1267",
+          "name": "Deception",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Entertainer's Cincture (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 17,
+           "modifiers": [
+            {
+             "_id": "1f6fc1b7bc19cf8bd102aa36",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "deception",
+              "fieldSkill": "deception",
+              "value": "3"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "60daa348a3779f8e80311692",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "diplomacy",
+        "value": [
+         {
+          "_id": "bd6ac96747a04f2e5df7c99e",
+          "name": "Diplomacy",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Entertainer's Cincture (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 17,
+           "modifiers": [
+            {
+             "_id": "969b4b0cb134183a2635124b",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "diplomacy",
+              "fieldSkill": "diplomacy",
+              "value": "3"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "08c2b8672dc84caa26a3aaee",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "intimidation",
+        "value": [
+         {
+          "_id": "f71ae87f312cf7ae6f0a9496",
+          "name": "Intimidation",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Entertainer's Cincture (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 17,
+           "modifiers": [
+            {
+             "_id": "b13412b9d2cf28811eda0dfb",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "intimidation",
+              "fieldSkill": "intimidation",
+              "value": "3"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "adaec98578fbea5024c552e7",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "performance",
+        "value": [
+         {
+          "_id": "35e605b0edd64f9f9eb63641",
+          "name": "Performance",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Entertainer's Cincture (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 17,
+           "modifiers": [
+            {
+             "_id": "183081412a1d0c55acff091d",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "skillBonus",
+              "modifierType": "item",
+              "field": "performance",
+              "fieldSkill": "performance",
+              "value": "3"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": false
+              },
+              "modifierType": {
+               "hidden": false
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "93eee8ce2be8695e5662cdca",
+  "name": "Eternal Eruption",
+  "why": "\"Activate—Lava Bomb\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "cdec3882a3ccd82be8936483",
+  "name": "Eternal Eruption of Barrowsiege",
+  "why": "\"Activate—Lava Bomb\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "112a88e9ff02dfa6c0a7d444",
+  "name": "Eternal Eruption of Blackpeak",
+  "why": "\"Activate—Lava Bomb\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "8737480d74f92a8e1006096a",
+  "name": "Eternal Eruption of Droskar's Crag",
+  "why": "\"Activate—Lava Bomb\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "2c80c01e9307d338f45568b4",
+  "name": "Eternal Eruption of Ka",
+  "why": "\"Activate—Lava Bomb\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "4f812818b89121f13687db4e",
+  "name": "Eternal Eruption of Mhar Massif",
+  "why": "\"Activate—Lava Bomb\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "dbe62c1491cdbfe4bb5b5087",
+  "name": "Eternal Eruption of Pale Mountain",
+  "why": "\"Activate—Lava Bomb\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "3b57b2eece15d7a95ea48020",
+  "name": "Eternal Eruption of Sakalayo",
+  "why": "\"Activate—Lava Bomb\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6fe0106424bcac1805d03728",
+  "name": "Explorer's Yurt",
+  "why": "\"Activate—Unroll\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d06653c063162d0307465d24",
+  "name": "Eye of Fortune",
+  "why": "\"Activate—Luck Beyond Sight\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "1d07e9a9f63704fee5920108",
+  "name": "Aeon Stone (Peering)",
+  "why": "\"shades of purple light provide dim light in a 30-foot radius\", only in bright light, so it is applied by hand",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aeon Stone (Peering)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "99ab7f53a6706ce18295bbc6",
+  "name": "Antimagic Oil",
+  "why": "The immunity lasts 1 minute",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Antimagic Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "29f5ae93235392486a00a74c",
+  "name": "Arboreal Boots (Greater)",
+  "why": "\"a 10-foot climb Speed while climbing plants or fungi\": only then, so a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "climbing-plants-or-fungi"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speed",
+     "modifierType": "none",
+     "field": "climb",
+     "value": "10",
+     "predicate": [
+      "climbing-plants-or-fungi"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "e9b12752757704c7bae0a13e",
+  "name": "Bloodletting Kukri",
+  "why": "\"On a critical hit, the kukri deals 1d8 persistent bleed damage\": critical hits of this weapon only; \"you also gain 1d8 temporary Hit Points\"",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.critical",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "1d8 bleed-persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "1d8 temporary Hit Points",
+    "kind": "heal",
+    "formula": "1d8 temp"
+   }
+  ]
+ },
+ {
+  "id": "41ccb6967a2f062f248effa1",
+  "name": "Candle of Truth",
+  "why": "A 10-foot aura with \"a –4 status penalty to Lie\" for 10 minutes",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Candle of Truth"
+    }
+   }
+  ]
+ },
+ {
+  "id": "785a27dd02a9e5ad3f4b2196",
+  "name": "Cat's Eye Elixir",
+  "why": "The benefit lasts \"the next minute\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Cat's Eye Elixir"
+    }
+   }
+  ]
+ },
+ {
+  "id": "12c236c5b24b66e16502cdbb",
+  "name": "Channel Protection Amulet",
+  "why": "\"resistance 5 against damage from Harm spells if you're living, or against Heal spells if you're undead\": nothing said which damage it covers",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.definition",
+    "to": "[{\"or\": [{\"and\": [\"item:slug:harm\", {\"not\": \"self:trait:undead\"}]}, {\"and\": [\"item:slug:heal\", \"self:trait:undead\"]}]}]"
+   }
+  ]
+ },
+ {
+  "id": "4e7871c29bdfe38a502fdf10",
+  "name": "Charm of Resistance",
+  "why": "\"resistance 5 against one type of energy damage: acid, cold, electricity, fire, or sonic\": the type was never asked",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a damage type.",
+     "predicate": "",
+     "flag": "charmOfResistance",
+     "options": [
+      {
+       "_id": "5407b4d6b2d239a375e6a42b",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acid",
+        "value": [
+         {
+          "_id": "15942cfcc29c524bf244870b",
+          "name": "Acid",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 6,
+           "modifiers": [
+            {
+             "_id": "eb4792b87b65b91fbc7ad7b0",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Acid",
+              "value": "5"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "31d3f6b0b39d4af83583d4ed",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": [
+         {
+          "_id": "06f8c7fa248a6fdb1a54e0de",
+          "name": "Cold",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 6,
+           "modifiers": [
+            {
+             "_id": "712638b897150103c2f3b9e6",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Cold",
+              "value": "5"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "a6ebb9d63bf429bbbebe9ef0",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "electricity",
+        "value": [
+         {
+          "_id": "d5d4b2cd26050c1e518a3128",
+          "name": "Electricity",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 6,
+           "modifiers": [
+            {
+             "_id": "e2d02f559662cf6c48d49482",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Electricity",
+              "value": "5"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "801f25b6fe69237020db8b6b",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": [
+         {
+          "_id": "73b0720136083b8b4ea20f41",
+          "name": "Fire",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 6,
+           "modifiers": [
+            {
+             "_id": "949e22e864d4198f50d91ea5",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Fire",
+              "value": "5"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "d2b57b8ade348d50cd001f79",
+       "name": "Sonic",
+       "label": "Sonic",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "sonic",
+        "value": [
+         {
+          "_id": "12e2fa406ea5f27ddb5f7771",
+          "name": "Sonic",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 6,
+           "modifiers": [
+            {
+             "_id": "50b3c8d4c625d8dd53f5f747",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Sonic",
+              "value": "5"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "7ac1a98cda526df42391ecf7",
+  "name": "Charm of Resistance (Greater)",
+  "why": "\"resistance 10 against one type of energy damage: acid, cold, electricity, fire, or sonic\": the type was never asked",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a damage type.",
+     "predicate": "",
+     "flag": "charmOfResistance",
+     "options": [
+      {
+       "_id": "09d94e01fa5ce1b3f7b9194f",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acid",
+        "value": [
+         {
+          "_id": "14bdaf03f1dc2f88f90abbb1",
+          "name": "Acid",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "76bbb98abf5c6388c9571206",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Acid",
+              "value": "10"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "cd89480c08553bc5934de28d",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": [
+         {
+          "_id": "35c9500f66378d723d2b940d",
+          "name": "Cold",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "f42cae9a8fa314f0f5b916d8",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Cold",
+              "value": "10"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "48936d14446045f6e79d2cd5",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "electricity",
+        "value": [
+         {
+          "_id": "6bf9c25ceeb6a784cd66f917",
+          "name": "Electricity",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "d709c9ad163a4f7105e4a33a",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Electricity",
+              "value": "10"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "ff23e97929e04409a0bcaea2",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": [
+         {
+          "_id": "c6aaa88a91850f6747145379",
+          "name": "Fire",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "bca9985a7b8801f18adfe8ab",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Fire",
+              "value": "10"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "260f8cd944c33a0ee56aa9f9",
+       "name": "Sonic",
+       "label": "Sonic",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "sonic",
+        "value": [
+         {
+          "_id": "c1dbd356a203bc581da30cde",
+          "name": "Sonic",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance (Greater).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 10,
+           "modifiers": [
+            {
+             "_id": "66180a301fe16fe8ffff6f6d",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Sonic",
+              "value": "10"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "532dd724fc2fff78020bc495",
+  "name": "Charm of Resistance (Major)",
+  "why": "\"resistance 15 against one type of energy damage: acid, cold, electricity, fire, or sonic\": the type was never asked",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a damage type.",
+     "predicate": "",
+     "flag": "charmOfResistance",
+     "options": [
+      {
+       "_id": "5f4fbed4e76b069f0ec2a5d0",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acid",
+        "value": [
+         {
+          "_id": "d05ca989e1b80aa9cdb9f704",
+          "name": "Acid",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance (Major).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 14,
+           "modifiers": [
+            {
+             "_id": "3223ebbf55794214d768e3cb",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Acid",
+              "value": "15"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "620478500ad45562f311a55b",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": [
+         {
+          "_id": "b83b36df76ce670fc9e33dce",
+          "name": "Cold",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance (Major).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 14,
+           "modifiers": [
+            {
+             "_id": "d48571f163063539410a7c21",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Cold",
+              "value": "15"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "4e020d00fa896b400fbee1c4",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "electricity",
+        "value": [
+         {
+          "_id": "5f26de40920469c1bc3da12c",
+          "name": "Electricity",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance (Major).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 14,
+           "modifiers": [
+            {
+             "_id": "e59b5b70970625e73db2d888",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Electricity",
+              "value": "15"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "523be2535c2687f17e880a6a",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": [
+         {
+          "_id": "d6b8bd197254079679bd267b",
+          "name": "Fire",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance (Major).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 14,
+           "modifiers": [
+            {
+             "_id": "96a04edf11c4ec777fa0a6f9",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Fire",
+              "value": "15"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "4007d629d224398676035441",
+       "name": "Sonic",
+       "label": "Sonic",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "sonic",
+        "value": [
+         {
+          "_id": "ba941d92d0bfb62ac9110d29",
+          "name": "Sonic",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Charm of Resistance (Major).</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 14,
+           "modifiers": [
+            {
+             "_id": "d7023036b473c24ca2c0ba03",
+             "name": "New Modifier",
+             "unidentifiedName": "Modifier",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "active": true,
+              "valueType": "number",
+              "type": "resistance",
+              "modifierType": "none",
+              "field": "Sonic",
+              "value": "15"
+             },
+             "fields": {
+              "itemOnly": {
+               "hidden": true
+              },
+              "adjustDegreeOfSuccessBox": {
+               "hidden": true
+              },
+              "adjustModifierBox": {
+               "hidden": true
+              },
+              "activeEffectBox": {
+               "hidden": true
+              },
+              "rollOptionBox": {
+               "hidden": true
+              },
+              "iwrBox": {
+               "hidden": true
+              },
+              "rollNoteBox": {
+               "hidden": true
+              },
+              "field": {
+               "hidden": true
+              },
+              "fieldAllChecks": {
+               "hidden": true
+              },
+              "fieldAttack": {
+               "hidden": true
+              },
+              "fieldAttribute": {
+               "hidden": true
+              },
+              "fieldSave": {
+               "hidden": true
+              },
+              "fieldSkill": {
+               "hidden": true
+              },
+              "modifierType": {
+               "hidden": true
+              },
+              "value": {
+               "hidden": false
+              },
+              "valueType": {
+               "hidden": false
+              }
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c3048c310f8d9f1996a7f7c0",
+  "name": "Crying Angel Pendant",
+  "why": "\"with a +1 item bonus to the check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Crying Angel Pendant"
+    }
+   }
+  ]
+ },
+ {
+  "id": "74741e390eb59af4e34c9288",
+  "name": "Dragonslayer's Shield",
+  "why": "\"While raised, this steel shield grants its circumstance bonus to Reflex saves against area effects\": a toggle for an area effect",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "dragonslayers-shield:area-effect"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "reflex",
+     "value": 2,
+     "predicate": [
+      "self:shield:raised",
+      "dragonslayers-shield:area-effect"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "44814d91573dd5a92f7d68e0",
+  "name": "Dread Ampoule (Lesser)",
+  "why": "\"On a hit, the target becomes Frightened 1, or Frightened 2 on a critical hit\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target becomes frightened 1.",
+     "itemOnly": true,
+     "outcome": "success"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target becomes frightened 2.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cc76e419b1a718cae987c5c9",
+  "name": "Dread Ampoule (Moderate)",
+  "why": "\"On a hit, the target becomes Frightened 1, or Frightened 2 on a critical hit\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target becomes frightened 1.",
+     "itemOnly": true,
+     "outcome": "success"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target becomes frightened 2.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f3cac443430dfb082e4ccc3d",
+  "name": "Dread Ampoule (Greater)",
+  "why": "\"On a hit, the target becomes Frightened 1, or Frightened 2 on a critical hit\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target becomes frightened 1.",
+     "itemOnly": true,
+     "outcome": "success"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target becomes frightened 2.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3412a5968f1d0f7e6523c3d6",
+  "name": "Dread Ampoule (Major)",
+  "why": "\"On a hit, the target becomes Frightened 1, or Frightened 2 on a critical hit\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target becomes frightened 1.",
+     "itemOnly": true,
+     "outcome": "success"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target becomes frightened 2.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   }
+  ]
+ },
+ {
+  "id": "697cfc50aa44a62dcb249eb5",
+  "name": "Eyes of the Cat",
+  "why": "\"low-light vision\": the low-light-or-darkvision type gave darkvision to a wearer who already has low-light vision",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.type",
+    "to": "sense"
+   },
+   {
+    "set": "data.modifiers[1].data.field",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[1].data.valueType",
+    "to": "string"
+   },
+   {
+    "set": "data.modifiers[1].data.value",
+    "to": "Low-Light"
+   }
+  ]
+ },
+ {
+  "id": "507a1b42cb0e1f3d6d8cb89a",
+  "name": "Energy Breath Potion (Acid, Lesser)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Acid, Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2832d67d488f74edfae33aa9",
+  "name": "Energy Breath Potion (Acid, Moderate)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Acid, Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "15445c691ac24d2f17f08298",
+  "name": "Energy Breath Potion (Acid, Greater)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Acid, Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7611d41489ede3a27e3dc8d1",
+  "name": "Energy Breath Potion (Cold, Lesser)",
+  "why": "\"the Energy Breath action for 1 hour\"; drinking it deals no damage, the breath's button in the text does",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Cold, Lesser)"
+    }
+   },
+   {
+    "remove": "data.damage"
+   }
+  ]
+ },
+ {
+  "id": "4d5494cc5aa0f97c5ada5dc4",
+  "name": "Energy Breath Potion (Cold, Moderate)",
+  "why": "\"the Energy Breath action for 1 hour\"; drinking it deals no damage, the breath's button in the text does",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Cold, Moderate)"
+    }
+   },
+   {
+    "remove": "data.damage"
+   }
+  ]
+ },
+ {
+  "id": "cb763750c3c997a40c2f5055",
+  "name": "Energy Breath Potion (Cold, Greater)",
+  "why": "\"the Energy Breath action for 1 hour\"; drinking it deals no damage, the breath's button in the text does",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Cold, Greater)"
+    }
+   },
+   {
+    "remove": "data.damage"
+   }
+  ]
+ },
+ {
+  "id": "45bf006a58a6f5681caf28ee",
+  "name": "Energy Breath Potion (Electricity, Lesser)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Electricity, Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1d7b98f76def1ef52d314736",
+  "name": "Energy Breath Potion (Electricity, Moderate)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Electricity, Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8f14b28fb99709c7c92ee450",
+  "name": "Energy Breath Potion (Electricity, Greater)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Electricity, Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2313a90d9f86f79dd9af14ed",
+  "name": "Energy Breath Potion (Fire, Lesser)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Fire, Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1c0aa9d8edac0c0626ab6837",
+  "name": "Energy Breath Potion (Fire, Moderate)",
+  "why": "\"the Energy Breath action for 1 hour\"; drinking it deals no damage, the breath's button in the text does",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Fire, Moderate)"
+    }
+   },
+   {
+    "remove": "data.damage"
+   }
+  ]
+ },
+ {
+  "id": "48bab8f953b3c2decacb2661",
+  "name": "Energy Breath Potion (Fire, Greater)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Fire, Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f8760fc9d77f87f452de60f7",
+  "name": "Energy Breath Potion (Sonic, Lesser)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Sonic, Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9e72675be1ecfb94cea2f921",
+  "name": "Energy Breath Potion (Sonic, Moderate)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Sonic, Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6e524782a61d5065d104c952",
+  "name": "Energy Breath Potion (Sonic, Greater)",
+  "why": "\"the Energy Breath action for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Breath Potion (Sonic, Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ec835336eaac72dc3cf7dd3d",
+  "name": "Eye of Apprehension",
+  "why": "\"roll Perception twice and use the higher result\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Eye of Apprehension"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f03a7a82cc0c69e41fb44b33",
+  "name": "Fade Band",
+  "why": "\"casts a 2nd-rank Invisibility spell on you\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Invisible"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b574cd454c2ef9b3140e11f1",
+  "name": "Alloy Orb (Low-Grade)",
+  "why": "It has the talisman trait",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Talisman"
+   }
+  ]
+ },
+ {
+  "id": "71d6771e40ce39bd9c88f434",
+  "name": "Alloy Orb (Standard-Grade)",
+  "why": "It has the talisman trait",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Talisman"
+   }
+  ]
+ },
+ {
+  "id": "802c0d1748147c029c941e19",
+  "name": "Alloy Orb (High-Grade)",
+  "why": "It has the talisman trait",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Talisman"
+   }
+  ]
+ },
+ {
+  "id": "3a678281ba37dbdd3f00b521",
+  "name": "Alloy Orb (Exquisite Standard-Grade)",
+  "why": "It has the talisman trait",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Talisman"
+   }
+  ]
+ },
+ {
+  "id": "142240221787d027bca014da",
+  "name": "Alloy Orb (Exquisite High-Grade)",
+  "why": "It has the talisman trait",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Talisman"
+   }
+  ]
+ },
+ {
+  "id": "34b07d5506d84ff1fb5a4f8b",
+  "name": "Animated",
+  "why": "\"an attack modifier of 1d20+24\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d20+24",
+    "kind": "roll",
+    "formula": "1d20+24"
+   }
+  ]
+ },
+ {
+  "id": "c8cea290a524ebbf7738bce5",
+  "name": "Beacon Shot",
+  "why": "The sparks last 1 minute",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Beacon Shot"
+    }
+   }
+  ]
+ }
+]

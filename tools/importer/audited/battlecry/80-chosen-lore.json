@@ -1,0 +1,46 @@
+[
+ {
+  "id": "3c8d521c76a6e02df5ec89d8",
+  "name": "Arcane Revolutionary",
+  "why": "\"You're trained in the Arcana skill and the Lore skill related to the settlement you liberated.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Arcana",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill related to the settlement you liberated",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9677c3013be388a3f6b9a34b",
+  "name": "Combat Chaplain",
+  "why": "\"You're trained in the Religion skill and the Lore skill associated with the deity you worship.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Religion",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill associated with the deity you worship",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ }
+]

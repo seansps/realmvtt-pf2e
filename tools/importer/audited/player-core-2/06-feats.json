@@ -1,0 +1,1837 @@
+[
+ {
+  "new": "effects",
+  "name": "Ongoing Selfishness",
+  "from": "8390c174e5806f072700cfcf",
+  "why": "\"you gain resistance to all further damage from the triggering enemy until the end of the turn ... equal to half your Selfish Shield resistance\"",
+  "record": {
+   "description": "<p>You have resistance to all further damage from the triggering enemy equal to half your Selfish Shield resistance until the end of the turn.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "all-damage {floor((floor(@record.data.level/2)+2)/2)}"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Rallying Cry",
+  "from": "5d0bd81cb0ffc1ebcd8cbd23",
+  "why": "\"these allies become quickened for 1 minute but can use the extra action only to Step, Stride, or Strike\"",
+  "record": {
+   "description": "<p>The ally is quickened for 1 minute and can use the extra action only to Step, Stride, or Strike.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "d76a7550eeaaf770aa2b2f26"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Roll the Bones of Fate (Bad)",
+  "from": "b65960195ca7c67142d44b76",
+  "why": "\"the target must roll twice on their next attack roll or skill check that takes at least one action to perform, taking the lower result\"",
+  "record": {
+   "description": "<p>The creature must roll twice on its next attack roll or skill check that takes at least one action to perform, taking the lower result. This is a misfortune effect.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "attack-roll",
+     "value": "keep-lower"
+    },
+    {
+     "type": "rollTwice",
+     "field": "skill-check",
+     "value": "keep-lower"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Selfless Parry (In the Aura)",
+  "from": "9e4710edab280e6c55730231",
+  "why": "\"allies adjacent to you gain a +1 circumstance bonus to AC\"",
+  "record": {
+   "description": "<p>Allies adjacent to you gain a +1 circumstance bonus to AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Selfless Parry",
+  "from": "9e4710edab280e6c55730231",
+  "why": "\"When you're benefiting from Dueling Parry, allies adjacent to you gain a +1 circumstance bonus to AC\"",
+  "record": {
+   "description": "<p>While you benefit from Dueling Parry, until the start of your next turn, allies adjacent to you gain a +1 circumstance bonus to AC.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "5",
+      "color": "#5E5062",
+      "faction": "friend",
+      "effectId": "bc433bc75492a65101406d1f"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "fc8b05c37d3f673a247d758a",
+  "name": "Lethal Finisher",
+  "why": "\"you forego your precise strike damage from the finisher. Instead, your target takes additional precision damage based on a Fortitude save\": the finisher toggle added the full precise strike, and the four results had no buttons",
+  "ops": [
+   {
+    "set": "data.predicateValue",
+    "to": "lethal-finisher"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Lethal Finisher (sets the finisher option)",
+     "type": "rollOption",
+     "predicate": [
+      "lethal-finisher"
+     ],
+     "option": "finisher"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Lethal Finisher (no precise strike damage)",
+     "type": "adjustModifier",
+     "value": "0",
+     "predicate": [
+      "lethal-finisher"
+     ],
+     "targetSlug": "finisher",
+     "adjustMode": "override",
+     "field": ""
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "12d6 precision damage",
+    "kind": "damage",
+    "formula": "12d6 precision",
+    "damageKind": "precision"
+   },
+   {
+    "button": "data.description",
+    "find": "18d6 precision damage",
+    "kind": "damage",
+    "formula": "18d6 precision",
+    "damageKind": "precision"
+   },
+   {
+    "button": "data.description",
+    "find": "deal 6 precision damage",
+    "kind": "damage",
+    "formula": "6 precision",
+    "damageKind": "precision"
+   },
+   {
+    "button": "data.description",
+    "find": "deal 6d6 precision damage",
+    "kind": "damage",
+    "formula": "6d6 precision",
+    "damageKind": "precision"
+   }
+  ]
+ },
+ {
+  "id": "01e3f4e6671d23b78cbc322e",
+  "name": "Lighter than Air",
+  "why": "\"If you are cursebound 3 or greater, you gain a +10-foot status bonus to your fly Speed\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Lighter than Air (cursebound 3)",
+     "type": "speedBonus",
+     "value": 10,
+     "predicate": [
+      {
+       "gte": [
+        "self:condition:cursebound",
+        3
+       ]
+      }
+     ],
+     "field": "fly",
+     "modifierType": "status"
+    }
+   }
+  ]
+ },
+ {
+  "id": "62747893114d1be936ea397f",
+  "name": "Linguist Dedication",
+  "why": "\"if you were already trained in Society, you instead become an expert in Society\": the Expert choice gave nothing",
+  "ops": [
+   {
+    "set": "data.choices[0].data.options[Expert].data.value[0].data.proficiencies",
+    "to": [
+     {
+      "_id": "a4807a1f-2cea-56bc-bd96-b6408b3a42a5",
+      "name": "Proficiency",
+      "unidentifiedName": "Proficiency",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "name": "society",
+       "rank": "2"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2e98e0a31d9db4ed3e13194e",
+  "name": "Lizardfolk Lore",
+  "why": "\"trained proficiency rank in Survival and either Nature or Occultism\": Nature was given without asking",
+  "ops": [
+   {
+    "remove": "data.proficiencies[0]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a skill to become trained in.",
+     "flag": "lizardfolkLoreSkill",
+     "options": [
+      {
+       "_id": "d49f4775-b7d5-5c44-877b-07c0c65d168a",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "a53492c8-db2a-5107-a583-4548d434cb35",
+          "name": "Lizardfolk Lore (Nature)",
+          "unidentifiedName": "Lizardfolk Lore (Nature)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Lizardfolk Lore</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "1939082f-0f8f-568a-8d58-4757aa783808",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "nature"
+       }
+      },
+      {
+       "_id": "2edb0d07-f28a-5726-85f9-fc41f907b718",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "a8d20eb6-7352-5910-9a36-6ef4c54e6320",
+          "name": "Lizardfolk Lore (Occultism)",
+          "unidentifiedName": "Lizardfolk Lore (Occultism)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Lizardfolk Lore</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "ancestryfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "fb355a85-6312-5abc-bff0-1211efce2cf2",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "occultism"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "51a84fe8011afe6ed5aabf83",
+  "name": "Magic Ammunition",
+  "why": "No printed frequency: once per round is Transform Ammunition's, which keeps it",
+  "ops": [
+   {
+    "remove": "data.frequency"
+   }
+  ]
+ },
+ {
+  "id": "ded261913e6a01d76ddcd0e7",
+  "name": "Marsh Runner",
+  "why": "\"when you use the Acrobatics skill to Balance on narrow surfaces or uneven marshy ground ... if you roll a success on the Acrobatics check, you get a critical success instead\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "marsh-runner"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Marsh Runner (Balance on marshy ground)",
+     "type": "adjustDegreeOfSuccess",
+     "predicate": [
+      "action:balance",
+      "marsh-runner"
+     ],
+     "field": "acrobatics",
+     "fieldAdjust": "acrobatics",
+     "adjustment": {
+      "all": "none",
+      "success": "one-degree-better",
+      "failure": "none",
+      "criticalFailure": "none"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "41750be38d82780b6e67a443",
+  "name": "Marshal Dedication",
+  "why": "\"Choose Diplomacy or Intimidation. You become trained in that skill\": the Intimidation choice was misspelled (imtimidation-trained), so it trained nothing",
+  "ops": [
+   {
+    "set": "data.choices[0].data.options[2].data.slug",
+    "to": "intimidation-trained"
+   }
+  ]
+ },
+ {
+  "id": "e73d58c036ec181e6f03087e",
+  "name": "Master Eldritch Archer Spellcasting",
+  "why": "\"You gain the master spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the master spellcasting benefits.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   }
+  ]
+ },
+ {
+  "id": "909d40ddc47e27e6246e9567",
+  "name": "Master Oracle Spellcasting",
+  "why": "\"You gain the master spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the master spellcasting benefits.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   }
+  ]
+ },
+ {
+  "id": "d11e530cec116edb2d3de737",
+  "name": "Master Sorcerer Spellcasting",
+  "why": "\"You gain the master spellcasting benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the benefits.",
+    "to": "You gain the master spellcasting benefits.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   }
+  ]
+ },
+ {
+  "id": "235d82c7435ec2ee51f5975b",
+  "name": "Meddling Futures",
+  "why": "\"Roll 1d4 to see what type of spirit is drawn to you\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d4",
+    "kind": "roll",
+    "formula": "1d4"
+   }
+  ]
+ },
+ {
+  "id": "f61a1fa3b0396bfde4a8fbe8",
+  "name": "Monastic Archer Stance",
+  "why": "\"You can use Flurry of Blows with these bows\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You can use  with these bows",
+    "to": "You can use Flurry of Blows with these bows",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "Flurry of Blows",
+    "kind": "link",
+    "type": "features",
+    "name": "Flurry of Blows"
+   }
+  ]
+ },
+ {
+  "id": "a453616e201b12581a904c9c",
+  "name": "Monk Dedication",
+  "why": "\"You become trained in unarmed attacks ... You become trained in your choice of Acrobatics or Athletics ... You become trained in monk class DC\": none was given",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "unarmed",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a skill to become trained in.",
+     "flag": "monkDedicationSkill",
+     "options": [
+      {
+       "_id": "96bba660-eeae-5757-90b2-b69897667c7b",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "9599d21e-cfd2-57cf-ae8c-c90acfd8734b",
+          "name": "Monk Dedication (Acrobatics)",
+          "unidentifiedName": "Monk Dedication (Acrobatics)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Monk Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "9c5e69b8-a244-5855-a532-2b078708104b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "acrobatics"
+       }
+      },
+      {
+       "_id": "d2944fc4-8b09-56d1-bcd6-dcc0bd1047eb",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "d32e4a2e-0531-5a79-b24c-de80789b2eae",
+          "name": "Monk Dedication (Athletics)",
+          "unidentifiedName": "Monk Dedication (Athletics)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Monk Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "8b9407b8-668b-5368-a464-a451ccb8fe1f",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "athletics"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "562c94fecef4191c16acf4a0",
+  "name": "Monk's Flurry",
+  "why": "\"You gain the Flurry of Blows action\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the  action.",
+    "to": "You gain the Flurry of Blows action.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "Flurry of Blows",
+    "kind": "link",
+    "type": "features",
+    "name": "Flurry of Blows",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "e78d311ab2d50c02ae873693",
+  "name": "Mountain Quake",
+  "why": "The stance's effect is Stance: Mountain Stance, so the Dexterity cap never applied",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "self:effect:stance-mountain-stance"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "296707904f08243c87e77cf9",
+  "name": "Mountain Stronghold",
+  "why": "The stance's effect is Stance: Mountain Stance, so the Dexterity cap of +1 never applied",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "self:effect:stance-mountain-stance",
+     {
+      "not": "feat:mountain-quake"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "25a5aa767427d2345cfb0d69",
+  "name": "Mutant Innervation",
+  "why": "\"You also gain the mutagen's item bonus to Deception, Diplomacy, Intimidation, Medicine, Nature, Performance, Religion, and Survival checks\" (cognitive mutagen: +1, +2, +3 or +4)",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive: Deception)",
+     "type": "skillBonus",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "self:effect:cognitive-mutagen-lesser",
+        "self:effect:cognitive-mutagen-moderate",
+        "self:effect:cognitive-mutagen-greater",
+        "self:effect:cognitive-mutagen-major"
+       ]
+      }
+     ],
+     "field": "deception",
+     "fieldSkill": "deception",
+     "modifierType": "item",
+     "slug": "mutant-innervation-cognitive"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive: Diplomacy)",
+     "type": "skillBonus",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "self:effect:cognitive-mutagen-lesser",
+        "self:effect:cognitive-mutagen-moderate",
+        "self:effect:cognitive-mutagen-greater",
+        "self:effect:cognitive-mutagen-major"
+       ]
+      }
+     ],
+     "field": "diplomacy",
+     "fieldSkill": "diplomacy",
+     "modifierType": "item",
+     "slug": "mutant-innervation-cognitive"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive: Intimidation)",
+     "type": "skillBonus",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "self:effect:cognitive-mutagen-lesser",
+        "self:effect:cognitive-mutagen-moderate",
+        "self:effect:cognitive-mutagen-greater",
+        "self:effect:cognitive-mutagen-major"
+       ]
+      }
+     ],
+     "field": "intimidation",
+     "fieldSkill": "intimidation",
+     "modifierType": "item",
+     "slug": "mutant-innervation-cognitive"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive: Medicine)",
+     "type": "skillBonus",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "self:effect:cognitive-mutagen-lesser",
+        "self:effect:cognitive-mutagen-moderate",
+        "self:effect:cognitive-mutagen-greater",
+        "self:effect:cognitive-mutagen-major"
+       ]
+      }
+     ],
+     "field": "medicine",
+     "fieldSkill": "medicine",
+     "modifierType": "item",
+     "slug": "mutant-innervation-cognitive"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive: Nature)",
+     "type": "skillBonus",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "self:effect:cognitive-mutagen-lesser",
+        "self:effect:cognitive-mutagen-moderate",
+        "self:effect:cognitive-mutagen-greater",
+        "self:effect:cognitive-mutagen-major"
+       ]
+      }
+     ],
+     "field": "nature",
+     "fieldSkill": "nature",
+     "modifierType": "item",
+     "slug": "mutant-innervation-cognitive"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive: Performance)",
+     "type": "skillBonus",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "self:effect:cognitive-mutagen-lesser",
+        "self:effect:cognitive-mutagen-moderate",
+        "self:effect:cognitive-mutagen-greater",
+        "self:effect:cognitive-mutagen-major"
+       ]
+      }
+     ],
+     "field": "performance",
+     "fieldSkill": "performance",
+     "modifierType": "item",
+     "slug": "mutant-innervation-cognitive"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive: Religion)",
+     "type": "skillBonus",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "self:effect:cognitive-mutagen-lesser",
+        "self:effect:cognitive-mutagen-moderate",
+        "self:effect:cognitive-mutagen-greater",
+        "self:effect:cognitive-mutagen-major"
+       ]
+      }
+     ],
+     "field": "religion",
+     "fieldSkill": "religion",
+     "modifierType": "item",
+     "slug": "mutant-innervation-cognitive"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive: Survival)",
+     "type": "skillBonus",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "self:effect:cognitive-mutagen-lesser",
+        "self:effect:cognitive-mutagen-moderate",
+        "self:effect:cognitive-mutagen-greater",
+        "self:effect:cognitive-mutagen-major"
+       ]
+      }
+     ],
+     "field": "survival",
+     "fieldSkill": "survival",
+     "modifierType": "item",
+     "slug": "mutant-innervation-cognitive"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive moderate: +2)",
+     "type": "adjustModifier",
+     "value": "2",
+     "predicate": [
+      "self:effect:cognitive-mutagen-moderate"
+     ],
+     "targetSlug": "mutant-innervation-cognitive",
+     "adjustMode": "upgrade",
+     "field": ""
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive greater: +3)",
+     "type": "adjustModifier",
+     "value": "3",
+     "predicate": [
+      "self:effect:cognitive-mutagen-greater"
+     ],
+     "targetSlug": "mutant-innervation-cognitive",
+     "adjustMode": "upgrade",
+     "field": ""
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Mutant Innervation (Cognitive major: +4)",
+     "type": "adjustModifier",
+     "value": "4",
+     "predicate": [
+      "self:effect:cognitive-mutagen-major"
+     ],
+     "targetSlug": "mutant-innervation-cognitive",
+     "adjustMode": "upgrade",
+     "field": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "5d67ad2abe925c8b7deed8da",
+  "name": "Necromantic Physiology",
+  "why": "\"If you have a different ability that would improve the save in this way (such as the Battle Hardened fighter class feature), if you roll a critical failure on the save you get a failure instead\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Necromantic Physiology (critical failure to failure vs disease, with Battle Hardened or the like)",
+     "type": "adjustDegreeOfSuccess",
+     "predicate": [
+      "item:trait:disease",
+      {
+       "or": [
+        "feature:battle-hardened",
+        "feature:juggernaut",
+        "feat:divine-health"
+       ]
+      }
+     ],
+     "field": "saving-throw",
+     "fieldAdjust": "saving-throw",
+     "adjustment": {
+      "all": "none",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e15511bb828851de1299d78a",
+  "name": "Parthenogenic Hatchling",
+  "why": "\"If you have a different ability that would improve the save in this way (such as the Battle Hardened fighter class feature), if you roll a critical failure on the save you get a failure instead\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Parthenogenic Hatchling (critical failure to failure vs disease, with Battle Hardened or the like)",
+     "type": "adjustDegreeOfSuccess",
+     "predicate": [
+      "item:trait:disease",
+      {
+       "or": [
+        "feature:battle-hardened",
+        "feature:juggernaut",
+        "feat:divine-health"
+       ]
+      }
+     ],
+     "field": "saving-throw",
+     "fieldAdjust": "saving-throw",
+     "adjustment": {
+      "all": "none",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "a042e3efa1571235ec091549",
+  "name": "Nudge the Scales",
+  "why": "\"if you align yourself with death, you gain the void healing ability\": the toggle did nothing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": []
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "nudge-the-scales:death"
+    }
+   },
+   {
+    "set": "data.toggleOptions[0].name",
+    "to": "Aligned with death"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Nudge the Scales (aligned with death)",
+     "type": "voidHealing",
+     "predicate": [
+      "nudge-the-scales:death"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7de5cdbc78b1a359c75344ce",
+  "name": "Numb to Death",
+  "why": "\"The first time each day that you regain Hit Points while you are dying, you gain a circumstance bonus to the number of Hit Points you regain equal to your level\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "numb-to-death"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Numb to Death (first healing of the day while dying)",
+     "type": "healingReceivedBonus",
+     "value": "@actor.level",
+     "predicate": [
+      "numb-to-death",
+      "self:condition:dying"
+     ],
+     "field": "",
+     "modifierType": "circumstance"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6e9c44c6891b31ebb880f0e7",
+  "name": "One-Inch Punch",
+  "why": "\"If you spend two actions ... You can instead spend 3 actions\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "twoToThreeActions"
+   }
+  ]
+ },
+ {
+  "id": "8390c174e5806f072700cfcf",
+  "name": "Ongoing Selfishness",
+  "why": "\"After you use Selfish Shield, you gain resistance to all further damage from the triggering enemy until the end of the turn\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Ongoing Selfishness"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eca5407b4d282fd695745c14",
+  "name": "Ongoing Strategy",
+  "why": "\"On any Strike for which you didn't Devise a Stratagem\": the old condition was never set, so this was added on top of strategic strike",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "class:investigator",
+     {
+      "not": "target:mark:devise-a-stratagem"
+     },
+     {
+      "or": [
+       "item:trait:agile",
+       "item:trait:finesse",
+       {
+        "and": [
+         "item:ranged",
+         {
+          "not": "item:thrown-melee"
+         }
+        ]
+       },
+       "item:base:sap",
+       {
+        "and": [
+         "feat:takedown-expert",
+         "item:group:club",
+         "item:hands-held:1"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6b434ee6f17d1751aab99837",
+  "name": "Oversized Throw",
+  "why": "\"if you have weapon specialization in simple weapons\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "if you have  in simple weapons",
+    "to": "if you have weapon specialization in simple weapons",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   }
+  ]
+ },
+ {
+  "id": "8ae8a2025d49baa0b83c889c",
+  "name": "Party Crasher",
+  "why": "\"1d4 hours\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d4",
+    "kind": "roll",
+    "formula": "1d4"
+   }
+  ]
+ },
+ {
+  "id": "38996610332a0ce35dab5403",
+  "name": "Perfection's Path",
+  "why": "\"Choose one saving throw (Fortitude, Reflex, or Will) ... Your proficiency rank in the chosen saving throw increases to master\": nothing was asked or given",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a saving throw in which you are an expert.",
+     "flag": "perfectionsPath",
+     "options": [
+      {
+       "_id": "e8100ec8-5026-5d4d-be0e-4352b0db763c",
+       "name": "Fortitude",
+       "label": "Fortitude",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "51f1135f-369a-5cc5-9c45-f02887eb525f",
+          "name": "Perfection's Path (Fortitude)",
+          "unidentifiedName": "Perfection's Path (Fortitude)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Perfection's Path</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 12,
+           "proficiencies": [
+            {
+             "_id": "206a2e6a-523e-551f-a1b5-838526da4653",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "fortitude",
+              "rank": "3"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "fortitude"
+       }
+      },
+      {
+       "_id": "84a61122-f228-523c-957b-4ff76f8a3f20",
+       "name": "Reflex",
+       "label": "Reflex",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "a640f017-2a62-5742-9e3f-131265f3221c",
+          "name": "Perfection's Path (Reflex)",
+          "unidentifiedName": "Perfection's Path (Reflex)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Perfection's Path</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 12,
+           "proficiencies": [
+            {
+             "_id": "8161f509-d5f9-5270-a87c-f182690b5da0",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "reflex",
+              "rank": "3"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "reflex"
+       }
+      },
+      {
+       "_id": "9882af08-0dab-55e7-9fa0-333695ef813e",
+       "name": "Will",
+       "label": "Will",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [
+         {
+          "_id": "6e76e6f9-d478-5f56-ab17-e4855afe6a0c",
+          "name": "Perfection's Path (Will)",
+          "unidentifiedName": "Perfection's Path (Will)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Perfection's Path</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 12,
+           "proficiencies": [
+            {
+             "_id": "b3110803-9621-5f80-82df-d747e55d42da",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "will",
+              "rank": "3"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "slug": "will"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "296528d848665a1b37f1c1e9",
+  "name": "Pilgrim's Token",
+  "why": "\"You gain a wooden religious symbol for your deity for free\": it was given only to a 1st-level character",
+  "ops": [
+   {
+    "remove": "data.providesItems[0].data.predicate"
+   }
+  ]
+ },
+ {
+  "id": "224e70363cf72953495f3b29",
+  "name": "Pinning Fire",
+  "why": "\"You use Flurry of Blows\": the linked words were lost; the Reflex save had no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You use  to make",
+    "to": "You use Flurry of Blows to make",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "Flurry of Blows",
+    "kind": "link",
+    "type": "features",
+    "name": "Flurry of Blows"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex"
+   }
+  ]
+ },
+ {
+  "id": "584bb5058d6e2f282879dedd",
+  "name": "Pirate Combat Training",
+  "why": "\"You gain either the Combat Climber or Underwater Marauder skill feat\": nothing was asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a skill feat.",
+     "flag": "pirateCombatTraining",
+     "query": {
+      "type": "feats",
+      "query": {
+       "name": {
+        "$in": [
+         "Combat Climber",
+         "Underwater Marauder"
+        ]
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "8550628ea002604ce7c43438",
+  "name": "Pirate Dedication",
+  "why": "\"You gain the Additional Lore general feat for Sailing Lore or for a specific coastal city\"",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Additional Lore",
+     "level": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "e496a3f643db6ed10b4dd629",
+  "name": "Poisoner Dedication",
+  "why": "\"You gain the advanced alchemy benefits\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You gain the .",
+    "to": "You gain the advanced alchemy benefits.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "advanced alchemy benefits",
+    "kind": "link",
+    "type": "features",
+    "name": "Advanced Alchemy"
+   }
+  ]
+ },
+ {
+  "id": "4c56f361b20a9b5f3eccc1cc",
+  "name": "Quick Fix",
+  "why": "\"the ability to Affix a Talisman as a 3-action activity\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "ability to  as a 3-action",
+    "to": "ability to Affix a Talisman as a 3-action",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "Affix a Talisman",
+    "kind": "link",
+    "type": "actions",
+    "name": "Affix a Talisman"
+   }
+  ]
+ },
+ {
+  "id": "50f946fd59d2b47f36213d82",
+  "name": "Radiant Armament",
+  "why": "\"add the astral and brilliant property runes ... holy rune ... unholy rune\": the linked names were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "add the  and  property runes",
+    "to": "add the astral and brilliant property runes",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "mend": "data.description",
+    "find": "If you're holy, also add the  rune",
+    "to": "If you're holy, also add the holy rune",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "mend": "data.description",
+    "find": "if you're unholy, also add the  rune",
+    "to": "if you're unholy, also add the unholy rune",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "astral",
+    "kind": "link",
+    "type": "items",
+    "name": "Astral"
+   },
+   {
+    "button": "data.description",
+    "find": "brilliant",
+    "kind": "link",
+    "type": "items",
+    "name": "Brilliant"
+   },
+   {
+    "button": "data.description",
+    "find": "unholy rune",
+    "kind": "link",
+    "type": "items",
+    "name": "Unholy"
+   },
+   {
+    "button": "data.description",
+    "find": "holy rune",
+    "kind": "link",
+    "type": "items",
+    "name": "Holy"
+   }
+  ]
+ },
+ {
+  "id": "14d224893f79ef0e5503d8b4",
+  "name": "Rallying Charge (Marshal)",
+  "why": "\"each ally within 60 feet who saw you hit gains temporary Hit Points equal to your Charisma modifier\": a button with your modifier, since the effect is on the ally",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Rallying Charge (temporary Hit Points)",
+     "type": "actionTempHp",
+     "value": "@actor.abilities.cha.mod",
+     "predicate": [
+      "action:rallying-charge-(marshal)"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5d0bd81cb0ffc1ebcd8cbd23",
+  "name": "Rallying Cry",
+  "why": "\"All allies ... gain a number of temporary Hit Points equal to your level. In addition, these allies become quickened for 1 minute\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Rallying Cry"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Rallying Cry (temporary Hit Points)",
+     "type": "actionTempHp",
+     "value": "@actor.level",
+     "predicate": [
+      "action:rallying-cry"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2dbf1571c19761880cde56d8",
+  "name": "Rapid Affixture",
+  "why": "\"You take only 1 minute to Affix a Talisman\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "only 1 minute to .",
+    "to": "only 1 minute to Affix a Talisman.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "Affix a Talisman",
+    "kind": "link",
+    "type": "actions",
+    "name": "Affix a Talisman",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "be4515db44476fb1450d9b26",
+  "name": "Rat Form",
+  "why": "\"You gain the effects of a 1st-rank pest form spell\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Spell Effect: Pest Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9a76e0379e2a482bbeb42c7d",
+  "name": "Regurgitate Mutagen",
+  "why": "1d6 acid damage for every 2 levels with a basic Reflex save: its damage card had no Apply by Saves",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = record.data?.level || 1; const damage = `${Math.floor(level/2)}d6`; api.promptRoll('Acid Damage', `${damage} acid`, [], { rollName: 'Acid Damage', damageType: 'acid', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Acid Damage&quot;},&quot;tooltip&quot;:&quot;Acid Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Acid Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const creature = api.getSelectedOrDroppedToken()?.[0] || api.getToken(); const level = parseInt(creature?.data?.level, 10) || 1; executeDamageMacro(`${Math.max(1, Math.floor(level / 2))}d6 acid`, 'standard', 'Regurgitate Mutagen', {\\&quot;basicSave\\&quot;: {\\&quot;saveType\\&quot;: \\&quot;reflex\\&quot;, \\&quot;source\\&quot;: \\&quot;Regurgitate Mutagen\\&quot;}});&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Acid Damage&quot;},&quot;tooltip&quot;:&quot;Acid Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Acid Damage</record-link>",
+    "reason": "the converted damage button dropped its basic save, so the damage card had no Apply by Saves"
+   }
+  ]
+ },
+ {
+  "id": "122d59c1f5bdbac3af1fe297",
+  "name": "Roll the Bones of Fate",
+  "why": "The 1d4 and the Will save had no buttons, and only the Good result had an effect",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d4",
+    "kind": "roll",
+    "formula": "1d4"
+   },
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Roll the Bones of Fate (Bad)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "94d5a015d9d61979a7fdcd99",
+  "name": "Sacred Defender",
+  "why": "\"If you're holy, this resistance increases to 10 against unholy creatures, and if you're unholy it increases to 10 against holy creatures\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sacred Defender (bludgeoning, vs unholy creatures)",
+     "type": "resistance",
+     "value": "bludgeoning 10",
+     "predicate": [
+      "self:trait:holy",
+      "origin:trait:unholy"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sacred Defender (piercing, vs unholy creatures)",
+     "type": "resistance",
+     "value": "piercing 10",
+     "predicate": [
+      "self:trait:holy",
+      "origin:trait:unholy"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sacred Defender (slashing, vs unholy creatures)",
+     "type": "resistance",
+     "value": "slashing 10",
+     "predicate": [
+      "self:trait:holy",
+      "origin:trait:unholy"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sacred Defender (bludgeoning, vs holy creatures)",
+     "type": "resistance",
+     "value": "bludgeoning 10",
+     "predicate": [
+      "self:trait:unholy",
+      "origin:trait:holy"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sacred Defender (piercing, vs holy creatures)",
+     "type": "resistance",
+     "value": "piercing 10",
+     "predicate": [
+      "self:trait:unholy",
+      "origin:trait:holy"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sacred Defender (slashing, vs holy creatures)",
+     "type": "resistance",
+     "value": "slashing 10",
+     "predicate": [
+      "self:trait:unholy",
+      "origin:trait:holy"
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9ec336bd406d313b326c5bb6",
+  "name": "Scaly Hide",
+  "why": "\"or bands of force\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": " spell, or .",
+    "to": " spell, or bands of force.",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "bands of force",
+    "kind": "link",
+    "type": "items",
+    "name": "Bands of Force"
+   }
+  ]
+ },
+ {
+  "id": "7f150a5aef278d70c1cc90fc",
+  "name": "Scholastic Identification",
+  "why": "The actions were left as raw names",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "when Decipher-Writing (Deciphering Writing), no",
+    "to": "when Deciphering Writing, no",
+    "reason": "raw action name left by the conversion"
+   },
+   {
+    "mend": "data.description",
+    "find": "Society to Identify-Magic when",
+    "to": "Society to Identify Magic when",
+    "reason": "raw action name left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Deciphering Writing",
+    "kind": "link",
+    "type": "actions",
+    "name": "Decipher Writing"
+   },
+   {
+    "button": "data.description",
+    "find": "Identify Magic",
+    "kind": "link",
+    "type": "actions",
+    "name": "Identify Magic"
+   }
+  ]
+ },
+ {
+  "id": "a48686adef3596021abf0d9f",
+  "name": "Scion Transformation",
+  "why": "\"You permanently gain the effects of enlarge\": Large and clumsy 1 were missing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Scion Transformation (Large)",
+     "type": "creatureSize",
+     "value": "large",
+     "field": "",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Clumsy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "213d8b7323dde767d9f8a932",
+  "name": "Scout's Charge",
+  "why": "\"you can attempt a Stealth check instead of the Deception check\": a raw action name replaced the skill",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "attempt a Feint (Stealth) check",
+    "to": "attempt a Stealth check",
+    "reason": "raw action name left by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Stealth check",
+    "kind": "skill",
+    "skill": "stealth"
+   }
+  ]
+ },
+ {
+  "id": "9ec01dc4343fc386458066c9",
+  "name": "Security",
+  "why": "\"For 1 minute, that ally gains the benefits of shields of the spirit\": its effect wasn't on the feat",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Spell Effect: Shields of the Spirit (Security)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9e4710edab280e6c55730231",
+  "name": "Selfless Parry",
+  "why": "\"When you're benefiting from Dueling Parry, allies adjacent to you gain a +1 circumstance bonus to AC\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Selfless Parry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d8bc66bcac3f65320a57367a",
+  "name": "Shattering Strike (Monk)",
+  "why": "\"Make an unarmed Strike. It bypasses the target's resistances\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "shattering-strike"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Shattering Strike (ignore physical resistance)",
+     "type": "damageBonus",
+     "value": "ignore physical resistance",
+     "predicate": [
+      "shattering-strike",
+      "item:category:unarmed"
+     ],
+     "field": "unarmed-damage",
+     "fieldAttack": "unarmed-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Shattering Strike (ignore energy resistance)",
+     "type": "damageBonus",
+     "value": "ignore energy resistance",
+     "predicate": [
+      "shattering-strike",
+      "item:category:unarmed"
+     ],
+     "field": "unarmed-damage",
+     "fieldAttack": "unarmed-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Shattering Strike (ignore spirit resistance)",
+     "type": "damageBonus",
+     "value": "ignore spirit resistance",
+     "predicate": [
+      "shattering-strike",
+      "item:category:unarmed"
+     ],
+     "field": "unarmed-damage",
+     "fieldAttack": "unarmed-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Shattering Strike (ignore mental resistance)",
+     "type": "damageBonus",
+     "value": "ignore mental resistance",
+     "predicate": [
+      "shattering-strike",
+      "item:category:unarmed"
+     ],
+     "field": "unarmed-damage",
+     "fieldAttack": "unarmed-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Shattering Strike (ignore poison resistance)",
+     "type": "damageBonus",
+     "value": "ignore poison resistance",
+     "predicate": [
+      "shattering-strike",
+      "item:category:unarmed"
+     ],
+     "field": "unarmed-damage",
+     "fieldAttack": "unarmed-damage",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f7bd8ca1f9f489ac706b7f30",
+  "name": "Oracle Dedication",
+  "why": "\"You're trained in the spell attack modifier and spell DC statistics\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   }
+  ]
+ }
+]

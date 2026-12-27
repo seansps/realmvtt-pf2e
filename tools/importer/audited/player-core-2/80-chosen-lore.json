@@ -1,0 +1,133 @@
+[
+ {
+  "id": "d7391a7669e941285a10e8ae",
+  "name": "Blessed",
+  "why": "\"You are trained in a Lore skill associated with the deity who blessed you (such as Shelyn Lore) if you know their identi\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill associated with the deity who blessed you (Shelyn Lore)",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "38b0c39461dcd284bb509ddb",
+  "name": "Courier",
+  "why": "\"You're trained in the Society skill and the Lore skill for the city in which you were raised.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Society",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill for the city in which you were raised",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e52d28a9a0652c5cb4d92b23",
+  "name": "Pilgrim",
+  "why": "\"You're trained in the Religion skill and the Lore skill for your patron deity.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Religion",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill for your patron deity",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "43f3702ae91bf4fa0904103a",
+  "name": "Refugee (PC2)",
+  "why": "\"You're trained in the Society skill and a Lore skill related to the settlement you came from.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Society",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill related to the settlement you came from",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7b32d58e7adc8b7fe1174e5d",
+  "name": "Scavenger",
+  "why": "\"You're trained in the Survival skill and the Lore skill for the settlement you grew up scavenging in.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Survival",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill for the settlement you grew up scavenging in",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "30488fa7106f65144202a1a6",
+  "name": "Tax Collector",
+  "why": "\"You're trained in the Intimidation skill and the Lore skill for the settlement that employed you.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Intimidation",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill for the settlement that employed you",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ }
+]

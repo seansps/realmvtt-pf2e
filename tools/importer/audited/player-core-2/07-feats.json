@@ -1,0 +1,595 @@
+[
+ {
+  "id": "a527e404320fd8ebb7e1df5e",
+  "name": "Strategic Bypass",
+  "why": "\"you ignore an amount of resistance equal to your Intelligence modifier for each resistance that applies against your attack\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Strategic Bypass (ignore physical resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.abilities.int.mod physical resistance",
+     "predicate": [
+      "target:mark:devise-a-stratagem"
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Strategic Bypass (ignore energy resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.abilities.int.mod energy resistance",
+     "predicate": [
+      "target:mark:devise-a-stratagem"
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Strategic Bypass (ignore spirit resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.abilities.int.mod spirit resistance",
+     "predicate": [
+      "target:mark:devise-a-stratagem"
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Strategic Bypass (ignore mental resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.abilities.int.mod mental resistance",
+     "predicate": [
+      "target:mark:devise-a-stratagem"
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Strategic Bypass (ignore poison resistance)",
+     "type": "damageBonus",
+     "value": "ignore up to @actor.abilities.int.mod poison resistance",
+     "predicate": [
+      "target:mark:devise-a-stratagem"
+     ],
+     "field": "strike-damage",
+     "fieldAttack": "strike-damage",
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "27a539f83991f473a30e7410",
+  "name": "Stumbling Feint",
+  "why": "\"When you use Flurry of Blows\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "When you use , you can",
+    "to": "When you use Flurry of Blows, you can",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "Flurry of Blows",
+    "kind": "link",
+    "type": "features",
+    "name": "Flurry of Blows",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "e9a1a875fd56af4419b4879c",
+  "name": "Stunning Blows",
+  "why": "\"two Strikes from your Flurry of Blows\": the linked words were lost; the Fortitude save had no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "from your , you can",
+    "to": "from your Flurry of Blows, you can",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "Flurry of Blows",
+    "kind": "link",
+    "type": "features",
+    "name": "Flurry of Blows"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   }
+  ]
+ },
+ {
+  "id": "ff11cfb553c652cf9cc863e7",
+  "name": "Swashbuckler Dedication",
+  "why": "\"You also become trained in swashbuckler class DC\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "6d63aec7ee65999b27d71117",
+  "name": "Swift Guardian",
+  "why": "\"You use Call Companion\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "You use . The",
+    "to": "You use Call Companion. The",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   }
+  ]
+ },
+ {
+  "id": "841cb698f2606e6cc09e811c",
+  "name": "Talismanic Sage",
+  "why": "\"if you use Affix a Talisman to treat a new item\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "if you use  to treat",
+    "to": "if you use Affix a Talisman to treat",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "Affix a Talisman",
+    "kind": "link",
+    "type": "actions",
+    "name": "Affix a Talisman",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "id": "6faa295b73c72707269dffe5",
+  "name": "Tiger Slash",
+  "why": "\"If the attack is a critical success and deals damage, add your Strength modifier to the persistent bleed damage\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Tiger Slash (critical: bleed plus Strength)",
+     "type": "damageBonus",
+     "value": "1d4+@actor.abilities.str.mod bleed-persistent",
+     "predicate": [
+      "tiger-slash",
+      "item:slug:tiger-claw"
+     ],
+     "field": "tiger-claw-damage",
+     "fieldAttack": "tiger-claw-damage",
+     "critical": true,
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "178b3473a1fa3bc8c0cbf721",
+  "name": "To Battle!",
+  "why": "\"If you spend 1 action ... If you spend 2 actions\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "oneToTwoActions"
+   }
+  ]
+ },
+ {
+  "id": "255aafc5a4ecee4b7dd23fde",
+  "name": "Tools of the Trade",
+  "why": "\"to make nonlethal Strikes against your prey while they're off-guard\": it applied to any off-guard target",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "target:mark:hunted-prey",
+     "target:condition:off-guard",
+     {
+      "or": [
+       "item:base:bola",
+       "item:base:sap",
+       "item:base:whip"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5923537721848afeb40c882e",
+  "name": "Traditional Resistances",
+  "why": "\"You gain a +1 status bonus to AC and saves against spells and other magical effects\": the AC half was missing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "traditional-resistances"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Traditional Resistances (AC vs magic of the tradition)",
+     "type": "armorClassBonus",
+     "value": 1,
+     "predicate": [
+      "traditional-resistances"
+     ],
+     "field": "",
+     "modifierType": "status"
+    }
+   }
+  ]
+ },
+ {
+  "id": "38d544405c79ca6034aa6460",
+  "name": "Trampling Charge",
+  "why": "\"with a basic Reflex save\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "977fcbe72c0278ffbad03890",
+  "name": "Treat Condition",
+  "why": "\"Attempt a counteract check against the condition using your Medicine modifier\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "counteract check",
+    "kind": "skill",
+    "skill": "medicine",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "5c343ba92ae7b99b31f9342f",
+  "name": "Trial by Skyfire",
+  "why": "A basic Reflex save: the button had lost \"basic\"",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "718fe443a3e43649e0e0e223",
+  "name": "Tripkee Weapon Familiarity",
+  "why": "\"you treat any of these that are martial weapons as simple weapons and any that are advanced weapons as martial weapons\": both gave proficiency 0, and the tripkee trait wasn't checked",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "data.attackProficiencies.simple"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:trait:tripkee",
+       "item:trait:grippli",
+       "item:base:blowgun",
+       "item:base:dart",
+       "item:base:hatchet",
+       "item:base:scythe",
+       "item:base:shortbow",
+       "item:base:composite-shortbow"
+      ]
+     },
+     "item:category:martial"
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.value",
+    "to": "data.attackProficiencies.martial"
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:trait:tripkee",
+       "item:trait:grippli"
+      ]
+     },
+     "item:category:advanced"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "gte": [
+       "self:level",
+       5
+      ]
+     },
+     {
+      "or": [
+       "item:trait:tripkee",
+       "item:trait:grippli",
+       "item:base:blowgun",
+       "item:base:dart",
+       "item:base:hatchet",
+       "item:base:scythe",
+       "item:base:shortbow",
+       "item:base:composite-shortbow"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a175a5112bdaade786680b05",
+  "name": "Underground Network",
+  "why": "\"you get a +1 circumstance bonus to the next check to Recall Knowledge ... or a +2 circumstance bonus if you're using Underworld Lore\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "underground-network"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Underground Network",
+     "type": "skillBonus",
+     "value": 1,
+     "predicate": [
+      "underground-network",
+      "action:recall-knowledge"
+     ],
+     "field": "all",
+     "fieldSkill": "all",
+     "modifierType": "circumstance"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Underground Network (Underworld Lore)",
+     "type": "skillBonus",
+     "value": 2,
+     "predicate": [
+      "underground-network",
+      "action:recall-knowledge"
+     ],
+     "field": "underworld lore",
+     "fieldSkill": "underworld lore",
+     "modifierType": "circumstance"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9bb9c6fbbf9a910c6cba1863",
+  "name": "Unstable Concoction",
+  "why": "\"increase damage from a moderate alchemist's fire to 2d10 or healing from a moderate elixir of life to 5d8+12\": the linked words were lost",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "damage from a  to 2d10",
+    "to": "damage from a moderate alchemist's fire to 2d10",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "mend": "data.description",
+    "find": "healing from a  to 5d8+12",
+    "to": "healing from a moderate elixir of life to 5d8+12",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "moderate alchemist's fire",
+    "kind": "link",
+    "type": "items",
+    "name": "Alchemist's Fire (Moderate)"
+   },
+   {
+    "button": "data.description",
+    "find": "moderate elixir of life",
+    "kind": "link",
+    "type": "items",
+    "name": "Elixir of Life (Moderate)"
+   }
+  ]
+ },
+ {
+  "id": "424f6d710acd1a2b852f8425",
+  "name": "Ward Against Corruption",
+  "why": "\"all effects from undead or sahkils\": saves know the undead trait, not the mode",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:trait:death",
+       "item:trait:disease",
+       "origin:mode:undead",
+       "origin:trait:undead",
+       "origin:trait:sakhil",
+       "origin:trait:sahkil"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:trait:disease",
+       "item:trait:death"
+      ]
+     },
+     {
+      "or": [
+       "origin:mode:undead",
+       "origin:trait:undead",
+       "origin:trait:sakhil",
+       "origin:trait:sahkil"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f2f44329d0abfeac0e79b0ab",
+  "name": "Waters of Creation",
+  "why": "\"restoring ... Hit Points to creatures in the area\": both buttons were labeled \"shortLabel:true\" and dealt vitality damage",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = record.data?.level || 1; const damage = `${Math.floor(level/2)}d6`; api.promptRoll('shortLabel:true', `${damage} vitality`, [], { rollName: 'shortLabel:true', damageType: 'vitality', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;vitality\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;shortLabel:true&quot;},&quot;tooltip&quot;:&quot;shortLabel:true&quot;,&quot;type&quot;:&quot;macro&quot;}\">shortLabel:true</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const creature = api.getSelectedOrDroppedToken()?.[0] || api.getToken(); const level = parseInt(creature?.data?.level, 10) || 1; const dice = Math.max(1, Math.floor(level / 2)); api.promptRoll('Waters of Creation', `${dice}d6 healing`, [], { rollName: 'Waters of Creation', damageType: 'healing', tokenId: creature?._id, tokenName: creature?.name, traits: ['healing', 'vitality'] }, 'healing');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Healing (d6)&quot;},&quot;tooltip&quot;:&quot;Healing (d6)&quot;,&quot;type&quot;:&quot;macro&quot;}\">5d6</record-link>",
+    "reason": "broken button; the amount at the feat's level is from the reference text"
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = record.data?.level || 1; const damage = `${Math.floor(level/2)}d8`; api.promptRoll('shortLabel:true', `${damage} vitality`, [], { rollName: 'shortLabel:true', damageType: 'vitality', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;vitality\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;shortLabel:true&quot;},&quot;tooltip&quot;:&quot;shortLabel:true&quot;,&quot;type&quot;:&quot;macro&quot;}\">shortLabel:true</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const creature = api.getSelectedOrDroppedToken()?.[0] || api.getToken(); const level = parseInt(creature?.data?.level, 10) || 1; const dice = Math.max(1, Math.floor(level / 2)); api.promptRoll('Waters of Creation', `${dice}d8 healing`, [], { rollName: 'Waters of Creation', damageType: 'healing', tokenId: creature?._id, tokenName: creature?.name, traits: ['healing', 'vitality'] }, 'healing');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Healing (d8)&quot;},&quot;tooltip&quot;:&quot;Healing (d8)&quot;,&quot;type&quot;:&quot;macro&quot;}\">5d8</record-link>",
+    "reason": "broken button; the amount at the feat's level is from the reference text"
+   }
+  ]
+ },
+ {
+  "id": "4032a3c50dbe1828b890bb9c",
+  "name": "Well-Groomed",
+  "why": "\"such as the Battle Hardened fighter class feature ... if you roll a critical failure on the save you get a failure instead\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Well-Groomed (critical failure to failure vs disease, with Battle Hardened or the like)",
+     "type": "adjustDegreeOfSuccess",
+     "predicate": [
+      "item:trait:disease",
+      {
+       "or": [
+        "feature:battle-hardened",
+        "feature:juggernaut",
+        "feat:divine-health"
+       ]
+      }
+     ],
+     "field": "saving-throw",
+     "fieldAdjust": "saving-throw",
+     "adjustment": {
+      "all": "none",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fea092e72e06141c468edae0",
+  "name": "Whirling Throw",
+  "why": "\"Attempt an Athletics check\": the linked word was lost; the damage button was broken code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Attempt an  check against",
+    "to": "Attempt an Athletics check against",
+    "reason": "the conversion lost the linked words; restored from the reference text"
+   },
+   {
+    "button": "data.description",
+    "find": "Athletics check",
+    "kind": "skill",
+    "skill": "athletics"
+   },
+   {
+    "mend": "data.description",
+    "find": " (10+(5*@actor.abilities.str.mod) feet)",
+    "to": "",
+    "reason": "raw formula left by the conversion; the words before it say the same"
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const str = record.data?.str ?? 0; const damage = `${((Math.floor((10+(5*str))/10))}d6`; api.promptRoll('Bludgeoning Damage', `${damage} bludgeoning`, [], { rollName: 'Bludgeoning Damage', damageType: 'bludgeoning', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Bludgeoning Damage&quot;},&quot;tooltip&quot;:&quot;Bludgeoning Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Bludgeoning Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const creature = api.getSelectedOrDroppedToken()?.[0] || api.getToken(); const str = parseInt(creature?.data?.str, 10) || 0; const dice = Math.max(1, Math.floor((10 + 5 * str) / 10)); executeDamageMacro(`${dice}d6 + ${str} bludgeoning`, 'standard', 'Whirling Throw');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Bludgeoning Damage&quot;},&quot;tooltip&quot;:&quot;Bludgeoning Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Bludgeoning Damage</record-link>",
+    "reason": "the converted button had unbalanced parentheses, so it never ran, and left out the Strength modifier"
+   }
+  ]
+ },
+ {
+  "id": "dfec9a3cb06adc9915de128c",
+  "name": "Wounded Rage",
+  "why": "\"You Rage\": entering the rage gives its temporary Hit Points",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Wounded Rage (temporary Hit Points from Rage)",
+     "type": "actionTempHp",
+     "value": "@actor.level+@actor.abilities.con.mod",
+     "predicate": [
+      "action:wounded-rage",
+      {
+       "not": "self:effect:rage-temporary-hit-points-immunity"
+      }
+     ],
+     "field": "",
+     "modifierType": "none"
+    }
+   }
+  ]
+ }
+]

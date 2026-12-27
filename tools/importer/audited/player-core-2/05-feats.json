@@ -919,18 +919,13 @@
  {
   "id": "613ea39ada5af767e07e0fa2",
   "name": "Dragon's Rage Breath",
-  "why": "A basic Reflex save: the button had lost \"basic\"",
+  "why": "\"The damage type matches your instinct's dragon breath\": the button read a type nothing sets and rolled \"undefined\" damage",
   "ops": [
    {
-    "unlink": "data.description",
-    "find": "Reflex Save"
-   },
-   {
-    "button": "data.description",
-    "find": "Reflex Save",
-    "kind": "save",
-    "save": "reflex",
-    "basic": true
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = record.data?.level || 1; const damage = `${level}d6`; const damageType = record.data?.flags?.pf2e?.barbarian?.instinct?.dragon?.damageType; api.promptRoll(`${damageType} Damage`, `${damage} ${damageType}`, [], { rollName: `${damageType} Damage`, damageType: damageType, isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;area-damage\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Dynamic Damage&quot;},&quot;tooltip&quot;:&quot;Dynamic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Dynamic</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const creature = api.getSelectedOrDroppedToken()?.[0] || api.getToken(); const level = parseInt(creature?.data?.level, 10) || 1; const types = {\\&quot;adamantine\\&quot;: \\&quot;bludgeoning\\&quot;, \\&quot;brine\\&quot;: \\&quot;bludgeoning\\&quot;, \\&quot;sea\\&quot;: \\&quot;bludgeoning\\&quot;, \\&quot;conspirator\\&quot;: \\&quot;poison\\&quot;, \\&quot;horned\\&quot;: \\&quot;poison\\&quot;, \\&quot;green\\&quot;: \\&quot;poison\\&quot;, \\&quot;diabolic\\&quot;: \\&quot;fire\\&quot;, \\&quot;underworld\\&quot;: \\&quot;fire\\&quot;, \\&quot;magma\\&quot;: \\&quot;fire\\&quot;, \\&quot;brass\\&quot;: \\&quot;fire\\&quot;, \\&quot;gold\\&quot;: \\&quot;fire\\&quot;, \\&quot;red\\&quot;: \\&quot;fire\\&quot;, \\&quot;empyreal\\&quot;: \\&quot;spirit\\&quot;, \\&quot;fortune\\&quot;: \\&quot;force\\&quot;, \\&quot;mirage\\&quot;: \\&quot;mental\\&quot;, \\&quot;omen\\&quot;: \\&quot;mental\\&quot;, \\&quot;sovereign\\&quot;: \\&quot;mental\\&quot;, \\&quot;forest\\&quot;: \\&quot;piercing\\&quot;, \\&quot;crystal\\&quot;: \\&quot;piercing\\&quot;, \\&quot;sky\\&quot;: \\&quot;electricity\\&quot;, \\&quot;cloud\\&quot;: \\&quot;electricity\\&quot;, \\&quot;blue\\&quot;: \\&quot;electricity\\&quot;, \\&quot;bronze\\&quot;: \\&quot;electricity\\&quot;, \\&quot;umbral\\&quot;: \\&quot;void\\&quot;, \\&quot;black\\&quot;: \\&quot;acid\\&quot;, \\&quot;copper\\&quot;: \\&quot;acid\\&quot;, \\&quot;silver\\&quot;: \\&quot;cold\\&quot;, \\&quot;white\\&quot;: \\&quot;cold\\&quot;}; const dragon = String(creature?.data?.flags?.dragon || '').replace('-dragon', ''); executeDamageMacro(`${level}d6 ${types[dragon] || 'untyped'}`, 'standard', 'Dragon\\\\'s Rage Breath', {\\&quot;basicSave\\&quot;: {\\&quot;saveType\\&quot;: \\&quot;reflex\\&quot;, \\&quot;source\\&quot;: \\&quot;Dragon's Rage Breath\\&quot;}, \\&quot;damageSource\\&quot;: {\\&quot;area\\&quot;: true}});&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Dynamic Damage&quot;},&quot;tooltip&quot;:&quot;Dynamic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Dynamic</record-link>",
+    "reason": "broken button: its damage type came from a field that is never set"
    }
   ]
  },
@@ -949,6 +944,12 @@
     "kind": "save",
     "save": "fortitude",
     "basic": true
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = record.data?.level || 1; const damage = `${Math.ceil(level/2)}d6`; api.promptRoll('Sonic Damage', `${damage} sonic`, [], { rollName: 'Sonic Damage', damageType: 'sonic', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;area-damage\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Sonic Damage&quot;},&quot;tooltip&quot;:&quot;Sonic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Sonic</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const creature = api.getSelectedOrDroppedToken()?.[0] || api.getToken(); const level = parseInt(creature?.data?.level, 10) || 1; executeDamageMacro(`${Math.ceil(level / 2)}d6 sonic`, 'standard', 'Fleeing Shriek', {\\&quot;basicSave\\&quot;: {\\&quot;saveType\\&quot;: \\&quot;fortitude\\&quot;, \\&quot;source\\&quot;: \\&quot;Fleeing Shriek\\&quot;}, \\&quot;damageSource\\&quot;: {\\&quot;area\\&quot;: true}});&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Sonic Damage&quot;},&quot;tooltip&quot;:&quot;Sonic Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Sonic</record-link>",
+    "reason": "the converted damage button dropped its basic save, so the damage card had no Apply by Saves"
    }
   ]
  },
@@ -1289,24 +1290,13 @@
  {
   "id": "905d8a99409feb59eb8cbcc2",
   "name": "Flensing Slice",
-  "why": "\"The target becomes off-guard ... until the beginning of your next turn\", and bleed damage is persistent",
+  "why": "\"The target becomes off-guard ... until the beginning of your next turn\"",
   "ops": [
    {
     "push": "data.effects",
     "row": {
      "name": "Flensing Slice"
     }
-   },
-   {
-    "unlink": "data.description",
-    "find": "1d8 bleed Damage"
-   },
-   {
-    "button": "data.description",
-    "find": "1d8 bleed Damage",
-    "kind": "damage",
-    "formula": "1d8 bleed",
-    "damageKind": "persistent"
    }
   ]
  },
@@ -1676,6 +1666,20 @@
     "find": "1 slashing damage",
     "kind": "damage",
     "formula": "1 slashing"
+   }
+  ]
+ },
+ {
+  "id": "1413f1ad36f11e77df7f4bcc",
+  "name": "Investigator Dedication",
+  "why": "\"You also become trained in investigator class DC\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": 1
+    }
    }
   ]
  }

@@ -95,8 +95,12 @@ text says when nothing about it lasts or shows on a token.
 - The platform ignores predicates on `override`, `addEffect`, `light` and
   `choiceSet` rules.
 - `"active": false` on a modifier is an opt-in the player ticks.
-- A heritage's or background's grants and choices sit in a feature in its
-  `features`; a background's own `choices` are never asked.
+- A heritage's grants and choices sit in a feature in its `features`; a
+  background can have its own `choices`.
+- A Lore the player names: a choice with `isTextInput: true` and a `flag`, and a
+  proficiency row (or trained skill) named `{flag:<flag>} Lore`; `{choice} Lore`
+  is the feature's own first choice. "Up to half your level" in a choice's query
+  is `{"$lte": "{actor|halfLevel}"}`, your level `{"$lte": "self:level"}`.
 - A choice whose query is empty offers everything; "you gain one X feat of your
   choice" must ask which.
 - "You gain the spellcasting benefits" is a proficiency row (`spellcasting`,

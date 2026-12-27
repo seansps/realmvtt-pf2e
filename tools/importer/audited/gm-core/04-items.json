@@ -1,0 +1,2165 @@
+[
+ {
+  "new": "effects",
+  "name": "Floating Shield",
+  "from": "00f45c16c82686a7a310679f",
+  "why": "\"granting you its bonus automatically, as if you had Raised the Shield\"; \"After 1 minute, the shield drops\"",
+  "record": {
+   "description": "<p>The shield floats next to you, granting you its circumstance bonus to AC automatically, as if you had Raised the Shield, for 1 minute.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": "1"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Forge Warden",
+  "from": "b4a06d0878d7f2ca98ed6dfd",
+  "why": "\"You and any adjacent allies have fire resistance 5 while you have the shield raised\"",
+  "record": {
+   "description": "<p>Adjacent allies have fire resistance 5 while you have the shield raised.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "5",
+      "color": "#d9772b",
+      "faction": "friend",
+      "effectId": "f162f50ce623921628bfc472"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Jade Cat",
+  "from": "521a41e3c1e4361312b941aa",
+  "why": "\"For 1 minute after you activate the cat\"",
+  "record": {
+   "description": "<p>You treat all falls as 20 feet shorter, you are not off-guard when you Balance, and narrow surfaces and uneven ground are not difficult terrain for you.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mesmerizing Opal",
+  "from": "5c6f8621c3c56762ecb81d4d",
+  "why": "\"If the outcome is a success, you get a critical success instead. If the outcome is a critical failure, you get a failure instead\"",
+  "record": {
+   "description": "<p>On the Deception check to Feint, a success is a critical success instead, and a critical failure is a failure instead.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "deception",
+     "value": {
+      "all": "none",
+      "success": "one-degree-better",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:feint"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Monkey Pin",
+  "from": "98ac5b7119aff8c690c2bcc6",
+  "why": "\"use a Climb action with a +1 item bonus\"; \"until the end of your turn\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to the Climb, move your full Speed on a success, and a critical failure is a failure instead.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "athletics",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "action:climb"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "athletics",
+     "value": {
+      "all": "none",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:climb"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Onyx Panther",
+  "from": "ff66fced53c9647e7f0ab337",
+  "why": "\"use a Sneak action with a +1 item bonus to the check\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to the Sneak, and you can move your full Speed on this Sneak action and any others you take this turn.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "stealth",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "action:sneak"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mistform Elixir (Lesser)",
+  "from": "02acd6b8d30ffd66d67694a5",
+  "why": "\"making you Concealed for 3 rounds\"",
+  "record": {
+   "description": "<p>A faint mist makes you concealed for 3 rounds. You can't use this concealment to Hide or Sneak.</p>",
+   "duration": 3,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mistform Elixir (Moderate)",
+  "from": "13d31204d661e6044b3d47b2",
+  "why": "\"making you Concealed for 1 minute\"",
+  "record": {
+   "description": "<p>A faint mist makes you concealed for 1 minute. You can't use this concealment to Hide or Sneak.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mistform Elixir (Greater)",
+  "from": "6f482b87db9a40cd1b9cbfda",
+  "why": "\"making you Concealed for 5 minutes\"",
+  "record": {
+   "description": "<p>A faint mist makes you concealed for 5 minutes. You can't use this concealment to Hide or Sneak.</p>",
+   "duration": 5,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Oil of Repulsion",
+  "from": "f9c461c658dc2ba2aa089745",
+  "why": "\"For 1 minute after you apply this oil to armor\"; the effect keeps the save button after the oil is used up",
+  "record": {
+   "description": "<p>This oil contains magnetically charged iron filings repelled into opposite ends of the vial. For 1 minute after you apply this oil to armor, any creature that hits you with a melee Strike must attempt a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('fortitude', 28);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Fortitude Save (DC 28)&quot;},&quot;tooltip&quot;:&quot;Fortitude Save (DC 28)&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 28 Fortitude</record-link> save with the following effects.</p>\n<p><strong>Success</strong> The creature is unaffected.</p>\n<p><strong>Failure</strong> The creature is pushed up to 10 feet away from you (the GM determines the direction).</p>\n<p><strong>Critical Failure</strong> As failure, and the creature is also knocked <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7cbbe1d9fdd1c5a4142e1b09&quot;,&quot;name&quot;:&quot;Prone&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Prone&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/prone.webp&quot;},&quot;tooltip&quot;:&quot;Prone&quot;,&quot;type&quot;:&quot;effects&quot;}\">Prone</record-link>.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Possibility Tome",
+  "from": "684169cbd7194446ce171c95",
+  "why": "\"Choose one skill\"; \"+3 item bonus to the check, and if you roll a critical failure, you get a failure instead\"; \"disappears after 24 hours\"",
+  "record": {
+   "description": "<p>The pages are full of information about the chosen skill for 24 hours. You gain a +3 item bonus to checks to Recall Knowledge with it, and a critical failure is a failure instead.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.possibilityTome",
+     "value": {
+      "prompt": "Select a skill.",
+      "choices": [
+       {
+        "label": "Arcana",
+        "value": "arcana"
+       },
+       {
+        "label": "Crafting",
+        "value": "crafting"
+       },
+       {
+        "label": "Medicine",
+        "value": "medicine"
+       },
+       {
+        "label": "Nature",
+        "value": "nature"
+       },
+       {
+        "label": "Occultism",
+        "value": "occultism"
+       },
+       {
+        "label": "Religion",
+        "value": "religion"
+       },
+       {
+        "label": "Society",
+        "value": "society"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "data.effects.possibilityTome",
+     "value": "3",
+     "data": {
+      "predicate": [
+       "action:recall-knowledge"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "data.effects.possibilityTome",
+     "value": {
+      "all": "none",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:recall-knowledge"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Potion of Leaping",
+  "from": "8fb312f038573971f39e4ce2",
+  "why": "\"For 1 minute after you drink this fizzy potion\"",
+  "record": {
+   "description": "<p>Whenever you Leap, you gain the effect of the 1st-rank jump spell.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Potion of Resistance (Lesser)",
+  "from": "4a6c1380d6966208ef270ec2",
+  "why": "\"5 resistance against a single damage type for 1 hour\"",
+  "record": {
+   "description": "<p>You gain resistance 5 against a single damage type (acid, cold, electricity, fire, or sonic) for 1 hour.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.potionOfResistance",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "@record.data.effects.potionOfResistance 5"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Potion of Resistance (Moderate)",
+  "from": "61e5d362896e8b40139323e0",
+  "why": "\"10 resistance against a single damage type for 1 hour\"",
+  "record": {
+   "description": "<p>You gain resistance 10 against a single damage type (acid, cold, electricity, fire, or sonic) for 1 hour.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.potionOfResistance",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "@record.data.effects.potionOfResistance 10"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Potion of Resistance (Greater)",
+  "from": "bd080a71cad27bb267d15233",
+  "why": "\"15 resistance against a single damage type for 1 hour\"",
+  "record": {
+   "description": "<p>You gain resistance 15 against a single damage type (acid, cold, electricity, fire, or sonic) for 1 hour.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.potionOfResistance",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "@record.data.effects.potionOfResistance 15"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Potion of Truespeech",
+  "from": "15e69f5e294b431d58931dd3",
+  "why": "\"for 4 hours after you drink it\"",
+  "record": {
+   "description": "<p>You can speak and understand all languages. You can't read these languages in their written form.</p>",
+   "duration": 4,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Potion of Undetectability",
+  "from": "964b7208bd3736631c9767c0",
+  "why": "\"You also gain the effects of a 4th-rank Invisibility spell\"; \"last for 10 minutes\"",
+  "record": {
+   "description": "<p>You are undetectable to detection effects and invisible for 10 minutes.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "e2c98107f0c3479cfd259205"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Potion of Water Breathing",
+  "from": "9ea31aad35ff6cc94b7daef1",
+  "why": "\"a 2nd-rank Water Breathing spell for 1 hour\"",
+  "record": {
+   "description": "<p>You gain the effects of a 2nd-rank water breathing spell.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Propulsive Boots",
+  "from": "ec38efa3a2a3a8d77d888eb0",
+  "why": "\"gain the Quickened condition for 1 minute\"",
+  "record": {
+   "description": "<p>You are quickened for 1 minute. You can use the extra action to Stride, Climb, or Swim.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "d76a7550eeaaf770aa2b2f26"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "a806881f53f5a1f5a74f72b3",
+  "name": "Fighter's Fork",
+  "why": "\"Activate—Fluid Length\" needs a Use button; \"When extended, the trident ... gains the reach trait, but loses the trident's normal thrown trait\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "fighters-fork:fluid-length"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Reach",
+     "itemOnly": true,
+     "predicate": [
+      "fighters-fork:fluid-length"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "-Thrown-20",
+     "itemOnly": true,
+     "predicate": [
+      "fighters-fork:fluid-length"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "00f45c16c82686a7a310679f",
+  "name": "Floating Shield",
+  "why": "\"Activate—Float\" needs a Use button; \"granting you its bonus automatically\" for 1 minute",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Floating Shield"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5ef61a70875d7d3b6c971abc",
+  "name": "Floating Shield (Greater)",
+  "why": "\"Activate—Float\" needs a Use button; \"granting you its bonus automatically\" for 1 minute",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Floating Shield"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5b0a2cbde58e089fd4521b78",
+  "name": "Flying Broomstick",
+  "why": "\"Activate—Lift Off\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b339500dd987a083d20e49b4",
+  "name": "Force Shield",
+  "why": "\"Activate—Force Bubble\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "1341d7aec889ba14b918fc8c",
+  "name": "Forgefather's Seal",
+  "why": "\"Activate—Retributive Rebuff\" needs a Use button; \"cast Earthquake (DC 40)\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "DC 40",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 40,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "749bf45948d2e2cf23de96d5",
+  "name": "Genius Diadem",
+  "why": "\"Activate—Brain Drain\" needs a Use button; It \"is a Crown of Intellect\", which raises Intelligence; its own text doesn't name the attribute",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.apexAttribute",
+    "to": "int"
+   }
+  ]
+ },
+ {
+  "id": "0c7f0ee2697f3ca105980cd1",
+  "name": "Gorget of the Primal Roar",
+  "why": "\"Activate—Primal Roar\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f423f4cab158637f6a1f18f3",
+  "name": "Headwrap of Wisdom",
+  "why": "\"Activate—Consider the Consequences\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "104de7a5a558b34f5718e8bc",
+  "name": "Healer's Gloves",
+  "why": "\"Activate—Healer's Touch\" needs a Use button; The healing roll was lost in the conversion (\"shortLabel:true\")",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "shortLabel:true"
+   },
+   {
+    "mend": "data.description",
+    "find": "shortLabel:true",
+    "to": "2d6+7",
+    "reason": "raw conversion code in place of the healing roll"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6+7",
+    "kind": "damage",
+    "formula": "2d6+7",
+    "damageKind": "healing"
+   }
+  ]
+ },
+ {
+  "id": "b8b824715e6b832d62a5790c",
+  "name": "Healer's Gloves (Greater)",
+  "why": "\"Activate—Healer's Touch\" needs a Use button; The healing roll was lost in the conversion (\"shortLabel:true\")",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "shortLabel:true"
+   },
+   {
+    "mend": "data.description",
+    "find": "shortLabel:true",
+    "to": "4d6+15",
+    "reason": "raw conversion code in place of the healing roll"
+   },
+   {
+    "button": "data.description",
+    "find": "4d6+15",
+    "kind": "damage",
+    "formula": "4d6+15",
+    "damageKind": "healing"
+   }
+  ]
+ },
+ {
+  "id": "52123dbea4048775f87312ad",
+  "name": "Hellfire Boots",
+  "why": "\"Activate—Devil's Dance\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c69c26e3be661b504c1f19d9",
+  "name": "Horn of Exorcism",
+  "why": "\"Activate—Rattle the Dead\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "612d59c8cc8c6bf733e33983",
+  "name": "Humbug Pocket",
+  "why": "\"Activate—Papers Please\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "df66cc3684c56cd3fac043bf",
+  "name": "Humbug Pocket (Greater)",
+  "why": "\"Activate—Papers Please\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e64c77cb9d9d935973373818",
+  "name": "Hunter's Anthem",
+  "why": "\"Activate—Song of the Bow\" needs a Use button; \"If you have the Hunt Prey class feature, the weapon gains the Thundering rune on Strikes against your prey\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "modifierType": "none",
+     "field": "",
+     "value": "Thundering",
+     "itemOnly": true,
+     "predicate": [
+      "target:mark:hunted-prey"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "34d94b73938a84fb47dbddcc",
+  "name": "Icicle",
+  "why": "\"Activate—Quench Flames\" needs a Use button; \"+2 greater striking greater frost longspear\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.runes.property",
+    "to": [
+     "greaterFrost"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bdd986637090bc3a9d1c445c",
+  "name": "Inexplicable Apparatus",
+  "why": "\"Activate—Inexplicable Patch\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c775654baadc706fe55bcb79",
+  "name": "Invisibility",
+  "why": "\"Activate—Go Invisible\" needs a Use button; \"you become invisible for 1 minute\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Invisible"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "invisible",
+    "kind": "link",
+    "type": "effects",
+    "name": "Invisible"
+   }
+  ]
+ },
+ {
+  "id": "a72c4fe1cb0a8913aab77bd4",
+  "name": "Invisibility (Greater)",
+  "why": "\"Activate—Go Invisible\" needs a Use button; \"you become invisible for 1 minute\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Invisible"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "invisible",
+    "kind": "link",
+    "type": "effects",
+    "name": "Invisible"
+   }
+  ]
+ },
+ {
+  "id": "576cc26d650c414438b9de1e",
+  "name": "Life-Saver Mail",
+  "why": "\"Activate—Second Chance\" needs a Use button; \"You can suppress or resume this light by using a single action\": the light needs its toggle, which was missing",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "lit-life-saver-mail"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Shield"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d09d0ad1beb55f3fa307f0bc",
+  "name": "Life-Saver Mail (Greater)",
+  "why": "\"Activate—Second Chance\" needs a Use button; \"+3 greater resilient greater fortification splint mail\"; the light needs its toggle, which was missing",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.runes.potency",
+    "to": 3
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "lit-life-saver-mail"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Shield"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2007a081384103214a1acb85",
+  "name": "Lifting Belt",
+  "why": "\"Activate—Assisted Lift\" needs a Use button; \"carry Bulk equal to 6 + your Strength modifier before becoming encumbered, and ... up to 11\": 1 more than usual",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "bulkLimit",
+     "modifierType": "none",
+     "field": "",
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "1c7fffa1ddf19596f06992d7",
+  "name": "Lion's Armor",
+  "why": "\"Activate—Roar of the Pride\" needs a Use button; It is half plate, Bulk 3",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.bulk.value",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "3cf15979b55879d6d525a645",
+  "name": "Lion's Armor (Greater)",
+  "why": "\"Activate—Roar of the Pride\" needs a Use button; It is half plate, Bulk 3",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.bulk.value",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "a4349e16a1b8164263099e15",
+  "name": "Lion's Shield",
+  "why": "\"Activate—Lion's Bite\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "047dd294919f23c74b40387d",
+  "name": "Living Mantle",
+  "why": "\"Activate—Druidic Secrets\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "2d79872d9ae5791df5a3b7a7",
+  "name": "Living Mantle (Greater)",
+  "why": "\"Activate—Druidic Secrets\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "590459ab74097363583a1694",
+  "name": "Lodestone Shield",
+  "why": "\"Activate—Attract Projectile\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "26ad7ad1d39246d7b88dff7a",
+  "name": "Lover's Gloves",
+  "why": "\"Activate—Bond\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "595453d9fdcfdb0ff0a033b5",
+  "name": "Madcap Top",
+  "why": "\"Activate—Spin the Top\" needs a Use button; \"immobilized\" is a condition",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "immobilized",
+    "kind": "link",
+    "type": "effects",
+    "name": "Immobilized"
+   }
+  ]
+ },
+ {
+  "id": "4de6752917d54b224d80500c",
+  "name": "Maestro's Instrument (Greater)",
+  "why": "\"Activate—Charming Performance\" needs a Use button; \"while playing music with the instrument\" is a toggle, which was missing; Charm with DC 38",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 38",
+    "kind": "save",
+    "save": "will",
+    "dc": 38
+   }
+  ]
+ },
+ {
+  "id": "0c2a0f0bf109f50fd7139527",
+  "name": "Maestro's Instrument (Lesser)",
+  "why": "\"Activate—Charming Performance\" needs a Use button; \"while playing music with the instrument\" is a toggle, which was missing; Charm with DC 17",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 17",
+    "kind": "save",
+    "save": "will",
+    "dc": 17
+   }
+  ]
+ },
+ {
+  "id": "17400a33309a39b1dbda65e0",
+  "name": "Maestro's Instrument (Moderate)",
+  "why": "\"Activate—Charming Performance\" needs a Use button; \"while playing music with the instrument\" is a toggle, which was missing; Charm with DC 27",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 27",
+    "kind": "save",
+    "save": "will",
+    "dc": 27
+   }
+  ]
+ },
+ {
+  "id": "12c5967f4dc658121490735a",
+  "name": "Mage's Hat (Greater)",
+  "why": "\"Activate—Hat Spell\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "31408ec1f1d96a881f5c1c37",
+  "name": "Masquerade Scarf",
+  "why": "\"Activate—Masquerade\" needs a Use button; \"casts a ... Illusory Disguise spell on you\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Illusory Disguise"
+    }
+   }
+  ]
+ },
+ {
+  "id": "968dd90a511181adc5ea9227",
+  "name": "Masquerade Scarf (Greater)",
+  "why": "\"Activate—Masquerade\" needs a Use button; \"casts a ... Illusory Disguise spell on you\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Illusory Disguise"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4a4ea3f8ebf7cd3cb3008d79",
+  "name": "Messenger's Ring",
+  "why": "\"Activate—Dispatch Messenger\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ee9e73fa0250e5865178a327",
+  "name": "Messenger's Ring (Greater)",
+  "why": "\"Activate—Dispatch Messenger\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e21e04bab5eedd6f4df611d8",
+  "name": "Mirror of Sorshen",
+  "why": "\"Activate—Second Glance\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "a063819f5f4b629135e0504d",
+  "name": "Moonlit Chain",
+  "why": "\"Activate—Dim Sight\" needs a Use button; \"You can see in moonlight as though you had low-light vision\": only in moonlight",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "terrain:moonlight"
+   },
+   {
+    "set": "data.modifiers[0].data.type",
+    "to": "sense"
+   },
+   {
+    "set": "data.modifiers[0].data.field",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[0].data.valueType",
+    "to": "string"
+   },
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "Low-Light"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": "[\"terrain:moonlight\"]"
+   }
+  ]
+ },
+ {
+  "id": "c3901a357008dc0554c9cb6e",
+  "name": "Necklace of Allure",
+  "why": "\"Activate—Win Them Over\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c6ac4c4cae44c3695a7de069",
+  "name": "Obsidian Goggles",
+  "why": "\"Activate—Darkvision\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "1b5b8406f136485f8ece9bc3",
+  "name": "Pendant of the Occult (Greater)",
+  "why": "\"Activate—Dream Message\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "dc588ca564ecb2c32df457b1",
+  "name": "Persona Mask",
+  "why": "\"Activate—Assume Role\" needs a Use button; \"while acting, orating, performing comedy, or singing\": the old predicate named things no roll has, so the bonus could never apply",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": "[{\"or\": [\"action:perform:acting\", \"action:perform:oratory\", \"action:perform:comedy\", \"action:perform:singing\"]}]"
+   }
+  ]
+ },
+ {
+  "id": "8c2b6e288500ec35c1b91f66",
+  "name": "Persona Mask (Greater)",
+  "why": "\"Activate—Assume Role\" needs a Use button; \"while acting, orating, performing comedy, or singing\": the old predicate named things no roll has, so the bonus could never apply",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": "[{\"or\": [\"action:perform:acting\", \"action:perform:oratory\", \"action:perform:comedy\", \"action:perform:singing\"]}]"
+   }
+  ]
+ },
+ {
+  "id": "04f2a47a355302aab7c18587",
+  "name": "Philosopher's Extractor",
+  "why": "\"Activate—Accelerated Synthesis\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "fc8714692d6e15e9c6ff354f",
+  "name": "Pocket Stage",
+  "why": "\"Activate—Play with Dolls\" needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "684169cbd7194446ce171c95",
+  "name": "Possibility Tome",
+  "why": "\"Activate—Skim\" needs a Use button; The +3 is for one chosen skill and only while the pages are full; it applied to every Recall Knowledge",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Possibility Tome"
+    }
+   }
+  ]
+ },
+ {
+  "id": "15566b5e3495b739c92ed44c",
+  "name": "Primeval Mistletoe",
+  "why": "\"Activate—Anoint\" needs a Use button; \"cast Runic Weapon on it, or ... Runic Body on it\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Runic Weapon"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Runic Body"
+    }
+   }
+  ]
+ },
+ {
+  "id": "19960c4ed78bb2681d15da35",
+  "name": "Primeval Mistletoe (Greater)",
+  "why": "\"Activate—Anoint\" needs a Use button; \"cast Runic Weapon on it, or ... Runic Body on it\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Runic Weapon"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Runic Body"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ec38efa3a2a3a8d77d888eb0",
+  "name": "Propulsive Boots",
+  "why": "\"Activate—Quickening Stomp\" needs a Use button; \"+5-foot item bonus to your land Speed and to any climb or swim Speeds you have\"; \"Quickened condition for 1 minute\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speedBonus",
+     "modifierType": "item",
+     "field": "climb",
+     "value": 5
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speedBonus",
+     "modifierType": "item",
+     "field": "swim",
+     "value": 5
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Propulsive Boots"
+    }
+   }
+  ]
+ },
+ {
+  "id": "41e57db8a055c61b24882c80",
+  "name": "Reflecting Shield",
+  "why": "\"Activate—Reflect Spell\" needs a Use button; It \"functions as a Spellguard Shield\": the raised buckler's circumstance bonus (+1) to saves against spells that target you, a toggle",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "reflecting-shield"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "self:shield:raised",
+      "reflecting-shield"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b4a06d0878d7f2ca98ed6dfd",
+  "name": "Forge Warden",
+  "why": "\"(Hardness 8, HP 72, BT 36)\"; \"You and any adjacent allies have fire resistance 5 while you have the shield raised\"",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 8
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 72,
+     "max": 72
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": 5,
+     "predicate": [
+      "self:shield:raised"
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Forge Warden"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f50ead53d781515389794397",
+  "name": "Ghost Ammunition",
+  "why": "\"has the benefits of the Ghost Touch property rune\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "modifierType": "none",
+     "field": "",
+     "value": "Ghost Touch",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "fca790c97ce198f24875ee64",
+  "name": "Ghost Dust",
+  "why": "\"casts a 4th-rank Invisibility spell on you\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Invisible"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7ca7df12d34678132c756dce",
+  "name": "Gloom Blade",
+  "why": "\"In dim light or darkness, the gloom blade becomes a +2 striking shortsword\"; its precision damage is this weapon's only",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "lighting:dim-light"
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 2,
+     "itemOnly": true,
+     "predicate": [
+      "lighting:dim-light"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDiceCount",
+     "modifierType": "none",
+     "field": "",
+     "value": 2,
+     "itemOnly": true,
+     "predicate": [
+      "lighting:dim-light"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "0a59f9d838a974f66ca9a2cb",
+  "name": "Glue Bomb (Lesser)",
+  "why": "\"takes a –10-foot status penalty to its Speeds for 1 minute\"; on a critical hit \"Immobilized for 1 round\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target takes a –10-foot status penalty to its Speeds for 1 minute.",
+     "itemOnly": true,
+     "outcome": "success"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target takes a –10-foot status penalty to its Speeds for 1 minute, and in contact with a solid surface it is immobilized for 1 round.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "Escape (17)",
+    "to": "17",
+    "reason": "\"Escape\" doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "8a7ca3dea2d551835ad05f94",
+  "name": "Glue Bomb (Moderate)",
+  "why": "\"takes a –15-foot status penalty to its Speeds for 1 minute\"; on a critical hit \"Immobilized for 1 round\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target takes a –15-foot status penalty to its Speeds for 1 minute.",
+     "itemOnly": true,
+     "outcome": "success"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target takes a –15-foot status penalty to its Speeds for 1 minute, and in contact with a solid surface it is immobilized for 1 round.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "Escape (19)",
+    "to": "19",
+    "reason": "\"Escape\" doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "4df70df4ea09d6f0ffb11990",
+  "name": "Glue Bomb (Greater)",
+  "why": "\"takes a –15-foot status penalty to its Speeds for 1 minute\"; on a critical hit \"Immobilized for 1 round\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target takes a –15-foot status penalty to its Speeds for 1 minute.",
+     "itemOnly": true,
+     "outcome": "success"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target takes a –15-foot status penalty to its Speeds for 1 minute, and in contact with a solid surface it is immobilized for 1 round.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "Escape (28)",
+    "to": "28",
+    "reason": "\"Escape\" doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "51826ca96f9185aef698e8a2",
+  "name": "Glue Bomb (Major)",
+  "why": "\"takes a –20-foot status penalty to its Speeds for 1 minute\"; on a critical hit \"Immobilized for 1 round\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target takes a –20-foot status penalty to its Speeds for 1 minute.",
+     "itemOnly": true,
+     "outcome": "success"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target takes a –20-foot status penalty to its Speeds for 1 minute, and in contact with a solid surface it is immobilized for 1 round.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "Escape (37)",
+    "to": "37",
+    "reason": "\"Escape\" doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "9550aa0bd80f434e2723af62",
+  "name": "Handwraps of Mighty Blows",
+  "why": "The property runes were an object, not a list",
+  "ops": [
+   {
+    "set": "data.runes.property",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "da5fd5d7e5ff1dbbd97d84f0",
+  "name": "Holy Water",
+  "why": "\"can damage only creatures with the unholy trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "damage",
+     "value": "Can damage only creatures with the unholy trait.",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "c841ac0f0dc4e518fcb9927b",
+  "name": "Invisibility Potion",
+  "why": "\"you gain the effects of a 2nd-rank Invisibility spell\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Invisible"
+    }
+   }
+  ]
+ },
+ {
+  "id": "521a41e3c1e4361312b941aa",
+  "name": "Jade Cat",
+  "why": "The benefit lasts \"1 minute after you activate the cat\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jade Cat"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f0213ae85f100f6ea91a1854",
+  "name": "Marvelous Miniature (Horse)",
+  "why": "\"uses all the statistics of a riding horse\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "statistics of a  and",
+    "to": "statistics of a riding horse and",
+    "reason": "the creature's link and name were lost in the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "riding horse",
+    "kind": "link",
+    "type": "npcs",
+    "name": "Riding Horse"
+   }
+  ]
+ },
+ {
+  "id": "61544b2295a356d0f1436e5c",
+  "name": "Medusa Armor",
+  "why": "\"you become petrified for 1 round\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "petrified",
+    "kind": "link",
+    "type": "effects",
+    "name": "Petrified"
+   }
+  ]
+ },
+ {
+  "id": "5c6f8621c3c56762ecb81d4d",
+  "name": "Mesmerizing Opal",
+  "why": "It changes the degree of success of the Feint",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Mesmerizing Opal"
+    }
+   }
+  ]
+ },
+ {
+  "id": "98ac5b7119aff8c690c2bcc6",
+  "name": "Monkey Pin",
+  "why": "\"a Climb action with a +1 item bonus on the check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Monkey Pin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ff66fced53c9647e7f0ab337",
+  "name": "Onyx Panther",
+  "why": "\"a Sneak action with a +1 item bonus to the check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Onyx Panther"
+    }
+   }
+  ]
+ },
+ {
+  "id": "02acd6b8d30ffd66d67694a5",
+  "name": "Mistform Elixir (Lesser)",
+  "why": "\"Concealed for 3 rounds\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Mistform Elixir (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "13d31204d661e6044b3d47b2",
+  "name": "Mistform Elixir (Moderate)",
+  "why": "\"Concealed for 1 minute\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Mistform Elixir (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6f482b87db9a40cd1b9cbfda",
+  "name": "Mistform Elixir (Greater)",
+  "why": "\"Concealed for 5 minutes\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Mistform Elixir (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "52cfeb95600ad67a45fade63",
+  "name": "Murderer's Knot",
+  "why": "\"is off-guard until the bleed ends\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "off-guard",
+    "kind": "link",
+    "type": "effects",
+    "name": "Off-Guard"
+   }
+  ]
+ },
+ {
+  "id": "519f11143bffc75d4517a9ed",
+  "name": "Oak Potion",
+  "why": "\"the effects of a 2nd-rank Oaken Resilience\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Oaken Resilience"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c30fc1f0939aa540031031b7",
+  "name": "Obsidian Goggles (Greater)",
+  "why": "\"you gain darkvision until you deactivate it\": on activation, not always, and it was low-light vision only",
+  "ops": [
+   {
+    "remove": "data.modifiers[1]"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Obsidian Goggles (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5e027cadca5d475e34c494d0",
+  "name": "Obsidian Goggles (Major)",
+  "why": "\"you gain greater darkvision until you deactivate it\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Obsidian Goggles (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f9c461c658dc2ba2aa089745",
+  "name": "Oil of Repulsion",
+  "why": "It lasts \"1 minute after you apply this oil\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Oil of Repulsion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c908b39cedde120f4dc55b1e",
+  "name": "Oil of Unlife (Minor)",
+  "why": "\"regains 1d8 Hit Points\" is healing; its button was a broken damage roll",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "1d8 Hit Points"
+   },
+   {
+    "button": "data.description",
+    "find": "1d8 Hit Points",
+    "kind": "damage",
+    "formula": "1d8",
+    "damageKind": "healing"
+   }
+  ]
+ },
+ {
+  "id": "77a97838ab7bd77cbfd12a1d",
+  "name": "Oil of Unlife (Lesser)",
+  "why": "\"regains 2d8+5 Hit Points\" is healing; its button was a broken damage roll",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "2d8+5 Hit Points"
+   },
+   {
+    "button": "data.description",
+    "find": "2d8+5 Hit Points",
+    "kind": "damage",
+    "formula": "2d8+5",
+    "damageKind": "healing"
+   }
+  ]
+ },
+ {
+  "id": "f1afb344e4542c827af957c6",
+  "name": "Oil of Unlife (Moderate)",
+  "why": "\"regains 3d8+10 Hit Points\" is healing; its button was a broken damage roll",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "3d8+10 Hit Points"
+   },
+   {
+    "button": "data.description",
+    "find": "3d8+10 Hit Points",
+    "kind": "damage",
+    "formula": "3d8+10",
+    "damageKind": "healing"
+   }
+  ]
+ },
+ {
+  "id": "24ca579bf8fd218dd319d31a",
+  "name": "Oil of Unlife (Greater)",
+  "why": "\"regains 6d8+20 Hit Points\" is healing; its button was a broken damage roll",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "6d8+20 Hit Points"
+   },
+   {
+    "button": "data.description",
+    "find": "6d8+20 Hit Points",
+    "kind": "damage",
+    "formula": "6d8+20",
+    "damageKind": "healing"
+   }
+  ]
+ },
+ {
+  "id": "f70d867468398afc501c8c5b",
+  "name": "Oil of Unlife (Major)",
+  "why": "\"regains 8d8+30 Hit Points\" is healing; its button was a broken damage roll",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "8d8+30 Hit Points"
+   },
+   {
+    "button": "data.description",
+    "find": "8d8+30 Hit Points",
+    "kind": "damage",
+    "formula": "8d8+30",
+    "damageKind": "healing"
+   }
+  ]
+ },
+ {
+  "id": "9a1c03a1c66d6176875f731c",
+  "name": "Panacea",
+  "why": "\"a 1d20+20 modifier for the roll\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d20+20",
+    "kind": "roll",
+    "formula": "1d20+20"
+   }
+  ]
+ },
+ {
+  "id": "8fb312f038573971f39e4ce2",
+  "name": "Potion of Leaping",
+  "why": "It lasts 1 minute",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Potion of Leaping"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fb7fa1a27283e6f74b361746",
+  "name": "Potion of Quickness",
+  "why": "\"the effects of Haste for 1 minute\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Haste"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4a6c1380d6966208ef270ec2",
+  "name": "Potion of Resistance (Lesser)",
+  "why": "\"grants 5 resistance against a single damage type for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Potion of Resistance (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "61e5d362896e8b40139323e0",
+  "name": "Potion of Resistance (Moderate)",
+  "why": "\"grants 10 resistance against a single damage type for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Potion of Resistance (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bd080a71cad27bb267d15233",
+  "name": "Potion of Resistance (Greater)",
+  "why": "\"grants 15 resistance against a single damage type for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Potion of Resistance (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "15e69f5e294b431d58931dd3",
+  "name": "Potion of Truespeech",
+  "why": "It lasts 4 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Potion of Truespeech"
+    }
+   }
+  ]
+ },
+ {
+  "id": "964b7208bd3736631c9767c0",
+  "name": "Potion of Undetectability",
+  "why": "Its effects \"last for 10 minutes\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Potion of Undetectability"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9ea31aad35ff6cc94b7daef1",
+  "name": "Potion of Water Breathing",
+  "why": "It lasts 1 hour",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Potion of Water Breathing"
+    }
+   }
+  ]
+ },
+ {
+  "id": "60aa1be068c2aeb381ec12da",
+  "name": "Quickstrike",
+  "why": "\"you gain the quickened condition\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "quickened",
+    "kind": "link",
+    "type": "effects",
+    "name": "Quickened"
+   }
+  ]
+ }
+]

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "a4ce4a73e46368d25b48780b",
+  "name": "Disciple of the Gear",
+  "why": "\"You're trained in the Crafting skill and the Lore skill for the deity you worship.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Crafting",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill for the deity you worship",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4db245df50a3025e8651d471",
+  "name": "Junker",
+  "why": "\"You're trained in the Athletics skill and the Lore skill of the terrain in which you scavenge.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Athletics",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill of the terrain in which you scavenge",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "528e52fde950d20136903577",
+  "name": "Undertaker",
+  "why": "\"You're trained in the Medicine skill and a Lore skill specializing in one local type of undead.\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Medicine",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill specializing in one local type of undead",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5e66ee4bf39075a85de22cda",
+  "name": "Wandering Preacher",
+  "why": "\"You're trained in the Religion skill and a Lore skill associated with the deity you preach for (such as Pharasmin Lore).\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Religion",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill associated with the deity you preach for (Pharasmin Lore)",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ }
+]
