@@ -1886,4 +1886,12 @@ section("weapon traits with a number, fatal aim, damage buttons");
   assert("fatal aim needs both hands", `${dragoon("two")}|${dragoon("one") || "none"}`, "d12|none");
 }
 
+section("greater darkvision, as the map reads it");
+{
+  const senses = (base, ...values) => ctx.applySenseModifiers(base, values.map((value) => ({ value })), false);
+  assert("in place of low-light vision", senses("Low-Light Vision", "Greater Darkvision"), "Darkvision (Greater)");
+  assert("in place of darkvision", senses("Darkvision, Scent", "Greater Darkvision"), "Darkvision (Greater), Scent");
+  assert("darkvision adds nothing to it", senses("Darkvision (Greater)", "Darkvision"), "Darkvision (Greater)");
+}
+
 process.exitCode = summary();

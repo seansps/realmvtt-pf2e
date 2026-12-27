@@ -1,0 +1,1160 @@
+[
+ {
+  "id": "802091ebe07ec9cac1141cf9",
+  "name": "Advanced Glory",
+  "why": "\"You gain an exemplar feat ... your exemplar level is equal to half your character level\": nothing asked which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an exemplar feat of a level no higher than half yours.",
+     "flag": "advancedGlory",
+     "query": "{\"type\": \"feats\", \"query\": {\"data.traits\": {\"$elemMatch\": {\"$regex\": \"^exemplar$\", \"$options\": \"i\"}}, \"data.level\": {\"$lte\": \"{actor|halfLevel}\"}, \"data.type\": \"class\"}}"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3555b0e3ac94d71ff9d789d9",
+  "name": "Animist's Power",
+  "why": "\"You gain one animist feat ... half your character level. You can't use this feat to gain animist feats with the wandering trait\": nothing asked which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an animist feat (without the wandering trait) of a level no higher than half yours.",
+     "flag": "animistsPower",
+     "query": "{\"type\": \"feats\", \"query\": {\"$and\": [{\"data.traits\": {\"$elemMatch\": {\"$regex\": \"^animist$\", \"$options\": \"i\"}}}, {\"data.traits\": {\"$not\": {\"$elemMatch\": {\"$regex\": \"^wandering$\", \"$options\": \"i\"}}}}], \"data.level\": {\"$lte\": \"{actor|halfLevel}\"}, \"data.type\": \"class\"}}"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6e49feff0ef953eebe55ea3a",
+  "name": "Animist Dedication",
+  "why": "\"Choose a single apparition from those available to the animist\" and \"You're trained in the spell attack modifier and spell DC statistics\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose your bonded apparition.",
+     "flag": "bondedApparition",
+     "query": "{\"type\": \"features\", \"query\": {\"data.traits\": {\"$elemMatch\": {\"$regex\": \"^animist-apparition$\", \"$options\": \"i\"}}}}"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5f3f8e91e811d2ebbce95120",
+  "name": "Apparition Sense",
+  "why": "\"You have apparition sight, an imprecise sense ... within 30 feet\"; precise for a seer at 17th (\"Your apparition sight becomes a precise sense\")",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Apparition Sight",
+     "type": "sense",
+     "modifierType": "none",
+     "field": "",
+     "value": "Apparition Sight (Imprecise) 30 feet",
+     "predicate": [
+      {
+       "nand": [
+        "feature:seer",
+        {
+         "gte": [
+          "self:level",
+          17
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Apparition Sight",
+     "type": "sense",
+     "modifierType": "none",
+     "field": "",
+     "value": "Apparition Sight (Precise) 30 feet",
+     "predicate": [
+      "feature:seer",
+      {
+       "gte": [
+        "self:level",
+        17
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "efb7cf707955c2c78d73ea49",
+  "name": "Arc of Destruction",
+  "why": "\"+4 status bonus to AC against the triggering Strike\" (a ranged one): AC sees the attack as origin:item:ranged, so it never applied",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "arc-of-destruction",
+     "origin:item:ranged"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "27afbabdbb4a64225127a869",
+  "name": "Ascend",
+  "why": "\"You gain a fly Speed equal to your land Speed\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Ascend",
+     "type": "speed",
+     "modifierType": "none",
+     "field": "fly",
+     "value": "land"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Light: Ascended Celestial Dedication",
+  "why": "\"You shed bright light in a 30-foot radius (and dim light to the next 30 feet)\"",
+  "record": {
+   "description": "<p>You shed bright light in a 30-foot radius (and dim light to the next 30 feet).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "60",
+      "intensity": 3,
+      "color": "#ffc629",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  },
+  "from": "2ff7259d2fefdde9806abbd3"
+ },
+ {
+  "id": "a5434f01fc06c7a144a36f39",
+  "name": "Ascended Celestial Dedication",
+  "why": "The nimbus sheds light; \"once per hour, you can roll twice and use the higher result on a Will saving throw\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Light: Ascended Celestial Dedication"
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "ascended-celestial-resolve"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Ascended Celestial Dedication (once per hour)",
+     "type": "rollTwice",
+     "modifierType": "none",
+     "field": "will",
+     "value": "keep-higher",
+     "predicate": [
+      "ascended-celestial-resolve"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "3de15b0a3dfe3defb3d291aa",
+  "name": "Avenger Dedication",
+  "why": "\"+1 status bonus to saving throws against divine spells and effects that deal spirit damage\": spirit effects were left out",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:trait:divine",
+       "item:trait:spirit"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2198e29164c75031cdffe334",
+  "name": "Battle Hymn to the Lost",
+  "why": "\"you choose whether the damage is bludgeoning, piercing, or slashing\" had only an untyped roll, whose area trait was broken",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "area-damage|shortLabel",
+    "to": "area-damage",
+    "reason": "raw code in the button"
+   },
+   {
+    "button": "data.description",
+    "find": "bludgeoning",
+    "kind": "damage",
+    "formula": "(floor(@actor.level/4))d10 bludgeoning"
+   },
+   {
+    "button": "data.description",
+    "find": "piercing",
+    "kind": "damage",
+    "formula": "(floor(@actor.level/4))d10 piercing"
+   },
+   {
+    "button": "data.description",
+    "find": "slashing",
+    "kind": "damage",
+    "formula": "(floor(@actor.level/4))d10 slashing"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Bloom of Health",
+  "why": "\"All your knights who hear your cry gain fast healing equal to half your level for 1 minute\"",
+  "record": {
+   "description": "<p>You have fast healing equal to half your level.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "field": "",
+     "value": "{floor(@actor.level/2)}"
+    }
+   ],
+   "portrait": "/icons/fantasy/consumables/potions/heart-of-vitality.webp"
+  }
+ },
+ {
+  "id": "3548c9eb8052f719ab96ea3f",
+  "name": "Bloom of Health",
+  "why": "The fast healing had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Bloom of Health"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4611085a2657fbc577660739",
+  "name": "Bloodrager Dedication",
+  "why": "\"You're trained in spell attack modifier and spell DC\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Harvest Blood",
+    "kind": "link",
+    "type": "actions",
+    "name": "Harvest Blood"
+   }
+  ]
+ },
+ {
+  "id": "1ceeb2e335418384ecffb6b8",
+  "name": "Cardinal Guardians",
+  "why": "\"+2 status bonus to your spell attack modifier against that creature ... and it takes a -2 status penalty to its saves\" against spells of your other apparitions: a switch for the spells it applies to",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "cardinal-guardians"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Cardinal Guardians",
+     "type": "spellAttackBonus",
+     "modifierType": "status",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "cardinal-guardians"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Cardinal Guardians (the target's -2 to its save)",
+     "type": "spellDCBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "cardinal-guardians"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Decree of Banishment",
+  "why": "\"for the next month, the target has a -4 penalty to all Diplomacy checks to Gather Information or Make an Impression, all Intimidation checks to Coerce, and all Survival checks to Subsist\"",
+  "record": {
+   "description": "<p>Within the affected area, you take a -4 penalty to Diplomacy checks to Gather Information or Make an Impression, Intimidation checks to Coerce, and Survival checks to Subsist.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "skillPenalty",
+     "field": "diplomacy",
+     "value": 4,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:gather-information",
+         "action:make-an-impression"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty",
+     "field": "intimidation",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "action:coerce"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty",
+     "field": "survival",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "action:subsist"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/environment/wilderness/portal.webp"
+  }
+ },
+ {
+  "id": "b60493aa56708518cd1baa11",
+  "name": "Decree of Banishment",
+  "why": "The month-long penalty had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Decree of Banishment"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Decree of Execution",
+  "why": "\"Otherwise, it gains weakness 20 to all damage for 1 minute\"",
+  "record": {
+   "description": "<p>You have weakness 20 to all damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "weakness",
+     "field": "",
+     "value": "all-damage 20"
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/death/bloody-scythe-with-skull.webp"
+  }
+ },
+ {
+  "id": "b55aa5b71a06f5974bfcdf42",
+  "name": "Decree of Execution",
+  "why": "The weakness on a failure had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Decree of Execution"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Decree of Prosperity",
+  "why": "\"all your knights ... treat failures (but not critical failures) on non-attack skill checks as successes for 1 minute\"",
+  "record": {
+   "description": "<p>You treat failures (but not critical failures) on non-attack skill checks as successes.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "skill-check",
+     "value": {
+      "all": "none",
+      "success": "none",
+      "failure": "to-success",
+      "criticalFailure": "none"
+     },
+     "data": {
+      "predicate": [
+       {
+        "nor": [
+         "action:disarm",
+         "action:escape",
+         "action:force-open",
+         "action:grapple",
+         "action:reposition",
+         "action:shove",
+         "action:trip"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/currency/coins-crown-stack-gold.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Decree of Prosperity (Populace)",
+  "why": "\"Each individual receives a +2 status bonus to all checks to Earn Income ... for the next month\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to checks to Earn Income.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:earn-income"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/currency/coins-crown-stack-gold.webp"
+  }
+ },
+ {
+  "id": "0e7f09464104f9f9e202d012",
+  "name": "Decree of Prosperity",
+  "why": "Both benefits last and had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Decree of Prosperity"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Decree of Prosperity (Populace)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "773f6386eeab7e3e86737c66",
+  "name": "Destined Victory",
+  "why": "The +2 status bonus to AC is the ikon's immanence, so it needs the spark in it",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "destined-victory",
+     "divine-spark:@record.data.flags.destinedVictoryIkon"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8b3064720ef8f4a620d17858",
+  "name": "Eternal Legend Dedication",
+  "why": "\"choose clumsy, drained, or enfeebled ... anytime you gain the chosen condition, reduce its value by 1. You can change the chosen condition with a single action\"",
+  "ops": [
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "name": "Clumsy",
+     "predicateValue": "eternal-legend:clumsy",
+     "group": "condition"
+    }
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "name": "Drained",
+     "predicateValue": "eternal-legend:drained",
+     "group": "condition"
+    }
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "name": "Enfeebled",
+     "predicateValue": "eternal-legend:enfeebled",
+     "group": "condition"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Eternal Legend (Clumsy)",
+     "type": "conditionGain",
+     "modifierType": "none",
+     "field": "Clumsy",
+     "value": -1,
+     "predicate": [
+      "eternal-legend:clumsy"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Eternal Legend (Drained)",
+     "type": "conditionGain",
+     "modifierType": "none",
+     "field": "Drained",
+     "value": -1,
+     "predicate": [
+      "eternal-legend:drained"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Eternal Legend (Enfeebled)",
+     "type": "conditionGain",
+     "modifierType": "none",
+     "field": "Enfeebled",
+     "value": -1,
+     "predicate": [
+      "eternal-legend:enfeebled"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "76dcb782eca25dfffb53a08f",
+  "name": "Exemplar Dedication",
+  "why": "\"You become trained in exemplar class DC\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "63bc18029e863811103e5cde",
+  "name": "Exemplar Expertise",
+  "why": "\"Your proficiency in exemplar class DC increases to expert\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "b3c3005128a748cc6b139d87",
+  "name": "Expert Animist Spellcasting",
+  "why": "\"You gain the expert spellcasting benefits\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "5f93313408c14cf042547d8a",
+  "name": "Master Animist Spellcasting",
+  "why": "\"You gain the master spellcasting benefits\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "216dc5c9570626b6ae22e01c",
+  "name": "Extract Vow of Nonviolence",
+  "why": "\"When you gain this feat, choose cold iron, duskwood, dawnsilver, or silver\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose the material you can never use Extract Vow of Nonviolence on.",
+     "flag": "extractVowMaterial",
+     "options": [
+      {
+       "_id": "c9dff774b60fac3043a7ace8",
+       "name": "Cold Iron",
+       "label": "Cold Iron",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "cold-iron"
+       }
+      },
+      {
+       "_id": "0d6cfad00c18ee345d64551e",
+       "name": "Dawnsilver",
+       "label": "Dawnsilver",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "dawnsilver"
+       }
+      },
+      {
+       "_id": "e97d51a38b1ec38fe1848675",
+       "name": "Duskwood",
+       "label": "Duskwood",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "duskwood"
+       }
+      },
+      {
+       "_id": "28b3eb8302a76a58a614c5e0",
+       "name": "Silver",
+       "label": "Silver",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "silver"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2e4a510aabe2bfe75d3ad169",
+  "name": "Exultant Blood Magic",
+  "why": "\"You gain the master spellcasting benefits\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 3
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Eyes That See Eternity",
+  "why": "\"for the next minute, you gain the effects of truesight\"",
+  "record": {
+   "description": "<p>You gain the effects of truesight and roll all Perception checks with mythic proficiency.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "sense",
+     "field": "",
+     "value": "Truesight 60 feet"
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/consumables/talismans/eye-of-apprehension.webp"
+  }
+ },
+ {
+  "id": "c525e53344cb422ca35c4256",
+  "name": "Eyes That See Eternity",
+  "why": "The minute of truesight had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Eyes That See Eternity"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fa1bda916a4160a6303f14c5",
+  "name": "Faultspawn",
+  "why": "\"You bear a grudge ... against a particular deity\": nothing asked which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Which deity do you bear a grudge against?",
+     "flag": "grudgeDeity",
+     "isTextInput": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "e34dbe7f5024b3de4e41abb0",
+  "name": "Godling Dedication",
+  "why": "\"You gain expert proficiency in spell modifier and spell DC, and your spellcasting ability for these spells is your choice of Wisdom or Charisma\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 2
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your spellcasting attribute for godling spells.",
+     "flag": "godlingAttribute",
+     "options": [
+      {
+       "_id": "c4d82d6850c56fc3af5672ec",
+       "name": "Wisdom",
+       "label": "Wisdom",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "wis"
+       }
+      },
+      {
+       "_id": "be1b05c291d2bbe46b1ddab6",
+       "name": "Charisma",
+       "label": "Charisma",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "cha"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "97329b3026cc304aec306d66",
+  "name": "Grasping Spirits Spell",
+  "why": "\"The target must attempt a Fortitude saving throw against your spell DC\" was no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude saving throw",
+    "kind": "save",
+    "save": "fortitude"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Stance: Haft Striker Stance",
+  "why": "\"You treat the haft of your wielded weapon as a simple weapon dealing 1d4 bludgeoning damage. The haft is in the club group and has the agile and finesse traits\"",
+  "record": {
+   "description": "<p>You can Strike with the haft of your weapon, a simple weapon in the club group that deals 1d4 bludgeoning damage and has the agile and finesse traits.</p>",
+   "duration": -1,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "haft",
+        "name": "Haft",
+        "unidentifiedName": "Haft",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/equipment/medieval-weapons/spear.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Simple",
+         "group": "Club",
+         "damage": {
+          "damageType": "bludgeoning",
+          "dice": 1,
+          "die": "d4"
+         },
+         "traits": [
+          "Agile",
+          "Finesse"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/medieval-weapons/spear.webp"
+  }
+ },
+ {
+  "id": "bec417c1b4f3c2864a84b41b",
+  "name": "Haft Striker Stance",
+  "why": "The stance had no effect and gave no haft to Strike with",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Stance: Haft Striker Stance"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eed9564e4f09bbc7fe56124b",
+  "name": "Hurl at the Horizon",
+  "why": "\"or increases its thrown distance by 10 feet if it already has the thrown trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Thrown 20",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "-thrown-10",
+     "predicate": [
+      "divine-spark:@record.data.flags.hurlAtTheHorizonIkon",
+      "item:trait:thrown-10"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Thrown 20",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "thrown-20",
+     "predicate": [
+      "divine-spark:@record.data.flags.hurlAtTheHorizonIkon",
+      "item:trait:thrown-10"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Thrown 30",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "-thrown-20",
+     "predicate": [
+      "divine-spark:@record.data.flags.hurlAtTheHorizonIkon",
+      "item:trait:thrown-20"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Thrown 30",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "thrown-30",
+     "predicate": [
+      "divine-spark:@record.data.flags.hurlAtTheHorizonIkon",
+      "item:trait:thrown-20"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Thrown 40",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "-thrown-30",
+     "predicate": [
+      "divine-spark:@record.data.flags.hurlAtTheHorizonIkon",
+      "item:trait:thrown-30"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Thrown 40",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "thrown-40",
+     "predicate": [
+      "divine-spark:@record.data.flags.hurlAtTheHorizonIkon",
+      "item:trait:thrown-30"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Thrown (+10 feet)",
+     "type": "weaponRange",
+     "modifierType": "none",
+     "field": "",
+     "value": "+10",
+     "predicate": [
+      "divine-spark:@record.data.flags.hurlAtTheHorizonIkon",
+      "item:trait:thrown",
+      "item:ranged"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "51b1407969a0f608b7706b93",
+  "name": "Kneel Before the Rightful Heir",
+  "why": "\"must attempt a Will saving throw against your class DC or spell DC\" was no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will saving throw",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "fca59eb29c97babf5e80bcf9",
+  "name": "Mated Birds in Paired Flight",
+  "why": "\"Both ikons gain the returning rune\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Returning",
+     "type": "weaponRune",
+     "modifierType": "none",
+     "field": "",
+     "value": "Returning",
+     "predicate": [
+      {
+       "or": [
+        "divine-spark:@record.data.flags.matedBirdsInPairedFlightIkon",
+        "divine-spark:@record.data.flags.matedBirdsInPairedFlightSecondIkon"
+       ]
+      },
+      "item:trait:thrown"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "17472794f75c8cbf2166037b",
+  "name": "Memory of Nothing",
+  "why": "The failure's \"12d8 mental damage\" was no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "12d8 mental",
+    "kind": "damage",
+    "formula": "12d8 mental"
+   }
+  ]
+ },
+ {
+  "id": "e30aea991dc483d04a0a9cfe",
+  "name": "Methodical Magic",
+  "why": "\"Choose two of the following spells: calm, dispel magic, lock, mending, shape wood, or translate\": one choice was asked, of every feature there is",
+  "ops": [
+   {
+    "remove": "data.choices[0]"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your first spell.",
+     "flag": "methodicalMagicFirst",
+     "query": "{\"type\": \"spells\", \"query\": {\"name\": {\"$in\": [\"Calm\", \"Dispel Magic\", \"Lock\", \"Mending\", \"Shape Wood\", \"Translate\"]}}}"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your second spell.",
+     "flag": "methodicalMagicSecond",
+     "query": "{\"type\": \"spells\", \"query\": {\"name\": {\"$in\": [\"Calm\", \"Dispel Magic\", \"Lock\", \"Mending\", \"Shape Wood\", \"Translate\"]}}}"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: My Kingdom, My Blood",
+  "why": "\"creating a 60-foot emanation in an aura around you that lasts for 1 minute\"",
+  "record": {
+   "description": "<p>Whenever an ally within this 60-foot aura takes damage, you can use your reaction to take half of it in their stead, and an ally can do the same for you.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#26D88E",
+      "faction": "friend",
+      "effectId": "self"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/environment/settlement/castle-tan.webp"
+  }
+ },
+ {
+  "id": "0b8847ae7bfad1ca452583d4",
+  "name": "My Kingdom, My Blood",
+  "why": "The aura lasts 1 minute and had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: My Kingdom, My Blood"
+    }
+   }
+  ]
+ }
+]

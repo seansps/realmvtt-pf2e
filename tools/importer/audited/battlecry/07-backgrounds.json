@@ -1,0 +1,52 @@
+[
+ {
+  "id": "0f72557e033fe951ddb81a6d",
+  "name": "Aeronaut",
+  "why": "\"You gain the Assurance skill feat with Piloting Lore\": it gave no feat",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Assurance"
+    }
+   },
+   {
+    "set": "data.providesItems[0].name",
+    "to": "Assurance (Piloting Lore)"
+   }
+  ]
+ },
+ {
+  "id": "7370de8293e92d6991f8fbfd",
+  "name": "Battlefield Scrounger",
+  "why": "The granted feat's copy had links that lead nowhere: a fresh copy",
+  "ops": [
+   {
+    "set": "data.providesItems",
+    "to": [
+     {
+      "type": "feats",
+      "name": "Improvise Tool"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4db89fa8de9d5786cf6881e0",
+  "name": "Plague Doctor",
+  "why": "The granted feat's copy had links that lead nowhere: a fresh copy",
+  "ops": [
+   {
+    "set": "data.providesItems",
+    "to": [
+     {
+      "type": "feats",
+      "name": "Inoculation"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -886,6 +886,12 @@ function getClassSpellcastingSpecs(record, classCasting, level, valuesToSet) {
 //               "Master <Class> Spellcasting" (Master Summoning Spellcasting)
 //   attribute   "intOrCha": the psychic casts with the attribute they
 //               qualified with, taken as the higher of the two
+//   also        another dedication that counts as this one (the spellshot
+//               takes Basic Wizard Spellcasting)
+//   casting     how one with no class of its own casts; its tradition and
+//               attribute can be the choices its dedication asked for
+//   name, basic, expert   those names when they differ
+//   extraSlots  1 more slot of every rank with the master feat
 const ARCHETYPE_SPELLCASTING = {
   animist: {},
   bard: { breadth: "Occult Breadth" },
@@ -901,8 +907,35 @@ const ARCHETYPE_SPELLCASTING = {
     master: "Master Summoning Spellcasting",
   },
   witch: { cantrips: 1, breadth: "Patron's Breadth" },
-  wizard: { breadth: "Arcane Breadth" },
+  wizard: { breadth: "Arcane Breadth", also: "Spellshot Dedication" },
+  // Guns & Gears pg. 134
+  "beast-gunner": {
+    name: "Beast Gunner",
+    cantrips: 1,
+    casting: { type: "spontaneous", traditionFlag: "beastGunnerTradition", attributeFlag: "beastGunnerAttribute", attribute: "cha" },
+  },
+  // War of Immortals: no feat is named for its spellcasting
+  bloodrager: {
+    basic: "Rising Blood Magic",
+    expert: "Surging Blood Magic",
+    master: "Exultant Blood Magic",
+    extraSlots: true,
+    casting: { type: "spontaneous", traditionFlag: "skill", attribute: "cha" },
+  },
 };
+
+// What the player picked for a choice of a feat (its flag), as text
+function getFeatChoice(feat, flag) {
+  const choice = (feat?.data?.choices || []).find((entry) => entry?.data?.flag === flag);
+  const picked = choice?.data?.choices?.[0];
+  if (!picked) return "";
+  try {
+    const value = typeof picked === "string" ? JSON.parse(picked) : picked;
+    return `${value?.name || value || ""}`;
+  } catch (e) {
+    return `${picked}`;
+  }
+}
 
 // The ranks archetype spellcasting feats give a slot of at a level: basic
 // 1st at 4th level, 2nd at 6th and 3rd at 8th; expert 4th at 12th, 5th at
@@ -943,15 +976,20 @@ function findFeatNamed(record, featName) {
 function getArchetypeSpellcastingSpecs(record, level, valuesToSet = {}, classSlug = null) {
   const specs = [];
   for (const [slug, archetype] of Object.entries(ARCHETYPE_SPELLCASTING)) {
-    const name = capitalize(slug);
-    const start = slug !== classSlug && findFeatNamed(record, archetype.startsWith || `${name} Dedication`);
+    const name = archetype.name || capitalize(slug);
+    const start =
+      slug !== classSlug &&
+      (findFeatNamed(record, archetype.startsWith || `${name} Dedication`) ||
+        (archetype.also && findFeatNamed(record, archetype.also)));
     if (!start) continue;
-    const casting = CLASS_SPELLCASTING[slug];
+    const casting = archetype.casting || CLASS_SPELLCASTING[slug];
+    const basicFeat = archetype.basic || `Basic ${name} Spellcasting`;
+    const expertFeat = archetype.expert || `Expert ${name} Spellcasting`;
     const has = (feat) => hasFeatNamed(record, feat);
     const masterFeat = archetype.master || `Master ${name} Spellcasting`;
     const ranks = getArchetypeSlotRanks(level, {
-      basic: has(`Basic ${name} Spellcasting`),
-      expert: has(`Expert ${name} Spellcasting`),
+      basic: has(basicFeat),
+      expert: has(expertFeat),
       master: has(masterFeat),
     });
     const breadth = !!archetype.breadth && has(archetype.breadth);
@@ -964,7 +1002,8 @@ function getArchetypeSpellcastingSpecs(record, level, valuesToSet = {}, classSlu
       counts[`numSpells${rank}`] = 0;
     }
     ranks.forEach((rank, index) => {
-      counts[`numSpells${rank}`] = breadth && index < ranks.length - 2 ? 2 : 1;
+      counts[`numSpells${rank}`] =
+        (breadth && index < ranks.length - 2 ? 2 : 1) + (archetype.extraSlots && has(masterFeat) ? 1 : 0);
     });
     // A spontaneous archetype learns a spell for each slot
     let repertoire = null;
@@ -974,8 +1013,12 @@ function getArchetypeSpellcastingSpecs(record, level, valuesToSet = {}, classSlu
         repertoire[`rep${rank}`] = counts[`numSpells${rank}`];
       }
     }
-    const tradition =
-      typeof casting.tradition === "string"
+    const chosenTradition = casting.traditionFlag
+      ? SPELL_TRADITIONS.find((entry) => entry.toLowerCase() === getFeatChoice(start, casting.traditionFlag).toLowerCase()) || null
+      : null;
+    const tradition = casting.traditionFlag
+      ? chosenTradition
+      : typeof casting.tradition === "string"
         ? casting.tradition
         : getSubclassTradition(
             record,
@@ -990,7 +1033,9 @@ function getArchetypeSpellcastingSpecs(record, level, valuesToSet = {}, classSlu
         ? score("cha") > score("int")
           ? "cha"
           : "int"
-        : casting.attribute;
+        : casting.attributeFlag && /^int/i.test(getFeatChoice(start, casting.attributeFlag))
+          ? "int"
+          : casting.attribute;
     specs.push({
       source: `archetype:${slug}`,
       name: `${name} Archetype Spells`,
@@ -1001,7 +1046,7 @@ function getArchetypeSpellcastingSpecs(record, level, valuesToSet = {}, classSlu
       repertoire,
       training: has(masterFeat)
         ? 3
-        : has(`Expert ${name} Spellcasting`)
+        : has(expertFeat)
           ? 2
           : 1,
       bonus: null,
@@ -1832,6 +1877,9 @@ const FOCUS_POOL_FEATURES = {
   "Psi Development": 1,
   // A pool of 1, or 1 more if the character has one (Dark Archive)
   "Psychic Dedication": 1,
+  // The animist's (War of Immortals)
+  "Third Apparition": 1,
+  "Fourth Apparition": 1,
 };
 
 function isFocusEntry(entry) {

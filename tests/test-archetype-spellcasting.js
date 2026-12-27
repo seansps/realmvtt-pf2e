@@ -200,4 +200,21 @@ section("A legacy dedication");
   assert("the bloodline's tradition, as the Core Rulebook gives it", archetype(legacy, "sorcerer").tradition, "Divine");
 }
 
+section("Beast gunner, bloodrager and spellshot");
+{
+  const asking = (name, picks) => {
+    const base = feat(name);
+    base.data.choices = Object.entries(picks).map(([flag, value]) => ({ _id: flag, data: { flag, choices: [JSON.stringify({ name: value, value })] } }));
+    return base;
+  };
+  const gunner = archetype(character("Gunslinger", 16, [asking("Beast Gunner Dedication", { beastGunnerTradition: "Primal", beastGunnerAttribute: "Intelligence" }), "Basic Beast Gunner Spellcasting", "Expert Beast Gunner Spellcasting"]), "beast-gunner");
+  assert("beast gunner: the tradition and attribute picked", [gunner.name, gunner.tradition, gunner.attribute, gunner.training], ["Beast Gunner Archetype Spells", "Primal", "int", 2]);
+  assert("its slots and one cantrip", [slots(gunner), gunner.repertoire.repCantrips], [{ 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1 }, 1]);
+  const rager = archetype(character("Barbarian", 18, [asking("Bloodrager Dedication", { skill: "Divine" }), "Rising Blood Magic", "Surging Blood Magic", "Exultant Blood Magic"]), "bloodrager");
+  assert("bloodrager: Charisma, and one more of each rank at the end", [rager.tradition, rager.attribute, rager.training, slots(rager)], ["Divine", "cha", 3, { 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2 }]);
+  const spellshot = archetype(character("Gunslinger", 6, ["Spellshot Dedication", "Basic Wizard Spellcasting"]), "wizard");
+  assert("the spellshot takes the wizard's spellcasting", [spellshot.tradition, spellshot.counts.numCantrips, slots(spellshot)], ["Arcane", 2, { 1: 1, 2: 1 }]);
+  assert("an animist's apparitions add Focus Points", [ctx.getFocusPoolMax(character("Animist", 7, ["Third Apparition"])), ctx.getFocusPoolMax(character("Animist", 15, ["Third Apparition", "Fourth Apparition"]))], [1, 2]);
+}
+
 process.exitCode = summary();

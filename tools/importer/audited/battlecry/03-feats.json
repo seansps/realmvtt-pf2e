@@ -1,0 +1,2364 @@
+[
+ {
+  "id": "96a92efe5cea37bda51d1d26",
+  "name": "A Tale To Believe In",
+  "why": "\"using Deception for the counteract check\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Deception",
+    "kind": "skill",
+    "skill": "deception"
+   }
+  ]
+ },
+ {
+  "id": "c837b6c362e0361af3ac1985",
+  "name": "Acclimated Mount",
+  "why": "\"Choose aquatic, arctic, desert, forest, mountain, plains, sky, swamp, or underground\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your mount's terrain.",
+     "flag": "acclimatedMount",
+     "rollOption": "acclimated-mount",
+     "options": [
+      {
+       "_id": "e8c5b11dab24e327f7c9328b",
+       "name": "Aquatic",
+       "label": "Aquatic",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "aquatic"
+       }
+      },
+      {
+       "_id": "f2ed2326f07203f020599928",
+       "name": "Arctic",
+       "label": "Arctic",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "arctic"
+       }
+      },
+      {
+       "_id": "e3bccd55176d18a2168d13fd",
+       "name": "Desert",
+       "label": "Desert",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "desert"
+       }
+      },
+      {
+       "_id": "60db1e85d2f0e4380ba518e0",
+       "name": "Forest",
+       "label": "Forest",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "forest"
+       }
+      },
+      {
+       "_id": "de7cd3c89fdb6ad28301a3b4",
+       "name": "Mountain",
+       "label": "Mountain",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "mountain"
+       }
+      },
+      {
+       "_id": "f1f5f8886e7fba28a4aa7b16",
+       "name": "Plains",
+       "label": "Plains",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "plains"
+       }
+      },
+      {
+       "_id": "3ac2a1a06c7b9230409a9568",
+       "name": "Sky",
+       "label": "Sky",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "sky"
+       }
+      },
+      {
+       "_id": "333544c5e6ef5da45ac6bde1",
+       "name": "Swamp",
+       "label": "Swamp",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "swamp"
+       }
+      },
+      {
+       "_id": "27fe55d097d840f01970dba7",
+       "name": "Underground",
+       "label": "Underground",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "underground"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "75cb28c16e8f8a352f3abd18",
+  "name": "Additional Follower",
+  "why": "\"Another follower joins you\": switching between them is the Call Follower activity, which nothing gave",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Call Follower"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b6edd10bc3b172f440829c96",
+  "name": "Captain Dedication",
+  "why": "\"You also gain the assistance of a dedicated follower\": Direct Follower, the action that commands one, was not given",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Direct Follower"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5378031853a0978d298902f6",
+  "name": "Advanced Defender",
+  "why": "\"You gain one guardian feat ... your guardian level is equal to half your character level\": nothing asked. Guardian Resiliency: \"3 additional Hit Points for each guardian archetype class feat you have\": the count went up once however many feats there were",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Guardian Resiliency (3 HP for this guardian archetype feat)",
+     "type": "hitpoints",
+     "modifierType": "none",
+     "field": "",
+     "value": 3,
+     "predicate": [
+      "feat:guardian-resiliency"
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a guardian feat of a level no higher than half yours.",
+     "query": "{\"type\":\"feats\",\"query\":{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^guardian$\",\"$options\":\"i\"}},\"data.level\":{\"$lte\":\"{actor|halfLevel}\"},\"data.type\":\"class\"}}",
+     "flag": "advancedDefender"
+    }
+   }
+  ]
+ },
+ {
+  "id": "685735a23253123fc86ddae2",
+  "name": "Advanced Field Training",
+  "why": "\"You gain a commander feat ... your commander level is equal to half your character level\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a commander feat of a level no higher than half yours.",
+     "query": "{\"type\":\"feats\",\"query\":{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^commander$\",\"$options\":\"i\"}},\"data.level\":{\"$lte\":\"{actor|halfLevel}\"},\"data.type\":\"class\"}}",
+     "flag": "advancedFieldTraining"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e1f1e4a68ab5d50cb17a4751",
+  "name": "Armored Resistance",
+  "why": "\"While you are wearing medium or heavy armor\": the toggle worked in any armor. Guardian Resiliency: \"3 additional Hit Points for each guardian archetype class feat you have\": the count went up once however many feats there were",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "armored-resistance",
+     {
+      "or": [
+       "self:armor:category:medium",
+       "self:armor:category:heavy"
+      ]
+     }
+    ]
+   },
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Guardian Resiliency (3 HP for this guardian archetype feat)",
+     "type": "hitpoints",
+     "modifierType": "none",
+     "field": "",
+     "value": 3,
+     "predicate": [
+      "feat:guardian-resiliency"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "14d37c2fde951c9fdba4683a",
+  "name": "Basic Defender",
+  "why": "Guardian Resiliency: \"3 additional Hit Points for each guardian archetype class feat you have\": the count went up once however many feats there were",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Guardian Resiliency (3 HP for this guardian archetype feat)",
+     "type": "hitpoints",
+     "modifierType": "none",
+     "field": "",
+     "value": 3,
+     "predicate": [
+      "feat:guardian-resiliency"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "dd63ac4eabc35420faa3019d",
+  "name": "Ironclad Fortitude",
+  "why": "Guardian Resiliency: \"3 additional Hit Points for each guardian archetype class feat you have\": the count went up once however many feats there were",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Guardian Resiliency (3 HP for this guardian archetype feat)",
+     "type": "hitpoints",
+     "modifierType": "none",
+     "field": "",
+     "value": 3,
+     "predicate": [
+      "feat:guardian-resiliency"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7562fa027d0e711e46cd6d7",
+  "name": "Guardian's Intercept",
+  "why": "\"You can use the Intercept Attack reaction once per 10 minutes\": it was unlimited. Guardian Resiliency: \"3 additional Hit Points for each guardian archetype class feat you have\": the count went up once however many feats there were",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Guardian Resiliency (3 HP for this guardian archetype feat)",
+     "type": "hitpoints",
+     "modifierType": "none",
+     "field": "",
+     "value": 3,
+     "predicate": [
+      "feat:guardian-resiliency"
+     ]
+    }
+   },
+   {
+    "set": "data.providesItems[0].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "PT10M"
+    }
+   }
+  ]
+ },
+ {
+  "id": "62372928d4ca26246cd85e9d",
+  "name": "Guardian Dedication",
+  "why": "\"You become trained in guardian class DC\". Guardian Resiliency: \"3 additional Hit Points for each guardian archetype class feat you have\": the count went up once however many feats there were",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Guardian Resiliency (3 HP for this guardian archetype feat)",
+     "type": "hitpoints",
+     "modifierType": "none",
+     "field": "",
+     "value": 3,
+     "predicate": [
+      "feat:guardian-resiliency"
+     ]
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "bf943a2d3c994e820e9bbccb",
+  "name": "Guardian Resiliency",
+  "why": "Guardian Resiliency: \"3 additional Hit Points for each guardian archetype class feat you have\": the count went up once however many feats there were; this feat is one of them",
+  "ops": [
+   {
+    "remove": "data.modifiers[1]"
+   },
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Guardian Resiliency (3 HP for this feat)",
+     "type": "hitpoints",
+     "modifierType": "none",
+     "field": "",
+     "value": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "b039dfc801e1b85e7b9b3cf9",
+  "name": "Commander Dedication",
+  "why": "\"You become trained in commander class DC\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "3c560d652e229720aff9a3ad",
+  "name": "Aldori Duelist Dedication",
+  "why": "\"if you were already trained in that skill, you become an expert instead\"; \"You gain the Additional Lore feat for Dueling Lore\": the feat came without its Lore",
+  "ops": [
+   {
+    "push": "data.choices[0].data.options",
+    "row": {
+     "_id": "542575a368a7b21d47a052d0",
+     "name": "Acrobatics (already trained: expert)",
+     "label": "Acrobatics (already trained: expert)",
+     "unidentifiedName": "Option",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "value": [],
+      "slug": "acrobatics-expert"
+     }
+    }
+   },
+   {
+    "push": "data.choices[0].data.options",
+    "row": {
+     "_id": "8db2ba59e552673748ff45a3",
+     "name": "Athletics (already trained: expert)",
+     "label": "Athletics (already trained: expert)",
+     "unidentifiedName": "Option",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "value": [],
+      "slug": "athletics-expert"
+     }
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "acrobatics",
+     "rank": 2,
+     "predicate": "[\"aldori-duelist-skill:acrobatics-expert\"]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "athletics",
+     "rank": 2,
+     "predicate": "[\"aldori-duelist-skill:athletics-expert\"]"
+    }
+   },
+   {
+    "remove": "data.providesItems[0]"
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "dueling lore",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "dueling lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "dueling lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "dueling lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "431fbf4c4a5f35923dfffcbe",
+  "name": "War Mage Dedication",
+  "why": "\"You also gain the Additional Lore general feat for Warfare Lore\": the feat came without its Lore",
+  "ops": [
+   {
+    "remove": "data.providesItems[0]"
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "warfare lore",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "warfare lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "warfare lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "warfare lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0fdad160824955147dc89ce9",
+  "name": "Jotunborn Lore",
+  "why": "\"You also gain the Additional Lore general feat for Jotunborn Lore\", and \"a second time for a lore of your choice\" with the sage heritage: the copies had no Lore, and a second one of the same name was never added",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "jotunborn lore",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "jotunborn lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "jotunborn lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "jotunborn lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   },
+   {
+    "set": "data.providesItems",
+    "to": [
+     {
+      "type": "feats",
+      "name": "Additional Lore",
+      "predicate": [
+       "heritage:sage-jotunborn"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.providesItems[0].name",
+    "to": "Additional Lore (Jotunborn Lore)"
+   }
+  ]
+ },
+ {
+  "id": "d30004135d77d33d59b83baf",
+  "name": "Aldori Parry",
+  "why": "\"Aldori dueling swords you're wielding gain the parry trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Aldori Parry",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Parry",
+     "predicate": [
+      "item:base:aldori-dueling-sword"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b77769b8cd5a004fc160e785",
+  "name": "Arcana of Iron",
+  "why": "\"your proficiency in martial and advanced weapons increases to expert\": martial was missing",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "martial",
+     "rank": 2,
+     "predicate": "[\"feature:weapon-expertise\"]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f48681d2bccd092f543f177b",
+  "name": "Armor Break",
+  "why": "Damage with a Reflex save against your class DC and no results of its own: a basic save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "ee89fc46dcd4c61132484de6",
+  "name": "Armored Counterattack",
+  "why": "\"If your Strike hits, you Taunt the target\": its effects weren't offered",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Taunt"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Taunting"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9ec518de708ac518af65df6a",
+  "name": "Shielding Taunt",
+  "why": "\"and then Taunt a creature\": its effects weren't offered",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Taunt"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Taunting"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eb64742fe8f010a05742d7b8",
+  "name": "Taunting Strike",
+  "why": "\"Regardless of whether the Strike hits, you Taunt the target\": its effects weren't offered",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Taunt"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Taunting"
+    }
+   }
+  ]
+ },
+ {
+  "id": "214cebdc6cabe90f36377870",
+  "name": "Armored Regiment Training",
+  "why": "\"You treat heavy armor as being 1 Bulk lighter than it actually is\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Armored Regiment Training",
+     "type": "bulkLimit",
+     "modifierType": "none",
+     "field": "",
+     "value": 1,
+     "predicate": [
+      "self:armor:category:heavy"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Banner Twirl",
+  "why": "\"concealment from ranged attacks until the start of your next turn\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/flags/banner-worn-blue.webp",
+   "description": "<p>You are concealed from ranged attacks (DC 5 flat check).</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": []
+  }
+ },
+ {
+  "id": "c0138b2be804b94d050bffdc",
+  "name": "Banner Twirl",
+  "why": "\"until the start of your next turn\": the Concealed condition alone never ends and covers melee attacks too",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Banner Twirl"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Plane Step",
+  "why": "\"granting you concealment until the end of your next turn\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/perception/silhouette-stealth-shadow.webp",
+   "description": "<p>You are concealed. You remain clearly visible and can't use this concealment to Hide or Sneak.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "8cb129fe404213a2713237e1",
+  "name": "Plane Step",
+  "why": "\"until the end of your next turn\": an effect that ends",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Plane Step"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Tempo Duelist",
+  "why": "\"You are concealed for 1 round\"",
+  "record": {
+   "portrait": "/icons/fantasy/creatures/magical/humanoid-silhouette-dashing-blue.webp",
+   "description": "<p>You are concealed. You can't use this concealment to Hide or Sneak.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "1047d7a0274b4454b9296caa",
+  "name": "Tempo Duelist",
+  "why": "\"You are concealed for 1 round\": an effect that ends",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Tempo Duelist"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Bodyguard",
+  "why": "\"choose one of your allies as your charge\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/melee/shield-block-bash-blue.webp",
+   "description": "<p>You are a guardian's charge. When the guardian Taunts, the penalty the taunted enemy takes increases to –2 against you.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Bodyguard (Taunted Enemy)",
+  "why": "\"the penalty your taunted enemy takes increases to –2 against your charge\"",
+  "from": "f91037df29b769b8cb8135d9",
+  "record": {
+   "description": "<p>You take a –2 circumstance penalty instead of –1 to attack rolls and DCs that target the guardian's charge but not the guardian.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "attackPenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "target:effect:bodyguard",
+       {
+        "not": "target:effect:taunting"
+       }
+      ]
+     }
+    },
+    {
+     "type": "spellDCPenalty-circumstance",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "target:effect:bodyguard",
+       {
+        "not": "target:effect:taunting"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "c0ad4ffa64db2904102a0a79",
+  "name": "Bodyguard",
+  "why": "\"the penalty your taunted enemy takes increases to –2 against your charge\": it did nothing; one effect for the charge, one for the enemy beside Taunt",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Bodyguard"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Bodyguard (Taunted Enemy)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0cb875246eef0c5eff602d53",
+  "name": "Cadre",
+  "why": "\"When you are in a place where your cadre could reasonably assist you\": the bonus was always on, except for Create Forgery, which it named wrongly",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "cadre-assistance"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "cadre-assistance",
+     {
+      "or": [
+       "action:craft",
+       "action:create-forgery",
+       "action:earn-income",
+       "action:subsist"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2d97ee8190d34b7d4b2f1e71",
+  "name": "Covering Stance",
+  "why": "\"choose one ally adjacent to you to gain lesser cover\": the Cover effect (Lesser) for that ally",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Cover"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d27d57ea2dbbba9b61b7f265",
+  "name": "Crescent Cross Training",
+  "why": "\"You gain the Crescent Spray action\"",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Crescent Spray"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ba660328754093e8d4617816",
+  "name": "Dashing Pickup",
+  "why": "\"increase the number of actions you use with Dashing Pickup to 2 ... or to 3\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "oneToThreeActions"
+   }
+  ]
+ },
+ {
+  "id": "2b033a74426f09e68a11713e",
+  "name": "Faithful Stride",
+  "why": "\"or up to three times its Speed if you used 3 actions for Faithful Stride\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "twoToThreeActions"
+   }
+  ]
+ },
+ {
+  "id": "0f16183122da02d3a70eac5b",
+  "name": "Desperate Resuscitation",
+  "why": "\"the effects of raise dead\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "raise dead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Raise Dead"
+   }
+  ]
+ },
+ {
+  "id": "1cd6b45592bc6b39621ce684",
+  "name": "Field Propagandist Dedication",
+  "why": "\"You become trained in Society. If you were already trained, you become an expert instead\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Society: trained, or expert if you were already trained.",
+     "rollOption": "field-propagandist-society",
+     "options": [
+      {
+       "_id": "263b8f68efcd15fd11f6f978",
+       "name": "Trained",
+       "label": "Trained",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "trained"
+       }
+      },
+      {
+       "_id": "e27262aa2f22fc39956f5702",
+       "name": "Expert (already trained)",
+       "label": "Expert (already trained)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "expert"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "society",
+     "rank": 2,
+     "predicate": "[\"field-propagandist-society:expert\"]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "34fdf97173659a65da93f3e6",
+  "name": "Guerrilla Dedication",
+  "why": "\"trained in your choice of Deception or Thievery; if you are already trained in both, you become an expert\": proficiency rows, as elsewhere; \"choose a single, discrete urban or wilderness location\": nothing asked",
+  "ops": [
+   {
+    "remove": "data.modifiers[3]"
+   },
+   {
+    "remove": "data.modifiers[2]"
+   },
+   {
+    "remove": "data.modifiers[1]"
+   },
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "deception",
+     "rank": 1,
+     "predicate": "[\"guerrilla-dedication-skill:deception-trained\"]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "deception",
+     "rank": 2,
+     "predicate": "[\"guerrilla-dedication-skill:deception-expert\"]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "thievery",
+     "rank": 1,
+     "predicate": "[\"guerrilla-dedication-skill:thievery-trained\"]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "thievery",
+     "rank": 2,
+     "predicate": "[\"guerrilla-dedication-skill:thievery-expert\"]"
+    }
+   },
+   {
+    "set": "data.choices[0].data.options[2].name",
+    "to": "Deception (already trained in both: expert)"
+   },
+   {
+    "set": "data.choices[0].data.options[2].label",
+    "to": "Deception (already trained in both: expert)"
+   },
+   {
+    "set": "data.choices[0].data.options[3].name",
+    "to": "Thievery (already trained in both: expert)"
+   },
+   {
+    "set": "data.choices[0].data.options[3].label",
+    "to": "Thievery (already trained in both: expert)"
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your favored location.",
+     "isTextInput": true,
+     "flag": "favoredLocation"
+    }
+   }
+  ]
+ },
+ {
+  "id": "519d6f0261ff364eabb17810",
+  "name": "Guerrilla Weaponry",
+  "why": "\"a blowgun's base damage increases from 1 to a 1d4 damage die, and it gains the deadly d4 trait. In addition, you gain the Guerrilla Assault action\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Guerrilla Weaponry",
+     "type": "weaponDieSize",
+     "modifierType": "none",
+     "field": "",
+     "value": "d4",
+     "predicate": [
+      "item:base:blowgun"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Guerrilla Weaponry",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Deadly-d4",
+     "predicate": [
+      "item:base:blowgun"
+     ]
+    }
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Guerrilla Assault"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4a02c0eadb62f920bf99a9a9",
+  "name": "Venomous Weapons",
+  "why": "\"Blowguns and slings you are wielding have the venomous trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Venomous Weapons",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Venomous",
+     "predicate": [
+      {
+       "or": [
+        "item:base:blowgun",
+        "item:base:sling"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "7d211859451fc739b4a82e9d",
+  "name": "Great Shield Mastery",
+  "why": "\"You continually benefit from Take Cover ... as long as you have a shield raised and it's a tower shield\": its bonus to AC is +4 then",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Great Shield Mastery",
+     "type": "adjustModifier",
+     "modifierType": "none",
+     "field": "",
+     "value": 4,
+     "predicate": [
+      "self:shield:base:tower-shield"
+     ],
+     "targetSlug": "raised-shield",
+     "adjustMode": "upgrade"
+    }
+   }
+  ]
+ },
+ {
+  "id": "73b352aadb5678aaf380a6aa",
+  "name": "Infiltrator's Blitz",
+  "why": "\"You gain a +10-foot circumstance bonus to your Speed\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "infiltrators-blitz"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Infiltrator's Blitz",
+     "type": "speedBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": 10,
+     "predicate": [
+      "infiltrators-blitz"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "e9b2a7a22173ca6b4513ce49",
+  "name": "Jotun's Battle Stance",
+  "why": "\"when you wield a melee weapon that requires two hands and doesn't have reach, the weapon gains a reach of 10 feet\"; with Jotun's Heart \"any weapon you are wielding, or your fist\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Jotun's Battle Stance",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Reach",
+     "predicate": [
+      "self:effect:jotuns-battle-stance",
+      "item:melee",
+      {
+       "not": "item:trait:reach"
+      },
+      {
+       "or": [
+        "item:usage:hands:2",
+        "feat:jotuns-heart"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Jotun's Heart",
+  "why": "\"You have a 10-foot reach\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/control/silhouette-grow-shrink-tan.webp",
+   "description": "<p>Your size is Huge and your reach is 10 feet.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "value": {
+      "reach": 10
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "7af4ebc3791570ed92993bae",
+  "name": "Jotun's Heart",
+  "why": "\"Your size becomes Huge. You have a 10-foot reach\": neither happened, and the toggle changed nothing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Jotun's Heart",
+     "type": "creatureSize",
+     "modifierType": "none",
+     "field": "",
+     "value": "huge"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Jotun's Heart"
+    }
+   }
+  ]
+ },
+ {
+  "id": "acbc09541fafabc2133a5f04",
+  "name": "Lethargy Poisoner",
+  "why": "\"you can instead craft a dose of Stupor Poison\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Stupor Poison",
+    "kind": "link",
+    "type": "items",
+    "name": "Stupor Poison"
+   }
+  ]
+ },
+ {
+  "id": "2c40cec78def782b10f11e0b",
+  "name": "Observational Analysis",
+  "why": "\"you get a +2 circumstance bonus to the Recall Knowledge check (+4 if the Strike from Combat Assessment is a critical hit)\": the toggle gave +4 with a critical hit only and nothing without",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "observational-analysis-upgrade",
+     "critical-assessment"
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Observational Analysis",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "action:recall-knowledge",
+      "observational-analysis-upgrade"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "e1da5c0ddc24b13c0499cecb",
+  "name": "Officer's Education",
+  "why": "\"You become trained in two skills you are not already trained in, become an expert in one skill you are currently trained in, learn one common language\": only the feat was asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the first skill to become trained in.",
+     "flag": "officersEducationSkillOne",
+     "options": [
+      {
+       "_id": "71d140d2e7bc82049fd5b967",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "acrobatics"
+       }
+      },
+      {
+       "_id": "f2f40f4651615c56969fc034",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "arcana"
+       }
+      },
+      {
+       "_id": "d885104e93c37236a5e3b820",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "athletics"
+       }
+      },
+      {
+       "_id": "d297d4d08cd5cb7713842ec9",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "crafting"
+       }
+      },
+      {
+       "_id": "1fa23f43eab3e12b79f64bd3",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "deception"
+       }
+      },
+      {
+       "_id": "89269768d4a5fdffafa8d4ed",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "diplomacy"
+       }
+      },
+      {
+       "_id": "5fb18bf1249933a90e5499f2",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "intimidation"
+       }
+      },
+      {
+       "_id": "43881557e7c9c5be1791f28d",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "medicine"
+       }
+      },
+      {
+       "_id": "bf61001a1181116eb4cfb0e7",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "nature"
+       }
+      },
+      {
+       "_id": "2e21869ba7557a484266ff31",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "occultism"
+       }
+      },
+      {
+       "_id": "273b821ec31402b745277975",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "performance"
+       }
+      },
+      {
+       "_id": "91cb9d7304c48b46c488f6af",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "religion"
+       }
+      },
+      {
+       "_id": "29b828a3aebbb39a8f13876f",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "society"
+       }
+      },
+      {
+       "_id": "91eedce1e808f6d31c582c46",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "stealth"
+       }
+      },
+      {
+       "_id": "cf862caa283d518dc4c4f817",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "survival"
+       }
+      },
+      {
+       "_id": "6986d1d730aed66eb30da9c8",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "thievery"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the second skill to become trained in.",
+     "flag": "officersEducationSkillTwo",
+     "options": [
+      {
+       "_id": "940d43d5d79acc48f0214dda",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "acrobatics"
+       }
+      },
+      {
+       "_id": "c3c0c49ae0a64f78a446040d",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "arcana"
+       }
+      },
+      {
+       "_id": "747cb4b9ee80fc65a6762555",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "athletics"
+       }
+      },
+      {
+       "_id": "ef329e434b909f5716eda153",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "crafting"
+       }
+      },
+      {
+       "_id": "e6f89cbb273ab79ca1f2796c",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "deception"
+       }
+      },
+      {
+       "_id": "da613fc0ebc967690bfa583c",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "diplomacy"
+       }
+      },
+      {
+       "_id": "042ec129a5575c60a0a5c663",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "intimidation"
+       }
+      },
+      {
+       "_id": "c7a15958f6d19c5b16ff735e",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "medicine"
+       }
+      },
+      {
+       "_id": "296fde6d12dbd0912213a976",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "nature"
+       }
+      },
+      {
+       "_id": "70d00757bc0281508689c033",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "occultism"
+       }
+      },
+      {
+       "_id": "a7092d08b6423f4b603a20f5",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "performance"
+       }
+      },
+      {
+       "_id": "f69b776eec1ed6f4bb495cbe",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "religion"
+       }
+      },
+      {
+       "_id": "cdeab1335d9b8504ca5abb02",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "society"
+       }
+      },
+      {
+       "_id": "17df2184134b3fb360220cf2",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "stealth"
+       }
+      },
+      {
+       "_id": "6a6c17b392a4b347cd4bcb95",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "survival"
+       }
+      },
+      {
+       "_id": "f47109e545fbabe90898fecc",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "thievery"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a skill you are trained in to become an expert in.",
+     "flag": "officersEducationExpert",
+     "options": [
+      {
+       "_id": "056ac1e1a52558b5d14c117f",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "acrobatics"
+       }
+      },
+      {
+       "_id": "dd24b720f998f9f9805787b3",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "arcana"
+       }
+      },
+      {
+       "_id": "cecf50c593c1689f790944bb",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "athletics"
+       }
+      },
+      {
+       "_id": "25183c97c714049929d5d2bb",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "crafting"
+       }
+      },
+      {
+       "_id": "535cf3f57dbf2c5b78113c68",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "deception"
+       }
+      },
+      {
+       "_id": "49b3b58fab79da8d4b85ba10",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "diplomacy"
+       }
+      },
+      {
+       "_id": "99f688aa99d80d331bb693e7",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "intimidation"
+       }
+      },
+      {
+       "_id": "993aeb8ba695eceb9555ebf0",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "medicine"
+       }
+      },
+      {
+       "_id": "55fc99a42e7f3b2b7c79e654",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "nature"
+       }
+      },
+      {
+       "_id": "744f2f32c2dee327958fc587",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "occultism"
+       }
+      },
+      {
+       "_id": "0f4e31cde65ea76e797a4cef",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "performance"
+       }
+      },
+      {
+       "_id": "abd5064a5b033d65a3ecfea7",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "religion"
+       }
+      },
+      {
+       "_id": "d588e3a0fa21ca01e7e12be1",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "society"
+       }
+      },
+      {
+       "_id": "fd47d6285af0c948294ac287",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "stealth"
+       }
+      },
+      {
+       "_id": "76f346b8edea99f9badb2a3e",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "survival"
+       }
+      },
+      {
+       "_id": "a68c692b4b71923b4baf26c7",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "thievery"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "{flag:officersEducationSkillOne}",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "{flag:officersEducationSkillTwo}",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "{flag:officersEducationExpert}",
+     "rank": 2
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Officer's Education",
+     "type": "extraLanguages",
+     "modifierType": "none",
+     "field": "",
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "a3de22bfbd87a1725a81b924",
+  "name": "Officer's Medical Training",
+  "why": "\"can use your Intelligence modifier in place of your Wisdom modifier for Medicine checks\": the bonus was the word \"int\", on every skill",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Officer's Medical Training (Intelligence for Wisdom)",
+     "type": "skillBonus",
+     "modifierType": "none",
+     "field": "medicine",
+     "value": "{max(0, @actor.abilities.int.mod - @actor.abilities.wis.mod)}"
+    }
+   }
+  ]
+ },
+ {
+  "id": "94e9a7596ee861ee71a3cb09",
+  "name": "Peerless Mascot Companion",
+  "why": "\"a 30-foot aura that grants the same benefits as your banner\": the banner's aura, for the companion",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Commanders Banner"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4f800e6c3a1d91b1b89080b5",
+  "name": "Perfect Protection",
+  "why": "\"you roll only one flat check, but the DC is 12 (or 10 if it's a Greater Fortification rune)\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC is 12",
+    "kind": "flat",
+    "dc": 12
+   },
+   {
+    "button": "data.description",
+    "find": "10",
+    "kind": "flat",
+    "dc": 10
+   }
+  ]
+ },
+ {
+  "id": "dfbf1e0d3d1b2ff5819ba396",
+  "name": "Preserve the Horde",
+  "why": "A named spell",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead"
+   }
+  ]
+ },
+ {
+  "id": "df0e1a14cfc276c25582f2e0",
+  "name": "Raise Haft",
+  "why": "\"Two-handed weapons you wield gain the parry trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Raise Haft",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Parry",
+     "predicate": [
+      "item:usage:hands:2",
+      {
+       "not": "item:trait:parry"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5a5843f6241e8ceef7d4aff8",
+  "name": "Right Where You Want Them",
+  "why": "\"10 feet on a success or 15 feet on a critical success\": shown with the result",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Right Where You Want Them",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "athletics",
+     "value": "You can Reposition or Shove the opponent up to 10 feet on a success or 15 feet on a critical success.",
+     "predicate": [
+      {
+       "or": [
+        "action:reposition",
+        "action:shove"
+       ]
+      }
+     ],
+     "outcome": "success,criticalSuccess"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cc1dba452f3624153959d319",
+  "name": "Shield Wallop",
+  "why": "A named item",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortress Shield",
+    "kind": "link",
+    "type": "items",
+    "name": "Fortress Shield"
+   }
+  ]
+ },
+ {
+  "id": "bdd9de55a2539d1afc2451fe",
+  "name": "Shield Warfare",
+  "why": "\"Increase the weapon damage die of any shield bash, shield boss, or shield spikes you wield by one step\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Shield Warfare",
+     "type": "weaponDieSize",
+     "modifierType": "none",
+     "field": "",
+     "value": "upgrade",
+     "predicate": [
+      "item:group:shield",
+      "item:melee"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1b1d7c7cb9e811a2098a65d5",
+  "name": "Siege Ritualist",
+  "why": "\"You learn a siege ritual of 2nd rank or lower\"; \"At 8th level and every 4 levels thereafter, you learn another siege ritual ... a maximum rank of half that level\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a siege ritual of rank 2 or lower.",
+     "flag": "siegeRitual1",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Army of Shadows",
+         "Oil-Slicked Walls"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a siege ritual of rank 4 or lower.",
+     "flag": "siegeRitual2",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Army of Shadows",
+         "Oil-Slicked Walls",
+         "Secure Siege Weapons",
+         "Reinforced Rations"
+        ]
+       }
+      }
+     },
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        8
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a siege ritual of rank 6 or lower.",
+     "flag": "siegeRitual3",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Army of Shadows",
+         "Oil-Slicked Walls",
+         "Secure Siege Weapons",
+         "Reinforced Rations",
+         "Plague Shot",
+         "Sleepless Season"
+        ]
+       }
+      }
+     },
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        12
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a siege ritual of rank 8 or lower.",
+     "flag": "siegeRitual4",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Army of Shadows",
+         "Oil-Slicked Walls",
+         "Secure Siege Weapons",
+         "Reinforced Rations",
+         "Plague Shot",
+         "Sleepless Season",
+         "Sprawling Tunnels",
+         "Encroaching Woods"
+        ]
+       }
+      }
+     },
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        16
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a siege ritual of rank 10 or lower.",
+     "flag": "siegeRitual5",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Army of Shadows",
+         "Oil-Slicked Walls",
+         "Secure Siege Weapons",
+         "Reinforced Rations",
+         "Plague Shot",
+         "Sleepless Season",
+         "Sprawling Tunnels",
+         "Encroaching Woods",
+         "Antimagic Artifice",
+         "Halt Death"
+        ]
+       }
+      }
+     },
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        20
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Standard-Bearer's Sacrifice",
+  "why": "\"you gain a +2 circumstance bonus to your AC against the triggering attack\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/flags/banner-standard-tattered-red.webp",
+   "description": "<p>You gain a +2 circumstance bonus to AC against the triggering attack.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "bc627e46d2fc4e48a9ec90e5",
+  "name": "Standard-Bearer's Sacrifice",
+  "why": "\"+2 circumstance bonus to your AC against the triggering attack\" on a critical failure",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Standard-Bearer's Sacrifice"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0ab6f86aa23b96e5c480faf1",
+  "name": "Sure-Footed",
+  "why": "\"You don't take a penalty to AC from the clumsy condition if you're wearing medium or heavy armor\": gives back what clumsy takes beyond the other status penalties",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sure-Footed",
+     "type": "allBonus",
+     "modifierType": "none",
+     "field": "ac",
+     "value": "{max(0, @self.condition.clumsy - max(@self.condition.frightened, @self.condition.sickened))}",
+     "predicate": [
+      "self:condition:clumsy",
+      {
+       "or": [
+        "self:armor:category:medium",
+        "self:armor:category:heavy"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "61f259e68c96817af420d026",
+  "name": "Tactical Expansion",
+  "why": "\"Add two additional tactics you qualify for\": expert, master and legendary tactics were offered from 2nd level (the tactics now carry 7, 15 and 19)",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"actions\",\"query\":{\"name\":{\"$in\":[\"Coordinating Maneuvers\",\"Defensive Retreat\",\"Gather to Me!\",\"Mountaineering Training\",\"Naval Training\",\"Passage of Lines\",\"Protective Screen\",\"Double Team\",\"End It!\",\"Pincer Attack\",\"Reload!\",\"Shields Up!\",\"Strike Hard!\",\"Tactical Takedown\",\"Alley-Oop\",\"Buckle-Cut Blitz\",\"Demoralizing Charge\",\"Slip and Sizzle\",\"Stupefying Raid\",\"Take the High Ground\",\"The Bigger They Are\",\"Bloody Guillotine\",\"Mirrored Wall\",\"Piranha Assault\",\"Pop, Drop, and Lock\",\"Ready, Aim, Fire!\",\"Roaring Charge\",\"Cry Havoc!\",\"Executioner's Volley\",\"Insta-Ballista\",\"Sanguine Revitalization\",\"Valkyrie's Charge\"]},\"data.level\":{\"$not\":{\"$gt\":\"self:level\"}}}}"
+   },
+   {
+    "set": "data.choices[1].data.query",
+    "to": "{\"type\":\"actions\",\"query\":{\"name\":{\"$in\":[\"Coordinating Maneuvers\",\"Defensive Retreat\",\"Gather to Me!\",\"Mountaineering Training\",\"Naval Training\",\"Passage of Lines\",\"Protective Screen\",\"Double Team\",\"End It!\",\"Pincer Attack\",\"Reload!\",\"Shields Up!\",\"Strike Hard!\",\"Tactical Takedown\",\"Alley-Oop\",\"Buckle-Cut Blitz\",\"Demoralizing Charge\",\"Slip and Sizzle\",\"Stupefying Raid\",\"Take the High Ground\",\"The Bigger They Are\",\"Bloody Guillotine\",\"Mirrored Wall\",\"Piranha Assault\",\"Pop, Drop, and Lock\",\"Ready, Aim, Fire!\",\"Roaring Charge\",\"Cry Havoc!\",\"Executioner's Volley\",\"Insta-Ballista\",\"Sanguine Revitalization\",\"Valkyrie's Charge\"]},\"data.level\":{\"$not\":{\"$gt\":\"self:level\"}}}}"
+   }
+  ]
+ },
+ {
+  "id": "1f78c12cbf4786c108cb03eb",
+  "name": "Tactical Excellence",
+  "why": "\"a second time at 8th level ... or from any of the expert tactics\": expert tactics were never offered (they carry level 7 now)",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"actions\",\"query\":{\"name\":{\"$in\":[\"Coordinating Maneuvers\",\"Defensive Retreat\",\"Gather to Me!\",\"Mountaineering Training\",\"Naval Training\",\"Passage of Lines\",\"Protective Screen\",\"Double Team\",\"End It!\",\"Pincer Attack\",\"Reload!\",\"Shields Up!\",\"Strike Hard!\",\"Tactical Takedown\",\"Alley-Oop\",\"Buckle-Cut Blitz\",\"Demoralizing Charge\",\"Slip and Sizzle\",\"Stupefying Raid\",\"Take the High Ground\",\"The Bigger They Are\"]},\"data.level\":{\"$not\":{\"$gt\":\"self:level\"}}}}"
+   },
+   {
+    "set": "data.choices[1].data.query",
+    "to": "{\"type\":\"actions\",\"query\":{\"name\":{\"$in\":[\"Coordinating Maneuvers\",\"Defensive Retreat\",\"Gather to Me!\",\"Mountaineering Training\",\"Naval Training\",\"Passage of Lines\",\"Protective Screen\",\"Double Team\",\"End It!\",\"Pincer Attack\",\"Reload!\",\"Shields Up!\",\"Strike Hard!\",\"Tactical Takedown\",\"Alley-Oop\",\"Buckle-Cut Blitz\",\"Demoralizing Charge\",\"Slip and Sizzle\",\"Stupefying Raid\",\"Take the High Ground\",\"The Bigger They Are\"]},\"data.level\":{\"$not\":{\"$gt\":\"self:level\"}}}}"
+   }
+  ]
+ },
+ {
+  "id": "077319a22e2efcd5960493a3",
+  "name": "The Truth As I See It",
+  "why": "\"you can attempt a Deception check\"; \"ring of truth\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Deception check",
+    "kind": "skill",
+    "skill": "deception",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "ring of truth",
+    "kind": "link",
+    "type": "spells",
+    "name": "Ring of Truth",
+    "nth": 1
+   }
+  ]
+ }
+]

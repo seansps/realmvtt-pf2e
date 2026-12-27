@@ -1,0 +1,106 @@
+[
+ {
+  "id": "7f2caaa95071f6a6e217dc05",
+  "name": "Plane-Hopper Jotunborn",
+  "why": "\"Instead of Large, your size is Medium\"",
+  "ops": [
+   {
+    "push": "data.features",
+    "inline": {
+     "level": 1,
+     "levelLabel": "Level 1",
+     "name": "Plane-Hopper Jotunborn Size",
+     "description": "<p>Instead of Large, your size is Medium.</p>",
+     "modifiers": [
+      {
+       "name": "Plane-Hopper Jotunborn",
+       "type": "creatureSize",
+       "modifierType": "none",
+       "field": "",
+       "value": "medium"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b117cfb569f83edad9ccf8a5",
+  "name": "Sage Jotunborn",
+  "why": "\"You are trained in Society. You also gain the Additional Lore general feat\": it gave neither",
+  "ops": [
+   {
+    "push": "data.features",
+    "inline": {
+     "level": 1,
+     "levelLabel": "Level 1",
+     "name": "Sage Jotunborn Features",
+     "description": "<p>You were tasked with keeping oral and stitched histories for your family, your clan, or even an entire settlement. You are trained in Society. You also gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;eac6846ed4524482a18f3c5a&quot;,&quot;name&quot;:&quot;Additional Lore&quot;,&quot;recordType&quot;:&quot;feats&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Additional Lore&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/books/book-red-exclamation.webp&quot;},&quot;tooltip&quot;:&quot;Additional Lore&quot;,&quot;type&quot;:&quot;feats&quot;}\">Additional Lore</record-link> general feat for a lore skill of your choice.</p>",
+     "proficiencies": [
+      {
+       "name": "society",
+       "rank": 1
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.features[Sage Jotunborn Features].data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Additional Lore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "42043d99005dc26c2758825f",
+  "name": "Warrior Jotunborn",
+  "why": "\"The damage die for your fist increases to 1d6. You don't take a penalty when making a lethal attack with your fist\": it gave nothing",
+  "ops": [
+   {
+    "push": "data.features",
+    "inline": {
+     "level": 1,
+     "levelLabel": "Level 1",
+     "name": "Warrior Jotunborn Features",
+     "description": "<p>Your hardier body made you a perfect recruit for combat. The damage die for your fist increases to 1d6. You don't take a penalty when making a lethal attack with your fist.</p>",
+     "modifiers": [
+      {
+       "name": "Warrior Jotunborn (fist d6)",
+       "type": "weaponDieSize",
+       "modifierType": "none",
+       "field": "",
+       "value": "d6",
+       "predicate": [
+        "item:slug:fist"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.features[Warrior Jotunborn Features].data.providesItems",
+    "row": {
+     "type": "items",
+     "name": "Fist"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b29392e7c4cb62af04a7766c",
+  "name": "Weaver Jotunborn",
+  "why": "\"when searching for hidden details like secret doors or traps\": the bonus waited on an option nothing gives; a toggle does",
+  "ops": [
+   {
+    "set": "data.features[0].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.features[0].data.predicateValue",
+    "to": "secret-doors-or-traps"
+   }
+  ]
+ }
+]

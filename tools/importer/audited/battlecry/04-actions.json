@@ -1,0 +1,319 @@
+[
+ {
+  "id": "69590816c932c35583e06d62",
+  "name": "Alley-Oop",
+  "why": "An expert tactic, from 7th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "e5d8ba444119cbb6c0c9ae4a",
+  "name": "Buckle-Cut Blitz",
+  "why": "An expert tactic, from 7th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "ba6f544dd72547807adb4e4d",
+  "name": "Demoralizing Charge",
+  "why": "An expert tactic, from 7th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "a7329b0cde676762771616c2",
+  "name": "Slip and Sizzle",
+  "why": "An expert tactic, from 7th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "aaa75b028f0cf3a2f19195ad",
+  "name": "Stupefying Raid",
+  "why": "An expert tactic, from 7th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "de4240f9a8c8c9526ab12fdc",
+  "name": "Take the High Ground",
+  "why": "An expert tactic, from 7th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "19796bcc35cfb660cbd55799",
+  "name": "The Bigger They Are",
+  "why": "An expert tactic, from 7th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "6d3a1fd3a77355773933de73",
+  "name": "Bloody Guillotine",
+  "why": "A master tactic, from 15th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 15
+   }
+  ]
+ },
+ {
+  "id": "e5327b2e1f3b64440b287171",
+  "name": "Mirrored Wall",
+  "why": "A master tactic, from 15th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 15
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Piranha Assault (Target)",
+  "why": "\"each time they attack that creature\": marks it for the squadmates' effect",
+  "record": {
+   "portrait": "/icons/fantasy/commodities/bones/skull-fish.webp",
+   "description": "<p>Squadmates who responded to Piranha Assault ignore an amount of your resistances equal to the commander's level.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Piranha Assault",
+  "why": "\"for 1 minute ... they ignore an amount of that creature's resistance equal to your level\"",
+  "record": {
+   "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-rows-red.webp",
+   "description": "<p>Your attacks against the designated creature ignore an amount of its resistance equal to the commander's level.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "effects": {
+       "piranhaAssault": "@caster.data.level"
+      }
+     }
+    },
+    {
+     "type": "damageBonus",
+     "value": "ignore up to @record.data.effects.piranhaAssault physical resistance",
+     "data": {
+      "predicate": [
+       "target:effect:piranha-assault-target"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "value": "ignore up to @record.data.effects.piranhaAssault energy resistance",
+     "data": {
+      "predicate": [
+       "target:effect:piranha-assault-target"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "value": "ignore up to @record.data.effects.piranhaAssault poison resistance",
+     "data": {
+      "predicate": [
+       "target:effect:piranha-assault-target"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "value": "ignore up to @record.data.effects.piranhaAssault mental resistance",
+     "data": {
+      "predicate": [
+       "target:effect:piranha-assault-target"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "value": "ignore up to @record.data.effects.piranhaAssault spirit resistance",
+     "data": {
+      "predicate": [
+       "target:effect:piranha-assault-target"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "82e3e162621c7b0bc6ad0338",
+  "name": "Piranha Assault",
+  "why": "A master tactic, from 15th level: Tactical Expansion offers \"tactics you qualify for\" by it. \"for 1 minute ... they ignore an amount of that creature's resistance equal to your level\": no effect did",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 15
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Piranha Assault"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Piranha Assault (Target)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e84876eb0011aa160e1c7087",
+  "name": "Pop, Drop, and Lock",
+  "why": "A master tactic, from 15th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 15
+   }
+  ]
+ },
+ {
+  "id": "de0a6c9a6b0600fcde3d7bb3",
+  "name": "Ready, Aim, Fire!",
+  "why": "A master tactic, from 15th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 15
+   }
+  ]
+ },
+ {
+  "id": "ec7c6b9305cd1653823c3b18",
+  "name": "Roaring Charge",
+  "why": "A master tactic, from 15th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 15
+   }
+  ]
+ },
+ {
+  "id": "ddee0805ba736c305cadd012",
+  "name": "Cry Havoc!",
+  "why": "A legendary tactic, from 19th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 19
+   }
+  ]
+ },
+ {
+  "id": "2b233816a119e622e518e092",
+  "name": "Executioner's Volley",
+  "why": "A legendary tactic, from 19th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 19
+   }
+  ]
+ },
+ {
+  "id": "e0001126903809363e972a18",
+  "name": "Insta-Ballista",
+  "why": "A legendary tactic, from 19th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 19
+   }
+  ]
+ },
+ {
+  "id": "a54ca4bc885c2209ba8ad398",
+  "name": "Sanguine Revitalization",
+  "why": "A legendary tactic, from 19th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 19
+   }
+  ]
+ },
+ {
+  "id": "15fa05cd70598902e04c3f9a",
+  "name": "Valkyrie's Charge",
+  "why": "A legendary tactic, from 19th level: Tactical Expansion offers \"tactics you qualify for\" by it",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 19
+   }
+  ]
+ },
+ {
+  "id": "18d85c5db287af99f6aa0470",
+  "name": "Shootist's Draw",
+  "why": "\"Frequency once per round\"",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "round"
+    }
+   }
+  ]
+ },
+ {
+  "id": "71dc45eccc8d2212db28f0c8",
+  "name": "Spread Propaganda",
+  "why": "\"the GM rolls a secret Deception check\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Deception check",
+    "kind": "skill",
+    "skill": "deception",
+    "nth": 1
+   }
+  ]
+ }
+]

@@ -2385,11 +2385,20 @@ function applySenseModifiers(baseSenses, senseModifiers, hasLowLightDarkvision) 
       senses = senses ? `${senses}, Low-Light` : "Low-Light";
     }
   }
+  // The map reads a sense by its first word, so greater darkvision is written
+  // "Darkvision (Greater)"
+  const greater = (text) => text.replace(/greater[ -]darkvision/gi, "Darkvision (Greater)");
+  senses = greater(senses);
   senseModifiers.forEach((modifier) => {
-    const sense = String(modifier.value || modifier.field || "").trim();
+    const sense = greater(String(modifier.value || modifier.field || "").trim());
     if (!sense || senses.toLowerCase().includes(sense.toLowerCase())) return;
-    if (sense.toLowerCase() === "darkvision" && /low.?light/i.test(senses)) {
-      senses = senses.replace(/low.?light( vision)?/gi, "Darkvision");
+    // Greater darkvision takes the place of plain darkvision
+    if (sense === "Darkvision (Greater)" && /darkvision/i.test(senses)) {
+      senses = senses.replace(/darkvision/i, sense);
+      return;
+    }
+    if (/^darkvision/i.test(sense) && /low.?light/i.test(senses)) {
+      senses = senses.replace(/low.?light( vision)?/gi, sense);
       return;
     }
     senses = senses ? `${senses}, ${sense}` : sense;

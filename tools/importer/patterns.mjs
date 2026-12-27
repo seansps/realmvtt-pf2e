@@ -226,6 +226,8 @@ for (const e of data) {
   const all = JSON.stringify(d);
   for (const effect of own.get(`${book.slug}|${record.name.toLowerCase()}`) || []) {
     if (all.includes(effect._id)) continue;
+    // Reviewed: these have the name of an aura that isn't theirs
+    if (["Kinetic Aura", "Magnetic Field"].includes(record.name) && book.slug === "rage-of-elements") continue;
     const aura = /^Aura: /.test(effect.name);
     if (!aura && own.get(`${book.slug}|${record.name.toLowerCase()}`).some((x) => /^Aura: /.test(x.name) && (all.includes(x._id) || JSON.stringify(x.rules || []).includes(effect._id)))) continue;
     if (type === "spells") d.description += `<p>${linkTo("effects", effect)}</p>`;
@@ -263,6 +265,50 @@ for (const { record } of effects.values()) {
     record.durationUnit = "end_applier_turn";
     record.duration = 2;
     note("durations to the end of the next turn", record.name);
+  }
+}
+
+// ---- Senses. An effect's darkvision needs two rules: "senses" lights the map,
+// "sense" writes it on the sheet. The map reads the first word only, so greater
+// darkvision is "Darkvision (Greater)". Any other sense is "sense" alone.
+const held = new Set((process.argv.find((arg) => arg.startsWith("--hold=")) || "").slice(7).split(","));
+const greater = (text) => String(text).replace(/greater[ -]darkvision/gi, "Darkvision (Greater)");
+for (const { book, type, record } of data) {
+  if (type === "npcs" && greater(record.data.senses || "") !== String(record.data.senses || "")) {
+    record.data.senses = greater(record.data.senses);
+    note("greater darkvision the map can read", record.name);
+  }
+  if (type !== "effects" || held.has(book.slug)) continue;
+  const rules = record.rules || [];
+  const lights = (rule) => /^(?:darkvision|truesight)/i.test(String(rule.value));
+  for (const rule of rules.filter((r) => r.type === "senses" || r.type === "sense")) {
+    if (typeof rule.value === "string") rule.value = greater(rule.value);
+    const twin = rule.type === "sense" ? "senses" : "sense";
+    const has = rules.some((r) => r.type === twin && r.value === rule.value);
+    if (rule.type === "senses" && !lights(rule) && !String(rule.value).startsWith("@")) {
+      if (has) rules.splice(rules.indexOf(rule), 1);
+      else rule.type = "sense";
+      note("senses on the sheet", record.name);
+    } else if (!has && lights(rule) && !(rule.data?.predicate || []).length) {
+      rules.push({ ...rule, _id: `${rule._id}s`.slice(-24), type: twin });
+      note("senses on the map and the sheet", record.name);
+    }
+  }
+
+  // ---- Speeds. An override does arithmetic on the text "25 feet", and
+  // allPenalty lowers every roll: both are speedBonus or speedPenalty
+  for (const rule of rules) {
+    const sum = rule.type === "override" && Object.keys(rule.value || {}).length === 1 && String(rule.value.speed || "").match(/^@record\.data\.speed ([+-]) ([^ ]+)(?: (\w+))?$/);
+    if (sum) {
+      const text = plain(record.description);
+      const kind = (text.match(/\b(status|circumstance|item)\b (?:bonus|penalty) to (?:its|your|their|all|his|her)? ?(?:\w+ )?speeds?/i) || [])[1] || "";
+      if (sum[3] === "fly" || sum[3] === "swim") continue;
+      Object.assign(rule, { type: `speed${sum[1] === "+" ? "Bonus" : "Penalty"}${kind ? `-${kind.toLowerCase()}` : ""}`, field: /speeds\b/i.test(text) ? "all-speeds" : "", value: sum[2] });
+      note("Speeds changed as Speeds", record.name);
+    } else if (/^allPenalty/.test(rule.type) && /^(?:5|10|15|20)$/.test(String(rule.value)) && /speed/i.test(plain(record.description))) {
+      Object.assign(rule, { type: rule.type.replace("allPenalty", "speedPenalty"), field: "all-speeds" });
+      note("Speeds changed as Speeds", record.name);
+    }
   }
 }
 

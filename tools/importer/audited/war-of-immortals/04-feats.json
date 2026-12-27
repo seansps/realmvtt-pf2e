@@ -1,0 +1,1229 @@
+[
+ {
+  "id": "b08e90a3c2416a425de1c295",
+  "name": "Mythic Magic",
+  "why": "\"choose up to three spells of 1st or 2nd rank that take no more than 3 actions to cast\", and one of 3rd rank at 14th level and of 4th at 20th: nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a spell of 1st or 2nd rank (1 of 3; instantaneous or 10 minutes or less).",
+     "flag": "mythicMagic1",
+     "query": "{\"type\": \"spells\", \"query\": {\"data.level\": {\"$lte\": 2}, \"data.type\": \"spell\", \"data.actions\": {\"$in\": [\"free\", \"reaction\", \"oneAction\", \"twoActions\", \"threeActions\", \"oneToTwoActions\", \"oneToThreeActions\", \"twoToThreeActions\"]}}}"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a spell of 1st or 2nd rank (2 of 3; instantaneous or 10 minutes or less).",
+     "flag": "mythicMagic2",
+     "query": "{\"type\": \"spells\", \"query\": {\"data.level\": {\"$lte\": 2}, \"data.type\": \"spell\", \"data.actions\": {\"$in\": [\"free\", \"reaction\", \"oneAction\", \"twoActions\", \"threeActions\", \"oneToTwoActions\", \"oneToThreeActions\", \"twoToThreeActions\"]}}}"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a spell of 1st or 2nd rank (3 of 3; instantaneous or 10 minutes or less).",
+     "flag": "mythicMagic3",
+     "query": "{\"type\": \"spells\", \"query\": {\"data.level\": {\"$lte\": 2}, \"data.type\": \"spell\", \"data.actions\": {\"$in\": [\"free\", \"reaction\", \"oneAction\", \"twoActions\", \"threeActions\", \"oneToTwoActions\", \"oneToThreeActions\", \"twoToThreeActions\"]}}}"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a 3rd-rank spell.",
+     "flag": "mythicMagic4",
+     "query": "{\"type\": \"spells\", \"query\": {\"data.level\": 3, \"data.type\": \"spell\", \"data.actions\": {\"$in\": [\"free\", \"reaction\", \"oneAction\", \"twoActions\", \"threeActions\", \"oneToTwoActions\", \"oneToThreeActions\", \"twoToThreeActions\"]}}}",
+     "predicate": "[{\"gte\": [\"self:level\", 14]}]"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a 4th-rank spell.",
+     "flag": "mythicMagic5",
+     "query": "{\"type\": \"spells\", \"query\": {\"data.level\": 4, \"data.type\": \"spell\", \"data.actions\": {\"$in\": [\"free\", \"reaction\", \"oneAction\", \"twoActions\", \"threeActions\", \"oneToTwoActions\", \"oneToThreeActions\", \"twoToThreeActions\"]}}}",
+     "predicate": "[{\"gte\": [\"self:level\", 20]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4e206aa0a3e3f6ec28f2c4ed",
+  "name": "Mythic Strike",
+  "why": "\"Spend a Mythic Point and then Strike\": an action the player takes, not a passive",
+  "ops": [
+   {
+    "set": "data.actionType",
+    "to": "action"
+   },
+   {
+    "set": "data.actions",
+    "to": "oneAction"
+   }
+  ]
+ },
+ {
+  "id": "642861188ed4009d6ca02ae0",
+  "name": "Only My Doom May Claim Me",
+  "why": "\"resistance equal to half your level against weapon and unarmed attacks that deal a damage type other than the type chosen for your cursed weakness\": the resistance said nothing of what it is against, so it did nothing",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.definition",
+    "to": "[{\"or\": [\"item:type:weapon\", \"item:type:melee\"]}, {\"not\": \"item:damage:type:@record.data.flags.warriorOfLegendCursedWeakness\"}]"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Pack of the Beast Lord",
+  "why": "\"Your united companion becomes Gargantuan for 1 minute. It gains immunity to precision damage, resistance to physical damage equal to half your level, and a weakness to area damage equal to half your level\"",
+  "record": {
+   "description": "<p>You are Gargantuan, are immune to precision damage, and have resistance to physical damage and weakness to area damage, each equal to half your level.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "size": "gargantuan"
+     }
+    },
+    {
+     "type": "immunity",
+     "field": "",
+     "value": "precision"
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "physical {floor(@actor.level/2)}"
+    },
+    {
+     "type": "weakness",
+     "field": "",
+     "value": "area-damage {floor(@actor.level/2)}"
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/aberrant/summoning-circle-of-spirits.webp"
+  }
+ },
+ {
+  "id": "e8bf56a26a0a111cad562de1",
+  "name": "Pack of the Beast Lord",
+  "why": "The companion's form lasts 1 minute and had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Pack of the Beast Lord"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0e9ac1120f70bbd1eb002653",
+  "name": "Patron Reborn",
+  "why": "\"You gain darkvision, constant truesight\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Patron Reborn",
+     "type": "sense",
+     "modifierType": "none",
+     "field": "",
+     "value": "Darkvision"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Patron Reborn",
+     "type": "sense",
+     "modifierType": "none",
+     "field": "",
+     "value": "Truesight 60 feet"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Prescience",
+  "why": "\"Until the end of your first turn, you have a +1 status bonus to AC and all saves\"",
+  "record": {
+   "description": "<p>You have a +1 status bonus to AC and all saves.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/dark-elf/dark-elf-psychic-skill.webp"
+  }
+ },
+ {
+  "id": "c655a6dd6a3047c4489489c7",
+  "name": "Prescience",
+  "why": "The bonus until the end of your first turn had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Prescience"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1e931d187b236469ac3e1280",
+  "name": "Protect the Royal Line",
+  "why": "\"If you can see at least one of your designated knights, you gain a +2 circumstance bonus to this check; this bonus increases to +4 if one ... is adjacent\"; \"If you succeed, you get a critical success\"",
+  "ops": [
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "name": "Using it",
+     "predicateValue": "protect-the-royal-line"
+    }
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "name": "Knight in sight",
+     "predicateValue": "protect-the-royal-line:seen",
+     "group": "knight"
+    }
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "name": "Knight adjacent",
+     "predicateValue": "protect-the-royal-line:adjacent",
+     "group": "knight"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Protect the Royal Line",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "athletics",
+     "fieldSkill": "athletics",
+     "value": 2,
+     "predicate": [
+      "protect-the-royal-line",
+      "protect-the-royal-line:seen",
+      {
+       "or": [
+        "action:reposition",
+        "action:shove"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Protect the Royal Line",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "athletics",
+     "fieldSkill": "athletics",
+     "value": 4,
+     "predicate": [
+      "protect-the-royal-line",
+      "protect-the-royal-line:adjacent",
+      {
+       "or": [
+        "action:reposition",
+        "action:shove"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Protect the Royal Line",
+     "type": "adjustDegreeOfSuccess",
+     "field": "athletics",
+     "fieldAdjust": "athletics",
+     "adjustment": {
+      "all": "none",
+      "success": "one-degree-better",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "predicate": [
+      "protect-the-royal-line",
+      {
+       "or": [
+        "action:reposition",
+        "action:shove"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Red-Gold Mortality",
+  "why": "\"a marking appears around the wound ... The marking otherwise fades after 1 minute\"",
+  "record": {
+   "description": "<p>When you would regain Hit Points, you must attempt a Will save against the exemplar's class DC: half on a failure, none on a critical failure. Then the marking fades.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [],
+   "portrait": "/icons/generic/wounds/blood-splatter-effect.webp"
+  }
+ },
+ {
+  "id": "52f1adda459df0e5a5705e8c",
+  "name": "Red-Gold Mortality",
+  "why": "The marking lasts 1 minute and had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Red-Gold Mortality"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2f343f30913dffa25416895",
+  "name": "Release Me!",
+  "why": "\"you can then attempt a check to Escape ... you gain a +2 circumstance bonus to this check\": the bonus went to melee attacks, not the Escape",
+  "ops": [
+   {
+    "set": "data.modifiers",
+    "to": []
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Release Me!",
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "unarmed",
+     "value": 2,
+     "predicate": [
+      "release-me",
+      "action:escape",
+      "unarmed"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Release Me!",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "acrobatics",
+     "fieldSkill": "acrobatics",
+     "value": 2,
+     "predicate": [
+      "release-me",
+      "action:escape"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Release Me!",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "athletics",
+     "fieldSkill": "athletics",
+     "value": 2,
+     "predicate": [
+      "release-me",
+      "action:escape"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a9815db5cc1b579689176434",
+  "name": "Relinquish Control",
+  "why": "\"Choose one apparition you have access to; once you learn this feat, you must always choose that apparition\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Choose the apparition you must always attune to.",
+     "flag": "relinquishControlApparition",
+     "options": [
+      {
+       "_id": "684b1fa9ac73c4ac5e0c71f1",
+       "name": "Crafter in the Vault",
+       "label": "Crafter in the Vault",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "crafter-in-the-vault"
+       }
+      },
+      {
+       "_id": "4dacf68170eea532207654c2",
+       "name": "Custodian of Groves and Gardens",
+       "label": "Custodian of Groves and Gardens",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "custodian-of-groves-and-gardens"
+       }
+      },
+      {
+       "_id": "64a7b04a1fe50b5cd952ef40",
+       "name": "Echo of Lost Moments",
+       "label": "Echo of Lost Moments",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "echo-of-lost-moments"
+       }
+      },
+      {
+       "_id": "a6ebbe07b714c07ce6edd2cc",
+       "name": "Impostor in Hidden Places",
+       "label": "Impostor in Hidden Places",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "impostor-in-hidden-places"
+       }
+      },
+      {
+       "_id": "2472fef0244a0f5d782308c2",
+       "name": "Lurker in Devouring Dark",
+       "label": "Lurker in Devouring Dark",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "lurker-in-devouring-dark"
+       }
+      },
+      {
+       "_id": "670a414df9916a55d53f8323",
+       "name": "Monarch of the Fey Courts",
+       "label": "Monarch of the Fey Courts",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "monarch-of-the-fey-courts"
+       }
+      },
+      {
+       "_id": "254807476fc7c099367ddeca",
+       "name": "Reveler in Lost Glee",
+       "label": "Reveler in Lost Glee",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "reveler-in-lost-glee"
+       }
+      },
+      {
+       "_id": "9e8c0249ee919bcac2e9a585",
+       "name": "Stalker in Darkened Boughs",
+       "label": "Stalker in Darkened Boughs",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "stalker-in-darkened-boughs"
+       }
+      },
+      {
+       "_id": "4d3b24895bf644a310618492",
+       "name": "Steward of Stone and Fire",
+       "label": "Steward of Stone and Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "steward-of-stone-and-fire"
+       }
+      },
+      {
+       "_id": "78044d5143f96f8212044a67",
+       "name": "Vanguard of Roaring Waters",
+       "label": "Vanguard of Roaring Waters",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "vanguard-of-roaring-waters"
+       }
+      },
+      {
+       "_id": "4cb137dac17e9573330cf565",
+       "name": "Witness to Ancient Battles",
+       "label": "Witness to Ancient Battles",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "witness-to-ancient-battles"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c72430a78a9af9038735b179",
+  "name": "Rising Blood Magic",
+  "why": "\"You gain the Basic Spellcasting Feat benefits\"; with Exultant Blood Magic and drained 2 the damage is doubled \"instead\", so this +1 stops",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "gte": [
+       "self:condition:drained",
+       1
+      ]
+     },
+     {
+      "nand": [
+       "feat:exultant-blood-magic",
+       {
+        "gte": [
+         "self:condition:drained",
+         2
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fb19f9de7b1a572d16304e1e",
+  "name": "Surging Blood Magic",
+  "why": "\"You gain the Expert Spellcasting Feat benefits\"; Exultant Blood Magic doubles the damage \"instead\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 2
+    }
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "gte": [
+       "self:condition:drained",
+       2
+      ]
+     },
+     {
+      "not": "feat:exultant-blood-magic"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ef721c0fdb288fd715545457",
+  "name": "Sanctified Relic",
+  "why": "\"choose two attributes (one of which must be your key attribute) as your divine attributes and either holy or unholy sanctification\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your second divine attribute (the first is your key attribute).",
+     "flag": "sanctifiedRelicAttribute",
+     "options": [
+      {
+       "_id": "ffdc9e248d3e396ffa5ecd56",
+       "name": "Strength",
+       "label": "Strength",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "str"
+       }
+      },
+      {
+       "_id": "216c3ac06d39832fc3e1353c",
+       "name": "Dexterity",
+       "label": "Dexterity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "dex"
+       }
+      },
+      {
+       "_id": "58569e72c87a35d9eedabe7b",
+       "name": "Constitution",
+       "label": "Constitution",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "con"
+       }
+      },
+      {
+       "_id": "29543673cf297bd5ee649070",
+       "name": "Intelligence",
+       "label": "Intelligence",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "int"
+       }
+      },
+      {
+       "_id": "820aee6d701ca1e468b4475b",
+       "name": "Wisdom",
+       "label": "Wisdom",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "wis"
+       }
+      },
+      {
+       "_id": "4d3dc299ba7e0c54a029ee07",
+       "name": "Charisma",
+       "label": "Charisma",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "cha"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the relic's sanctification.",
+     "flag": "sanctifiedRelicSanctification",
+     "options": [
+      {
+       "_id": "c152f0fa7e8f798500e1aaf1",
+       "name": "Holy",
+       "label": "Holy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "holy"
+       }
+      },
+      {
+       "_id": "7c3f3ec5406af8da789aac88",
+       "name": "Unholy",
+       "label": "Unholy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "unholy"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2d6f33f7c4fad625348b9b16",
+  "name": "Scouring Spark",
+  "why": "\"you become immune to the confused and frightened conditions ... and your fire spells deal one additional die of fire damage ... This damage is doubled against creatures with the aberration, fiend, or undead trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Scouring Spark",
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Confused",
+     "value": "",
+     "predicate": [
+      "self:effect:channel-divine-spark"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Scouring Spark",
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Frightened",
+     "value": "",
+     "predicate": [
+      "self:effect:channel-divine-spark"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Scouring Spark",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "1d@dieSize fire",
+     "predicate": [
+      "self:effect:channel-divine-spark",
+      "item:trait:fire"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Scouring Spark (doubled)",
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "unarmed",
+     "value": "1d6 fire",
+     "predicate": [
+      "self:effect:channel-divine-spark",
+      {
+       "or": [
+        "target:trait:aberration",
+        "target:trait:fiend",
+        "target:trait:undead"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "036b3b8ee93e2fcf61a1dca3",
+  "name": "Seneschal Witch Dedication",
+  "why": "\"You gain the Witch's Charge feat\" and \"manifest will\" had no links",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Witch's Charge",
+    "kind": "link",
+    "type": "feats",
+    "name": "Witch's Charge"
+   },
+   {
+    "button": "data.description",
+    "find": "manifest will",
+    "kind": "link",
+    "type": "spells",
+    "name": "Manifest Will"
+   }
+  ]
+ },
+ {
+  "id": "1b1c2bea78227df523df483d",
+  "name": "Seven-Colored Cosmic Bridge",
+  "why": "\"When you successfully Strike an enemy, you can choose to teleport to an unoccupied location within 10 feet as a free action\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Seven-Colored Cosmic Bridge",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "strike-attack-roll",
+     "outcome": "success,criticalSuccess",
+     "value": "When you successfully Strike an enemy with the ikon, you can choose to teleport to an unoccupied location within 10 feet as a free action.",
+     "predicate": [
+      "divine-spark:@record.data.flags.sevenColoredCosmicBridgeIkon",
+      "item:melee"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cbe0006c6a892872efbac364",
+  "name": "Shadow of Death",
+  "why": "\"Strikes you make with your deity's favored weapon against a creature with the doomed condition have the death trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Shadow of Death",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Death",
+     "predicate": [
+      "item:deity-favored",
+      "target:condition:doomed"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Sovereign's Blade",
+  "why": "\"any of your knights who are adjacent to you after this movement get a +2 status bonus to their attack rolls until the start of your next turn\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to attack rolls.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/swords/magic-sword-of-light.webp"
+  }
+ },
+ {
+  "id": "673d7cc85e6341f1ca7c8e2a",
+  "name": "Sovereign's Blade",
+  "why": "The knights' bonus had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Sovereign's Blade"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Stance: Spell Network",
+  "why": "A stance: \"While you're in this stance, an ally within your spellsurge aura can treat any other ally within the aura as the point of origin for a spell they cast\"",
+  "record": {
+   "description": "<p>An ally within your spellsurge aura can treat any other ally within the aura as the point of origin for a spell they cast.</p>",
+   "duration": -1,
+   "durationUnit": "rounds",
+   "rules": [],
+   "portrait": "/icons/fantasy/skills/more-assorted/spider-web-design.webp"
+  }
+ },
+ {
+  "id": "2efd3607429b5014df727371",
+  "name": "Spell Network",
+  "why": "The stance had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Stance: Spell Network"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2297c034a669d9ab945f9c5c",
+  "name": "Spelldrinker",
+  "why": "Impending Doom is in the compendium and had no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Impending Doom",
+    "kind": "link",
+    "type": "spells",
+    "name": "Impending Doom"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spirit Walk",
+  "why": "\"You and allies in a 30-foot emanation gain a +2 status bonus to Recall Knowledge checks about spirits, haunts, and undead\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Recall Knowledge checks about spirits, haunts, and undead.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:recall-knowledge",
+       {
+        "or": [
+         "target:trait:spirit",
+         "target:trait:haunt",
+         "target:trait:undead"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/aberrant/summoning-circle-of-spirits.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Spirit Walk",
+  "why": "The aura that gives you and allies the +2",
+  "record": {
+   "description": "<p>You and allies in a 30-foot emanation gain a +2 status bonus to Recall Knowledge checks about spirits, haunts, and undead.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#26D88E",
+      "faction": "friend",
+      "effectId": "51c1552d30d5ef5b33a8039e"
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:recall-knowledge",
+       {
+        "or": [
+         "target:trait:spirit",
+         "target:trait:haunt",
+         "target:trait:undead"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/aberrant/summoning-circle-of-spirits.webp"
+  }
+ },
+ {
+  "id": "f6b881848c5fb2a42f4d51b7",
+  "name": "Spirit Walk",
+  "why": "The aura had no effect; \"During your first turn in an encounter, you ... have resistance equal to half your level against damage dealt by haunts or spirits\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Spirit Walk"
+    }
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "name": "First turn in an encounter",
+     "predicateValue": "spirit-walk:first-turn"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Spirit Walk",
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Custom",
+     "value": "Half Level",
+     "definition": "[{\"or\": [\"origin:trait:haunt\", \"origin:trait:spirit\"]}]",
+     "predicate": [
+      "spirit-walk:first-turn"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4c068fbb7e93362ec5e0d0ec",
+  "name": "Spiritual Secret",
+  "why": "\"it deals spirit damage instead of its normal type\": a switch, as for Divine Castigation",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "spiritual-secret"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Spiritual Secret",
+     "type": "spellDamageType",
+     "modifierType": "none",
+     "field": "",
+     "value": "spirit",
+     "predicate": [
+      "spiritual-secret"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "610af9b6808e903e7405c960",
+  "name": "Sunwrecker",
+  "why": "\"on a successful critical hit with the weapon, the weapon casts 2nd-rank darkness centered on the target\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Sunwrecker",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "strike-attack-roll",
+     "outcome": "criticalSuccess",
+     "value": "On a critical hit with the ikon, the weapon casts 2nd-rank darkness centered on the target of the attack.",
+     "predicate": [
+      "divine-spark:@record.data.flags.sunwreckerIkon"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "85acd4358fba556ec7146eee",
+  "name": "Thundering Surge",
+  "why": "The success and failure outcomes' basic Fortitude saves, and the failure's \"sonic damage equal to your level\", were no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Fortitude saving throw",
+    "nth": 1,
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude saving throw",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "sonic damage equal to your level",
+    "kind": "damage",
+    "formula": "@actor.level sonic"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Unbreaking Castle",
+  "why": "\"for the next minute, whenever you Raise a Shield or position a weapon to parry ..., all allies you can see gain the shield or weapon's circumstance bonus to AC\"",
+  "record": {
+   "description": "<p>You gain the circumstance bonus to AC of your ally's shield or parrying weapon.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.unbreakingCastle",
+     "value": {
+      "prompt": "Select the shield or weapon's bonus.",
+      "choices": [
+       {
+        "label": "+1",
+        "value": 1
+       },
+       {
+        "label": "+2",
+        "value": 2
+       },
+       {
+        "label": "+3",
+        "value": 3
+       },
+       {
+        "label": "+4",
+        "value": 4
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": "@record.data.effects.unbreakingCastle"
+    }
+   ],
+   "portrait": "/icons/fantasy/environment/settlement/castle-gatehouse.webp"
+  }
+ },
+ {
+  "id": "155ef776d2d7effac3f1d87f",
+  "name": "Unbreaking Castle",
+  "why": "The allies' bonus to AC had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Unbreaking Castle"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5bd123688adf6cde87bbe9db",
+  "name": "Warped by Rage",
+  "why": "\"You're affected by a 4th-rank enlarge spell\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Spell Effect: Enlarge (Heightened 4th)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "87314361d8b3f5d90f95db7a",
+  "name": "Warrior of Legend Dedication",
+  "why": "\"As long as you aren't wearing heavy armor or wielding a shield, spears and polearms you wield gain the parry trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Warrior of Legend",
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "parry",
+     "predicate": [
+      {
+       "nor": [
+        "self:armor:category:heavy",
+        "self:shield:equipped",
+        "item:trait:parry"
+       ]
+      },
+      {
+       "or": [
+        "item:group:polearm",
+        "item:group:spear"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "75913fa2a5a2e623ffc22649",
+  "name": "Wind Seeker",
+  "why": "\"Whenever you use aerial form to gain a form that grants you a specific Acrobatics modifier, you gain a +1 status bonus to Acrobatics checks\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Wind Seeker",
+     "type": "skillBonus",
+     "modifierType": "status",
+     "field": "acrobatics",
+     "fieldSkill": "acrobatics",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "self:effect:aerial-form-bat",
+        "self:effect:aerial-form-bird",
+        "self:effect:aerial-form-pterosaur",
+        "self:effect:aerial-form-wasp"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "454f26740bd2f130b8a82248",
+  "name": "You Can't Kill an Idea",
+  "why": "As an ideaform \"you are immune to all damage\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "You Can't Kill an Idea",
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "All Damage",
+     "value": "",
+     "predicate": [
+      "ideaform"
+     ]
+    }
+   }
+  ]
+ }
+]

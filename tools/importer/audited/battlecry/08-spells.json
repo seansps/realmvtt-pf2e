@@ -1,0 +1,1009 @@
+[
+ {
+  "id": "16534171bc15914351fb0588",
+  "name": "Blinding Bottle",
+  "why": "The stages' poison damage (3d6, 4d6, 5d6, 6d6) was raw code, in the text and in the affliction; \"Level 9\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<strong>Stage 1</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:incapacitation,poison', 'standard', 'traits:incapacitation,poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:incapacitation,poison&quot;},&quot;tooltip&quot;:&quot;traits:incapacitation,poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:incapacitation,poison</record-link>",
+    "to": "<strong>Stage 1</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6 poison', 'standard', '3d6 poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 poison&quot;},&quot;tooltip&quot;:&quot;3d6 poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 poison</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "mend": "data.description",
+    "find": "<strong>Stage 2</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:incapacitation,poison', 'standard', 'traits:incapacitation,poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:incapacitation,poison&quot;},&quot;tooltip&quot;:&quot;traits:incapacitation,poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:incapacitation,poison</record-link>",
+    "to": "<strong>Stage 2</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 poison', 'standard', '4d6 poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 poison&quot;},&quot;tooltip&quot;:&quot;4d6 poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 poison</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "mend": "data.description",
+    "find": "<strong>Stage 3</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:incapacitation,poison', 'standard', 'traits:incapacitation,poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:incapacitation,poison&quot;},&quot;tooltip&quot;:&quot;traits:incapacitation,poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:incapacitation,poison</record-link>",
+    "to": "<strong>Stage 3</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('5d6 poison', 'standard', '5d6 poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;5d6 poison&quot;},&quot;tooltip&quot;:&quot;5d6 poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">5d6 poison</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "mend": "data.description",
+    "find": "<strong>Stage 4</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:incapacitation,poison', 'standard', 'traits:incapacitation,poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:incapacitation,poison&quot;},&quot;tooltip&quot;:&quot;traits:incapacitation,poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:incapacitation,poison</record-link>",
+    "to": "<strong>Stage 4</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d6 poison', 'standard', '6d6 poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;6d6 poison&quot;},&quot;tooltip&quot;:&quot;6d6 poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">6d6 poison</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "set": "data.affliction.stages[0].damage",
+    "to": [
+     "3d6 poison"
+    ]
+   },
+   {
+    "set": "data.affliction.stages[0].text",
+    "to": "3d6 poison damage and blinded for 1 round (1 round)"
+   },
+   {
+    "set": "data.affliction.stages[1].damage",
+    "to": [
+     "4d6 poison"
+    ]
+   },
+   {
+    "set": "data.affliction.stages[1].text",
+    "to": "4d6 poison damage and blinded for 1 round (1 round)"
+   },
+   {
+    "set": "data.affliction.stages[2].damage",
+    "to": [
+     "5d6 poison"
+    ]
+   },
+   {
+    "set": "data.affliction.stages[2].text",
+    "to": "5d6 poison damage and blinded for 1 round (1 round)"
+   },
+   {
+    "set": "data.affliction.stages[3].damage",
+    "to": [
+     "6d6 poison"
+    ]
+   },
+   {
+    "set": "data.affliction.stages[3].text",
+    "to": "6d6 poison damage and blinded for 1 minute (1 round)"
+   },
+   {
+    "set": "data.affliction.level",
+    "to": 9
+   }
+  ]
+ },
+ {
+  "id": "e3dcb416fe31383d2435268f",
+  "name": "Blister Bomb",
+  "why": "The stages' persistent bleed had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d6 persistent bleed",
+    "kind": "damage",
+    "formula": "1d6 bleed",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 persistent bleed",
+    "kind": "damage",
+    "formula": "2d6 bleed",
+    "damageKind": "persistent",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 persistent bleed",
+    "kind": "damage",
+    "formula": "2d6 bleed",
+    "damageKind": "persistent",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "136adefc9f273c6352576741",
+  "name": "Conquering Soldiers",
+  "why": "\"The creature takes 6d12 mental damage\": no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "6d12 mental",
+    "kind": "damage",
+    "formula": "6d12 mental"
+   },
+   {
+    "button": "data.overlays[Conquering Soldiers (Arrive)].data.description",
+    "find": "6d12 mental",
+    "kind": "damage",
+    "formula": "6d12 mental"
+   }
+  ]
+ },
+ {
+  "id": "261ffefb5cbe6c6a25634a8b",
+  "name": "Explosive Barrage",
+  "why": "Raw code in the text",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "#additional 5-Foot Bursts additional 5-foot bursts",
+    "to": " additional 5-foot bursts",
+    "reason": "the roll button's own label, left in the text"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Forced Mercy",
+  "why": "\"All physical damage dealt by the target to living creatures becomes nonlethal\"",
+  "from": "7ae92b63889f03cba4b203fb",
+  "record": {
+   "description": "<p>All physical damage you deal to living creatures becomes nonlethal, without the usual –2 penalty, and all persistent bleed damage you deal is reduced to 0. This lasts 1 round on a success, 1d4 rounds on a failure, or 1 minute on a critical failure.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "weaponTrait",
+     "value": "Nonlethal"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Frozen Fog",
+  "why": "\"takes a –10-foot status penalty to Speeds for as long as it's clumsy\"",
+  "from": "a50900133050f6aa433fbff1",
+  "record": {
+   "description": "<p>You take a –10-foot status penalty to your Speeds for as long as you're clumsy from the fog.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "a50900133050f6aa433fbff1",
+  "name": "Frozen Fog",
+  "why": "\"takes 6d8 cold damage with a basic Fortitude save\": the spell had no damage; \"the effects of mist\"",
+  "ops": [
+   {
+    "push": "data.damage",
+    "row": {
+     "_id": "29be53136b4f31b663c386ee",
+     "name": "Damage",
+     "unidentifiedName": "Damage",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "formula": "6d8",
+      "type": "cold",
+      "category": "",
+      "applyMod": false,
+      "kinds": [
+       "damage"
+      ]
+     }
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "mist",
+    "kind": "link",
+    "type": "spells",
+    "name": "Mist",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Holy Host (Azata)",
+  "why": "\"+2 status bonus to attack rolls and saving throws, as well as +4 status bonus to damage rolls for the duration of the spell\"",
+  "from": "31af5c8876b11fa4e2fce309",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to attack rolls and saving throws and a +4 status bonus to damage rolls.</p>",
+   "duration": 2,
+   "durationUnit": "end_applier_turn",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 2
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 2
+    },
+    {
+     "type": "damageBonus-status",
+     "value": 4
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Holy Host (Garuda)",
+  "why": "\"+1 circumstance bonus to all skill checks and DCs for 1 round\"",
+  "from": "31af5c8876b11fa4e2fce309",
+  "record": {
+   "description": "<p>You gain a +1 circumstance bonus to all skill checks and DCs.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "spellDCBonus-circumstance",
+     "value": 1
+    },
+    {
+     "type": "saveDCBonus-circumstance",
+     "field": "fortitude",
+     "value": 1
+    },
+    {
+     "type": "saveDCBonus-circumstance",
+     "field": "reflex",
+     "value": 1
+    },
+    {
+     "type": "saveDCBonus-circumstance",
+     "field": "will",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "31af5c8876b11fa4e2fce309",
+  "name": "Holy Host",
+  "why": "Two amounts were raw code (4d6 slashing and 2d6 persistent fire; 4d10 + 16 healing); Booming Finale and Winds of Freedom deal no damage, so their saves aren't basic; two effects weren't there",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6[slashing],2d6 fire', 'persistent', '4d6[slashing],2d6 fire Persistent Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6[slashing],2d6 fire Persistent Damage&quot;},&quot;tooltip&quot;:&quot;4d6[slashing],2d6 fire Persistent Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6[slashing],2d6 fire Persistent</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 slashing', 'standard', '4d6 slashing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 slashing&quot;},&quot;tooltip&quot;:&quot;4d6 slashing&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 slashing</record-link> + <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 fire', 'persistent', '2d6 persistent fire')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 persistent fire&quot;},&quot;tooltip&quot;:&quot;2d6 persistent fire&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 persistent fire</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:emotion,fear,mental', 'standard', 'traits:emotion,fear,mental')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:emotion,fear,mental&quot;},&quot;tooltip&quot;:&quot;traits:emotion,fear,mental&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:emotion,fear,mental</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('4d10 + 16', '4d10 + 16', [], { rollName: 'Booming Finale', damageType: 'healing' }, 'healing');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d10 + 16&quot;},&quot;tooltip&quot;:&quot;4d10 + 16&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d10 + 16</record-link>",
+    "reason": "raw code where the healing was"
+   },
+   {
+    "unlink": "data.description",
+    "find": "Will",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "Will",
+    "kind": "save",
+    "save": "will"
+   },
+   {
+    "unlink": "data.description",
+    "find": "Reflex",
+    "nth": 5
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "truesight",
+    "kind": "link",
+    "type": "spells",
+    "name": "Truesight"
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7cbbe1d9fdd1c5a4142e1b09&quot;,&quot;name&quot;:&quot;Prone&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Prone&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/prone.webp&quot;},&quot;tooltip&quot;:&quot;Prone&quot;,&quot;type&quot;:&quot;effects&quot;}\">Prone</record-link>.</li></ul></li></ul>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7cbbe1d9fdd1c5a4142e1b09&quot;,&quot;name&quot;:&quot;Prone&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Prone&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/prone.webp&quot;},&quot;tooltip&quot;:&quot;Prone&quot;,&quot;type&quot;:&quot;effects&quot;}\">Prone</record-link>.</li></ul></li></ul><p><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d70e72215934f3e87891dc39&quot;,&quot;name&quot;:&quot;Spell Effect: Holy Host (Azata)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Spell Effect: Holy Host (Azata)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/holy/angel-wings-gray.webp&quot;},&quot;tooltip&quot;:&quot;Spell Effect: Holy Host (Azata)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Spell Effect: Holy Host (Azata)</record-link></p><p><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6a3df5bcbe23f725cf5c76ec&quot;,&quot;name&quot;:&quot;Spell Effect: Holy Host (Garuda)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Spell Effect: Holy Host (Garuda)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/holy/angel-wings-gray.webp&quot;},&quot;tooltip&quot;:&quot;Spell Effect: Holy Host (Garuda)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Spell Effect: Holy Host (Garuda)</record-link></p>",
+    "reason": "the links to its effects, lost by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "f725e349a7aa748fc37735f1",
+  "name": "Jassim's Allegiance",
+  "why": "The metal creature's 2d8 persistent slashing damage was raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:metal', 'standard', 'traits:metal')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:metal&quot;},&quot;tooltip&quot;:&quot;traits:metal&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:metal</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d8 slashing', 'persistent', '2d8 persistent slashing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d8 persistent slashing&quot;},&quot;tooltip&quot;:&quot;2d8 persistent slashing&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d8 persistent slashing</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "mend": "data.overlays[Jassim's Allegiance (Depart)].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:metal', 'standard', 'traits:metal')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:metal&quot;},&quot;tooltip&quot;:&quot;traits:metal&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:metal</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d8 slashing', 'persistent', '2d8 persistent slashing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d8 persistent slashing&quot;},&quot;tooltip&quot;:&quot;2d8 persistent slashing&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d8 persistent slashing</record-link>",
+    "reason": "raw code where the damage was"
+   }
+  ]
+ },
+ {
+  "id": "11d66bbe3ed91ef67a3331d7",
+  "name": "Lock Item",
+  "why": "\"Heightened (+2)\": it counted every rank",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.interval",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "380c3a30220419a8e2faf789",
+  "name": "Oil-Slicked Walls",
+  "why": "\"they must attempt a Reflex save\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex"
+   }
+  ]
+ },
+ {
+  "id": "ad60365d4792939f996c098c",
+  "name": "Sleepless Season",
+  "why": "\"must attempt a Fortitude saving throw\"; \"cleanse affliction\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude saving throw",
+    "kind": "save",
+    "save": "fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "cleanse affliction",
+    "kind": "link",
+    "type": "spells",
+    "name": "Cleanse Affliction"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Violin Spider Venom",
+  "why": "The spell's affliction was named \"Arrive\"; its effect goes by its name",
+  "record": {
+   "portrait": "/icons/fantasy/creatures/invertebrates/spider-mandibles-brown.webp",
+   "stackable": true,
+   "description": "<p><strong>Violin Spider Venom</strong> (poison)</p><p><strong>Saving Throw</strong> DC 24 Fortitude</p><p><strong>Maximum Duration</strong> 6 rounds</p><p><strong>Stage 1</strong> 1d6 poison (1 round)</p><p><strong>Stage 2</strong> 2d6 poison and clumsy 1 (1 round)</p><p><strong>Stage 3</strong> 2d6 poison, 1d6 persistent bleed, and clumsy 1 (1 round)</p><p><strong>Stage 4</strong> 2d6 poison, 2d6 persistent bleed, and clumsy 1 (1 round)</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Pest Swarm (Spinning Webs)",
+  "why": "\"a –10-foot circumstance penalty to their Speeds (–20-foot circumstance penalty on a critical failure) for 1 minute\"",
+  "record": {
+   "portrait": "/icons/fantasy/creatures/webs/web-spider-white-green.webp",
+   "description": "<p>You take a circumstance penalty to your Speeds until you Escape against the caster's spell DC.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.pestSwarmWebs",
+     "value": {
+      "prompt": "Select the degree of success.",
+      "valueType": "string",
+      "choices": [
+       {
+        "label": "Failure (–10 feet)",
+        "value": "10"
+       },
+       {
+        "label": "Critical Failure (–20 feet)",
+        "value": "20"
+       }
+      ]
+     }
+    },
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": "@record.data.effects.pestSwarmWebs"
+    }
+   ]
+  }
+ },
+ {
+  "id": "f63c994f01d03fd201286dd4",
+  "name": "Pest Swarm",
+  "why": "\"4d6 piercing damage (Reflex save)\" and the like: damage with a save in parentheses is basic; the venom was named \"Arrive\" and its poison damage raw code or missing; the webs' Speed penalty had no effect",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Reflex",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Reflex",
+    "nth": 3
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Reflex",
+    "nth": 4
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Reflex",
+    "nth": 6
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Fortitude",
+    "nth": 3
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Fortitude",
+    "nth": 4
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Fortitude",
+    "nth": 5
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d8[piercing],2d4 slashing', 'standard', '2d8[piercing],2d4 slashing Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d8[piercing],2d4 slashing Damage&quot;},&quot;tooltip&quot;:&quot;2d8[piercing],2d4 slashing Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d8[piercing],2d4 slashing Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d8 piercing + 2d4 slashing', 'standard', '2d8 piercing + 2d4 slashing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d8 piercing + 2d4 slashing&quot;},&quot;tooltip&quot;:&quot;2d8 piercing + 2d4 slashing&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d8 piercing + 2d4 slashing</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "mend": "data.description",
+    "find": "<strong>Stage 1</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:poison', 'standard', 'traits:poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:poison&quot;},&quot;tooltip&quot;:&quot;traits:poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:poison</record-link>",
+    "to": "<strong>Stage 1</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d6 poison', 'standard', '1d6 poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 poison&quot;},&quot;tooltip&quot;:&quot;1d6 poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 poison</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "mend": "data.description",
+    "find": "<strong>Stage 2</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:poison', 'standard', 'traits:poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:poison&quot;},&quot;tooltip&quot;:&quot;traits:poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:poison</record-link>",
+    "to": "<strong>Stage 2</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 poison', 'standard', '2d6 poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 poison&quot;},&quot;tooltip&quot;:&quot;2d6 poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 poison</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 poison",
+    "kind": "damage",
+    "formula": "2d6 poison",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 poison",
+    "kind": "damage",
+    "formula": "2d6 poison",
+    "nth": 1
+   },
+   {
+    "set": "data.affliction.name",
+    "to": "Violin Spider Venom"
+   },
+   {
+    "set": "data.affliction.effectId",
+    "to": "787668c73f69a2949bd14cb7"
+   },
+   {
+    "set": "data.affliction.stages[0].text",
+    "to": "1d6 poison (1 round)"
+   },
+   {
+    "set": "data.affliction.stages[0].damage",
+    "to": [
+     "1d6 poison"
+    ]
+   },
+   {
+    "set": "data.affliction.stages[1].text",
+    "to": "2d6 poison and clumsy 1 (1 round)"
+   },
+   {
+    "set": "data.affliction.stages[1].damage",
+    "to": [
+     "2d6 poison"
+    ]
+   },
+   {
+    "set": "data.affliction.stages[2].text",
+    "to": "2d6 poison, 1d6 persistent bleed damage, and clumsy 1 (1 round)"
+   },
+   {
+    "set": "data.affliction.stages[2].damage",
+    "to": [
+     "2d6 poison",
+     "1d6 persistent bleed"
+    ]
+   },
+   {
+    "set": "data.affliction.stages[3].text",
+    "to": "2d6 poison, 2d6 persistent bleed damage, and clumsy 1 (1 round)"
+   },
+   {
+    "set": "data.affliction.stages[3].damage",
+    "to": [
+     "2d6 poison",
+     "2d6 persistent bleed"
+    ]
+   },
+   {
+    "mend": "data.description",
+    "find": "2d6 bleed Persistent Damage</record-link>, and clumsy 1 (1 round)</p>",
+    "to": "2d6 bleed Persistent Damage</record-link>, and clumsy 1 (1 round)</p><p><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;38f2ae78e493ef180422246a&quot;,&quot;name&quot;:&quot;Spell Effect: Pest Swarm (Spinning Webs)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Spell Effect: Pest Swarm (Spinning Webs)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/creatures/webs/web-spider-white-green.webp&quot;},&quot;tooltip&quot;:&quot;Spell Effect: Pest Swarm (Spinning Webs)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Spell Effect: Pest Swarm (Spinning Webs)</record-link></p>",
+    "reason": "the row of effects the text gives"
+   }
+  ]
+ },
+ {
+  "id": "ec86cf92542b31995b8f2f41",
+  "name": "Steel Fortifications",
+  "why": "\"must attempt a Reflex save or take 2d6 persistent bleed damage\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 persistent bleed",
+    "kind": "damage",
+    "formula": "2d6 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "89cceb77f7b47ba527eaf2f7",
+  "name": "Siege Weapon's Blessing",
+  "why": "\"Heightened (9th) The duration is 8 hours\"",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "8b7f17a4b6173793362d704f",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "92c48b0ec6051db62eae7e00",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 9,
+          "duration": "8 hours"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bdcdf627ccb07cff2232788f",
+  "name": "Wings of the Valkyrie",
+  "why": "\"Heightened (5th) The duration increases to 1 minute\"",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "7d88c4efcaabf61439d46f4e",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "97a90f624e6b3519ff7019bf",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 5,
+          "duration": "1 minute"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Unholy Army (Chains of Pain)",
+  "why": "\"a –10-foot circumstance penalty to their Speeds ... On a critical failure they take a –20-foot circumstance penalty\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/control/debuff-chains-red.webp",
+   "description": "<p>You take a circumstance penalty to your Speeds until you recover from your persistent bleed damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.unholyArmyChains",
+     "value": {
+      "prompt": "Select the degree of success.",
+      "valueType": "string",
+      "choices": [
+       {
+        "label": "Failure (–10 feet)",
+        "value": "10"
+       },
+       {
+        "label": "Critical Failure (–20 feet)",
+        "value": "20"
+       }
+      ]
+     }
+    },
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": "@record.data.effects.unholyArmyChains"
+    }
+   ]
+  }
+ },
+ {
+  "id": "db493a93de0a49f01d8681c3",
+  "name": "Unholy Army",
+  "why": "No damage or save had a button; the other incarnate armies take 3 actions, as the reference has it; the chains' Speed penalty had no effect",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "10d6 slashing",
+    "kind": "damage",
+    "formula": "10d6 slashing"
+   },
+   {
+    "button": "data.description",
+    "find": "6d6 bludgeoning",
+    "kind": "damage",
+    "formula": "6d6 bludgeoning"
+   },
+   {
+    "button": "data.description",
+    "find": "8d8 piercing",
+    "kind": "damage",
+    "formula": "8d8 piercing"
+   },
+   {
+    "button": "data.description",
+    "find": "6d6 slashing",
+    "kind": "damage",
+    "formula": "6d6 slashing"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 persistent fire",
+    "kind": "damage",
+    "formula": "2d6 fire",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "3d6 persistent fire",
+    "kind": "damage",
+    "formula": "3d6 fire",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "4d8 slashing damage and 3d6 fire",
+    "kind": "damage",
+    "formula": "4d8 slashing + 3d6 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "2d8 persistent fire",
+    "kind": "damage",
+    "formula": "2d8 fire",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "4d10 piercing damage and 2d6 spirit",
+    "kind": "damage",
+    "formula": "4d10 piercing + 2d6 spirit"
+   },
+   {
+    "button": "data.description",
+    "find": "6d8 nonlethal bludgeoning",
+    "kind": "damage",
+    "formula": "6d8 bludgeoning"
+   },
+   {
+    "button": "data.description",
+    "find": "6d6 mental",
+    "kind": "damage",
+    "formula": "6d6 mental"
+   },
+   {
+    "button": "data.description",
+    "find": "8d6 slashing damage and 3d6 spirit",
+    "kind": "damage",
+    "formula": "8d6 slashing + 3d6 spirit"
+   },
+   {
+    "button": "data.description",
+    "find": "6d12 slashing",
+    "kind": "damage",
+    "formula": "6d12 slashing"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 persistent bleed",
+    "kind": "damage",
+    "formula": "2d6 bleed",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "4d6 persistent bleed",
+    "kind": "damage",
+    "formula": "4d6 bleed",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "4d8 piercing",
+    "kind": "damage",
+    "formula": "4d8 piercing"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Will save",
+    "kind": "save",
+    "save": "will",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 1
+   },
+   {
+    "set": "data.actions",
+    "to": "threeActions"
+   },
+   {
+    "set": "data.time",
+    "to": "3"
+   },
+   {
+    "mend": "data.description",
+    "find": "itory, emotion, fear, and mental traits.</li></ul></li></ul>",
+    "to": "itory, emotion, fear, and mental traits.</li></ul></li></ul><p><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;4bfec8c8b5370f91b8c36167&quot;,&quot;name&quot;:&quot;Spell Effect: Unholy Army (Chains of Pain)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Spell Effect: Unholy Army (Chains of Pain)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/control/debuff-chains-red.webp&quot;},&quot;tooltip&quot;:&quot;Spell Effect: Unholy Army (Chains of Pain)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Spell Effect: Unholy Army (Chains of Pain)</record-link></p>",
+    "reason": "the row of effects the text gives"
+   }
+  ]
+ }
+]

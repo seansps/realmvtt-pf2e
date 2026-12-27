@@ -1,0 +1,282 @@
+[
+ {
+  "id": "446a42f194bedc976839da8b",
+  "name": "Break Free",
+  "why": "\"attempt to Escape with a +2 status bonus on your check\": an Escape can use the unarmed attack modifier too",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Break Free Modifier",
+     "type": "attackBonus",
+     "modifierType": "status",
+     "field": "unarmed",
+     "value": 2,
+     "predicate": [
+      "action:escape",
+      "break-free",
+      "unarmed"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Break the Sun's Legs",
+  "why": "\"granting you greater darkvision for the duration of the effect\" (1 minute)",
+  "record": {
+   "description": "<p>You have greater darkvision.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "sense",
+     "field": "",
+     "value": "Greater Darkvision"
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/dark-elf/solar-eclipse-iii.webp"
+  }
+ },
+ {
+  "id": "77d0bea7b005eeaba86f474a",
+  "name": "Break the Sun's Legs",
+  "why": "Greater darkvision for 1 minute had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Break the Sun's Legs"
+    }
+   }
+  ]
+ },
+ {
+  "id": "adb75f7e218ba543b6c8c924",
+  "name": "Coiling Serpents",
+  "why": "Its feat prints \"(transcendence)\"; the action had no traits",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Transcendence"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f3fb009a2a31e14ce13b5f50",
+  "name": "Crash Against Me",
+  "why": "\"makes the attacking enemy off-guard and gives it a -2 circumstance penalty to attacks\": that effect exists and wasn't offered",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Crash Against Me (Clang)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7eb65b8c13c0fa409f9d3d6a",
+  "name": "Find Fault",
+  "why": "\"+1 circumstance bonus to your saving throw against the triggering effect, which increases to a +2 ... if the effect is divine and originates from a worshipper of the deity you chose for your grudge\"",
+  "ops": [
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "name": "Magic effect",
+     "predicateValue": "find-fault:magic",
+     "group": "fault"
+    }
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "name": "Divine effect from a worshipper of your grudge deity",
+     "predicateValue": "find-fault:grudge",
+     "group": "fault"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Find Fault",
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "fieldSave": "all",
+     "value": 1,
+     "predicate": [
+      "find-fault:magic"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Find Fault",
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "fieldSave": "all",
+     "value": 2,
+     "predicate": [
+      "find-fault:grudge"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Giant-Felling Comet",
+  "why": "\"Creatures larger than you take a -2 circumstance penalty to their saving throws\"",
+  "record": {
+   "description": "<p>You take a -2 circumstance penalty to your Reflex save against the comet.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "reflex",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/air/comet-in-motion.webp"
+  }
+ },
+ {
+  "id": "bfb3e0fe6f37add25df37190",
+  "name": "Giant-Felling Comet",
+  "why": "The penalty for larger creatures had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Giant-Felling Comet"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5f58d064da31db3106daaa0f",
+  "name": "Heavy is the Crown",
+  "why": "The button's label doubled a word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">spirit damage damage equal to your level</record-link>",
+    "to": ">spirit damage equal to your level</record-link>",
+    "reason": "doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Mark the Center",
+  "why": "\"The ash clings to the vital areas of each enemy in the area for 1 minute\"",
+  "record": {
+   "description": "<p>When you are hit and dealt damage by a Strike, you take additional precision or vitality damage, then this mark ends.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [],
+   "portrait": "/icons/fantasy/equipment/alchemical-items/drugs/demon-dust.webp"
+  }
+ },
+ {
+  "id": "d5723b2d1a9d35edffc82f1c",
+  "name": "Mark the Center",
+  "why": "The ash lasts 1 minute with no effect, and \"4d6 precision or vitality damage\" (1d6 more at 13th and every 3 levels) was no button",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Mark the Center"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "4d6 precision",
+    "kind": "damage",
+    "formula": "(4+floor((@actor.level-10)/3))d6 precision"
+   },
+   {
+    "button": "data.description",
+    "find": "vitality damage",
+    "kind": "damage",
+    "formula": "(4+floor((@actor.level-10)/3))d6 vitality"
+   }
+  ]
+ },
+ {
+  "id": "b4d14254e19f0c32ddc49090",
+  "name": "No Scar but This",
+  "why": "\"You regain 1d8 Hit Points\" rolled vitality damage instead of healing",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = record.data?.level || 1; const damage = `${Math.ceil(level/2)}d8`; api.promptRoll('Vitality Damage', `${damage} vitality`, [], { rollName: 'Vitality Damage', damageType: 'vitality', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;vitality\\&quot;] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Vitality Damage&quot;},&quot;tooltip&quot;:&quot;Vitality Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Vitality Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = record.data?.level || 1; api.promptRoll('No Scar but This', `${Math.ceil(level/2)}d8 healing`, [], { rollName: 'No Scar but This', damageType: 'healing', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: ['healing', 'vitality'] }, 'healing'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;No Scar but This&quot;},&quot;tooltip&quot;:&quot;No Scar but This&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d8</record-link>",
+    "reason": "the conversion made the healing a damage button and labeled it so; the feat heals 1d8, 1d8 more every 2 levels"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Shed the Mortal Skin",
+  "why": "\"Until the beginning of your next turn, you shed bright light in a 20-foot radius (and dim light for the next 20 feet)\"",
+  "record": {
+   "description": "<p>You shed bright light in a 20-foot radius (and dim light for the next 20 feet). The next time an enemy deals you damage, a glowing herb grows in a square adjacent to you.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "40",
+      "intensity": 3,
+      "color": "#ffe08a",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/monk/serpents-insight.webp"
+  }
+ },
+ {
+  "id": "c1aec407642504d794c683e1",
+  "name": "Shed the Mortal Skin",
+  "why": "The light had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Shed the Mortal Skin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fbb4827c02e6906df38cc927",
+  "name": "Spasm of the Berserker",
+  "why": "\"You're affected by a 4th-rank enlarge spell and a 6th-rank moon frenzy spell\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Spell Effect: Enlarge (Heightened 4th)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Spell Effect: Moon Frenzy"
+    }
+   }
+  ]
+ }
+]

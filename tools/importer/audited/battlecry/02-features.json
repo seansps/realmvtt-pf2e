@@ -1,0 +1,639 @@
+[
+ {
+  "id": "27d2e72870c217ea9f2cc8b2",
+  "name": "Bloodline: Aesir",
+  "why": "\"a target takes 1 electricity damage per spell rank\" and \"+2 status bonus to Reflex saving throws for 1 round\": the toggle added nothing; the skills are trained as every other bloodline trains them",
+  "ops": [
+   {
+    "remove": "data.modifiers[1]"
+   },
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "intimidation",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "religion",
+     "rank": 1,
+     "predicate": "[{\"not\":\"parent:granter:slug:crossblooded-evolution\"}]"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Call the Storm (blood magic)",
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank electricity",
+     "predicate": [
+      "blood-magic"
+     ]
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aesir Blood Magic"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Light: Iivlar Weaving",
+  "why": "\"This thread glows with dim light in a 10-foot emanation\": nothing lit the token",
+  "from": "bb78ac3ffe26683f8945f60b",
+  "record": {
+   "description": "<p>The thread woven into your skin glows with dim light in a 10-foot emanation. You can Sustain to extinguish, reactivate, or adjust the coloration of this light.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "10",
+      "intensity": 1,
+      "color": "#fff9a3",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "bb78ac3ffe26683f8945f60b",
+  "name": "Iivlar Weaving",
+  "why": "\"glows with dim light in a 10-foot emanation\": the toggle changed nothing, an effect lights the token",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Light: Iivlar Weaving"
+    }
+   }
+  ]
+ },
+ {
+  "id": "311a9017a3f342055bef8a46",
+  "name": "Guardian Mastery",
+  "why": "\"when you attempt a Reflex save to avoid a damaging effect\": the better success waited on an option no roll has, so it never came; the armor bonus was not mentioned at the roll",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "guardian-mastery-damaging"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "guardian-mastery-damaging",
+     "self:armored"
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Guardian Mastery",
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "reflex",
+     "value": "Against a damaging effect while wearing armor, you can add your armor's item bonus to AC (1 more if it has the bulwark trait) instead of your Dexterity modifier. If you do, a success is a critical success.",
+     "predicate": [
+      "self:armored"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "features",
+  "name": "Contained Shrapnel",
+  "why": "\"Choose one initial light mortar modification\": there were no records to choose",
+  "record": {
+   "portrait": "/icons/fantasy/skills/pirate/cannonball-shot.webp",
+   "data": {
+    "level": 1,
+    "levelLabel": "Level 1",
+    "actionType": "passive",
+    "actions": "",
+    "type": "classfeature",
+    "description": "<p>You alter your light mortar's ammunition to prevent fragments of it from flying outward on impact. Your innovation gains the nonlethal trait. You can choose whether to apply the nonlethal trait on each Launch.</p>",
+    "traits": [
+     "Common",
+     "Inventor",
+     "Light-Mortar-Modification"
+    ],
+    "traitsList": [
+     {
+      "_id": "9c1bab7c0126729006b21a56",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "ce4225c9b8bcee71545dea91",
+      "name": "Inventor",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "635d68d6060305cbfdabafe1",
+      "name": "Light-Mortar-Modification",
+      "identified": true,
+      "data": {}
+     }
+    ],
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Battlecry!"
+    }
+   },
+   "fields": {
+    "actions": {
+     "hidden": true
+    },
+    "keyOptions": {
+     "hidden": true
+    },
+    "levelLabel": {
+     "hidden": false
+    }
+   }
+  }
+ },
+ {
+  "new": "features",
+  "name": "Enhanced Shrapnel",
+  "why": "\"Choose one initial light mortar modification\": there were no records to choose",
+  "record": {
+   "portrait": "/icons/fantasy/skills/ranged/bomb-grenade-thrown-gray.webp",
+   "data": {
+    "level": 1,
+    "levelLabel": "Level 1",
+    "actionType": "passive",
+    "actions": "",
+    "type": "classfeature",
+    "description": "<p>You alter your light mortar's ammunition to change the way it shatters on impact, spraying nearby creatures with a hail of razor-sharp pieces. Your innovation gains the versatile P and versatile S traits. You can choose whether to apply one of these traits on each Launch with your innovation.</p>",
+    "traits": [
+     "Common",
+     "Inventor",
+     "Light-Mortar-Modification"
+    ],
+    "traitsList": [
+     {
+      "_id": "774bd5757883ae9d404c49ad",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "ee2ba50bd5a140c0ecabd170",
+      "name": "Inventor",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "ec831fc3d0114d945d8071ab",
+      "name": "Light-Mortar-Modification",
+      "identified": true,
+      "data": {}
+     }
+    ],
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Battlecry!"
+    }
+   },
+   "fields": {
+    "actions": {
+     "hidden": true
+    },
+    "keyOptions": {
+     "hidden": true
+    },
+    "levelLabel": {
+     "hidden": false
+    }
+   }
+  }
+ },
+ {
+  "new": "features",
+  "name": "Spring-Loaded",
+  "why": "\"Choose one initial light mortar modification\": there were no records to choose",
+  "record": {
+   "portrait": "/icons/fantasy/commodities/tech/platform-spring.webp",
+   "data": {
+    "level": 1,
+    "levelLabel": "Level 1",
+    "actionType": "passive",
+    "actions": "",
+    "type": "classfeature",
+    "description": "<p>You've designed your innovation with springs to quickly unfold and extend components, optimizing it for quick deployment. You can deploy your light mortar as a free action.</p>",
+    "traits": [
+     "Common",
+     "Inventor",
+     "Light-Mortar-Modification"
+    ],
+    "traitsList": [
+     {
+      "_id": "7f8c3536765eaaf0fe4c43f3",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "8dcfb9d86f2bcf92c33af53d",
+      "name": "Inventor",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "806ba15f7207259bb453bd00",
+      "name": "Light-Mortar-Modification",
+      "identified": true,
+      "data": {}
+     }
+    ],
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Battlecry!"
+    }
+   },
+   "fields": {
+    "actions": {
+     "hidden": true
+    },
+    "keyOptions": {
+     "hidden": true
+    },
+    "levelLabel": {
+     "hidden": false
+    }
+   }
+  }
+ },
+ {
+  "new": "features",
+  "name": "Blanching Chamber",
+  "why": "\"Choose one breakthrough light mortar modification\": there were no records to choose",
+  "record": {
+   "portrait": "/icons/fantasy/commodities/metal/ingot-iron.webp",
+   "data": {
+    "level": 7,
+    "levelLabel": "Level 7",
+    "actionType": "passive",
+    "actions": "",
+    "type": "classfeature",
+    "description": "<p>You embed tiny metal filings into ammunition in the firing chamber of your light mortar. These filings remain embedded in the fragments of the ammunition after it shatters on impact. Your ammunition counts as cold iron and silver.</p>",
+    "traits": [
+     "Common",
+     "Inventor",
+     "Light-Mortar-Modification"
+    ],
+    "traitsList": [
+     {
+      "_id": "8161a3f587d1c84d26ce28c1",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "30413ec2a1a602582ad7c438",
+      "name": "Inventor",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "9050f5d64107e12007d9879f",
+      "name": "Light-Mortar-Modification",
+      "identified": true,
+      "data": {}
+     }
+    ],
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Battlecry!"
+    }
+   },
+   "fields": {
+    "actions": {
+     "hidden": true
+    },
+    "keyOptions": {
+     "hidden": true
+    },
+    "levelLabel": {
+     "hidden": false
+    }
+   }
+  }
+ },
+ {
+  "new": "features",
+  "name": "Earthbreaker",
+  "why": "\"Choose one breakthrough light mortar modification\": there were no records to choose",
+  "record": {
+   "portrait": "/icons/fantasy/magic/earth/earthquake-strike.webp",
+   "data": {
+    "level": 7,
+    "levelLabel": "Level 7",
+    "actionType": "passive",
+    "actions": "",
+    "type": "classfeature",
+    "description": "<p>Each time you Launch, you can choose to alter the ammunition to direct the brunt of the explosion downward, dealing half damage but creating difficult terrain in the blast area.</p>",
+    "traits": [
+     "Common",
+     "Inventor",
+     "Light-Mortar-Modification"
+    ],
+    "traitsList": [
+     {
+      "_id": "d6d5a799633c3cc02de8843a",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "6694bb223f9202b80b4ce653",
+      "name": "Inventor",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "7b55e9103c7d729a639c1666",
+      "name": "Light-Mortar-Modification",
+      "identified": true,
+      "data": {}
+     }
+    ],
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Battlecry!"
+    }
+   },
+   "fields": {
+    "actions": {
+     "hidden": true
+    },
+    "keyOptions": {
+     "hidden": true
+    },
+    "levelLabel": {
+     "hidden": false
+    }
+   }
+  }
+ },
+ {
+  "new": "features",
+  "name": "Narrow Blast",
+  "why": "\"Choose one breakthrough light mortar modification\": there were no records to choose",
+  "record": {
+   "portrait": "/icons/fantasy/skills/ranged/cannon-barrel-firing-blue.webp",
+   "data": {
+    "level": 7,
+    "levelLabel": "Level 7",
+    "actionType": "passive",
+    "actions": "",
+    "type": "classfeature",
+    "description": "<p>You alter your ammunition so that the force of the impact is directed in a narrow band. Each time you Launch you can choose to have the explosion form a 20-foot cone instead of a 10-foot burst. This cone must originate at the point of impact and can be directed either directly away from you or 45 degrees to either side of that.</p>",
+    "traits": [
+     "Common",
+     "Inventor",
+     "Light-Mortar-Modification"
+    ],
+    "traitsList": [
+     {
+      "_id": "066e872a1560f50f25d5803d",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "6934bce0f1d2eb071ad4e20a",
+      "name": "Inventor",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "63bd594d645a5175a848dc4d",
+      "name": "Light-Mortar-Modification",
+      "identified": true,
+      "data": {}
+     }
+    ],
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Battlecry!"
+    }
+   },
+   "fields": {
+    "actions": {
+     "hidden": true
+    },
+    "keyOptions": {
+     "hidden": true
+    },
+    "levelLabel": {
+     "hidden": false
+    }
+   }
+  }
+ },
+ {
+  "new": "features",
+  "name": "Precise Blast",
+  "why": "\"Choose one revolutionary light mortar modification\": there were no records to choose",
+  "record": {
+   "portrait": "/icons/fantasy/skills/ranged/cannon-barrel-firing-white-yellow.webp",
+   "data": {
+    "level": 15,
+    "levelLabel": "Level 15",
+    "actionType": "passive",
+    "actions": "",
+    "type": "classfeature",
+    "description": "<p>You have such precise control over your light mortar that you can wrap the blast of impact around your allies without harming them. When you Launch, you can select a number of squares up to your Intelligence modifier to exclude from the blast area.</p>",
+    "traits": [
+     "Common",
+     "Inventor",
+     "Light-Mortar-Modification"
+    ],
+    "traitsList": [
+     {
+      "_id": "770870e8f0564318f4e3ec82",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "46f204f2692a0e9922d5cc01",
+      "name": "Inventor",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "148550ed35314fe1b466b1cb",
+      "name": "Light-Mortar-Modification",
+      "identified": true,
+      "data": {}
+     }
+    ],
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Battlecry!"
+    }
+   },
+   "fields": {
+    "actions": {
+     "hidden": true
+    },
+    "keyOptions": {
+     "hidden": true
+    },
+    "levelLabel": {
+     "hidden": false
+    }
+   }
+  }
+ },
+ {
+  "id": "0dc9472ac4536cc2911d9911",
+  "name": "Light Mortar Innovation",
+  "why": "\"Choose one initial light mortar modification\", then a breakthrough and a revolutionary one: nothing asked. \"You gain this class feature at 7th level instead of 9th\" and \"at 15th level instead of 17th\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an initial light mortar modification.",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^light-mortar-modification$",
+         "$options": "i"
+        }
+       },
+       "data.level": 1
+      }
+     },
+     "flag": "initialModification"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a breakthrough light mortar modification (or an initial one).",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^light-mortar-modification$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 7
+       }
+      }
+     },
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        7
+       ]
+      }
+     ],
+     "flag": "breakthroughModification"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a revolutionary light mortar modification (or an initial or breakthrough one).",
+     "query": {
+      "type": "features",
+      "query": {
+       "$or": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^light-mortar-modification$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "name": {
+          "$in": [
+           "Enhanced Damage",
+           "Impossible Alloy"
+          ]
+         },
+         "data.level": 15
+        }
+       ]
+      }
+     },
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        15
+       ]
+      }
+     ],
+     "flag": "revolutionaryModification"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "inventor",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "inventor",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ }
+]
