@@ -983,14 +983,14 @@ api.getRecord('${record.recordType}', '${record._id}', (record) => {
 
   // Get damage modifiers based on spell type
   const damageModifierTypes = ${JSON.stringify(damageModifierTypes)};
-  const damageModifiers = getEffectsAndModifiersForToken(
+  const damageModifiers = withSpellDamageType(getEffectsAndModifiersForToken(
     record,
     damageModifierTypes,
     "",
     undefined,
     undefined,
     { spell, targets: api.getTargets() || [], ...${JSON.stringify(castContext)} }
-  );
+  ), "${primaryDamageType}");
   // Damage only against some targets (getSpellTargetDamage)
   const targetDamage = getSpellTargetDamage(
     record,
@@ -1091,14 +1091,14 @@ api.getRecord('${record.recordType}', '${record._id}', (record) => {
 
   // Get healing modifiers based on spell type
   const healingModifierTypes = ${JSON.stringify(healingModifierTypes)};
-  const healingModifiers = getEffectsAndModifiersForToken(
+  const healingModifiers = withSpellDamageType(getEffectsAndModifiersForToken(
     record,
     healingModifierTypes,
     "",
     undefined,
     undefined,
     { spell, targets: api.getTargets() || [], ...${JSON.stringify(castContext)} }
-  );
+  ), "healing");
 
   const healing = "${spellEffect.healingString}";
 
@@ -1275,14 +1275,14 @@ api.getRecord('${record.recordType}', '${record._id}', (record) => {
     ? ["cantripDamageBonus", "cantripDamagePenalty"]
     : ["spellDamageBonus", "spellDamagePenalty"];
 
-  const damageModifiers = getEffectsAndModifiersForToken(
+  const damageModifiers = withSpellDamageType(getEffectsAndModifiersForToken(
     record,
     damageModifierTypes,
     "",
     undefined,
     undefined,
     { spell, targets: api.getTargets() || [], ...${JSON.stringify(castContext)} }
-  );
+  ), "${primaryDamageType}");
   
   const modifiers = [
     {

@@ -364,6 +364,17 @@ function getDamageType(rollString) {
   return match && match[1] ? match[1] : "untyped";
 }
 
+// A spell's damage or healing bonuses with the spell's own damage type in place
+// of the bonus type they stack by, as a weapon's have: Sorcerous Potency's +1
+// status on Chilling Spray is 1 cold. One that says its type ("2 fire")
+// keeps it. After stacking, which needs the bonus type.
+function withSpellDamageType(modifiers, damageType) {
+  return (modifiers || []).map((mod) => ({
+    ...mod,
+    type: getDamageType(String(mod?.value ?? "")) !== "untyped" ? "" : mod?.damageType || damageType || "",
+  }));
+}
+
 /**
  * Extracts the die size from a spell's main damage formula
  * For example, "2d6 fire" returns "6", "1d8+2 cold" returns "8"

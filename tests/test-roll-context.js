@@ -396,6 +396,23 @@ section("G4.6 item:spell-slot and @spell.level (Sorcerous Potency)");
   assert("healing too", `${healing?.active}|${healing?.value}`, "true|4");
   const focus = lookup(record, ["spellDamageBonus"], "", { spell: fireball, castRank: 3, spellSlot: false })[0];
   assert("not from a slot: doesn't apply", focus?.active, false);
+  // The bonus takes the spell's damage type once it's rolled
+  const typed = (mods, type) => ctx.withSpellDamageType(mods, type).map((mod) => `${mod.value} ${mod.type}`.trim()).join("|");
+  assert("status bonus on a cold spell is cold", typed([fromSlot], "cold"), "5 cold");
+  assert("a bonus with its own type keeps it", typed([{ value: "2 fire", type: "status" }], "cold"), "2 fire");
+  {
+    const spray = { _id: "s-spray", name: "Chilling Spray", recordType: "spells", data: { level: 1, traits: ["Cold"], defense: { save: { statistic: "reflex", basic: false } }, damage: [{ _id: "d", data: { formula: "2d4", type: "cold", category: "", kinds: ["damage"] } }] } };
+    const sorcerer = pc({ feats: [potency], spells: [{ _id: "e1", name: "Sorcerer", data: { type: "spontaneous", spells1: [spray] } }] });
+    const saved = { get: ctx.api.getValueOnRecord, record: ctx.api.getRecord, roll: ctx.api.promptRoll };
+    let rolled = null;
+    ctx.api.getValueOnRecord = (obj, path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
+    ctx.api.getRecord = (type, id, callback) => callback(sorcerer);
+    ctx.api.promptRoll = (name, damage, modifiers) => { rolled = { damage, modifiers }; };
+    const macro = ctx.getSpellDamageMacro(sorcerer, spray, "data.spells.0.data.spells1.0");
+    require("vm").runInContext(macro.replace(/^```[^\n]*\n/, "").replace(/\n```\s*$/, ""), ctx);
+    assert("Chilling Spray's button: 2d4 cold plus 1 cold", `${rolled?.damage} + ${rolled?.modifiers.filter((mod) => mod.active).map((mod) => `${mod.value} ${mod.type}`).join(" + ")}`, "2d4 cold + 1 cold");
+    Object.assign(ctx.api, { getValueOnRecord: saved.get, getRecord: saved.record, promptRoll: saved.roll });
+  }
   assert("and isn't offered", !!focus?.situational, false);
   assert("an old macro (no cast context): doesn't apply", lookup(record, ["spellDamageBonus"], "", { spell: fireball })[0]?.active, false);
   assert("@spell.level falls back to the spell's rank", ctx.checkForReplacements("@spell.level", {}, record, null, { spell: fireball }), "3");
