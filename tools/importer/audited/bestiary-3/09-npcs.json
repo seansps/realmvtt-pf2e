@@ -322,12 +322,14 @@
   "why": "\"it deals 1d6 persistent damage\": the button looked for an effect that doesn't exist",
   "ops": [
    {
-    "unlink": "data.description",
-    "find": " effect?.name === 'Wizard Sponge (Toxic Lair)'); if (!targetEffect) { api.showNotification('Wizard Sponge (Toxic Lair) effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.wizardSponge(toxicLair) || '1', 10); const ourToken = api.getToken(); api.promptRoll('1d6 Persistent Damage', \\&quot;1d6\\&quot; + ' persistent', [], { rollName: '1d6 Persistent Damage', damageType: 'persistent', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 Persistent Damage&quot;},&quot;tooltip&quot;:&quot;1d6 Persistent Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 Persistent Damage"
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Wizard Sponge (Toxic Lair)'); if (!targetEffect) { api.showNotification('Wizard Sponge (Toxic Lair) effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.wizardSponge(toxicLair) || '1', 10); const ourToken = api.getToken(); api.promptRoll('1d6 Persistent Damage', \\&quot;1d6\\&quot; + ' persistent', [], { rollName: '1d6 Persistent Damage', damageType: 'persistent', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 Persistent Damage&quot;},&quot;tooltip&quot;:&quot;1d6 Persistent Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 Persistent Damage</record-link>",
+    "to": "1d6 Persistent Damage",
+    "reason": "raw button code"
    },
    {
     "button": "data.description",
-    "find": " effect?.name === 'Wizard Sponge (Toxic Lair)'); if (!targetEffect) { api.showNotification('Wizard Sponge (Toxic Lair) effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.wizardSponge(toxicLair) || '1', 10); const ourToken = api.getToken(); api.promptRoll('1d6 Persistent Damage', \\&quot;1d6\\&quot; + ' persistent', [], { rollName: '1d6 Persistent Damage', damageType: 'persistent', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 Persistent Damage&quot;},&quot;tooltip&quot;:&quot;1d6 Persistent Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 Persistent Damage",
+    "find": "1d6 Persistent Damage",
     "kind": "damage",
     "damageKind": "persistent",
     "formula": "1d6 poison"

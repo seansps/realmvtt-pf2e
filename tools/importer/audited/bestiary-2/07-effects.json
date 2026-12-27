@@ -1,0 +1,300 @@
+[
+ {
+  "id": "eb3d04837af83a11831eef82",
+  "name": "Aura of Righteousness (20 ft) (In the Aura)",
+  "why": "\"Allies in the planetar's aura gain a +2 status bonus to AC against evil creatures and a +2 status bonus to damage rolls against evil creatures\": it gave nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "armorClassBonus-status",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:evil",
+         "origin:trait:unholy"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "target:trait:evil",
+         "target:trait:unholy"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "4182b5428d6f75a3cfbed8b1",
+  "name": "Circle of Protection (In the Aura)",
+  "why": "\"A constant circle of protection against good\": it gave nothing (the spell's +1 status bonus to AC and saves)",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "armorClassBonus-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:good",
+         "origin:trait:holy"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:good",
+         "origin:trait:holy"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "8a5a6a76bcfdfd7905ddff8f",
+  "name": "Aura: Circle of Protection",
+  "why": "\"centered on the cornugon\", which is protected too, as on the spell's own aura",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "armorClassBonus-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:good",
+         "origin:trait:holy"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:good",
+         "origin:trait:holy"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "a806fc6b145b989be0909489",
+  "name": "Storm Aura (In the Aura)",
+  "why": "\"imposes a -2 circumstance penalty on Perception checks\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "perceptionPenalty-circumstance",
+     "value": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "256139b0bb9397eb24946bbb",
+  "name": "Blood Siphon (Critical Failure)",
+  "why": "\"until the end of its next turn\": it ended with the turn it was gained on",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "71b1692214053c8f7808febe",
+  "name": "Light: Dazzling Brilliance",
+  "why": "\"The light lasts until the start of the glass golem's next turn\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_turn"
+   }
+  ]
+ },
+ {
+  "id": "710ef7bb9ad70619f5803261",
+  "name": "Funereal Dirge",
+  "why": "\"a -2 status penalty to saving throws against drain life\": the save never says it's Drain Life, so it was never offered; now it can be ticked",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "action:drain-life"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6697f31d24d31887833b4521",
+  "name": "Bastion Aura",
+  "why": "\"All good-aligned creatures in the aura\": everyone got it",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "self:trait:good",
+        "self:trait:holy"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "self:trait:good",
+        "self:trait:holy"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[2].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "self:trait:good",
+        "self:trait:holy"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "e8190326e935bd834f263c7b",
+  "name": "Aura of Protection (Solar)",
+  "why": "\"against evil creatures\": a fiend with the unholy trait and no evil one didn't count",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "origin:trait:evil",
+       "origin:trait:unholy"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "rules[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "origin:trait:evil",
+       "origin:trait:unholy"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "rules[2].data.predicate",
+    "to": [
+     {
+      "or": [
+       "origin:trait:evil",
+       "origin:trait:unholy"
+      ]
+     },
+     {
+      "or": [
+       "inflicts:controlled",
+       {
+        "and": [
+         "attack",
+         "origin:trait:summoned"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "set": "rules[3].data.predicate",
+    "to": [
+     {
+      "or": [
+       "origin:trait:evil",
+       "origin:trait:unholy"
+      ]
+     },
+     {
+      "or": [
+       "inflicts:controlled",
+       {
+        "and": [
+         "attack",
+         "origin:trait:summoned"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

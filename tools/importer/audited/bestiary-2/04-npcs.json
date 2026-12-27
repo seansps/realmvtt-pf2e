@@ -1,0 +1,319 @@
+[
+ {
+  "id": "6522876c9fee821173263d33",
+  "name": "Gorgon",
+  "why": "\"the Strike's damage is increased to 3d12+12\" from 2d12+10",
+  "ops": [
+   {
+    "push": "data.actions[Powerful Charge].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d12+2",
+     "predicate": [
+      "powerful-charge",
+      "item:slug:horn"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Powerful Charge].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Powerful Charge].data.predicateValue",
+    "to": "powerful-charge"
+   }
+  ]
+ },
+ {
+  "id": "f8fc1cff281ec6bfb6c9bc74",
+  "name": "Grippli Scout",
+  "why": "\"makes a ranged Strike (with a +9 modifier)\": the button rolled a Lore it doesn't have; the shared effect made a hit restrain as well",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "6ab0a21f35899987c70f4e5c",
+     "name": "Net",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/equipment/adventuring-gear/net.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "(plus Hurl Net)",
+      "bonus": 9,
+      "strike1": "Strike +9",
+      "strike2": "+4 (MAP -5)",
+      "strike3": "-1 (MAP -10)",
+      "damageRolls": [],
+      "critical": "Critical",
+      "criticalTooltip": "Critical damage",
+      "damage": "",
+      "damageTooltip": "Roll damage",
+      "traits": [
+       "Range 20"
+      ],
+      "traitsList": [
+       {
+        "_id": "e4b61bb02fb2bbf0e9665584",
+        "name": "Range 20",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [
+       "Hurl Net"
+      ],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": true
+      },
+      "damage": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "mend": "data.actions[Hurl Net].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const loreName = 'Hurl Net Lore'; const tokens = api.getSelectedOrDroppedToken() || []; tokens.forEach((token) =&gt; { if (typeof rollNamedSkill === 'function') { rollNamedSkill(token, loreName, null, {}); } else { const lore = typeof findLoreSkill === 'function' ? findLoreSkill(token, loreName) : null; const mod = lore ? parseInt(lore.data?.mod, 10) || 0 : parseInt(token?.data?.intMod ?? token?.data?.int ?? 0, 10) || 0; const rank = lore ? parseInt(lore.data?.rank, 10) || 0 : 0; rollSkill(token, lore?.name || loreName, null, true, mod, rank, lore?.data?.ability || 'int', true, false, undefined, {}); } });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+9&quot;},&quot;tooltip&quot;:&quot;+9&quot;,&quot;type&quot;:&quot;macro&quot;}\">+9</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('Hurl Net', '1d20+9', [], {}, '');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+9&quot;},&quot;tooltip&quot;:&quot;+9&quot;,&quot;type&quot;:&quot;macro&quot;}\">+9</record-link>",
+    "reason": "a button for a Lore skill that doesn't exist"
+   },
+   {
+    "mend": "data.actions[Hurl Net].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8f245d499fd2045f86d2775d&quot;,&quot;name&quot;:&quot;Hurl Net&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Hurl Net&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/equipment/adventuring-gear/net.webp&quot;},&quot;tooltip&quot;:&quot;Hurl Net&quot;,&quot;type&quot;:&quot;effects&quot;}\">Hurl Net</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;23bbf947c00c027a2cceba25&quot;,&quot;name&quot;:&quot;Hurl Net&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Hurl Net&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/fishing/fishing-net.webp&quot;},&quot;tooltip&quot;:&quot;Hurl Net&quot;,&quot;type&quot;:&quot;effects&quot;}\">Hurl Net</record-link>",
+    "reason": "the linked effect restrains on a hit too; this is the book's own"
+   },
+   {
+    "set": "data.actions[Hurl Net].data.effects",
+    "to": [
+     {
+      "name": "Hurl Net"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6acf3733d1523c086ae593c8",
+  "name": "Hezrou",
+  "why": "\"affected creatures take a -2 circumstance penalty to saves against disease and to recover from the sickened condition\"",
+  "ops": [
+   {
+    "push": "data.actions[Stench].data.effects",
+    "row": {
+     "name": "Stench"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d6c493417dd5d4bf3b89fd7e",
+  "name": "Ice Golem",
+  "why": "Creeping Cold waits on \"not vulnerable-to-endure-elements\", which is the golem's own ability and always there, so it never dealt its cold: the switch is for the 1 round after endure elements",
+  "ops": [
+   {
+    "set": "data.actions[Vulnerable to Endure Elements].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Vulnerable to Endure Elements].data.predicateValue",
+    "to": "vulnerable-to-endure-elements"
+   }
+  ]
+ },
+ {
+  "id": "98e02088cc9f6c5e5973ab54",
+  "name": "Leydroth",
+  "why": "\"AC 40, or 36 vs. non-magical\" was a note only: a switch for the GM",
+  "ops": [
+   {
+    "push": "data.actions[36 AC vs. Non-Magical].data.modifiers",
+    "row": {
+     "type": "armorClassPenalty",
+     "modifierType": "none",
+     "field": "",
+     "value": 4,
+     "predicate": [
+      "ac-vs-non-magical"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[36 AC vs. Non-Magical].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[36 AC vs. Non-Magical].data.predicateValue",
+    "to": "ac-vs-non-magical"
+   }
+  ]
+ },
+ {
+  "id": "e3adf661ed9b99906ff0e5b7",
+  "name": "Lunar Naga",
+  "why": "Stage 2 is \"as stage 1\" (stupefied 1): it gave nothing",
+  "ops": [
+   {
+    "set": "data.actions[Lunar Naga Venom].data.affliction.stages[1].conditions",
+    "to": [
+     {
+      "name": "Stupefied",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9d981981b74dd69daade497c",
+  "name": "Marut",
+  "why": "\"Each time the marut makes a fist Strike, it chooses either lightning or thunder\": nothing asked, so neither was dealt",
+  "ops": [
+   {
+    "set": "data.actions[Fists of Thunder and Lightning].data.toggleOptions",
+    "to": [
+     {
+      "_id": "7a9c60ecfaecc05996e503dd",
+      "name": "Lightning",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "fists-of-thunder-and-lightning:lightning",
+       "group": "fists"
+      }
+     },
+     {
+      "_id": "b5d2ae1d8a7d94b64cfd7e05",
+      "name": "Thunder",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "fists-of-thunder-and-lightning:thunder",
+       "group": "fists"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spew Mud",
+  "why": "\"On a critical failure, a creature also takes a -10-foot status penalty to its Speeds for 1 round\"",
+  "record": {
+   "description": "<p>You take a –10-foot status penalty to your Speeds.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/swampcall.webp"
+  }
+ },
+ {
+  "id": "6a0d91a75284a2cf4a499304",
+  "name": "Mudwretch",
+  "why": "\"takes a -10-foot status penalty to its Speeds for 1 round\"",
+  "ops": [
+   {
+    "push": "data.actions[Spew Mud].data.effects",
+    "row": {
+     "name": "Spew Mud"
+    }
+   }
+  ]
+ },
+ {
+  "id": "95c39600701b473b8a5fdca8",
+  "name": "Nabasu",
+  "why": "\"The nabasu gains 10 temporary Hit Points\"",
+  "ops": [
+   {
+    "button": "data.actions[Consume Death].data.description",
+    "find": "10 temporary Hit Points",
+    "kind": "heal",
+    "formula": "10 temp"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Osyluth Venom (Coercion)",
+  "why": "\"Once a creature reaches stage 3, it takes a -4 status penalty to Will saves against attempts to Coerce it for 1 hour\"",
+  "record": {
+   "description": "<p>You take a –4 status penalty to your Will DC against attempts to Coerce you.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "saveDCPenalty-status",
+     "field": "will",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "action:coerce"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/wounds/anatomy-organ-brain-pink-red.webp"
+  }
+ },
+ {
+  "id": "0b75cbcaf43e24476a45f4ea",
+  "name": "Osyluth",
+  "why": "\"a -4 status penalty to Will saves against attempts to Coerce it for 1 hour\"",
+  "ops": [
+   {
+    "push": "data.actions[Osyluth Venom].data.effects",
+    "row": {
+     "name": "Osyluth Venom (Coercion)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9a71dc626aa8d41b6d311739",
+  "name": "Quickling",
+  "why": "\"takes a -2 status penalty to saving throws against effects that cause the slowed condition\"",
+  "ops": [
+   {
+    "push": "data.actions[Slow Susceptibility].data.modifiers",
+    "row": {
+     "type": "savePenalty",
+     "modifierType": "status",
+     "field": "all",
+     "value": 2,
+     "active": false
+    }
+   }
+  ]
+ }
+]

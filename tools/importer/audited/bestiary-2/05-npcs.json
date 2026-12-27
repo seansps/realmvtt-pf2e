@@ -1,0 +1,408 @@
+[
+ {
+  "id": "2376980e8a50e9c255f2dd32",
+  "name": "Quoppopak",
+  "why": "\"These Strikes deal piercing damage instead of bludgeoning\": the switch added a damage die instead",
+  "ops": [
+   {
+    "remove": "data.actions[Tentacle Stab].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Tentacle Stab].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "50521474798ba512ddd8611b",
+  "name": "Sandpoint Devil",
+  "why": "\"frightened 3 and fleeing as long as it remains frightened\"",
+  "ops": [
+   {
+    "button": "data.actions[Devil's Howl].data.description",
+    "find": "fleeing",
+    "kind": "link",
+    "type": "effects",
+    "name": "Fleeing"
+   }
+  ]
+ },
+ {
+  "id": "cd00acc6332160009356b7fd",
+  "name": "Shoal Linnorm",
+  "why": "\"immediately running out of air and falling unconscious\"",
+  "ops": [
+   {
+    "button": "data.actions[Curse of Drowning].data.description",
+    "find": "unconscious",
+    "kind": "link",
+    "type": "effects",
+    "name": "Unconscious"
+   }
+  ]
+ },
+ {
+  "id": "addf205c2d744aea47af677f",
+  "name": "Shocker Lizard",
+  "why": "\"For each additional shocker lizard that joins the burst, the damage increases by 3d8\": it added a die to every Strike instead",
+  "ops": [
+   {
+    "remove": "data.actions[Shocking Burst].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Levitating (Skrik Nettle Venom)",
+  "why": "\"A levitating creature takes a -2 circumstance penalty to attack rolls\"",
+  "record": {
+   "description": "<p>You're levitating. You take a –2 circumstance penalty to attack rolls; you can spend an Interact action to stabilize yourself and negate this penalty for the remainder of your turn. This ends when you recover from skrik nettle venom.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackPenalty-circumstance",
+     "field": "all",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/debuff-energy-hold-levitate-pink.webp"
+  }
+ },
+ {
+  "id": "d4abf8969c8915c53722713a",
+  "name": "Skrik Nettle",
+  "why": "\"A levitating creature takes a -2 circumstance penalty to attack rolls\"",
+  "ops": [
+   {
+    "push": "data.actions[Skrik Nettle Venom].data.effects",
+    "row": {
+     "name": "Levitating (Skrik Nettle Venom)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Light: Arrow of Mortality",
+  "why": "\"a magical arrow of light that sheds bright light in a 20-foot radius until the end of the solar's next turn\"",
+  "record": {
+   "description": "<p>A magical arrow of light sheds bright light in a 20-foot radius, with dim light for the next 20 feet.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "40",
+      "intensity": 3,
+      "color": "#fff1b8",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/weapons/arrows/flaming-arrow-of-light.webp"
+  }
+ },
+ {
+  "id": "ff4ed5a6a94519dce66d11f4",
+  "name": "Solar",
+  "why": "\"sheds bright light in a 20-foot radius until the end of the solar's next turn\"; \"or be blinded for 1 minute\"",
+  "ops": [
+   {
+    "push": "data.actions[Arrow of Mortality].data.effects",
+    "row": {
+     "name": "Light: Arrow of Mortality"
+    }
+   },
+   {
+    "button": "data.actions[Aura of Protection].data.description",
+    "find": "blinded",
+    "kind": "link",
+    "type": "effects",
+    "name": "Blinded"
+   }
+  ]
+ },
+ {
+  "id": "0a4d01b52a6ae39ccd3ed6ba",
+  "name": "Specter",
+  "why": "\"the specter gains 5 temporary Hit Points\": the button only rolled a 5",
+  "ops": [
+   {
+    "unlink": "data.actions[Spectral Corruption].data.description",
+    "find": "5 temporary Hit Points"
+   },
+   {
+    "button": "data.actions[Spectral Corruption].data.description",
+    "find": "5 temporary Hit Points",
+    "kind": "heal",
+    "formula": "5 temp"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Defender of the Seas",
+  "why": "\"gaining a +1 circumstance bonus to AC until the start of their next turn. During this time, any of their allies also gains the bonus while adjacent to the triton\"",
+  "record": {
+   "description": "<p>You gain a +1 circumstance bonus to AC. An ally of the triton has this only while adjacent to it.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/weapons/exotic/trident-of-the-sea.webp"
+  }
+ },
+ {
+  "id": "3a2630abc2f896fa8ae6caad",
+  "name": "Triton",
+  "why": "\"gaining a +1 circumstance bonus to AC until the start of their next turn\"",
+  "ops": [
+   {
+    "push": "data.actions[Defender of the Seas].data.effects",
+    "row": {
+     "name": "Defender of the Seas"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Kind Word",
+  "why": "\"the archon and the ally both gain a +1 status bonus to attack rolls and saving throws for 1 round\"",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to attack rolls and saving throws.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/held-items/busine-of-divine-reinforcements.webp"
+  }
+ },
+ {
+  "id": "866c1a08a0cb26fc64ebc2b4",
+  "name": "Trumpet Archon",
+  "why": "\"both gain a +1 status bonus to attack rolls and saving throws for 1 round\"",
+  "ops": [
+   {
+    "push": "data.actions[Kind Word].data.effects",
+    "row": {
+     "name": "Kind Word"
+    }
+   }
+  ]
+ },
+ {
+  "id": "73867279639f47fda0e2ee0e",
+  "name": "Vampiric Mist",
+  "why": "\"gains 5 temporary Hit Points\", \"gains 10 temporary Hit Points\": the buttons only rolled the number",
+  "ops": [
+   {
+    "unlink": "data.actions[Blood Siphon].data.description",
+    "find": "5 temporary Hit Points"
+   },
+   {
+    "button": "data.actions[Blood Siphon].data.description",
+    "find": "5 temporary Hit Points",
+    "kind": "heal",
+    "formula": "5 temp"
+   },
+   {
+    "unlink": "data.actions[Blood Siphon].data.description",
+    "find": "10 temporary Hit Points"
+   },
+   {
+    "button": "data.actions[Blood Siphon].data.description",
+    "find": "10 temporary Hit Points",
+    "kind": "heal",
+    "formula": "10 temp"
+   }
+  ]
+ },
+ {
+  "id": "291e00f3fd6be9f689f17786",
+  "name": "Vrykolakas Ancient",
+  "why": "\"exposed to bubonic plague\", with its stages printed in the aura: there was no way to expose anyone",
+  "ops": [
+   {
+    "set": "data.actions[Pestilential Aura].data.affliction",
+    "to": {
+     "name": "Bubonic Plague",
+     "kind": "disease",
+     "virulent": false,
+     "level": 0,
+     "save": "fortitude",
+     "dc": 33,
+     "onset": {
+      "value": 1,
+      "unit": "day"
+     },
+     "maxDuration": null,
+     "stages": [
+      {
+       "text": "fatigued (1 day)",
+       "damage": [],
+       "conditions": [
+        {
+         "name": "Fatigued",
+         "value": 1
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "day"
+       }
+      },
+      {
+       "text": "Enfeebled 2 and fatigued (1 day)",
+       "damage": [],
+       "conditions": [
+        {
+         "name": "Enfeebled",
+         "value": 2
+        },
+        {
+         "name": "Fatigued",
+         "value": 1
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "day"
+       }
+      },
+      {
+       "text": "Enfeebled 3, fatigued, and take 1d6 persistent bleed damage every 1d20 minutes (1 day)",
+       "damage": [
+        "1d6 persistent bleed"
+       ],
+       "conditions": [
+        {
+         "name": "Enfeebled",
+         "value": 3
+        },
+        {
+         "name": "Fatigued",
+         "value": 1
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "day"
+       }
+      }
+     ],
+     "effectId": "ae12b0f38704f402e48cb227"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fbbc348a74a86620d892fe40",
+  "name": "Vrykolakas Master",
+  "why": "\"exposed to bubonic plague\", with its stages printed in the aura: there was no way to expose anyone",
+  "ops": [
+   {
+    "set": "data.actions[Pestilential Aura].data.affliction",
+    "to": {
+     "name": "Bubonic Plague",
+     "kind": "disease",
+     "virulent": false,
+     "level": 0,
+     "save": "fortitude",
+     "dc": 29,
+     "onset": {
+      "value": 1,
+      "unit": "day"
+     },
+     "maxDuration": null,
+     "stages": [
+      {
+       "text": "fatigued (1 day)",
+       "damage": [],
+       "conditions": [
+        {
+         "name": "Fatigued",
+         "value": 1
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "day"
+       }
+      },
+      {
+       "text": "Enfeebled 2 and fatigued (1 day)",
+       "damage": [],
+       "conditions": [
+        {
+         "name": "Enfeebled",
+         "value": 2
+        },
+        {
+         "name": "Fatigued",
+         "value": 1
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "day"
+       }
+      },
+      {
+       "text": "Enfeebled 3, fatigued, and take 1d6 persistent bleed damage every 1d20 minutes (1 day)",
+       "damage": [
+        "1d6 persistent bleed"
+       ],
+       "conditions": [
+        {
+         "name": "Enfeebled",
+         "value": 3
+        },
+        {
+         "name": "Fatigued",
+         "value": 1
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "day"
+       }
+      }
+     ],
+     "effectId": "ae12b0f38704f402e48cb227"
+    }
+   }
+  ]
+ },
+ {
+  "id": "de5187974e2b8bbb80c54888",
+  "name": "Xill",
+  "why": "Stage 4 is \"2d6 persistent bleed damage\": it was dealt once",
+  "ops": [
+   {
+    "set": "data.actions[Xill Eggs].data.affliction.stages[3].damage",
+    "to": [
+     "2d6 persistent bleed"
+    ]
+   }
+  ]
+ }
+]

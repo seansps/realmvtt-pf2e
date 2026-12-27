@@ -86,6 +86,18 @@
      "type": "fastHealing",
      "value": 15
     }
+   },
+   {
+    "mend": "description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Bully the Departed'); if (!targetEffect) { api.showNotification('Bully the Departed effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.bullyTheDeparted || '1', 10); const ourToken = api.getToken(); api.promptRoll('1d8 Spirit Damage', \\&quot;1d8\\&quot; + ' spirit', [], { rollName: '1d8 Spirit Damage', damageType: 'spirit', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d8 Spirit Damage&quot;},&quot;tooltip&quot;:&quot;1d8 Spirit Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d8 Spirit</record-link>",
+    "to": "1d8 Spirit",
+    "reason": "raw button code"
+   },
+   {
+    "button": "description",
+    "find": "1d8 Spirit",
+    "kind": "damage",
+    "formula": "1d8 spirit"
    }
   ]
  },
@@ -414,11 +426,64 @@
  {
   "id": "0f64d42b94fd614f375b3a1f",
   "name": "Vent Energy",
-  "why": "\"making its weapon arm Strikes deal an extra 2d6 energy damage\": the field reached no Strike",
+  "why": "\"making its weapon arm Strikes deal an extra 2d6 energy damage\": a creature's Strike never has item:melee, so it dealt nothing",
   "ops": [
    {
     "set": "rules[1].field",
-    "to": "weapon-arm-damage"
+    "to": ""
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "item:slug:weapon-arm",
+        "item:slug:weapon-arm-piercing",
+        "item:slug:weapon-arm-slashing"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "9cc2c59e42fe4619279d9614",
+  "name": "Hadrinnex",
+  "why": "\"reach increases to 20 feet for these Strikes\": a creature's Strike never has item:melee, and its printed reach of 10 feet came first",
+  "ops": [
+   {
+    "set": "data.actions[Extend Limbs].data.modifiers[0].data.predicate",
+    "to": [
+     "extend-limbs",
+     {
+      "or": [
+       "item:slug:weapon-arm",
+       "item:slug:weapon-arm-piercing",
+       "item:slug:weapon-arm-slashing"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Extend Limbs].data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "-Reach-10",
+     "predicate": [
+      "extend-limbs",
+      {
+       "or": [
+        "item:slug:weapon-arm",
+        "item:slug:weapon-arm-piercing",
+        "item:slug:weapon-arm-slashing"
+       ]
+      }
+     ]
+    }
    }
   ]
  },

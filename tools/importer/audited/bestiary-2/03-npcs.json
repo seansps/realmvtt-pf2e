@@ -1,0 +1,471 @@
+[
+ {
+  "id": "92d0faaaa63935fa99902413",
+  "name": "Akata",
+  "why": "Stages 3 and 5 are \"as stage 2\" (drained 1) and \"as stage 4\" (drained 2 and fatigued): they gave nothing",
+  "ops": [
+   {
+    "set": "data.actions[Void Death].data.affliction.stages[2].conditions",
+    "to": [
+     {
+      "name": "Drained",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Void Death].data.affliction.stages[4].conditions",
+    "to": [
+     {
+      "name": "Fatigued",
+      "value": 1
+     },
+     {
+      "name": "Drained",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Grasping Foliage",
+  "why": "\"it takes a -10-foot circumstance penalty to its Speeds until it leaves the area\"",
+  "record": {
+   "description": "<p>You take a –10-foot circumstance penalty to your Speeds until you leave the grasping foliage or Escape.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/snares/hobbling-snare.webp"
+  }
+ },
+ {
+  "id": "a56ba4cb015d68a718d5e4c9",
+  "name": "Assassin Vine",
+  "why": "\"it takes a -10-foot circumstance penalty to its Speeds until it leaves the area\"",
+  "ops": [
+   {
+    "push": "data.actions[Grasping Foliage].data.effects",
+    "row": {
+     "name": "Grasping Foliage"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0554548dd9153871caa99454",
+  "name": "Athach",
+  "why": "\"Maximum Duration 6 rounds\": the stages had no interval, so no save was ever called for",
+  "ops": [
+   {
+    "set": "data.actions[Athach Venom].data.affliction.stages[0].interval",
+    "to": {
+     "value": 1,
+     "unit": "round"
+    }
+   },
+   {
+    "set": "data.actions[Athach Venom].data.affliction.stages[1].interval",
+    "to": {
+     "value": 1,
+     "unit": "round"
+    }
+   },
+   {
+    "set": "data.actions[Athach Venom].data.affliction.stages[2].interval",
+    "to": {
+     "value": 1,
+     "unit": "round"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Hallucinogenic Cloud (Shrunk)",
+  "why": "\"The target shrinks to 1/10 its normal size. For 1 round it ... takes a -10-foot status penalty to its Speed\"",
+  "record": {
+   "description": "<p>You hallucinate that you shrink to 1/10 your normal size. You take a –10-foot status penalty to your Speed.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/shrink.webp"
+  }
+ },
+ {
+  "id": "e6cf6befe1bc5a51c8233840",
+  "name": "Basidirond",
+  "why": "\"takes a -10-foot status penalty to its Speed\"",
+  "ops": [
+   {
+    "push": "data.actions[Hallucinogenic Cloud].data.effects",
+    "row": {
+     "name": "Hallucinogenic Cloud (Shrunk)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Light: Spotlight",
+  "why": "\"Bright light shines from the blindheim's eyes in a 30-foot emanation (also creating dim light to 60 feet)\"",
+  "record": {
+   "description": "<p>Bright light shines from the blindheim's eyes in a 30-foot emanation, with dim light to 60 feet, until it dims its eyes.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "60",
+      "intensity": 3,
+      "color": "#fdeed8",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/cleric/glowing-eyes-of-divinity.webp"
+  }
+ },
+ {
+  "id": "8991100fc3532baf5021f3df",
+  "name": "Blindheim",
+  "why": "\"This light remains until the blindheim dims its eyes\"",
+  "ops": [
+   {
+    "push": "data.actions[Spotlight].data.effects",
+    "row": {
+     "name": "Light: Spotlight"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Hurl Net",
+  "why": "\"On a hit, the target is off-guard and takes a -10-foot circumstance penalty to its Speeds. On a critical hit, the creature is instead restrained\": the effect it used gave both",
+  "record": {
+   "description": "<p>On a hit, you are off-guard and take a –10-foot circumstance penalty to your Speeds until you Escape or the net is removed. (On a critical hit, use the restrained condition instead.)</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/fishing/fishing-net.webp"
+  }
+ },
+ {
+  "id": "caa40becaa8d83de0cdfd395",
+  "name": "Bog Strider",
+  "why": "\"They make a ranged Strike (with a +10 modifier)\": the button rolled a Lore it doesn't have; the shared effect made a hit restrain as well",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "6ac5a18dc49dad694beae177",
+     "name": "Net",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/equipment/adventuring-gear/net.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "(plus Hurl Net)",
+      "bonus": 10,
+      "strike1": "Strike +10",
+      "strike2": "+5 (MAP -5)",
+      "strike3": "+0 (MAP -10)",
+      "damageRolls": [],
+      "critical": "Critical",
+      "criticalTooltip": "Critical damage",
+      "damage": "",
+      "damageTooltip": "Roll damage",
+      "traits": [
+       "Range 20"
+      ],
+      "traitsList": [
+       {
+        "_id": "c40dff68d51844d06938289f",
+        "name": "Range 20",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [
+       "Hurl Net"
+      ],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": true
+      },
+      "damage": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "mend": "data.actions[Hurl Net].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const loreName = 'Hurl Net Lore'; const tokens = api.getSelectedOrDroppedToken() || []; tokens.forEach((token) =&gt; { if (typeof rollNamedSkill === 'function') { rollNamedSkill(token, loreName, null, {}); } else { const lore = typeof findLoreSkill === 'function' ? findLoreSkill(token, loreName) : null; const mod = lore ? parseInt(lore.data?.mod, 10) || 0 : parseInt(token?.data?.intMod ?? token?.data?.int ?? 0, 10) || 0; const rank = lore ? parseInt(lore.data?.rank, 10) || 0 : 0; rollSkill(token, lore?.name || loreName, null, true, mod, rank, lore?.data?.ability || 'int', true, false, undefined, {}); } });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+10&quot;},&quot;tooltip&quot;:&quot;+10&quot;,&quot;type&quot;:&quot;macro&quot;}\">+10</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('Hurl Net', '1d20+10', [], {}, '');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+10&quot;},&quot;tooltip&quot;:&quot;+10&quot;,&quot;type&quot;:&quot;macro&quot;}\">+10</record-link>",
+    "reason": "a button for a Lore skill that doesn't exist"
+   },
+   {
+    "mend": "data.actions[Hurl Net].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8f245d499fd2045f86d2775d&quot;,&quot;name&quot;:&quot;Hurl Net&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Hurl Net&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/equipment/adventuring-gear/net.webp&quot;},&quot;tooltip&quot;:&quot;Hurl Net&quot;,&quot;type&quot;:&quot;effects&quot;}\">Hurl Net</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;23bbf947c00c027a2cceba25&quot;,&quot;name&quot;:&quot;Hurl Net&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Hurl Net&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/sundries/fishing/fishing-net.webp&quot;},&quot;tooltip&quot;:&quot;Hurl Net&quot;,&quot;type&quot;:&quot;effects&quot;}\">Hurl Net</record-link>",
+    "reason": "the linked effect restrains on a hit too; this is the book's own"
+   },
+   {
+    "set": "data.actions[Hurl Net].data.effects",
+    "to": [
+     {
+      "name": "Hurl Net"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Fair Competition",
+  "why": "\"For 1 hour, they gain a +2 status bonus to Diplomacy checks and Recall Knowledge checks that directly pertain to their opponents\"",
+  "record": {
+   "description": "<p>You competed fairly. You gain a +2 status bonus to Diplomacy checks and Recall Knowledge checks that directly pertain to your opponents in the contest.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "diplomacy",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "target:effect:fair-competition"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:recall-knowledge",
+       "target:effect:fair-competition"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/treasure/medal-ribbon-star-gold-red.webp"
+  }
+ },
+ {
+  "id": "fe817aa442055615e738b186",
+  "name": "Bralani",
+  "why": "\"For 1 hour, they gain a +2 status bonus\"",
+  "ops": [
+   {
+    "push": "data.actions[Fair Competition].data.effects",
+    "row": {
+     "name": "Fair Competition"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a366ba8f62d268b9a9f78433",
+  "name": "Cairn Wight",
+  "why": "\"gains 5 temporary Hit Points\": the effect it offered has a value that can't be read and gave none",
+  "ops": [
+   {
+    "button": "data.actions[Drain Life].data.description",
+    "find": "5 temporary Hit Points",
+    "kind": "heal",
+    "formula": "5 temp"
+   },
+   {
+    "mend": "data.actions[Drain Life].data.description",
+    "find": "<p><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;09c836a0c8752afb7fa787e1&quot;,&quot;name&quot;:&quot;Drain Life&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Drain Life&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/unholy/hand-claw-glow-orange.webp&quot;},&quot;tooltip&quot;:&quot;Drain Life&quot;,&quot;type&quot;:&quot;effects&quot;}\">Drain Life</record-link></p>",
+    "to": "",
+    "reason": "a link the conversion added, to an effect that does nothing"
+   },
+   {
+    "set": "data.actions[Drain Life].data.effects",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "0e1da46c385c2e1faf3998f1",
+  "name": "Carrion Golem",
+  "why": "\"affected creatures take a -2 circumstance penalty to saves against disease and to recover from the sickened condition\"",
+  "ops": [
+   {
+    "push": "data.actions[Stench].data.effects",
+    "row": {
+     "name": "Stench"
+    }
+   }
+  ]
+ },
+ {
+  "id": "57f37112c87cf07d430b2a91",
+  "name": "Chernobue",
+  "why": "Stage 2 is \"2d6 poison, 2d6 bludgeoning, and enfeebled 2\": it dealt no damage",
+  "ops": [
+   {
+    "set": "data.actions[Rupturing Venom].data.affliction.stages[1].damage",
+    "to": [
+     "2d6 poison + 2d6 bludgeoning"
+    ]
+   },
+   {
+    "button": "data.actions[Rupturing Venom].data.description",
+    "find": "2d6 poison, 2d6 bludgeoning",
+    "kind": "damage",
+    "formula": "2d6 poison + 2d6 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "ab073c7718dfd3a5bd728196",
+  "name": "Culdewen",
+  "why": "\"-2 status to all saves vs. curses\" was there twice, once untyped, so it took -4",
+  "ops": [
+   {
+    "remove": "data.actions[Culdewen's Curse].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[-2 Status Bonus on Saves vs. Curses].data.modifiers[0].data.modifierType",
+    "to": "status"
+   }
+  ]
+ },
+ {
+  "id": "ed51cfac35db97321c12a271",
+  "name": "Devourer",
+  "why": "\"gains 10 temporary Hit Points\": the effect it offered has a value that can't be read and gave none",
+  "ops": [
+   {
+    "button": "data.actions[Drain Life].data.description",
+    "find": "10 temporary Hit Points",
+    "kind": "heal",
+    "formula": "10 temp"
+   },
+   {
+    "mend": "data.actions[Drain Life].data.description",
+    "find": "<p><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;09c836a0c8752afb7fa787e1&quot;,&quot;name&quot;:&quot;Drain Life&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Drain Life&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/unholy/hand-claw-glow-orange.webp&quot;},&quot;tooltip&quot;:&quot;Drain Life&quot;,&quot;type&quot;:&quot;effects&quot;}\">Drain Life</record-link></p>",
+    "to": "",
+    "reason": "a link the conversion added, to an effect that does nothing"
+   },
+   {
+    "set": "data.actions[Drain Life].data.effects",
+    "to": []
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Breath Weapon (Fjord Linnorm)",
+  "why": "\"covered by the ice, which freezes and fuses with the creature's skin, giving it a -10-foot penalty to Speed ... the ice remains for 1 minute\"",
+  "record": {
+   "description": "<p>Ice covers you and fuses with your skin. You take a –10-foot penalty to Speed until you Escape or Force Open the ice.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/ice/frozen-hand-emerging-from-ice.webp"
+  }
+ },
+ {
+  "id": "f2124a5a560893624c7c764c",
+  "name": "Fjord Linnorm",
+  "why": "\"giving it a -10-foot penalty to Speed ... the ice remains for 1 minute\"",
+  "ops": [
+   {
+    "push": "data.actions[Breath Weapon].data.effects",
+    "row": {
+     "name": "Breath Weapon (Fjord Linnorm)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Mucus",
+  "why": "\"takes a -5-foot status penalty to its Speeds while the damage persists\"",
+  "record": {
+   "description": "<p>You're coated in sticky, caustic mucus. You take a –5-foot status penalty to your Speeds while the persistent acid damage lasts.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 5
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/slimes/slime-movement-pseudopod-green.webp"
+  }
+ },
+ {
+  "id": "882fa3e34b232fc4fb60d4cf",
+  "name": "Giant Slug",
+  "why": "\"takes a -5-foot status penalty to its Speeds while the damage persists\"",
+  "ops": [
+   {
+    "push": "data.actions[Mucus].data.effects",
+    "row": {
+     "name": "Mucus"
+    }
+   }
+  ]
+ }
+]

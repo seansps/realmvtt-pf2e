@@ -1,0 +1,33 @@
+[
+ {
+  "new": "effects",
+  "name": "Entombing Breath",
+  "why": "\"Creatures touching the ground that fail their saves take a 10-foot circumstance penalty to their Speeds\"",
+  "record": {
+   "description": "<p>Earth and gravel weigh you down. You take a –10-foot circumstance penalty to your Speeds.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/snares/avalanche-of-stones-snare.webp"
+  }
+ },
+ {
+  "id": "9687a8d02ddefc2a32022c93",
+  "name": "Zomok",
+  "why": "\"take a 10-foot circumstance penalty to their Speeds\"",
+  "ops": [
+   {
+    "push": "data.actions[Entombing Breath].data.effects",
+    "row": {
+     "name": "Entombing Breath"
+    }
+   }
+  ]
+ }
+]
