@@ -37,6 +37,13 @@ for (const { type, record } of converted) for (const [part, d] of textsOf(type, 
   if (found.length) theirSaves.set(`${type}|${nameKey(record.name)}|${record.category}|${part}`, found);
 }
 const theirText = new Map();
+// An ability's text by its name, from any creature: shared ones (Swallow
+// Whole, Change Shape) lose the same words everywhere
+const abilityTexts = new Map();
+for (const { type, record } of converted) if (type === "npcs") for (const a of record.data.actions || []) {
+  const text = plain(a.data?.description).replace(/\s+/g, " ").trim();
+  if (text) abilityTexts.set(nameKey(a.name), (abilityTexts.get(nameKey(a.name)) || new Set()).add(text));
+}
 for (const { type, record } of converted) if (record.data?.description) theirText.set(`${type}|${nameKey(record.name)}|${record.category}`, plain(record.data.description));
 
 // ---- Texts, wherever they are
@@ -175,6 +182,14 @@ for (const e of data) {
   const tidied = tidy(record, record.name, theirs, saves, type);
   for (const k of Object.keys(record)) record[k] = tidied[k];
   if (record.data?.description) record.data.description = fillGaps(record.data.description, record.name, theirs);
+  if (type === "npcs") for (const a of record.data.actions || []) {
+    const own = (theirRecord.get(`${type}|${nameKey(record.name)}|${book.title}`)?.data.actions || []).find((x) => nameKey(x.name) === nameKey(a.name));
+    const texts = [plain(own?.data?.description), ...(abilityTexts.get(nameKey(a.name)) || [])].filter(Boolean);
+    for (const text of texts) {
+      const next = a.data?.description && fillGaps(a.data.description, `${record.name}, ${a.name}`, text);
+      if (next && next !== a.data.description) { a.data.description = next; break; }
+    }
+  }
   if (type !== "effects") {
     const from = theirRecord.get(`${type}|${nameKey(record.name)}|${book.title}`);
     addLinks(record, from, record.name);
