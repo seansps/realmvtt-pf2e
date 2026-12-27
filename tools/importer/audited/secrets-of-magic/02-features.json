@@ -1,0 +1,337 @@
+[
+ {
+  "id": "5dcb926973e13a83ad80da59",
+  "name": "Inexorable Iron",
+  "why": "\"when you enter Arcane Cascade stance and at the start of each of your turns ... if you're wielding a melee weapon in two hands\": no weapon was asked for, and nothing came at turn start",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:arcane-cascade",
+     "self:weapon:melee",
+     "self:weapon:hands-held:2"
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Inexorable Iron (turn start)",
+     "type": "turnStartTempHp",
+     "modifierType": "none",
+     "value": "{max(floor(@actor.level/2),1)}",
+     "predicate": [
+      "self:effect:stance-arcane-cascade",
+      "self:weapon:melee",
+      "self:weapon:hands-held:2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b7a51ceb747db3e0782691c9",
+  "name": "Catharsis Emotion",
+  "why": "Work Yourself Up: \"causing the catharsis activation and entering your emotional fervor as normal\": its shorter fervor gives the same benefits",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "self:effect:emotional-fervor",
+       "self:effect:work-yourself-up"
+      ]
+     },
+     "emotional-catharsis:love"
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "self:effect:emotional-fervor",
+       "self:effect:work-yourself-up"
+      ]
+     },
+     "emotional-catharsis:love",
+     "benefit-love-focus"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "or": [
+       "self:effect:emotional-fervor",
+       "self:effect:work-yourself-up"
+      ]
+     },
+     "emotional-catharsis:fear"
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     {
+      "or": [
+       "self:effect:emotional-fervor",
+       "self:effect:work-yourself-up"
+      ]
+     },
+     "emotional-catharsis:fear"
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     {
+      "or": [
+       "self:effect:emotional-fervor",
+       "self:effect:work-yourself-up"
+      ]
+     },
+     "emotional-catharsis:fear"
+    ]
+   },
+   {
+    "set": "data.modifiers[5].data.predicate",
+    "to": [
+     {
+      "or": [
+       "self:effect:emotional-fervor",
+       "self:effect:work-yourself-up"
+      ]
+     },
+     "emotional-catharsis:joy"
+    ]
+   },
+   {
+    "set": "data.modifiers[6].data.predicate",
+    "to": [
+     {
+      "or": [
+       "self:effect:emotional-fervor",
+       "self:effect:work-yourself-up"
+      ]
+     },
+     "emotional-catharsis:joy",
+     "item:trait:emotion"
+    ]
+   },
+   {
+    "set": "data.modifiers[7].data.predicate",
+    "to": [
+     {
+      "or": [
+       "self:effect:emotional-fervor",
+       "self:effect:work-yourself-up"
+      ]
+     },
+     "emotional-catharsis:joy",
+     "item:trait:emotion"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b08f389bf1a8c81713a933ed",
+  "name": "Construct Eidolon",
+  "why": "\"Choose one additional evolution feat of 6th level or lower\" (7th) and \"Choose an evolution feat of 16th level or lower\" (17th): nobody was asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an evolution feat of 6th level or lower (Reconfigured Evolution).",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^evolution$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 6
+       },
+       "data.type": "class"
+      }
+     },
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        7
+       ]
+      }
+     ],
+     "flag": "reconfiguredEvolution"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an evolution feat of 16th level or lower (Ultimate Reconfiguration).",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^evolution$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 16
+       },
+       "data.type": "class"
+      }
+     },
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        17
+       ]
+      }
+     ],
+     "flag": "ultimateReconfiguration"
+    }
+   }
+  ]
+ },
+ {
+  "id": "38abd64a439c2939ac8632f2",
+  "name": "Dragon Eidolon",
+  "why": "\"Choose a damage type from among acid, cold, electricity, fire, negative, piercing, or poison, and choose whether the area is a 60-foot line or a 30-foot cone\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the damage type of your eidolon's Breath Weapon.",
+     "flag": "breathWeapon",
+     "options": [
+      {
+       "_id": "9e02bb95-9bfd-59fe-ac42-a7dcf58ed6a9",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "acid"
+       }
+      },
+      {
+       "_id": "4df116ea-fa93-596f-a3bb-3692c78b3bcc",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "cold"
+       }
+      },
+      {
+       "_id": "c063ecde-ac41-542c-adbf-eb60c014eeda",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "electricity"
+       }
+      },
+      {
+       "_id": "53558e51-5e69-5a1c-adf5-f0d51b76d708",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "fire"
+       }
+      },
+      {
+       "_id": "f3a01642-97e3-58af-ad9d-728718e86964",
+       "name": "Negative",
+       "label": "Negative",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "void"
+       }
+      },
+      {
+       "_id": "75b4a6e5-0f84-5207-a516-c059a1425c96",
+       "name": "Piercing",
+       "label": "Piercing",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "piercing"
+       }
+      },
+      {
+       "_id": "5f920078-069c-5238-a7aa-23c2c7af8fac",
+       "name": "Poison",
+       "label": "Poison",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "poison"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the area of your eidolon's Breath Weapon.",
+     "flag": "breathWeaponArea",
+     "options": [
+      {
+       "_id": "8dfe33b0-2e5a-5433-a431-b0743e89fc0a",
+       "name": "60-foot line",
+       "label": "60-foot line",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "60-foot-line"
+       }
+      },
+      {
+       "_id": "78585d06-f183-5f3d-aaa4-8acc25f5dab6",
+       "name": "30-foot cone",
+       "label": "30-foot cone",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "value": [],
+        "slug": "30-foot-cone"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
