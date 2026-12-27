@@ -185,6 +185,10 @@ function logged(file) {
   return fs.existsSync(path.join(here, "audited", "applied.json")) && JSON.parse(fs.readFileSync(path.join(here, "audited", "applied.json"), "utf8")).includes(file);
 }
 const relative = (file) => path.relative(path.join(here, "audited"), file);
+if (!files.length && !dry && !process.argv.includes("--all")) {
+  console.error("Name the files to apply, or pass --all: a review in progress has unfinished files");
+  process.exit(1);
+}
 const todo = (files.length ? files : all()).filter((file) => dry || !logged(relative(file)));
 const fixes = todo.flatMap((file) => {
   const slug = path.basename(path.dirname(file));
