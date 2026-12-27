@@ -73,17 +73,48 @@
        "field": "",
        "value": "d6",
        "predicate": [
-        "item:slug:fist"
+        {
+         "or": [
+          "item:slug:fist",
+          "item:slug:strike"
+         ]
+        }
        ]
       }
+     ],
+     "providesItems": [
+      {
+       "_id": "f5d807041fdd1d714cad4407",
+       "name": "Strike",
+       "recordType": "items",
+       "identified": true,
+       "unidentifiedName": "Unidentified Item",
+       "data": {
+        "type": "weapon",
+        "level": 0,
+        "traits": [],
+        "traitsList": [],
+        "description": "<p>Unarmed attack from class feature</p>",
+        "damage": {
+         "dice": 1,
+         "die": "d4",
+         "damageType": "bludgeoning"
+        },
+        "itemCategory": "Unarmed",
+        "group": "Brawling",
+        "range": ""
+       },
+       "portrait": "/icons/fantasy/features/classes/powerful-fist.webp",
+       "fields": {
+        "actions": {
+         "hidden": true
+        },
+        "levelLabel": {
+         "hidden": true
+        }
+       }
+      }
      ]
-    }
-   },
-   {
-    "push": "data.features[Warrior Jotunborn Features].data.providesItems",
-    "row": {
-     "type": "items",
-     "name": "Fist"
     }
    }
   ]

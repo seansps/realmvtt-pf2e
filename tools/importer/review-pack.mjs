@@ -61,7 +61,10 @@ function body(d, indent = "", name = "") {
   const plain = Object.entries(d).filter(([k, v]) => !DROP.has(k) && !empty(v)).map(([k, v]) => k === "price" ? (coins(v) ? `price=${coins(v)}` : "") : k === "traits" && Array.isArray(v) ? `traits=${v.filter((t) => t !== "Common").join(", ")}` : k === "bulk" ? `bulk=${v?.value ?? v}` : k === "runes" ? (JSON.stringify(v) === '{"potency":0,"striking":0,"property":[]}' ? "" : `runes=${short(v)}`) : `${k}=${short(typeof v === "string" && /</.test(v) ? text(v) : v, 900)}`).filter(Boolean);
   if (typeof d.actions === "string" && d.actions) plain.push(`actions=${d.actions}`);
   if (plain.length) out.push(plain.join("; "));
-  if (d.description) out.push(once(d.description, name));
+  // A creature's lore has no rules in it: the first words tell what it is
+  const lore = !indent && d.type !== undefined && Array.isArray(d.attacks) && String(d.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  if (lore) out.push(`(lore) ${lore.slice(0, 160)}${/recordlink|\bDC \d|\bpg?\. ?\d/.test(d.description) ? " [the lore has links or numbers: read it in data/ if they matter]" : ""}`);
+  else if (d.description) out.push(once(d.description, name));
   (d.modifiers || []).forEach((m, i) => out.push(`modifiers[${i}] ${row(m)}`));
   (d.choices || []).forEach((m, i) => out.push(`choices[${i}] ${row(m)}`));
   if (d.effects?.length) out.push(`effects: ${d.effects.map(ref).join(", ")}`);

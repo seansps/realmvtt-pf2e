@@ -54,6 +54,17 @@ function tidyText(html, name, theirs, basics, where) {
     note("basic saves", name);
     return all.replace(attr, fixed);
   });
+  // "1d4 poison Damage damage", "1d6 fire Persistent Damage"
+  out = out.replace(/(<record-link\b[^>]*>)([^<]*?) (\w+) Persistent Damage(<\/record-link>)(\s*damage\b)?/g, (_, open, dice, kind, close, after) => {
+    note("damage said twice", name);
+    return `${open}${dice} persistent ${kind}${after ? "" : " damage"}${close}${after || ""}`;
+  });
+  out = out.replace(/(<record-link\b[^>]*>[^<]*?) [Dd]amage(<\/record-link>\s*(?:damage|Damage)\b)/g, (_, before, after) => {
+    note("damage said twice", name);
+    return before + after;
+  });
+  // The same in an affliction's plain texts
+  if (!/</.test(out)) out = out.replace(/ (?:[Dd]amage) damage\b/g, () => (note("damage said twice", name), " damage"));
   // An old button that rolls "(@item.level)d6 fire" as it stands: the level
   // of the item, spell or creature it's on
   out = out.replace(/const ourToken = api\.getToken\(\); api\.promptRoll\('((?:[^'\\]|\\.)*)', '([^']*@item\.(?:level|rank)[^']*)', \[\], \{[^}]*\}, '(damage|healing)'\);/g, (all, label, formula, kind) => {
@@ -277,6 +288,26 @@ for (const { book, type, record } of data) {
   if (type === "npcs" && greater(record.data.senses || "") !== String(record.data.senses || "")) {
     record.data.senses = greater(record.data.senses);
     note("greater darkvision the map can read", record.name);
+  }
+  // What a Strike adds by its ability's own name: "Improved-grab" is Improved
+  // Grab, "Fools-feast" is Fool's Feast
+  if (type === "npcs") {
+    const key = (text) => text.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const own = (record.data.actions || []).map((action) => action.name);
+    for (const attack of record.data.attacks || []) {
+      const old = attack.data.attackEffects;
+      if (!Array.isArray(old) || !old.length) continue;
+      const names = old.map((effect) => {
+        const slug = key(String(effect));
+        const same = own.find((n) => key(n) === slug) || own.find((n) => key(n).length > 5 && slug.endsWith(`-${key(n.replace(/^\([^)]*\) /, ""))}`));
+        return same || String(effect).replace(/-/g, " ").replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\b(Of|The|And|To|In)\b/g, (w) => w.toLowerCase());
+      });
+      const label = names.length === 1 ? `(plus ${names[0]})` : names.length === 2 ? `(plus ${names[0]} and ${names[1]})` : `(plus ${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]})`;
+      if (JSON.stringify(names) === JSON.stringify(old) && attack.data.attackEffectsLabel === label) continue;
+      attack.data.attackEffects = names;
+      attack.data.attackEffectsLabel = label;
+      note("Strikes name their abilities", `${record.name}: ${names.join(", ")}`);
+    }
   }
   if (type !== "effects" || held.has(book.slug)) continue;
   const rules = record.rules || [];

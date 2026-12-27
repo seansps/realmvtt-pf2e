@@ -1,0 +1,412 @@
+[
+ {
+  "new": "effects",
+  "name": "Animal Rage",
+  "from": "d8d6490e93dd8296722d4e57",
+  "why": "\"You gain the effects of the 3rd-rank Animal Form spell except you use your own statistics, temporary Hit Points, and unarmed attacks\": its Speeds and senses",
+  "record": {
+   "description": "<p>You transform into your animal, gaining its Speeds, low-light vision and imprecise scent 30 feet. You use your own statistics, temporary Hit Points, and unarmed attacks.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.animalRage",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select your animal.",
+      "choices": [
+       {
+        "label": "Ape",
+        "value": "{\"speed\": \"25 feet, Climb 20 feet\"}"
+       },
+       {
+        "label": "Bear",
+        "value": "{\"speed\": \"30 feet\"}"
+       },
+       {
+        "label": "Bull",
+        "value": "{\"speed\": \"30 feet\"}"
+       },
+       {
+        "label": "Canine",
+        "value": "{\"speed\": \"40 feet\"}"
+       },
+       {
+        "label": "Cat",
+        "value": "{\"speed\": \"40 feet\"}"
+       },
+       {
+        "label": "Crab",
+        "value": "{\"speed\": \"25 feet, Swim 15 feet\"}"
+       },
+       {
+        "label": "Crocodile",
+        "value": "{\"speed\": \"25 feet, Swim 30 feet\"}"
+       },
+       {
+        "label": "Deer",
+        "value": "{\"speed\": \"50 feet\"}"
+       },
+       {
+        "label": "Frog",
+        "value": "{\"speed\": \"25 feet, Swim 25 feet\"}"
+       },
+       {
+        "label": "Orca",
+        "value": "{\"speed\": \"Swim 35 feet\"}"
+       },
+       {
+        "label": "Seal",
+        "value": "{\"speed\": \"20 feet, Swim 30 feet\"}"
+       },
+       {
+        "label": "Shark",
+        "value": "{\"speed\": \"Swim 35 feet\"}"
+       },
+       {
+        "label": "Snake",
+        "value": "{\"speed\": \"20 feet, Climb 20 feet, Swim 20 feet\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "speed": "@record.data.effects.animalRage.speed"
+     }
+    },
+    {
+     "type": "sense",
+     "field": "",
+     "value": "Low-Light Vision"
+    },
+    {
+     "type": "sense",
+     "field": "",
+     "value": "Scent (Imprecise) 30 feet"
+    }
+   ]
+  }
+ },
+ {
+  "id": "d8d6490e93dd8296722d4e57",
+  "name": "Animal Rage",
+  "why": "It had no effect to apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Animal Rage"
+    }
+   }
+  ]
+ },
+ {
+  "id": "90b2cdbc9834d73d73e92350",
+  "name": "Battle Assessment",
+  "why": "\"a secret Perception check\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Perception check",
+    "kind": "skill",
+    "skill": "perception"
+   }
+  ]
+ },
+ {
+  "id": "45ecd51b4d509d6bd3766ecb",
+  "name": "Command Undead",
+  "why": "\"It can attempt a Will saving throw to resist being controlled by you\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will saving throw",
+    "kind": "save",
+    "save": "will"
+   },
+   {
+    "button": "data.description",
+    "find": "controlled",
+    "kind": "link",
+    "type": "effects",
+    "name": "Controlled",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "f7bcc34d7ddf6c55f468354d",
+  "name": "Green Empathy",
+  "why": "\"a +2 circumstance bonus on your check to Make a Request of a plant or fungus\": fungi were left out",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:request",
+     {
+      "or": [
+       "target:trait:plant",
+       "target:trait:fungus"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "768a14494cb059db443c946f",
+  "name": "Lasting Doubt",
+  "why": "\"the foe is enfeebled 1 for 1 minute\"; \"the foe is stupefied 1 for 1 minute\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "enfeebled 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Enfeebled",
+    "value": 1
+   },
+   {
+    "button": "data.description",
+    "find": "stupefied 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Stupefied",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "37f6aafc4e3cab2ef9690186",
+  "name": "Magical Trickster",
+  "why": "\"when you succeed at a spell attack roll against an off-guard foe's AC ... add your sneak attack damage\": its value came from a field that doesn't exist, on a type spells don't read",
+  "ops": [
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "spellDamageBonus",
+      "modifierType": "none",
+      "field": "",
+      "value": "{ternary(lt(@actor.level, 5), 1, ternary(lt(@actor.level, 11), 2, ternary(lt(@actor.level, 17), 3, 4)))}d6 precision",
+      "predicate": [
+       "item:trait:attack",
+       "target:condition:off-guard",
+       "class:rogue"
+      ]
+     },
+     {
+      "type": "spellDamageBonus",
+      "modifierType": "none",
+      "field": "",
+      "value": "1d{ternary(gte(@actor.level, 6), 6, 4)} precision",
+      "predicate": [
+       "item:trait:attack",
+       "target:condition:off-guard",
+       {
+        "and": [
+         {
+          "not": "class:rogue"
+         },
+         "feat:sneak-attacker"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "cantripDamageBonus",
+      "modifierType": "none",
+      "field": "",
+      "value": "{ternary(lt(@actor.level, 5), 1, ternary(lt(@actor.level, 11), 2, ternary(lt(@actor.level, 17), 3, 4)))}d6 precision",
+      "predicate": [
+       "item:trait:attack",
+       "target:condition:off-guard",
+       "class:rogue"
+      ]
+     },
+     {
+      "type": "cantripDamageBonus",
+      "modifierType": "none",
+      "field": "",
+      "value": "1d{ternary(gte(@actor.level, 6), 6, 4)} precision",
+      "predicate": [
+       "item:trait:attack",
+       "target:condition:off-guard",
+       {
+        "and": [
+         {
+          "not": "class:rogue"
+         },
+         "feat:sneak-attacker"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f5ae9d1071e81c87d8a05298",
+  "name": "Minor Magic",
+  "why": "\"Choose arcane, divine, occult, or primal magic\": nobody was asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a tradition.",
+     "predicate": "",
+     "flag": "minorMagic",
+     "options": [
+      {
+       "_id": "2e6eaac09fbb86ef6437a4dd",
+       "name": "Arcane",
+       "label": "Arcane",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcane",
+        "value": [
+         {
+          "_id": "daa4dffcdbb8e907dd9b980b",
+          "name": "Arcane",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Minor Magic.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 1
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "91b501cb406fcd85cbdb2673",
+       "name": "Divine",
+       "label": "Divine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "divine",
+        "value": [
+         {
+          "_id": "ebd86a190a1bb5ab174ccd6a",
+          "name": "Divine",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Minor Magic.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 1
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "797c177781dc24fbed6b47a6",
+       "name": "Occult",
+       "label": "Occult",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occult",
+        "value": [
+         {
+          "_id": "1d4ebd3032c9129dacda41c1",
+          "name": "Occult",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Minor Magic.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 1
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "bba4694876c27320738a36cd",
+       "name": "Primal",
+       "label": "Primal",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "primal",
+        "value": [
+         {
+          "_id": "9f79e429f3a6a42d8244d502",
+          "name": "Primal",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Minor Magic.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 1
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

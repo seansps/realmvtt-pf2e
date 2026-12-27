@@ -1,0 +1,129 @@
+[
+ {
+  "id": "d02a2a0a68a67690fd3a57cd",
+  "name": "Improved Evasion",
+  "why": "\"When you roll a critical failure on a Reflex save, you get a failure instead. When you roll a failure on a Reflex save against a damaging effect, you take half damage\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "modifierType": "none",
+     "field": "reflex",
+     "fieldAdjust": "reflex",
+     "adjustment": {
+      "all": "none",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "one-degree-better"
+     }
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "reflex",
+     "outcome": "failure",
+     "name": "Improved Evasion",
+     "value": "Against a damaging effect, you take half damage."
+    }
+   }
+  ]
+ },
+ {
+  "id": "745f11579bac3583307ba61d",
+  "name": "Ki Spells",
+  "why": "\"You become trained in spell attacks and spell DCs of that tradition\"; \"decide whether your ki spells are divine spells or occult spells\": nobody was asked",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Are your ki spells divine or occult?",
+     "predicate": "",
+     "flag": "kiTradition",
+     "options": [
+      {
+       "_id": "3f3d5e84db6025285537124b",
+       "name": "Divine",
+       "label": "Divine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "divine",
+        "value": [
+         {
+          "_id": "78683f10dffa6b840a822cbb",
+          "name": "Divine",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Ki Spells.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 1
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "ea4dd27bb7f79d1c5e09ccda",
+       "name": "Occult",
+       "label": "Occult",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occult",
+        "value": [
+         {
+          "_id": "150a538d947db55fbee5b041",
+          "name": "Occult",
+          "recordType": "features",
+          "identified": true,
+          "portrait": "/icons/fantasy/default-icons/feats.webp",
+          "data": {
+           "description": "<p>Choice from Ki Spells.</p>",
+           "actionType": "passive",
+           "actions": "",
+           "type": "classfeature",
+           "level": 1
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

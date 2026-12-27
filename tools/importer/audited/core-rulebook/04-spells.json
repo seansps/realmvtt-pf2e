@@ -1,0 +1,627 @@
+[
+ {
+  "new": "effects",
+  "name": "Spell Effect: Abyssal Plague",
+  "from": "faacd89654c8695f389c8364",
+  "why": "\"takes a -2 status penalty to saves against Abyssal plague for 1 day\"",
+  "record": {
+   "description": "<p>You take a –2 status penalty to saves against Abyssal plague for 1 day or until you contract it, whichever comes first.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "fortitude",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "disease"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Circle of Protection",
+  "from": "25285b9f8d2abffd5f6444f5",
+  "why": "\"Creatures in the area gain a +1 status bonus to AC against attacks by creatures of the chosen alignment and to saves against effects from such creatures\"",
+  "record": {
+   "description": "<p>While in the area, you gain a +1 status bonus to AC against attacks by creatures of the chosen alignment and to saves against effects from such creatures. The bonus is +3 against effects that directly control you and attacks made by summoned creatures of that alignment.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "effects": {
+       "circleOfProtectionAlly": {
+        "a": "@caster.data.effects.circleOfProtection.a",
+        "b": "@caster.data.effects.circleOfProtection.b"
+       }
+      }
+     }
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:@record.data.effects.circleOfProtectionAlly.a",
+         "origin:trait:@record.data.effects.circleOfProtectionAlly.b"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:@record.data.effects.circleOfProtectionAlly.a",
+         "origin:trait:@record.data.effects.circleOfProtectionAlly.b"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Circle of Protection",
+  "from": "25285b9f8d2abffd5f6444f5",
+  "why": "\"Creatures in the area gain a +1 status bonus to AC against attacks by creatures of the chosen alignment and to saves against effects from such creatures\"",
+  "record": {
+   "description": "<p>Choose chaotic, evil, good, or lawful. Creatures in the area gain a +1 status bonus to AC against attacks by creatures of the chosen alignment and to saves against effects from such creatures.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.circleOfProtection",
+     "valueType": "object",
+     "value": {
+      "prompt": "Ward against which alignment?",
+      "choices": [
+       {
+        "label": "Chaotic",
+        "value": "{\"a\": \"chaotic\", \"b\": \"chaotic\"}"
+       },
+       {
+        "label": "Evil",
+        "value": "{\"a\": \"evil\", \"b\": \"unholy\"}"
+       },
+       {
+        "label": "Good",
+        "value": "{\"a\": \"good\", \"b\": \"holy\"}"
+       },
+       {
+        "label": "Lawful",
+        "value": "{\"a\": \"lawful\", \"b\": \"lawful\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "10",
+      "color": "#c9b458",
+      "faction": "all",
+      "effectId": "186311538f5da723b058cd7a"
+     }
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:@record.data.effects.circleOfProtection.a",
+         "origin:trait:@record.data.effects.circleOfProtection.b"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:@record.data.effects.circleOfProtection.a",
+         "origin:trait:@record.data.effects.circleOfProtection.b"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Discern Lies",
+  "from": "f3fb6affeabfe4bebeb08acb",
+  "why": "\"You gain a +4 status bonus to Perception checks when someone Lies\"",
+  "record": {
+   "description": "<p>You gain a +4 status bonus to Perception checks when someone Lies.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "perceptionBonus-status",
+     "field": "",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "action:sense-motive"
+      ]
+     }
+    },
+    {
+     "type": "saveDCBonus-status",
+     "field": "perception",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "action:lie"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Divine Aura",
+  "from": "3dbff54e1994bc39f8941352",
+  "why": "\"granting each a +1 status bonus to AC and saves while in the area\"; \"increase to +2 against ... creatures with an alignment opposite to the spell\"",
+  "record": {
+   "description": "<p>While in the aura, you gain a +1 status bonus to AC and saves, or +2 against attacks by and effects created by creatures with an alignment opposite to the spell. When a creature of opposite alignment hits you with a melee attack, it must succeed at a Will save or be blinded for 1 minute.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "effects": {
+       "divineAuraAlly": {
+        "a": "@caster.data.effects.divineAura.a",
+        "b": "@caster.data.effects.divineAura.b"
+       }
+      }
+     }
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:@record.data.effects.divineAuraAlly.a",
+         "origin:trait:@record.data.effects.divineAuraAlly.b"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:@record.data.effects.divineAuraAlly.a",
+         "origin:trait:@record.data.effects.divineAuraAlly.b"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Divine Aura",
+  "from": "3dbff54e1994bc39f8941352",
+  "why": "\"granting each a +1 status bonus to AC and saves while in the area\"; \"increase to +2 against ... creatures with an alignment opposite to the spell\"",
+  "record": {
+   "description": "<p>Allies in the aura gain a +1 status bonus to AC and saves, or +2 against creatures with an alignment opposite to the spell. The first time you Sustain the Spell each round, the aura's radius grows 10 feet: apply this effect again.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.divineAura",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the spell's alignment.",
+      "choices": [
+       {
+        "label": "Chaotic (against lawful)",
+        "value": "{\"a\": \"lawful\", \"b\": \"lawful\"}"
+       },
+       {
+        "label": "Evil (against good)",
+        "value": "{\"a\": \"good\", \"b\": \"holy\"}"
+       },
+       {
+        "label": "Good (against evil)",
+        "value": "{\"a\": \"evil\", \"b\": \"unholy\"}"
+       },
+       {
+        "label": "Lawful (against chaotic)",
+        "value": "{\"a\": \"chaotic\", \"b\": \"chaotic\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "{@effect.count*10}",
+      "color": "#c9b458",
+      "faction": "friend",
+      "effectId": "207c991268d403801fd09951"
+     }
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:@record.data.effects.divineAura.a",
+         "origin:trait:@record.data.effects.divineAura.b"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "origin:trait:@record.data.effects.divineAura.a",
+         "origin:trait:@record.data.effects.divineAura.b"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "stackable": true
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Faerie Fire",
+  "from": "589c216e03b0ecb15b7f7d8f",
+  "why": "\"Visible creatures can't be Concealed while affected by faerie fire\"",
+  "record": {
+   "description": "<p>You are limned in colorful, heatless fire. If visible, you can't be concealed. If you are invisible, you are concealed rather than undetected.</p>",
+   "duration": 5,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "immunity",
+     "field": "",
+     "value": "concealed",
+     "data": {
+      "predicate": [
+       {
+        "not": "self:condition:invisible"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "faacd89654c8695f389c8364",
+  "name": "Abyssal Plague",
+  "why": "\"takes 2 spirit damage per spell rank\"; \"Drained increases by 2\" on stage 2 (from drained 1 to 3): it was drained 1 again",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "2 spirit damage per spell rank",
+    "kind": "damage",
+    "formula": "(2*@item.rank) spirit"
+   },
+   {
+    "set": "data.affliction.stages[1].conditions[0].value",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "b012891184171cb016a6bd07",
+  "name": "Chromatic Wall",
+  "why": "\"Heightened (7th) The spell's duration increases to 1 hour\"",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "70bd597cf56cec1ef87bc339",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "c2c48af093418b5e39cc7d7e",
+         "name": "Rank 7",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 7,
+          "level": 7,
+          "duration": "1 hour"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "25285b9f8d2abffd5f6444f5",
+  "name": "Circle of Protection",
+  "why": "An aura against one alignment: its effect gave one creature the bonus against everyone; \"Heightened (4th) The duration increases to 1 hour\"",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Spell Effect: Protection"
+   },
+   {
+    "button": "data.description",
+    "find": "Spell Effect: Protection",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Circle of Protection"
+   },
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "8b368e457e54e381db3e0996",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "9cf83a1ecd1ae49ed5e20c42",
+         "name": "Rank 4",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 4,
+          "level": 4,
+          "duration": "1 hour"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "750dff098d215c78a2f050da",
+  "name": "Crusade",
+  "why": "\"can attempt a Will save at the end of each of its turns\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "3dbff54e1994bc39f8941352",
+  "name": "Divine Aura",
+  "why": "\"must succeed at a Will save or be Blinded\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "0bfd2a9a3245a0364f9314d7",
+  "name": "Diviner's Sight",
+  "why": "\"Roll a d20\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Roll a d20",
+    "kind": "roll",
+    "formula": "1d20"
+   }
+  ]
+ },
+ {
+  "id": "80d3040b72fa5f9f0620d839",
+  "name": "Ethereal Jaunt",
+  "why": "\"Heightened (9th) ... The duration is up to 10 minutes\"",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[0].data.duration",
+    "to": "10 minutes"
+   }
+  ]
+ },
+ {
+  "id": "5980a59306d7cfc1887109a1",
+  "name": "Purple Worm Sting",
+  "why": "\"Level 11\" venom, not 6; \"The target takes 3d6 poison damage\"",
+  "ops": [
+   {
+    "set": "data.affliction.level",
+    "to": 11
+   },
+   {
+    "button": "data.description",
+    "find": "3d6 poison",
+    "kind": "damage",
+    "formula": "3d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "7ad9a6bb7230b5b7057ef973",
+  "name": "Storm of Vengeance",
+  "why": "\"4d8 acid damage\"; \"4d10 bludgeoning damage ... (basic Fortitude save)\"; \"7d6 electricity damage (basic Reflex save)\"; \"must succeed at a Fortitude save\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "4d8 acid",
+    "kind": "damage",
+    "formula": "4d8 acid"
+   },
+   {
+    "button": "data.description",
+    "find": "4d10 bludgeoning",
+    "kind": "damage",
+    "formula": "4d10 bludgeoning"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "7d6 electricity",
+    "kind": "damage",
+    "formula": "7d6 electricity"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   }
+  ]
+ },
+ {
+  "id": "bc67d4ce8354f696ab0f0b8c",
+  "name": "Weird",
+  "why": "\"takes half damage\", \"takes full damage\", \"takes double damage\": a basic save; \"It must attempt a Fortitude saving throw\"",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   },
+   {
+    "set": "data.defenseString",
+    "to": "Basic Will"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude saving throw",
+    "kind": "save",
+    "save": "fortitude"
+   }
+  ]
+ }
+]
