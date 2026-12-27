@@ -1,18 +1,5 @@
 [
  {
-  "id": "079b600ca7c05a9c5a76ba32",
-  "name": "Barbed Net",
-  "why": "\"If the Strike was a critical success, the target is also immobilized\": every hit immobilized (a choice can't gate addEffect); the ability's text links Immobilized",
-  "ops": [
-   {
-    "remove": "rules[3]"
-   },
-   {
-    "remove": "rules[0]"
-   }
-  ]
- },
- {
   "id": "eede78cff963bcefdef6e559",
   "name": "Bittersweet Dreams",
   "why": "\"For 1 round, the creature takes a -1 status penalty\"; a critical failure's -2 lasts 1 minute, so it is its own effect",
@@ -80,20 +67,6 @@
     "push": "data.actions[Bittersweet Dreams].data.effects",
     "row": {
      "name": "Bittersweet Dreams (Critical Failure)"
-    }
-   }
-  ]
- },
- {
-  "id": "779b29e4d893933709530036",
-  "name": "Bond in Light",
-  "why": "\"the target has fast healing 10\"",
-  "ops": [
-   {
-    "push": "rules",
-    "row": {
-     "type": "fastHealing",
-     "value": 10
     }
    }
   ]
@@ -222,44 +195,6 @@
       ]
      }
     }
-   }
-  ]
- },
- {
-  "id": "1c9861379b09ea5aa3b46fd6",
-  "name": "Ganzi Resistance",
-  "why": "\"resistance 1 to acid, electricity, or sonic (chosen randomly each day)\": both its values read fields that don't exist",
-  "ops": [
-   {
-    "set": "rules",
-    "to": [
-     {
-      "type": "choiceSet",
-      "field": "data.effects.ganziResistance",
-      "value": {
-       "prompt": "Select an option",
-       "choices": [
-        {
-         "label": "Acid",
-         "value": "acid"
-        },
-        {
-         "label": "Electricity",
-         "value": "electricity"
-        },
-        {
-         "label": "Sonic",
-         "value": "sonic"
-        }
-       ],
-       "valueType": "string"
-      }
-     },
-     {
-      "type": "resistance",
-      "value": "@record.data.effects.ganziResistance 1"
-     }
-    ]
    }
   ]
  },
@@ -400,34 +335,6 @@
   ]
  },
  {
-  "id": "46251349f5304ff2af20cd52",
-  "name": "Manipulate Luck (Bad)",
-  "why": "\"must roll twice and use the lower result on its next d20 roll\"",
-  "ops": [
-   {
-    "push": "rules",
-    "row": {
-     "type": "rollTwice",
-     "value": "keep-lower"
-    }
-   }
-  ]
- },
- {
-  "id": "f7db25b3ce68a9f11ad295d6",
-  "name": "Manipulate Luck (Good)",
-  "why": "\"can roll twice on one d20 roll within the next minute and use the higher result\"",
-  "ops": [
-   {
-    "push": "rules",
-    "row": {
-     "type": "rollTwice",
-     "value": "keep-higher"
-    }
-   }
-  ]
- },
- {
   "id": "6bb7593f967527ad4cdd28c0",
   "name": "Pest Haven",
   "why": "\"gains fast healing 3\"",
@@ -449,135 +356,6 @@
    {
     "set": "durationUnit",
     "to": "start_turn"
-   }
-  ]
- },
- {
-  "id": "29b99438ea6a8e00f26bd012",
-  "name": "Rapid Evolution - Energy Gland",
-  "why": "\"changes ... the hadrinnex's energy damage resistance ... to that type\": the choice is the type itself, not a \".type\" of it; it adds no die",
-  "ops": [
-   {
-    "remove": "rules[2]"
-   },
-   {
-    "set": "rules[1].value",
-    "to": "@record.data.effects.rapidEvolutionEnergyGland 15"
-   }
-  ]
- },
- {
-  "id": "6e8af99ceabb96a1e6a6dc21",
-  "name": "Rapid Evolution - Husk",
-  "why": "\"The hadrinnex's physical damage resistance ... change[s] to the triggering type. ... bludgeoning adds shove, piercing adds deadly d8, and slashing adds sweep\"",
-  "ops": [
-   {
-    "set": "rules",
-    "to": [
-     {
-      "type": "choiceSet",
-      "field": "data.effects.rapidEvolutionHusk",
-      "value": {
-       "prompt": "Select an option",
-       "choices": [
-        {
-         "label": "Bludgeoning",
-         "value": {
-          "type": "bludgeoning",
-          "trait": "Shove"
-         }
-        },
-        {
-         "label": "Piercing",
-         "value": {
-          "type": "piercing",
-          "trait": "Deadly-d8"
-         }
-        },
-        {
-         "label": "Slashing",
-         "value": {
-          "type": "slashing",
-          "trait": "Sweep"
-         }
-        }
-       ],
-       "valueType": "object"
-      }
-     },
-     {
-      "type": "resistance",
-      "value": "@record.data.effects.rapidEvolutionHusk.type 15"
-     },
-     {
-      "type": "weaponTrait",
-      "value": "@record.data.effects.rapidEvolutionHusk.trait",
-      "data": {
-       "predicate": [
-        "item:slug:weapon-arm"
-       ]
-      }
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "15b6d9d777a008c2ccf53cfa",
-  "name": "Regression",
-  "why": "\"The target shrinks one size\": every target became Medium",
-  "ops": [
-   {
-    "set": "rules",
-    "to": [
-     {
-      "type": "choiceSet",
-      "field": "data.effects.regression",
-      "value": {
-       "prompt": "Select the size it shrinks to.",
-       "choices": [
-        {
-         "label": "Tiny (from Small)",
-         "value": "tiny"
-        },
-        {
-         "label": "Small (from Medium)",
-         "value": "small"
-        },
-        {
-         "label": "Medium (from Large)",
-         "value": "medium"
-        },
-        {
-         "label": "Large (from Huge)",
-         "value": "large"
-        },
-        {
-         "label": "Huge (from Gargantuan)",
-         "value": "huge"
-        }
-       ],
-       "valueType": "string"
-      }
-     },
-     {
-      "type": "override",
-      "value": {
-       "size": "@record.data.effects.regression"
-      }
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "587c20746cf942cfabd1c7c8",
-  "name": "Runic Resistance",
-  "why": "\"resistance 5 to one damage type\": the choice is the type itself, not a \".type\" of it",
-  "ops": [
-   {
-    "set": "rules[1].value",
-    "to": "@record.data.effects.runicResistance 5"
    }
   ]
  },
@@ -613,25 +391,6 @@
       "value": "@record.data.effects.sharePain"
      }
     ]
-   }
-  ]
- },
- {
-  "id": "a6b2e0de3ab858facfa14903",
-  "name": "Song of the Swamp",
-  "why": "\"a +2 status bonus to damage rolls and saves against fear for 1 round\": the saves had +1 and it never ended",
-  "ops": [
-   {
-    "set": "rules[1].value",
-    "to": "2"
-   },
-   {
-    "set": "duration",
-    "to": 1
-   },
-   {
-    "set": "durationUnit",
-    "to": "start_applier_turn"
    }
   ]
  },

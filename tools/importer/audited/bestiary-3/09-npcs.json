@@ -300,7 +300,7 @@
  {
   "id": "f923bae5af6057f38b38873b",
   "name": "Winter Hag",
-  "why": "\"All covens grant ... all the following spells\": the nine names were lost; so was solid fog, which her coven spells list",
+  "why": "\"All covens grant ... all the following spells\": the nine names were lost; the two spells she adds were filled in from the newer printing, and her own Coven Spells list cone of cold and solid fog",
   "ops": [
    {
     "mend": "data.actions[Coven].data.description",
@@ -310,9 +310,9 @@
    },
    {
     "mend": "data.actions[Coven].data.description",
-    "find": "Howling Blizzard, , and",
-    "to": "Howling Blizzard, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;98a7db8685d5dc61ec58899b&quot;,&quot;name&quot;:&quot;Solid Fog&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Solid Fog&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/solid-fog.webp&quot;},&quot;tooltip&quot;:&quot;Solid Fog&quot;,&quot;type&quot;:&quot;spells&quot;}\">Solid Fog</record-link>, and",
-    "reason": "A link the conversion lost, name and all"
+    "find": "Howling Blizzard, Rewrite Memory, and",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6c66fc56cd7dd9ca2a460949&quot;,&quot;name&quot;:&quot;Cone of Cold&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Cone of Cold&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/ice/frost-shot.webp&quot;},&quot;tooltip&quot;:&quot;Cone of Cold&quot;,&quot;type&quot;:&quot;spells&quot;}\">Cone of Cold</record-link>, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;98a7db8685d5dc61ec58899b&quot;,&quot;name&quot;:&quot;Solid Fog&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Solid Fog&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/solid-fog.webp&quot;},&quot;tooltip&quot;:&quot;Solid Fog&quot;,&quot;type&quot;:&quot;spells&quot;}\">Solid Fog</record-link>, and",
+    "reason": "Names lost with their links, then filled in from a newer printing with other spells"
    }
   ]
  },
@@ -323,11 +323,11 @@
   "ops": [
    {
     "unlink": "data.description",
-    "find": "1d6 Persistent Damage"
+    "find": " effect?.name === 'Wizard Sponge (Toxic Lair)'); if (!targetEffect) { api.showNotification('Wizard Sponge (Toxic Lair) effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.wizardSponge(toxicLair) || '1', 10); const ourToken = api.getToken(); api.promptRoll('1d6 Persistent Damage', \\&quot;1d6\\&quot; + ' persistent', [], { rollName: '1d6 Persistent Damage', damageType: 'persistent', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 Persistent Damage&quot;},&quot;tooltip&quot;:&quot;1d6 Persistent Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 Persistent Damage"
    },
    {
     "button": "data.description",
-    "find": "1d6 Persistent Damage",
+    "find": " effect?.name === 'Wizard Sponge (Toxic Lair)'); if (!targetEffect) { api.showNotification('Wizard Sponge (Toxic Lair) effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.wizardSponge(toxicLair) || '1', 10); const ourToken = api.getToken(); api.promptRoll('1d6 Persistent Damage', \\&quot;1d6\\&quot; + ' persistent', [], { rollName: '1d6 Persistent Damage', damageType: 'persistent', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 Persistent Damage&quot;},&quot;tooltip&quot;:&quot;1d6 Persistent Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 Persistent Damage",
     "kind": "damage",
     "damageKind": "persistent",
     "formula": "1d6 poison"

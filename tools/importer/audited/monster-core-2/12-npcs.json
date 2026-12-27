@@ -1,0 +1,599 @@
+[
+ {
+  "id": "c84cafbb7d444564e96decb8",
+  "name": "Tanuki Village Hero",
+  "why": "\"a +2 status bonus to their Stealth modifier\"",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.modifiers[0].data.modifierType",
+    "to": "status"
+   }
+  ]
+ },
+ {
+  "id": "c3a737bac9b078dcd277edd3",
+  "name": "Tennin",
+  "why": "\"A tennin without their flawless celestial shawl can't use their fly Speed\": the fly Speed of 40 feet waited for an option nothing sets",
+  "ops": [
+   {
+    "remove": "data.actions[Flawless Celestial Shawl].data.modifiers[0]"
+   },
+   {
+    "set": "data.speeds",
+    "to": [
+     {
+      "_id": "5af0f4b5c72fafc4afd47ad6",
+      "name": "Speed",
+      "unidentifiedName": "Speed",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "value": 40,
+       "type": "fly"
+      }
+     }
+    ]
+   },
+   {
+    "mend": "data.actions[Secrets of Immortality].data.description",
+    "find": "Administer-First-Aid",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;945398d4f14ce701e8712936&quot;,&quot;name&quot;:&quot;Administer First Aid&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Administer First Aid&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/TwoActions.webp&quot;},&quot;tooltip&quot;:&quot;Administer First Aid&quot;,&quot;type&quot;:&quot;actions&quot;}\">Administer First Aid</record-link>",
+    "reason": "a raw action code"
+   },
+   {
+    "mend": "data.actions[Secrets of Immortality].data.description",
+    "find": "Treat-Disease",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7d68d37facd8056e73ed1b21&quot;,&quot;name&quot;:&quot;Treat Disease&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Treat Disease&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/Passive.webp&quot;},&quot;tooltip&quot;:&quot;Treat Disease&quot;,&quot;type&quot;:&quot;actions&quot;}\">Treat Disease</record-link>",
+    "reason": "a raw action code"
+   },
+   {
+    "mend": "data.actions[Secrets of Immortality].data.description",
+    "find": "Treat-Poison",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a5c069d68e49dba44c0dd773&quot;,&quot;name&quot;:&quot;Treat Poison&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Treat Poison&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Treat Poison&quot;,&quot;type&quot;:&quot;actions&quot;}\">Treat Poison</record-link>",
+    "reason": "a raw action code"
+   },
+   {
+    "mend": "data.actions[Flawless Celestial Shawl].data.description",
+    "find": "a unique fawless",
+    "to": "a unique flawless",
+    "reason": "a lost \"fl\" ligature"
+   },
+   {
+    "mend": "data.actions[Flawless Celestial Shawl].data.description",
+    "find": "their fawless",
+    "to": "their flawless",
+    "reason": "a lost \"fl\" ligature"
+   },
+   {
+    "mend": "data.actions[Dancer Across the Heavens].data.description",
+    "find": "into difcult",
+    "to": "into difficult",
+    "reason": "a lost \"ffi\" ligature"
+   },
+   {
+    "mend": "data.actions[Dancer Across the Heavens].data.description",
+    "find": "or fy Speed",
+    "to": "or fly Speed",
+    "reason": "a lost \"fl\" ligature"
+   }
+  ]
+ },
+ {
+  "id": "a88d5411d6d0e82243fccad1",
+  "name": "Terra Carver",
+  "why": "\"attempts a stone tool Strike\"",
+  "ops": [
+   {
+    "set": "data.actions[Wedge].data.modifiers[0].data.predicate",
+    "to": [
+     "wedge",
+     "item:slug:stone-tool"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fe4e1a48f17a81bb2cbf6488",
+  "name": "Terror Bird",
+  "why": "\"On a successful beak Strike, the target takes 1 persistent bleed damage. This bleed damage increases to 1d4 on a critical hit\": every Strike dealt 1d4 bleed at once",
+  "ops": [
+   {
+    "set": "data.actions[Tearing Clutch].data.modifiers[0].data.value",
+    "to": "1d4 bleed-persistent"
+   },
+   {
+    "set": "data.actions[Tearing Clutch].data.modifiers[0].data.predicate",
+    "to": [
+     "check:outcome:critical-success",
+     "item:slug:beak"
+    ]
+   },
+   {
+    "push": "data.actions[Tearing Clutch].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "1 bleed-persistent",
+     "predicate": [
+      {
+       "not": "check:outcome:critical-success"
+      },
+      "item:slug:beak"
+     ]
+    }
+   },
+   {
+    "button": "data.actions[Tearing Clutch].data.description",
+    "find": "1 persistent bleed",
+    "kind": "damage",
+    "formula": "1 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "42b6727977bc26d3261f0f18",
+  "name": "Terror Shrike",
+  "why": "\"On a successful beak Strike, the target takes 1 persistent bleed damage. This bleed damage increases to 1d8 on a critical hit\": every Strike dealt 1d8 bleed at once",
+  "ops": [
+   {
+    "set": "data.actions[Tearing Clutch].data.modifiers[0].data.value",
+    "to": "1d8 bleed-persistent"
+   },
+   {
+    "set": "data.actions[Tearing Clutch].data.modifiers[0].data.predicate",
+    "to": [
+     "check:outcome:critical-success",
+     "item:slug:beak"
+    ]
+   },
+   {
+    "push": "data.actions[Tearing Clutch].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "1 bleed-persistent",
+     "predicate": [
+      {
+       "not": "check:outcome:critical-success"
+      },
+      "item:slug:beak"
+     ]
+    }
+   },
+   {
+    "button": "data.actions[Tearing Clutch].data.description",
+    "find": "1 persistent bleed",
+    "kind": "damage",
+    "formula": "1 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "a90fefeee464dcd726dd0964",
+  "name": "Soul Crush (Healing)",
+  "why": "\"gains fast healing 15 for 1 minute\": the effect healed nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "fastHealing",
+      "field": "",
+      "value": 15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b8499c27d39a58ee29e644ce",
+  "name": "Wrath of Fate",
+  "why": "\"can choose to roll twice when it attempts an attack, saving throw, or skill check and take the lower result\": offered on each roll",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "rollTwice",
+      "field": "attack-roll",
+      "value": "keep-lower",
+      "data": {
+       "predicate": [
+        "action:wrath-of-fate"
+       ]
+      }
+     },
+     {
+      "type": "rollTwice",
+      "field": "saving-throw",
+      "value": "keep-lower",
+      "data": {
+       "predicate": [
+        "action:wrath-of-fate"
+       ]
+      }
+     },
+     {
+      "type": "rollTwice",
+      "field": "skill-check",
+      "value": "keep-lower",
+      "data": {
+       "predicate": [
+        "action:wrath-of-fate"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f2d2f947c55095511ab45dcd",
+  "name": "Thousand Thieves",
+  "why": "Stages 1 to 3 deal \"4d6 poison\", which had no button and no damage; \"They regain 20 HP\" dealt damage; the remnants never applied: a creature's Strike has no item:melee",
+  "ops": [
+   {
+    "mend": "data.actions[Draw Bugs].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('20', 'standard', '20 Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;20 Damage&quot;},&quot;tooltip&quot;:&quot;20 Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">20 Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('20 Hit Points', '20', [], { rollName: '20 Hit Points', damageType: 'healing' }, 'healing');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;20&quot;},&quot;tooltip&quot;:&quot;20&quot;,&quot;type&quot;:&quot;macro&quot;}\">20</record-link>",
+    "reason": "the healing was a damage button"
+   },
+   {
+    "set": "data.actions[Clinging Remnants].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       {
+        "and": [
+         {
+          "not": "item:trait:thrown"
+         },
+         {
+          "not": "item:slug:vermin-dart"
+         }
+        ]
+       },
+       {
+        "and": [
+         "item:slug:dagger",
+         "item:trait:thrown",
+         {
+          "lte": [
+           "target:distance",
+           10
+          ]
+         }
+        ]
+       },
+       {
+        "and": [
+         "item:slug:vermin-dart",
+         {
+          "lte": [
+           "target:distance",
+           40
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Liquid Delirium].data.affliction.stages[0].damage",
+    "to": [
+     "4d6 poison"
+    ]
+   },
+   {
+    "set": "data.actions[Liquid Delirium].data.affliction.stages[1].damage",
+    "to": [
+     "4d6 poison"
+    ]
+   },
+   {
+    "set": "data.actions[Liquid Delirium].data.affliction.stages[2].damage",
+    "to": [
+     "4d6 poison"
+    ]
+   },
+   {
+    "button": "data.actions[Liquid Delirium].data.description",
+    "find": "4d6 poison",
+    "kind": "damage",
+    "formula": "4d6 poison",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Liquid Delirium].data.description",
+    "find": "4d6 poison",
+    "kind": "damage",
+    "formula": "4d6 poison",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Liquid Delirium].data.description",
+    "find": "4d6 poison",
+    "kind": "damage",
+    "formula": "4d6 poison",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "7aa202f669fa50ec6d79c041",
+  "name": "Liquid Delirium",
+  "why": "\"4d6 poison\" had no button",
+  "ops": [
+   {
+    "button": "description",
+    "find": "4d6 poison",
+    "nth": 1,
+    "kind": "damage",
+    "formula": "4d6 poison"
+   },
+   {
+    "button": "description",
+    "find": "4d6 poison",
+    "nth": 1,
+    "kind": "damage",
+    "formula": "4d6 poison"
+   },
+   {
+    "button": "description",
+    "find": "4d6 poison",
+    "nth": 1,
+    "kind": "damage",
+    "formula": "4d6 poison"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Cloak of High Tide (10 ft)",
+  "why": "\"10 feet ... Any creature other than a tide giant that enters or starts its turn in the aura while it's active regains 5 HP\"",
+  "record": {
+   "description": "<p>10 feet. While your cloak is active, any creature other than a tide giant that enters or starts its turn in the aura regains 5 Hit Points, once per round.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#2664D8",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/liquids/water-wave-spell.webp"
+  }
+ },
+ {
+  "id": "6f1e00afef1aea03f1144818",
+  "name": "Tide Giant",
+  "why": "Its aura had nothing to show; \"regains 5 HP\"",
+  "ops": [
+   {
+    "push": "data.actions[Cloak of High Tide].data.effects",
+    "row": {
+     "name": "Aura: Cloak of High Tide (10 ft)"
+    }
+   },
+   {
+    "button": "data.actions[Cloak of High Tide].data.description",
+    "find": "5 HP",
+    "kind": "heal",
+    "formula": "5"
+   }
+  ]
+ },
+ {
+  "id": "7a00f4a769baa25c8ac73c6f",
+  "name": "Tiger Topiary",
+  "why": "\"a +1 status bonus to checks to Hide\" in dense foliage or tall grass",
+  "ops": [
+   {
+    "set": "data.actions[Stalker].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Stalker].data.predicateValue",
+    "to": "stalker-foliage"
+   },
+   {
+    "push": "data.actions[Stalker].data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "stealth",
+     "modifierType": "status",
+     "value": 1,
+     "predicate": [
+      "stalker-foliage",
+      "action:hide"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4cdce75a88f7e1c4de67ebd7",
+  "name": "Tikbalang",
+  "why": "\"–2 circumstance penalty ... to their Will DC against checks to Lie to them\"; \"two fist Strikes\"",
+  "ops": [
+   {
+    "push": "data.actions[Believe the Lie].data.modifiers",
+    "row": {
+     "type": "saveDCPenalty",
+     "field": "will",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "action:lie"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Flailing Thrash].data.modifiers[0].data.predicate",
+    "to": [
+     "flailing-thrash",
+     "item:slug:fist"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cce8344d3f37897f36f9aa83",
+  "name": "Totum Font",
+  "why": "\"unless the font is attuned to air (electricity damage), fire (fire damage), metal (slashing damage), or wood (piercing damage)\": the changes were made to its Strikes, for options nothing sets; now a button for each",
+  "ops": [
+   {
+    "remove": "data.actions[Elemental Eruption].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Elemental Eruption].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Elemental Eruption].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Elemental Eruption].data.modifiers[0]"
+   },
+   {
+    "button": "data.actions[Elemental Eruption].data.description",
+    "find": "electricity damage",
+    "kind": "damage",
+    "formula": "9d6 electricity",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Elemental Eruption].data.description",
+    "find": "fire damage",
+    "kind": "damage",
+    "formula": "9d6 fire",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Elemental Eruption].data.description",
+    "find": "slashing damage",
+    "kind": "damage",
+    "formula": "9d6 slashing",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Elemental Eruption].data.description",
+    "find": "piercing damage",
+    "kind": "damage",
+    "formula": "9d6 piercing",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Hurl Net",
+  "why": "\"On a hit, the target is Off-Guard and takes a –10-foot circumstance penalty to its Speeds\"",
+  "record": {
+   "description": "<p>You're off-guard and take a –10-foot circumstance penalty to your Speeds until you Escape the net (DC 16) or it's removed.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    },
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/environment/traps/net.webp"
+  }
+ },
+ {
+  "id": "5428fc764fe06aa1765ad1b6",
+  "name": "Tripkee Scout",
+  "why": "\"makes a ranged Strike (+9)\": the button rolled a Lore it doesn't have; the linked effect restrained on every hit",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "ea77aa8ead17a1062a6d3ce6",
+     "name": "Net",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/equipment/weapons/dart.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "(plus Hurl Net)",
+      "bonus": 9,
+      "strike1": "Strike +9",
+      "strike2": "+4 (MAP -5)",
+      "strike3": "-1 (MAP -10)",
+      "damageRolls": [],
+      "critical": "Critical",
+      "criticalTooltip": "Critical damage",
+      "damage": "",
+      "damageTooltip": "Roll damage",
+      "traits": [
+       "Range 20"
+      ],
+      "attackEffects": [
+       "Hurl Net"
+      ],
+      "traitsList": [
+       {
+        "_id": "8aba9e6520812fd0843fc866",
+        "name": "Range 20",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": true
+      },
+      "damage": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "mend": "data.actions[Hurl Net].data.description",
+    "find": "1d20+9 (<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const loreName = 'Hurl Net Lore'; const tokens = api.getSelectedOrDroppedToken() || []; tokens.forEach((token) =&gt; { if (typeof rollNamedSkill === 'function') { rollNamedSkill(token, loreName, null, {}); } else { const lore = typeof findLoreSkill === 'function' ? findLoreSkill(token, loreName) : null; const mod = lore ? parseInt(lore.data?.mod, 10) || 0 : parseInt(token?.data?.intMod ?? token?.data?.int ?? 0, 10) || 0; const rank = lore ? parseInt(lore.data?.rank, 10) || 0 : 0; rollSkill(token, lore?.name || loreName, null, true, mod, rank, lore?.data?.ability || 'int', true, false, undefined, {}); } });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+9&quot;},&quot;tooltip&quot;:&quot;+9&quot;,&quot;type&quot;:&quot;macro&quot;}\">+9</record-link>)",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('Hurl Net', '1d20+9', [], {}, '');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+9&quot;},&quot;tooltip&quot;:&quot;+9&quot;,&quot;type&quot;:&quot;macro&quot;}\">+9</record-link>",
+    "reason": "raw roll code and a button for a skill that doesn't exist"
+   },
+   {
+    "mend": "data.actions[Hurl Net].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8f245d499fd2045f86d2775d&quot;,&quot;name&quot;:&quot;Effect: Hurl Net&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Hurl Net&quot;},&quot;tooltip&quot;:&quot;Effect: Hurl Net&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Hurl Net</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a037869a2f139a17aa923efa&quot;,&quot;name&quot;:&quot;Hurl Net&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Hurl Net&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/equipment/adventuring-gear/net.webp&quot;},&quot;tooltip&quot;:&quot;Hurl Net&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Hurl Net</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   }
+  ]
+ }
+]
