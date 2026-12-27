@@ -1,0 +1,1093 @@
+[
+ {
+  "new": "effects",
+  "name": "Gallop (Pegasus)",
+  "why": "\"It gains a +20-foot circumstance bonus to its Speeds during a Gallop.\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/wings/winged-horse-icon.webp",
+   "description": "<p>You gain a +20-foot circumstance bonus to your Speeds during this Gallop.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedBonus-circumstance",
+     "value": 20
+    },
+    {
+     "type": "speedBonus-circumstance",
+     "field": "fly",
+     "value": 20
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Reassemble",
+  "why": "\"increasing its reach to 25 feet and reducing its Speed to 15 feet\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/death/skeleton-dinosaur-skull-tan.webp",
+   "description": "<p>Your reach is 25 feet and your Speed is 15 feet.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "value": 10
+    },
+    {
+     "type": "weaponTrait",
+     "value": "Reach-25",
+     "data": {
+      "predicate": [
+       "item:slug:jaws"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Subservience (Fetch)",
+  "why": "\"The ort gains a +10-foot circumstance bonus to its Speed\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/debuffs/binding-chains.webp",
+   "description": "<p>You gain a +10-foot circumstance bonus to your Speed while you try to get what your commander singled out.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedBonus-circumstance",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Subservience (Defend)",
+  "why": "\"It gains a +1 circumstance bonus to AC and saves.\"",
+  "record": {
+   "portrait": "/icons/fantasy/equipment/shields/cursed-eye-shield.webp",
+   "description": "<p>You circle your commander, and gain a +1 circumstance bonus to AC and saves.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Subservience (Kill)",
+  "why": "\"gains a +1 circumstance bonus to attack rolls against the target\"",
+  "record": {
+   "portrait": "/icons/fantasy/conditions/malevolence.webp",
+   "description": "<p>You gain a +1 circumstance bonus to attack rolls against the target your commander singled out.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-circumstance",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Filth Wallow",
+  "why": "\"An ofalth gains fast healing 2 when in an area with a high concentration of debris or excrement\"",
+  "record": {
+   "portrait": "/icons/fantasy/creatures/slimes/slime-movement-pseudopods-green.webp",
+   "description": "<p>You have fast healing 2 while you're in an area with a high concentration of debris or excrement.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Refuse Pile",
+  "why": "\"Until the next time it takes an action, the ofalth gains a +2 circumstance bonus to AC.\"",
+  "record": {
+   "portrait": "/icons/fantasy/environment/settlement/building-rubble.webp",
+   "description": "<p>You look like a heap of garbage, and gain a +2 circumstance bonus to AC until the next time you take an action.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Smoke (15 ft)",
+  "why": "\"15 feet. The nightmare continually exhales black smoke.\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/air/fog-gas-smoke-purple.webp",
+   "description": "<p>15 feet. Creatures within the aura are concealed to those outside it, and creatures outside the aura are concealed to creatures within it. Nightmares and their riders can see through this smoke.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "15",
+      "color": "#4A4A55",
+      "faction": "all",
+      "effectId": "d1555388abca5a1460febef6"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Veil of Sand (In the Aura)",
+  "why": "\"Creatures inside the sand are concealed to those outside it\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/air/fog-gas-smoke-swirling-yellow.webp",
+   "description": "<p>You're inside the whirling sand: you're concealed to creatures outside it.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Veil of Sand",
+  "why": "\"Sand whirls around the mummy pharaoh in a 5-foot emanation until the beginning of their next turn.\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/air/fog-gas-smoke-dense-brown.webp",
+   "description": "<p>Sand whirls around you in a 5-foot emanation. Creatures inside it are concealed to those outside it, and any living creature ending its turn within it takes 4d6 slashing damage (DC 28 basic Fortitude save). This ends if you take damage from your water weakness.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "5",
+      "color": "#C9A45C",
+      "faction": "all",
+      "effectId": "cb88f22b086c6136e4cf6bd6"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Bean Panic (Mountain Oni)",
+  "why": "\"While frightened this way, their weakness to spirit damage is increased by 5\"",
+  "record": {
+   "portrait": "/icons/fantasy/consumables/vegetable/peas-pod-green.webp",
+   "description": "<p>While frightened by the beans, your weakness to spirit damage is 15. Remove this effect when you're no longer frightened.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weakness",
+     "value": "spirit 15"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Smoke (In the Aura)",
+  "why": "\"Creatures within the aura are concealed to those outside it, and creatures outside the aura are concealed to creatures within it.\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/air/fog-gas-smoke-blue-gray.webp",
+   "description": "<p>You're in a nightmare's smoke: you're concealed to creatures outside it, and they're concealed to you.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "100eafa359b1ab2b36bebff7",
+  "name": "Aura: Undead Mastery",
+  "why": "\"that have a lower level than\" it: the aura's bearer got the bonuses too",
+  "ops": [
+   {
+    "remove": "rules[5]"
+   },
+   {
+    "remove": "rules[4]"
+   },
+   {
+    "remove": "rules[3]"
+   },
+   {
+    "remove": "rules[2]"
+   },
+   {
+    "remove": "rules[1]"
+   }
+  ]
+ },
+ {
+  "id": "ee72a82559dba2542065d4da",
+  "name": "Aura: Commanders Aura",
+  "why": "\"that have a lower level than\" it: the aura's bearer got the bonuses too",
+  "ops": [
+   {
+    "remove": "rules[5]"
+   },
+   {
+    "remove": "rules[4]"
+   },
+   {
+    "remove": "rules[3]"
+   },
+   {
+    "remove": "rules[2]"
+   },
+   {
+    "remove": "rules[1]"
+   }
+  ]
+ },
+ {
+  "id": "17d878d1eb94cd86b0599116",
+  "name": "Glutton's Feast",
+  "why": "\"1d4 temporary Hit Points\": it set them to the effect's count (1); the ability's button rolls them",
+  "ops": [
+   {
+    "remove": "rules[0]"
+   }
+  ]
+ },
+ {
+  "id": "90fd2764951fe634d9166122",
+  "name": "Slime Trap",
+  "why": "\"a –10-foot circumstance penalty to its Speeds\": a penalty of value type \"object\" is never counted",
+  "ops": [
+   {
+    "set": "rules[0].valueType",
+    "to": "number"
+   }
+  ]
+ },
+ {
+  "id": "7fa8ad7457f0170c6922b12f",
+  "name": "Unluck Aura",
+  "why": "\"must roll twice and take the worse result on all checks\": the effect had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "field": "all",
+     "value": "keep-lower"
+    }
+   }
+  ]
+ },
+ {
+  "id": "549e3bf5562ad45d6343e73e",
+  "name": "Mountain Oni",
+  "why": "Bean Panic's weakness to spirit 15 and Thundering Iron's 1d10 sonic were always on; the sonic damage had no button",
+  "ops": [
+   {
+    "set": "data.actions[Bean Panic].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Bean Panic].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Bean Panic].data.effects",
+    "row": {
+     "name": "Bean Panic (Mountain Oni)"
+    }
+   },
+   {
+    "set": "data.actions[Thundering Iron].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Thundering Iron].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Thundering Iron].data.toggleable",
+    "to": false
+   },
+   {
+    "button": "data.actions[Thundering Iron].data.description",
+    "find": "1d10 sonic",
+    "kind": "damage",
+    "formula": "1d10 sonic"
+   }
+  ]
+ },
+ {
+  "id": "4cd36907c470ad34b85e6a99",
+  "name": "Mukradi",
+  "why": "\"Each attack takes a –2 circumstance penalty\" was on every Strike; template code in the text",
+  "ops": [
+   {
+    "set": "data.actions[Thrash].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Thrash].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Thrash].data.toggleable",
+    "to": false
+   },
+   {
+    "mend": "data.actions[Breathe Energy].data.description",
+    "find": "@Template[line|distance:60|width:10]",
+    "to": "60-foot line",
+    "reason": "template code left in the text"
+   }
+  ]
+ },
+ {
+  "id": "d91507c72a8b20752373ca88",
+  "name": "Mummy Pharaoh",
+  "why": "\"Sand whirls around the mummy pharaoh in a 5-foot emanation until the beginning of their next turn\" linked a 30-foot aura of another creature",
+  "ops": [
+   {
+    "set": "data.actions[Veil of Sand].data.toggleable",
+    "to": false
+   },
+   {
+    "unlink": "data.actions[Veil of Sand].data.description",
+    "find": "Aura: Aura"
+   },
+   {
+    "mend": "data.actions[Veil of Sand].data.description",
+    "find": "Aura: Aura",
+    "to": "Veil of Sand",
+    "reason": "the link's label is not printed text: it named a shared aura effect with another range"
+   },
+   {
+    "button": "data.actions[Veil of Sand].data.description",
+    "find": "Veil of Sand",
+    "kind": "link",
+    "type": "effects",
+    "name": "Veil of Sand",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "id": "1d4af8ffd69841a90f2db4b3",
+  "name": "Naiad",
+  "why": "\"7 Hit Points\" rolled as damage",
+  "ops": [
+   {
+    "unlink": "data.actions[Water Healing].data.description",
+    "find": "7 Hit Points"
+   },
+   {
+    "button": "data.actions[Water Healing].data.description",
+    "find": "7 Hit Points",
+    "kind": "heal",
+    "formula": "7"
+   }
+  ]
+ },
+ {
+  "id": "891250f07de801b97ff737b9",
+  "name": "Naiad Queen",
+  "why": "\"30 Hit Points\" rolled as damage",
+  "ops": [
+   {
+    "unlink": "data.actions[Water Healing].data.description",
+    "find": "30 Hit Points"
+   },
+   {
+    "button": "data.actions[Water Healing].data.description",
+    "find": "30 Hit Points",
+    "kind": "heal",
+    "formula": "30"
+   }
+  ]
+ },
+ {
+  "id": "2cc8e2bc9f12f5f570843014",
+  "name": "Norn",
+  "why": "\"10 Hit Points\" rolled as damage",
+  "ops": [
+   {
+    "unlink": "data.actions[Sever Fate].data.description",
+    "find": "10 Hit Points"
+   },
+   {
+    "button": "data.actions[Sever Fate].data.description",
+    "find": "10 Hit Points",
+    "kind": "heal",
+    "formula": "10"
+   }
+  ]
+ },
+ {
+  "id": "398888dfe5834057616117dd",
+  "name": "Nessari",
+  "why": "Its jaws named Pit Fiend Venom; the ability is Nessari Venom",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.attackEffects[0]",
+    "to": "Nessari Venom"
+   },
+   {
+    "set": "data.attacks[0].data.attackEffectsLabel",
+    "to": "(plus Nessari Venom)"
+   }
+  ]
+ },
+ {
+  "id": "6a5bfc58baf611dde17779cc",
+  "name": "Nightmare",
+  "why": "\"15 feet\": it linked the greater nightmare's 20-foot aura",
+  "ops": [
+   {
+    "unlink": "data.actions[Smoke].data.description",
+    "find": "Aura: Smoke"
+   },
+   {
+    "mend": "data.actions[Smoke].data.description",
+    "find": "Aura: Smoke",
+    "to": "Aura: Smoke (15 ft)",
+    "reason": "the link's label is not printed text: it named a shared aura effect with another range"
+   },
+   {
+    "button": "data.actions[Smoke].data.description",
+    "find": "Aura: Smoke (15 ft)",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Smoke (15 ft)"
+   }
+  ]
+ },
+ {
+  "id": "ee39d8055efb3c30358ca017",
+  "name": "Nosoi",
+  "why": "Its beak named Spirit Touch; the ability is Shepherd's Touch, with \"a Ghost Touch property rune\"",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.attackEffects[0]",
+    "to": "Shepherd's Touch"
+   },
+   {
+    "set": "data.attacks[0].data.attackEffectsLabel",
+    "to": "(plus Shepherd's Touch)"
+   },
+   {
+    "push": "data.actions[Shepherd's Touch].data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "modifierType": "none",
+     "field": "",
+     "value": "Ghost Touch"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bd70cd4b645875efac818a23",
+  "name": "Noxious Needler",
+  "why": "\"an additional 2d6 damage of the appropriate type\": its type was raw code, on every Strike (the table's buttons roll it); the bombs' buttons and the tables' headings had raw code",
+  "ops": [
+   {
+    "set": "data.actions[Alchemical Injection].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Alchemical Injection].data.toggleable",
+    "to": false
+   },
+   {
+    "mend": "data.actions[Alchemical Chambers].data.description",
+    "find": " #alchemical Chambers</th>",
+    "to": "</th>",
+    "reason": "roll flavor code left in the heading"
+   },
+   {
+    "mend": "data.actions[Alchemical Rupture].data.description",
+    "find": " #alchemical Rupture</th>",
+    "to": "</th>",
+    "reason": "roll flavor code left in the heading"
+   },
+   {
+    "mend": "data.actions[Alchemical Injection].data.description",
+    "find": " #alchemical Injection</th>",
+    "to": "</th>",
+    "reason": "roll flavor code left in the heading"
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": " #generate Bomb</th>",
+    "to": "</th>",
+    "reason": "roll flavor code left in the heading"
+   },
+   {
+    "unlink": "data.actions[Generate Bomb].data.description",
+    "find": "3d10[acid],(3[splash]) acid"
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": "3d10[acid],(3[splash]) acid",
+    "to": "3d10 acid and 3 acid splash",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Generate Bomb].data.description",
+    "find": "3d10 acid",
+    "kind": "damage",
+    "formula": "3d10 acid"
+   },
+   {
+    "button": "data.actions[Generate Bomb].data.description",
+    "find": "3 acid splash",
+    "kind": "damage",
+    "formula": "3 acid",
+    "damageKind": "splash"
+   },
+   {
+    "unlink": "data.actions[Generate Bomb].data.description",
+    "find": "3d10[cold],(3[splash]) cold"
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": "3d10[cold],(3[splash]) cold",
+    "to": "3d10 cold and 3 cold splash",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Generate Bomb].data.description",
+    "find": "3d10 cold",
+    "kind": "damage",
+    "formula": "3d10 cold"
+   },
+   {
+    "button": "data.actions[Generate Bomb].data.description",
+    "find": "3 cold splash",
+    "kind": "damage",
+    "formula": "3 cold",
+    "damageKind": "splash"
+   },
+   {
+    "unlink": "data.actions[Generate Bomb].data.description",
+    "find": "3d10[electricity],(3[splash]) electricity"
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": "3d10[electricity],(3[splash]) electricity",
+    "to": "3d10 electricity and 3 electricity splash",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Generate Bomb].data.description",
+    "find": "3d10 electricity",
+    "kind": "damage",
+    "formula": "3d10 electricity"
+   },
+   {
+    "button": "data.actions[Generate Bomb].data.description",
+    "find": "3 electricity splash",
+    "kind": "damage",
+    "formula": "3 electricity",
+    "damageKind": "splash"
+   },
+   {
+    "unlink": "data.actions[Generate Bomb].data.description",
+    "find": "3d10[fire],(3[splash]) fire"
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": "3d10[fire],(3[splash]) fire",
+    "to": "3d10 fire and 3 fire splash",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Generate Bomb].data.description",
+    "find": "3d10 fire",
+    "kind": "damage",
+    "formula": "3d10 fire"
+   },
+   {
+    "button": "data.actions[Generate Bomb].data.description",
+    "find": "3 fire splash",
+    "kind": "damage",
+    "formula": "3 fire",
+    "damageKind": "splash"
+   },
+   {
+    "unlink": "data.actions[Generate Bomb].data.description",
+    "find": "3d10[poison],(3[splash]) poison"
+   },
+   {
+    "mend": "data.actions[Generate Bomb].data.description",
+    "find": "3d10[poison],(3[splash]) poison",
+    "to": "3d10 poison and 3 poison splash",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Generate Bomb].data.description",
+    "find": "3d10 poison",
+    "kind": "damage",
+    "formula": "3d10 poison"
+   },
+   {
+    "button": "data.actions[Generate Bomb].data.description",
+    "find": "3 poison splash",
+    "kind": "damage",
+    "formula": "3 poison",
+    "damageKind": "splash"
+   }
+  ]
+ },
+ {
+  "id": "3e2c168ddefda55a08731ee7",
+  "name": "Ofalth",
+  "why": "\"Until the next time it takes an action, the ofalth gains a +2 circumstance bonus to AC\" was always on; \"fast healing 2\" had nothing to apply",
+  "ops": [
+   {
+    "set": "data.actions[Refuse Pile].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Refuse Pile].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Refuse Pile].data.effects",
+    "row": {
+     "name": "Refuse Pile"
+    }
+   },
+   {
+    "set": "data.actions[Filth Wallow].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Filth Wallow].data.effects",
+    "row": {
+     "name": "Filth Wallow"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0f8d059471c7181e08151dba",
+  "name": "Ogre Glutton",
+  "why": "\"they gain 1d4 temporary Hit Points\", 2d4 after Glutton's Rush: no roll, and the effect set them to 1",
+  "ops": [
+   {
+    "button": "data.actions[Glutton's Feast].data.description",
+    "find": "1d4 temporary Hit Points",
+    "kind": "heal",
+    "formula": "1d4 temp"
+   },
+   {
+    "button": "data.actions[Glutton's Rush].data.description",
+    "find": "2d4",
+    "kind": "heal",
+    "formula": "2d4 temp"
+   },
+   {
+    "set": "data.actions[Glutton's Rush].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "432ee708af23f4596c713dbe",
+  "name": "Omen Dragon (Adult, Spellcaster)",
+  "why": "\"only once per day\"",
+  "ops": [
+   {
+    "set": "data.actions[Prophetic Wings].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7399ae998ae517bd47be5b91",
+  "name": "Omen Dragon (Adult)",
+  "why": "\"only once per day\"",
+  "ops": [
+   {
+    "set": "data.actions[Prophetic Wings].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "23443a664078798d132f9004",
+  "name": "Omen Dragon (Ancient, Spellcaster)",
+  "why": "\"only once per day\"",
+  "ops": [
+   {
+    "set": "data.actions[Prophetic Wings].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "64fa687362273ef2b321df9b",
+  "name": "Omen Dragon (Ancient)",
+  "why": "\"only once per day\"",
+  "ops": [
+   {
+    "set": "data.actions[Prophetic Wings].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "97562db16cbf57b77b2c2139",
+  "name": "Omen Dragon (Young, Spellcaster)",
+  "why": "\"only once per hour\"",
+  "ops": [
+   {
+    "set": "data.actions[Prophetic Wings].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "PT1H"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9c100d2eb90a128bb2b85705",
+  "name": "Omen Dragon (Young)",
+  "why": "\"only once per hour\"",
+  "ops": [
+   {
+    "set": "data.actions[Prophetic Wings].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "PT1H"
+    }
+   }
+  ]
+ },
+ {
+  "id": "622c785df03babca191f317c",
+  "name": "Ort",
+  "why": "The orders' bonuses read options nothing sets, and Defend's \"+1 circumstance bonus to ... saves\" was missing",
+  "ops": [
+   {
+    "set": "data.actions[Subservience].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Subservience].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Subservience].data.effects",
+    "row": {
+     "name": "Subservience (Kill)"
+    }
+   },
+   {
+    "push": "data.actions[Subservience].data.effects",
+    "row": {
+     "name": "Subservience (Defend)"
+    }
+   },
+   {
+    "push": "data.actions[Subservience].data.effects",
+    "row": {
+     "name": "Subservience (Fetch)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b40ae07f974042d8af05e717",
+  "name": "Paleohemoth",
+  "why": "\"increasing its reach to 25 feet and reducing its Speed to 15 feet\": the Speed was always reduced",
+  "ops": [
+   {
+    "set": "data.actions[Reassemble].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Reassemble].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Reassemble].data.effects",
+    "row": {
+     "name": "Reassemble"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8f8af4638a5e4ebc7a8c28d9",
+  "name": "Pegasus",
+  "why": "\"+20-foot circumstance bonus to its Speeds during a Gallop\" was always on",
+  "ops": [
+   {
+    "set": "data.actions[Gallop].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Gallop].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Gallop].data.effects",
+    "row": {
+     "name": "Gallop (Pegasus)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6fcec6abc352cceef3d69f71",
+  "name": "Phantom Beast",
+  "why": "\"-1 Status to All Saves vs. Death Effects\": the sheet's save bonus applied to every save",
+  "ops": [
+   {
+    "push": "data.actions[-1 Status to All Saves vs. Death Effects].data.modifiers",
+    "row": {
+     "type": "savePenalty",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "death"
+     ]
+    }
+   },
+   {
+    "set": "data.saveBonus",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "093040973b56f879316fceb2",
+  "name": "Phantom Knight",
+  "why": "\"-1 Status to All Saves vs. Death Effects\": the sheet's save bonus applied to every save",
+  "ops": [
+   {
+    "push": "data.actions[-1 Status to All Saves vs. Death Effects].data.modifiers",
+    "row": {
+     "type": "savePenalty",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "death"
+     ]
+    }
+   },
+   {
+    "set": "data.saveBonus",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "8bf474e9bfc64d05ad93fb6e",
+  "name": "Phistophilus",
+  "why": "An empty \"Custom\" immunity from the contract's own immunity to damage",
+  "ops": [
+   {
+    "set": "data.actions[Ward Contract].data.modifiers",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "caa7a4d4cf9f812fd54dc8ba",
+  "name": "Pleroma",
+  "why": "\"the creature takes 20d6 damage\": both buttons lost the dice",
+  "ops": [
+   {
+    "unlink": "data.actions[Propel Sphere].data.description",
+    "find": "vitality"
+   },
+   {
+    "button": "data.actions[Propel Sphere].data.description",
+    "find": "vitality damage",
+    "kind": "damage",
+    "formula": "20d6 vitality"
+   },
+   {
+    "unlink": "data.actions[Propel Sphere].data.description",
+    "find": "void"
+   },
+   {
+    "button": "data.actions[Propel Sphere].data.description",
+    "find": "void damage",
+    "kind": "damage",
+    "formula": "20d6 void"
+   }
+  ]
+ },
+ {
+  "id": "e5898c23c8b3a80c1d789fc3",
+  "name": "Poltergeist",
+  "why": "\"the damage increases to 3d12\" read an option nothing sets; \"at a -2 penalty\" had no modifier",
+  "ops": [
+   {
+    "set": "data.actions[Telekinetic Storm].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Telekinetic Storm].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Telekinetic Storm].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Telekinetic Storm].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "none",
+     "field": "all",
+     "active": false,
+     "value": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "b489e2f0892bdce2e8d4cdb9",
+  "name": "Pukwudgie",
+  "why": "\"they gain a quill Strike (+18 for 2d8+6 piercing plus 1d8 persistent poison)\": the poison was on every other Strike and the quill Strike was missing",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "91874960f2bff8366dbc3aee",
+     "name": "Quill (Porcupine Form)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 18,
+      "strike1": "Strike +18",
+      "strike2": "+13 (MAP -5)",
+      "strike3": "+8 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "62b4dbd9f2bd3c4e4cbfb731",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d8+6",
+         "type": "piercing",
+         "category": ""
+        }
+       },
+       {
+        "_id": "3a9962728e8c1cec1183a5fc",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d8",
+         "type": "poison",
+         "category": "persistent"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d8+6 piercing + 1d8 poison) damage",
+      "damage": "2d8+6 piercing + 1d8 poison",
+      "damageTooltip": "Roll 2d8+6 piercing + 1d8 poison damage",
+      "traits": [],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ }
+]

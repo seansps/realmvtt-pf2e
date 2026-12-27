@@ -1,0 +1,801 @@
+[
+ {
+  "new": "effects",
+  "name": "Blade of Iron",
+  "why": "\"you gain a +1 circumstance bonus to AC for each adjacent enemy (up to a +4 bonus)\"",
+  "record": {
+   "description": "<p>While wielding the greatsword, you gain a +1 circumstance bonus to AC for each adjacent enemy (up to a +4 bonus).</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "portrait": "/icons/fantasy/weapons/swords/greatsword-blue.webp",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.bladeOfIron",
+     "value": {
+      "prompt": "How many adjacent enemies?",
+      "choices": [
+       {
+        "label": "1",
+        "value": "1"
+       },
+       {
+        "label": "2",
+        "value": "2"
+       },
+       {
+        "label": "3",
+        "value": "3"
+       },
+       {
+        "label": "4 or more",
+        "value": "4"
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": "@record.data.effects.bladeOfIron"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Blood of Iron",
+  "why": "\"You and your allies within 10 feet of you gain 30 temporary Hit Points that last for 1 hour\"",
+  "from": "1d61355943bf9dedaf24fed2",
+  "record": {
+   "description": "<p>You gain 30 temporary Hit Points that last for 1 hour.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": "30"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Stretch Out Stock",
+  "why": "\"For 1 minute, you aren't off-guard to hidden, undetected, or flanking creatures, or creatures using surprise attack of your level or lower\"",
+  "from": "25a8dba9932c450f795b87e4",
+  "record": {
+   "description": "<p>For 1 minute, you aren't off-guard to hidden, undetected, or flanking creatures, or creatures using surprise attack of your level or lower.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "offGuardPrevention",
+     "field": "",
+     "value": "@record.data.level"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Zealous Banner",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "52396f550bdc708f81e0d31b",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Vandal's Banner",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "629bb797a2c6674b392276c0",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Titan's Standard",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "6dd64f9a392dcc0aeccd5e4a",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Timepiece Standard",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "951ee33be807932ed4018965",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Swift Standard",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "bbf0265f83ff1a73ca13aede",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Standard of the True Ally",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "7125f549ef0618fb98bd47c9",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Standard of the Sure-Footed",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "45dbcdf721c7d78cf9378776",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Stalwart's Banner",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "336c376134291466e9c1457b",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "336c376134291466e9c1457b",
+  "name": "Stalwart's Banner",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Stalwart's Banner"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "8f7871326876822b00fe86aa",
+  "name": "Stalwart's Banner (Greater)",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Stalwart's Banner"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "27fa938dba26b85b2ea14038",
+  "name": "Stalwart's Banner (Major)",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Stalwart's Banner"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "45dbcdf721c7d78cf9378776",
+  "name": "Standard of the Sure-Footed",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Standard of the Sure-Footed"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "7125f549ef0618fb98bd47c9",
+  "name": "Standard of the True Ally",
+  "why": "\"the banner's aura\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Standard of the True Ally"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bbf0265f83ff1a73ca13aede",
+  "name": "Swift Standard",
+  "why": "\"the banner's aura\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Swift Standard"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "0a414583f55252e6452c4c66",
+  "name": "Swift Standard (Greater)",
+  "why": "\"the banner's aura\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Swift Standard"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "aefa886554f1e952ac7fc600",
+  "name": "Swift Standard (Major)",
+  "why": "\"the banner's aura\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Swift Standard"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "951ee33be807932ed4018965",
+  "name": "Timepiece Standard",
+  "why": "\"the banner's aura\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Timepiece Standard"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "a1721ca36257342e9982a536",
+  "name": "Timepiece Standard (Major)",
+  "why": "\"the banner's aura\" had no aura; the text's own link already gives the effect",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Timepiece Standard"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.useEffects",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "6dd64f9a392dcc0aeccd5e4a",
+  "name": "Titan's Standard",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Titan's Standard"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "629bb797a2c6674b392276c0",
+  "name": "Vandal's Banner",
+  "why": "\"the banner's aura\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Vandal's Banner"
+    }
+   }
+  ]
+ },
+ {
+  "id": "52396f550bdc708f81e0d31b",
+  "name": "Zealous Banner",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Zealous Banner"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e6ba5aca0f6e7210284d3072",
+  "name": "Warpipes",
+  "why": "\"+1 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "performance",
+     "value": 1,
+     "predicate": [
+      "playing"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "0316586fdbc4848563116314",
+  "name": "Snare of Speed",
+  "why": "\"+2 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   },
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "2"
+   }
+  ]
+ },
+ {
+  "id": "f6a3327bede59eee37761ead",
+  "name": "Timpani of Panic",
+  "why": "\"+2 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "07980f6e94330b9ff8ca8911",
+  "name": "Wyvern Nafir",
+  "why": "\"+2 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "25a8dba9932c450f795b87e4",
+  "name": "Sturdy Neck Stock",
+  "why": "\"+1 circumstance bonus to AC against attacks while off-guard from flanking\": a toggle; Stretch out Stock had no effect",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "sturdy-neck-stock"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "armorClassBonus",
+     "modifierType": "circumstance",
+     "field": "ac",
+     "value": 1,
+     "predicate": [
+      "sturdy-neck-stock"
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Stretch Out Stock"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4f8baf0b60b10f72cfce80a4",
+  "name": "Sun Slayer",
+  "why": "\"(Hardness 6, HP 64\"; \"While you have this shield raised, you gain fire resistance 5\"",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 6
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 64,
+     "max": 64
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": 5,
+     "predicate": [
+      "self:shield:raised"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5988059c8c1ec2c4e214176",
+  "name": "Tiger Shield",
+  "why": "\"(Hardness 6, HP 56\"",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 6
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 56,
+     "max": 56
+    }
+   }
+  ]
+ },
+ {
+  "id": "d75f490291889a9c8cc7a87a",
+  "name": "Vanguard's Shield",
+  "why": "\"(Hardness 8, HP 84\"",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 8
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 84,
+     "max": 84
+    }
+   }
+  ]
+ },
+ {
+  "id": "a113b01259c509d1b519996c",
+  "name": "War Mage's Buckler",
+  "why": "\"(Hardness 6, HP 50\"",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 6
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 50,
+     "max": 50
+    }
+   }
+  ]
+ },
+ {
+  "id": "1d61355943bf9dedaf24fed2",
+  "name": "Vambrace of Gorum",
+  "why": "\"(Hardness 20, HP 160\"; Blade of Iron and Blood of Iron had no effects",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 20
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 160,
+     "max": 160
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Blade of Iron"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Blood of Iron"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6c92783f0567d17d1938a28b",
+  "name": "Thunder Mail",
+  "why": "\"it takes ... damage\": raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:concentrate,electricity,manipulate', 'standard', 'traits:concentrate,electricity,manipulate')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:concentrate,electricity,manipulate&quot;},&quot;tooltip&quot;:&quot;traits:concentrate,electricity,manipulate&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:concentrate,electricity,manipulate</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d8 electricity', 'standard', '1d8 electricity')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d8 electricity&quot;},&quot;tooltip&quot;:&quot;1d8 electricity&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d8 electricity</record-link>",
+    "reason": "raw code where the damage was"
+   }
+  ]
+ },
+ {
+  "id": "638b48ab88db3d869483d4e2",
+  "name": "Trusty Helmet",
+  "why": "\"You gain a +1 circumstance bonus to your AC against ranged attacks\" once hunkered down: nothing switched it on",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "hunker-down"
+   },
+   {
+    "set": "data.modifiers[0].data.modifierType",
+    "to": "circumstance"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "hunker-down",
+     "origin:item:ranged"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3cf4c9964b99ede3c6dabc65",
+  "name": "Ulfen Shieldbreaker",
+  "why": "\"If your attack was powerful enough to destroy the shield outright\": a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "ulfen-shieldbreaker"
+   }
+  ]
+ },
+ {
+  "id": "845fdbe087289891049ccd36",
+  "name": "Underbrush Cloak",
+  "why": "\"when in heavily forested areas\": a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "underbrush-cloak"
+   }
+  ]
+ },
+ {
+  "id": "a0027bd3559b6ea07913ce59",
+  "name": "Watcher's Armband",
+  "why": "\"+2 item bonus to your Perception DC against Deception checks to Lie to you\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "item",
+     "field": "perception",
+     "value": 2,
+     "predicate": [
+      "action:lie"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "e30f319e267f7bb47a5f3fd3",
+  "name": "Wilderness Weave",
+  "why": "\"This padded armor\": no armor group",
+  "ops": [
+   {
+    "set": "data.group",
+    "to": "Cloth"
+   }
+  ]
+ }
+]

@@ -1,0 +1,2406 @@
+[
+ {
+  "new": "effects",
+  "name": "Item Effect: Limning Gem",
+  "why": "\"a weapon it's applied to gains its inner radiance, shedding dim light in a 10-foot radius\"",
+  "from": "852dce7f8c79c8539a726d34",
+  "record": {
+   "description": "<p>Your weapon sheds dim light in a 10-foot radius.</p>",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "value": {
+      "range": "10",
+      "intensity": 1,
+      "color": "#ffffff",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Incendiary Plate",
+  "why": "\"The armor engulfs you in a vortex of living fire in a 15-foot emanation for 10 minutes\"",
+  "from": "2d5bf16df8e6505bdfd7e781",
+  "record": {
+   "description": "<p>A vortex of living fire surrounds you in a 15-foot emanation. Creatures that enter this aura or start their turn within it take 10d6 fire damage (DC 40 basic Reflex save). The area is difficult terrain for other creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "15",
+      "color": "#e25822",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Archon's Note",
+  "why": "\"Allies in the area gain a +1 status bonus to attack rolls and saving throws for 1 round\"",
+  "from": "e6d18501a0181aade779d1a7",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to attack rolls and saving throws for 1 round.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Hexwise Banner (Major)",
+  "why": "\"You and allies within the banner's aura\": \"resistance 10 to damage from spells\"",
+  "from": "e52ed01f5461695e216d86e7",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. You gain resistance 10 to damage from spells.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "a2228017ac46b0842b614bbb"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "spells 10"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Hexwise Banner",
+  "why": "\"You and allies within the banner's aura\": \"resistance 5 to damage from spells\"",
+  "from": "7b72abb97f3a9d3be72bfd11",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. You gain resistance 5 to damage from spells.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "124fc37f60ce6b2fa3d8d35a"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "spells 5"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Knave's Standard (Major)",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike against an off-guard target ... an additional 1d8 precision damage\"",
+  "from": "47be6e214eff22a2378cb108",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. Whenever you critically succeed with a Strike against an off-guard target, the Strike deals an additional 1d8 precision damage.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "5fc3af659244a93e153bd445"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d8 precision",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success",
+       "target:condition:off-guard"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Knave's Standard (Major)",
+  "why": "\"critically succeeds with a Strike against an off-guard target ... an additional 1d8 precision damage\"",
+  "from": "47be6e214eff22a2378cb108",
+  "record": {
+   "description": "<p>Whenever you critically succeed with a Strike against an off-guard target, the Strike deals an additional 1d8 precision damage.</p>",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d8 precision",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success",
+       "target:condition:off-guard"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Knave's Standard (Greater)",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike against an off-guard target ... an additional 1d6 precision damage\"",
+  "from": "8f6976b86d4ff3c20a30c957",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. Whenever you critically succeed with a Strike against an off-guard target, the Strike deals an additional 1d6 precision damage.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "e15887630b80477de05edbc4"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d6 precision",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success",
+       "target:condition:off-guard"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Knave's Standard (Greater)",
+  "why": "\"critically succeeds with a Strike against an off-guard target ... an additional 1d6 precision damage\"",
+  "from": "8f6976b86d4ff3c20a30c957",
+  "record": {
+   "description": "<p>Whenever you critically succeed with a Strike against an off-guard target, the Strike deals an additional 1d6 precision damage.</p>",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d6 precision",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success",
+       "target:condition:off-guard"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Knave's Standard",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike against an off-guard target ... an additional 1d4 precision damage\"",
+  "from": "e5a4280b25a1fe0a7d031062",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. Whenever you critically succeed with a Strike against an off-guard target, the Strike deals an additional 1d4 precision damage.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "41bc08fa8eb21fc984ec8451"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d4 precision",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success",
+       "target:condition:off-guard"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Blazing Banner (Major)",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike, the Strike deals an additional 1d8 persistent fire\"",
+  "from": "74abc67c19d2e1de7528b825",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. Whenever you critically succeed with a Strike, the Strike deals an additional 1d8 persistent fire damage.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "5f31340a5a984d3f9a0856c2"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d8 fire-persistent",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Blazing Banner (Major)",
+  "why": "\"critically succeeds with a Strike, the Strike deals an additional 1d8 persistent fire\"",
+  "from": "74abc67c19d2e1de7528b825",
+  "record": {
+   "description": "<p>Whenever you critically succeed with a Strike, the Strike deals an additional 1d8 persistent fire damage.</p>",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d8 fire-persistent",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Blazing Banner (Greater)",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike, the Strike deals an additional 1d6 persistent fire\"",
+  "from": "4a6779d132869e83a451cdff",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. Whenever you critically succeed with a Strike, the Strike deals an additional 1d6 persistent fire damage.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "8774a197d2b6f2e1fb09ed83"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d6 fire-persistent",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Blazing Banner (Greater)",
+  "why": "\"critically succeeds with a Strike, the Strike deals an additional 1d6 persistent fire\"",
+  "from": "4a6779d132869e83a451cdff",
+  "record": {
+   "description": "<p>Whenever you critically succeed with a Strike, the Strike deals an additional 1d6 persistent fire damage.</p>",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d6 fire-persistent",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Blazing Banner",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike, the Strike deals an additional 1d4 persistent fire\"",
+  "from": "a4a759c3f010123ad897bdf0",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. Whenever you critically succeed with a Strike, the Strike deals an additional 1d4 persistent fire damage.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "85b63da28d62ef587dc6024b"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d4 fire-persistent",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Banner of the Restful (Major)",
+  "why": "\"You and allies within the banner's aura\": \"a +3 item bonus to Perception DCs\"",
+  "from": "76fd1606418bfef0ca3f62e5",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. You gain a +3 item bonus to your Perception DC.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "c74fc87cb53dec5fd5befc7c"
+     }
+    },
+    {
+     "type": "saveDCBonus-item",
+     "field": "perception",
+     "value": 3
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Banner of the Restful (Major)",
+  "why": "\"a +3 item bonus to Perception DCs\"",
+  "from": "76fd1606418bfef0ca3f62e5",
+  "record": {
+   "description": "<p>You gain a +3 item bonus to your Perception DC.</p>",
+   "rules": [
+    {
+     "type": "saveDCBonus-item",
+     "field": "perception",
+     "value": 3
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Banner of the Restful (Greater)",
+  "why": "\"You and allies within the banner's aura\": \"a +2 item bonus to Perception DCs\"",
+  "from": "bbcd30cb8622ecac1df79491",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. You gain a +2 item bonus to your Perception DC.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "e24d9f864ef9c48d052bfbf0"
+     }
+    },
+    {
+     "type": "saveDCBonus-item",
+     "field": "perception",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Banner of the Restful (Greater)",
+  "why": "\"a +2 item bonus to Perception DCs\"",
+  "from": "bbcd30cb8622ecac1df79491",
+  "record": {
+   "description": "<p>You gain a +2 item bonus to your Perception DC.</p>",
+   "rules": [
+    {
+     "type": "saveDCBonus-item",
+     "field": "perception",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Banner of the Restful",
+  "why": "\"You and allies within the banner's aura\": \"a +1 item bonus to Perception DCs\"",
+  "from": "4a045d3ac970a810d3a899cd",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation. You gain a +1 item bonus to your Perception DC.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "23848973e749cc71cc37315d"
+     }
+    },
+    {
+     "type": "saveDCBonus-item",
+     "field": "perception",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Quickened Standard",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "b7c1abb7de52d08ec28a4283",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Flag of the Stronghold",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "fc704eaf3ddf3a26b1a0d1e7",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Beacon of the Wilds",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "1de214f24f32ae050101c7c4",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Banner of the Rising Star",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "d5aba7f9ae8e511124b984f1",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Banner of Piercing Shards",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "e0859254644e66f97577a6bb",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Banner of Creeping Death",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "79d6bcb4eba0000640bba95c",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Arcane Standard",
+  "why": "\"within the banner's aura\": a magical banner's 30-foot emanation, shown on the token",
+  "from": "b494ab2662a9ad707379098c",
+  "record": {
+   "description": "<p>The magical banner's aura is a 30-foot emanation.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "b494ab2662a9ad707379098c",
+  "name": "Arcane Standard",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Arcane Standard"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e0318bc1b3c8330b3c700ae6",
+  "name": "Arcane Standard (Greater)",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Arcane Standard"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "79d6bcb4eba0000640bba95c",
+  "name": "Banner of Creeping Death (Lesser)",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of Creeping Death"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d0542a9f77428456119fab13",
+  "name": "Banner of Creeping Death (Moderate)",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of Creeping Death"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "600fbe1ecc5d753a34c601b6",
+  "name": "Banner of Creeping Death (Greater)",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of Creeping Death"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b848713f706d01f5800e55bc",
+  "name": "Banner of Creeping Death (Major)",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of Creeping Death"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e0859254644e66f97577a6bb",
+  "name": "Banner of Piercing Shards",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of Piercing Shards"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "11a82975f445bbdf02f8f084",
+  "name": "Banner of Piercing Shards (Greater)",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of Piercing Shards"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "17be2fe757ca62a134277cb6",
+  "name": "Banner of Piercing Shards (Major)",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of Piercing Shards"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d5aba7f9ae8e511124b984f1",
+  "name": "Banner of the Rising Star",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button; \"regains ... Hit Points\": the healing was raw code",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of the Rising Star"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:concentrate,healing', 'standard', 'traits:concentrate,healing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:concentrate,healing&quot;},&quot;tooltip&quot;:&quot;traits:concentrate,healing&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:concentrate,healing</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('30', 'healing', '30 Healing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;30 Healing&quot;},&quot;tooltip&quot;:&quot;30 Healing&quot;,&quot;type&quot;:&quot;macro&quot;}\">30 Healing</record-link>",
+    "reason": "raw code where the healing was"
+   }
+  ]
+ },
+ {
+  "id": "1de214f24f32ae050101c7c4",
+  "name": "Beacon of the Wilds",
+  "why": "\"the banner's aura\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Beacon of the Wilds"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fc704eaf3ddf3a26b1a0d1e7",
+  "name": "Flag of the Stronghold",
+  "why": "\"the banner's aura\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Flag of the Stronghold"
+    }
+   }
+  ]
+ },
+ {
+  "id": "87bcf9fa3d0f29638148b384",
+  "name": "Flag of the Stronghold (Major)",
+  "why": "\"the banner's aura\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Flag of the Stronghold"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b7c1abb7de52d08ec28a4283",
+  "name": "Quickened Standard",
+  "why": "\"the banner's aura\" had no aura; its Activate needs a Use button",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Quickened Standard"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "4a045d3ac970a810d3a899cd",
+  "name": "Banner of the Restful",
+  "why": "\"You and allies within the banner's aura\": \"a +1 item bonus to Perception DCs\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of the Restful"
+    }
+   },
+   {
+    "set": "data.useEffects",
+    "to": []
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "bbcd30cb8622ecac1df79491",
+  "name": "Banner of the Restful (Greater)",
+  "why": "\"You and allies within the banner's aura\": \"a +2 item bonus to Perception DCs\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of the Restful (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "76fd1606418bfef0ca3f62e5",
+  "name": "Banner of the Restful (Major)",
+  "why": "\"You and allies within the banner's aura\": \"a +3 item bonus to Perception DCs\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Banner of the Restful (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a4a759c3f010123ad897bdf0",
+  "name": "Blazing Banner",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike, the Strike deals an additional 1d4 persistent fire\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Blazing Banner"
+    }
+   },
+   {
+    "set": "data.useEffects",
+    "to": []
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "4a6779d132869e83a451cdff",
+  "name": "Blazing Banner (Greater)",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike, the Strike deals an additional 1d6 persistent fire\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Blazing Banner (Greater)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 persistent fire",
+    "kind": "damage",
+    "formula": "1d6 fire",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "74abc67c19d2e1de7528b825",
+  "name": "Blazing Banner (Major)",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike, the Strike deals an additional 1d8 persistent fire\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Blazing Banner (Major)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "1d8 persistent fire",
+    "kind": "damage",
+    "formula": "1d8 fire",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "e5a4280b25a1fe0a7d031062",
+  "name": "Knave's Standard",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike against an off-guard target ... an additional 1d4 precision damage\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Knave's Standard"
+    }
+   },
+   {
+    "set": "data.useEffects",
+    "to": []
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "8f6976b86d4ff3c20a30c957",
+  "name": "Knave's Standard (Greater)",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike against an off-guard target ... an additional 1d6 precision damage\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Knave's Standard (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "47be6e214eff22a2378cb108",
+  "name": "Knave's Standard (Major)",
+  "why": "\"You and allies within the banner's aura\": \"critically succeeds with a Strike against an off-guard target ... an additional 1d8 precision damage\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Knave's Standard (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7b72abb97f3a9d3be72bfd11",
+  "name": "Hexwise Banner",
+  "why": "\"You and allies within the banner's aura\": \"resistance 5 to damage from spells\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Hexwise Banner"
+    }
+   },
+   {
+    "set": "data.useEffects",
+    "to": []
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "e52ed01f5461695e216d86e7",
+  "name": "Hexwise Banner (Major)",
+  "why": "\"You and allies within the banner's aura\": \"resistance 10 to damage from spells\" had no aura",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Aura: Hexwise Banner (Major)"
+    }
+   },
+   {
+    "set": "data.useEffects",
+    "to": []
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "e6e0fd4714d2ccd03c083040",
+  "name": "Dawnfire Beacon (Major)",
+  "why": "\"to all creatures within the banner's aura\": the aura is on the worn effect now, so no Use button",
+  "ops": [
+   {
+    "set": "data.useEffects",
+    "to": []
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "3f045803807bac201d77f223",
+  "name": "Item Effect: Dawnfire Beacon (Major)",
+  "why": "\"a +1 status bonus to saving throws against unholy effects to all creatures within the banner's aura\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#ffe08a",
+      "faction": "all",
+      "effectId": "3edc3621a39595dc26fafa71"
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:unholy"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "ea35ac8820edf19df9f7da27",
+  "name": "Bellows Pipes",
+  "why": "\"+1 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ba234cf8fec44effe2bf7ab6",
+  "name": "Blakenshipper",
+  "why": "\"+1 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f5b7ec7abd9130ed4aa347ab",
+  "name": "Booming Bell",
+  "why": "\"+1 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0806284b47572cbf1f763078",
+  "name": "Fife of the Faithful",
+  "why": "\"+1 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2c5054c34b0df458173f1422",
+  "name": "Sinuous Recorder",
+  "why": "\"+1 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "19d2b1321dd5a024f2c6ad3b",
+  "name": "Guangu of the Steppe",
+  "why": "\"+1 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "performance",
+     "value": 1,
+     "predicate": [
+      "playing"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ed346a353334405296028d4a",
+  "name": "Benthic Drums",
+  "why": "\"+2 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fb1769b4fb9cd6d9bbef1893",
+  "name": "Core Bugle",
+  "why": "\"+2 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e6d18501a0181aade779d1a7",
+  "name": "Horn of the Archon",
+  "why": "\"+2 item bonus to Performance checks while playing music with the instrument\": a toggle, as the other books' instruments; the allies' bonus had no effect",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "playing"
+    ]
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Archon's Note"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6f836bdbe9b53db39a0f8e3c",
+  "name": "Atlas Arcane",
+  "why": "\"+1 item bonus to Survival checks and any skill checks to Recall Knowledge, provided the checks are related to the location\": a toggle; Survival isn't only to Recall Knowledge",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "atlas-arcane"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "atlas-arcane"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fa8032ae6bba8e355baecf41",
+  "name": "Bismuth Armor",
+  "why": "\"+2 circumstance bonus to AC against the triggering attack\": always on, now a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "bismuth-armor"
+   }
+  ]
+ },
+ {
+  "id": "7b3012b876787f45760de736",
+  "name": "Cavalry Commander's Lance",
+  "why": "\"When mounted ... interacting with anyone loyal to the nation or cause\": a toggle; its predicate was misspelled",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "cavalry-commanders-lance"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "cavalry-commanders-lance"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f1d91cab5f75ca41339f1a20",
+  "name": "Doomsweeper",
+  "why": "\"+1 item bonus to Perception checks to notice any hidden hazards ... increasing to +2 if you are performing the Scout or Search exploration action\": a toggle, and +2 never came",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "doomsweeper"
+   },
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "perceptionBonus",
+      "modifierType": "item",
+      "field": "perception",
+      "value": 1,
+      "predicate": [
+       "doomsweeper"
+      ]
+     },
+     {
+      "type": "perceptionBonus",
+      "modifierType": "item",
+      "field": "perception",
+      "value": 2,
+      "predicate": [
+       "doomsweeper",
+       {
+        "or": [
+         "action:scout",
+         "action:search"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0d457e5be9c335d02de51c40",
+  "name": "Gravedigger's Call",
+  "why": "\"Perception checks to Seek haunts and to skill checks to determine the reasons for a haunt or spirit's existence\": a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "gravediggers-call"
+   }
+  ]
+ },
+ {
+  "id": "92f936a549ac7a1a8ba90208",
+  "name": "Lieutenant's Sash",
+  "why": "\"If you trigger a reaction ... +1 circumstance bonus to saving throws ... and to your AC\": a toggle; the save bonus was missing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "lieutenants-sash"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "lieutenants-sash"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a6e66bcd13cb601ea016bdf5",
+  "name": "Mageslayer",
+  "why": "\"an additional 1d6 spirit damage to any creature it Strikes that's capable of casting spells from the arcane tradition\": it was mental, always on and on every weapon; \"resistance 5 to damage from spells from the arcane tradition\" never matched",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "mageslayer"
+   },
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "1d6 spirit"
+   },
+   {
+    "set": "data.modifiers[0].data.damageType",
+    "to": "spirit"
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "item:type:spell",
+     "item:trait:arcane"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7342519e14578a618d7e8d40",
+  "name": "Marshal's Baton",
+  "why": "\"against troops, individual soldiers, and military leaders\": a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "marshals-baton"
+   }
+  ]
+ },
+ {
+  "id": "c72befcf2a3ac5489dfc3806",
+  "name": "Medic's Armband",
+  "why": "\"to change the attitudes of diseased, poisoned, and wounded creatures\": a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "medics-armband"
+   }
+  ]
+ },
+ {
+  "id": "2dda9b0a26c0ba1e2ddd2c1d",
+  "name": "Medic's Armband (Greater)",
+  "why": "\"to change the attitudes of diseased, poisoned, and wounded creatures\": a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "medics-armband"
+   }
+  ]
+ },
+ {
+  "id": "fc693c8f3d9b52419a3ae233",
+  "name": "Semaphore of Slanders",
+  "why": "\"+2 item bonus to Deception checks to do so\" (send false signals): a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "semaphore-of-slanders"
+   }
+  ]
+ },
+ {
+  "id": "fb91a2cf926173ea883478f6",
+  "name": "Eagle Wing",
+  "why": "\"Stealth checks you attempt while in the air\": nothing set it",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "eagle-wing:in-the-air"
+   }
+  ]
+ },
+ {
+  "id": "ba1bf9233300be6cf5d3fc0f",
+  "name": "Chain of Command",
+  "why": "\"+1 striking spiked chain\"; \"On a critical hit, the chain of command deals\": this weapon only; \"gains the nonlethal trait for 1 minute\"; \"with a DC of 22\"",
+  "ops": [
+   {
+    "set": "data.runes.striking",
+    "to": 1
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "chain-of-command:mercy"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Nonlethal",
+     "itemOnly": true,
+     "predicate": [
+      "chain-of-command:mercy"
+     ]
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "DC of 22",
+    "kind": "save",
+    "save": "will",
+    "dc": 22
+   }
+  ]
+ },
+ {
+  "id": "b9102beb7b6ecf9e5a2dc3fb",
+  "name": "Dazzling Shortbow",
+  "why": "\"+1 striking shortbow\"; \"critically hit ... must succeed at a DC 19 Fortitude save or be dazzled\"",
+  "ops": [
+   {
+    "set": "data.runes.striking",
+    "to": 1
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "The target must succeed at a DC 19 Fortitude save or be dazzled for 1 minute.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0cf7511e69d7272ae4cd1cba",
+  "name": "Grisly Brigandine",
+  "why": "\"+1 resilient studded leather armor\": it had leather armor's numbers",
+  "ops": [
+   {
+    "set": "data.acBonus",
+    "to": 2
+   },
+   {
+    "set": "data.dexCap",
+    "to": 3
+   },
+   {
+    "set": "data.strength",
+    "to": 1
+   },
+   {
+    "set": "data.baseItem",
+    "to": "studded-leather-armor"
+   }
+  ]
+ },
+ {
+  "id": "688a4f5f4defaf468a6a8201",
+  "name": "Dragon Shield",
+  "why": "\"(Hardness 8, HP 84\"",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 8
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 84,
+     "max": 84
+    }
+   }
+  ]
+ },
+ {
+  "id": "006353cdfe4eba345db19389",
+  "name": "Energized Shield (Lesser)",
+  "why": "\"(Hardness 8, HP 64\"",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 8
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 64,
+     "max": 64
+    }
+   }
+  ]
+ },
+ {
+  "id": "01ff462161a04e0b9dc94909",
+  "name": "Energized Shield (Moderate)",
+  "why": "A level 11 shield's moderate reinforcing rune on a steel shield (its HP was already 84, over a maximum of 20)",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 8
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 84,
+     "max": 84
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Shield Block",
+    "kind": "link",
+    "type": "feats",
+    "name": "Shield Block"
+   }
+  ]
+ },
+ {
+  "id": "9763ff9545179f9eb701a3d9",
+  "name": "Energized Shield (Greater)",
+  "why": "A level 15 shield's greater reinforcing rune on a steel shield (its HP was already 100, over a maximum of 20)",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 10
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 100,
+     "max": 100
+    }
+   }
+  ]
+ },
+ {
+  "id": "05d785b9eac5b5ab915f5fdd",
+  "name": "Energized Shield (Major)",
+  "why": "A level 19 shield's major reinforcing rune on a steel shield (its HP was already 104, over a maximum of 20)",
+  "ops": [
+   {
+    "set": "data.hardness",
+    "to": 10
+   },
+   {
+    "set": "data.hp",
+    "to": {
+     "value": 104,
+     "max": 104
+    }
+   }
+  ]
+ },
+ {
+  "id": "f10292d2b9a9db13f6f2fb41",
+  "name": "Battering Ammunition",
+  "why": "\"It deals bludgeoning damage instead of its normal damage type\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDamageType",
+     "value": "bludgeoning",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "7239dc0208a3e3adba13e5fe",
+  "name": "Horselord's Longbow",
+  "why": "\"While you are mounted, Strikes with this bow gain a +2 circumstance bonus to damage against unmounted creatures who are smaller than your mount\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "horselords-longbow"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "itemOnly": true,
+     "predicate": [
+      "horselords-longbow"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b0c53af98fde43dea3e6f389",
+  "name": "Jistkan War Crossbow",
+  "why": "\"ignoring the penalty for making a Strike within your second or third range increment ... gains the splash trait and deals 10 piercing splash damage\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "bolt-of-war"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "ignoreRangePenalty",
+     "modifierType": "none",
+     "field": "",
+     "value": 3,
+     "itemOnly": true,
+     "predicate": [
+      "bolt-of-war"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Splash",
+     "itemOnly": true,
+     "predicate": [
+      "bolt-of-war"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "10 piercing-splash",
+     "itemOnly": true,
+     "predicate": [
+      "bolt-of-war"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bea0b0b39967f6d47c145b1e",
+  "name": "Jistkan Colossus Crusher",
+  "why": "\"with a Strike from the Jistkan colossus crusher\": this weapon only; \"an additional 1d6 persistent force damage\"",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 persistent force",
+    "kind": "damage",
+    "formula": "1d6 force",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "f2540d2159b0c61eae191e4b",
+  "name": "Kithrender",
+  "why": "\"it deals 1d6 mental damage to all other enemies within 30 feet who consider the target an ally\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d6 mental",
+    "kind": "damage",
+    "formula": "1d6 mental"
+   }
+  ]
+ },
+ {
+  "id": "2d61b91c376c1f410c3327c6",
+  "name": "Locust Leather",
+  "why": "\"against Swarming Bites, Swarming Stings, and similar abilities from swarms\": it was always on",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:swarming-bites",
+       "action:swarming-stings",
+       "origin:trait:swarm"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "adc0e9165d3b008944e56b92",
+  "name": "Maul-spade",
+  "why": "\"adds its item bonus from weapon potency runes\": the bonus read nothing",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "dcdf9b4ff3f285fcef347587",
+  "name": "Draddeth's Edge",
+  "why": "\"an item bonus equal to the bonus it gains from any currently affixed potency rune to recovery checks\" (+2); \"Will +28\" rolled Perception",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "recoveryDC",
+     "modifierType": "none",
+     "field": "",
+     "value": -2
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "Will <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll(\\&quot;Perception\\&quot;, \\&quot;1d20+28\\&quot;, [], {}, \\&quot;perception\\&quot;);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+28&quot;},&quot;tooltip&quot;:&quot;+28&quot;,&quot;type&quot;:&quot;macro&quot;}\">+28</record-link>",
+    "to": "Will <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll(\\&quot;Will\\&quot;, \\&quot;1d20+28\\&quot;, [], {}, \\&quot;save\\&quot;);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;+28&quot;},&quot;tooltip&quot;:&quot;+28&quot;,&quot;type&quot;:&quot;macro&quot;}\">+28</record-link>",
+    "reason": "the Will button rolled Perception"
+   }
+  ]
+ },
+ {
+  "id": "2b43e1bc4cd9bdb405ccd1fe",
+  "name": "Admiral's Bicorne",
+  "why": "\"+2 item bonus to Intimidation and Sailing Lore checks\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "sailing lore",
+     "value": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "c0be3a1ea128d4e3fd2e6516",
+  "name": "Pristine Epaulets",
+  "why": "the Warfare Lore half of its +1 item bonus was missing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "warfare lore",
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "4b946b6c8221511506bd74e1",
+  "name": "Bloodstained Waistcoat",
+  "why": "\"Your flat check to remove persistent bleed damage is DC 10 instead of DC 15\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "persistentRecoveryDC",
+     "modifierType": "none",
+     "field": "bleed",
+     "value": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "49d2931d18c324c8dca543b0",
+  "name": "Boots of the Dead",
+  "why": "\"+1 item bonus to saving throws and DCs against forced movement\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "forced-movement"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "item",
+     "field": "fortitude",
+     "value": 1,
+     "predicate": [
+      "forced-movement"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "item",
+     "field": "reflex",
+     "value": 1,
+     "predicate": [
+      "forced-movement"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "0e626567f946e04a04febe43",
+  "name": "Golden Greaves",
+  "why": "\"+1 item bonus to your Fortitude DC against forced movement effects and to your Reflex DC against effects that would knock you prone\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "item",
+     "field": "fortitude",
+     "value": 1,
+     "predicate": [
+      "forced-movement"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "item",
+     "field": "reflex",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "action:trip",
+        "inflicts:prone"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "d8050fcd34e1ab7aaa3879b4",
+  "name": "Buoyant Buckle",
+  "why": "\"You gain a swim Speed equal to half your land Speed\" while inflated: a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "buoyant-buckle"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speed",
+     "modifierType": "none",
+     "field": "swim",
+     "value": "half",
+     "predicate": [
+      "buoyant-buckle"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b140abafceaea44b3a57d0cb",
+  "name": "Gas Mask of Clean Air",
+  "why": "\"+1 item bonus to saves against inhaled poisons, inhaled diseases, and olfactory effects\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "item:trait:olfactory",
+        {
+         "and": [
+          "item:trait:inhaled",
+          {
+           "or": [
+            "item:trait:disease",
+            "item:trait:poison"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "6c59175e59b946b6b5acf159",
+  "name": "Lifting Leather",
+  "why": "\"you can carry 2 more Bulk than normal before becoming encumbered\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "bulkLimit",
+     "modifierType": "none",
+     "field": "",
+     "value": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "cf8ada2382fd841867b1e6fe",
+  "name": "Locket of Love Left Behind",
+  "why": "\"+5-foot status bonus to your Speeds when you have the fleeing condition\"; \"the DC of recovery checks is reduced by 1\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speedBonus",
+     "modifierType": "status",
+     "field": "all-speeds",
+     "value": 5,
+     "predicate": [
+      "self:condition:fleeing"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "recoveryDC",
+     "modifierType": "none",
+     "field": "",
+     "value": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "9707af25d1a1035e5f9303ab",
+  "name": "Magical Medal (Griffon's Heart)",
+  "why": "\"+1 item bonus to saving throws against fear and mental effects\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "item:trait:fear",
+        "item:trait:mental"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "670c16f1a95d64ffe87b8ed4",
+  "name": "Motion-Seeking Lenses",
+  "why": "\"+1 item bonus to your Perception DC against Stealth checks to Hide or Sneak\"; \"You Seek with a +1 item bonus\": a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "motion-seeking-lenses"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "item",
+     "field": "perception",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "action:hide",
+        "action:sneak"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "modifierType": "item",
+     "field": "perception",
+     "value": 1,
+     "predicate": [
+      "motion-seeking-lenses",
+      "action:seek"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "9e1edb15a7a04947a57e9b5a",
+  "name": "Name Pendant",
+  "why": "\"When you wear your name pendant, you gain a +1 bonus to saving throws against spells and magical effects with the mental trait\"",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "worn"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "magical",
+      "item:trait:mental"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bafbd6faa9b468138b2600eb",
+  "name": "Magical Medal (Phoenix's Fire)",
+  "why": "\"regain 1 Hit Point\": the button dealt damage",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1 Hit Point', 'standard', '1 Hit Point')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1 Hit Point&quot;},&quot;tooltip&quot;:&quot;1 Hit Point&quot;,&quot;type&quot;:&quot;macro&quot;}\">1 Hit Point</record-link>",
+    "to": "1 Hit Point",
+    "reason": "a healing button that dealt damage"
+   },
+   {
+    "button": "data.description",
+    "find": "1 Hit Point",
+    "kind": "heal",
+    "formula": "1"
+   }
+  ]
+ },
+ {
+  "id": "425a5d50598b4ab2aba2f7e9",
+  "name": "Magical Medal (Unicorn's Purity)",
+  "why": "\"You regain an additional ... Hit Points\": raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:concentrate,healing,vitality', 'standard', 'traits:concentrate,healing,vitality')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:concentrate,healing,vitality&quot;},&quot;tooltip&quot;:&quot;traits:concentrate,healing,vitality&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:concentrate,healing,vitality</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6', 'healing', '4d6 Healing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 Healing&quot;},&quot;tooltip&quot;:&quot;4d6 Healing&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 Healing</record-link>",
+    "reason": "raw code where the healing was"
+   }
+  ]
+ },
+ {
+  "id": "f7ba90f1bce6e4623fbce002",
+  "name": "Mitigation Mail",
+  "why": "\"You restore ... Hit Points\": raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('shortLabel|traits:concentrate,healing,manipulate,vitality', 'standard', 'shortLabel|traits:concentrate,healing,manipulate,vitality')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;shortLabel|traits:concentrate,healing,manipulate,vitality&quot;},&quot;tooltip&quot;:&quot;shortLabel|traits:concentrate,healing,manipulate,vitality&quot;,&quot;type&quot;:&quot;macro&quot;}\">shortLabel|traits:concentrate,healing,manipulate,vitality</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('5d10+10', 'healing', '5d10+10 Healing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;5d10+10 Healing&quot;},&quot;tooltip&quot;:&quot;5d10+10 Healing&quot;,&quot;type&quot;:&quot;macro&quot;}\">5d10+10 Healing</record-link>",
+    "reason": "raw code where the healing was"
+   }
+  ]
+ },
+ {
+  "id": "9e56c3934ba6c53c84f20e79",
+  "name": "Mitigation Mail (Greater)",
+  "why": "\"You restore ... Hit Points\": raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('shortLabel|traits:concentrate,healing,manipulate,vitality', 'standard', 'shortLabel|traits:concentrate,healing,manipulate,vitality')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;shortLabel|traits:concentrate,healing,manipulate,vitality&quot;},&quot;tooltip&quot;:&quot;shortLabel|traits:concentrate,healing,manipulate,vitality&quot;,&quot;type&quot;:&quot;macro&quot;}\">shortLabel|traits:concentrate,healing,manipulate,vitality</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('8d10+15', 'healing', '8d10+15 Healing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;8d10+15 Healing&quot;},&quot;tooltip&quot;:&quot;8d10+15 Healing&quot;,&quot;type&quot;:&quot;macro&quot;}\">8d10+15 Healing</record-link>",
+    "reason": "raw code where the healing was"
+   }
+  ]
+ },
+ {
+  "id": "7fb68ef99377e94336f4fde3",
+  "name": "Mitigation Mail (Major)",
+  "why": "\"You restore ... Hit Points\": raw code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('shortLabel|traits:concentrate,healing,manipulate,vitality', 'standard', 'shortLabel|traits:concentrate,healing,manipulate,vitality')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;shortLabel|traits:concentrate,healing,manipulate,vitality&quot;},&quot;tooltip&quot;:&quot;shortLabel|traits:concentrate,healing,manipulate,vitality&quot;,&quot;type&quot;:&quot;macro&quot;}\">shortLabel|traits:concentrate,healing,manipulate,vitality</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('11d10+20', 'healing', '11d10+20 Healing')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;11d10+20 Healing&quot;},&quot;tooltip&quot;:&quot;11d10+20 Healing&quot;,&quot;type&quot;:&quot;macro&quot;}\">11d10+20 Healing</record-link>",
+    "reason": "raw code where the healing was"
+   }
+  ]
+ },
+ {
+  "id": "2d5bf16df8e6505bdfd7e781",
+  "name": "Incendiary Plate",
+  "why": "\"a vortex of living fire in a 15-foot emanation for 10 minutes\" had no aura",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Incendiary Plate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "852dce7f8c79c8539a726d34",
+  "name": "Limning Gem",
+  "why": "\"shedding dim light in a 10-foot radius\" had no light",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Item Effect: Limning Gem"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f858556a6bd70722f928e60e",
+  "name": "Bedroll of Deep Slumber",
+  "why": "its effect needs a Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "70049743720ea0682f6109f9",
+  "name": "Bottle of Infinite Dust",
+  "why": "\"This has the effects of mist\": no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "mist",
+    "kind": "link",
+    "type": "spells",
+    "name": "Mist"
+   }
+  ]
+ },
+ {
+  "id": "045793c52fd0459061f43b18",
+  "name": "Satchel of Numberless Seeds",
+  "why": "\"casts protector tree\": no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "protector tree",
+    "kind": "link",
+    "type": "spells",
+    "name": "Protector Tree"
+   }
+  ]
+ },
+ {
+  "id": "db88799eeba48993dc91a319",
+  "name": "Shining Hackle",
+  "why": "\"This effect lasts until you Dismiss it\": the bright light of its Activate was on whenever it was worn",
+  "ops": [
+   {
+    "remove": "data.equipEffect"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Item Effect: Shining Hackle"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,673 @@
+[
+ {
+  "new": "effects",
+  "name": "Ensnare (Critical Failure)",
+  "why": "\"on a critical failure, the target is immobilized for 1 round and the penalty to Speed lasts for 1 minute\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/druid/entwined-thorns.webp",
+   "description": "<p>You take a –10-foot status penalty to your Speed.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Stance: Broadcast Stance",
+  "why": "\"The gosreg's unsettled aura extends to 60 feet\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/debuffs/mind-shock.webp",
+   "description": "<p>Your unsettled aura extends to 60 feet and blocks all other creatures' telepathy in it, and your Mind Bolt can affect any number of targets in 60 feet. This ends when you use your claw Strike, leave your space, or are knocked prone.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#8E26D8",
+      "faction": "all",
+      "effectId": "7a6f4df65cc5d95610a0b9a6"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Gnomish Shift",
+  "why": "\"The gnome bard gains resistance 2 to the triggering damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/warlock/arcane-vortex.webp",
+   "description": "<p>You gain resistance 2 to all damage against the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "all-damage 2"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Archon's Protection (Resistance 20)",
+  "why": "\"The ally gains resistance 20 to all damage against the triggering damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/paladin/golden-shield-of-protection.webp",
+   "description": "<p>You gain resistance 20 to all damage against the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "all-damage 20"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Coil",
+  "why": "\"While Coiled, the reach of its fangs is 10 feet and it has the Reactive Strike reaction.\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/death/venomous-serpent.webp",
+   "description": "<p>Your fangs have a reach of 10 feet, and you have the Reactive Strike reaction. You uncoil after you Strike with your fangs.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weaponTrait",
+     "value": "Reach-10",
+     "data": {
+      "predicate": [
+       "item:slug:fangs"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Sudden Retreat",
+  "why": "\"Swims with a +10-foot circumstance bonus to its swim Speed. It gains a +2 circumstance bonus to AC against reactions triggered by this movement.\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/liquids/water-wave-spell.webp",
+   "description": "<p>You gain a +10-foot circumstance bonus to your swim Speed, and a +2 circumstance bonus to AC against reactions triggered by this movement.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedBonus-circumstance",
+     "field": "swim",
+     "value": 10
+    },
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "trigger:movement"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mark Quarry",
+  "why": "\"The hand gains a +1 circumstance bonus to ... damage rolls when it Strikes its quarry\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/monster-hands/clawed-monster-hand-5.webp",
+   "description": "<p>The giant crawling hand has marked you as its quarry.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "mark-quarry"
+    }
+   ]
+  }
+ },
+ {
+  "id": "39a73c0890a2dcb359d55f62",
+  "name": "Ensnare",
+  "why": "A Speed penalty of value type \"object\" is never counted",
+  "ops": [
+   {
+    "set": "rules[0].valueType",
+    "to": "number"
+   }
+  ]
+ },
+ {
+  "id": "8064cb784d896923a37c9cf4",
+  "name": "Graveknight's Curse",
+  "why": "\"Stage 2 ... –10-foot status penalty to Speeds\": untyped, never counted, and meant for stage 2 only",
+  "ops": [
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "valueType": "number",
+     "value": "10",
+     "data": {
+      "predicate": [
+       {
+        "gte": [
+         "self:condition:graveknights-curse",
+         2
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "af7af76ca1ee9ed67317e1ca",
+  "name": "Frost Drake",
+  "why": "\"If the Strike hits, it deals an additional 1d6 damage\": only the reaction's Strike. A creature's sheet has no toggles, and an ability's own name counts as its toggle, so this was always on",
+  "ops": [
+   {
+    "set": "data.actions[Retaliatory Strike].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Retaliatory Strike].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Retaliatory Strike].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "3796adf208db0d4ed5568e8d",
+  "name": "Frost Giant",
+  "why": "\"breathes out a 15-foot cone\": the area's shape was lost",
+  "ops": [
+   {
+    "mend": "data.actions[Chill Breath].data.description",
+    "find": "a 15 feet of",
+    "to": "a 15-foot cone of",
+    "reason": "the area code lost its shape; the next sentence says \"Each creature in the cone\""
+   }
+  ]
+ },
+ {
+  "id": "49267acd147bb273fa65ac95",
+  "name": "Gancanagh",
+  "why": "\"They take a -2 circumstance penalty to saving throws against effects that create some form of smoke\": it had no modifier; Change Shape's damage die read an option nothing sets",
+  "ops": [
+   {
+    "push": "data.actions[Vulnerable to Smoke].data.modifiers",
+    "row": {
+     "type": "savePenalty",
+     "modifierType": "circumstance",
+     "field": "all",
+     "active": false,
+     "value": 2
+    }
+   },
+   {
+    "set": "data.actions[Vulnerable to Smoke].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Change Shape].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "81ddacd03eecc2d38c5a8584",
+  "name": "Ghoul Soldier",
+  "why": "\"Stage 3 as stage 2\" had neither the damage nor the condition; \"a hidden treasure\" isn't the condition",
+  "ops": [
+   {
+    "set": "data.actions[Ghoul Whispers].data.affliction.stages[2].damage",
+    "to": [
+     "2d6 void"
+    ]
+   },
+   {
+    "set": "data.actions[Ghoul Whispers].data.affliction.stages[2].conditions",
+    "to": [
+     {
+      "name": "Sickened",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "unlink": "data.actions[Grave Knowledge].data.description",
+    "find": "Hidden"
+   }
+  ]
+ },
+ {
+  "id": "55615159ae837999f7042774",
+  "name": "Ghoul Stalker",
+  "why": "\"Stage 3 as stage 2\" had neither the damage nor the condition; \"a hidden treasure\" isn't the condition",
+  "ops": [
+   {
+    "set": "data.actions[Ghoul Whispers].data.affliction.stages[2].damage",
+    "to": [
+     "2d6 void"
+    ]
+   },
+   {
+    "set": "data.actions[Ghoul Whispers].data.affliction.stages[2].conditions",
+    "to": [
+     {
+      "name": "Sickened",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "unlink": "data.actions[Grave Knowledge].data.description",
+    "find": "Hidden"
+   }
+  ]
+ },
+ {
+  "id": "75b12c8c2af1e55b42426605",
+  "name": "Giant Animated Statue",
+  "why": "\"its construct armor breaks and its Armor Class is reduced to 22\" was always counted (AC 22, not 26); the coals' fire damage went on the stone fist too; Burn Alive's button had raw code",
+  "ops": [
+   {
+    "set": "data.actions[Construct Armor (Hardness 10)].data.modifiers[0].data.predicate",
+    "to": [
+     "self:condition:broken"
+    ]
+   },
+   {
+    "set": "data.actions[Construct Armor (Hardness 10)].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Construct Armor (Hardness 10)].data.effects",
+    "row": {
+     "name": "Broken"
+    }
+   },
+   {
+    "set": "data.actions[Brazier].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:flaming-coal"
+    ]
+   },
+   {
+    "set": "data.actions[Brazier].data.toggleable",
+    "to": false
+   },
+   {
+    "unlink": "data.actions[Burn Alive].data.description",
+    "find": "3d8[fire],1d8 persistent fire"
+   },
+   {
+    "mend": "data.actions[Burn Alive].data.description",
+    "find": "3d8[fire],1d8 persistent fire",
+    "to": "3d8 fire and 1d8 persistent fire",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Burn Alive].data.description",
+    "find": "3d8 fire and 1d8 persistent fire",
+    "kind": "damage",
+    "formula": "3d8 fire and 1d8 persistent fire"
+   }
+  ]
+ },
+ {
+  "id": "9876c746c299f4216b00d346",
+  "name": "Giant Crawling Hand",
+  "why": "\"a +1 circumstance bonus to ... damage rolls when it Strikes its quarry\" was on every Strike; the mark now goes on the quarry",
+  "ops": [
+   {
+    "set": "data.actions[Mark Quarry].data.modifiers[2].data.predicate",
+    "to": [
+     "target:mark:mark-quarry"
+    ]
+   },
+   {
+    "set": "data.actions[Mark Quarry].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Mark Quarry].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Mark Quarry].data.modifiers[1].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Mark Quarry].data.modifiers[1].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Mark Quarry].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Mark Quarry].data.effects",
+    "row": {
+     "name": "Mark Quarry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "99ab1fecf2b1d12f86ff535a",
+  "name": "Giant Flytrap",
+  "why": "Focused Assault's \"additional 1d8 damage for every leaf beyond the first\" was on every Strike; \"four leaf Strikes at a -2 penalty\" had no modifier; Swallow Whole's button had raw code",
+  "ops": [
+   {
+    "set": "data.actions[Focused Assault].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Focused Assault].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Focused Assault].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Hungry Flurry].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "none",
+     "field": "all",
+     "active": false,
+     "value": 2
+    }
+   },
+   {
+    "set": "data.actions[Hungry Flurry].data.toggleable",
+    "to": false
+   },
+   {
+    "unlink": "data.actions[Swallow Whole].data.description",
+    "find": "2d8 + 3)[bludgeoning],(2d6 acid Damage"
+   },
+   {
+    "mend": "data.actions[Swallow Whole].data.description",
+    "find": "2d8 + 3)[bludgeoning],(2d6 acid Damage",
+    "to": "2d8+3 bludgeoning plus 2d6 acid",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Swallow Whole].data.description",
+    "find": "2d8+3 bludgeoning plus 2d6 acid",
+    "kind": "damage",
+    "formula": "2d8+3 bludgeoning + 2d6 acid"
+   }
+  ]
+ },
+ {
+  "id": "03bfee77a243231a07225614",
+  "name": "Giant Gecko",
+  "why": "\"If a giant gecko attempts an Athletics check to Climb and critically fails, it gets a failure instead\": it applied to every Athletics check",
+  "ops": [
+   {
+    "set": "data.actions[Uncanny Climber].data.modifiers[0].data.predicate",
+    "to": [
+     "action:climb"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e441d12eb83dfd6ddbe62e8e",
+  "name": "Giant Hippocampus",
+  "why": "\"+2 circumstance bonus to AC against reactions triggered by this movement\" was always on its AC, and the +10 feet was missing",
+  "ops": [
+   {
+    "set": "data.actions[Sudden Retreat].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Sudden Retreat].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Sudden Retreat].data.effects",
+    "row": {
+     "name": "Sudden Retreat"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7440fa5f5cfde7dbec8b0f5",
+  "name": "Giant Monitor Lizard",
+  "why": "\"it gains a +2 circumstance bonus to this attack roll\" had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Lurching Charge].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "active": false,
+     "value": 2
+    }
+   },
+   {
+    "set": "data.actions[Lurching Charge].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "fae6992e3fdc15076ca2b39a",
+  "name": "Giant Moray Eel",
+  "why": "\"gains a +2 circumstance bonus to its Swallow Whole attempts\" had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Pharyngeal Jaws].data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "athletics",
+     "active": false,
+     "value": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "f22a1d5964b75ff0d6a0bd35",
+  "name": "Giant Rat",
+  "why": "Its jaws named Filth Fever; its disease is Putrid Plague; the stage's text had raw code",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.attackEffects[0]",
+    "to": "Putrid Plague"
+   },
+   {
+    "set": "data.attacks[0].data.attackEffectsLabel",
+    "to": "(plus Putrid Plague)"
+   },
+   {
+    "set": "data.actions[Putrid Plague].data.affliction.stages[1].text",
+    "to": "Sickened 1 (1 day)"
+   }
+  ]
+ },
+ {
+  "id": "8d19afb2f93b3b4584b8710b",
+  "name": "Giant Viper",
+  "why": "\"While Coiled, the reach of its fangs is 10 feet\" had nothing to apply",
+  "ops": [
+   {
+    "set": "data.actions[Coil].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Coil].data.effects",
+    "row": {
+     "name": "Coil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bfd645184946082407d12270",
+  "name": "Giylea",
+  "why": "\"The ally gains resistance 20 to all damage against the triggering damage\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Archon's Protection].data.effects",
+    "row": {
+     "name": "Archon's Protection (Resistance 20)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9ae2bd362c0747236b611b4f",
+  "name": "Gnome Bard",
+  "why": "\"The gnome bard gains resistance 2 to the triggering damage\" was always on",
+  "ops": [
+   {
+    "set": "data.actions[Gnomish Shift].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Gnomish Shift].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Gnomish Shift].data.effects",
+    "row": {
+     "name": "Gnomish Shift"
+    }
+   }
+  ]
+ },
+ {
+  "id": "353d347d2684fee8992f16fa",
+  "name": "Gongorinan",
+  "why": "\"the forms hidden there\" isn't the condition",
+  "ops": [
+   {
+    "unlink": "data.actions[Disquieting Display].data.description",
+    "find": "Hidden"
+   }
+  ]
+ },
+ {
+  "id": "9f8c6f6ae0a9b1b157d0a67d",
+  "name": "Gosreg",
+  "why": "\"The gosreg's unsettled aura extends to 60 feet\" had nothing to apply; Change Shape's damage die read an option nothing sets",
+  "ops": [
+   {
+    "set": "data.actions[Broadcast Stance].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Broadcast Stance].data.effects",
+    "row": {
+     "name": "Stance: Broadcast Stance"
+    }
+   },
+   {
+    "set": "data.actions[Change Shape].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "8486fa8047c036b778ac643a",
+  "name": "Gourd Leshy",
+  "why": "\"1d8 Hit Points\" rolled as damage; the critical failure's 1-minute penalty had no effect",
+  "ops": [
+   {
+    "unlink": "data.actions[Verdant Burst].data.description",
+    "find": "1d8 Hit Points"
+   },
+   {
+    "button": "data.actions[Verdant Burst].data.description",
+    "find": "1d8 Hit Points",
+    "kind": "heal",
+    "formula": "1d8"
+   },
+   {
+    "push": "data.actions[Ensnare].data.effects",
+    "row": {
+     "name": "Ensnare (Critical Failure)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "08e0e920fe5b3fe3a8e8faa7",
+  "name": "Graveknight",
+  "why": "Roll code left in the text; \"access to the critical specialization effects\" needs the weapons' groups",
+  "ops": [
+   {
+    "mend": "data.actions[Devastating Blast].data.description",
+    "find": " #recharge Devastating Blast rounds",
+    "to": " rounds",
+    "reason": "roll flavor code left in the text"
+   },
+   {
+    "set": "data.attacks[Frost Greatsword].data.group",
+    "to": "sword"
+   },
+   {
+    "set": "data.attacks[Frost Composite Longbow].data.group",
+    "to": "bow"
+   }
+  ]
+ },
+ {
+  "id": "9d982b4d3d3b625fda7c65dc",
+  "name": "Great Cyclops",
+  "why": "\"the Strike's damage is increased to 3d10+20\" from 2d10+13 is 1d10+7, not 1d10, and it was on every Strike",
+  "ops": [
+   {
+    "set": "data.actions[Powerful Charge].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Powerful Charge].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Powerful Charge].data.modifiers[0].data.value",
+    "to": "1d10+7"
+   },
+   {
+    "set": "data.actions[Powerful Charge].data.toggleable",
+    "to": false
+   }
+  ]
+ }
+]

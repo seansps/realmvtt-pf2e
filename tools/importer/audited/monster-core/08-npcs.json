@@ -1,0 +1,1235 @@
+[
+ {
+  "new": "effects",
+  "name": "Smoke (In the Aura)",
+  "why": "\"Creatures within the aura are concealed to those outside it, and creatures outside the aura are concealed to creatures within it.\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/air/fog-gas-smoke-blue-gray.webp",
+   "description": "<p>You're in a nightmare's smoke: you're concealed to creatures outside it, and they're concealed to you.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Conductive Downpour",
+  "why": "\"Rain falls in a 60-foot emanation, centered on the oni, for 1 minute ... Creatures in the aura gain weakness 10 to electricity\"",
+  "record": {
+   "portrait": "/icons/fantasy/features/classes/storm.webp",
+   "description": "<p>Rain falls in a 60-foot emanation around you. Creatures in it gain weakness 10 to electricity.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#2664D8",
+      "faction": "all",
+      "effectId": "f087ae074b6e760cf9326b1c"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Bean Panic (Island Oni)",
+  "why": "\"While frightened this way, their weakness to spirit damage is increased by 5\"",
+  "record": {
+   "portrait": "/icons/fantasy/consumables/vegetable/peas-pod-green.webp",
+   "description": "<p>While frightened by the beans, your weakness to spirit damage is 25. Remove this effect when you're no longer frightened.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weakness",
+     "value": "spirit 25"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fiendish Temptation",
+  "why": "\"Once during the hour, the creature can roll an attack roll or saving throw twice and use the higher result.\"",
+  "record": {
+   "portrait": "/icons/fantasy/creatures/unholy/demon-fire-imp.webp",
+   "description": "<p>Once during the hour, you can roll an attack roll or saving throw twice and use the higher result. Remove this effect once you've done so.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "strike-attack-roll",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       "action:fiendish-temptation"
+      ]
+     }
+    },
+    {
+     "type": "rollTwice",
+     "field": "saving-throw",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       "action:fiendish-temptation"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Wings of Flame",
+  "why": "\"They gain a fly Speed of 35 feet for 1 minute. The flames also create an aura in a 5-foot emanation around the ifrit.\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/wings/fiery-feathered-wing.webp",
+   "description": "<p>You have a fly Speed of 35 feet, and any creature that ends its turn within 5 feet of you takes 2d6 fire damage (DC 25 basic Reflex save).</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": 35
+    },
+    {
+     "type": "aura",
+     "value": {
+      "range": "5",
+      "color": "#FF6A00",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Formation",
+  "why": "\"When it's adjacent to at least two other allies ... a +1 circumstance bonus to AC and saving throws. This bonus increases to +2 to Reflex saves against area effects.\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/goblin/goblin-war-formation.webp",
+   "description": "<p>While you're adjacent to at least two other allies, you gain a +1 circumstance bonus to AC and saving throws. This bonus increases to +2 to Reflex saves against area effects.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "reflex",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "area-effect"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Sprint",
+  "why": "\"It has a +20-foot circumstance bonus to its Speed during these Strides.\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/buffs/blazing-speed.webp",
+   "description": "<p>You have a +20-foot circumstance bonus to your Speed during these Strides.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedBonus-circumstance",
+     "value": 20
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Rush",
+  "why": "\"During the Stride, the grizzly bear gains a +10-foot circumstance bonus to its Speed.\"",
+  "record": {
+   "portrait": "/icons/fantasy/commodities/treasure/figurine-bear.webp",
+   "description": "<p>You gain a +10-foot circumstance bonus to your Speed during this Stride.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedBonus-circumstance",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Clinging Suckers",
+  "why": "\"it takes a –5-foot status penalty to its Speeds while the grindylow is attached\"",
+  "record": {
+   "portrait": "/icons/fantasy/commodities/biological/tentacle-pink.webp",
+   "description": "<p>You take a –5-foot status penalty to your Speeds while the grindylow is attached to you.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 5
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Sudden Retreat",
+  "why": "\"Swims with a +10-foot circumstance bonus to its swim Speed. It gains a +2 circumstance bonus to AC against reactions triggered by this movement.\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/liquids/water-wave-spell.webp",
+   "description": "<p>You gain a +10-foot circumstance bonus to your swim Speed, and a +2 circumstance bonus to AC against reactions triggered by this movement.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedBonus-circumstance",
+     "field": "swim",
+     "value": 10
+    },
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "trigger:movement"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "6106e220b19cc74fbf03a6eb",
+  "name": "Take Them Down!",
+  "why": "\"until the end of the hryngar taskmaster's next turn\": it counted the ally's own turns",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "72bc436fe1d5704f42324ba3",
+  "name": "Aura: Smoke",
+  "why": "\"Creatures within the aura are concealed to those outside it\": the aura gave nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "d1555388abca5a1460febef6"
+   }
+  ]
+ },
+ {
+  "id": "39075e3c8c0873b47dbdeec1",
+  "name": "Hippocampus",
+  "why": "\"+2 circumstance bonus to AC against reactions triggered by this movement\" was always on its AC, and the +10 feet was missing",
+  "ops": [
+   {
+    "set": "data.actions[Sudden Retreat].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Sudden Retreat].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Sudden Retreat].data.effects",
+    "row": {
+     "name": "Sudden Retreat"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e4b5ea1771d3b222eb93d01f",
+  "name": "Greater Hell Hound",
+  "why": "\"extra damage to creatures within the reach of at least two of\" its allies was on every Strike. A creature's sheet has no toggles, and an ability's own name counts as its toggle, so this was always on",
+  "ops": [
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Pack Attack].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "608845314ff80e7d6edc74bb",
+  "name": "Guard Dog",
+  "why": "\"extra damage to creatures within the reach of at least two of\" its allies was on every Strike. A creature's sheet has no toggles, and an ability's own name counts as its toggle, so this was always on",
+  "ops": [
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Pack Attack].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "43047aeb1e3ce75c75acba19",
+  "name": "Hell Hound",
+  "why": "\"extra damage to creatures within the reach of at least two of\" its allies was on every Strike. A creature's sheet has no toggles, and an ability's own name counts as its toggle, so this was always on",
+  "ops": [
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Pack Attack].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "d4d0a03fa51dba76bd92e67e",
+  "name": "Hyaenodon",
+  "why": "\"extra damage to creatures within the reach of at least two of\" its allies was on every Strike. A creature's sheet has no toggles, and an ability's own name counts as its toggle, so this was always on",
+  "ops": [
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Pack Attack].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "847628005a5403da6b3a22f9",
+  "name": "Hyena",
+  "why": "\"extra damage to creatures within the reach of at least two of\" its allies was on every Strike. A creature's sheet has no toggles, and an ability's own name counts as its toggle, so this was always on",
+  "ops": [
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Pack Attack].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "5d2b8d525b4a3e7ec44ca7b6",
+  "name": "Grindylow",
+  "why": "\"it takes a –5-foot status penalty to its Speeds while the grindylow is attached\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Clinging Suckers].data.effects",
+    "row": {
+     "name": "Clinging Suckers"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a73d784fc9b6f6500f678aba",
+  "name": "Grizzly Bear",
+  "why": "\"+2 circumstance bonus to damage rolls against creatures it has grabbed\" and Rush's +10 feet were always on",
+  "ops": [
+   {
+    "set": "data.actions[Mauler].data.modifiers[0].data.predicate",
+    "to": [
+     "target:condition:grabbed"
+    ]
+   },
+   {
+    "set": "data.actions[Mauler].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Rush].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Rush].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Rush].data.effects",
+    "row": {
+     "name": "Rush"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2561f811f9882d122ee99aac",
+  "name": "Guthallath",
+  "why": "\"hits with an attack and rolls a natural 19\": every hit was a critical hit; the Strike's note lost two links",
+  "ops": [
+   {
+    "set": "data.actions[Powerful Blows].data.modifiers[0].data.predicate",
+    "to": [
+     "check:total:natural:19"
+    ]
+   },
+   {
+    "mend": "data.attacks[Fist].data.description",
+    "find": "either  or  when",
+    "to": "either Improved Grab or Improved Push when",
+    "reason": "two links were lost; the Strike lists Improved Grab and Improved Push"
+   }
+  ]
+ },
+ {
+  "id": "f3ab266e894d4e2f2cce4927",
+  "name": "Gylou",
+  "why": "Change Shape's damage die read an option nothing sets",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "0d747796a19563a098e77a5d",
+  "name": "Hadrosaurid",
+  "why": "\"+20-foot circumstance bonus to its Speed during these Strides\" was always on",
+  "ops": [
+   {
+    "set": "data.actions[Sprint].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Sprint].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Sprint].data.effects",
+    "row": {
+     "name": "Sprint"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bbd5852866b4f930896b6c4a",
+  "name": "Halfling Street Watcher",
+  "why": "\"to find hidden or undetected creatures\": two target options that don't exist",
+  "ops": [
+   {
+    "set": "data.actions[Keen Eyes].data.modifiers[0].data.predicate",
+    "to": [
+     "action:seek",
+     {
+      "lte": [
+       "target:distance",
+       30
+      ]
+     },
+     {
+      "or": [
+       "target:condition:hidden",
+       "target:condition:undetected"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c640ab66c2a97b08776b59cb",
+  "name": "Halfling Troublemaker",
+  "why": "\"a +2 circumstance bonus when using the Seek action to find hidden or undetected creatures within 30 feet\" had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Keen Eyes].data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "modifierType": "circumstance",
+     "field": "perception",
+     "value": 2,
+     "predicate": [
+      "action:seek",
+      {
+       "lte": [
+        "target:distance",
+        30
+       ]
+      },
+      {
+       "or": [
+        "target:condition:hidden",
+        "target:condition:undetected"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b6e67bfd0b6ee0f2e8c0352e",
+  "name": "Hobgoblin Archer",
+  "why": "\"+1 circumstance bonus to AC and saving throws\": the AC was always on and the saves' +1 was missing; \"The first time the archer hits with a crossbow attack in a round\" was on every Strike",
+  "ops": [
+   {
+    "set": "data.actions[Formation].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Formation].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Formation].data.effects",
+    "row": {
+     "name": "Formation"
+    }
+   },
+   {
+    "set": "data.actions[Crossbow Precision].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Crossbow Precision].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Crossbow Precision].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "fd5910904b7225263bdf4821",
+  "name": "Hobgoblin General",
+  "why": "\"+1 circumstance bonus to AC and saving throws\": the AC was always on and the saves' +1 was missing; its critical specialization needs the glaive's group",
+  "ops": [
+   {
+    "set": "data.actions[Formation].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Formation].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Formation].data.effects",
+    "row": {
+     "name": "Formation"
+    }
+   },
+   {
+    "set": "data.attacks[Glaive].data.group",
+    "to": "polearm"
+   }
+  ]
+ },
+ {
+  "id": "6cee8148088824336e9421d0",
+  "name": "Hobgoblin Soldier",
+  "why": "\"+1 circumstance bonus to AC and saving throws\": the AC was always on and the saves' +1 was missing",
+  "ops": [
+   {
+    "set": "data.actions[Formation].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Formation].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Formation].data.effects",
+    "row": {
+     "name": "Formation"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2f9fe765dd4aded1ee090c67",
+  "name": "Horned Dragon (Adult, Spellcaster)",
+  "why": "\"makes a tail Strike at the creature with a –2 penalty\" had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Twisting Tail].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "none",
+     "field": "all",
+     "active": false,
+     "value": 2
+    }
+   },
+   {
+    "set": "data.actions[Twisting Tail].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "d8159502e49d8e9f61f41d5b",
+  "name": "Horned Dragon (Adult)",
+  "why": "\"makes a tail Strike at the creature with a –2 penalty\" had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Twisting Tail].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "none",
+     "field": "all",
+     "active": false,
+     "value": 2
+    }
+   },
+   {
+    "set": "data.actions[Twisting Tail].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "e7901f04e54136082105a400",
+  "name": "Horned Dragon (Ancient, Spellcaster)",
+  "why": "\"makes a tail Strike at the creature with a –2 penalty\" had no modifier; Miasma's 20-foot, 1-round cloud linked a 30-foot aura of another creature",
+  "ops": [
+   {
+    "push": "data.actions[Twisting Tail].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "none",
+     "field": "all",
+     "active": false,
+     "value": 2
+    }
+   },
+   {
+    "set": "data.actions[Twisting Tail].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Miasma].data.toggleable",
+    "to": false
+   },
+   {
+    "unlink": "data.actions[Miasma].data.description",
+    "find": "Aura: Aura"
+   },
+   {
+    "mend": "data.actions[Miasma].data.description",
+    "find": "Aura: Aura",
+    "to": "Miasma",
+    "reason": "the link's label is not printed text: it named a shared aura effect with another range"
+   },
+   {
+    "button": "data.actions[Miasma].data.description",
+    "find": "Miasma",
+    "kind": "link",
+    "type": "effects",
+    "name": "Miasma"
+   }
+  ]
+ },
+ {
+  "id": "99517a3516f1382bd309441c",
+  "name": "Horned Dragon (Ancient)",
+  "why": "\"makes a tail Strike at the creature with a –2 penalty\" had no modifier; Miasma's 20-foot, 1-round cloud linked a 30-foot aura of another creature",
+  "ops": [
+   {
+    "push": "data.actions[Twisting Tail].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "none",
+     "field": "all",
+     "active": false,
+     "value": 2
+    }
+   },
+   {
+    "set": "data.actions[Twisting Tail].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Miasma].data.toggleable",
+    "to": false
+   },
+   {
+    "unlink": "data.actions[Miasma].data.description",
+    "find": "Aura: Aura"
+   },
+   {
+    "mend": "data.actions[Miasma].data.description",
+    "find": "Aura: Aura",
+    "to": "Miasma",
+    "reason": "the link's label is not printed text: it named a shared aura effect with another range"
+   },
+   {
+    "button": "data.actions[Miasma].data.description",
+    "find": "Miasma",
+    "kind": "link",
+    "type": "effects",
+    "name": "Miasma"
+   }
+  ]
+ },
+ {
+  "id": "6d42c6519d6c41e837c69d99",
+  "name": "Horned Dragon (Young, Spellcaster)",
+  "why": "\"makes a tail Strike at the creature with a –2 penalty\" had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Twisting Tail].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "none",
+     "field": "all",
+     "active": false,
+     "value": 2
+    }
+   },
+   {
+    "set": "data.actions[Twisting Tail].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "d31fb914d59592cee7dce7b0",
+  "name": "Horned Dragon (Young)",
+  "why": "\"makes a tail Strike at the creature with a –2 penalty\" had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Twisting Tail].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "none",
+     "field": "all",
+     "active": false,
+     "value": 2
+    }
+   },
+   {
+    "set": "data.actions[Twisting Tail].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "1473d0c58bcc3bfa06aa567f",
+  "name": "Hryngar Bombardier",
+  "why": "\"grenades that deal either acid, cold, or fire damage plus 1 persistent damage and 1 splash damage of the same type\": only 1d6 acid was there",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.damageRolls",
+    "to": [
+     {
+      "_id": "cd884a64343a8e6317461fbe",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "damageRolls",
+      "identified": true,
+      "data": {
+       "formula": "1d6",
+       "type": "acid",
+       "category": ""
+      }
+     },
+     {
+      "_id": "736c7c4321f131d06e510e7f",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "damageRolls",
+      "identified": true,
+      "data": {
+       "formula": "1",
+       "type": "acid",
+       "category": "persistent"
+      }
+     },
+     {
+      "_id": "176c77bb85a63ac827eee6c4",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "damageRolls",
+      "identified": true,
+      "data": {
+       "formula": "1",
+       "type": "acid",
+       "category": "splash"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.attacks[1].data.damage",
+    "to": "1d6 acid + 1 acid + 1 acid"
+   },
+   {
+    "set": "data.attacks[1].data.damageTooltip",
+    "to": "Roll 1d6 acid + 1 acid + 1 acid damage"
+   },
+   {
+    "set": "data.attacks[1].data.criticalTooltip",
+    "to": "Roll 2 * (1d6 acid + 1 acid + 1 acid) damage"
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "5e7ccecf986615d2d783c331",
+     "name": "Alchemical Grenade (Cold)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 8,
+      "strike1": "Strike +8",
+      "strike2": "+3 (MAP -5)",
+      "strike3": "-2 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "e0d05ea4e203e20d07e3fd27",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6",
+         "type": "cold",
+         "category": ""
+        }
+       },
+       {
+        "_id": "08f808b2cf8a019a9bc5abaa",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1",
+         "type": "cold",
+         "category": "persistent"
+        }
+       },
+       {
+        "_id": "9b3d45d966871c8fefafb061",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1",
+         "type": "cold",
+         "category": "splash"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d6 cold + 1 cold + 1 cold) damage",
+      "damage": "1d6 cold + 1 cold + 1 cold",
+      "damageTooltip": "Roll 1d6 cold + 1 cold + 1 cold damage",
+      "traits": [
+       "Splash"
+      ],
+      "attackEffects": [],
+      "description": "<p>Acid, Cold, or Fire Damage</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "995ee4d9395a71d2fa4a08ff",
+     "name": "Alchemical Grenade (Fire)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 8,
+      "strike1": "Strike +8",
+      "strike2": "+3 (MAP -5)",
+      "strike3": "-2 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "b43ae53c493a630063758725",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6",
+         "type": "fire",
+         "category": ""
+        }
+       },
+       {
+        "_id": "8ac22a34f19498b12f2e3ea8",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1",
+         "type": "fire",
+         "category": "persistent"
+        }
+       },
+       {
+        "_id": "b7a1f1f83d79be567426bfd5",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1",
+         "type": "fire",
+         "category": "splash"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d6 fire + 1 fire + 1 fire) damage",
+      "damage": "1d6 fire + 1 fire + 1 fire",
+      "damageTooltip": "Roll 1d6 fire + 1 fire + 1 fire damage",
+      "traits": [
+       "Splash"
+      ],
+      "attackEffects": [],
+      "description": "<p>Acid, Cold, or Fire Damage</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "set": "data.attacks[1].name",
+    "to": "Alchemical Grenade (Acid)"
+   }
+  ]
+ },
+ {
+  "id": "5b7fa461fca9c0e626083ef7",
+  "name": "Hryngar Sharpshooter",
+  "why": "Its crossbow named \"Bolts\"; the ability is Bola Bolt",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.attackEffects[0]",
+    "to": "Bola Bolt"
+   },
+   {
+    "set": "data.attacks[1].data.attackEffectsLabel",
+    "to": "(plus Bola Bolt)"
+   }
+  ]
+ },
+ {
+  "id": "da804e14d578b74e790f74ef",
+  "name": "Hydra",
+  "why": "\"an additional 1d6 damage for every head it has beyond the first\" had no modifier (five heads: 4d6)",
+  "ops": [
+   {
+    "push": "data.actions[Focused Assault].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "active": false,
+     "value": "4d6"
+    }
+   },
+   {
+    "set": "data.actions[Focused Assault].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "6607a41f55fee670349e988d",
+  "name": "Ice Linnorm",
+  "why": "a doubled name",
+  "ops": [
+   {
+    "mend": "data.actions[Icemire Breath].data.description",
+    "find": "Force-Open (Forces Open)",
+    "to": "Forces Open",
+    "reason": "doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "5705bf383ffa1531a45215ae",
+  "name": "Ifrit",
+  "why": "\"a fly Speed of 35 feet for 1 minute ... an aura in a 5-foot emanation\" linked a 30-foot aura of another creature",
+  "ops": [
+   {
+    "set": "data.actions[Wings of Flame].data.toggleable",
+    "to": false
+   },
+   {
+    "unlink": "data.actions[Wings of Flame].data.description",
+    "find": "Aura: Aura"
+   },
+   {
+    "mend": "data.actions[Wings of Flame].data.description",
+    "find": "Aura: Aura",
+    "to": "Wings of Flame",
+    "reason": "the link's label is not printed text: it named a shared aura effect with another range"
+   },
+   {
+    "button": "data.actions[Wings of Flame].data.description",
+    "find": "Wings of Flame",
+    "kind": "link",
+    "type": "effects",
+    "name": "Wings of Flame"
+   }
+  ]
+ },
+ {
+  "id": "3526abcabdae151cce50690f",
+  "name": "Imp",
+  "why": "\"The boon lasts for 1 hour once accepted\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Fiendish Temptation].data.effects",
+    "row": {
+     "name": "Fiendish Temptation"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e43fe827722556dd30b14e0e",
+  "name": "Iron Hag",
+  "why": "\"if the target has a weakness to cold iron ... +2 circumstance bonus\" was on every Grapple; Embrace of Iron's button lost its damage (2d8 piercing in the other conversion); Change Shape's damage die read an option nothing sets",
+  "ops": [
+   {
+    "set": "data.actions[Bonds of Iron].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Bonds of Iron].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Bonds of Iron].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Change Shape].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleable",
+    "to": false
+   },
+   {
+    "unlink": "data.actions[Embrace of Iron].data.description",
+    "find": "traits:cold-iron"
+   },
+   {
+    "mend": "data.actions[Embrace of Iron].data.description",
+    "find": "traits:cold-iron",
+    "to": "2d8 piercing",
+    "reason": "the damage was replaced by its options; the other conversion of the book has 2d8 piercing"
+   },
+   {
+    "button": "data.actions[Embrace of Iron].data.description",
+    "find": "2d8 piercing",
+    "kind": "damage",
+    "formula": "2d8 piercing"
+   }
+  ]
+ },
+ {
+  "id": "6dcb551cb06523b453206f61",
+  "name": "Iron Warden",
+  "why": "Its resistance to spells sat on Breath Poison with raw code and no exception for acid",
+  "ops": [
+   {
+    "set": "data.actions[Breath Poison].data.modifiers",
+    "to": []
+   },
+   {
+    "push": "data.resistances",
+    "row": {
+     "_id": "3744aead0f23415d902087c3",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "spells",
+      "value": 15,
+      "exceptions": [
+       "acid"
+      ]
+     }
+    }
+   },
+   {
+    "set": "data.resistancesLabel",
+    "to": "physical 15 (except adamantine), spells 15 (except acid and spells that cause rust)"
+   }
+  ]
+ },
+ {
+  "id": "7e9745d288b7fb608d9f3172",
+  "name": "Island Oni",
+  "why": "Bean Panic's weakness to spirit 25 was always on; Conductive Downpour's 60-foot, 1-minute aura had only its inner effect",
+  "ops": [
+   {
+    "set": "data.actions[Bean Panic].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Bean Panic].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Bean Panic].data.effects",
+    "row": {
+     "name": "Bean Panic (Island Oni)"
+    }
+   },
+   {
+    "unlink": "data.actions[Conductive Downpour].data.description",
+    "find": "Effect: Conductive Downpour"
+   },
+   {
+    "button": "data.actions[Conductive Downpour].data.description",
+    "find": "Effect: Conductive Downpour",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Conductive Downpour"
+   }
+  ]
+ },
+ {
+  "id": "b4b67e26b3bc474e3961a48f",
+  "name": "Jabali",
+  "why": "Its fist named \"Shove Into Stone\"; the ability is Stone Clutch",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.attackEffects[1]",
+    "to": "Stone Clutch"
+   },
+   {
+    "set": "data.attacks[1].data.attackEffectsLabel",
+    "to": "(plus Push and Stone Clutch)"
+   }
+  ]
+ },
+ {
+  "id": "a4f5e098e26f68af4c04a1b2",
+  "name": "Jah-Tohl",
+  "why": "Its jaws named Brain Collector Venom; the ability is Mind Snatcher Venom",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.attackEffects[0]",
+    "to": "Mind Snatcher Venom"
+   },
+   {
+    "set": "data.attacks[0].data.attackEffectsLabel",
+    "to": "(plus Mind Snatcher Venom)"
+   }
+  ]
+ }
+]

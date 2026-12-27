@@ -1,0 +1,1648 @@
+[
+ {
+  "new": "effects",
+  "name": "Slime Barrage",
+  "why": "\"taking a –10-foot circumstance penalty to its Speeds for 1 minute or until it Escapes\"",
+  "record": {
+   "description": "<p>You are mired in slime, taking a –10-foot circumstance penalty to your Speeds for 1 minute or until you Escape.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/materials/slime-green.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Stench (30 ft)",
+  "why": "\"30 feet\": the shared aura has no size and does nothing",
+  "record": {
+   "description": "<p>A creature entering this aura or starting its turn in it must attempt a Fortitude save against the stench.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#8a5226",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/stinking-cloud.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Frightful Presence (60 ft)",
+  "why": "\"60 feet\": the shared aura has no size and does nothing",
+  "record": {
+   "description": "<p>A creature that first enters this aura must attempt a Will save against the frightful presence.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "60",
+      "color": "#8a5226",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/fear-fright-white.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Infectious Aura (In the Aura)",
+  "why": "\"All creatures within 30 feet of a leukodaemon plague take a –2 status penalty to saves against disease\"",
+  "record": {
+   "description": "<p>You take a –2 status penalty to saves against disease.</p>",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:disease"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/death/skull-poison-green.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Harmonizing Aura (Enemies)",
+  "why": "\"Enemies in the aura take a –2 status penalty to sonic damage rolls and a –1 status penalty to AC and all saves against auditory and sonic effects\"",
+  "record": {
+   "description": "<p>You take a –2 status penalty to sonic damage rolls and a –1 status penalty to AC and all saves against auditory and sonic effects.</p>",
+   "rules": [
+    {
+     "type": "armorClassPenalty-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "sonic",
+         "auditory"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "sonic",
+         "auditory"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damagePenalty-status",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:damage:type:sonic"
+      ]
+     }
+    },
+    {
+     "type": "spellDamagePenalty-status",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:damage:type:sonic"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/spirit-song.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Harmonizing Aura (Allies)",
+  "why": "\"Allies in the aura gain a +2 status bonus to sonic damage rolls and a +1 status bonus to AC and all saves against effects with the auditory or sonic trait\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to sonic damage rolls and a +1 status bonus to AC and all saves against effects with the auditory or sonic trait.</p>",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "sonic",
+         "auditory"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "sonic",
+         "auditory"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:damage:type:sonic"
+      ]
+     }
+    },
+    {
+     "type": "spellDamageBonus-status",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:damage:type:sonic"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/spirit-song.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Change Formation (Marching Column)",
+  "why": "\"+10 foot circumstance bonus to all its Speeds\"; \"The troop is off-guard and takes a –2 penalty to Reflex saves\"",
+  "record": {
+   "description": "<p>The troop gains a +10-foot circumstance bonus to all its Speeds. It is off-guard and takes a –2 penalty to Reflex saves.</p>",
+   "rules": [
+    {
+     "type": "speedBonus-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    },
+    {
+     "type": "savePenalty",
+     "field": "reflex",
+     "value": 2
+    },
+    {
+     "type": "addEffect",
+     "field": "",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/environment/people/infantry-army.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Refuse Pile",
+  "why": "\"Until the next time they take an action, the troop gains a +2 circumstance bonus to AC\"",
+  "record": {
+   "description": "<p>Until the next time you take an action, you gain a +2 circumstance bonus to AC.</p>",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/materials/slime-brown.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Group Scamper",
+  "why": "\"Stride up to their Speed plus 5 feet and gain a +2 circumstance bonus to AC against reactions triggered by this movement\"",
+  "record": {
+   "description": "<p>You Stride up to your Speed plus 5 feet and gain a +2 circumstance bonus to AC against reactions triggered by this movement.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedBonus",
+     "field": "",
+     "value": 5
+    },
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "trigger:movement"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/features/ancestry/cavern-kobold.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Raise Shields",
+  "why": "\"gaining a +2 circumstance bonus to AC and Reflex saves\"",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to AC and Reflex saves.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": 2
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "reflex",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/assorted/shield-of-magic-protection.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Construct Armor (Broken)",
+  "why": "\"its construct armor breaks, removing the Hardness and reducing its Armor Class to 23\" (from 27)",
+  "record": {
+   "description": "<p>The construct armor is broken: the troop loses its Hardness and its Armor Class is reduced to 23.</p>",
+   "rules": [
+    {
+     "type": "armorClassPenalty",
+     "field": "",
+     "value": 4
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/shoulder/pauldron-steel-red-worn.webp"
+  }
+ },
+ {
+  "id": "d6f45cebc3c82f75aa36fb90",
+  "name": "Angelic Chorus",
+  "why": "\"+1 Status to All Saves vs. Magic\" did nothing (the text beside its saves adds 1 to every save; the ability still prints it); The aura gave nothing to allies or enemies; \"that spell gains a status bonus to damage equal to its rank\"",
+  "ops": [
+   {
+    "push": "data.actions[+1 Status to All Saves vs. Magic].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "magical"
+     ]
+    }
+   },
+   {
+    "set": "data.saveBonus",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Harmonizing Aura].data.auraEffect.rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "20",
+       "color": "#4426D8",
+       "faction": "friend",
+       "effectId": "6f72eb3b1df6968698db6ece"
+      }
+     },
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "20",
+       "color": "#4426D8",
+       "faction": "enemy",
+       "effectId": "1ea16744f624783046940164"
+      }
+     },
+     {
+      "field": "",
+      "valueType": "number",
+      "type": "armorClassBonus-status",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "sonic",
+          "auditory"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "field": "all",
+      "valueType": "number",
+      "type": "saveBonus-status",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "sonic",
+          "auditory"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "field": "",
+      "valueType": "number",
+      "type": "damageBonus-status",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "item:damage:type:sonic"
+       ]
+      }
+     },
+     {
+      "field": "",
+      "valueType": "number",
+      "type": "spellDamageBonus-status",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "item:damage:type:sonic"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Harmonized Spellcasting].data.modifiers",
+    "row": {
+     "type": "spellDamageBonus",
+     "modifierType": "status",
+     "field": "",
+     "value": "@spell.rank",
+     "predicate": [
+      "item:damage:type:sonic"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "70288697715b8e50136ee009",
+  "name": "Archon Bastion",
+  "why": "\"+1 Status to All Saves vs. Magic\" did nothing",
+  "ops": [
+   {
+    "push": "data.actions[+1 Status to All Saves vs. Magic].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "magical"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "304a879261faa517ce162f16",
+  "name": "Omox Slime Pool",
+  "why": "\"+1 Status to All Saves vs. Magic\" did nothing; \"Darkvision, Telepathy 100 feet\": missing from its senses; \"–10-foot circumstance penalty to its Speeds\" had no effect; three texts had lost or doubled words",
+  "ops": [
+   {
+    "push": "data.actions[+1 Status to All Saves vs. Magic].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "magical"
+     ]
+    }
+   },
+   {
+    "set": "data.senses",
+    "to": "Darkvision, Telepathy 100 feet"
+   },
+   {
+    "push": "data.actions[Slime Barrage].data.effects",
+    "row": {
+     "name": "Slime Barrage"
+    }
+   },
+   {
+    "mend": "data.actions[Slime Barrage].data.description",
+    "find": "it Escape (Escapes);",
+    "to": "it Escapes;",
+    "reason": "a link's label printed twice"
+   },
+   {
+    "mend": "data.actions[Smothering Grasp].data.description",
+    "find": "or begin . These",
+    "to": "or begin suffocating. These",
+    "reason": "a link lost by the conversion"
+   },
+   {
+    "mend": "data.actions[Absorb Weapon].data.description",
+    "find": "a successful Disarm (DC 45 Athletics) check to Disarm.",
+    "to": "a successful DC 45 Athletics check to Disarm.",
+    "reason": "a button's label printed as text"
+   },
+   {
+    "button": "data.actions[Absorb Weapon].data.description",
+    "find": "DC 45 Athletics",
+    "kind": "skill",
+    "skill": "athletics",
+    "dc": 45
+   }
+  ]
+ },
+ {
+  "id": "44e30128748ce380a44b3cae",
+  "name": "Protean Tumult",
+  "why": "\"+1 Status to All Saves vs. Magic\" did nothing (the text beside its saves adds 1 to every save; the ability still prints it); \"Darkvision, entropy sense (imprecise) 30 feet\": missing from its senses",
+  "ops": [
+   {
+    "push": "data.actions[+1 Status to All Saves vs. Magic].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "magical"
+     ]
+    }
+   },
+   {
+    "set": "data.saveBonus",
+    "to": ""
+   },
+   {
+    "set": "data.senses",
+    "to": "Darkvision, entropy sense (imprecise) 30 feet"
+   }
+  ]
+ },
+ {
+  "id": "76184668d132129c89e6a680",
+  "name": "Animated Army",
+  "why": "\"its construct armor breaks, removing the Hardness and reducing its Armor Class to 23\" (from 27): creatures have no switches, so nothing turned it on; now an effect",
+  "ops": [
+   {
+    "set": "data.actions[Construct Armor].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Construct Armor].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Construct Armor].data.effects",
+    "row": {
+     "name": "Construct Armor (Broken)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "aaad1c220bcd83d7eb8ee663",
+  "name": "Arboreal Copse",
+  "why": "\"gaining a +2 circumstance bonus to AC and Reflex saves\": creatures have no switches, so nothing turned it on; now an effect",
+  "ops": [
+   {
+    "set": "data.actions[Raise Shields].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Raise Shields].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Raise Shields].data.effects",
+    "row": {
+     "name": "Raise Shields"
+    }
+   }
+  ]
+ },
+ {
+  "id": "88d62b9e5752b96e3c30c8fe",
+  "name": "Kobold Trap Squad",
+  "why": "\"Stride up to their Speed plus 5 feet and gain a +2 circumstance bonus to AC against reactions triggered by this movement\": creatures have no switches, so nothing turned it on; now an effect; \"Darkvision\": missing from its senses",
+  "ops": [
+   {
+    "set": "data.actions[Group Scamper].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Group Scamper].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Group Scamper].data.effects",
+    "row": {
+     "name": "Group Scamper"
+    }
+   },
+   {
+    "set": "data.senses",
+    "to": "Darkvision"
+   }
+  ]
+ },
+ {
+  "id": "3f89639f3f622ea3f60450c5",
+  "name": "Ofalth Stampede",
+  "why": "\"Until the next time they take an action, the troop gains a +2 circumstance bonus to AC\": creatures have no switches, so nothing turned it on; now an effect; \"30 feet\": its Stench aura linked one with no size, which does nothing; \"Darkvision\": missing from its senses; \"fast healing 10 when in an area with a high concentration of debris\": no healing card",
+  "ops": [
+   {
+    "set": "data.actions[Refuse Pile].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Refuse Pile].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Refuse Pile].data.effects",
+    "row": {
+     "name": "Refuse Pile"
+    }
+   },
+   {
+    "unlink": "data.actions[Stench].data.description",
+    "find": "Aura: Stench"
+   },
+   {
+    "button": "data.actions[Stench].data.description",
+    "find": "Aura: Stench",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Stench (30 ft)"
+   },
+   {
+    "set": "data.actions[Stench].data.auraEffect.rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "30",
+       "color": "#8a5226",
+       "faction": "all",
+       "effectId": ""
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.senses",
+    "to": "Darkvision"
+   },
+   {
+    "push": "data.actions[Filth Wallow].data.modifiers",
+    "row": {
+     "type": "fastHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "b05d5e4e1086d41a8163865a",
+  "name": "Archer Regiment",
+  "why": "\"uses [Change Formation]\": the link was lost; its marching column waited on a switch creatures don't have, and two weaknesses to nothing",
+  "ops": [
+   {
+    "set": "data.actions[Drilled in Formations].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Drilled in Formations].data.toggleable",
+    "to": false
+   },
+   {
+    "mend": "data.actions[Drilled in Formations].data.description",
+    "find": "The archer regiment uses .",
+    "to": "The archer regiment uses Change Formation.",
+    "reason": "a link lost by the conversion"
+   },
+   {
+    "button": "data.actions[Drilled in Formations].data.description",
+    "find": "Change Formation",
+    "kind": "link",
+    "type": "actions",
+    "name": "Change Formation"
+   },
+   {
+    "push": "data.actions[Drilled in Formations].data.effects",
+    "row": {
+     "name": "Change Formation (Marching Column)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1e431694f780863741657a4c",
+  "name": "First-Class Infantry",
+  "why": "\"uses [Change Formation]\": the link was lost; its marching column waited on a switch creatures don't have; \"Thresholds 160 (3 segments), 80 (2 segments)\"; \"Warfare Lore +24\"",
+  "ops": [
+   {
+    "set": "data.actions[Drilled in Formations].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Drilled in Formations].data.toggleable",
+    "to": false
+   },
+   {
+    "mend": "data.actions[Drilled in Formations].data.description",
+    "find": "The first-class infantry uses .",
+    "to": "The first-class infantry uses Change Formation.",
+    "reason": "a link lost by the conversion"
+   },
+   {
+    "button": "data.actions[Drilled in Formations].data.description",
+    "find": "Change Formation",
+    "kind": "link",
+    "type": "actions",
+    "name": "Change Formation"
+   },
+   {
+    "push": "data.actions[Drilled in Formations].data.effects",
+    "row": {
+     "name": "Change Formation (Marching Column)"
+    }
+   },
+   {
+    "set": "data.hpDetails",
+    "to": "(4 segments); Thresholds 160 (3 segments), 80 (2 segments)"
+   },
+   {
+    "push": "data.skills",
+    "row": {
+     "_id": "33e1d2c598dfe036c3992084",
+     "name": "Warfare Lore",
+     "unidentifiedName": "Warfare Lore",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "mod": 24,
+      "skillWithMod": "Warfare Lore +24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e60adb146e5c8c1ddb4f7fd6",
+  "name": "Aura: Harmonizing Aura",
+  "why": "Allies' and enemies' halves of the aura were unresolved",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "20",
+       "color": "#4426D8",
+       "faction": "friend",
+       "effectId": "6f72eb3b1df6968698db6ece"
+      }
+     },
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "20",
+       "color": "#4426D8",
+       "faction": "enemy",
+       "effectId": "1ea16744f624783046940164"
+      }
+     },
+     {
+      "field": "",
+      "valueType": "number",
+      "type": "armorClassBonus-status",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "sonic",
+          "auditory"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "field": "all",
+      "valueType": "number",
+      "type": "saveBonus-status",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "sonic",
+          "auditory"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "field": "",
+      "valueType": "number",
+      "type": "damageBonus-status",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "item:damage:type:sonic"
+       ]
+      }
+     },
+     {
+      "field": "",
+      "valueType": "number",
+      "type": "spellDamageBonus-status",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "item:damage:type:sonic"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c362a8821d0bac53a49a597e",
+  "name": "Leukodaemon Plague",
+  "why": "\"take a –2 status penalty to saves against disease\": the aura was unresolved; \"plaguesense (imprecise) 60 feet\", \"Telepathy 100 feet\"",
+  "ops": [
+   {
+    "set": "data.actions[Infectious Aura].data.auraEffect.rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "30",
+       "color": "#D82641",
+       "faction": "all",
+       "effectId": "dc14f438074c3d17deffdac6"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.senses",
+    "to": "Darkvision, plaguesense (imprecise) 60 feet, Telepathy 100 feet"
+   }
+  ]
+ },
+ {
+  "id": "45a174b2644401097383b1d0",
+  "name": "Aura: Infectious Aura",
+  "why": "\"take a –2 status penalty to saves against disease\": unresolved",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "30",
+       "color": "#D82641",
+       "faction": "all",
+       "effectId": "dc14f438074c3d17deffdac6"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8f404b9b96d129038fa1ab2b",
+  "name": "Lich Legion",
+  "why": "\"60 feet\": its Frightful Presence aura linked one with no size, which does nothing; \"Darkvision\": missing from its senses; The resistance to physical 15 is \"except magical bludgeoning\", and was on Mass Rejuvenation too; \"a collective [soul cage]\" lost its link",
+  "ops": [
+   {
+    "unlink": "data.actions[Frightful Presence].data.description",
+    "find": "Aura: Frightful Presence"
+   },
+   {
+    "button": "data.actions[Frightful Presence].data.description",
+    "find": "Aura: Frightful Presence",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Frightful Presence (60 ft)"
+   },
+   {
+    "set": "data.actions[Frightful Presence].data.auraEffect.rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "60",
+       "color": "#8a5226",
+       "faction": "all",
+       "effectId": ""
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.senses",
+    "to": "Darkvision"
+   },
+   {
+    "set": "data.actions[Mass Rejuvenation].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Void Healing].data.modifiers[0].data.exceptions",
+    "to": "magical bludgeoning"
+   },
+   {
+    "mend": "data.actions[Mass Rejuvenation].data.description",
+    "find": "collective , which",
+    "to": "collective soul cage, which",
+    "reason": "a link lost by the conversion"
+   },
+   {
+    "button": "data.actions[Mass Rejuvenation].data.description",
+    "find": "soul cage",
+    "kind": "link",
+    "type": "items",
+    "name": "Soul Cage"
+   }
+  ]
+ },
+ {
+  "id": "e1f12ff7a452028f5093048e",
+  "name": "Armored Sleigh",
+  "why": "\"60 feet long, 30 feet wide, 20 feet high\"",
+  "ops": [
+   {
+    "set": "data.space",
+    "to": {
+     "long": 60,
+     "wide": 30,
+     "high": 20
+    }
+   }
+  ]
+ },
+ {
+  "id": "6ae7fdde0531f84eeadd7ed8",
+  "name": "Battle Dirigible",
+  "why": "\"100 feet long, 50 feet wide, 50 feet high\"; \"fire 15 until broken\": it had no weakness",
+  "ops": [
+   {
+    "set": "data.space",
+    "to": {
+     "long": 100,
+     "wide": 50,
+     "high": 50
+    }
+   },
+   {
+    "push": "data.actions[Sluggish].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": 15,
+     "predicate": [
+      {
+       "not": "self:condition:broken"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2a4c2f29097d33fb94efb0f7",
+  "name": "Caisson",
+  "why": "\"10 feet long, 10 feet wide, 8 feet high\"",
+  "ops": [
+   {
+    "set": "data.space",
+    "to": {
+     "long": 10,
+     "wide": 10,
+     "high": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "4ed58db070678d1f660b7779",
+  "name": "Cavern Crawler",
+  "why": "\"100 feet long, 30 feet wide, 30 feet high\"; Its immunity to precision was missing",
+  "ops": [
+   {
+    "set": "data.space",
+    "to": {
+     "long": 100,
+     "wide": 30,
+     "high": 30
+    }
+   },
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "44ebfb48f10d9154e4c1091d",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "precision"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "precision"
+   }
+  ]
+ },
+ {
+  "id": "d6ff4d61715b08510ef0c338",
+  "name": "Flying Fortress",
+  "why": "\"70 feet long, 70 feet wide, 80 feet high\"; The collision was \"DC 1510\" for 40 damage: DC 40 for 15d10, as its other DCs",
+  "ops": [
+   {
+    "set": "data.space",
+    "to": {
+     "long": 70,
+     "wide": 70,
+     "high": 80
+    }
+   },
+   {
+    "set": "data.collisionDC",
+    "to": 40
+   },
+   {
+    "set": "data.collisionDamage",
+    "to": "15d10"
+   }
+  ]
+ },
+ {
+  "id": "41cc45962689b6cf2bf4a8f7",
+  "name": "Ironclad",
+  "why": "\"100 feet long, 60 feet wide, 20 feet high\"; Its immunity to precision was missing",
+  "ops": [
+   {
+    "set": "data.space",
+    "to": {
+     "long": 100,
+     "wide": 60,
+     "high": 20
+    }
+   },
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "66e930e0c099c408b20ab306",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "precision"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "precision"
+   }
+  ]
+ },
+ {
+  "id": "6de08a7679e22070ba154a2d",
+  "name": "Flying Submersible",
+  "why": "AC, 280 HP and piloting DC 38 are a level 17 vehicle's, not level 0's; \"fire 10 until broken\": it had no weakness",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 17
+   },
+   {
+    "push": "data.actions[Amphibious].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": 10,
+     "predicate": [
+      {
+       "not": "self:condition:broken"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "105e98631bfa198670134995",
+  "name": "Floating Camouflage Blind",
+  "why": "\"Sailing Lore (DC 19\": the parenthesis was cut off; \"fire 5 until broken\": it had no weakness",
+  "ops": [
+   {
+    "set": "data.pilotingCheck",
+    "to": "Crafting (DC 21) or Sailing Lore (DC 19)"
+   },
+   {
+    "push": "data.actions[Wind-Up].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": 5,
+     "predicate": [
+      {
+       "not": "self:condition:broken"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "95145449fdb4bbb30bedaddd",
+  "name": "Medical Wagon",
+  "why": "It had no piloting check",
+  "ops": [
+   {
+    "set": "data.pilotingCheck",
+    "to": "Piloting (DC 23)"
+   }
+  ]
+ },
+ {
+  "id": "7789125d088819fc31e8497b",
+  "name": "Backpack Balloon",
+  "why": "\"fire 5 until broken\": it had no weakness",
+  "ops": [
+   {
+    "push": "data.actions[Deploy Balloons].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": 5,
+     "predicate": [
+      {
+       "not": "self:condition:broken"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "55738aba83da4c3450de4d32",
+  "name": "Combat Catamaran",
+  "why": "\"fire 10 until broken\": it had no weakness",
+  "ops": [
+   {
+    "push": "data.actions[Deploy Spinnakers].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": 10,
+     "predicate": [
+      {
+       "not": "self:condition:broken"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "11a9549788a6adc03c73533f",
+  "name": "Combat Kite",
+  "why": "\"fire 5 until broken\": it had no weakness",
+  "ops": [
+   {
+    "push": "data.actions[Cargo Release].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": 5,
+     "predicate": [
+      {
+       "not": "self:condition:broken"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "78edab5d42710ec95830266c",
+  "name": "Nighthawk",
+  "why": "\"fire 10 until broken\": it had no weakness",
+  "ops": [
+   {
+    "push": "data.actions[Aerial Launch].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": 10,
+     "predicate": [
+      {
+       "not": "self:condition:broken"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "eda399526734363bf3d4ca65",
+  "name": "Iceboat",
+  "why": "It had no weakness to fire",
+  "ops": [
+   {
+    "push": "data.weaknesses",
+    "row": {
+     "_id": "9bd0b13cef5e97480b23de04",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fire",
+      "value": 5
+     }
+    }
+   },
+   {
+    "set": "data.weaknessesLabel",
+    "to": "fire 5"
+   }
+  ]
+ },
+ {
+  "id": "c29d8b115f10d241b8080477",
+  "name": "Combat Transport",
+  "why": "Its immunity to precision was missing",
+  "ops": [
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "3928e558d2261b25a0a5d891",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "precision"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "precision"
+   }
+  ]
+ },
+ {
+  "id": "5f2488b5f13b964df8de9d11",
+  "name": "Ice Breaker",
+  "why": "Its immunity to precision was missing",
+  "ops": [
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "5c89a2c6a133d81bf3fcbf21",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "precision"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "precision"
+   }
+  ]
+ },
+ {
+  "id": "251b470bf471d2401a24e2b2",
+  "name": "Hobgoblin Veteran Regiment",
+  "why": "\"Darkvision\": missing from its senses",
+  "ops": [
+   {
+    "set": "data.senses",
+    "to": "Darkvision"
+   }
+  ]
+ },
+ {
+  "id": "0ed86caf669c897b1dba8e44",
+  "name": "Mitflit Vermin Cavalry",
+  "why": "\"Darkvision\": missing from its senses; Its weakness to cold iron 4 was missing",
+  "ops": [
+   {
+    "set": "data.senses",
+    "to": "Darkvision"
+   },
+   {
+    "push": "data.weaknesses",
+    "row": {
+     "_id": "7233e3569be1492a878658eb",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "cold-iron",
+      "value": 4
+     }
+    }
+   },
+   {
+    "set": "data.weaknessesLabel",
+    "to": "area-damage 5, splash-damage 5, cold-iron 4"
+   }
+  ]
+ },
+ {
+  "id": "dca6de675949f5bd453511d9",
+  "name": "Hell Hound Pack",
+  "why": "Its immunity to fire was missing",
+  "ops": [
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "3a0c0596a3a3a84d8efd3063",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fire"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "fire"
+   }
+  ]
+ },
+ {
+  "id": "f8eb529a39015a11449f8b5e",
+  "name": "Druid Circle",
+  "why": "It had no skills",
+  "ops": [
+   {
+    "push": "data.skills",
+    "row": {
+     "_id": "d00394ecd4fff3c01bc94f15",
+     "name": "Diplomacy",
+     "unidentifiedName": "Diplomacy",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "mod": 20,
+      "skillWithMod": "Diplomacy +20"
+     }
+    }
+   },
+   {
+    "push": "data.skills",
+    "row": {
+     "_id": "94960006399a6a7e26db91b1",
+     "name": "Medicine",
+     "unidentifiedName": "Medicine",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "mod": 25,
+      "skillWithMod": "Medicine +25"
+     }
+    }
+   },
+   {
+    "push": "data.skills",
+    "row": {
+     "_id": "871eb6de4c6b7d69908bcc58",
+     "name": "Nature",
+     "unidentifiedName": "Nature",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "mod": 25,
+      "skillWithMod": "Nature +25"
+     }
+    }
+   },
+   {
+    "push": "data.skills",
+    "row": {
+     "_id": "600ee5df4076172dcc83ad64",
+     "name": "Survival",
+     "unidentifiedName": "Survival",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "mod": 25,
+      "skillWithMod": "Survival +25"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "905f82a5d490d34a0039d8a9",
+  "name": "Dezullon Thicket",
+  "why": "\"This monster regains the listed number of Hit Points\": 30, deactivated by fire as the dezullon's; stage 4 of the venom is \"as Stage 3\"",
+  "ops": [
+   {
+    "set": "data.hpDetails",
+    "to": "(4 segments); regeneration 30 (deactivated by fire); Thresholds 180 (3 segments), 90 (2 segments)"
+   },
+   {
+    "set": "data.actions[Amnesia Venom].data.affliction.stages[3].conditions",
+    "to": [
+     {
+      "name": "Confused",
+      "value": 1
+     },
+     {
+      "name": "Off-Guard",
+      "value": 1
+     },
+     {
+      "name": "Clumsy",
+      "value": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "12e768baf71033a294d6cbc7",
+  "name": "Deinonychus Pack",
+  "why": "\"1d6 piercing ... 1d4 persistent bleed\": all of it was rolled as broken persistent damage",
+  "ops": [
+   {
+    "mend": "data.actions[Jaws and Claws].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d6[piercing],1d4 bleed', 'persistent', '1d6[piercing],1d4 bleed Persistent Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6[piercing],1d4 bleed Persistent Damage&quot;},&quot;tooltip&quot;:&quot;1d6[piercing],1d4 bleed Persistent Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6[piercing],1d4 bleed Persistent</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d6 piercing and 1d4 persistent bleed', 'standard', '1d6 piercing and 1d4 persistent bleed')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 piercing and 1d4 persistent bleed&quot;},&quot;tooltip&quot;:&quot;1d6 piercing and 1d4 persistent bleed&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 piercing and 1d4 persistent bleed</record-link>",
+    "reason": "a broken damage button"
+   },
+   {
+    "mend": "data.actions[Jaws and Claws].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('(2d6+4)[piercing],2d4 bleed', 'persistent', '(2d6 + 4)[piercing],2d4 bleed Persistent Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(2d6 + 4)[piercing],2d4 bleed Persistent Damage&quot;},&quot;tooltip&quot;:&quot;(2d6 + 4)[piercing],2d4 bleed Persistent Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">(2d6 + 4)[piercing],2d4 bleed Persistent</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6+4 piercing and 2d4 persistent bleed', 'standard', '2d6+4 piercing and 2d4 persistent bleed')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6+4 piercing and 2d4 persistent bleed&quot;},&quot;tooltip&quot;:&quot;2d6+4 piercing and 2d4 persistent bleed&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6+4 piercing and 2d4 persistent bleed</record-link>",
+    "reason": "a broken damage button"
+   },
+   {
+    "mend": "data.actions[Jaws and Claws].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('(3d6+6)[piercing],2d4 bleed', 'persistent', '(3d6 + 6)[piercing],2d4 bleed Persistent Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(3d6 + 6)[piercing],2d4 bleed Persistent Damage&quot;},&quot;tooltip&quot;:&quot;(3d6 + 6)[piercing],2d4 bleed Persistent Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">(3d6 + 6)[piercing],2d4 bleed Persistent</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6+6 piercing and 2d4 persistent bleed', 'standard', '3d6+6 piercing and 2d4 persistent bleed')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6+6 piercing and 2d4 persistent bleed&quot;},&quot;tooltip&quot;:&quot;3d6+6 piercing and 2d4 persistent bleed&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6+6 piercing and 2d4 persistent bleed</record-link>",
+    "reason": "a broken damage button"
+   }
+  ]
+ },
+ {
+  "id": "4c17628c91680b78f646d629",
+  "name": "Halfling Lucky Draw",
+  "why": "\"piercing ... plus precision damage\": the buttons were broken",
+  "ops": [
+   {
+    "mend": "data.actions[False Cuts].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d4[piercing],1d4', 'standard', '1d4[piercing],1d4 Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4[piercing],1d4 Damage&quot;},&quot;tooltip&quot;:&quot;1d4[piercing],1d4 Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4[piercing],1d4 Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d4 piercing + 1d4 precision', 'standard', '1d4 piercing and 1d4')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 piercing and 1d4&quot;},&quot;tooltip&quot;:&quot;1d4 piercing and 1d4&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 piercing and 1d4</record-link>",
+    "reason": "a broken damage button"
+   },
+   {
+    "mend": "data.actions[False Cuts].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('(2d4+7)[piercing],2d4', 'standard', '(2d4 + 7)[piercing],2d4 Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(2d4 + 7)[piercing],2d4 Damage&quot;},&quot;tooltip&quot;:&quot;(2d4 + 7)[piercing],2d4 Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">(2d4 + 7)[piercing],2d4 Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d4+7 piercing + 2d4 precision', 'standard', '2d4+7 piercing and 2d4')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d4+7 piercing and 2d4&quot;},&quot;tooltip&quot;:&quot;2d4+7 piercing and 2d4&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d4+7 piercing and 2d4</record-link>",
+    "reason": "a broken damage button"
+   },
+   {
+    "mend": "data.actions[False Cuts].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('(3d4+10)[piercing],2d4', 'standard', '(3d4 + 10)[piercing],2d4 Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(3d4 + 10)[piercing],2d4 Damage&quot;},&quot;tooltip&quot;:&quot;(3d4 + 10)[piercing],2d4 Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">(3d4 + 10)[piercing],2d4 Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d4+10 piercing + 2d4 precision', 'standard', '3d4+10 piercing and 2d4')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d4+10 piercing and 2d4&quot;},&quot;tooltip&quot;:&quot;3d4+10 piercing and 2d4&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d4+10 piercing and 2d4</record-link>",
+    "reason": "a broken damage button"
+   }
+  ]
+ },
+ {
+  "id": "4aaba6556f61428ba3a93e13",
+  "name": "Dromaar Company",
+  "why": "\"3d6 nonlethal bludgeoning\": nonlethal is no part of a damage formula",
+  "ops": [
+   {
+    "mend": "data.actions[Bola Hurl].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6 nonlethal bludgeoning', 'standard', '3d6 nonlethal bludgeoning')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 nonlethal bludgeoning&quot;},&quot;tooltip&quot;:&quot;3d6 nonlethal bludgeoning&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 nonlethal bludgeoning</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6 bludgeoning', 'standard', '3d6 nonlethal bludgeoning')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 nonlethal bludgeoning&quot;},&quot;tooltip&quot;:&quot;3d6 nonlethal bludgeoning&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 nonlethal bludgeoning</record-link>",
+    "reason": "a formula that couldn't be read"
+   }
+  ]
+ },
+ {
+  "id": "76dbd52122f784bd372b234c",
+  "name": "Drake Flight",
+  "why": "\"5d6 damage (acid, cold, fire, or poison damage)\": a button for each type",
+  "ops": [
+   {
+    "unlink": "data.actions[Drake Breath].data.description",
+    "find": "5d6"
+   },
+   {
+    "button": "data.actions[Drake Breath].data.description",
+    "find": "acid",
+    "kind": "damage",
+    "formula": "5d6 acid",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Drake Breath].data.description",
+    "find": "cold",
+    "kind": "damage",
+    "formula": "5d6 cold",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Drake Breath].data.description",
+    "find": "fire",
+    "kind": "damage",
+    "formula": "5d6 fire",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Drake Breath].data.description",
+    "find": "poison",
+    "kind": "damage",
+    "formula": "5d6 poison",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "1ab9d31251b5919e8661b184",
+  "name": "Dwarf Longshot Squad (Guns)",
+  "why": "\"give the Bolts from the Blue action the concussive trait\"; the 6d6 piercing damage had lost its type",
+  "ops": [
+   {
+    "unlink": "data.actions[Bullets from the Blue].data.description",
+    "find": "6d6"
+   },
+   {
+    "button": "data.actions[Bullets from the Blue].data.description",
+    "find": "6d6",
+    "kind": "damage",
+    "formula": "6d6 piercing"
+   },
+   {
+    "set": "data.actions[Bullets from the Blue].data.traits",
+    "to": [
+     "Concussive"
+    ]
+   },
+   {
+    "set": "data.actions[Bullets from the Blue].data.traitsList",
+    "to": [
+     {
+      "_id": "5272b62b6cb8de7631602181",
+      "name": "Concussive",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fd46114832b1d9069071665a",
+  "name": "Giant Ant Army",
+  "why": "Giant ant venom is a poison",
+  "ops": [
+   {
+    "set": "data.actions[Giant Ant Venom].data.affliction.kind",
+    "to": "poison"
+   }
+  ]
+ }
+]

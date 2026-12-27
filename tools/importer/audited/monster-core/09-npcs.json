@@ -1,0 +1,604 @@
+[
+ {
+  "new": "effects",
+  "name": "Fire Healing",
+  "why": "\"As long as a magma worm is in contact with a fire or body of magma at least as large as itself, it gains fast healing 20.\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/earth/erupting-fissure-of-molten-rock.webp",
+   "description": "<p>You have fast healing 20 while you're in contact with a fire or body of magma at least as large as yourself.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "value": 20
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Scamper",
+  "why": "\"Strides up to their Speed plus 5 feet and gains a +2 circumstance bonus to AC against reactions triggered by this movement\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/loot/more/clawed-dragons-foot.webp",
+   "description": "<p>You Stride up to your Speed plus 5 feet, and gain a +2 circumstance bonus to AC against reactions triggered by this movement.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedBonus",
+     "value": 5
+    },
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "trigger:movement"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "All Made One",
+  "why": "\"empower their Strikes with the element, dealing an extra 1d4 damage of the listed type. These benefits last until the jann uses this ability again.\"",
+  "record": {
+   "portrait": "/icons/fantasy/spells/elemental-zone.webp",
+   "description": "<p>Your Strikes deal an extra 1d4 damage of the type of the element you chose.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.allMadeOne",
+     "value": {
+      "prompt": "Select an element.",
+      "choices": [
+       {
+        "label": "Air (electricity)",
+        "value": "electricity"
+       },
+       {
+        "label": "Earth (bludgeoning)",
+        "value": "bludgeoning"
+       },
+       {
+        "label": "Fire (fire)",
+        "value": "fire"
+       },
+       {
+        "label": "Metal (electricity)",
+        "value": "electricity"
+       },
+       {
+        "label": "Water (bludgeoning)",
+        "value": "bludgeoning"
+       },
+       {
+        "label": "Wood (piercing)",
+        "value": "piercing"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d4 @record.data.effects.allMadeOne"
+    }
+   ]
+  }
+ },
+ {
+  "id": "fb96ac46b1db01d6db6b8aba",
+  "name": "Mangling Rend",
+  "why": "\"the target is off-guard, and the target takes a –20-foot status penalty to all Speeds until the end of its next turn\": a penalty of value type \"object\" is never counted, and off-guard was missing",
+  "ops": [
+   {
+    "set": "rules[0].valueType",
+    "to": "number"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "609c9aea27f51768d3548e37",
+  "name": "Aura of Misfortune",
+  "why": "\"must roll twice on all d20 rolls and use the lower result\": the effect had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "field": "all",
+     "value": "keep-lower"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6cd7670e71243e3ceaae119a",
+  "name": "Jann",
+  "why": "Its six elements read options nothing sets, and fire rolled the weapon's die instead of 1d4",
+  "ops": [
+   {
+    "set": "data.actions[All Made One].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[All Made One].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[All Made One].data.effects",
+    "row": {
+     "name": "All Made One"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3761423fcefd04ef559447ea",
+  "name": "Keketar",
+  "why": "\"they gain the listed amount of resistance to that damage type\" (25): the effect's own rule reads a field that doesn't exist",
+  "ops": [
+   {
+    "push": "data.actions[Protean Anatomy 25].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Acid",
+     "value": 25,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "acid"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Protean Anatomy 25].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Electricity",
+     "value": 25,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "electricity"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Protean Anatomy 25].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Sonic",
+     "value": 25,
+     "predicate": [
+      "self:effect:protean-anatomy",
+      {
+       "eq": [
+        "@record.data.effects.proteanAnatomy",
+        "sonic"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "37b95aa6da3c618215e9fe5b",
+  "name": "Kholo Bonekeeper",
+  "why": "\"1d4 extra damage to any creature that's within reach of at least two of\" its allies was on every Strike. A creature's sheet has no toggles, and an ability's own name counts as its toggle, so this was always on",
+  "ops": [
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Pack Attack].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "bb0a8d1281e2601713ad6d22",
+  "name": "Kholo Hunter",
+  "why": "\"1d4 extra damage to any creature that's within reach of at least two of\" its allies was on every Strike. A creature's sheet has no toggles, and an ability's own name counts as its toggle, so this was always on",
+  "ops": [
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Pack Attack].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "45e23be448c5afb75ca24867",
+  "name": "Kholo Sergeant",
+  "why": "\"1d4 extra damage to any creature that's within reach of at least two of\" its allies was on every Strike. A creature's sheet has no toggles, and an ability's own name counts as its toggle, so this was always on",
+  "ops": [
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Pack Attack].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "4beab967f95fe0beca0459fb",
+  "name": "Lion",
+  "why": "\"1d4 extra damage to any creature that's within reach of at least two of\" its allies was on every Strike. A creature's sheet has no toggles, and an ability's own name counts as its toggle, so this was always on",
+  "ops": [
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Pack Attack].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Pack Attack].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "7f11d79d5a9cce85087197e3",
+  "name": "Kobold Cavern Mage",
+  "why": "Scamper's +5 feet and \"+2 circumstance bonus to AC against reactions triggered by this movement\" were always on",
+  "ops": [
+   {
+    "set": "data.actions[Scamper].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Scamper].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Scamper].data.effects",
+    "row": {
+     "name": "Scamper"
+    }
+   }
+  ]
+ },
+ {
+  "id": "75e0b4db20eb7afbc358f163",
+  "name": "Kobold Scout",
+  "why": "Scamper's +5 feet and \"+2 circumstance bonus to AC against reactions triggered by this movement\" were always on; \"+1 Circumstance to All Defenses vs. Traps\" covers saves too, and the sheet's save bonus applied to every save",
+  "ops": [
+   {
+    "set": "data.actions[Scamper].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Scamper].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Scamper].data.effects",
+    "row": {
+     "name": "Scamper"
+    }
+   },
+   {
+    "push": "data.actions[+1 Circumstance to All Defenses vs. Traps].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "trap"
+     ]
+    }
+   },
+   {
+    "set": "data.saveBonus",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "73e298ec36f15cacea76a6b8",
+  "name": "Kobold Warrior",
+  "why": "Scamper's +5 feet and \"+2 circumstance bonus to AC against reactions triggered by this movement\" were always on",
+  "ops": [
+   {
+    "set": "data.actions[Scamper].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Scamper].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Scamper].data.effects",
+    "row": {
+     "name": "Scamper"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bce8b4c841389956e5c3c597",
+  "name": "Larval Ofalth",
+  "why": "Wretched Weeps is a disease (the adult's has the trait)",
+  "ops": [
+   {
+    "set": "data.actions[Wretched Weeps].data.affliction.kind",
+    "to": "disease"
+   },
+   {
+    "set": "data.actions[Wretched Weeps].data.traits",
+    "to": [
+     "Disease"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0a8f7148b463e0e32de41f6b",
+  "name": "Lich",
+  "why": "Its physical resistance is 10 except magical bludgeoning: the exception was raw code in a note",
+  "ops": [
+   {
+    "set": "data.actions[Void Healing].data.modifiers[0].data.exceptions",
+    "to": [
+     {
+      "definition": [
+       "item:magical",
+       "item:damage:type:bludgeoning"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Void Healing].data.modifiers[0].data.note",
+    "to": "except magical bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "25fa9f6b041f988d94009a43",
+  "name": "Leaf Leshy",
+  "why": "\"1d4 Hit Points\" rolled as damage",
+  "ops": [
+   {
+    "unlink": "data.actions[Verdant Burst].data.description",
+    "find": "1d4 Hit Points"
+   },
+   {
+    "button": "data.actions[Verdant Burst].data.description",
+    "find": "1d4 Hit Points",
+    "kind": "heal",
+    "formula": "1d4"
+   }
+  ]
+ },
+ {
+  "id": "f4406884ac975e812240f5b8",
+  "name": "Living Tar",
+  "why": "Constrict's button had raw code",
+  "ops": [
+   {
+    "unlink": "data.actions[Constrict].data.description",
+    "find": "(1d8 + 7)[bludgeoning],1d6 acid Damage"
+   },
+   {
+    "mend": "data.actions[Constrict].data.description",
+    "find": "(1d8 + 7)[bludgeoning],1d6 acid Damage",
+    "to": "1d8+7 bludgeoning plus 1d6 acid",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Constrict].data.description",
+    "find": "1d8+7 bludgeoning plus 1d6 acid",
+    "kind": "damage",
+    "formula": "1d8+7 bludgeoning + 1d6 acid"
+   }
+  ]
+ },
+ {
+  "id": "90c64540a982a08e7631ad65",
+  "name": "Living Wildfire",
+  "why": "Template code in the text",
+  "ops": [
+   {
+    "mend": "data.actions[Explosion].data.description",
+    "find": "@Template[emanation|distance:10|traits:fire,damaging-effect]",
+    "to": "10-foot emanation",
+    "reason": "template code left in the text"
+   }
+  ]
+ },
+ {
+  "id": "fb1c24141666550e9301a35b",
+  "name": "Magma Worm",
+  "why": "\"it gains fast healing 20\" had nothing to apply; Swallow Whole's button had raw code",
+  "ops": [
+   {
+    "set": "data.actions[Fire Healing].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Fire Healing].data.effects",
+    "row": {
+     "name": "Fire Healing"
+    }
+   },
+   {
+    "unlink": "data.actions[Swallow Whole].data.description",
+    "find": "(3d10 + 10)[bludgeoning],2d6 fire Damage"
+   },
+   {
+    "mend": "data.actions[Swallow Whole].data.description",
+    "find": "(3d10 + 10)[bludgeoning],2d6 fire Damage",
+    "to": "3d10+10 bludgeoning plus 2d6 fire",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Swallow Whole].data.description",
+    "find": "3d10+10 bludgeoning plus 2d6 fire",
+    "kind": "damage",
+    "formula": "3d10+10 bludgeoning + 2d6 fire"
+   }
+  ]
+ },
+ {
+  "id": "a08e476689207f965cccc541",
+  "name": "Manticore (Quill Tail)",
+  "why": "Doubled names",
+  "ops": [
+   {
+    "mend": "data.actions[Spike Volley].data.description",
+    "find": "it Force-Open (Forces Open) the spike or Escape (Escapes)",
+    "to": "it Forces Open the spike or Escapes",
+    "reason": "doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "62562e23b652b576c6a6b2eb",
+  "name": "Minotaur Hunter",
+  "why": "\"automatically critically succeeds at Survival checks to Sense Direction or Track\" applied to all Survival; \"the Strike's damage is increased to 2d8+10\" from 1d8+8 is 1d8+2, and it was on every Strike; the +4 is only \"in a maze\"",
+  "ops": [
+   {
+    "set": "data.actions[Perfect Orienteering].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:sense-direction",
+       "action:track"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Powerful Charge].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Powerful Charge].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Powerful Charge].data.modifiers[0].data.value",
+    "to": "1d8+2"
+   },
+   {
+    "set": "data.actions[Powerful Charge].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Hunted Fear].data.modifiers[0].data.predicate",
+    "to": [
+     "action:demoralize",
+     "terrain:maze"
+    ]
+   },
+   {
+    "set": "data.actions[Hunted Fear].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "c0cb77bc4ea82e654365c7ba",
+  "name": "Mitflit",
+  "why": "\"against a creature that has previously damaged or tormented it\" was on every Strike",
+  "ops": [
+   {
+    "set": "data.actions[Vengeful Anger].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Vengeful Anger].data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.actions[Vengeful Anger].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "4a2474d7bb377ce1c41d2028",
+  "name": "Morrigna",
+  "why": "Its Strikes named Spirit Touch; the ability is Shepherd's Touch, with \"a Ghost Touch property rune\"",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.attackEffects[0]",
+    "to": "Shepherd's Touch"
+   },
+   {
+    "set": "data.attacks[0].data.attackEffectsLabel",
+    "to": "(plus Shepherd's Touch)"
+   },
+   {
+    "set": "data.attacks[1].data.attackEffects[1]",
+    "to": "Shepherd's Touch"
+   },
+   {
+    "set": "data.attacks[1].data.attackEffectsLabel",
+    "to": "(plus Grab and Shepherd's Touch)"
+   },
+   {
+    "push": "data.actions[Shepherd's Touch].data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "modifierType": "none",
+     "field": "",
+     "value": "Ghost Touch"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,667 @@
+[
+ {
+  "new": "effects",
+  "name": "Aura: Frightful Presence (20 ft)",
+  "why": "\"20 feet\": the shared aura has no size and does nothing",
+  "record": {
+   "description": "<p>A creature that first enters this aura must attempt a Will save against the frightful presence.</p>",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "20",
+      "color": "#8a5226",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/fear-fright-white.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Shield Wall",
+  "why": "\"+2 circumstance bonus to its AC against reactions triggered by this movement\"",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to AC against reactions triggered by this movement.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "trigger:movement"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/barbarian/barbarian-warrior-with-shield.webp"
+  }
+ },
+ {
+  "id": "632b25ee9a7c6f22d85bebf3",
+  "name": "Viking Guard",
+  "why": "\"+2 circumstance bonus to its AC against reactions triggered by this movement\": creatures have no switches, so nothing turned it on; now an effect; \"+2 Status to All Saves vs. Fear\" did nothing",
+  "ops": [
+   {
+    "set": "data.actions[Shield Wall].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Shield Wall].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Shield Wall].data.effects",
+    "row": {
+     "name": "Shield Wall"
+    }
+   },
+   {
+    "push": "data.actions[+2 Status to All Saves vs. Fear].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "item:trait:fear"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c618ca1c5447fd7343c97715",
+  "name": "Vanth Guardian Flock",
+  "why": "\"20 feet\": its Frightful Presence aura linked one with no size, which does nothing; \"Boneyard Lore +24\" was missing",
+  "ops": [
+   {
+    "unlink": "data.actions[Frightful Presence].data.description",
+    "find": "Aura: Frightful Presence"
+   },
+   {
+    "button": "data.actions[Frightful Presence].data.description",
+    "find": "Aura: Frightful Presence",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Frightful Presence (20 ft)"
+   },
+   {
+    "set": "data.actions[Frightful Presence].data.auraEffect.rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "20",
+       "color": "#8a5226",
+       "faction": "all",
+       "effectId": ""
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.skills",
+    "row": {
+     "_id": "2ebed2d1ee3b8e0693991454",
+     "name": "Boneyard Lore",
+     "unidentifiedName": "Boneyard Lore",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "mod": 24,
+      "skillWithMod": "Boneyard Lore +24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "3f831db4245c37f56c4bf9d2",
+  "name": "Xulgath Army",
+  "why": "\"30 feet\": its Stench aura linked one with no size, which does nothing; \"The xulgaths draw javelins\": the T was lost",
+  "ops": [
+   {
+    "unlink": "data.actions[Stench].data.description",
+    "find": "Aura: Stench"
+   },
+   {
+    "button": "data.actions[Stench].data.description",
+    "find": "Aura: Stench",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Stench (30 ft)"
+   },
+   {
+    "set": "data.actions[Stench].data.auraEffect.rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "30",
+       "color": "#8a5226",
+       "faction": "all",
+       "effectId": ""
+      }
+     }
+    ]
+   },
+   {
+    "mend": "data.actions[Javelin Barrage].data.description",
+    "find": ">he xulgaths draw",
+    "to": ">The xulgaths draw",
+    "reason": "a letter lost by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "b414a56fd5f557f9140bebbd",
+  "name": "Xulgath Dinosaur Cavalry",
+  "why": "\"30 feet\": its Stench aura linked one with no size, which does nothing; \"Dinosaur Lore +24\" was missing",
+  "ops": [
+   {
+    "unlink": "data.actions[Stench].data.description",
+    "find": "Aura: Stench"
+   },
+   {
+    "button": "data.actions[Stench].data.description",
+    "find": "Aura: Stench",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Stench (30 ft)"
+   },
+   {
+    "set": "data.actions[Stench].data.auraEffect.rules",
+    "to": [
+     {
+      "field": "",
+      "valueType": "object",
+      "type": "aura",
+      "value": {
+       "range": "30",
+       "color": "#8a5226",
+       "faction": "all",
+       "effectId": ""
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.skills",
+    "row": {
+     "_id": "6976b1bc68f59841a9eee48a",
+     "name": "Dinosaur Lore",
+     "unidentifiedName": "Dinosaur Lore",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "mod": 24,
+      "skillWithMod": "Dinosaur Lore +24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "f59acb4b5116312f50c3b011",
+  "name": "War Wagon",
+  "why": "The piloting check's parenthesis was cut off",
+  "ops": [
+   {
+    "set": "data.pilotingCheck",
+    "to": "Driving Lore (DC 24) or Nature (DC 26 to DC 34 depending on the pulling creatures)"
+   }
+  ]
+ },
+ {
+  "id": "47096bdc3e04d3a24a64141f",
+  "name": "Skimmer",
+  "why": "\"fire 5 until broken\": it had no weakness",
+  "ops": [
+   {
+    "push": "data.actions[Deploy Hydrofoil].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": 5,
+     "predicate": [
+      {
+       "not": "self:condition:broken"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "e38e4b29defec9511768bc56",
+  "name": "Siege Dragon",
+  "why": "Its immunity to precision was missing",
+  "ops": [
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "24e786c7f29519aed8961dc4",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "precision"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "precision"
+   }
+  ]
+ },
+ {
+  "id": "cfa77b4f820503a69c725360",
+  "name": "Steelstone Assault Engine",
+  "why": "Its immunity to precision was missing",
+  "ops": [
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "f53893142353798cf8484a73",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "precision"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "precision"
+   }
+  ]
+ },
+ {
+  "id": "37cbdf0df43470f16704e7a2",
+  "name": "Steam Turtle",
+  "why": "Its immunities to critical hits and precision were missing",
+  "ops": [
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "f01744f1f208ecd477576983",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "critical-hits"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "59607f06471abd5d18821a4a",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "precision"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "critical-hits, precision"
+   }
+  ]
+ },
+ {
+  "id": "44b15139ddc71d103ca4a431",
+  "name": "Scamp Avalanche",
+  "why": "\"Darkvision, Tremorsense 30 (imprecise), smoke vision\": missing from its senses; Its fast healing 6 had no number",
+  "ops": [
+   {
+    "set": "data.senses",
+    "to": "Darkvision, Tremorsense 30 (imprecise), smoke vision"
+   },
+   {
+    "push": "data.actions[Fast Healing (while underground)].data.modifiers",
+    "row": {
+     "type": "fastHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "3d1c8e2fe50999ac8f031812",
+  "name": "Scamp Inferno",
+  "why": "\"Darkvision, smoke vision\": missing from its senses; Its fast healing 6 had no number",
+  "ops": [
+   {
+    "set": "data.senses",
+    "to": "Darkvision, smoke vision"
+   },
+   {
+    "push": "data.actions[Fast Healing (while touching fire)].data.modifiers",
+    "row": {
+     "type": "fastHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "4a8e3b66e514a09ca56393c0",
+  "name": "Scamp Whirlwind",
+  "why": "\"Darkvision, fog vision\": missing from its senses; Its fast healing 6 had no number",
+  "ops": [
+   {
+    "set": "data.senses",
+    "to": "Darkvision, fog vision"
+   },
+   {
+    "push": "data.actions[Fast Healing (while in open air)].data.modifiers",
+    "row": {
+     "type": "fastHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "037a37cfd4d7413e33e251be",
+  "name": "Sinswarm",
+  "why": "\"Darkvision, sin scent (imprecise) 30 feet\": missing from its senses",
+  "ops": [
+   {
+    "set": "data.senses",
+    "to": "Darkvision, sin scent (imprecise) 30 feet"
+   }
+  ]
+ },
+ {
+  "id": "67beb3c99196d66d8f08c1e0",
+  "name": "Vordine Legion",
+  "why": "\"Darkvision (Greater), Telepathy 100 feet\": missing from its senses; Its immunity to fire, weakness to holy 10 and Warfare Lore +22 were missing",
+  "ops": [
+   {
+    "set": "data.senses",
+    "to": "Darkvision (Greater), Telepathy 100 feet"
+   },
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "5f9f225c8acecd045d30ab2a",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "fire"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "fire"
+   },
+   {
+    "push": "data.weaknesses",
+    "row": {
+     "_id": "70e5435f139eb30a3ce00413",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "holy",
+      "value": 10
+     }
+    }
+   },
+   {
+    "set": "data.weaknessesLabel",
+    "to": "area-damage 10, splash-damage 10, holy 10"
+   },
+   {
+    "push": "data.skills",
+    "row": {
+     "_id": "4b2b61aa728b2da889bd840a",
+     "name": "Warfare Lore",
+     "unidentifiedName": "Warfare Lore",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "mod": 22,
+      "skillWithMod": "Warfare Lore +22"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "b97bfdd05e397ed4656246c3",
+  "name": "Wight Battalion",
+  "why": "Its immunity to bleed was missing; \"rises as a wight\" lost its link",
+  "ops": [
+   {
+    "push": "data.immunities",
+    "row": {
+     "_id": "8099b3f6de7824e50eeeb554",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "bleed"
+     },
+     "fields": {
+      "doubleVs": {
+       "hidden": true
+      },
+      "valueBox": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "set": "data.immunitiesLabel",
+    "to": "bleed"
+   },
+   {
+    "mend": "data.actions[Corrupting Spite].data.description",
+    "find": "rises as a  after",
+    "to": "rises as a wight after",
+    "reason": "a link lost by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "b60ceae128987fa28442de4c",
+  "name": "Redcap Brigade",
+  "why": "Its fast healing 20 had no number",
+  "ops": [
+   {
+    "push": "data.actions[Fast Healing].data.modifiers",
+    "row": {
+     "type": "fastHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": 20
+    }
+   }
+  ]
+ },
+ {
+  "id": "3c040b1a3434b75b1d751d25",
+  "name": "Scamp Flood",
+  "why": "Its fast healing 6 had no number",
+  "ops": [
+   {
+    "push": "data.actions[Fast Healing (while underwater)].data.modifiers",
+    "row": {
+     "type": "fastHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd31b2b217856f2288eb20bf",
+  "name": "Scamp Shrapnel",
+  "why": "Its fast healing 6 had no number; \"1d4 bleed damage\" from the claws is persistent, as all bleed damage: it was dealt once",
+  "ops": [
+   {
+    "push": "data.actions[Fast Healing (while touching metal)].data.modifiers",
+    "row": {
+     "type": "fastHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": 6
+    }
+   },
+   {
+    "mend": "data.actions[Metallic Claws].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d6 slashing damage and 1d4 bleed damage', 'standard', '1d6 slashing damage and 1d4 bleed damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 slashing damage and 1d4 bleed damage&quot;},&quot;tooltip&quot;:&quot;1d6 slashing damage and 1d4 bleed damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 slashing damage and 1d4 bleed damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('1d6 slashing damage and 1d4 persistent bleed damage', 'standard', '1d6 slashing damage and 1d4 bleed damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 slashing damage and 1d4 bleed damage&quot;},&quot;tooltip&quot;:&quot;1d6 slashing damage and 1d4 bleed damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 slashing damage and 1d4 bleed damage</record-link>",
+    "reason": "a broken damage button"
+   },
+   {
+    "mend": "data.actions[Metallic Claws].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6+2 slashing damage and 2d4 bleed damage', 'standard', '2d6+2 slashing damage and 2d4 bleed damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6+2 slashing damage and 2d4 bleed damage&quot;},&quot;tooltip&quot;:&quot;2d6+2 slashing damage and 2d4 bleed damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6+2 slashing damage and 2d4 bleed damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6+2 slashing damage and 2d4 persistent bleed damage', 'standard', '2d6+2 slashing damage and 2d4 bleed damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6+2 slashing damage and 2d4 bleed damage&quot;},&quot;tooltip&quot;:&quot;2d6+2 slashing damage and 2d4 bleed damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6+2 slashing damage and 2d4 bleed damage</record-link>",
+    "reason": "a broken damage button"
+   },
+   {
+    "mend": "data.actions[Metallic Claws].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6+4 slashing damage and 3d4 bleed damage', 'standard', '2d6+4 slashing damage and 3d4 bleed damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6+4 slashing damage and 3d4 bleed damage&quot;},&quot;tooltip&quot;:&quot;2d6+4 slashing damage and 3d4 bleed damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6+4 slashing damage and 3d4 bleed damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6+4 slashing damage and 3d4 persistent bleed damage', 'standard', '2d6+4 slashing damage and 3d4 bleed damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6+4 slashing damage and 3d4 bleed damage&quot;},&quot;tooltip&quot;:&quot;2d6+4 slashing damage and 3d4 bleed damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6+4 slashing damage and 3d4 bleed damage</record-link>",
+    "reason": "a broken damage button"
+   }
+  ]
+ },
+ {
+  "id": "ae325a943eeeedd14b78b6b5",
+  "name": "Scamp Tangle",
+  "why": "Its fast healing 6 had no number",
+  "ops": [
+   {
+    "push": "data.actions[Fast Healing (while touching plants or trees)].data.modifiers",
+    "row": {
+     "type": "fastHealing",
+     "modifierType": "none",
+     "field": "",
+     "value": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "9474d974509b446feee1c64a",
+  "name": "Skeleton Mob",
+  "why": "The thresholds were a 240 HP troop's; at 90 HP, 2/3 and 1/3 are 60 and 30",
+  "ops": [
+   {
+    "set": "data.hpDetails",
+    "to": "(4 segments); Thresholds 60 (3 segments), 30 (2 segments)"
+   }
+  ]
+ },
+ {
+  "id": "353ea77928a3c644777f8c77",
+  "name": "Zecui Horde",
+  "why": "Its thresholds were beside its AC; \"an adult [zecui] can emerge\" lost its link",
+  "ops": [
+   {
+    "set": "data.hpDetails",
+    "to": "(4 segments); Thresholds 130 (3 segments), 65 (2 segments)"
+   },
+   {
+    "set": "data.acDetails",
+    "to": ""
+   },
+   {
+    "mend": "data.actions[Zecui Larvae].data.description",
+    "find": "an adult  can emerge",
+    "to": "an adult zecui can emerge",
+    "reason": "a link lost by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "54fb6294e4e8cf2e51e9f7ba",
+  "name": "Wolf Pack",
+  "why": "\"attempt an Athletics check to Trip\": the words were doubled",
+  "ops": [
+   {
+    "mend": "data.actions[Harry Prey].data.description",
+    "find": "an Trip (Athletics) check to",
+    "to": "an Athletics check to",
+    "reason": "a button's label printed as text"
+   }
+  ]
+ }
+]
