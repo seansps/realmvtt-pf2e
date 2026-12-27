@@ -33,6 +33,26 @@ function getSaverTokenRef(record) {
   return null;
 }
 
+// Greater Rogue Reflexes, Greater Resolve, Third Path to Perfection: "When
+// you roll a failure on a Reflex save against a damaging effect, you take
+// half damage". Read from the character's own features.
+function hasHalfOnFailure(record, saveType) {
+  if (record?.recordType !== "characters") return false;
+  const type = String(saveType || "").toLowerCase();
+  return collectFeatures(record).some((feature) => {
+    const text = String(feature?.data?.description || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    const rule = text.match(/(?:fail|roll a failure on) (?:a|an|the chosen type of) ?(fortitude|reflex|will)? ?save against (?:a damaging effect|an effect that deals damage), you take half damage/i);
+    if (!rule) return false;
+    if (rule[1]) return rule[1].toLowerCase() === type;
+    return (feature.data?.choices || []).some((choice) => JSON.stringify(choice?.data?.choices?.[0] || "").toLowerCase().includes(type));
+  });
+}
+
+// What a basic save's result deals, with the saver's own half on a failure
+function getBasicSaveResult(degree, half) {
+  return half && degree === 0 ? { ...BASIC_SAVE_RESULTS[1], name: BASIC_SAVE_RESULTS[0].name } : BASIC_SAVE_RESULTS[degree];
+}
+
 // The values that keep a save's result on the saver's token, or null
 function getLastSaveValues(metadata, degree) {
   if (!metadata?.saverTokenId || !Number.isFinite(degree)) return null;
@@ -41,6 +61,7 @@ function getLastSaveValues(metadata, degree) {
       degree,
       saveType: metadata.saveType || "",
       dc: parseInt(metadata.dc, 10) || 0,
+      ...(metadata.halfOnFailure ? { half: true } : {}),
     },
   };
 }
@@ -65,7 +86,7 @@ function getDescriptionBasicSave(description, item) {
 // The save card's line for a basic save, or ""
 function getBasicSaveLine(metadata, degree) {
   if (!metadata?.basicSave || !Number.isFinite(degree)) return "";
-  const result = BASIC_SAVE_RESULTS[degree];
+  const result = getBasicSaveResult(degree, metadata.halfOnFailure);
   return result ? `**Basic save:** ${result.label}.` : "";
 }
 
@@ -110,7 +131,7 @@ function applyDamageBySaves(roll) {
       lines.push(`**${source}: not applied, no ${saveType ? `${capitalize(saveType)} ` : ""}save rolled** (${name})`);
       return;
     }
-    const result = BASIC_SAVE_RESULTS[save.degree];
+    const result = getBasicSaveResult(save.degree, save.half);
     // One bold line (Sean): "Fireball: applied by Reflex critical success,
     // no damage"
     const saveLine = `**${source}: applied by ${capitalize(save.saveType || "save")} ${result.name}, ${result.label}**`;

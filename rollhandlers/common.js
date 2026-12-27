@@ -9835,6 +9835,7 @@ function rollSave(
   const saver = getSaverTokenRef(record);
   if (saver) {
     metadata.saverTokenId = saver.id;
+    if (hasHalfOnFailure(record, saveType)) metadata.halfOnFailure = true;
     metadata.saverRecordType = saver.recordType;
   }
   // A troop's rout check, for save.js (troops.js)

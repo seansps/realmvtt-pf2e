@@ -268,4 +268,15 @@ section("a save against the user's own DC");
   assert("no DC named: as it was", card("```Will_Save\nrollSavingThrow('will');\n``` save"), "rollSavingThrow('will', undefined);");
 }
 
+section("half damage on a failed save (Greater Rogue Reflexes)");
+{
+  const rogue = (level) => ({ recordType: "characters", data: { level, classes: [{ data: { features: [{ name: "Greater Rogue Reflexes", data: { level: 13, description: "<p>When you roll a failure on a Reflex save against a damaging effect, you take half damage.</p>" } }] } }] } });
+  assert("from its level, on its save", [ctx.hasHalfOnFailure(rogue(13), "reflex"), ctx.hasHalfOnFailure(rogue(12), "reflex"), ctx.hasHalfOnFailure(rogue(13), "will")].join(), "true,false,false");
+  const monk = { recordType: "characters", data: { level: 15, classes: [{ data: { features: [{ name: "Third Path to Perfection", data: { level: 15, description: "When you roll a failure on the chosen type of save against an effect that deals damage, you take half damage.", choices: [{ data: { choices: ['{"name":"Will"}'] } }] } }] } }] } };
+  assert("the save the monk chose", [ctx.hasHalfOnFailure(monk, "will"), ctx.hasHalfOnFailure(monk, "fortitude")].join(), "true,false");
+  const line = (degree, half) => ctx.getBasicSaveLine({ basicSave: true, halfOnFailure: half }, degree);
+  assert("a failure deals half, a critical failure still double", [line(0, true), line(-1, true), line(0, false)].join(" "), "**Basic save:** half damage. **Basic save:** double damage. **Basic save:** full damage.");
+  assert("kept with the save", ctx.getLastSaveValues({ saverTokenId: "t", saveType: "reflex", dc: 20, halfOnFailure: true }, 0)["data.lastSave"].half, true);
+}
+
 process.exitCode = summary() > 0 ? 1 : 0;

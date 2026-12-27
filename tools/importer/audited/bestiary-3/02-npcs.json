@@ -1,0 +1,417 @@
+[
+ {
+  "id": "9124bb2e6ade194f16481d78",
+  "name": "Abandoned Zealot",
+  "why": "\"For 1 minute, the abandoned zealot's hand of despair deals one additional damage die against priests of the creature's former faith\"",
+  "ops": [
+   {
+    "push": "data.actions[Anathematic Aversion].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "all",
+     "type": "damageBonus",
+     "value": "1d10 void",
+     "active": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "58b74d6bee4b293e5f058fe7",
+  "name": "Adachros",
+  "why": "\"Strikes gain the fatal d12 trait against any creature affected by the adachros's enchantment or illusion spells\"",
+  "ops": [
+   {
+    "set": "data.actions[Fatal Fantasia].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Fatal Fantasia].data.predicateValue",
+    "to": "fatal-fantasia"
+   },
+   {
+    "push": "data.actions[Fatal Fantasia].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "type": "weaponTrait",
+     "value": "Fatal d12",
+     "predicate": [
+      "fatal-fantasia"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Dual Mind",
+  "from": "ab20e046ce336fc42c227445",
+  "why": "\"takes a -10-foot circumstance penalty to their Speed\" until the end of their next turn",
+  "record": {
+   "description": "<p>You take a -10-foot circumstance penalty to your Speed until the end of your next turn, and you're clumsy 2.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "2",
+      "effectId": "ab20e046ce336fc42c227445"
+     }
+    },
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "1728953785d5488aaf90a107",
+  "name": "Adhukait",
+  "why": "\"takes a -10-foot circumstance penalty to their Speed\" until the end of their next turn",
+  "ops": [
+   {
+    "push": "data.actions[Dual Mind].data.effects",
+    "row": {
+     "name": "Dual Mind"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0530f1c2f33afa5f065ac67e",
+  "name": "Adlet",
+  "why": "\"Weapons wielded by an adlet gain the effect of the frost property rune\": the spear dealt no cold damage",
+  "ops": [
+   {
+    "push": "data.actions[Frozen Weapons].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "all",
+     "type": "damageBonus",
+     "value": "1d6 cold",
+     "predicate": [
+      "item:slug:spear"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5b75a2c877e11ae8255400f9",
+  "name": "Aura: Wolfstorm",
+  "why": "\"Creatures within the mist become concealed\": the aura gave nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "ff3d1a6bb3c0cca21e7455e9"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Resonance (Air)",
+  "from": "578d58b19a75f50a523e71c8",
+  "why": "\"a +1 status bonus to attack and damage rolls for effects with the air trait\": the aura gave nothing",
+  "record": {
+   "description": "<p>A creature in the area gains a +1 status bonus to attack and damage rolls for effects with the air trait; a creature with the elemental and air traits gains this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           "self:trait:air"
+          ]
+         },
+         "item:trait:air"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           "self:trait:air"
+          ]
+         },
+         "item:trait:air"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Resonance (Air)",
+  "from": "578d58b19a75f50a523e71c8",
+  "why": "Each wisp's resonance is its own element's",
+  "record": {
+   "description": "<p><strong>Aura</strong> 30 feet; affects all creatures</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#2CD826",
+      "faction": "all",
+      "effectId": "3619a15d792fd4e6e3724830"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "1d24814ab64bf4d4f1463b4b",
+  "name": "Air Wisp",
+  "why": "\"effects with the air trait\": the aura gave nothing; \"a critical failure on a check to Aid\": it changed every check",
+  "ops": [
+   {
+    "mend": "data.actions[Resonance].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;578d58b19a75f50a523e71c8&quot;,&quot;name&quot;:&quot;Aura: Resonance&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;32003c5dbd052d9459cad9f3&quot;,&quot;name&quot;:&quot;Aura: Resonance (Air)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance (Air)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance (Air)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance (Air)</record-link>",
+    "reason": "The aura's own effect for this element"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.predicate",
+    "to": [
+     "action:aid"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e69cf93bf9fe5d219f904796",
+  "name": "Bison",
+  "why": "\"This Strike gains the fatal d12 trait\": it gained deadly d12",
+  "ops": [
+   {
+    "set": "data.actions[Pointed Charge].data.modifiers[0].data.value",
+    "to": "Fatal d12"
+   }
+  ]
+ },
+ {
+  "id": "72dc0f00e3bfc4df1c5ff049",
+  "name": "Blood Hag",
+  "why": "\"A blood hag adds death ward, fiery body, and nightmare to her coven's spells\"; the coven's own spells were blank",
+  "ops": [
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "blood hag adds , ",
+    "to": "blood hag adds <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;7de6f63195835c1f89b0adbd&quot;,&quot;name&quot;:&quot;Death Ward&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Death Ward&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/defensive/shield-barrier-deflect-gold.webp&quot;},&quot;tooltip&quot;:&quot;Death Ward&quot;,&quot;type&quot;:&quot;spells&quot;}\">Death Ward</record-link>, ",
+    "reason": "A link the conversion lost, name and all"
+   },
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "up to 5th: , , , , , , , , and . Individual",
+    "to": "up to 5th: <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6645192348fb3d8b75cc86a&quot;,&quot;name&quot;:&quot;Augury&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Augury&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/augury.webp&quot;},&quot;tooltip&quot;:&quot;Augury&quot;,&quot;type&quot;:&quot;spells&quot;}\">augury</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;46f712ecb1de0af339dd793e&quot;,&quot;name&quot;:&quot;Charm&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Charm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/charm.webp&quot;},&quot;tooltip&quot;:&quot;Charm&quot;,&quot;type&quot;:&quot;spells&quot;}\">charm</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d80c5575b9a7e2453e2fb42e&quot;,&quot;name&quot;:&quot;Clairaudience&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairaudience&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/orb-hand-green.webp&quot;},&quot;tooltip&quot;:&quot;Clairaudience&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairaudience</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0a980eadbc6ccf665a9a3665&quot;,&quot;name&quot;:&quot;Clairvoyance&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairvoyance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/clairvoyance.webp&quot;},&quot;tooltip&quot;:&quot;Clairvoyance&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairvoyance</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f2e947bb9917b849502638d1&quot;,&quot;name&quot;:&quot;Dream Message&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dream Message&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/trades/music-singing-voice-blue.webp&quot;},&quot;tooltip&quot;:&quot;Dream Message&quot;,&quot;type&quot;:&quot;spells&quot;}\">dream message</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8941b7a86d75ce87f2bc612d&quot;,&quot;name&quot;:&quot;Illusory Disguise&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Disguise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/illusory-disguise.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Disguise&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory disguise</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d06db9937d258e39e8ce2058&quot;,&quot;name&quot;:&quot;Illusory Scene&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Scene&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/environment/wilderness/cave-entrance-vulcano.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Scene&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory scene</record-link></em>, prying eye, and <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8631ebbc6ff79bce72a97b3b&quot;,&quot;name&quot;:&quot;Talking Corpse&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Talking Corpse&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/talking-corpse.webp&quot;},&quot;tooltip&quot;:&quot;Talking Corpse&quot;,&quot;type&quot;:&quot;spells&quot;}\">talking corpse</record-link></em>. Individual",
+    "reason": "Links the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "6b554040ad7c44159e634c0c",
+  "name": "Brainchild",
+  "why": "\"DC 28\" had no save to roll; a link in the lore led nowhere",
+  "ops": [
+   {
+    "button": "data.actions[Urban Legend].data.description",
+    "find": "DC 28",
+    "kind": "save",
+    "save": "will",
+    "dc": 28
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;NEEDS_RESOLUTION&quot;,&quot;name&quot;:&quot;Phantasmal Killer&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Phantasmal Killer&quot;},&quot;tooltip&quot;:&quot;Phantasmal Killer&quot;,&quot;type&quot;:&quot;spells&quot;}\">Phantasmal Killer</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d5978613103d79eb6d0d1530&quot;,&quot;name&quot;:&quot;Phantasmal Killer&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Phantasmal Killer&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/phantasmal-killer.webp&quot;},&quot;tooltip&quot;:&quot;Phantasmal Killer&quot;,&quot;type&quot;:&quot;spells&quot;}\">Phantasmal Killer</record-link>",
+    "reason": "The link had no record"
+   }
+  ]
+ },
+ {
+  "id": "4e440cffdacf875f81137f7c",
+  "name": "Bone Ship",
+  "why": "\"the undead sailors known as draugr\": raw link code",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "@UUID[Compendium.pf2e.pathfinder-bestiary-2.Actor.Draugr]",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;74861df510ce69c75a646776&quot;,&quot;name&quot;:&quot;Draugr&quot;,&quot;recordType&quot;:&quot;npcs&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Draugr&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/npc.svg&quot;},&quot;tooltip&quot;:&quot;Draugr&quot;,&quot;type&quot;:&quot;npcs&quot;}\">Draugr</record-link>",
+    "reason": "Raw link code"
+   }
+  ]
+ },
+ {
+  "id": "f719c54abb8d1e7bd2115adb",
+  "name": "Calikang",
+  "why": "\"While in this state\": the immunities applied at all times and the +4 never; \"a +2 circumstance bonus to their initiative roll\"; \"13d6 damage ... acid, cold, electricity, fire, or sonic\", \"Increase the die size to d8 if the calikang chooses electricity\": the button rolled nothing",
+  "ops": [
+   {
+    "set": "data.actions[Suspended Animation].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Suspended Animation].data.predicateValue",
+    "to": "suspended-animation"
+   },
+   {
+    "set": "data.actions[Suspended Animation].data.modifiers[0].data.predicate",
+    "to": [
+     "suspended-animation"
+    ]
+   },
+   {
+    "set": "data.actions[Suspended Animation].data.modifiers[1].data.predicate",
+    "to": [
+     "suspended-animation"
+    ]
+   },
+   {
+    "set": "data.actions[Suspended Animation].data.modifiers[2].data.predicate",
+    "to": [
+     "suspended-animation"
+    ]
+   },
+   {
+    "push": "data.actions[Suspended Animation].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "",
+     "type": "initiativeBonus",
+     "value": 2,
+     "active": false
+    }
+   },
+   {
+    "mend": "data.actions[Breath Weapon].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('13d6 @item.flags.pf2e.rulesSelections.breathWeapon', 'standard', '13d6 @item.flags.pf2e.rulesSelections.breathWeapon Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;13d6 @item.flags.pf2e.rulesSelections.breathWeapon Damage&quot;},&quot;tooltip&quot;:&quot;13d6 @item.flags.pf2e.rulesSelections.breathWeapon Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">13d6 @item.flags.pf2e.rulesSelections.breathWeapon</record-link>",
+    "to": "13d6",
+    "reason": "Raw roll code"
+   },
+   {
+    "button": "data.actions[Breath Weapon].data.description",
+    "find": "acid",
+    "kind": "damage",
+    "formula": "13d6 acid"
+   },
+   {
+    "button": "data.actions[Breath Weapon].data.description",
+    "find": "cold",
+    "kind": "damage",
+    "formula": "13d6 cold"
+   },
+   {
+    "button": "data.actions[Breath Weapon].data.description",
+    "find": "electricity",
+    "kind": "damage",
+    "formula": "13d8 electricity",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Breath Weapon].data.description",
+    "find": "fire",
+    "kind": "damage",
+    "formula": "13d6 fire"
+   },
+   {
+    "button": "data.actions[Breath Weapon].data.description",
+    "find": "sonic",
+    "kind": "damage",
+    "formula": "13d6 sonic"
+   }
+  ]
+ },
+ {
+  "id": "ffb7b5099033b0ebef8d408f",
+  "name": "Cave Giant",
+  "why": "The rock Strike named an ability it doesn't have",
+  "ops": [
+   {
+    "set": "data.attacks[Rock].data.attackEffects",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Rock].data.attackEffectsLabel",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "697ba18d9eb1e1de41d2f10f",
+  "name": "Cecaelia Trapper",
+  "why": "\"The DC to Escape the net is 16\"",
+  "ops": [
+   {
+    "mend": "data.actions[Hurl Net].data.description",
+    "find": "Escape (Escape)",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b11fd6fd213a01460b29a97c&quot;,&quot;name&quot;:&quot;Escape&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Escape&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Escape&quot;,&quot;type&quot;:&quot;actions&quot;}\">Escape</record-link>",
+    "reason": "doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Resonant Chimes",
+  "from": "4e05f855c1ba3c7684daceea",
+  "why": "\"deals an additional 2d6 sonic damage on any Strike using a weapon\": the aura gave nothing",
+  "record": {
+   "description": "<p>You deal an additional 2d6 sonic damage on any Strike using a weapon.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "value": "2d6 sonic",
+     "data": {
+      "predicate": [
+       {
+        "nor": [
+         "item:trait:unarmed",
+         "item:category:unarmed",
+         "item:type:spell"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "4e05f855c1ba3c7684daceea",
+  "name": "Aura: Resonant Chimes",
+  "why": "\"deals an additional 2d6 sonic damage on any Strike using a weapon\": the aura gave nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "99e562a939dbe04da7ec622c"
+   }
+  ]
+ }
+]

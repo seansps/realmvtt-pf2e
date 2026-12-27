@@ -918,4 +918,15 @@ section("8. Elindrian language (PF2e.js) & Area Fire roll notes (area-fire.js)")
   assert("plain character Area Fire card omits Suppressing Fire", plainCard.includes("Suppressing Fire"), false);
 }
 
+section("a shield's built-in spikes, boss or klar");
+{
+  const strike = (description, traits = []) => {
+    const { damage, runes } = ctx.getShieldWeapon({ _id: "s", data: { type: "shield", traits, description } }).data;
+    return `${damage.dice}${damage.die} ${damage.damageType} +${runes.potency} ${runes.striking}`;
+  };
+  assert("a boss with runes", strike("<p>The lion's head functions as +1 striking shield boss that can't be removed.</p>"), "1d6 bludgeoning +1 1");
+  assert("a klar keeps its own damage", strike("is a +2 greater striking wounding klar", ["Integrated 1d6 S Versatile P"]), "1d6 slashing +2 2");
+  assert("any other shield", strike("A steel shield."), "1d4 bludgeoning +0 0");
+}
+
 process.exitCode = summary() > 0 ? 1 : 0;

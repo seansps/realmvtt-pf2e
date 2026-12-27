@@ -2002,7 +2002,18 @@ function canDestroyThrallToRefocus(record) {
 // The Focus Points Refocus gives back (Player Core pg. 300): 1, or 2 for a
 // necromancer who destroys a thrall (options.destroyThrall). An oracle's
 // cursebound is class-extras.js's removeCursebound.
+// Domain Focus, Hex Focus, Meditative Focus and their kin: "Whenever you
+// Refocus, completely refill your focus pool"
+function refillsFocusPool(record) {
+  return [...(record?.data?.feats || []), ...(record?.data?.bonusFeats || [])].some((feat) =>
+    /when(?:ever)? you refocus[^.]*(?:completely refill your focus pool|regain all your focus points)/i.test(
+      String(feat?.data?.description || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " "),
+    ),
+  );
+}
+
 function getRefocusPoints(record, options = {}) {
+  if (refillsFocusPool(record)) return FOCUS_POOL_CAP;
   return options.destroyThrall && canDestroyThrallToRefocus(record) ? 2 : 1;
 }
 
@@ -2011,7 +2022,7 @@ function getRefocusPoints(record, options = {}) {
 // usual. Thralls aren't tracked, so the player says whether they have one and
 // removes its token. Cancel doesn't Refocus.
 function promptRefocusOptions(record, callback) {
-  if (!canDestroyThrallToRefocus(record) || getFocusPointsSpent(record) < 2) {
+  if (refillsFocusPool(record) || !canDestroyThrallToRefocus(record) || getFocusPointsSpent(record) < 2) {
     callback({});
     return;
   }

@@ -261,6 +261,13 @@ function getShieldWeapon(item) {
       traits.push(name);
     }
   });
+  // Built-in spikes, a boss or a klar with runes, as its text prints them:
+  // "The lion's head functions as +1 striking shield boss"
+  const text = String(item.data.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const built = text.match(/\+(\d) (?:(greater|major) )?striking (?:\w+ )?(shield spikes|shield boss|(?:\w+ )?klar)/i);
+  const potency = parseInt(item.data.runes?.potency, 10) || (built ? parseInt(built[1], 10) : 0);
+  const striking = parseInt(item.data.runes?.striking, 10) || (built ? { greater: 2, major: 3 }[(built[2] || "").toLowerCase()] || 1 : 0);
+  if (built && /spikes|boss/i.test(built[3])) damage = { dice: 1, die: "d6", damageType: /spikes/i.test(built[3]) ? "piercing" : "bludgeoning" };
   return {
     ...item,
     data: {
@@ -272,7 +279,7 @@ function getShieldWeapon(item) {
       traits,
       range: null,
       usage: "held-in-one-hand",
-      runes: { potency: 0, striking: 0, property: [] },
+      runes: { potency, striking, property: item.data.runes?.property || [] },
     },
   };
 }

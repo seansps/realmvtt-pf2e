@@ -199,6 +199,8 @@ section("A necromancer's Refocus: destroying a thrall");
   });
   assert("1 point without a thrall", ctx.getRefocusPoints(necromancer()), 1);
   assert("2 points for a necromancer who destroys a thrall", ctx.getRefocusPoints(necromancer(), { destroyThrall: true }), 2);
+  const focused = { data: { feats: [{ name: "Domain Focus", data: { description: "<p>Your devotion grows. Whenever you Refocus, completely refill your focus pool.</p>" } }] } };
+  assert("a feat that refills the whole pool", ctx.getRefocusPoints(focused), 3);
   assert("anyone else still gets 1", ctx.getRefocusPoints(character(grave), { destroyThrall: true }), 1);
   assert("the archetype's Necrotic Bomber gives the option", ctx.canDestroyThrallToRefocus(character(grave, {}, ["Necrotic Bomber"])), true);
   assert("the Grave Spells feature gives the option", ctx.canDestroyThrallToRefocus(character(grave, {}, ["Grave Spells"])), true);
