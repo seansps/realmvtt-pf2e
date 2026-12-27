@@ -1,0 +1,92 @@
+[
+ {
+  "new": "effects",
+  "name": "Archon's Protection (Resistance 5)",
+  "why": "\"The ally gains resistance 5 to all damage against the triggering damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/paladin/golden-shield-of-protection.webp",
+   "description": "<p>You gain resistance 5 to all damage against the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "all-damage 5"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Distracting Arrow",
+  "why": "\"That creature takes a –2 status penalty to attack rolls and Perception checks against any target other than the qarna.\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/ranged/arrow-strike-glowing-teal.webp",
+   "description": "<p>You take a –2 status penalty to attack rolls and Perception checks against any target other than the qarna. You can Interact to remove the arrow, which ends the effect.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "not": "target:trait:archon"
+       }
+      ]
+     }
+    },
+    {
+     "type": "perceptionPenalty-status",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "not": "target:trait:archon"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "9ea1fe9619d9a5d84e0549f3",
+  "name": "Qarna",
+  "why": "\"The ally gains resistance 5 to all damage against the triggering damage\" had nothing to apply; \"a –2 status penalty to attack rolls and Perception checks\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Archon's Protection].data.effects",
+    "row": {
+     "name": "Archon's Protection (Resistance 5)"
+    }
+   },
+   {
+    "push": "data.actions[Distracting Arrow].data.effects",
+    "row": {
+     "name": "Distracting Arrow"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7b72929c403d5545fcd42b93",
+  "name": "Pusk",
+  "why": "\"Whenever a pusk scores a critical hit with its claw Strike, the target takes an additional 1d6 persistent bleed\": every Strike dealt it, and it wasn't persistent",
+  "ops": [
+   {
+    "set": "data.actions[Vicious Criticals].data.modifiers[0].data.predicate",
+    "to": [
+     "check:outcome:critical-success",
+     "item:slug:claw"
+    ]
+   },
+   {
+    "set": "data.actions[Vicious Criticals].data.modifiers[0].data.value",
+    "to": "1d6 bleed-persistent"
+   }
+  ]
+ }
+]

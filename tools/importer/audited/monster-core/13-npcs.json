@@ -1,0 +1,1453 @@
+[
+ {
+  "new": "effects",
+  "name": "Moon Frenzy (Large Creature)",
+  "why": "\"becomes one size larger, increases its reach by 5 feet, and increases the damage of its jaws by 2\"",
+  "record": {
+   "portrait": "/icons/fantasy/spells/darkness.webp",
+   "description": "<p>You become Huge, your reach increases by 5 feet, and the damage of your jaws Strike increases by 2.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "value": {
+      "size": "huge"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:slug:jaws",
+         "item:slug:fangs",
+         "item:slug:tusk",
+         "item:slug:antlers"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "weaponTrait",
+     "value": "Reach-15",
+     "data": {
+      "predicate": [
+       "item:trait:reach-10"
+      ]
+     }
+    },
+    {
+     "type": "weaponTrait",
+     "value": "Reach-10",
+     "data": {
+      "predicate": [
+       {
+        "not": "item:trait:reach-10"
+       },
+       {
+        "or": [
+         "item:slug:jaws",
+         "item:slug:fangs",
+         "item:slug:tusk",
+         "item:slug:antlers",
+         "item:slug:claw",
+         "item:slug:claws",
+         "item:slug:greataxe",
+         "item:slug:hatchet",
+         "item:slug:battle-axe",
+         "item:slug:shortsword",
+         "item:slug:dagger",
+         "item:slug:trident"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Glow",
+  "why": "\"casting bright light in the aura and making it visible\" (20 feet)",
+  "record": {
+   "portrait": "/icons/fantasy/spells/flame-wisp.webp",
+   "description": "<p>You shed bright light in a 20-foot emanation, which makes you visible.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "20",
+      "intensity": 3,
+      "color": "#fff9a3",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Archon's Protection (Resistance 3)",
+  "why": "\"The ally gains resistance 3 to all damage against the triggering damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/paladin/golden-shield-of-protection.webp",
+   "description": "<p>You gain resistance 3 to all damage against the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "all-damage 3"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Light of Truth (Affected Creature)",
+  "why": "\"Against creatures affected by this light, the zoaem and their allies gain a +1 status bonus to damage rolls and Recall Knowledge checks.\"",
+  "record": {
+   "portrait": "/icons/fantasy/spells/glitterdust.webp",
+   "description": "<p>The zoaem's light of truth reveals you: the zoaem and their allies have a +1 status bonus to damage rolls against you and to Recall Knowledge checks about you.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "id": "8abfbc1ae8122da5f54b7821",
+  "name": "Voidworm",
+  "why": "\"they gains the listed amount of resistance to that damage type\" (5): the effect's own rule reads a field that doesn't exist",
+  "ops": [
+   {
+    "set": "data.actions[Protean Anatomy 5].data.modifiers",
+    "to": [
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.effects.proteanAnatomy 5",
+      "predicate": [
+       "self:effect:protean-anatomy"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6bb0f7775dadf160be0c65ec",
+  "name": "Vordine",
+  "why": "\"If there is an unholy ally between the vordine and their target ... an additional 1d6 spirit damage\" waited for an option nothing set; \"increasing their reach to 10 feet for that Strike\"",
+  "ops": [
+   {
+    "set": "data.actions[Trident of Dis].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Trident of Dis].data.predicateValue",
+    "to": "trident-of-dis"
+   },
+   {
+    "set": "data.actions[Trident of Dis].data.toggleOptions",
+    "to": [
+     {
+      "_id": "adfd3cb2a3ea0279da473346",
+      "name": "Unholy Ally Between",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "trident-of-dis:unholy-ally"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Trident of Dis].data.modifiers[0].data.predicate",
+    "to": [
+     "trident-of-dis:unholy-ally",
+     "item:slug:trident"
+    ]
+   },
+   {
+    "push": "data.actions[Trident of Dis].data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "Reach 10",
+     "predicate": [
+      "trident-of-dis",
+      "item:slug:trident"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "526e1470cb118b2b9edbf093",
+  "name": "Vrolikai",
+  "why": "\"an additional 2d6 void damage for each knife beyond the first (typically 6d6)\" read a flag nothing sets, and its button had no damage type; \"The vrolikai gains 10 temporary Hit Points\" had no button",
+  "ops": [
+   {
+    "set": "data.actions[Focused Flames].data.modifiers[0].data.value",
+    "to": "6d6 void"
+   },
+   {
+    "set": "data.actions[Focused Flames].data.modifiers[0].data.predicate",
+    "to": [
+     "focused-flames",
+     "item:slug:black-flame-knife"
+    ]
+   },
+   {
+    "unlink": "data.actions[Focused Flames].data.description",
+    "find": "6d6 extra damage"
+   },
+   {
+    "button": "data.actions[Focused Flames].data.description",
+    "find": "6d6 extra damage",
+    "kind": "damage",
+    "formula": "6d6 void"
+   },
+   {
+    "button": "data.actions[Consume Death].data.description",
+    "find": "10 temporary Hit Points",
+    "kind": "heal",
+    "formula": "10 temp"
+   }
+  ]
+ },
+ {
+  "id": "2c1fbefa0eafa1347bc925ef",
+  "name": "Werebear",
+  "why": "\"it loses its jaws and claws Strikes, and gains a melee fist Strike\": it had none of them, only its weapons; the animal's Speed waited for an option nothing set; \"The first time the werebear hits the designated prey in a round, they deal an additional 1d8 precision damage\" waited for an option nothing set; \"becomes one size larger\": a Large creature becomes Huge, and the effect made it Large",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "6e889e5bdb51ecd8ebb1ea40",
+     "name": "Claw",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Grab)",
+      "bonus": 13,
+      "strike1": "Strike +13",
+      "strike2": "+9 (MAP -4)",
+      "strike3": "+5 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "4ec4acb772a388176299c080",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d10+7",
+         "type": "slashing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d10+7 slashing) damage",
+      "damage": "1d10+7 slashing",
+      "damageTooltip": "Roll 1d10+7 slashing damage",
+      "traits": [
+       "Agile",
+       "Reach-10",
+       "Unarmed"
+      ],
+      "attackEffects": [
+       "Grab"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "99a2f4415b749c3ec403fd4a",
+     "name": "Jaws",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Curse of the Werebear)",
+      "bonus": 13,
+      "strike1": "Strike +13",
+      "strike2": "+8 (MAP -5)",
+      "strike3": "+3 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "13cc308f1045327c37d08d5a",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d12+7",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d12+7 piercing) damage",
+      "damage": "1d12+7 piercing",
+      "damageTooltip": "Roll 1d12+7 piercing damage",
+      "traits": [
+       "Reach-10",
+       "Unarmed"
+      ],
+      "attackEffects": [
+       "Curse of the Werebear"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "5c58e66a878fed330a77e7f9",
+     "name": "Fist (Humanoid Shape)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 13,
+      "strike1": "Strike +13",
+      "strike2": "+8 (MAP -5)",
+      "strike3": "+3 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "a5a8cfbca35999284cf17b94",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4+7",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d4+7 bludgeoning) damage",
+      "damage": "1d4+7 bludgeoning",
+      "damageTooltip": "Roll 1d4+7 bludgeoning damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Grab and choose one creature it's grabbing or restraining with an appendage that has Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "0ccc6c01-6a2b-403e-b61b-f2a1a2b3b6a3",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ]
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "abf51399f4538a77aae0ec51"
+    }
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Change Shape].data.predicateValue",
+    "to": "change-shape:animal"
+   },
+   {
+    "set": "data.actions[Hunt Prey].data.toggleOptions",
+    "to": [
+     {
+      "_id": "0a60ce4d454ef5e49e8859ab",
+      "name": "First Hit This Round",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "precision-edge"
+      }
+     }
+    ]
+   },
+   {
+    "unlink": "data.actions[Moon Frenzy].data.description",
+    "find": "Effect: Moon Frenzy"
+   },
+   {
+    "button": "data.actions[Moon Frenzy].data.description",
+    "find": "Effect: Moon Frenzy",
+    "kind": "link",
+    "type": "effects",
+    "name": "Moon Frenzy (Large Creature)"
+   }
+  ]
+ },
+ {
+  "id": "9f840b1f21c8406b4c13946a",
+  "name": "Wererat",
+  "why": "\"it loses its jaws and claws Strikes, and gains a melee fist Strike\": it had none of them, only its weapons; the animal's Speed waited for an option nothing set",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "7bb64f3c3678239cea2c10a3",
+     "name": "Jaws",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Curse of the Wererat)",
+      "bonus": 10,
+      "strike1": "Strike +10",
+      "strike2": "+5 (MAP -5)",
+      "strike3": "+0 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "2cf05bdeb3f57fcc79bcf12d",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d8+2",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d8+2 piercing) damage",
+      "damage": "1d8+2 piercing",
+      "damageTooltip": "Roll 1d8+2 piercing damage",
+      "traits": [
+       "Finesse"
+      ],
+      "attackEffects": [
+       "Curse of the Wererat"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "cc34febd15c7b9d2f3ac7875",
+     "name": "Claw",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 10,
+      "strike1": "Strike +10",
+      "strike2": "+6 (MAP -4)",
+      "strike3": "+2 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "4ac9a4c96600f2c85d15458b",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6+2",
+         "type": "slashing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d6+2 slashing) damage",
+      "damage": "1d6+2 slashing",
+      "damageTooltip": "Roll 1d6+2 slashing damage",
+      "traits": [
+       "Agile",
+       "Finesse"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "c696e7ffbe1202b1f98edc18",
+     "name": "Fist (Humanoid Shape)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 10,
+      "strike1": "Strike +10",
+      "strike2": "+5 (MAP -5)",
+      "strike3": "+0 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "c50a9ecdd6142ee3253f67ad",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4+2",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d4+2 bludgeoning) damage",
+      "damage": "1d4+2 bludgeoning",
+      "damageTooltip": "Roll 1d4+2 bludgeoning damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Change Shape].data.predicateValue",
+    "to": "change-shape:animal"
+   },
+   {
+    "push": "data.actions[Change Shape].data.modifiers",
+    "row": {
+     "type": "speed",
+     "modifierType": "none",
+     "field": "climb",
+     "value": 10,
+     "predicate": [
+      "change-shape:animal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "7d3ae95c677513a3f2839ccc",
+  "name": "Weretiger",
+  "why": "\"it loses its jaws and claws Strikes, and gains a melee fist Strike\": it had none of them, only its weapons; the animal's Speed waited for an option nothing set; \"becomes one size larger\": a Large creature becomes Huge, and the effect made it Large",
+  "ops": [
+   {
+    "set": "data.attacks",
+    "to": []
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "a8c25950c78864a3a0276bbc",
+     "name": "Jaws",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Curse of the Weretiger and Grab)",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+9 (MAP -5)",
+      "strike3": "+4 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "055817e17358dbdb1a69b483",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6+7",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6+7 piercing) damage",
+      "damage": "2d6+7 piercing",
+      "damageTooltip": "Roll 2d6+7 piercing damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": [
+       "Curse of the Weretiger",
+       "Grab"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "8df85e5b378e41ddc7b15995",
+     "name": "Claw",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+10 (MAP -4)",
+      "strike3": "+6 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "ab1d5f609d1f9a662cdcf65f",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d4+7",
+         "type": "slashing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d4+7 slashing) damage",
+      "damage": "2d4+7 slashing",
+      "damageTooltip": "Roll 2d4+7 slashing damage",
+      "traits": [
+       "Agile",
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "53fbbfe67c770ae211de549a",
+     "name": "Fist (Humanoid Shape)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+9 (MAP -5)",
+      "strike3": "+4 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "6bc929b74ed9088201f5a488",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4+7",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d4+7 bludgeoning) damage",
+      "damage": "1d4+7 bludgeoning",
+      "damageTooltip": "Roll 1d4+7 bludgeoning damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Grab and choose one creature it's grabbing or restraining with an appendage that has Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "0ccc6c01-6a2b-403e-b61b-f2a1a2b3b6a3",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ]
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "412bacaf8e97bd0e61bab233"
+    }
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Change Shape].data.predicateValue",
+    "to": "change-shape:animal"
+   },
+   {
+    "unlink": "data.actions[Moon Frenzy].data.description",
+    "find": "Effect: Moon Frenzy"
+   },
+   {
+    "button": "data.actions[Moon Frenzy].data.description",
+    "find": "Effect: Moon Frenzy",
+    "kind": "link",
+    "type": "effects",
+    "name": "Moon Frenzy (Large Creature)"
+   }
+  ]
+ },
+ {
+  "id": "4cb1940990da35e2085eebed",
+  "name": "Werewolf",
+  "why": "\"it loses its jaws and claws Strikes, and gains a melee fist Strike\": it had none of them, only its weapons; the animal's Speed waited for an option nothing set; \"jaws with Knockdown\" had lost the word",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "c04d194f512c936ba53bb074",
+     "name": "Jaws",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Curse of the Werewolf)",
+      "bonus": 11,
+      "strike1": "Strike +11",
+      "strike2": "+6 (MAP -5)",
+      "strike3": "+1 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "a6e583ce3d9e15b227203dc9",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d8+8",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d8+8 piercing) damage",
+      "damage": "1d8+8 piercing",
+      "damageTooltip": "Roll 1d8+8 piercing damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": [
+       "Curse of the Werewolf"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "f01038d8ad01c06813c89875",
+     "name": "Claw",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 11,
+      "strike1": "Strike +11",
+      "strike2": "+7 (MAP -4)",
+      "strike3": "+3 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "beb7e4f815ae5cc2a2215cd5",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6+8",
+         "type": "slashing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d6+8 slashing) damage",
+      "damage": "1d6+8 slashing",
+      "damageTooltip": "Roll 1d6+8 slashing damage",
+      "traits": [
+       "Agile",
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "bcb91090b1b6b88f6e46e3dd",
+     "name": "Fist (Humanoid Shape)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 11,
+      "strike1": "Strike +11",
+      "strike2": "+6 (MAP -5)",
+      "strike3": "+1 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "efc557e09030102ea3a3b9ad",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4+8",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d4+8 bludgeoning) damage",
+      "damage": "1d4+8 bludgeoning",
+      "damageTooltip": "Roll 1d4+8 bludgeoning damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Change Shape].data.predicateValue",
+    "to": "change-shape:animal"
+   },
+   {
+    "mend": "data.actions[Change Shape].data.description",
+    "find": "jaws with </li>",
+    "to": "jaws with <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;b63098f707bc705e0d26a243&quot;,&quot;name&quot;:&quot;Knockdown&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Knockdown&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Knockdown&quot;,&quot;type&quot;:&quot;actions&quot;}\">Knockdown</record-link></li>",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "5cf1e6a7773ba18e614a2dde",
+  "name": "Wight",
+  "why": "Its thrown dagger is versatile S, so it deals piercing, as in melee; \"the wight gains 3 temporary Hit Points\" had no button",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.damageRolls[0].data.type",
+    "to": "piercing"
+   },
+   {
+    "set": "data.attacks[2].data.damage",
+    "to": "1d4+6 piercing"
+   },
+   {
+    "set": "data.attacks[2].data.damageTooltip",
+    "to": "Roll 1d4+6 piercing damage"
+   },
+   {
+    "set": "data.attacks[2].data.criticalTooltip",
+    "to": "Roll 2 * (1d4+6 piercing) damage"
+   },
+   {
+    "button": "data.actions[Fueled by Spite].data.description",
+    "find": "3 temporary Hit Points",
+    "kind": "heal",
+    "formula": "3 temp"
+   }
+  ]
+ },
+ {
+  "id": "897ce6b5d5758d8ecf0635d4",
+  "name": "Will-o'-Wisp",
+  "why": "\"immune to all spells except Force Barrage, Quandary, and Revealing Light\": immunity to \"Magic\" does nothing and had no exceptions; \"casting bright light in the aura\" had nothing to apply",
+  "ops": [
+   {
+    "set": "data.actions[Magic Immunity].data.modifiers[0].data.field",
+    "to": "Spells"
+   },
+   {
+    "set": "data.actions[Magic Immunity].data.modifiers[0].data.exceptions",
+    "to": [
+     {
+      "definition": [
+       {
+        "or": [
+         "item:slug:force-barrage",
+         "item:slug:quandary",
+         "item:slug:revealing-light"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Glow].data.effects",
+    "row": {
+     "name": "Glow"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f61e525fc98e5ff5f4ea3e3f",
+  "name": "Woolly Rhinoceros",
+  "why": "\"the Strike's damage increases to 3d12 + 6\": it went on foot Strikes too, by a formula for a weapon's die",
+  "ops": [
+   {
+    "set": "data.actions[Rhinoceros Charge].data.modifiers[0].data.value",
+    "to": "1d12"
+   },
+   {
+    "set": "data.actions[Rhinoceros Charge].data.modifiers[0].data.predicate",
+    "to": [
+     "rhinoceros-charge",
+     "item:slug:horn"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e3ac3002b503e163317267d2",
+  "name": "Wraith",
+  "why": "Its resistance's exceptions (force, ghost touch, spirit, vitality) were only a note, so it resisted them too",
+  "ops": [
+   {
+    "set": "data.actions[Void's Embrace].data.modifiers[0].data.exceptions",
+    "to": [
+     "force",
+     "ghost-touch",
+     "spirit",
+     "vitality"
+    ]
+   },
+   {
+    "set": "data.actions[Void's Embrace].data.modifiers[0].data.doubleVs",
+    "to": [
+     "non-magical"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "08ad08dfc1d362d97e70775d",
+  "name": "Wyvern",
+  "why": "\"Strike the creature with their stinger with a +2 circumstance bonus\" had no modifier",
+  "ops": [
+   {
+    "set": "data.actions[Punishing Momentum].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Punishing Momentum].data.predicateValue",
+    "to": "punishing-momentum"
+   },
+   {
+    "push": "data.actions[Punishing Momentum].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "punishing-momentum",
+      "item:slug:stinger"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cabc01954a865736984a1285",
+  "name": "Yamaraj",
+  "why": "Its Strikes named Spirit Touch; the ability is Shepherd's Touch, with \"a Ghost Touch property rune\"; \"2d12 additional electricity damage\": the button's formula didn't work",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.attackEffects",
+    "to": [
+     "Improved Grab",
+     "Shepherd's Touch",
+     "Yamaraj Venom"
+    ]
+   },
+   {
+    "set": "data.attacks[Jaws].data.attackEffectsLabel",
+    "to": "(plus Improved Grab, Shepherd's Touch, and Yamaraj Venom)"
+   },
+   {
+    "set": "data.attacks[Claw].data.attackEffects",
+    "to": [
+     "Shepherd's Touch"
+    ]
+   },
+   {
+    "set": "data.attacks[Claw].data.attackEffectsLabel",
+    "to": "(plus Shepherd's Touch)"
+   },
+   {
+    "set": "data.attacks[Tail].data.attackEffects",
+    "to": [
+     "Shepherd's Touch"
+    ]
+   },
+   {
+    "set": "data.attacks[Tail].data.attackEffectsLabel",
+    "to": "(plus Shepherd's Touch)"
+   },
+   {
+    "push": "data.actions[Shepherd's Touch].data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "modifierType": "none",
+     "field": "",
+     "value": "Ghost Touch"
+    }
+   },
+   {
+    "unlink": "data.actions[Lightning Drinker].data.description",
+    "find": "2d12 additional electricity damage"
+   },
+   {
+    "button": "data.actions[Lightning Drinker].data.description",
+    "find": "2d12 additional electricity damage",
+    "kind": "damage",
+    "formula": "2d12 electricity"
+   }
+  ]
+ },
+ {
+  "id": "cff54aa4278b5dacf817327c",
+  "name": "Yeti",
+  "why": "\"Yetis gain a +4 status bonus to saves against fear and against spells and abilities that affect dreams\" had no modifier; \"A yeti that falls prey to a supernatural nightmare loses this ability\"",
+  "ops": [
+   {
+    "push": "data.actions[Nightmare Guardian].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 4,
+     "predicate": [
+      {
+       "or": [
+        "dream",
+        "fear"
+       ]
+      },
+      {
+       "not": "nightmare-guardian-rage"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "356505d5f002b16cc31083e6",
+  "name": "Zecui",
+  "why": "\"resistance 5 to all damage (except mental and spirit)\": the exceptions were only a note; its claws have Grab, and the ability was missing",
+  "ops": [
+   {
+    "set": "data.actions[Harden Chitin].data.modifiers[0].data.exceptions",
+    "to": [
+     "mental",
+     "spirit"
+    ]
+   },
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Grab and choose one creature it's grabbing or restraining with an appendage that has Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "0ccc6c01-6a2b-403e-b61b-f2a1a2b3b6a3",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ]
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "8bacaa1f979c957e0a29a656"
+    }
+   }
+  ]
+ },
+ {
+  "id": "77b413252490d7b42db80ee4",
+  "name": "Zoaem",
+  "why": "\"The ally gains resistance 3 to all damage against the triggering damage\" had nothing to apply; \"Against creatures affected by this light\": the light's targets had nothing to mark them",
+  "ops": [
+   {
+    "push": "data.actions[Archon's Protection].data.effects",
+    "row": {
+     "name": "Archon's Protection (Resistance 3)"
+    }
+   },
+   {
+    "push": "data.actions[Light of Truth].data.effects",
+    "row": {
+     "name": "Light of Truth (Affected Creature)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "224d28ce74fb91e6b2cd5c05",
+  "name": "Zyss Serpentfolk",
+  "why": "\"They take a –2 circumstance penalty to ... saving throws against afflictions\" had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Thin of Blood].data.modifiers",
+    "row": {
+     "type": "savePenalty",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "curse",
+        "disease",
+        "poison"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,748 @@
+[
+ {
+  "new": "effects",
+  "name": "Archon's Protection (Resistance 15)",
+  "why": "\"The ally gains resistance 15 to all damage against the triggering damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/paladin/golden-shield-of-protection.webp",
+   "description": "<p>You gain resistance 15 to all damage against the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "all-damage 15"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Blood Soak",
+  "why": "\"The redcap gains a +4 status bonus to damage rolls for 1 minute.\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/wounds/blood-cells-red.webp",
+   "description": "<p>You gain a +4 status bonus to damage rolls.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "damageBonus-status",
+     "value": 4
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Baleful Glow",
+  "why": "\"bursts into ghostly, heatless flame that sheds bright light in a 20 ft. Emanation (and dim light to the next 20 feet)\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/control/fear-fright-jackolanter-orange.webp",
+   "description": "<p>Your head burns with a ghostly, heatless flame that sheds bright light for 20 feet and dim light for the next 20 feet.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "20",
+      "intensity": 3,
+      "color": "#9b7337",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Pall of Shadow",
+  "why": "\"take a –1 status penalty to Perception checks involving sight as long as they remain drained\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/control/fear-fright-shadow-monster-purple.webp",
+   "description": "<p>You take a –1 status penalty to Perception checks involving sight as long as you remain drained by the shadow giant.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "perceptionPenalty-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "visual"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Coils of Knowledge",
+  "why": "\"A captive takes a –4 status penalty to Escape, but can choose to attempt an Occultism or Religion check to Escape instead ... without taking this penalty\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/summoner/snake-bind.webp",
+   "description": "<p>You're held by a naga's spiritual grip. You take a –4 status penalty to Escape, unless you attempt an Occultism or Religion check to do so.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillPenalty-status",
+     "field": "acrobatics",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "action:escape"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "action:escape"
+      ]
+     }
+    },
+    {
+     "type": "attackPenalty-status",
+     "field": "unarmed",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "action:escape"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Bean Panic (Snow Oni)",
+  "why": "\"While frightened this way, their weakness to spirit damage is increased by 5\"",
+  "record": {
+   "portrait": "/icons/fantasy/consumables/vegetable/peas-pod-green.webp",
+   "description": "<p>While frightened by the beans, your weakness to spirit damage is 20. Remove this effect when you're no longer frightened.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weakness",
+     "value": "spirit 20"
+    }
+   ]
+  }
+ },
+ {
+  "id": "03587b982611c93cbf1d0c12",
+  "name": "Rekhep",
+  "why": "\"The ally gains resistance 15 to all damage against the triggering damage\" had nothing to apply; \"(or 2d4 spirit vs. an unholy target)\" had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Archon's Protection].data.effects",
+    "row": {
+     "name": "Archon's Protection (Resistance 15)"
+    }
+   },
+   {
+    "push": "data.actions[Holy Armament].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d4 spirit",
+     "predicate": [
+      "item:slug:holy-lance",
+      "target:trait:unholy"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "3b786636a408d4b148e90a95",
+  "name": "Quelaunt",
+  "why": "\"+2 to Will Saves vs. Emotion\" went on every save",
+  "ops": [
+   {
+    "set": "data.actions[+2 to Will Saves vs. Emotion].data.modifiers[0].data.field",
+    "to": "will"
+   }
+  ]
+ },
+ {
+  "id": "4497b67bc39b4c39e8eb9a3d",
+  "name": "Rat Swarm",
+  "why": "\"Sickened 1 (1 day)\": the stage had raw link code",
+  "ops": [
+   {
+    "mend": "data.actions[Putrid Plague].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened</record-link>{<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened 1</record-link>}",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened 1</record-link>",
+    "reason": "raw link code: the condition was there twice, in braces"
+   },
+   {
+    "set": "data.actions[Putrid Plague].data.affliction.stages[1].text",
+    "to": "Sickened 1 (1 day)"
+   }
+  ]
+ },
+ {
+  "id": "fdf8aabc43a7642fd393313a",
+  "name": "Ratfolk Grenadier",
+  "why": "\"grenades that deal either acid, cold, or fire damage plus 2 persistent damage and 2 splash damage of the same type\": only 1d6 acid was there (2d6 at this level, by the reference)",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.damageRolls",
+    "to": [
+     {
+      "_id": "cda3e1fe051b4396c5cff303",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "damageRolls",
+      "identified": true,
+      "data": {
+       "formula": "2d6",
+       "type": "acid",
+       "category": ""
+      }
+     },
+     {
+      "_id": "960b0030e9567341df238c20",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "damageRolls",
+      "identified": true,
+      "data": {
+       "formula": "2",
+       "type": "acid",
+       "category": "persistent"
+      }
+     },
+     {
+      "_id": "1b1b2d423820a0ee462d79d8",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "damageRolls",
+      "identified": true,
+      "data": {
+       "formula": "2",
+       "type": "acid",
+       "category": "splash"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.attacks[1].data.damage",
+    "to": "2d6 acid + 2 persistent acid + 2 acid"
+   },
+   {
+    "set": "data.attacks[1].data.damageTooltip",
+    "to": "Roll 2d6 acid + 2 persistent acid + 2 acid damage"
+   },
+   {
+    "set": "data.attacks[1].data.criticalTooltip",
+    "to": "Roll 2 * (2d6 acid + 2 persistent acid + 2 acid) damage"
+   },
+   {
+    "set": "data.attacks[1].name",
+    "to": "Alchemical Grenade (Acid)"
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "b7ed4cd12fab99e40f7f4013",
+     "name": "Alchemical Grenade (Cold)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/skills/goblin/explosive-bomb.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 13,
+      "strike1": "Strike +13",
+      "strike2": "+8 (MAP -5)",
+      "strike3": "+3 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "876bc41de36ae6db6aeb2991",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6",
+         "type": "cold",
+         "category": ""
+        }
+       },
+       {
+        "_id": "6baad0bdee6f9cf663975030",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2",
+         "type": "cold",
+         "category": "persistent"
+        }
+       },
+       {
+        "_id": "b82a93b08aa96fe87e69640c",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2",
+         "type": "cold",
+         "category": "splash"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6 cold + 2 persistent cold + 2 cold) damage",
+      "damage": "2d6 cold + 2 persistent cold + 2 cold",
+      "damageTooltip": "Roll 2d6 cold + 2 persistent cold + 2 cold damage",
+      "traits": [
+       "Splash",
+       "Range Increment 20"
+      ],
+      "attackEffects": [],
+      "description": "<p>Acid, Cold, or Fire Damage</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "9b56afff877247c0eb650c28",
+     "name": "Alchemical Grenade (Fire)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/skills/goblin/explosive-bomb.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 13,
+      "strike1": "Strike +13",
+      "strike2": "+8 (MAP -5)",
+      "strike3": "+3 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "fca27a33c17a78eeea3ef0cb",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6",
+         "type": "fire",
+         "category": ""
+        }
+       },
+       {
+        "_id": "fbf01f9389415478896cf6f4",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2",
+         "type": "fire",
+         "category": "persistent"
+        }
+       },
+       {
+        "_id": "7187772d3ee965d08851182a",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2",
+         "type": "fire",
+         "category": "splash"
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6 fire + 2 persistent fire + 2 fire) damage",
+      "damage": "2d6 fire + 2 persistent fire + 2 fire",
+      "damageTooltip": "Roll 2d6 fire + 2 persistent fire + 2 fire damage",
+      "traits": [
+       "Splash",
+       "Range Increment 20"
+      ],
+      "attackEffects": [],
+      "description": "<p>Acid, Cold, or Fire Damage</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "de20c61f20f2a51fb78870dd",
+  "name": "Redcap",
+  "why": "Divine Revulsion gave it a \"Custom\" weakness; \"If the boot Strike hits a prone creature, it deals an extra 2d6 bleed\": the halberd got it too, and it wasn't persistent; \"+4 status bonus to damage rolls\" linked another creature's Blood Soak",
+  "ops": [
+   {
+    "remove": "data.actions[Divine Revulsion].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Stomp].data.modifiers[0].data.value",
+    "to": "2d6 bleed-persistent"
+   },
+   {
+    "set": "data.actions[Stomp].data.modifiers[0].data.predicate",
+    "to": [
+     "stomp",
+     "item:slug:iron-boot",
+     "target:condition:prone"
+    ]
+   },
+   {
+    "unlink": "data.actions[Blood Soak].data.description",
+    "find": "Effect: Blood Soak"
+   },
+   {
+    "button": "data.actions[Blood Soak].data.description",
+    "find": "Effect: Blood Soak",
+    "kind": "link",
+    "type": "effects",
+    "name": "Blood Soak"
+   }
+  ]
+ },
+ {
+  "id": "256fe8cd65b9d5a862c84700",
+  "name": "Revenant",
+  "why": "\"a +2 status bonus to checks and DCs against their murderer\": its attacks and saves had none",
+  "ops": [
+   {
+    "set": "data.actions[Undying Vendetta].data.modifiers",
+    "to": [
+     {
+      "type": "allBonus",
+      "modifierType": "status",
+      "field": "all",
+      "value": 2,
+      "predicate": [
+       "undying-vendetta"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "462704c4573dca9cb9246c85",
+  "name": "Rhinoceros",
+  "why": "\"the Strike's damage increases to 3d8 + 6\": it went on foot Strikes too, by a formula for a weapon's die",
+  "ops": [
+   {
+    "set": "data.actions[Rhinoceros Charge].data.modifiers[0].data.value",
+    "to": "1d8"
+   },
+   {
+    "set": "data.actions[Rhinoceros Charge].data.modifiers[0].data.predicate",
+    "to": [
+     "rhinoceros-charge",
+     "item:slug:horn"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "466ab874f09f450dfb7c07c9",
+  "name": "Rhu-Chalik",
+  "why": "\"senses a creature's mental essence as a precise sense with the listed range\": the sheet had tremorsense 60 in place of thoughtsense",
+  "ops": [
+   {
+    "set": "data.senses",
+    "to": "Darkvision (Greater), Thoughtsense 60 (precise)"
+   }
+  ]
+ },
+ {
+  "id": "1b80a9294a849871f0514622",
+  "name": "Roc",
+  "why": "\"a +2 circumstance bonus to hit with its beak Strike if the target is grabbed or restrained in its talon\" had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Snack].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "item:slug:beak",
+      {
+       "or": [
+        "target:condition:grabbed",
+        "target:condition:restrained"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "49810870c82ea9f5e2847dce",
+  "name": "Sarglagon",
+  "why": "\"The creature is encumbered while it remains in the area\" had no link",
+  "ops": [
+   {
+    "button": "data.actions[Heavy Aura].data.description",
+    "find": "encumbered",
+    "nth": 1,
+    "kind": "link",
+    "type": "effects",
+    "name": "Encumbered"
+   }
+  ]
+ },
+ {
+  "id": "356e2deb1164713a3f6808ee",
+  "name": "Scarecrow",
+  "why": "\"sheds bright light in a 20 ft. Emanation\" had nothing to apply; raw link code in the save's results",
+  "ops": [
+   {
+    "push": "data.actions[Baleful Glow].data.effects",
+    "row": {
+     "name": "Baleful Glow"
+    }
+   },
+   {
+    "mend": "data.actions[Scarecrow's Leer].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8247b847c27da028cf82a775&quot;,&quot;name&quot;:&quot;Frightened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Frightened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/frightened.webp&quot;},&quot;tooltip&quot;:&quot;Frightened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Frightened</record-link>{<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8247b847c27da028cf82a775&quot;,&quot;name&quot;:&quot;Frightened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Frightened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/frightened.webp&quot;},&quot;tooltip&quot;:&quot;Frightened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Frightened 1</record-link>}",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8247b847c27da028cf82a775&quot;,&quot;name&quot;:&quot;Frightened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Frightened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/frightened.webp&quot;},&quot;tooltip&quot;:&quot;Frightened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Frightened 1</record-link>",
+    "reason": "raw link code: the condition was there twice, in braces"
+   },
+   {
+    "mend": "data.actions[Scarecrow's Leer].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8247b847c27da028cf82a775&quot;,&quot;name&quot;:&quot;Frightened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Frightened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/frightened.webp&quot;},&quot;tooltip&quot;:&quot;Frightened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Frightened</record-link>{<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8247b847c27da028cf82a775&quot;,&quot;name&quot;:&quot;Frightened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Frightened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/frightened.webp&quot;},&quot;tooltip&quot;:&quot;Frightened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Frightened 2</record-link>}",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8247b847c27da028cf82a775&quot;,&quot;name&quot;:&quot;Frightened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Frightened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/frightened.webp&quot;},&quot;tooltip&quot;:&quot;Frightened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Frightened 2</record-link>",
+    "reason": "raw link code: the condition was there twice, in braces"
+   },
+   {
+    "mend": "data.actions[Scarecrow's Leer].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8247b847c27da028cf82a775&quot;,&quot;name&quot;:&quot;Frightened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Frightened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/frightened.webp&quot;},&quot;tooltip&quot;:&quot;Frightened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Frightened</record-link>{<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8247b847c27da028cf82a775&quot;,&quot;name&quot;:&quot;Frightened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Frightened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/frightened.webp&quot;},&quot;tooltip&quot;:&quot;Frightened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Frightened 3</record-link>}",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8247b847c27da028cf82a775&quot;,&quot;name&quot;:&quot;Frightened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Frightened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/frightened.webp&quot;},&quot;tooltip&quot;:&quot;Frightened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Frightened 3</record-link>",
+    "reason": "raw link code: the condition was there twice, in braces"
+   }
+  ]
+ },
+ {
+  "id": "85384459360101216bad4e0e",
+  "name": "Sedacthy Speaker",
+  "why": "\"The speaker gains cover\" had no link",
+  "ops": [
+   {
+    "button": "data.actions[Animal Shield].data.description",
+    "find": "cover",
+    "kind": "link",
+    "type": "effects",
+    "name": "Cover"
+   }
+  ]
+ },
+ {
+  "id": "0592a28e463316272c016d06",
+  "name": "Sewer Ooze",
+  "why": "\"take a –10-foot penalty ... decreasing the Speed penalty by 5 feet with each action\": the effect's stacks are 5 feet each, so it's applied at 2",
+  "ops": [
+   {
+    "unlink": "data.actions[Filth Wave].data.description",
+    "find": "Effect: Filth Wave"
+   },
+   {
+    "button": "data.actions[Filth Wave].data.description",
+    "find": "Effect: Filth Wave",
+    "kind": "link",
+    "type": "effects",
+    "name": "Filth Wave",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "id": "0f92fa5e30a0cba6614af3ea",
+  "name": "Shadow Giant",
+  "why": "\"a –1 status penalty to Perception checks involving sight\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Pall of Shadow].data.effects",
+    "row": {
+     "name": "Pall of Shadow"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0bcfe3e02b793a8ffffac5a3",
+  "name": "Skulltaker",
+  "why": "Its jaws and claw named Energy Drain; the ability is Vitality Drain",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.attackEffects",
+    "to": [
+     "Vitality Drain"
+    ]
+   },
+   {
+    "set": "data.attacks[Jaws].data.attackEffectsLabel",
+    "to": "(plus Vitality Drain)"
+   },
+   {
+    "set": "data.attacks[Claw].data.attackEffects",
+    "to": [
+     "Vitality Drain"
+    ]
+   },
+   {
+    "set": "data.attacks[Claw].data.attackEffectsLabel",
+    "to": "(plus Vitality Drain)"
+   }
+  ]
+ },
+ {
+  "id": "f477a0217769b5ae154285d1",
+  "name": "Slurk",
+  "why": "\"+2 to Fortitude Saves vs. Grapple, Reposition, or Shove\" was there twice, so it counted +4",
+  "ops": [
+   {
+    "remove": "data.actions[0]"
+   },
+   {
+    "set": "data.actions[+2 to Fortitude Saves vs. Grapple, Reposition, or Shove].data.type",
+    "to": "passive"
+   }
+  ]
+ },
+ {
+  "id": "9adbad5594442987b4218939",
+  "name": "Smaranava",
+  "why": "\"A captive takes a –4 status penalty to Escape\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Coils of Knowledge].data.effects",
+    "row": {
+     "name": "Coils of Knowledge"
+    }
+   }
+  ]
+ },
+ {
+  "id": "591e5789df806ce4e5bf4eaa",
+  "name": "Snapping Flytrap",
+  "why": "\"two leaf Strikes at a -2 penalty\" had no modifier; \"an additional 1d8 piercing damage\"; Swallow Whole's button had raw code",
+  "ops": [
+   {
+    "set": "data.actions[Hungry Flurry].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Hungry Flurry].data.predicateValue",
+    "to": "hungry-flurry"
+   },
+   {
+    "push": "data.actions[Hungry Flurry].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "none",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "hungry-flurry"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Focused Assault].data.modifiers[0].data.value",
+    "to": "1d8 piercing"
+   },
+   {
+    "unlink": "data.actions[Swallow Whole].data.description",
+    "find": "(1d8 + 1)[bludgeoning],1d6 acid Damage"
+   },
+   {
+    "mend": "data.actions[Swallow Whole].data.description",
+    "find": "(1d8 + 1)[bludgeoning],1d6 acid Damage",
+    "to": "1d8+1 bludgeoning plus 1d6 acid",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Swallow Whole].data.description",
+    "find": "1d8+1 bludgeoning plus 1d6 acid",
+    "kind": "damage",
+    "formula": "1d8+1 bludgeoning + 1d6 acid"
+   }
+  ]
+ },
+ {
+  "id": "2a26e82ebcc779920f7854f8",
+  "name": "Snow Oni",
+  "why": "\"While frightened this way, their weakness to spirit damage is increased by 5\": it was 20 at all times",
+  "ops": [
+   {
+    "set": "data.actions[Bean Panic].data.modifiers",
+    "to": []
+   },
+   {
+    "push": "data.actions[Bean Panic].data.effects",
+    "row": {
+     "name": "Bean Panic (Snow Oni)"
+    }
+   }
+  ]
+ }
+]

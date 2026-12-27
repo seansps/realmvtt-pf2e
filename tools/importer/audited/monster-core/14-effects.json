@@ -1,0 +1,711 @@
+[
+ {
+  "new": "effects",
+  "name": "Cover (Statuary Aura)",
+  "why": "\"They protect the bulwark's allies, giving each of them standard cover.\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/earth/barrier-stone-brown-green.webp",
+   "description": "<p>The marble rocks in a stone bulwark's aura give you standard cover: a +2 circumstance bonus to AC, to Reflex saves against area effects, and to Stealth checks to Hide or Sneak.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "reflex",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "area-effect"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "stealth",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:hide",
+         "action:sneak"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "e2b4a9466d7de4d7490f16e2",
+  "name": "Aura: Statuary Aura (20 ft)",
+  "why": "\"They protect the bulwark's allies, giving each of them standard Cover\": the aura gave nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "e01d7c8f22d4b5ea5b3b2826"
+   },
+   {
+    "set": "rules[0].value.faction",
+    "to": "friend"
+   }
+  ]
+ },
+ {
+  "id": "44ed732231576c5743f69981",
+  "name": "Moon Frenzy",
+  "why": "\"increases the damage of its jaws by 2\": five rules gave every Strike +10; \"increases its reach by 5 feet\" had no rule",
+  "ops": [
+   {
+    "remove": "rules[5]"
+   },
+   {
+    "remove": "rules[4]"
+   },
+   {
+    "remove": "rules[3]"
+   },
+   {
+    "remove": "rules[2]"
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "item:slug:jaws",
+        "item:slug:fangs",
+        "item:slug:tusk",
+        "item:slug:antlers"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponTrait",
+     "value": "Reach-10",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:slug:jaws",
+         "item:slug:fangs",
+         "item:slug:tusk",
+         "item:slug:antlers",
+         "item:slug:claw",
+         "item:slug:claws",
+         "item:slug:greataxe",
+         "item:slug:hatchet",
+         "item:slug:battle-axe",
+         "item:slug:shortsword",
+         "item:slug:dagger",
+         "item:slug:trident"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "4c1e68d341eb00571d0947d1",
+  "name": "Protean Anatomy",
+  "why": "The effect's resistance read a field that doesn't exist; it keeps the choice, and each protean's ability gives its own amount",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   }
+  ]
+ },
+ {
+  "id": "af112eca73fa86a275f922c0",
+  "name": "Azuretzi",
+  "why": "\"they gain the listed amount of resistance to that damage type\" (8): the effect's own rule reads a field that doesn't exist",
+  "ops": [
+   {
+    "set": "data.actions[Protean Anatomy 8].data.modifiers",
+    "to": [
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.effects.proteanAnatomy 8",
+      "predicate": [
+       "self:effect:protean-anatomy"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3761423fcefd04ef559447ea",
+  "name": "Keketar",
+  "why": "\"they gain the listed amount of resistance to that damage type\" (25): comparing the effect's choice in a predicate gives all three or none; the choice can be the resistance's own type",
+  "ops": [
+   {
+    "set": "data.actions[Protean Anatomy 25].data.modifiers",
+    "to": [
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.effects.proteanAnatomy 25",
+      "predicate": [
+       "self:effect:protean-anatomy"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e270aa19a29b54c5261b1de6",
+  "name": "Hydra Heads",
+  "why": "Its damage read a badge that doesn't exist, on a switch the effect can't see; the stacks count the heads, and Focused Assault carries the dice",
+  "ops": [
+   {
+    "remove": "rules[0]"
+   }
+  ]
+ },
+ {
+  "id": "47f97218ccc0effaba45ee1e",
+  "name": "Phytohydra Heads",
+  "why": "Its damage read a badge that doesn't exist, on a switch the effect can't see; the stacks count the heads",
+  "ops": [
+   {
+    "remove": "rules[0]"
+   }
+  ]
+ },
+ {
+  "id": "609c9aea27f51768d3548e37",
+  "name": "Aura of Misfortune",
+  "why": "\"Living creatures in the aura must roll twice\": undead did too, the Grim Reaper among them",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "not": "self:trait:undead"
+      },
+      {
+       "not": "self:trait:construct"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2572fd044370d79221826e40",
+  "name": "Void Shroud",
+  "why": "\"Living creatures in the emanation take a -2 status penalty\": undead did too, the lich among them",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "not": "self:trait:undead"
+      },
+      {
+       "not": "self:trait:construct"
+      },
+      {
+       "or": [
+        "death",
+        "fear"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "7a6f4df65cc5d95610a0b9a6",
+  "name": "Unsettled Aura",
+  "why": "\"Any non-mindless creature within 30 feet\"",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "not": "self:trait:mindless"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "68ec5f20f6737d9f65ffdc9d",
+  "name": "Commander's Aura",
+  "why": "\"Commanded or allied unholy creatures in the aura\": every ally got it (evil is the older creatures' trait)",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "self:trait:unholy",
+        "self:trait:evil"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "self:trait:unholy",
+        "self:trait:evil"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[2].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "self:trait:unholy",
+        "self:trait:evil"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[3].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "self:trait:unholy",
+        "self:trait:evil"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[4].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "self:trait:unholy",
+        "self:trait:evil"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8bd88cb135c572d77bf2191f",
+  "name": "Undead Mastery",
+  "why": "\"Commanded or allied undead in the aura\": every ally got it",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "self:trait:undead"
+     ]
+    }
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "self:trait:undead"
+     ]
+    }
+   },
+   {
+    "set": "rules[2].data",
+    "to": {
+     "predicate": [
+      "self:trait:undead"
+     ]
+    }
+   },
+   {
+    "set": "rules[3].data",
+    "to": {
+     "predicate": [
+      "self:trait:undead"
+     ]
+    }
+   },
+   {
+    "set": "rules[4].data",
+    "to": {
+     "predicate": [
+      "self:trait:undead"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2ab91348350ad75f94515db2",
+  "name": "Aura: Blinding Aura",
+  "why": "\"The shining child sheds bright light.\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "light",
+     "value": {
+      "range": "60",
+      "intensity": 3,
+      "color": "#ffffff",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "7da832b0530f08faed12f7ff",
+  "name": "Aura: Stench (30 ft)",
+  "why": "The aura only asks for a save; the effect it gave had no rules and only said so",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "2d1f413d2d6c8209d2c0b65f",
+  "name": "Bogwid Fever",
+  "why": "The affliction gives each stage's enfeebled itself, so this gave it twice",
+  "ops": [
+   {
+    "remove": "rules[0]"
+   }
+  ]
+ },
+ {
+  "id": "8064cb784d896923a37c9cf4",
+  "name": "Graveknight's Curse",
+  "why": "Its stage is its stacks, and it couldn't stack, so the stage 2 Speed penalty never came",
+  "ops": [
+   {
+    "set": "stackable",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "4bcdb1d1ddd7cfa5a2119b48",
+  "name": "Entangling Slime",
+  "why": "\"becomes Clumsy 1\": the rule named no effect",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "ab20e046ce336fc42c227445"
+   }
+  ]
+ },
+ {
+  "id": "f31002a89f8cb31c5b56fa80",
+  "name": "Filth Wave",
+  "why": "\"a –10-foot penalty to its Speeds\": it lowered every check and DC by 5 instead; each stack is 5 feet",
+  "ops": [
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "valueType": "number",
+     "value": "5"
+    }
+   }
+  ]
+ },
+ {
+  "id": "de2c6adba110db86d551baa9",
+  "name": "Frill Defense",
+  "why": "\"+2 circumstance bonus to its AC against the triggering attack\": its duration was 0 turns",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "12e9462d6cea7a094e21a732",
+  "name": "Invoke Rune",
+  "why": "\"deals an additional 3d6 fire damage on all attacks\": it waited for an option nothing set; the Rune of Destruction's deadly dice and the Rune of Space were missing; it offered a rock the giant doesn't have",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.invokeRune",
+      "value": {
+       "prompt": "Select a rune and the weapon that takes it.",
+       "choices": [
+        {
+         "label": "Rune of Destruction (Greatsword)",
+         "value": "{\"destruction\":\"greatsword\",\"flames\":\"none\",\"space\":\"none\"}"
+        },
+        {
+         "label": "Rune of Flames (Greatsword)",
+         "value": "{\"destruction\":\"none\",\"flames\":\"greatsword\",\"space\":\"none\"}"
+        },
+        {
+         "label": "Rune of Smiting (Greatsword)",
+         "value": "{\"destruction\":\"none\",\"flames\":\"none\",\"space\":\"none\"}"
+        },
+        {
+         "label": "Rune of Space (Greatsword)",
+         "value": "{\"destruction\":\"none\",\"flames\":\"none\",\"space\":\"greatsword\"}"
+        },
+        {
+         "label": "Rune of Destruction (Longspear)",
+         "value": "{\"destruction\":\"longspear\",\"flames\":\"none\",\"space\":\"none\"}"
+        },
+        {
+         "label": "Rune of Flames (Longspear)",
+         "value": "{\"destruction\":\"none\",\"flames\":\"longspear\",\"space\":\"none\"}"
+        },
+        {
+         "label": "Rune of Smiting (Longspear)",
+         "value": "{\"destruction\":\"none\",\"flames\":\"none\",\"space\":\"none\"}"
+        },
+        {
+         "label": "Rune of Space (Longspear)",
+         "value": "{\"destruction\":\"none\",\"flames\":\"none\",\"space\":\"longspear\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "all",
+      "value": "3d6 fire",
+      "data": {
+       "predicate": [
+        "item:slug:@record.data.effects.invokeRune.flames"
+       ]
+      }
+     },
+     {
+      "type": "weaponTrait",
+      "value": "Deadly-3d12",
+      "data": {
+       "predicate": [
+        "item:slug:greatsword",
+        "item:slug:@record.data.effects.invokeRune.destruction"
+       ]
+      }
+     },
+     {
+      "type": "weaponTrait",
+      "value": "Deadly-3d8",
+      "data": {
+       "predicate": [
+        "item:slug:longspear",
+        "item:slug:@record.data.effects.invokeRune.destruction"
+       ]
+      }
+     },
+     {
+      "type": "weaponTrait",
+      "value": "Reach-60",
+      "data": {
+       "predicate": [
+        "item:slug:@record.data.effects.invokeRune.space"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6f03140fefbbe02f8b75b0f5",
+  "name": "Light of Truth",
+  "why": "\"Against creatures affected by this light\": it went on every damage roll",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "action:recall-knowledge",
+      "target:effect:light-of-truth-affected-creature"
+     ]
+    }
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "target:effect:light-of-truth-affected-creature"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bc9ed3ffc35daf29569aac0c",
+  "name": "Miasma (In the Aura) (2)",
+  "why": "\"Any creature in the miasma is Concealed and treats other creatures as concealed\": it gave nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "18eac6a69a0ce865b08447d5",
+  "name": "Profane Gift",
+  "why": "\"the creature uses an outcome one degree of success worse than it rolls on saving throws against the succubus's Suggestion spells\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "value": {
+      "all": "one-degree-worse",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "data": {
+      "predicate": [
+       "item:slug:suggestion",
+       "origin:trait:demon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "00a61c8798ef754e66b656b8",
+  "name": "Tail Lash",
+  "why": "\"a -2 circumstance penalty to the triggering roll\": it never ended",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   }
+  ]
+ },
+ {
+  "id": "0a72eb36156ded9af6257c4b",
+  "name": "Tooth Tug",
+  "why": "\"a –1 status penalty to Charisma-based skill checks\": it lowered every check and DC",
+  "ops": [
+   {
+    "set": "rules[0].type",
+    "to": "skillPenalty-status"
+   },
+   {
+    "set": "rules[0].field",
+    "to": "cha"
+   }
+  ]
+ },
+ {
+  "id": "7c36ce174226155c4e032d1b",
+  "name": "Putrid Plague",
+  "why": "\"Sickened 1 (1 day)\": raw link code",
+  "ops": [
+   {
+    "mend": "description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened</record-link>{Sickened 1}",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened 1</record-link>",
+    "reason": "raw link code"
+   }
+  ]
+ },
+ {
+  "id": "42269ce7cedd7d3da899ae5d",
+  "name": "Void's Embrace",
+  "why": "\"the creature also has void healing\" had lost the words",
+  "ops": [
+   {
+    "mend": "description",
+    "find": "also has  (1 hour)",
+    "to": "also has <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;3304457054a643cbfd50b54b&quot;,&quot;name&quot;:&quot;Void Healing&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Void Healing&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Void Healing&quot;,&quot;type&quot;:&quot;actions&quot;}\">Void Healing</record-link> (1 hour)",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "8dccaaa5620b8705ec3c8c87",
+  "name": "Vicharamuni Venom",
+  "why": "\"3d6 spirit\" had no button at stage 2",
+  "ops": [
+   {
+    "button": "description",
+    "find": "3d6 spirit",
+    "kind": "damage",
+    "formula": "3d6 spirit"
+   }
+  ]
+ },
+ {
+  "id": "2b1963f015956b359d5a6b53",
+  "name": "Con Rit Venom",
+  "why": "\"2d10 poison\" had no button at stage 3",
+  "ops": [
+   {
+    "button": "description",
+    "find": "2d10 poison",
+    "kind": "damage",
+    "formula": "2d10 poison"
+   }
+  ]
+ }
+]
