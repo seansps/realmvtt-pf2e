@@ -74,6 +74,11 @@ const load = (name) => import(pathToFileURL(path.join(__dirname, "..", "tools", 
   assert("a record brings the effects it names, from any book", left.slice(0, 3), []);
   assert("every book has records", ALL_BOOKS.filter((b) => !records.some((r) => r.category === moduleCategory(b))).map((b) => b.title), []);
 
+  // A choice finds its options by a tag among the traits ("psychic-conscious-mind")
+  const traits = new Set(records.flatMap((r) => r.data?.traits || []).map((t) => String(t).toLowerCase()));
+  const tags = [...new Set([...JSON.stringify(records.map((r) => r.data?.choices || r.data?.features || [])).matchAll(/\^([a-z]+(?:-[a-z]+)+)\$/g)].map((m) => m[1]))];
+  assert("every tag a choice looks for is on a record", tags.length > 20 && tags.filter((t) => !traits.has(t)), []);
+
   section("Content module: licenses");
   assert(
     "the books under the Open Game License",

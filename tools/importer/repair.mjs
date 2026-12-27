@@ -179,6 +179,34 @@ for (const { book, type, record } of data) {
   }
 }
 
+// Texts our records have blank: a record's own, or a creature's ability or gear
+const said = (r) => (r?.data?.description || "").replace(/<[^>]+>/g, "").trim();
+for (const { book, type, record } of data) {
+  if (type === "effects") continue;
+  const from = (theirByKey.get(`${type}|${nameKey(record.name)}`) || []).find((c) => c.record.category === book.title);
+  if (!from) continue;
+  const pairs = [[record, from.record]];
+  if (type === "npcs") for (const list of ["actions", "inventory"]) for (const row of record.data[list] || []) pairs.push([row, (from.record.data[list] || []).find((r) => nameKey(r.name) === nameKey(row.name))]);
+  for (const [mine, theirs] of pairs) {
+    if (said(mine) || !said(theirs)) continue;
+    mine.data.description = carry(theirs.data.description);
+    added[`${type} texts`] = (added[`${type} texts`] || 0) + 1;
+  }
+}
+
+// Granted copies that differ from the record they copy
+const COPIED = ["description", "modifiers", "choices", "effects", "actions", "actionType", "toggleable", "predicateValue", "toggleOptions", "frequency", "traits", "traitsList"];
+const same = (x, y) => JSON.stringify(x ?? null) === JSON.stringify(y ?? null);
+for (const issue of runAudit(path.join(here, "dist")).issues.filter((i) => i.kind === "provided-stale-copy")) {
+  const row = byId.get(issue.id)?.record.data.providesItems?.[Number(issue.path.split(".")[2])];
+  const source = row && ourByKey.get(`${row.recordType}|${nameKey(row.name)}`)?.sort((a, b) => (a.book.group === "Legacy") - (b.book.group === "Legacy"))[0]?.record;
+  for (const k of source ? COPIED : []) if (!same(row.data[k], source.data[k])) {
+    if (source.data[k] === undefined) delete row.data[k];
+    else row.data[k] = JSON.parse(JSON.stringify(source.data[k]));
+    added["granted copies' fields"] = (added["granted copies' fields"] || 0) + 1;
+  }
+}
+
 const fixed = [], left = [], done = new Set();
 for (const issue of runAudit(path.join(here, "dist")).issues) {
   if (!BROKEN.has(issue.kind)) continue;
