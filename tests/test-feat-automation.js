@@ -1933,4 +1933,13 @@ section("a creature's save bonus text");
   assert("one against magic is only a note", [bonus("+1 status to all saves vs. magic"), bonus("mythic resilience (all saves)")].join(), "0,0");
 }
 
+section("conditions on Hit Points");
+{
+  const passes = (rule, data) => ctx.evaluateEffectPredicate([rule], new Set(), { data }, {});
+  const half = { lt: ["hp-percent", 50] };
+  assert("below half its Hit Points", [passes(half, { hitpoints: 40, curhp: 10 }), passes(half, { hitpoints: 40, curhp: 20 }), passes(half, { hitpoints: 40 })].join(), "true,false,false");
+  assert("at half or more", passes({ gte: ["hp-percent", 50] }, { hitpoints: 40, curhp: 40 }), true);
+  assert("Hit Points remaining", [passes({ lte: ["hp-remaining", 25] }, { hitpoints: 60, curhp: 20 }), passes({ lte: ["hp-remaining", 25] }, { hitpoints: 60, curhp: 30 })].join(), "true,false");
+}
+
 process.exitCode = summary();

@@ -2586,6 +2586,18 @@ function resolvePredicateValue(value, target, context, traits) {
     return target?.data?.level || 0;
   }
 
+  // hp-remaining and hp-percent: the creature's Hit Points now, and as a
+  // percentage of its maximum (an animated object's AC once it's broken).
+  // One whose Hit Points aren't filled in is unhurt
+  if (value === "hp-remaining" || value === "hp-percent") {
+    const data = target?.data || target?.record?.data || {};
+    const max = parseInt(data.hitpoints, 10) || 0;
+    const now = parseInt(data.curhp ?? max, 10);
+    const remaining = Number.isNaN(now) ? max : now;
+    if (value === "hp-remaining") return max > 0 ? remaining : Infinity;
+    return max > 0 ? (remaining / max) * 100 : 100;
+  }
+
   // actor:armor:{category}:rank - get the character's current armor rank.
   // updateProficiencies supplies its in-progress map in context so a predicate
   // can correctly inspect ranks granted by an earlier feature in the same pass.
