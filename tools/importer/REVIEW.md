@@ -104,6 +104,16 @@ text says when nothing about it lasts or shows on a token.
 - `item:trait:thrown` matches "Thrown 20", `item:trait:deadly` "Deadly d8".
 - `@actor.level` works in a damage button's formula.
 - Equipment with one printed Frequency counts its uses by itself.
+- Darkvision from an effect takes two rules, `senses` (lights the map) and
+  `sense` (writes the sheet). Give one; a script adds the other. Any other
+  sense is `sense` alone. Greater darkvision is "Darkvision (Greater)".
+- An aura that changes what creatures inside can do (a penalty, a condition, a
+  bonus, with no save first) is a pair: "Aura: X" with an `aura` rule whose
+  `effectId` is the id of a second effect holding the rules. An aura that only
+  asks for a save, or deals damage, shows its range: `effectId` is `""`.
+  `effectId: "self"` and `NEEDS_RESOLUTION` do nothing: make it one or the other.
+- A save is basic only when the text says basic, or its damage is halved on a
+  success and doubled on a critical failure with nothing else printed.
 - `"active": false` on a modifier is an opt-in the player ticks.
 - A heritage's grants and choices sit in a feature in its `features`; a
   background can have its own `choices`.

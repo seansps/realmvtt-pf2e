@@ -1,0 +1,66 @@
+[
+ {
+  "id": "0f208a615b83cbd3c492da1d",
+  "name": "Banshee's Symphony",
+  "why": "\"releases an arcane wail of the banshee (DC 40)\": a basic Fortitude save; \"before the trap activates\": it is a trap",
+  "ops": [
+   {
+    "button": "data.actions[Scream].data.description",
+    "find": "DC 40",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 40,
+    "basic": true
+   },
+   {
+    "set": "data.traits",
+    "to": [
+     "Medium",
+     "Magical",
+     "Trap"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4204af6f24b3a82f459fedb8",
+  "name": "Frozen Moment",
+  "why": "\"before it triggers ... after the trap is triggered\": it is a trap",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Medium",
+     "Magical",
+     "Trap"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ce254e8bed572fc8c8cf1d93",
+  "name": "Second Chance",
+  "why": "\"the trap unerringly targets the true perpetrator\": it is a trap",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Medium",
+     "Magical",
+     "Trap"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2f63c1a96aa21951130131b5",
+  "name": "Yellow Mold",
+  "why": "The spores are the level 8 hazard's, not level 0",
+  "ops": [
+   {
+    "set": "data.actions[Yellow Mold Spores].data.affliction.level",
+    "to": 8
+   }
+  ]
+ }
+]

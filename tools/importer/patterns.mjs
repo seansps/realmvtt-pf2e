@@ -24,12 +24,17 @@ const linkTo = (type, record, label = record.name) => `<record-link recordlink="
 const HIDDEN = data.flatMap((e) => (e.type === "feats" && e.record.data.modifiers) || []).find((m) => m.fields)?.fields || {};
 
 const converted = loadConverted();
-// The saves the reference marks basic, by record: "reflex|20"
-const theirBasic = new Map();
-for (const { type, record } of converted) {
-  const text = JSON.stringify(type === "effects" ? record : record.data);
-  const found = [...text.matchAll(/rollSavingThrow\((?:'|&#x27;|&#39;)(\w+)(?:'|&#x27;|&#39;), (\d+|undefined), \{\s*(?:&quot;|\\")?basic(?:&quot;|\\")?:\s*true/g)].map((m) => `${m[1]}|${m[2]}`);
-  if (found.length) theirBasic.set(`${type}|${nameKey(record.name)}|${record.category}`, new Set(found));
+// The saves of each text in the reference, in order: whether each is basic
+const SAVE = /(basic\s+)?<record-link\b[^>]*?recordlink="([^"]*rollSavingThrow[^"]*)"[^>]*>([\s\S]*?)<\/record-link>/gi;
+const savesOf = (html) => [...String(html || "").matchAll(SAVE)].map((m) => ({
+  save: (m[2].match(/rollSavingThrow\((?:['"]|&#x27;|&#39;)(\w+)/) || [])[1],
+  basic: /basic(?:\\?&quot;|')?\s*:\s*true/i.test(m[2]),
+}));
+const textsOf = (type, record) => [["", record.data || {}], ...(type === "npcs" ? (record.data.actions || []).map((a) => [nameKey(a.name), a.data]) : [])];
+const theirSaves = new Map();
+for (const { type, record } of converted) for (const [part, d] of textsOf(type, record)) {
+  const found = savesOf(d.description);
+  if (found.length) theirSaves.set(`${type}|${nameKey(record.name)}|${record.category}|${part}`, found);
 }
 const theirText = new Map();
 for (const { type, record } of converted) if (record.data?.description) theirText.set(`${type}|${nameKey(record.name)}|${record.category}`, plain(record.data.description));
@@ -45,9 +50,16 @@ function tidyText(html, name, theirs, basics, where) {
     return open + attr + mid + next + close + gap + word;
   });
   // A button labeled basic rolls a basic save (Apply by Saves reads it)
+  const saves = basics ? savesOf(out) : [];
+  let saveIndex = 0;
   out = out.replace(/(basic\s+)?<record-link\b[^>]*?recordlink="([^"]*rollSavingThrow[^"]*)"[^>]*>([\s\S]*?)<\/record-link>/gi, (all, before, attr, label) => {
     const roll = attr.match(/rollSavingThrow\((?:['"]|&#x27;|&#39;)(\w+)(?:['"]|&#x27;|&#39;)(?:,\s*(\d+|undefined))?/);
-    const lost = roll && basics?.has(`${roll[1]}|${roll[2] || "undefined"}`);
+    // Theirs is basic: the same button when both texts have the same saves,
+    // or every save of the kind
+    const at = saveIndex++;
+    const same = basics?.length === saves.length && basics.every((b, i) => b.save === saves[i].save);
+    const kind = (basics || []).filter((b) => b.save === roll?.[1]);
+    const lost = same ? basics[at].basic : kind.length > 0 && kind.every((b) => b.basic);
     if ((!before && !lost && !/\bbasic\b/i.test(label)) || /basic(?:\\?&quot;|')?\s*:\s*true/i.test(attr)) return all;
     const fixed = attr.replace(/rollSavingThrow\((['"]|&#x27;|&#39;)(\w+)\1(?:,\s*(\d+|undefined))?\);?/, (_, q, save, dc) => `rollSavingThrow('${save}', ${dc || "undefined"}, { basic: true });`);
     if (fixed === attr) return all;
@@ -91,7 +103,7 @@ function tidyText(html, name, theirs, basics, where) {
   return out;
 }
 function tidy(value, name, theirs, basics, where) {
-  if (typeof value === "string") return value.includes("<record-link") || / ft\. [A-Z]/.test(value) ? tidyText(value, name, theirs, basics, where) : value;
+  if (typeof value === "string") return value.includes("<record-link") || / ft\. [A-Z]/.test(value) ? tidyText(value, name, theirs, basics.get(value), where) : value;
   if (Array.isArray(value)) return value.map((v) => tidy(v, name, theirs, basics, where));
   if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, tidy(v, name, theirs, basics, where)]));
   return value;
@@ -159,7 +171,8 @@ for (const e of data) if (e.type === "effects") {
 for (const e of data) {
   const { book, type, record } = e;
   const theirs = theirText.get(`${type}|${nameKey(record.name)}|${book.title}`);
-  const tidied = tidy(record, record.name, theirs, theirBasic.get(`${type}|${nameKey(record.name)}|${book.title}`), type);
+  const saves = new Map(type === "effects" ? [] : textsOf(type, record).map(([part, d]) => [d.description, theirSaves.get(`${type}|${nameKey(record.name)}|${book.title}|${part}`)]));
+  const tidied = tidy(record, record.name, theirs, saves, type);
   for (const k of Object.keys(record)) record[k] = tidied[k];
   if (record.data?.description) record.data.description = fillGaps(record.data.description, record.name, theirs);
   if (type !== "effects") {

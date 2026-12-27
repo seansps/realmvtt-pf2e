@@ -1,0 +1,323 @@
+[
+ {
+  "id": "ae6ed62541397c5b0a5cb844",
+  "name": "Anklets of Alacrity",
+  "why": "\"a +20-foot status bonus to all your Speeds\": it was the land Speed only",
+  "ops": [
+   {
+    "set": "rules[0].field",
+    "to": "all-speeds"
+   }
+  ]
+ },
+ {
+  "id": "94040bbe72a8c6be6ed4a1f8",
+  "name": "Boots of Elvenkind",
+  "why": "\"If you're wearing a cloak of elvenkind\": the boots give the bonus now, only with the cloak",
+  "ops": [
+   {
+    "set": "rules",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "e277596979348afa77d7a730",
+  "name": "Clandestine Cloak",
+  "why": "\"Deception checks to Impersonate\": its predicate named an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "action:impersonate"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c45475961412f672c8bb4de6",
+  "name": "Clandestine Cloak (Greater)",
+  "why": "\"Deception checks to Impersonate\": its predicate named an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "action:impersonate"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "0a428975938030ce6b3a5e64",
+  "name": "Cloak of Elvenkind",
+  "why": "\"a +1 item bonus to Stealth checks\", greater \"+2\": the choice was an option in place of a number",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.cloakOfElvenkind",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Cloak of Elvenkind",
+         "value": 1
+        },
+        {
+         "label": "Cloak of Elvenkind (Greater)",
+         "value": 2
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "skillBonus-item",
+      "field": "stealth",
+      "value": "@record.data.effects.cloakOfElvenkind"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aa7abd87203e9112f8bf4258",
+  "name": "Debilitating Strike",
+  "why": "It lasts \"until the end of your next turn\", the rogue's: it ended with the target's own turn",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "dcf42207da47e826c4f8eec0",
+  "name": "Spell Effect: Divine Vessel",
+  "why": "\"A fly Speed equal to your Speed\" was missing; \"saves against spells\" named an option no spell sets; \"1 additional spirit damage\" had no type; its choice used a field any effect could share",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "land"
+    }
+   },
+   {
+    "set": "rules[0].field",
+    "to": "data.effects.divineVessel"
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "item:type:spell"
+     ]
+    }
+   },
+   {
+    "set": "rules[4].valueType",
+    "to": "string"
+   },
+   {
+    "set": "rules[4].value",
+    "to": "1 spirit"
+   },
+   {
+    "set": "rules[5].value",
+    "to": "@record.data.effects.divineVessel.opposite 10"
+   }
+  ]
+ },
+ {
+  "id": "bb2f11ea7d9ddaf199e5393c",
+  "name": "Spell Effect: Divine Vessel (9th level)",
+  "why": "\"A fly Speed equal to your Speed\" was missing; \"saves against spells\" named an option no spell sets; \"1 additional spirit damage\" had no type; its choice used a field any effect could share",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "land"
+    }
+   },
+   {
+    "set": "rules[0].field",
+    "to": "data.effects.divineVessel"
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "item:type:spell"
+     ]
+    }
+   },
+   {
+    "set": "rules[4].valueType",
+    "to": "string"
+   },
+   {
+    "set": "rules[4].value",
+    "to": "1 spirit"
+   },
+   {
+    "set": "rules[5].value",
+    "to": "@record.data.effects.divineVessel.opposite 15"
+   }
+  ]
+ },
+ {
+  "id": "9709744c7f56aac9a3b8b6f9",
+  "name": "Spell Effect: Inspire Heroics (Courage, +2)",
+  "why": "\"saves against fear effects\", not only Will saves",
+  "ops": [
+   {
+    "set": "rules[2].field",
+    "to": "all"
+   }
+  ]
+ },
+ {
+  "id": "dc0d8dca95c6b85402048d3b",
+  "name": "Spell Effect: Inspire Heroics (Courage, +3)",
+  "why": "\"saves against fear effects\", not only Will saves",
+  "ops": [
+   {
+    "set": "rules[2].field",
+    "to": "all"
+   }
+  ]
+ },
+ {
+  "id": "1e330da402162d4b37f801a3",
+  "name": "Poison Weapon",
+  "why": "The poison lasts until \"the end of your next turn\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "34e31607643fe6e458dd4fac",
+  "name": "Reflexive Shield",
+  "why": "The bonus is there while the shield is raised",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "self:shield:raised"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "230006e496a3f7a1bff3fcbc",
+  "name": "Spell Effect: Shillelagh",
+  "why": "\"gaining a +1 item bonus to attack rolls and increasing the number of weapon damage dice to two ... against aberrations, extraplanar creatures, and undead ... to three\": it was a loose 1d6 and no attack bonus",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.spellEffectShillelagh",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a club or staff.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "attackBonus-item",
+      "field": "all",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.spellEffectShillelagh"
+       ]
+      }
+     },
+     {
+      "type": "weaponDiceCount",
+      "field": "",
+      "value": 2,
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.spellEffectShillelagh"
+       ]
+      }
+     },
+     {
+      "type": "weaponDiceCount",
+      "field": "",
+      "value": 3,
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.spellEffectShillelagh",
+        {
+         "or": [
+          "target:trait:aberration",
+          "target:trait:undead",
+          "target:trait:celestial",
+          "target:trait:fiend",
+          "target:trait:monitor",
+          "target:trait:elemental",
+          "target:trait:extraplanar"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3e010280db377d8225bd2579",
+  "name": "Triton's Conch",
+  "why": "\"Athletics checks to Swim\": its predicate named an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "action:swim"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b80512e8f7cac7c55b1a860e",
+  "name": "Victorious Vigor",
+  "why": "\"until the end of your next turn\": it ended this turn",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   }
+  ]
+ }
+]

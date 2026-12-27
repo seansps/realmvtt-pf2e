@@ -1,0 +1,2488 @@
+[
+ {
+  "id": "9a35d8212b232643984c1743",
+  "name": "Anointed Waterskin",
+  "why": "\"granting you the effects of bless\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Bless"
+    }
+   }
+  ]
+ },
+ {
+  "id": "31e16b56322de298d518beda",
+  "name": "Archivist's Gaze",
+  "why": "\"you either increase your Intelligence score by 2 or increase it to 18\": the ruleset reads only \"modifier\", so the apex did nothing",
+  "ops": [
+   {
+    "set": "data.apexAttribute",
+    "to": "int"
+   }
+  ]
+ },
+ {
+  "id": "f5ce7f31f04e874c7c64dab8",
+  "name": "Mask of Allure",
+  "why": "\"you either increase your Charisma score by 2 or increase it to 18\": the ruleset reads only \"modifier\", so the apex did nothing",
+  "ops": [
+   {
+    "set": "data.apexAttribute",
+    "to": "cha"
+   }
+  ]
+ },
+ {
+  "id": "22297decc2132184fc6da1f9",
+  "name": "Sage's Lash",
+  "why": "\"you either increase your Wisdom score by 2 or increase it to 18\": the ruleset reads only \"modifier\", so the apex did nothing; \"regain 30 Hit Points\"",
+  "ops": [
+   {
+    "set": "data.apexAttribute",
+    "to": "wis"
+   },
+   {
+    "button": "data.description",
+    "find": "30 Hit Points",
+    "kind": "heal",
+    "formula": "30"
+   }
+  ]
+ },
+ {
+  "id": "0650c3419b6a51d19d6301e3",
+  "name": "Emberheart",
+  "why": "\"you either increase your Constitution score by 2 or increase it to 18\": the ruleset reads only \"modifier\", so the apex did nothing; \"regains 30 Hit Points\" was a damage button that rolled nothing",
+  "ops": [
+   {
+    "set": "data.apexAttribute",
+    "to": "con"
+   },
+   {
+    "unlink": "data.description",
+    "find": "30 Hit Points"
+   },
+   {
+    "button": "data.description",
+    "find": "30 Hit Points",
+    "kind": "heal",
+    "formula": "30"
+   }
+  ]
+ },
+ {
+  "id": "7ce6de1c22dda12a818c3d7f",
+  "name": "Mercurial Mantle",
+  "why": "\"you either increase your Dexterity score by 2 or increase it to 18\": the ruleset reads only \"modifier\", so the apex did nothing; \"+2 circumstance bonus to AC against attacks from reactions triggered by your movement\" waited on an option nothing sets",
+  "ops": [
+   {
+    "set": "data.apexAttribute",
+    "to": "dex"
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "trigger:movement"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b16caa041e179a430742b36a",
+  "name": "Backfire Mantle",
+  "why": "\"+1 circumstance bonus to Reflex saves against your own spells, as well as those of your allies\": it waited on options nothing sets, so it is ticked on the roll; \"resistance 3 to splash damage from your own alchemical items and those of your allies\" was missing: a toggle",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "backfire-mantle:friendly-splash"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "",
+     "value": "splash-damage 3",
+     "predicate": [
+      "backfire-mantle:friendly-splash"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4b366307542ebf56139e49d3",
+  "name": "Backfire Mantle (Greater)",
+  "why": "\"+2 circumstance bonus to Reflex saves against your own spells, as well as those of your allies\": it waited on options nothing sets, so it is ticked on the roll; \"resistance 10 to splash damage from your own alchemical items and those of your allies\" was missing: a toggle",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "backfire-mantle:friendly-splash"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "",
+     "value": "splash-damage 10",
+     "predicate": [
+      "backfire-mantle:friendly-splash"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "eb43a1977fccc71e942f7eb0",
+  "name": "Blade of Four Energies",
+  "why": "Two spells' names were lost: \"for corrosive\", \"for frost\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<li> for <em>corrosive</em>",
+    "to": "<li>Acid Arrow for <em>corrosive</em>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "mend": "data.description",
+    "find": "<li> for <em>frost</em>",
+    "to": "<li>Cone of Cold for <em>frost</em>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Acid Arrow",
+    "kind": "link",
+    "type": "spells",
+    "name": "Acid Arrow"
+   },
+   {
+    "button": "data.description",
+    "find": "Cone of Cold",
+    "kind": "link",
+    "type": "spells",
+    "name": "Cone of Cold"
+   }
+  ]
+ },
+ {
+  "id": "73881b86b5e68b8601542fa0",
+  "name": "Blade of Four Energies (Greater)",
+  "why": "Two spells' names were lost: \"for corrosive\", \"for frost\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<li> for <em>corrosive</em>",
+    "to": "<li>Acid Arrow for <em>corrosive</em>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "mend": "data.description",
+    "find": "<li> for <em>frost</em>",
+    "to": "<li>Cone of Cold for <em>frost</em>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Acid Arrow",
+    "kind": "link",
+    "type": "spells",
+    "name": "Acid Arrow"
+   },
+   {
+    "button": "data.description",
+    "find": "Cone of Cold",
+    "kind": "link",
+    "type": "spells",
+    "name": "Cone of Cold"
+   }
+  ]
+ },
+ {
+  "id": "c22390a01ec72e18bef86896",
+  "name": "Buzzsaw Axe",
+  "why": "\"A Strike with this axe that benefits from the sweep trait's circumstance bonus on attack rolls also gains a +2 circumstance bonus to the damage roll\": the player ticks it",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "itemOnly": true,
+     "active": false,
+     "name": "Sweep"
+    }
+   }
+  ]
+ },
+ {
+  "id": "abff3d777d5fe0504e2c3eb7",
+  "name": "Buzzsaw Axe (Greater)",
+  "why": "\"A Strike with this axe that benefits from the sweep trait's circumstance bonus on attack rolls also gains a +3 circumstance bonus to the damage roll\": the player ticks it",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 3,
+     "itemOnly": true,
+     "active": false,
+     "name": "Sweep"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eb28746edd9c394f7ec7dcad",
+  "name": "Buzzsaw Axe (Major)",
+  "why": "\"A Strike with this axe that benefits from the sweep trait's circumstance bonus on attack rolls also gains a +4 circumstance bonus to the damage roll\": the player ticks it",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 4,
+     "itemOnly": true,
+     "active": false,
+     "name": "Sweep"
+    }
+   }
+  ]
+ },
+ {
+  "id": "587ad922140f00b285af8ddc",
+  "name": "Cantrip Deck (Full Pack)",
+  "why": "Three of the 24 cantrips had lost their names",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<ul>\n<li></li>",
+    "to": "<ul>\n<li>Acid Splash</li>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "mend": "data.description",
+    "find": ">Forbidding Ward</record-link></li>\n<li></li>",
+    "to": ">Forbidding Ward</record-link></li>\n<li>Ghost Sound</li>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "mend": "data.description",
+    "find": ">Ignition</record-link></li>\n<li></li>",
+    "to": ">Ignition</record-link></li>\n<li>Ray of Frost</li>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Acid Splash",
+    "kind": "link",
+    "type": "spells",
+    "name": "Acid Splash"
+   },
+   {
+    "button": "data.description",
+    "find": "Ghost Sound",
+    "kind": "link",
+    "type": "spells",
+    "name": "Ghost Sound"
+   },
+   {
+    "button": "data.description",
+    "find": "Ray of Frost",
+    "kind": "link",
+    "type": "spells",
+    "name": "Ray of Frost"
+   }
+  ]
+ },
+ {
+  "id": "5241f458fb918ce66197029f",
+  "name": "Codex of Unimpeded Sight (Greater)",
+  "why": "A grimoire with an activation had no Use button to offer its effect",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f50ea439a9e208415da7efe4",
+  "name": "Codex of Unimpeded Sight",
+  "why": "A grimoire with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "cb5653297573df8aeee50ab0",
+  "name": "Bestiary of Metamorphosis",
+  "why": "A grimoire with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "bd692384da0453a332c9980b",
+  "name": "Book of Lingering Blaze",
+  "why": "A grimoire with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "4d3b3d89589e05f80bead397",
+  "name": "Instructions for Lasting Agony",
+  "why": "A grimoire with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c494382233e2b386a3b90ba9",
+  "name": "Spellbook of Redundant Enchantment",
+  "why": "A grimoire with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "74ad5ff794142a05a628126e",
+  "name": "Storyteller's Opus",
+  "why": "A grimoire with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "9b177b1bc88e90b61ac623cd",
+  "name": "Warding Tablets",
+  "why": "A grimoire with an activation had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Summoning Handscroll",
+  "from": "8ecfb5d8e76359976ca3cdf2",
+  "why": "\"causing it to arrive with 10 temporary Hit Points that last for up to 1 minute\"",
+  "record": {
+   "description": "<p>You arrive with 10 temporary Hit Points that last for up to 1 minute.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "10"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "8ecfb5d8e76359976ca3cdf2",
+  "name": "Summoning Handscroll",
+  "why": "A grimoire with an activation had no Use button; \"10 temporary Hit Points that last for up to 1 minute\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Summoning Handscroll"
+    }
+   }
+  ]
+ },
+ {
+  "id": "26fae921275d9d49d9b5881c",
+  "name": "Conflagration Club",
+  "why": "\"with a basic Reflex save against your spell DC\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "2f7aea1fddf229e842011f41",
+  "name": "Dazzling Rosary",
+  "why": "\"The rosary can be used with a spiritual weapon\": the name was lost in \"A ... empowered with this catalyst\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "A  empowered",
+    "to": "A spiritual weapon empowered",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "spiritual weapon",
+    "kind": "link",
+    "type": "spells",
+    "name": "Spiritual Weapon",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "e5b3747f1dd72bc2ccc5b102",
+  "name": "Dazzling Rosary (Greater)",
+  "why": "\"The rosary can be used with a spiritual weapon\": the name was lost in \"A ... empowered with this catalyst\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "A  empowered",
+    "to": "A spiritual weapon empowered",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "spiritual weapon",
+    "kind": "link",
+    "type": "spells",
+    "name": "Spiritual Weapon",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Dragonbone Arrowhead",
+  "from": "d99a9c9afc0d1312d7b5be35",
+  "why": "\"until the end of the current turn, the affixed weapon gains the thrown 20 feet weapon trait, and ... it flies back to your hand\"",
+  "record": {
+   "description": "<p>Until the end of the current turn, the affixed weapon gains the thrown 20 feet trait, and when you make a thrown Strike with it, it flies back to your hand after the Strike.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dragonboneArrowhead",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the affixed weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "weaponTrait",
+     "field": "",
+     "valueType": "string",
+     "value": "Thrown-20",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.dragonboneArrowhead"
+      ]
+     }
+    },
+    {
+     "type": "weaponRune",
+     "field": "",
+     "valueType": "string",
+     "value": "Returning",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.dragonboneArrowhead"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "d99a9c9afc0d1312d7b5be35",
+  "name": "Dragonbone Arrowhead",
+  "why": "\"the affixed weapon gains the thrown 20 feet weapon trait\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dragonbone Arrowhead"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b163aea6220ba196a26ea899",
+  "name": "Five-Feather Wreath",
+  "why": "\"The spell attack roll of any spell cast by Activating this item is +8\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+8",
+    "kind": "roll",
+    "formula": "1d20+8"
+   }
+  ]
+ },
+ {
+  "id": "717571994f61292b172690bf",
+  "name": "Five-Feather Wreath (Greater)",
+  "why": "\"The spell attack roll of any spell cast by Activating this item is +14\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+14",
+    "kind": "roll",
+    "formula": "1d20+14"
+   }
+  ]
+ },
+ {
+  "id": "6118aa2e72c0196e2392c23a",
+  "name": "Five-Feather Wreath (Major)",
+  "why": "\"The spell attack roll of any spell cast by Activating this item is +19\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+19",
+    "kind": "roll",
+    "formula": "1d20+19"
+   }
+  ]
+ },
+ {
+  "id": "0f9abab079edaf40695a2bf9",
+  "name": "Flaming Star (Greater)",
+  "why": "Fireball's save is a basic Reflex save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save (DC 24)"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex Save (DC 24)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 24,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "c8ef841a941f5f44715ef9c0",
+  "name": "Flaming Star (Major)",
+  "why": "Fireball's save is a basic Reflex save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save (DC 29)"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex Save (DC 29)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 29,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "1c95e06ad3637b8a5a090800",
+  "name": "Fulu Compendium",
+  "why": "\"+2 item bonus to any skill checks to determine a fulu's function or authenticity\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "action:identify-magic",
+      "item:trait:fulu"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Fulu of the Drunken Monkey",
+  "from": "fdb5e546da99a5599247ceb2",
+  "why": "\"+2 status bonus on the triggering Fortitude save and on Fortitude saves against the same poison for the next minute\"; \"+4 status bonus on saves against alcohol for 1 minute\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Fortitude saves against the triggering ingested poison, or a +4 status bonus to saves against alcohol.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.fuluOfTheDrunkenMonkey",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the poison.",
+      "choices": [
+       {
+        "label": "An ingested poison",
+        "value": 2
+       },
+       {
+        "label": "Alcohol",
+        "value": 4
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "fortitude",
+     "valueType": "string",
+     "value": "@record.data.effects.fuluOfTheDrunkenMonkey",
+     "data": {
+      "predicate": [
+       "item:trait:poison"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "fdb5e546da99a5599247ceb2",
+  "name": "Fulu of the Drunken Monkey",
+  "why": "\"+2 status bonus on the triggering Fortitude save ... for the next minute\"; \"If the triggering poison was normal ...\" had lost its word, \"alcohol\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "was normal ,",
+    "to": "was normal alcohol,",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fulu of the Drunken Monkey"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Fulu of the Stoic Ox",
+  "from": "0dc1fd5d9db4f7a7ac9b1492",
+  "why": "\"+2 status bonus on the triggering Fortitude save and on all Fortitude saves against the same disease for the next minute\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Fortitude saves against the triggering disease.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "fortitude",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "item:trait:disease"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "0dc1fd5d9db4f7a7ac9b1492",
+  "name": "Fulu of the Stoic Ox",
+  "why": "\"+2 status bonus ... against the same disease for the next minute\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fulu of the Stoic Ox"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Invisible Chain Shirt",
+  "from": "85096dd8179d5d054c9c0240",
+  "why": "\"becoming concealed until the end of your next turn or until you use a hostile action\"",
+  "record": {
+   "description": "<p>You are concealed until the end of your next turn or until you use a hostile action, whichever comes first.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "addEffect",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "85096dd8179d5d054c9c0240",
+  "name": "Invisible Chain Shirt",
+  "why": "\"becoming concealed until the end of your next turn\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Invisible Chain Shirt"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Matchmaker Fulu",
+  "from": "6c117c830265c2e7ed4d17a7",
+  "why": "\"+2 status bonus to the Diplomacy check, and if you roll a critical failure on the check, you get a failure instead\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to the Diplomacy check to Make an Impression. If you roll a critical failure, you get a failure instead.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "diplomacy",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "action:make-an-impression"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "diplomacy",
+     "valueType": "object",
+     "value": {
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:make-an-impression"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "6c117c830265c2e7ed4d17a7",
+  "name": "Matchmaker Fulu",
+  "why": "\"+2 status bonus to the Diplomacy check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Matchmaker Fulu"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "North Wind's Night Verse",
+  "from": "a6e38676aecce3fb9ac562dd",
+  "why": "\"It takes a –5-foot status penalty to its Speeds for 1 round\"",
+  "record": {
+   "description": "<p>You take a –5-foot status penalty to your Speeds.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "valueType": "number",
+     "value": "5"
+    }
+   ]
+  }
+ },
+ {
+  "id": "a6e38676aecce3fb9ac562dd",
+  "name": "North Wind's Night Verse",
+  "why": "\"+2 status bonus to damage rolls against creatures that have a status penalty to their Speed or are slowed ... +3 if the weapon has a greater striking rune and +4 for major striking\" (the Speed penalty is ticked on the roll); \"–5-foot status penalty to its Speeds for 1 round\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": "ternary(gte(@weapon.system.damage.dice,4),4,ternary(gte(@weapon.system.damage.dice,3),3,2))",
+     "predicate": [
+      "target:condition:slowed"
+     ],
+     "itemOnly": true,
+     "name": "Slowed target"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": "ternary(gte(@weapon.system.damage.dice,4),4,ternary(gte(@weapon.system.damage.dice,3),3,2))",
+     "itemOnly": true,
+     "active": false,
+     "name": "Target with a status penalty to Speed"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "North Wind's Night Verse"
+    }
+   }
+  ]
+ },
+ {
+  "id": "29fb83e047d284abea40c43a",
+  "name": "Ouroboros Flail (Major)",
+  "why": "\"This +3 major striking greater extending war flail\": its striking rune was the greater one",
+  "ops": [
+   {
+    "set": "data.runes.striking",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "31f52b8061aaa718ade3cf6f",
+  "name": "Singing Shortbow (Greater)",
+  "why": "\"this +3 greater striking greater thundering composite shortbow\": its potency was 2; Song of Suffering's save is basic",
+  "ops": [
+   {
+    "set": "data.runes.potency",
+    "to": 3
+   },
+   {
+    "unlink": "data.description",
+    "find": "DC 38 Fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 38 Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 38,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "6bfe4547eb29197d85936a26",
+  "name": "Singing Shortbow",
+  "why": "\"3d10 sonic damage with a DC 31 Fortitude save\": a basic save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 31 Fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 31 Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 31,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "2015db430630d6da4309474e",
+  "name": "Phoenix Flask",
+  "why": "\"3d4 fire damage ... (DC 29 Reflex save)\": a basic save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 29 Reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 29 Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 29,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "ecf3e0e6df3b14d71e2fdde5",
+  "name": "Rebounding Breastplate",
+  "why": "\"10d6 force damage with a DC 43 Fortitude save\": a basic save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 43 Fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 43 Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 43,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "225794af7debd4b6ff82af7d",
+  "name": "Resonating Ammunition",
+  "why": "\"5d10 sonic damage ... with a DC 28 Fortitude save\": a basic save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 28 Fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 28 Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 28,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "01a9e1ea17b7e1a02388a6da",
+  "name": "Stampede Medallion",
+  "why": "\"takes ... bludgeoning damage, with a DC 29 Reflex save\": a basic save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 29 Reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 29 Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 29,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "4369acf5063244b537008d7f",
+  "name": "Stampede Medallion (Greater)",
+  "why": "\"takes ... bludgeoning damage, with a DC 34 Reflex save\": a basic save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 34 Reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 34 Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 34,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "1fa2a63135b07b136e526971",
+  "name": "Stampede Medallion (Major)",
+  "why": "\"takes ... bludgeoning damage, with a DC 38 Reflex save\": a basic save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 38 Reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 38 Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 38,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "f72eb1f730fc3aa415d01943",
+  "name": "Titan's Grasp",
+  "why": "\"Success The creature takes half damage. Failure ... full damage. Critical Failure ... double damage\"",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 35 Fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 35 Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 35,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Potion of Grounding",
+  "from": "61b9bfd54292019e517aa9c6",
+  "why": "\"for 1 minute ... You gain the Divert Lightning reaction while the effect lasts\"",
+  "record": {
+   "description": "<p>You gain the Divert Lightning reaction.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "actions": [
+       {
+        "_id": "899cc8388da9c100e2060953",
+        "name": "Divert Lightning",
+        "recordType": "actions",
+        "identified": true,
+        "unidentifiedName": "Unidentified Action",
+        "data": {
+         "type": "reaction",
+         "actions": "reaction",
+         "actionType": "action",
+         "actionCategory": "offensive",
+         "description": "<p><strong>Requirements</strong> You aren't immune to electricity</p>\n<p><strong>Trigger</strong> A creature within 30 feet of you is targeted by an electricity effect or is in the area of an electricity effect.</p>\n<hr />\n<p><strong>Effect</strong> You draw the electricity to yourself like a lightning rod in order to shield the target. If the triggering effect was targeted, it targets you instead of the triggering creature. If it was an area effect, it leaps from the triggering creature's space to fill your space instead. This doesn't divert lightning from any other creatures targeted by or in the area of the lightning. You're automatically hit by or automatically fail your save against the effect. You then can't Divert Lightning for <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll(\\&quot;rounds\\&quot;, \\&quot;1d4\\&quot;, [], {}, \\&quot;\\&quot;);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d4 rounds&quot;},&quot;tooltip&quot;:&quot;1d4 rounds&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d4 rounds</record-link>.</p>",
+         "traits": [
+          "Common",
+          "Electricity"
+         ],
+         "traitsList": [
+          {
+           "_id": "cd3e0291-16ea-40c3-b37e-8b0393b3e1c5",
+           "name": "Common",
+           "identified": true,
+           "data": {}
+          },
+          {
+           "_id": "62758b1a-51ed-4155-a218-362f515019bb",
+           "name": "Electricity",
+           "identified": true,
+           "data": {}
+          }
+         ]
+        },
+        "portrait": "/icons/fantasy/actions/Reaction.webp",
+        "fields": {
+         "actions": {
+          "hidden": false
+         }
+        },
+        "category": "Pathfinder 2e - Secrets of Magic"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "61b9bfd54292019e517aa9c6",
+  "name": "Potion of Grounding",
+  "why": "\"You gain the Divert Lightning reaction while the effect lasts\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Potion of Grounding"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Potion of Shared Life",
+  "from": "9ea7c52dc253dcabb281440d",
+  "why": "\"your vitalities become linked for 1 minute ... You both gain the Share Life reaction\"",
+  "record": {
+   "description": "<p>Your vitality is linked with another creature's. While you are within 60 feet of one another, neither of you can begin suffocating unless you're both suffocating. You gain the Share Life reaction.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "actions": [
+       {
+        "_id": "3a14f34cba6f06209cb13972",
+        "name": "Share Life",
+        "recordType": "actions",
+        "identified": true,
+        "unidentifiedName": "Unidentified Action",
+        "data": {
+         "type": "reaction",
+         "actions": "reaction",
+         "actionType": "action",
+         "actionCategory": "interaction",
+         "description": "<p><strong>Trigger</strong> Your linked ally takes damage and is within 60 feet</p>\n<hr />\n<p><strong>Effect</strong> The ally takes half damage from the triggering effect (rounded down), and you lose a number of Hit Points equal to the remainder of the damage. You can't trigger this reaction to share damage caused by your ally using this reaction.</p>",
+         "traits": [
+          "Common"
+         ],
+         "traitsList": [
+          {
+           "_id": "57907645-995c-4a81-8fb9-670b37e4391c",
+           "name": "Common",
+           "identified": true,
+           "data": {}
+          }
+         ]
+        },
+        "portrait": "/icons/fantasy/actions/Reaction.webp",
+        "fields": {
+         "actions": {
+          "hidden": false
+         }
+        },
+        "category": "Pathfinder 2e - Secrets of Magic"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "9ea7c52dc253dcabb281440d",
+  "name": "Potion of Shared Life",
+  "why": "\"You both gain the Share Life reaction\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Potion of Shared Life"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Restful Sleep Fulu",
+  "from": "10f17793095ecbab6ef7a311",
+  "why": "\"you regain double the amount of Hit Points you usually gain from resting. You also gain a +2 status bonus to saves against mental effects that occur in your dreams\"",
+  "record": {
+   "description": "<p>If you fall asleep, you regain double the Hit Points you usually gain from resting, and you gain a +2 status bonus to saves against mental effects that occur in your dreams.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "restHealing",
+     "field": "",
+     "valueType": "string",
+     "value": "{max(1,@actor.abilities.con.mod)*@actor.level}"
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "self:condition:unconscious",
+       "item:trait:mental"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "10f17793095ecbab6ef7a311",
+  "name": "Restful Sleep Fulu",
+  "why": "\"you regain double the amount of Hit Points you usually gain from resting\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Restful Sleep Fulu"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Rune of Sin",
+  "from": "5a266e39f60cf5fb71aed981",
+  "why": "\"you gain resistance 5 to damage from spells until the start of your next turn. This resistance is increased to 7 against spells of the matching school\"",
+  "record": {
+   "description": "<p>You gain resistance 5 to damage from spells until the start of your next turn, or resistance 7 against spells of the school matching the sin.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.runeOfSin",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the school matching the sin.",
+      "choices": [
+       {
+        "label": "Abjuration (Envy)",
+        "value": "abjuration"
+       },
+       {
+        "label": "Necromancy (Gluttony)",
+        "value": "necromancy"
+       },
+       {
+        "label": "Transmutation (Greed)",
+        "value": "transmutation"
+       },
+       {
+        "label": "Enchantment (Lust)",
+        "value": "enchantment"
+       },
+       {
+        "label": "Illusion (Pride)",
+        "value": "illusion"
+       },
+       {
+        "label": "Conjuration (Sloth)",
+        "value": "conjuration"
+       },
+       {
+        "label": "Evocation (Wrath)",
+        "value": "evocation"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "valueType": "string",
+     "value": "spells 5"
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "valueType": "string",
+     "value": "spells 7",
+     "data": {
+      "predicate": [
+       "item:trait:@record.data.effects.runeOfSin"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "5a266e39f60cf5fb71aed981",
+  "name": "Rune of Sin",
+  "why": "\"you gain resistance 5 to damage from spells until the start of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rune of Sin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a871e906016abe4c63c5f15a",
+  "name": "Rune of Sin (Envy)",
+  "why": "\"you gain resistance 5 to damage from spells until the start of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rune of Sin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ea317394c94bd10b5b6277dd",
+  "name": "Rune of Sin (Gluttony)",
+  "why": "\"you gain resistance 5 to damage from spells until the start of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rune of Sin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bbaaaab485479090c2fe3dd7",
+  "name": "Rune of Sin (Greed)",
+  "why": "\"you gain resistance 5 to damage from spells until the start of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rune of Sin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1d21b2a7b082e787a32b9884",
+  "name": "Rune of Sin (Lust)",
+  "why": "\"you gain resistance 5 to damage from spells until the start of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rune of Sin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "879219b5486f6e1719927205",
+  "name": "Rune of Sin (Pride)",
+  "why": "\"you gain resistance 5 to damage from spells until the start of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rune of Sin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0db12560a2de2344608379b9",
+  "name": "Rune of Sin (Sloth)",
+  "why": "\"you gain resistance 5 to damage from spells until the start of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rune of Sin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b31fcefdf3f3483e1940feb5",
+  "name": "Rune of Sin (Wrath)",
+  "why": "\"you gain resistance 5 to damage from spells until the start of your next turn\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rune of Sin"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ac782326e1ab5bb7cad5cd5b",
+  "name": "Specialist's Ring",
+  "why": "\"+1 circumstance bonus to recognize magical effects and items of the specific school of magic\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "arcana",
+     "value": 1,
+     "predicate": [
+      "action:identify-magic",
+      "origin:trait:the-rings-school"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "nature",
+     "value": 1,
+     "predicate": [
+      "action:identify-magic",
+      "origin:trait:the-rings-school"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "occultism",
+     "value": 1,
+     "predicate": [
+      "action:identify-magic",
+      "origin:trait:the-rings-school"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "religion",
+     "value": 1,
+     "predicate": [
+      "action:identify-magic",
+      "origin:trait:the-rings-school"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8b3bbe677a6d0ce304ea8488",
+  "name": "Specialist's Ring (Abjuration)",
+  "why": "\"to recognize magical effects and items of the abjuration school of magic\": the bonus was on every check to Identify Magic",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:abjuration"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:abjuration"
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:abjuration"
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:abjuration"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6a13f0881664d52a3d648da5",
+  "name": "Specialist's Ring (Conjuration)",
+  "why": "\"to recognize magical effects and items of the conjuration school of magic\": the bonus was on every check to Identify Magic",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:conjuration"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:conjuration"
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:conjuration"
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:conjuration"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "523e1329aa7b4c17d8e4cda0",
+  "name": "Specialist's Ring (Divination)",
+  "why": "\"to recognize magical effects and items of the divination school of magic\": the bonus was on every check to Identify Magic",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:divination"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:divination"
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:divination"
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:divination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1bf7f4148649d8cc28cbfd98",
+  "name": "Specialist's Ring (Enchantment)",
+  "why": "\"to recognize magical effects and items of the enchantment school of magic\": the bonus was on every check to Identify Magic",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:enchantment"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:enchantment"
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:enchantment"
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:enchantment"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f1bc041b8862965dca45465e",
+  "name": "Specialist's Ring (Evocation)",
+  "why": "\"to recognize magical effects and items of the evocation school of magic\": the bonus was on every check to Identify Magic",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:evocation"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:evocation"
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:evocation"
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:evocation"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7ac34dc60464a744ce673707",
+  "name": "Specialist's Ring (Necromancy)",
+  "why": "\"to recognize magical effects and items of the necromancy school of magic\": the bonus was on every check to Identify Magic",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:necromancy"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:necromancy"
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:necromancy"
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:necromancy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "baa8c9e7baf267c1d38ac6ec",
+  "name": "Specialist's Ring (Transmutation)",
+  "why": "\"to recognize magical effects and items of the transmutation school of magic\": the bonus was on every check to Identify Magic",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:transmutation"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:transmutation"
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:transmutation"
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     "action:identify-magic",
+     "origin:trait:transmutation"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8ca04a25bb1020a8498d4a37",
+  "name": "Lini's Leafstick",
+  "why": "Its spell list had lost names, so the staff couldn't cast them",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "</record-link>, </li>\n<li><strong>2nd</strong>",
+    "to": "</record-link>, Shillelagh</li>\n<li><strong>2nd</strong>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Shillelagh",
+    "kind": "link",
+    "type": "spells",
+    "name": "Shillelagh"
+   },
+   {
+    "mend": "data.description",
+    "find": "<li><strong>6th</strong> , ",
+    "to": "<li><strong>6th</strong> Fire Seeds, ",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Fire Seeds",
+    "kind": "link",
+    "type": "spells",
+    "name": "Fire Seeds"
+   }
+  ]
+ },
+ {
+  "id": "996ea1d16f73dc32bd5e533a",
+  "name": "Staff of Nature's Cunning",
+  "why": "Its spell list had lost names, so the staff couldn't cast them",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "</record-link>, </li>\n<li><strong>2nd</strong>",
+    "to": "</record-link>, Shillelagh</li>\n<li><strong>2nd</strong>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Shillelagh",
+    "kind": "link",
+    "type": "spells",
+    "name": "Shillelagh"
+   }
+  ]
+ },
+ {
+  "id": "74040ac8982597e5a0be4820",
+  "name": "Staff of Nature's Cunning (Greater)",
+  "why": "Its spell list had lost names, so the staff couldn't cast them",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "</record-link>, </li>\n<li><strong>2nd</strong>",
+    "to": "</record-link>, Shillelagh</li>\n<li><strong>2nd</strong>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Shillelagh",
+    "kind": "link",
+    "type": "spells",
+    "name": "Shillelagh"
+   }
+  ]
+ },
+ {
+  "id": "83fd3f50570b3374c6dc4752",
+  "name": "Staff of Nature's Cunning (Major)",
+  "why": "Its spell list had lost names, so the staff couldn't cast them",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "</record-link>, </li>\n<li><strong>2nd</strong>",
+    "to": "</record-link>, Shillelagh</li>\n<li><strong>2nd</strong>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Shillelagh",
+    "kind": "link",
+    "type": "spells",
+    "name": "Shillelagh"
+   },
+   {
+    "mend": "data.description",
+    "find": "<li><strong>6th</strong> , ",
+    "to": "<li><strong>6th</strong> Fire Seeds, ",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Fire Seeds",
+    "kind": "link",
+    "type": "spells",
+    "name": "Fire Seeds"
+   }
+  ]
+ },
+ {
+  "id": "c1a061817a4571e1c28b4a55",
+  "name": "Staff of the Desert Winds",
+  "why": "\"When wielding this staff in deserts\": the bonus was on everywhere",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:desert",
+     {
+      "or": [
+       "action:subsist",
+       "action:track",
+       "action:cover-tracks"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9418e6f4b854e52ddf029d0c",
+  "name": "Staff of the Desert Winds (Greater)",
+  "why": "\"When wielding this staff in deserts\": the bonus was on everywhere",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:desert",
+     {
+      "or": [
+       "action:subsist",
+       "action:track",
+       "action:cover-tracks"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0535594ab12ffc3b0493a9d2",
+  "name": "Staff of the Desert Winds (Major)",
+  "why": "\"When wielding this staff in deserts\": the bonus was on everywhere; its spell list had lost names",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:desert",
+     {
+      "or": [
+       "action:subsist",
+       "action:track",
+       "action:cover-tracks"
+      ]
+     }
+    ]
+   },
+   {
+    "mend": "data.description",
+    "find": "</record-link>, </li>\n<li><strong>7th</strong>",
+    "to": "</record-link>, Stone to Flesh</li>\n<li><strong>7th</strong>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Stone to Flesh",
+    "kind": "link",
+    "type": "spells",
+    "name": "Stone to Flesh"
+   }
+  ]
+ },
+ {
+  "id": "abea5971bc9e38e272c9fae5",
+  "name": "Staff of the Desert Winds (True)",
+  "why": "\"When wielding this staff in deserts\": the bonus was on everywhere; its spell list had lost names",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:desert",
+     {
+      "or": [
+       "action:subsist",
+       "action:track",
+       "action:cover-tracks"
+      ]
+     }
+    ]
+   },
+   {
+    "mend": "data.description",
+    "find": "</record-link>, </li>\n<li><strong>7th</strong>",
+    "to": "</record-link>, Stone to Flesh</li>\n<li><strong>7th</strong>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Stone to Flesh",
+    "kind": "link",
+    "type": "spells",
+    "name": "Stone to Flesh"
+   },
+   {
+    "mend": "data.description",
+    "find": "<li><strong>9th</strong> </li>",
+    "to": "<li><strong>9th</strong> Storm of Vengeance</li>",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "Storm of Vengeance",
+    "kind": "link",
+    "type": "spells",
+    "name": "Storm of Vengeance"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Stormfeather",
+  "from": "94cc35a855c8864802e855d6",
+  "why": "\"the talisman casts fly on you, though the duration is 1 minute\"",
+  "record": {
+   "description": "<p>You are under the effects of fly: you have a fly Speed equal to your Speed or 20 feet, whichever is greater. You can Dismiss this activation.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "valueType": "string",
+     "value": "land"
+    },
+    {
+     "type": "speed",
+     "field": "fly",
+     "valueType": "string",
+     "value": "20"
+    }
+   ]
+  }
+ },
+ {
+  "id": "94cc35a855c8864802e855d6",
+  "name": "Stormfeather",
+  "why": "\"casts fly on you, though the duration is 1 minute\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Stormfeather"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b40b55a114c108612d8e946b",
+  "name": "Thousand-Blade Thesis",
+  "why": "\"Consulting the thesis grants a +2 item bonus to Warfare Lore checks\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "lore-skill-check",
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "check:statistic:warfare-lore",
+        "check:statistic:warfare"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Thunderbird Tuft (Lesser)",
+  "from": "93d0490778b8ff9ef2bb76bb",
+  "why": "\"For 1 round, any creature that touches you or that hits you with a melee unarmed attack ... takes 1d4 electricity damage\"",
+  "record": {
+   "description": "<p>Any creature that touches you or that hits you with a melee unarmed attack or non-reach melee weapon attack takes 1d4 electricity damage, or 1d6 electricity damage if the creature is using a metal weapon.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": []
+  }
+ },
+ {
+  "id": "e05680c31ca44f1677b22e1f",
+  "name": "Thunderbird Tuft (Lesser)",
+  "why": "\"1d4 electricity damage, or 1d6 electricity damage if the creature is using a metal weapon\"",
+  "ops": [
+   {
+    "button": "description",
+    "find": "1d4 electricity",
+    "kind": "damage",
+    "formula": "1d4 electricity"
+   },
+   {
+    "button": "description",
+    "find": "1d6 electricity",
+    "kind": "damage",
+    "formula": "1d6 electricity"
+   }
+  ]
+ },
+ {
+  "id": "93d0490778b8ff9ef2bb76bb",
+  "name": "Thunderbird Tuft (Lesser)",
+  "why": "The spell's name was lost in \"used as part of a ... spell\"; its nimbus lasts",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "part of a  spell",
+    "to": "part of a shocking grasp spell",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "shocking grasp",
+    "kind": "link",
+    "type": "spells",
+    "name": "Shocking Grasp"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thunderbird Tuft (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Thunderbird Tuft (Moderate)",
+  "from": "4308ab5aeb063aa89acc79b0",
+  "why": "\"For 1 minute, any creature that touches you or that hits you with a melee unarmed attack ... takes 1d4 electricity damage\"",
+  "record": {
+   "description": "<p>Any creature that touches you or that hits you with a melee unarmed attack or non-reach melee weapon attack takes 1d4 electricity damage, or 1d6 electricity damage if the creature is using a metal weapon.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "id": "0a5317cabe861525448f0d28",
+  "name": "Thunderbird Tuft (Moderate)",
+  "why": "\"1d4 electricity damage, or 1d6 electricity damage if the creature is using a metal weapon\"",
+  "ops": [
+   {
+    "button": "description",
+    "find": "1d4 electricity",
+    "kind": "damage",
+    "formula": "1d4 electricity"
+   },
+   {
+    "button": "description",
+    "find": "1d6 electricity",
+    "kind": "damage",
+    "formula": "1d6 electricity"
+   }
+  ]
+ },
+ {
+  "id": "4308ab5aeb063aa89acc79b0",
+  "name": "Thunderbird Tuft (Moderate)",
+  "why": "The spell's name was lost in \"used as part of a ... spell\"; its nimbus lasts",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "part of a  spell",
+    "to": "part of a shocking grasp spell",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "shocking grasp",
+    "kind": "link",
+    "type": "spells",
+    "name": "Shocking Grasp"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thunderbird Tuft (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Thunderbird Tuft (Greater)",
+  "from": "83827441b2d06bf7cc7dc357",
+  "why": "\"For 1 minute, any creature that touches you or that hits you with a melee unarmed attack ... takes 2d4 electricity damage\"",
+  "record": {
+   "description": "<p>Any creature that touches you or that hits you with a melee unarmed attack or non-reach melee weapon attack takes 2d4 electricity damage, or 2d6 electricity damage if the creature is using a metal weapon.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "id": "c99b29950b74e69027a05d34",
+  "name": "Thunderbird Tuft (Greater)",
+  "why": "\"2d4 electricity damage, or 2d6 electricity damage if the creature is using a metal weapon\"",
+  "ops": [
+   {
+    "button": "description",
+    "find": "2d4 electricity",
+    "kind": "damage",
+    "formula": "2d4 electricity"
+   },
+   {
+    "button": "description",
+    "find": "2d6 electricity",
+    "kind": "damage",
+    "formula": "2d6 electricity"
+   }
+  ]
+ },
+ {
+  "id": "83827441b2d06bf7cc7dc357",
+  "name": "Thunderbird Tuft (Greater)",
+  "why": "The spell's name was lost in \"used as part of a ... spell\"; its nimbus lasts",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "part of a  spell",
+    "to": "part of a shocking grasp spell",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "shocking grasp",
+    "kind": "link",
+    "type": "spells",
+    "name": "Shocking Grasp"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thunderbird Tuft (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Thunderbird Tuft (Major)",
+  "from": "8f68bbf670caa95908c587c4",
+  "why": "\"For 1 minute, any creature that touches you or that hits you with a melee unarmed attack ... takes 3d4 electricity damage\"",
+  "record": {
+   "description": "<p>Any creature that touches you or that hits you with a melee unarmed attack or non-reach melee weapon attack takes 3d4 electricity damage, or 3d6 electricity damage if the creature is using a metal weapon.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "id": "56124a4def8e311d876ab36c",
+  "name": "Thunderbird Tuft (Major)",
+  "why": "\"3d4 electricity damage, or 3d6 electricity damage if the creature is using a metal weapon\"",
+  "ops": [
+   {
+    "button": "description",
+    "find": "3d4 electricity",
+    "kind": "damage",
+    "formula": "3d4 electricity"
+   },
+   {
+    "button": "description",
+    "find": "3d6 electricity",
+    "kind": "damage",
+    "formula": "3d6 electricity"
+   }
+  ]
+ },
+ {
+  "id": "8f68bbf670caa95908c587c4",
+  "name": "Thunderbird Tuft (Major)",
+  "why": "The spell's name was lost in \"used as part of a ... spell\"; its nimbus lasts",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "part of a  spell",
+    "to": "part of a shocking grasp spell",
+    "reason": "the name vanished with its link"
+   },
+   {
+    "button": "data.description",
+    "find": "shocking grasp",
+    "kind": "link",
+    "type": "spells",
+    "name": "Shocking Grasp"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thunderbird Tuft (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Venomous Cure Fulu",
+  "from": "093a589ad4cdad547f2cc1da",
+  "why": "\"granting you a +2 status bonus to the triggering saving throw\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to the triggering saving throw against an injected poison.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "item:trait:poison"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "093a589ad4cdad547f2cc1da",
+  "name": "Venomous Cure Fulu",
+  "why": "\"+2 status bonus to the triggering saving throw\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Venomous Cure Fulu"
+    }
+   }
+  ]
+ },
+ {
+  "id": "57e4e7c511301798eb4552b6",
+  "name": "Warding Tattoo",
+  "why": "\"you gain a +1 status bonus to AC and saving throws and gain resistance 2 to damage\": it was always on, for want of its toggle, and the saves were missing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "warding-tattoo"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "warding-tattoo"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "dbdb97e3b4099c276710c442",
+  "name": "Warding Tattoo (Fiend)",
+  "why": "\"you gain a +1 status bonus to AC and saving throws and gain resistance 2 to damage\": it waited on a toggle the item didn't have, and the saves were missing; so was \"resistance 2 to spells cast by fiends and magical attacks by fiends\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "fiendwarding-tattoo"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "fiendwarding-tattoo"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "",
+     "value": "all-damage 2",
+     "predicate": [
+      "origin:trait:fiend",
+      {
+       "or": [
+        "item:type:spell",
+        "item:magical"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "0d74a63498da24f5b9ee786c",
+  "name": "Warding Tattoo (Trail)",
+  "why": "\"you gain a +1 status bonus to AC and saving throws and gain resistance 2 to damage\": it waited on a toggle the item didn't have, and the saves were missing; so was \"resistance 2 to damage from hazardous terrain and environmental hazards at all times\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "trailwarding-tattoo"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "trailwarding-tattoo"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "",
+     "value": "all-damage 2",
+     "predicate": [
+      {
+       "or": [
+        "origin:trait:environmental",
+        "origin:trait:terrain"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a66d3f04e338c2517e80234c",
+  "name": "Warding Tattoo (Wave)",
+  "why": "\"you gain a +1 status bonus to AC and saving throws and gain resistance 2 to damage\": it waited on a toggle the item didn't have, and the saves were missing",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "wavewarding-tattoo"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "wavewarding-tattoo"
+     ]
+    }
+   }
+  ]
+ }
+]

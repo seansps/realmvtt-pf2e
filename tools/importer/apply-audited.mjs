@@ -226,7 +226,20 @@ for (const fix of fixes.filter((f) => !f.new)) {
   // All of a record's ops or none
   const next = clone(target.record);
   try {
-    fix.ops.forEach((op, i) => apply(next, op, fix.slug, `${fix.id}|${fix.file}|${JSON.stringify(op)}|${i}`));
+    const run = (record, tidy) => fix.ops.forEach((op, i) => apply(record, tidy(op), fix.slug, `${fix.id}|${fix.file}|${JSON.stringify(op)}|${i}`));
+    try {
+      run(next, (op) => op);
+    } catch (error) {
+      // Written before patterns.mjs tidied "1d4 fire Damage" labels
+      const labels = (text) => typeof text !== "string" ? text : text.replace(/ (\w+) Persistent Damage(<\/record-link>)/g, " persistent $1$2").replace(/ Damage(<\/record-link>|$)/g, "$1");
+      const again = clone(target.record);
+      try {
+        run(again, (op) => (op.find === undefined ? op : { ...op, find: labels(op.find), ...(op.mend !== undefined ? { to: labels(op.to) } : {}) }));
+      } catch {
+        throw error;
+      }
+      Object.assign(next, again);
+    }
   } catch (error) {
     refuse(fix, error.message);
     continue;
