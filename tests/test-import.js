@@ -79,6 +79,9 @@ const load = (name) => import(pathToFileURL(path.join(__dirname, "..", "tools", 
   const tags = [...new Set([...JSON.stringify(records.map((r) => r.data?.choices || r.data?.features || [])).matchAll(/\^([a-z]+(?:-[a-z]+)+)\$/g)].map((m) => m[1]))];
   assert("every tag a choice looks for is on a record", tags.length > 20 && tags.filter((t) => !traits.has(t)), []);
 
+  assert("nothing is in a folder", records.filter((r) => r.folderId || r.folder || r.folderPath).length, 0);
+  assert("every record has an icon", records.filter((r) => r.recordType !== "journals" && !r.pages && !r.portrait).map((r) => r.name).slice(0, 3), []);
+
   section("Content module: licenses");
   assert(
     "the books under the Open Game License",
