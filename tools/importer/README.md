@@ -18,6 +18,7 @@ The rest filled `data/`, once, in this order. They only read from Realm:
 - `extract.mjs`: writes `data/` from the pulled modules. Running it again overwrites edits made there.
 - `convert-reference.mjs`: converts the reference data's Paizo rulebooks into `out/converted`, with the converters in `realmvtt-sf2e/tools/importer` (`REFERENCE_GAME=pf2e`).
 - `take-in.mjs`: adds the books we lacked to `data/`. What we have is never replaced, and a record another book has is skipped. It also fills in Treasure Vault and gives Dark Archive the Remaster's text (`out/take-in.json` lists everything).
+- `icons.mjs`, `icons.json`: icons. Treasure Vault's were picked by eye; feats, actions, creatures and the like share one per kind, as in every book.
 - `compare-reference.mjs`: what each book has that the reference data doesn't, and the reverse.
 
 The compendium is Paizo's books only. PF2E Animal Companions, PF2E Eidolons and PF2E Psychic Amps are separate modules.
