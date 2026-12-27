@@ -1,0 +1,553 @@
+[
+ {
+  "id": "9c27b8406cd2644afab5018e",
+  "name": "Spellstrike",
+  "why": "The magus's own activity, with the magus trait in the feature's header and in Impossible Magic: it had only Common",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Magus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "01a693d6df2a6b17d8f079b8",
+  "name": "Beast's Charge",
+  "why": "\"If the eidolon moved at least 20 feet away from its starting position ... in a straight line, it gains a +1 circumstance bonus to this attack roll\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "beasts-charge"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Beast's Charge",
+     "type": "attackBonus",
+     "field": "all",
+     "modifierType": "circumstance",
+     "value": 1,
+     "predicate": [
+      "beasts-charge"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "53c7aac07b04340e83304e94",
+  "name": "Breath Weapon",
+  "why": "\"deals 1d6 damage ... with a basic Reflex save ... At 3rd level and every 2 levels thereafter, the damage increases by 1d6\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d6 damage",
+    "kind": "damage",
+    "formula": "BREATH"
+   },
+   {
+    "mend": "data.description",
+    "find": "executeDamageMacro('BREATH', 'standard', '1d6 damage')",
+    "to": "const eidolon = api.getSelectedOrDroppedToken()?.[0] || api.getToken(); if (eidolon) { const dice = Math.ceil((parseInt(eidolon.data?.level, 10) || 1) / 2); const type = eidolon.data?.flags?.breathWeapon || 'untyped'; api.promptRoll('Breath Weapon', `${dice}d6 ${type}`, [], { rollName: 'Breath Weapon', damageType: type, basicSave: { saveType: 'reflex', source: 'Breath Weapon' }, tokenId: eidolon._id, tokenName: eidolon.name, traits: ['area-damage'] }, 'damage'); }",
+    "reason": "the button has to grow with the level and use the chosen damage type"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Field of Roots",
+  "from": "1cf18b65d4e75b1243b95bba",
+  "why": "\"takes a -10-foot circumstance penalty to its Speeds ... last until the enemy either Escapes or leaves your eidolon's reach\"",
+  "record": {
+   "description": "<p>You take a -10-foot circumstance penalty to your Speeds until you Escape or leave the eidolon's reach.</p>",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "35a234a7e4807a50a4a0dcc7",
+  "name": "Field of Roots",
+  "why": "Its Speed penalty lasts and had no effect; its save had no button; \"The enemy is immobilized\" had no link",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Field of Roots"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex saves",
+    "kind": "save",
+    "save": "reflex"
+   }
+  ]
+ },
+ {
+  "id": "317a8c64c067e642d45232a9",
+  "name": "Fight with Fear",
+  "why": "\"must attempt a Will save\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "51d80f604c0d2e701b6e6d44",
+  "name": "Overload Vision",
+  "why": "\"must attempt a Fortitude save\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   }
+  ]
+ },
+ {
+  "id": "c80a29c041d7d7e6317106fe",
+  "name": "Visions of Sin",
+  "why": "\"The target must attempt a Will save\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Seething Frenzy",
+  "from": "61e63b549d99aabfb0bb262a",
+  "why": "\"your eidolon is affected by boost eidolon and gains temporary Hit Points equal to your level, but it takes a -2 penalty to AC ... lasts for 1 minute\"",
+  "record": {
+   "description": "<p>Your eidolon is affected by boost eidolon and gains temporary Hit Points equal to your level, but takes a -2 penalty to AC. When the frenzy ends, it is fatigued for 1 minute.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": "{min(@weapon.system.damage.dice*2,8)}",
+     "data": {
+      "predicate": [
+       "item:category:unarmed"
+      ]
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": "@record.data.level"
+     }
+    },
+    {
+     "type": "armorClassPenalty",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "1125b03fcc8e2aaf6fd8cac8",
+  "name": "Seething Frenzy",
+  "why": "The frenzy lasts 1 minute and had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Seething Frenzy"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "boost eidolon",
+    "kind": "link",
+    "type": "spells",
+    "name": "Boost Eidolon"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Essence Form)",
+  "from": "3be12e2f5d2ddab14a69b5bf",
+  "why": "\"You gain the armament's essence power until it's Dismissed. After 1 minute, the essence form armament is automatically Dismissed\"",
+  "record": {
+   "description": "<p>Your soulforged armament is in its essence form. You gain the essence power you chose for it: the bonuses of Deep-Seeded Fear, Harmful Malice, Heroic Heart, Healing Grace, Magical Resilience, or Reflecting Spirit.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "intimidation",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "soulforged-essence:deep-seeded-fear"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d4 void",
+     "data": {
+      "predicate": [
+       "soulforged-essence:harmful-malice"
+      ]
+     }
+    },
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "soulforged-essence:heroic-heart"
+      ]
+     }
+    },
+    {
+     "type": "perceptionBonus-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "soulforged-essence:heroic-heart"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "soulforged-essence:heroic-heart"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "soulforged-essence:heroic-heart"
+      ]
+     }
+    },
+    {
+     "type": "fastHealing",
+     "value": "{floor(@actor.level/2)}",
+     "data": {
+      "predicate": [
+       "soulforged-essence:healing-grace"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "soulforged-essence:magical-resilience",
+       "item:type:spell"
+      ]
+     }
+    },
+    {
+     "type": "armorClassBonus-status",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "soulforged-essence:magical-resilience",
+       "item:type:spell"
+      ]
+     }
+    },
+    {
+     "type": "armorClassBonus-status",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "soulforged-essence:reflecting-spirit",
+       "origin:item:ranged",
+       {
+        "not": "item:type:spell"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Adaptable Persona)",
+  "from": "b443ab3413ec594900459f04",
+  "why": "\"gain your choice of a climb Speed or swim Speed equal to your land Speed. If you're 8th level or higher, you can choose a fly Speed instead\"",
+  "record": {
+   "description": "<p>You gain a climb Speed or swim Speed equal to your land Speed, or a fly Speed if you're 8th level or higher.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.adaptablePersona",
+     "value": {
+      "prompt": "Select a Speed.",
+      "choices": [
+       {
+        "label": "Climb",
+        "value": "climb"
+       },
+       {
+        "label": "Swim",
+        "value": "swim"
+       },
+       {
+        "label": "Fly",
+        "value": "fly",
+        "predicate": [
+         {
+          "gte": [
+           "self:level",
+           8
+          ]
+         }
+        ]
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "speed",
+     "field": "data.effects.adaptablePersona",
+     "value": "land"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Planar Bond)",
+  "from": "fa9a6f59bac949be248e062d",
+  "why": "\"choose one damage type ... You gain resistance equal to your level + 2 to damage of the selected type\"",
+  "record": {
+   "description": "<p>You gain resistance equal to your level + 2 to the damage type you choose.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.soulforgedPlanarBond",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Spirit",
+        "value": "spirit"
+       },
+       {
+        "label": "Vitality",
+        "value": "vitality"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "value": "@record.data.effects.soulforgedPlanarBond {@record.data.level + 2}"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Planar Pain)",
+  "from": "8700b079f582a72f070a73c1",
+  "why": "\"Attacks with the weapon deal this type of damage instead of their physical damage with a +2 status bonus to the damage\"",
+  "record": {
+   "description": "<p>Attacks with your soulforged weapon deal the damage type you choose instead of their physical damage, with a +2 status bonus to the damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.soulforgedPlanarPain",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Spirit",
+        "value": "spirit"
+       },
+       {
+        "label": "Vitality",
+        "value": "vitality"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weaponDamageType",
+     "value": "@record.data.effects.soulforgedPlanarPain",
+     "data": {
+      "predicate": [
+       {
+        "not": "item:category:unarmed"
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "not": "item:category:unarmed"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Pull of Stasis)",
+  "from": "661436683e0d5096cdd20f64",
+  "why": "\"Any time you hit with the soulforged weapon, the target takes a -10-foot penalty to its Speeds for 1 round\"",
+  "record": {
+   "description": "<p>You take a -10-foot penalty to your Speeds for 1 round.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "6811361eb3ddef25bd0aaed9",
+  "name": "Manifest Soulforged Armament",
+  "why": "\"You gain the armament's essence power until it's Dismissed\": none of the powers had an effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Essence Form)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Adaptable Persona)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Planar Bond)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Planar Pain)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Pull of Stasis)"
+    }
+   }
+  ]
+ }
+]

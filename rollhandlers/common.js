@@ -1276,6 +1276,14 @@ function collectTraitsAndProperties(
         if (traitName) {
           traits.add(`item:trait:${traitName.toLowerCase()}`);
           traits.add(`${traitName.toLowerCase()}`);
+          // "Thrown 20" and "Thrown-20" are item:trait:thrown-20 and
+          // item:trait:thrown; "Deadly d8" is deadly-d8 and deadly
+          const slug = toSlug(traitName);
+          traits.add(`item:trait:${slug}`);
+          const base = slug.match(
+            /^(thrown|deadly|fatal|volley|two-hand|jousting|capacity|scatter|versatile|reach|area|line|burst|cone|additive|hefty|fatal-aim|shield-throw|integrated|modular)-/,
+          );
+          if (base) traits.add(`item:trait:${base[1]}`);
         }
       });
     }
@@ -12193,8 +12201,9 @@ function getWeaponDamageInfo(record, weapon) {
     trait.toLowerCase().startsWith("fatal"),
   );
   if (fatalTrait) {
-    // Match with optional space or hyphen between "fatal" and die size
-    const match = fatalTrait.match(/fatal[\s\-]*(d\d+)/i);
+    // Fatal aim is fatal while the weapon is held in two hands
+    const aim = fatalTrait.match(/fatal[\s\-]*aim[\s\-]*(d\d+)/i);
+    const match = aim ? (weapon.data?.handBtn === "two" ? aim : null) : fatalTrait.match(/fatal[\s\-]*(d\d+)/i);
     if (match) {
       fatalDie = match[1].toLowerCase(); // e.g., "d10"
     }
@@ -17893,6 +17902,12 @@ function executeDamageMacro(
     itemLevel,
   );
 
+  // "equal to your level": the level of whoever the button belongs to
+  processedFormula = processedFormula.replace(/@actor\.level/gi, () => {
+    const own = api.getToken();
+    return String(parseInt((own?.data || own?.record?.data || {}).level, 10) || itemLevel);
+  });
+
   // Then work out the dice counts and flat amounts: "(5 -3)d6" -> "2d6",
   // "(floor(5/2))d10" -> "2d10", ternary(...) and {...} too
   processedFormula = resolveDamageFormulaMath(processedFormula);
@@ -17912,6 +17927,11 @@ function executeDamageMacro(
     // Remove the persistent damage portion from the main formula
     processedFormula = processedFormula.replace(persistentMatch[0], "").trim();
   }
+
+  // "3d6 fire damage and 2d6 piercing damage" is "3d6 fire + 2d6 piercing"
+  processedFormula = processedFormula
+    .replace(/\s+damage\b/gi, "")
+    .replace(/\s+(?:and|plus)\s+(?=[\d(])/gi, " + ");
 
   // Extract damage type from formula (last word should be the damage type)
   const parts = processedFormula.split(/\s+/);

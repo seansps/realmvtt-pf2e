@@ -400,7 +400,18 @@ function getUnstableDC(creature) {
 // An unstable action: the flat check, a d20 everyone sees (flatCheck.js),
 // with what a failure and a critical failure mean
 function getUnstableUse(action, token = api.getToken()) {
-  if (!getTraitNameList(action?.data?.traits).includes("unstable") || !token) return "";
+  // The trait, or the action's own "unstable" switch turned on (Megavolt used
+  // as an unstable action)
+  const unstable =
+    getTraitNameList(action?.data?.traits).includes("unstable") ||
+    [action?.data, ...(action?.data?.toggleOptions || []).map((option) => option?.data)].some(
+      (source) =>
+        /unstable/i.test(String(source?.predicateValue || "")) &&
+        (token?.data?.toggles || token?.record?.data?.toggles || []).some(
+          (toggle) => toggle?.data?.toggled === true && toggle.data.predicateValue === source.predicateValue,
+        ),
+    );
+  if (!unstable || !token) return "";
   const dc = getUnstableDC(token);
   const damage = Math.max(1, Math.floor(getCreatureLevel(token) / 2));
   api.roll(

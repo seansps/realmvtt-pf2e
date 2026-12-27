@@ -1859,4 +1859,31 @@ section("backgrounds' choices and a Lore the player names");
   assert("half the character's level in a query", ctx.processQueryActorTemplates('{"data.level":{"$lte":"{actor|halfLevel}"}}', pc({ level: 9 })), '{"data.level":{"$lte":4}}');
 }
 
+section("weapon traits with a number, fatal aim, damage buttons");
+{
+  const axe = weapon("Hatchet", { traits: ["Agile", "Thrown 20", "Deadly-D8"] });
+  const atoms = [...ctx.collectTraitsAndProperties(pc(), { item: axe })];
+  assertIncludes("Thrown 20 is thrown", atoms, "item:trait:thrown");
+  assertIncludes("and thrown-20", atoms, "item:trait:thrown-20");
+  assertIncludes("Deadly-D8 is deadly-d8", atoms, "item:trait:deadly-d8");
+
+  const rolled = [];
+  const saved = { roll: ctx.api.promptRoll, token: ctx.api.getToken };
+  ctx.api.promptRoll = (name, damage) => rolled.push(damage);
+  ctx.api.getToken = () => ({ _id: "t", data: { level: 7 } });
+  ctx.executeDamageMacro("3d6 fire damage and 2d6 piercing damage", "standard", "Both");
+  ctx.executeDamageMacro("@actor.level mental", "standard", "Level");
+  ctx.executeDamageMacro("{floor(@actor.level/2)} fire", "standard", "Half");
+  Object.assign(ctx.api, { promptRoll: saved.roll, getToken: saved.token });
+  assert("two kinds of damage in one button", rolled[0], "3d6 fire + 2d6 piercing");
+  assert("damage equal to your level", rolled[1], "7 mental");
+  assert("and to half of it", rolled[2], "3 fire");
+
+  const dragoon = (hand) => {
+    const gun = weapon("Dwarven Scattergun", { traits: ["Fatal-Aim-D12"], group: "firearm", damage: { dice: 1, die: "d8", damageType: "piercing" }, handBtn: hand });
+    return capturePrompt(() => ctx.performAttackRoll(pc({ inventory: [gun] }), gun, "data.inventory.0", 1)).metadata.fatalDie;
+  };
+  assert("fatal aim needs both hands", `${dragoon("two")}|${dragoon("one") || "none"}`, "d12|none");
+}
+
 process.exitCode = summary();

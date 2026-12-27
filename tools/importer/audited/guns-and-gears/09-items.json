@@ -1121,78 +1121,30 @@
   ]
  },
  {
-  "id": "47cb8e927215a9e65f486c30",
-  "name": "Etheric Essence Disruptor (Lesser)",
-  "why": "\"+7 counteract modifier\": the roll's code was printed beside it, and there was no button",
+  "id": "eb7ba7380fc7e6aa8d08d7f6",
+  "name": "Fairy Bullet",
+  "why": "\"(DC 23)\": the button and its label were both printed",
   "ops": [
    {
+    "unlink": "data.description",
+    "find": "Reflex Save (DC 23)"
+   },
+   {
+    "unlink": "data.description",
+    "find": "DC 23"
+   },
+   {
     "mend": "data.description",
-    "find": "1d20+7 (+7)",
-    "to": "+7",
-    "reason": "raw roll code printed beside its label"
+    "find": "Reflex Save (DC 23){DC 23}",
+    "to": "DC 23",
+    "reason": "a button and its label both printed"
    },
    {
     "button": "data.description",
-    "find": "+7",
-    "kind": "roll",
-    "formula": "1d20+7"
-   }
-  ]
- },
- {
-  "id": "e4f9f000cf1fe79c373984b5",
-  "name": "Etheric Essence Disruptor (Moderate)",
-  "why": "\"+13 counteract modifier\": the roll's code was printed beside it, and there was no button",
-  "ops": [
-   {
-    "mend": "data.description",
-    "find": "1d20+13 (+13)",
-    "to": "+13",
-    "reason": "raw roll code printed beside its label"
-   },
-   {
-    "button": "data.description",
-    "find": "+13",
-    "kind": "roll",
-    "formula": "1d20+13"
-   }
-  ]
- },
- {
-  "id": "26c4cc2fb99f491395131796",
-  "name": "Etheric Essence Disruptor (Greater)",
-  "why": "\"+18 counteract modifier\": the roll's code was printed beside it, and there was no button",
-  "ops": [
-   {
-    "mend": "data.description",
-    "find": "1d20+18 (+18)",
-    "to": "+18",
-    "reason": "raw roll code printed beside its label"
-   },
-   {
-    "button": "data.description",
-    "find": "+18",
-    "kind": "roll",
-    "formula": "1d20+18"
-   }
-  ]
- },
- {
-  "id": "f8e3eb9c5a2b89ec5afe4de0",
-  "name": "Etheric Essence Disruptor (Major)",
-  "why": "\"+24 counteract modifier\": the roll's code was printed beside it, and there was no button",
-  "ops": [
-   {
-    "mend": "data.description",
-    "find": "1d20+24 (+24)",
-    "to": "+24",
-    "reason": "raw roll code printed beside its label"
-   },
-   {
-    "button": "data.description",
-    "find": "+24",
-    "kind": "roll",
-    "formula": "1d20+24"
+    "find": "DC 23",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 23
    }
   ]
  },

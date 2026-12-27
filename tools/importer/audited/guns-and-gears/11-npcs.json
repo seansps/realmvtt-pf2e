@@ -1,0 +1,138 @@
+[
+ {
+  "id": "d2f82112a481b58f8c64d58c",
+  "name": "Ambling Surveyor",
+  "why": "\"the base statistics of a ... if they are attacked\", ending \"the other abilities of a clockwork spy\": the link was lost",
+  "ops": [
+   {
+    "mend": "data.actions[Survey].data.description",
+    "find": "statistics of a  if they",
+    "to": "statistics of a clockwork spy if they",
+    "reason": "a link lost by the conversion"
+   },
+   {
+    "button": "data.actions[Survey].data.description",
+    "find": "clockwork spy",
+    "kind": "link",
+    "type": "npcs",
+    "name": "Clockwork Spy",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "6d02551750837e65ccb1fc88",
+  "name": "Armored Carriage",
+  "why": "AC 19, 70 HP and \"Driving Lore (DC 20)\" are a level 5 vehicle's (level 1 vehicles here have AC 11, 18 HP and DC 15)",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 5
+   }
+  ]
+ },
+ {
+  "id": "5b5851cc94384312df5b4da6",
+  "name": "Clunkerjunker",
+  "why": "\"loses its Hardness and takes a -4 circumstance penalty to AC\": creatures have no switches, so nothing could turn it on; the smog aura gave nothing",
+  "ops": [
+   {
+    "set": "data.actions[Fall Apart].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Fall Apart].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Fall Apart].data.effects",
+    "row": {
+     "name": "Fall Apart"
+    }
+   },
+   {
+    "set": "data.actions[Smog].data.auraEffect.rules[0].value.effectId",
+    "to": "f776b3b7bc43c7a09dfaf8fa"
+   }
+  ]
+ },
+ {
+  "id": "a9b8c0696817fba60367bb37",
+  "name": "Malevolent Mannequins",
+  "why": "\"Thievery Check (DC 37) (master)\": leftover labels",
+  "ops": [
+   {
+    "mend": "data.disable",
+    "find": "{Thievery (master)}",
+    "to": " (master)",
+    "reason": "a button's label printed as code"
+   },
+   {
+    "mend": "data.disable",
+    "find": "{Religion (expert)}",
+    "to": " (expert)",
+    "reason": "a button's label printed as code"
+   }
+  ]
+ },
+ {
+  "id": "38b2664cb6d3b1cd23758cf5",
+  "name": "Siege Tower",
+  "why": "\"Diplomacy (DC21), Initimidation (DC21)\": the Vehicle Card can't read a DC without its space, or that skill",
+  "ops": [
+   {
+    "set": "data.pilotingCheck",
+    "to": "Diplomacy (DC 21), Intimidation (DC 21), or Warfare Lore (DC 19)"
+   }
+  ]
+ },
+ {
+  "id": "094e24cea6979e72c2563fd6",
+  "name": "Snail Coach",
+  "why": "\"take a –10-foot status penalty to its Speeds for 1 round\"",
+  "ops": [
+   {
+    "push": "data.actions[Adhesive Secretions].data.effects",
+    "row": {
+     "name": "Adhesive Secretions"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a8b6cf6fe4035e249ede81ed",
+  "name": "Steam Vents",
+  "why": "\"Thievery Check (DC 22) (trained)\": leftover labels",
+  "ops": [
+   {
+    "mend": "data.disable",
+    "find": "{Thievery (trained)}",
+    "to": " (trained)",
+    "reason": "a button's label printed as code"
+   },
+   {
+    "mend": "data.disable",
+    "find": "{Crafting (expert)}",
+    "to": " (expert)",
+    "reason": "a button's label printed as code"
+   }
+  ]
+ },
+ {
+  "id": "e33f946f6542a60ddd360a93",
+  "name": "Vonthos's Golden Bridge",
+  "why": "\"This vehicle gains resistance 20 to one of the following energy damage types\"; the wealth aura gave nothing",
+  "ops": [
+   {
+    "push": "data.actions[Prismatic Defense].data.effects",
+    "row": {
+     "name": "Prismatic Defense"
+    }
+   },
+   {
+    "set": "data.actions[Captivating Wealth].data.auraEffect.rules[0].value.effectId",
+    "to": "d57a3c8c4c3ca33962ab6824"
+   }
+  ]
+ }
+]

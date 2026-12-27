@@ -1,0 +1,303 @@
+[
+ {
+  "id": "b083c2152f2a39b17172c0d4",
+  "name": "Armageddon Orb",
+  "why": "\"takes Fire Damage each round\": its button looked for an effect of the hazard's own name and rolled nothing",
+  "ops": [
+   {
+    "mend": "data.disable",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Armageddon Orb'); if (!targetEffect) { api.showNotification('Armageddon Orb effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.armageddonOrb || '1', 10); const amount = 5; const ourToken = api.getToken(); api.promptRoll('Fire Damage', `${amount} fire`, [], { rollName: 'Fire Damage', damageType: 'fire', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Fire Damage&quot;},&quot;tooltip&quot;:&quot;Fire Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Fire</record-link>",
+    "to": "Fire",
+    "reason": "a button whose code is broken: its words stay"
+   },
+   {
+    "button": "data.disable",
+    "find": "Fire",
+    "kind": "damage",
+    "formula": "5 fire"
+   }
+  ]
+ },
+ {
+  "id": "482d0e31cde6148e2c3ae475",
+  "name": "Confounding Betrayal",
+  "why": "\"The creature is confused for 1 minute\": no link",
+  "ops": [
+   {
+    "button": "data.routine",
+    "find": "confused",
+    "kind": "link",
+    "type": "effects",
+    "name": "Confused"
+   }
+  ]
+ },
+ {
+  "id": "4d1a5e92101a38535178138f",
+  "name": "Drowning Pit",
+  "why": "\"DC 22 Athletics to Force Open the trapdoor\": the action's name was lost",
+  "ops": [
+   {
+    "mend": "data.disable",
+    "find": "to  the trapdoor",
+    "to": "to Force Open the trapdoor",
+    "reason": "a link lost by the conversion"
+   },
+   {
+    "button": "data.disable",
+    "find": "Force Open",
+    "kind": "link",
+    "type": "actions",
+    "name": "Force Open"
+   }
+  ]
+ },
+ {
+  "id": "f4c1074d7c753d5fc31fadc4",
+  "name": "Eternal Flame",
+  "why": "\"4d6 Fire Damage\", \"an additional 1d6 Fire Damage\": its button looked for an effect of the hazard's own name and rolled nothing. \"Undead creatures ... gain the fire trait and immunity to fire\" for the round had no effect to apply",
+  "ops": [
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Eternal Flame'); if (!targetEffect) { api.showNotification('Eternal Flame effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.eternalFlame || '1', 10); const ourToken = api.getToken(); api.promptRoll('4d6 Fire Damage', \\&quot;4d6\\&quot; + ' fire', [], { rollName: '4d6 Fire Damage', damageType: 'fire', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 Fire Damage&quot;},&quot;tooltip&quot;:&quot;4d6 Fire Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 Fire</record-link>",
+    "to": "4d6 Fire",
+    "reason": "a button whose code is broken: its words stay"
+   },
+   {
+    "button": "data.routine",
+    "find": "4d6 Fire",
+    "kind": "damage",
+    "formula": "4d6 fire"
+   },
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Eternal Flame'); if (!targetEffect) { api.showNotification('Eternal Flame effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.eternalFlame || '1', 10); const ourToken = api.getToken(); api.promptRoll('1d6 Fire Damage', \\&quot;1d6\\&quot; + ' fire', [], { rollName: '1d6 Fire Damage', damageType: 'fire', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d6 Fire Damage&quot;},&quot;tooltip&quot;:&quot;1d6 Fire Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d6 Fire</record-link>",
+    "to": "1d6 Fire",
+    "reason": "a button whose code is broken: its words stay"
+   },
+   {
+    "button": "data.routine",
+    "find": "1d6 Fire",
+    "kind": "damage",
+    "formula": "1d6 fire"
+   },
+   {
+    "button": "data.routine",
+    "find": "infused with flames",
+    "kind": "link",
+    "type": "effects",
+    "name": "Eternal Flame"
+   }
+  ]
+ },
+ {
+  "id": "64b23929189660e81094ee4a",
+  "name": "Flensing Blades",
+  "why": "\"(2d10+10) Slashing Damage\", \"1d10 Bleed Damage\": the buttons were broken; half, full and double damage make the save a basic one with more on it",
+  "ops": [
+   {
+    "mend": "data.routine",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Flensing Blades'); if (!targetEffect) { api.showNotification('Flensing Blades effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.flensingBlades || '1', 10); const amount = (2d10+10); const ourToken = api.getToken(); api.promptRoll('(2d10+10) Slashing Damage', `${amount} slashing`, [], { rollName: '(2d10+10) Slashing Damage', damageType: 'slashing', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;(2d10+10) Slashing Damage&quot;},&quot;tooltip&quot;:&quot;(2d10+10) Slashing Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">(2d10+10) Slashing</record-link>",
+    "to": "(2d10+10) Slashing",
+    "reason": "a button whose code is broken: its words stay"
+   },
+   {
+    "button": "data.routine",
+    "find": "(2d10+10) Slashing",
+    "kind": "damage",
+    "formula": "2d10+10 slashing"
+   },
+   {
+    "unlink": "data.routine",
+    "find": "Reflex Save (DC 33)"
+   },
+   {
+    "button": "data.routine",
+    "find": "Reflex Save (DC 33)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 33,
+    "basic": true
+   },
+   {
+    "mend": "data.routine",
+    "find": "plus <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Flensing Blades'); if (!targetEffect) { api.showNotification('Flensing Blades effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.flensingBlades || '1', 10); const ourToken = api.getToken(); api.promptRoll('1d10 Bleed Damage', \\&quot;1d10\\&quot; + ' bleed', [], { rollName: '1d10 Bleed Damage', damageType: 'bleed', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d10 Bleed Damage&quot;},&quot;tooltip&quot;:&quot;1d10 Bleed Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d10 Bleed Damage</record-link>",
+    "to": "plus 1d10 Bleed Damage",
+    "reason": "a button whose code is broken: its words stay"
+   },
+   {
+    "mend": "data.routine",
+    "find": "and <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Flensing Blades'); if (!targetEffect) { api.showNotification('Flensing Blades effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.flensingBlades || '1', 10); const ourToken = api.getToken(); api.promptRoll('1d10 Bleed Damage', \\&quot;1d10\\&quot; + ' bleed', [], { rollName: '1d10 Bleed Damage', damageType: 'bleed', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d10 Bleed Damage&quot;},&quot;tooltip&quot;:&quot;1d10 Bleed Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d10 Bleed Damage</record-link>",
+    "to": "and 1d10 Bleed Damage",
+    "reason": "a button whose code is broken: its words stay"
+   },
+   {
+    "button": "data.routine",
+    "find": "1d10 Bleed Damage",
+    "kind": "damage",
+    "nth": 1,
+    "formula": "1d10 bleed",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.routine",
+    "find": "1d10 Bleed Damage",
+    "kind": "damage",
+    "formula": "1d10 bleed",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "a43979d129914773957eb839",
+  "name": "Ghostly Choir",
+  "why": "\"Success ... half damage ... Critical Failure ... double damage\": the save is a basic one with more on it",
+  "ops": [
+   {
+    "unlink": "data.actions[Profane Chant].data.description",
+    "find": "DC 24 Will"
+   },
+   {
+    "button": "data.actions[Profane Chant].data.description",
+    "find": "DC 24 Will",
+    "kind": "save",
+    "save": "will",
+    "dc": 24,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "a0ddd9ea63d16dbfc084614f",
+  "name": "Glider",
+  "why": "\"until the pilot successfully Takes Control\": the words were lost, and are printed again in the next sentence",
+  "ops": [
+   {
+    "mend": "data.actions[Starting Drop].data.description",
+    "find": "pilot successfully . If",
+    "to": "pilot successfully Takes Control. If",
+    "reason": "a link lost by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "012ebc94af461fc888d00ee0",
+  "name": "Hallucination Powder Trap",
+  "why": "\"be confused for 1 round\": no link",
+  "ops": [
+   {
+    "button": "data.actions[Powder Burst].data.description",
+    "find": "confused",
+    "kind": "link",
+    "type": "effects",
+    "name": "Confused"
+   }
+  ]
+ },
+ {
+  "id": "9d4c16a46fc30c850ed913a9",
+  "name": "Hampering Web",
+  "why": "\"take a –10-foot circumstance penalty to all their Speeds until they Escape the web\"",
+  "ops": [
+   {
+    "push": "data.actions[Ensnare].data.effects",
+    "row": {
+     "name": "Hampering Web"
+    }
+   }
+  ]
+ },
+ {
+  "id": "17c54fc0d6a731e918bec8a1",
+  "name": "Pharaoh's Ward",
+  "why": "\"A cursed creature takes a -2 status penalty to Fortitude saves\"",
+  "ops": [
+   {
+    "push": "data.actions[Curse the Intruders].data.effects",
+    "row": {
+     "name": "Pharaoh's Curse"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ee1e947aa589baf2f143272e",
+  "name": "Poisoned Dart Gallery",
+  "why": "\"The trap launches one dart\": a ranged attack",
+  "ops": [
+   {
+    "set": "data.attacks[Poisoned Dart].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "681cbe729181e83d9e2803f2",
+  "name": "Poisoned Lock",
+  "why": "\"drained 2\" at stage 3: no link",
+  "ops": [
+   {
+    "button": "data.actions[Cladis Poison].data.description",
+    "find": "drained 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Drained",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "id": "8a7cb9cb84a9a79d43cd8f87",
+  "name": "Poisonous Mold",
+  "why": "The spores' aura gave nothing",
+  "ops": [
+   {
+    "set": "data.actions[Floating Spores].data.auraEffect.rules[0].value.effectId",
+    "to": "63cda57f88c2d0610a2ffb9e"
+   }
+  ]
+ },
+ {
+  "id": "4338c9ce17b670f6dbcc0635",
+  "name": "Spear Launcher",
+  "why": "\"The trap shoots a spear\": a ranged attack",
+  "ops": [
+   {
+    "set": "data.attacks[Spear].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "f1915a8c92fb24e5cdef5e3c",
+  "name": "Spinning Blade Pillar",
+  "why": "\"roll 1d4 to determine the direction\": a roll's leftover code, no button",
+  "ops": [
+   {
+    "mend": "data.routine",
+    "find": "1d4 #direction to determine",
+    "to": "1d4 to determine",
+    "reason": "a roll's note printed as text"
+   },
+   {
+    "button": "data.routine",
+    "find": "1d4",
+    "kind": "roll",
+    "formula": "1d4"
+   }
+  ]
+ },
+ {
+  "id": "dd16617ed7c6b6fe36b5c44c",
+  "name": "Wheel Of Misery",
+  "why": "\"Roll 1d6 to determine which segment is topmost\": no button",
+  "ops": [
+   {
+    "button": "data.routine",
+    "find": "1d6",
+    "kind": "roll",
+    "formula": "1d6"
+   }
+  ]
+ }
+]

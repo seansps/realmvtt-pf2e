@@ -41,9 +41,12 @@ const RECHARGE_PERIODS = {
 };
 
 // Feats that change another one's frequency, as the reference data's ItemAlteration
-// rules do: Incredible Ferocity makes Orc Ferocity once per hour
+// rules do: Incredible Ferocity makes Orc Ferocity once per hour, and
+// Unbelievable Escape and Unbelievable Luck do it for their feats
 const FREQUENCY_ALTERATIONS = {
   "orc ferocity": { feat: "Incredible Ferocity", per: "PT1H" },
+  "lucky escape": { feat: "Unbelievable Escape", per: "PT1H" },
+  "accidental shot": { feat: "Unbelievable Luck", per: "PT1H" },
 };
 
 // The character's lists whose rows have a Use or Send to Chat button

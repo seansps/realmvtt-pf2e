@@ -1,0 +1,1890 @@
+[
+ {
+  "id": "8230475c3455aea4a3180791",
+  "name": "Aeon Stone Resonance (Amplifying)",
+  "why": "\"+2 item bonus to Arcana, Nature, Occultism, or Religion checks—whichever corresponds to the tradition of the last spell you enhanced\": the bonus reached no skill and ended this turn",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 0
+   },
+   {
+    "set": "durationUnit",
+    "to": "indefinite"
+   },
+   {
+    "set": "rules[0].field",
+    "to": "data.effects.aeonStoneAmplifying"
+   },
+   {
+    "set": "rules[1]",
+    "to": {
+     "type": "skillBonus-item",
+     "field": "@record.data.effects.aeonStoneAmplifying",
+     "valueType": "number",
+     "value": "2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f15b8ff22d67a8038ec98c66",
+  "name": "Alloy Orb (Exquisite High-Grade)",
+  "why": "\"The affixed weapon functions as the chosen material\": the choice changed nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "@record.data.effects.alloyOrbMaterial",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.alloyOrbWeapon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "b5731fccf7b4e04a00d155a1",
+  "name": "Alloy Orb (Exquisite Standard-Grade)",
+  "why": "\"The affixed weapon functions as the chosen material\": the choice changed nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "@record.data.effects.alloyOrbMaterial",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.alloyOrbWeapon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d46b770462c47ba1b1a5e1d4",
+  "name": "Alloy Orb (High-Grade)",
+  "why": "\"The affixed weapon functions as the chosen material\": the choice changed nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "@record.data.effects.alloyOrbMaterial",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.alloyOrbWeapon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "4cbb6d5475329350e59b0063",
+  "name": "Alloy Orb (Low-Grade)",
+  "why": "\"The affixed weapon functions as the chosen material\": the choice changed nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "@record.data.effects.alloyOrbMaterial",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.alloyOrbWeapon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "098ad9099bb4f6f0dcf092e2",
+  "name": "Alloy Orb (Standard-Grade)",
+  "why": "\"The affixed weapon functions as the chosen material\": the choice changed nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "@record.data.effects.alloyOrbMaterial",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.alloyOrbWeapon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Floating Spores",
+  "from": "",
+  "why": "\"A creature that enters or starts its turn in the aura takes 2d6 poison Damage\": the aura gave nothing",
+  "record": {
+   "description": "<p>When you enter the spores or start your turn in them, you take 2d6 poison damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/sundries/alchemical/glowing-green-fungus.webp"
+  }
+ },
+ {
+  "id": "45f4a695a7ad4154dde6e461",
+  "name": "Aura: Floating Spores",
+  "why": "It named no effect to give",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "63cda57f88c2d0610a2ffb9e"
+   },
+   {
+    "set": "portrait",
+    "to": "/icons/fantasy/sundries/alchemical/glowing-green-fungus.webp"
+   }
+  ]
+ },
+ {
+  "id": "63cda57f88c2d0610a2ffb9e",
+  "name": "Floating Spores",
+  "why": "\"takes 2d6 poison Damage\"",
+  "ops": [
+   {
+    "button": "description",
+    "find": "2d6 poison",
+    "kind": "damage",
+    "formula": "2d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "0e8a21ef0de570f0cfd2b77a",
+  "name": "Aura: Righteous Call",
+  "why": "\"your weapons and unarmed attacks gain the holy weapon rune\": holy trait, \"1d4 spirit damage, or an extra 2d4 against an unholy target\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Holy"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d4 spirit",
+     "data": {
+      "predicate": [
+       {
+        "not": "target:trait:unholy"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "2d4 spirit",
+     "data": {
+      "predicate": [
+       "target:trait:unholy"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "1a74aef30abea86129ef4fb4",
+  "name": "Righteous Call",
+  "why": "\"Strikes your allies make ... gain the holy trait\": it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Holy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7a981858ae7031a07134ea1e",
+  "name": "Aura: Searing Blade (Greater)",
+  "why": "\"All weapon and unarmed attacks by you and your allies within the area gain the effect of the flaming property rune\": you got nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d6 fire"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d10 fire-persistent",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "84eb5e7cff76d1a640b14fe7",
+  "name": "Searing Blade (Greater)",
+  "why": "\"gain the effect of the flaming property rune\" (1d6 fire, 1d10 persistent fire on a critical hit): it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d6 fire"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d10 fire-persistent",
+     "data": {
+      "predicate": [
+       "check:outcome:critical-success"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "210b88b771534dec70818598",
+  "name": "Item Effect: Searing Blade (Greater)",
+  "why": "A dead link",
+  "ops": [
+   {
+    "unlink": "description",
+    "find": "Greater Flaming"
+   },
+   {
+    "button": "description",
+    "find": "Greater Flaming",
+    "kind": "link",
+    "type": "items",
+    "name": "Flaming (Greater)"
+   }
+  ]
+ },
+ {
+  "id": "5ed6a9126a87feab53d0064d",
+  "name": "Shining Symbol",
+  "why": "\"a –1 status penalty to Deception and Stealth checks\": its value came from a field that doesn't exist. The greater and major versions have their own now",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "skillPenalty-status",
+      "field": "deception",
+      "value": 1
+     },
+     {
+      "type": "skillPenalty-status",
+      "field": "stealth",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "608db06baeb5c17b862070c2",
+  "name": "Shining Symbol Weakness",
+  "why": "\"your enemies in the light gain weakness 5 to spirit damage\": its value came from a field that doesn't exist; the major version has its own",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "weakness",
+      "field": "",
+      "value": "spirit 5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4f5313578d5ef1d40dc37eec",
+  "name": "Aura: Shining Symbol",
+  "why": "\"The light cast by the symbol becomes bright light for 10 minutes\": the light went out instead",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "light",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "20",
+      "intensity": 3,
+      "color": "#bfbfbf",
+      "flicker": 0,
+      "falloff": 0,
+      "angle": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Shining Symbol Weakness (Major)",
+  "from": "b13ede6753e03c977dfe15e9",
+  "why": "\"your enemies in the light gain weakness 10 to spirit damage\"",
+  "record": {
+   "description": "<p>You gain weakness 10 to spirit damage while in the light.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weakness",
+     "field": "",
+     "value": "spirit 10"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Shining Symbol (Greater)",
+  "from": "8d1bac7f4385363cdf4be2b9",
+  "why": "\"a –2 status penalty to Deception and Stealth checks\"",
+  "record": {
+   "description": "<p>You take a –2 status penalty to Deception and Stealth checks while in the light.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillPenalty-status",
+     "field": "deception",
+     "value": 2
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "stealth",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Shining Symbol (Greater)",
+  "from": "8d1bac7f4385363cdf4be2b9",
+  "why": "\"Creatures in the light receive a –2 status penalty ... your enemies in the light gain weakness 5 to spirit damage\", for 10 minutes: the shared aura gave one version's",
+  "record": {
+   "description": "<p>The light cast by the symbol becomes bright light. Creatures in the light take a –2 status penalty to Deception and Stealth checks, and your enemies in the light gain weakness 5 to spirit damage.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "20",
+      "color": "#505050",
+      "faction": "all",
+      "effectId": "96d18dade968463ca6342427"
+     }
+    },
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "20",
+      "color": "#505050",
+      "faction": "enemy",
+      "effectId": "608db06baeb5c17b862070c2"
+     }
+    },
+    {
+     "type": "light",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "20",
+      "intensity": 3,
+      "color": "#bfbfbf",
+      "flicker": 0,
+      "falloff": 0,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "b55a64e9dd47261d3512552e",
+  "name": "Item Effect: Shining Symbol (Greater)",
+  "why": "Its dim light gives way to the activation's bright light, now this version's own aura",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "nor": [
+        "self:effect:aura-shining-symbol",
+        "self:effect:aura-shining-symbol-greater"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Shining Symbol (Major)",
+  "from": "b13ede6753e03c977dfe15e9",
+  "why": "\"a –3 status penalty to Deception and Stealth checks\"",
+  "record": {
+   "description": "<p>You take a –3 status penalty to Deception and Stealth checks while in the light.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillPenalty-status",
+     "field": "deception",
+     "value": 3
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "stealth",
+     "value": 3
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Shining Symbol (Major)",
+  "from": "b13ede6753e03c977dfe15e9",
+  "why": "\"Creatures in the light receive a –3 status penalty ... your enemies in the light gain weakness 10 to spirit damage\", for 10 minutes: the shared aura gave one version's",
+  "record": {
+   "description": "<p>The light cast by the symbol becomes bright light. Creatures in the light take a –3 status penalty to Deception and Stealth checks, and your enemies in the light gain weakness 10 to spirit damage.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "20",
+      "color": "#505050",
+      "faction": "all",
+      "effectId": "046905c93acfcdeb7aa1a859"
+     }
+    },
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "20",
+      "color": "#505050",
+      "faction": "enemy",
+      "effectId": "6a5bc2f3eab6423f403e86ca"
+     }
+    },
+    {
+     "type": "light",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "20",
+      "intensity": 3,
+      "color": "#bfbfbf",
+      "flicker": 0,
+      "falloff": 0,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "5e86318963a1300499b70a24",
+  "name": "Item Effect: Shining Symbol (Major)",
+  "why": "Its dim light gives way to the activation's bright light, now this version's own aura",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "nor": [
+        "self:effect:aura-shining-symbol",
+        "self:effect:aura-shining-symbol-major"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "16574f3d1be0bc562b36d926",
+  "name": "Barding of the Zephyr",
+  "why": "\"granting your companion wearing the barding a fly Speed of 30 feet\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "30"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2826072fff90de2d0d4c340b",
+  "name": "Bloodseeker Beak",
+  "why": "\"you deal an extra 1d4 precision damage on your damage roll\", greater \"2d4\": its rules read options nothing sets, and it never ended",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 0
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   },
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.bloodseekerBeak",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Bloodseeker Beak",
+         "value": 1
+        },
+        {
+         "label": "Bloodseeker Beak (Greater)",
+         "value": 2
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "{@record.data.effects.bloodseekerBeak}d4 precision"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "68c56d3bf2a58ac6f417b91a",
+  "name": "Bomber's Eye Elixir",
+  "why": "\"reduce the circumstance bonus to AC your targets gain from cover by 1\", greater \"by 2\": the choice changed nothing. As cover is ticked in the roll prompt, so is this",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.bombersEyeElixir",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Bomber's Eye Elixir (Lesser)",
+         "value": 1
+        },
+        {
+         "label": "Bomber's Eye Elixir (Greater)",
+         "value": 2
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "attackBonus",
+      "field": "all",
+      "value": "@record.data.effects.bombersEyeElixir",
+      "data": {
+       "predicate": [
+        "item:trait:bomb",
+        "inflicts:cover"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f25966c07380184fa6b79e1e",
+  "name": "Bracelet of Dashing",
+  "why": "\"+10-foot status bonus to your Speed\": it changed the land Speed itself, so it stacked with other status bonuses",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "101fe92b3be91e42e7566d50",
+  "name": "Cheetah's Elixir (Greater)",
+  "why": "\"+10-foot status bonus to your Speed\": it changed the land Speed itself, so it stacked with other status bonuses",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5feda5bafbcd19a554daa68d",
+  "name": "Cheetah's Elixir (Lesser)",
+  "why": "\"+5-foot status bonus to your Speed\": it changed the land Speed itself, so it stacked with other status bonuses",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4eec4d8f4e24fb3470c76b86",
+  "name": "Cheetah's Elixir (Moderate)",
+  "why": "\"+10-foot status bonus to your Speed\": it changed the land Speed itself, so it stacked with other status bonuses",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1f3d608a68357bc6e29b842a",
+  "name": "Bracers of Missile Deflection",
+  "why": "\"A ranged weapon attack hits you ... +2 circumstance bonus to AC against the triggering attack\": it was against every attack and never ended",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_turn"
+   },
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "origin:item:ranged"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "912c0f46e2414fdfcf395d98",
+  "name": "Bravo's Brew",
+  "why": "\"+1 item bonus to Will saves, or +2 when attempting Will saves against fear\" (+2 or +3, +3 or +4): the bonus read a field that doesn't exist; greater \"If you roll a success on a save against fear, you get a critical success instead\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.bravosBrew",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Bravo's Brew (Lesser)",
+         "value": "{\"modifier\": 1}"
+        },
+        {
+         "label": "Bravo's Brew (Moderate)",
+         "value": "{\"modifier\": 2}"
+        },
+        {
+         "label": "Bravo's Brew (Greater)",
+         "value": "{\"modifier\": 3, \"isGreater\": \"self:effect:bravos-brew\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "saveBonus-item",
+      "field": "will",
+      "value": "@record.data.effects.bravosBrew.modifier"
+     },
+     {
+      "type": "saveBonus",
+      "field": "will",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "fear"
+       ]
+      }
+     },
+     {
+      "type": "adjustDegreeOfSuccess",
+      "field": "will",
+      "value": {
+       "success": "one-degree-better"
+      },
+      "data": {
+       "predicate": [
+        "@record.data.effects.bravosBrew.isGreater",
+        "fear"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0c6b183ee0e7dab8385a4fd1",
+  "name": "Bronze Bull Pendant",
+  "why": "\"When you activate the pendant, attempt an Athletics check to Shove with a +1 item bonus\": it never ended",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   }
+  ]
+ },
+ {
+  "id": "aefadcff522c0952b97b835a",
+  "name": "Clawed Bracers",
+  "why": "\"You gain a climb Speed of 20 feet\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "climb",
+     "value": "20"
+    }
+   },
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "clawed-bracers-claw",
+        "name": "Claw",
+        "unidentifiedName": "Claw",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/equipment/hand/gauntlet-clawed-steel.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "slashing",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Agile",
+          "Finesse",
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "7efa3ced7688b5a718358344",
+  "name": "Cloak of Swiftness",
+  "why": "\"You gain a fly Speed of 30 feet\", \"causing you to become Concealed\": the condition was never found and the Speed missing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "addEffect",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "count": "1",
+       "effectId": "ff3d1a6bb3c0cca21e7455e9"
+      }
+     },
+     {
+      "type": "speed",
+      "field": "fly",
+      "value": "30"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "473c7482b1dd38294da2626d",
+  "name": "Diplomat's Badge",
+  "why": "\"the badge's bonus increases to +2 for Diplomacy checks with creatures of that group\": it read an option nothing sets",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "skillBonus",
+      "field": "diplomacy",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "origin:trait:that-group"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4048d84222cb639382de0119",
+  "name": "Dragon Turtle Scale",
+  "why": "\"a swim Speed equal to half your land Speed\", greater \"equal to your land Speed\": the choice changed nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.dragonTurtleScale",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Dragon Turtle Scale",
+         "value": "half"
+        },
+        {
+         "label": "Dragon Turtle Scale (Greater)",
+         "value": "land"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "speed",
+      "field": "swim",
+      "value": "@record.data.effects.dragonTurtleScale"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "761d1c5a802aa6237d26291f",
+  "name": "Eagle Eye Elixir",
+  "why": "\"+1 item bonus to Perception checks, or +2 when attempting to find secret doors and traps\" (+2 or +3, +3 or +4): the bonus read a field that doesn't exist",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.eagleEyeElixir",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Eagle Eye Elixir (Lesser)",
+         "value": 1
+        },
+        {
+         "label": "Eagle Eye Elixir (Moderate)",
+         "value": 2
+        },
+        {
+         "label": "Eagle Eye Elixir (Greater)",
+         "value": 3
+        },
+        {
+         "label": "Eagle Eye Elixir (Major)",
+         "value": 3
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "perceptionBonus-item",
+      "field": "",
+      "value": "@record.data.effects.eagleEyeElixir"
+     },
+     {
+      "type": "perceptionBonus",
+      "field": "",
+      "value": 1,
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "inflicts:secret-doors",
+          "item:trait:trap"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "de7e1bc7d807c384bc1b6aab",
+  "name": "Elixir of Life",
+  "why": "\"item bonus to saving throws against diseases and poisons\": the bonus read a field that doesn't exist",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": "@record.data.effects.elixirOfLife.modifier"
+   }
+  ]
+ },
+ {
+  "id": "cda772b5dbc10681ae7f27ea",
+  "name": "Forgefather's Seal",
+  "why": "\"if the armor is light or medium, increase its item bonus to AC by 1\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "armorClassBonus",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "self:armor:category:light",
+         "self:armor:category:medium"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "01c6b2b863e1a585a3ea9d7b",
+  "name": "Forgefather's Seal (Stalwart Sacrifice)",
+  "why": "\"and fast healing 15\" was missing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "fastHealing",
+     "field": "",
+     "value": "15"
+    }
+   }
+  ]
+ },
+ {
+  "id": "27631fa5825100ba83a9a69a",
+  "name": "Gecko Potion",
+  "why": "\"+1 item bonus ... to your Reflex DC against Disarm attempts\": it was a save bonus behind an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[2]",
+    "to": {
+     "type": "saveDCBonus-item",
+     "field": "reflex",
+     "valueType": "number",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "action:disarm"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "0932e28f922b5bfac720b9df",
+  "name": "Glow Rod",
+  "why": "\"bright light in a 20-foot radius (and dim light to the next 40 feet)\": it was bright to 30 feet",
+  "ops": [
+   {
+    "set": "rules[0].value.falloff",
+    "to": 0.67
+   }
+  ]
+ },
+ {
+  "id": "b115f2730cd9bf23f82874bb",
+  "name": "Glue Bomb",
+  "why": "\"takes a –10-foot status penalty to its Speeds\" (–15, –15, –20): it was a penalty to every check, read from a field that doesn't exist",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.glueBomb",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Glue Bomb (Lesser)",
+         "value": 10
+        },
+        {
+         "label": "Glue Bomb (Moderate)",
+         "value": 15
+        },
+        {
+         "label": "Glue Bomb (Greater)",
+         "value": 15
+        },
+        {
+         "label": "Glue Bomb (Major)",
+         "value": 20
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "speedPenalty-status",
+      "field": "all-speeds",
+      "value": "@record.data.effects.glueBomb"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c261f0eb20aef7520781c49e",
+  "name": "Horn of Exorcism (Sacred Seeds)",
+  "why": "\"the ghost touch property rune on all of your weapon and unarmed Strikes\": it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponRune",
+     "field": "",
+     "value": "Ghost Touch"
+    }
+   }
+  ]
+ },
+ {
+  "id": "18245fe08ca5a82f56d713fd",
+  "name": "Impenetrable Scale",
+  "why": "\"equal to the number of violet scales, to a maximum of 8\": it had no maximum",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": "physical {min(@effect.count,8)}"
+   }
+  ]
+ },
+ {
+  "id": "1a8e786d00bf51de369f9141",
+  "name": "Lion's Bite",
+  "why": "\"The shield's biting maw is a martial melee weapon\": it had no name or id",
+  "ops": [
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "lions-bite",
+        "name": "Lion's Bite",
+        "unidentifiedName": "Lion's Bite",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/equipment/shield/kite-steel-boss-gold.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Martial",
+         "group": "Shield",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 2,
+          "die": "d6"
+         },
+         "traits": [
+          "Deadly-d6",
+          "Magical"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e415eab35f9245a98b361710",
+  "name": "Mummified Bat",
+  "why": "\"If you have the Blind-Fight feat, you gain imprecise echolocation with a range of 30 feet\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "sense",
+     "field": "",
+     "value": "Echolocation (Imprecise) 30 feet",
+     "data": {
+      "predicate": [
+       "feat:blind-fight"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "3632a9f5264f31f9e5b78e67",
+  "name": "Obsidian Goggles (Major)",
+  "why": "\"you gain greater darkvision\"",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": "Greater Darkvision"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "sense",
+     "field": "",
+     "value": "Greater Darkvision"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d2b5097dbcb05e3d5c62a26a",
+  "name": "Oil of Keen Edges",
+  "why": "\"granting it the benefits of the keen rune\" (a 19 on the die is a critical hit): the choice changed nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "attack-roll",
+     "value": {
+      "success": "to-critical-success"
+     },
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.effectOilOfKeenEdges",
+       "check:total:natural:19",
+       {
+        "or": [
+         "item:damage:type:slashing",
+         "item:damage:type:piercing"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "21e8a8c660b0f96d743bf291",
+  "name": "Oil of Potency",
+  "why": "\"+1 striking weapon ... +1 resilient armor\", +2 greater, +3 major: the choices changed nothing, and shared one field",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.oilOfPotency",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Oil of Potency (+1)",
+         "value": 1
+        },
+        {
+         "label": "Oil of Potency (Greater) (+2)",
+         "value": 2
+        },
+        {
+         "label": "Oil of Potency (Major) (+3)",
+         "value": 3
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.oilOfPotencyKind",
+      "valueType": "object",
+      "value": {
+       "prompt": "What is it applied to?",
+       "choices": [
+        {
+         "label": "Weapon",
+         "value": "{\"isWeapon\": \"self:effect:oil-of-potency\"}"
+        },
+        {
+         "label": "Armor",
+         "value": "{\"isArmor\": \"self:effect:oil-of-potency\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.oilOfPotencyItem",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the item.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "(data.type === \"armor\" || data.type === \"weapon\")"
+      }
+     },
+     {
+      "type": "attackBonus-item",
+      "field": "all",
+      "value": "@record.data.effects.oilOfPotency",
+      "data": {
+       "predicate": [
+        "@record.data.effects.oilOfPotencyKind.isWeapon",
+        "item:id:@record.data.effects.oilOfPotencyItem"
+       ]
+      }
+     },
+     {
+      "type": "weaponDiceCount",
+      "field": "",
+      "value": "{@record.data.effects.oilOfPotency + 1}",
+      "data": {
+       "predicate": [
+        "@record.data.effects.oilOfPotencyKind.isWeapon",
+        "item:id:@record.data.effects.oilOfPotencyItem"
+       ]
+      }
+     },
+     {
+      "type": "armorClassBonus",
+      "field": "",
+      "value": "@record.data.effects.oilOfPotency",
+      "data": {
+       "predicate": [
+        "@record.data.effects.oilOfPotencyKind.isArmor"
+       ]
+      }
+     },
+     {
+      "type": "saveBonus-item",
+      "field": "all",
+      "value": "@record.data.effects.oilOfPotency",
+      "data": {
+       "predicate": [
+        "@record.data.effects.oilOfPotencyKind.isArmor"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "809437b228f23380ab246f05",
+  "name": "Potency Crystal",
+  "why": "\"the weapon becomes a +1 striking weapon on the Strike and until the end of this turn\", +2 greater, +3 major: the choice changed nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.potencyCrystal",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Potency Crystal (+1 striking)",
+         "value": 1
+        },
+        {
+         "label": "Potency Crystal (Greater) (+2 greater striking)",
+         "value": 2
+        },
+        {
+         "label": "Potency Crystal (Major) (+3 major striking)",
+         "value": 3
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.effectPotencyCrystal",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a weapon.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "attackBonus-item",
+      "field": "all",
+      "value": "@record.data.effects.potencyCrystal",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.effectPotencyCrystal"
+       ]
+      }
+     },
+     {
+      "type": "weaponDiceCount",
+      "field": "",
+      "value": "{@record.data.effects.potencyCrystal + 1}",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.effectPotencyCrystal"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "252071092ccf4a8c08248e4d",
+  "name": "Potion of Emergency Escape",
+  "why": "\"you become Fleeing\", \"+40-foot status bonus to all Speeds as long as this fleeing condition lasts\": it was +40 to every check, and the condition was never found",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "addEffect",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "count": "1",
+       "effectId": "0ebaeaa3484489875745d0f2"
+      }
+     },
+     {
+      "type": "speedBonus-status",
+      "field": "all-speeds",
+      "value": 40,
+      "data": {
+       "predicate": [
+        "self:condition:fleeing"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e600f6fa3d11149a9ae9e35e",
+  "name": "Potion of Flying (Greater)",
+  "why": "\"you gain a fly Speed of 40 feet\": it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "40"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5f42d424021a407c097c6d38",
+  "name": "Potion of Flying (Standard)",
+  "why": "\"you gain a fly Speed of 40 feet\": it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "40"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f2db6210062c3dde8083a6be",
+  "name": "Potion of Swimming",
+  "why": "\"you gain a swim Speed equal to your land Speed\": it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "swim",
+     "value": "land"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e9ee43fa7945809f3030c7a9",
+  "name": "Potion of Swimming (Greater)",
+  "why": "\"you gain a swim Speed equal to your land Speed\": it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "swim",
+     "value": "land"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6378e59ccaa7e278df7db8cd",
+  "name": "Sea Touch Elixir (Greater)",
+  "why": "\"granting you a swim Speed of 20 feet\": it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "swim",
+     "value": "20"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eccd37c5870e441ed248fc0a",
+  "name": "Sea Touch Elixir (Lesser)",
+  "why": "\"granting you a swim Speed of 20 feet\": it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "swim",
+     "value": "20"
+    }
+   }
+  ]
+ },
+ {
+  "id": "993fdb7aab202a713a0460cc",
+  "name": "Sea Touch Elixir (Moderate)",
+  "why": "\"granting you a swim Speed of 20 feet\": it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "swim",
+     "value": "20"
+    }
+   }
+  ]
+ },
+ {
+  "id": "46cc7d081ca975f4fd008c9a",
+  "name": "Powder Burst",
+  "why": "\"take a -2 status penalty to Perception checks and saves against mental effects for 1d4 Hours\": always 4 hours, and its choice used a field any effect could share",
+  "ops": [
+   {
+    "set": "durationRoll",
+    "to": "1d4"
+   },
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.powderBurst",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the degree of success.",
+       "choices": [
+        {
+         "label": "Failure (–2)",
+         "value": 2
+        },
+        {
+         "label": "Critical Failure (–4)",
+         "value": 4
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "savePenalty-status",
+      "field": "all",
+      "value": "@record.data.effects.powderBurst",
+      "data": {
+       "predicate": [
+        "mental"
+       ]
+      }
+     },
+     {
+      "type": "perceptionPenalty-status",
+      "field": "",
+      "value": "@record.data.effects.powderBurst"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8a9c62706c99d3314d5ec7ca",
+  "name": "Shrinking Potion",
+  "why": "\"the effects of the shrink spell\": its reach of 0 was missing",
+  "ops": [
+   {
+    "set": "rules[0].value.reach",
+    "to": 0
+   }
+  ]
+ },
+ {
+  "id": "40e941050d11fbe7e236f929",
+  "name": "Shrinking Potion (Greater)",
+  "why": "\"the effects of the shrink spell\": its reach of 0 was missing",
+  "ops": [
+   {
+    "set": "rules[1].value.reach",
+    "to": 0
+   }
+  ]
+ },
+ {
+  "id": "7faa6380a197c6ab7937c522",
+  "name": "Silver Salve",
+  "why": "\"the weapon or ammunition counts as silver instead of its normal material\": the choice changed nothing",
+  "ops": [
+   {
+    "set": "stackable",
+    "to": false
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "silver",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.effectSilverSalve"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "7d167d262e9e83fd16f44106",
+  "name": "Stone Fist Elixir",
+  "why": "\"your fists deal 1d6 bludgeoning damage and lose the nonlethal trait\": it added a nameless Strike beside them",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "weaponDieSize",
+      "field": "",
+      "value": "d6",
+      "data": {
+       "predicate": [
+        "item:slug:fist"
+       ]
+      }
+     },
+     {
+      "type": "weaponTrait",
+      "field": "",
+      "value": "-nonlethal",
+      "data": {
+       "predicate": [
+        "item:slug:fist"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "436c3c0200cb87a8d2460b5b",
+  "name": "Thurible of Revelation",
+  "why": "\"+1 item bonus to Religion checks\" (+2, +3): the bonus read a field that doesn't exist; \"any critical failure you roll when you Decipher Writing of a religious nature is a failure instead\"",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": "@record.data.effects.thuribleOfRevelation.modifier"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "religion",
+     "value": {
+      "criticalFailure": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "action:decipher-writing"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "168ce9203fead0ed02c0d40f",
+  "name": "Tiger Menuki",
+  "why": "\"the weapon gains the forceful and sweep traits\": the choice changed nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Forceful",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.tigerMenuki"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Sweep",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.tigerMenuki"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "131917f134769e3949850532",
+  "name": "Wind Barrier",
+  "why": "\"+2 circumstance bonus to AC against ranged attacks\": it read the target's own item, so it never applied",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "origin:item:ranged"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5d48384213f87d7314aa9647",
+  "name": "Winged Sandals",
+  "why": "\"granting you a fly Speed of 30 feet\": it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "30"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Hampering Web",
+  "from": "",
+  "why": "\"take a –10-foot circumstance penalty to all their Speeds until they Escape the web (DC 20)\"",
+  "record": {
+   "description": "<p>You take a –10-foot circumstance penalty to all your Speeds until you Escape the web (DC 20).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/webs/web-spider-caught-hand-purple.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Pharaoh's Curse",
+  "from": "",
+  "why": "\"A cursed creature takes a -2 status penalty to Fortitude saves, and any natural or magical healing it receives is halved\"",
+  "record": {
+   "description": "<p>You take a –2 status penalty to Fortitude saves, and any natural or magical healing you receive is halved. The curse remains until removed by cleanse affliction or similar magic.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "fortitude",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/treasure/bust-pharaoh-gold-blue.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Eternal Flame",
+  "from": "7a981858ae7031a07134ea1e",
+  "why": "\"They gain the fire trait and immunity to fire, and all their attacks deal an additional 1d6 Fire Damage\" for the following round",
+  "record": {
+   "description": "<p>You are infused with flames for the following round. You gain the fire trait and immunity to fire, and all your attacks deal an additional 1d6 fire damage.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "immunity",
+     "field": "",
+     "value": "fire"
+    },
+    {
+     "type": "trait",
+     "field": "Fire",
+     "value": ""
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d6 fire"
+    }
+   ]
+  }
+ }
+]
