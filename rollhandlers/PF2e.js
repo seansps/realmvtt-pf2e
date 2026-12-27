@@ -809,6 +809,56 @@ const traitDescriptions = {
     "These subterranean reptilian creatures tend to have darkvision and smell awful.",
   Zombie:
     "These undead are mindless rotting corpses that hunger for living flesh.",
+  Holy:
+    "Effects with the holy trait are tied to powerful magical forces of benevolence and virtue. They often have stronger effects on unholy creatures. Creatures with this trait are strongly devoted to holy causes and often have weakness to unholy. If a creature with weakness to holy uses a holy item or effect, it takes damage from its weakness.",
+  Necromancer:
+    "This indicates abilities from the necromancer class.",
+  Runesmith:
+    "This indicates abilities from the runesmith class.",
+  Commander:
+    "This trait indicates abilities from the commander class.",
+  Guardian:
+    "This trait indicates abilities from the guardian class.",
+  Tactic:
+    "Tactics are special abilities that involve you signaling your allies to perform predetermined maneuvers. To use a tactic ability, you must have one or more willing allies you have instructed beforehand during your daily preparations, called squadmates. Your squadmates must also be able to perceive your signal, either when you speak or shout it (in which case the tactic action gains the auditory trait), or by physically signaling them, typically by waving your banner (in which case it gains the visual trait). While you can use multiple tactic actions in a round, a character cannot respond to more than one tactic per round, regardless of source. You can't Ready a tactic. Tactics often grant actions or abilities that can be used as a free action; these can be used outside the squadmate's turn just like reactions.",
+  Jotunborn:
+    "A creature with this trait is a member of the jotunborn ancestry. Jotunborn are large people forged from the blood of an ancient group of giants called titans and usually have low-light vision. An ability with this trait can be used or selected only by jotunborn. A weapon with this trait is created and used by jotunborn.",
+  Brandish:
+    "The brandish trait indicates an ability that involves you waving or otherwise actively displaying your banner. To use an ability that has the brandish trait, you must be holding your banner in one hand or wielding a weapon it is attached to. Since you have to be actively signaling with your banner to direct your squadmates while using a tactic with the brandish trait, you cannot use free actions or reactions granted as part of a brandish tactic unless specifically noted otherwise.",
+  Faun:
+    "A creature with this trait is a member of the faun ancestry. Fauns are fun-loving, goatlike people who pursue art and whimsy. They typically have low-light vision. An ability with this trait can be used or selected only by fauns.",
+  Thrall:
+    "The mindless undead you can create as a necromancer are called thralls. Spells or abilities that create thralls have the thrall trait.",
+  Fadrim:
+    "A creature with this trait has the fadrim versatile heritage. Fadrims are influenced by the magic of the First World, and possess fey-like physical features or magic. An ability with this trait can be used or selected only by fadrims.",
+  Golem:
+    "Golems are a special type of construct. Golems are immune to almost all magic, but most have a weakness to certain spells.",
+  Invocation:
+    "An invocation action allows a runesmith to surge power through their rune by uttering its true name. Invocation requires you to be able to speak clearly in a strong voice and requires that you be within 30 feet of the target rune or runes unless another ability changes this. These actions include the Invoke Rune action, which makes the rune's invocation take place, then causes the rune to fade away. Using Invoke Rune normally allows you to invoke two runes, but other abilities that include the Invoke Rune action often change that number or the specific runes you can invoke.",
+  Shroud:
+    "Patterned with morbid designs, shrouds give their wearers a small say in what happens to them at the moment of death. When you invest a shroud, you mentally prepare for death and designate your next of kin, a sentient creature you define by name or by precisely describing their relation to you (such as parent, eldest child, or spouse's sibling). For as long as you wear the shroud, your designated next of kin knows the value of your dying condition and whether you're alive or dead, even if you're on different planes. You can change your designated next of kin while making your daily preparations.",
+  Time:
+    "Time creatures are natives of the Dimension of Time. They don't age, and while some might be driven by supernatural hungers, they don't need to eat or drink to survive. They can survive the basic environmental effects of the Dimension of Time.",
+  Impossible:
+    "All impossible spells have the impossible trait, which labels them as spells that can be cast only once in a creature's existence. After casting a spell with the impossible trait, the same creature can't cast any spell with the impossible trait ever again. An hour after casting the spell, the caster starts experiencing the consequences detailed under the spell's lethologic mark entry. The entry also includes how the effects of the mark can be healed. Spells with this trait are also more difficult to counteract. Any counteract check against the spell gets an outcome one degree of success worse than was rolled, and any effect that would automatically counteract the spell fails. Spellshape effects cannot be applied to impossible spells.",
+  Drow:
+    "Subterranean kin of the elves, drow typically have darkvision and inborn magical abilities.",
+  Girtablilu:
+    "Girtablilus have humanoid upper bodies and the lower bodies of massive scorpions.",
+  Maftet:
+    "Maftets have humanoid upper bodies, leonine lower bodies, and hawk-like wings.",
+  Naari:
+    "Naaris are planar scions descended from efreet.",
+  Tanuki:
+    "A name for both a raccoon-like animal native to Minkai and sapient tanuki who possess shapeshifting powers.",
+  Good:
+    "An alignment trait, from books before the Remaster. Creatures and effects with it are good.",
+  Evil:
+    "An alignment trait, from books before the Remaster. Creatures and effects with it are evil.",
+  Lawful:
+    "An alignment trait, from books before the Remaster. Creatures and effects with it are lawful.",
+  Chaotic:
+    "An alignment trait, from books before the Remaster. Creatures and effects with it are chaotic.",
 };
 
 // Starfinder Second Edition traits, and Starfinder wording for traits both
@@ -1153,7 +1203,9 @@ function getTraitToolTip(value) {
     // Convert keys to an array and find a match
     const keys = Object.keys(descriptions);
     if (!isStarfinderBuild()) {
-      return keys.find((key) => normalizedValue.startsWith(key));
+      // "Two-hand-d8" is TwoHand
+      const lower = normalizedValue.toLowerCase();
+      return keys.find((key) => normalizedValue.startsWith(key)) || keys.find((key) => lower.startsWith(key.toLowerCase()));
     }
     // Starfinder adds short keys that prefix longer ones (Arc, Archaic), so
     // the longest match wins ("Area Burst 10" is Area, "Tracking 2" Tracking).

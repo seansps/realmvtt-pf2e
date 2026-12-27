@@ -53,6 +53,10 @@ function wrap(list, row, key, slug) {
     return base(spell?.name || "Chosen spell", "Innate Spell", { ...rest, ...(spell ? { spell: JSON.stringify({ _id: spell._id, name: spell.name }) } : {}) });
   }
   if (list === "proficiencies") return base("Proficiency", "Proficiency", { ...row, rank: String(row.rank) });
+  if (list === "toggleOptions" && row.name) {
+    const { name, ...rest } = row;
+    return base(name, "Record", rest);
+  }
   if (list === "flags" || list === "conditionalGrants" || list === "toggleOptions") return base("New Record", "Record", row);
   if (list === "rules") {
     if (!row.type) throw new Error("a rule needs a type");
