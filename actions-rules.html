@@ -5,6 +5,7 @@
     label="Toggleable"
     size="sm"
     textalign="right"
+    onchange="syncCreatureToggles(record)"
   ></checkbox>
   <stringfield
     field="predicateValue"
@@ -13,6 +14,7 @@
     placeholder="Enter predicate value..."
     description="If toggleable, the predicate to use for the toggle."
     size="sm"
+    onchange="syncCreatureToggles(record)"
   ></stringfield>
   <label
     label="Additional Toggles"

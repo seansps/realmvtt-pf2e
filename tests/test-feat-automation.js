@@ -1942,4 +1942,25 @@ section("conditions on Hit Points");
   assert("Hit Points remaining", [passes({ lte: ["hp-remaining", 25] }, { hitpoints: 60, curhp: 20 }), passes({ lte: ["hp-remaining", 25] }, { hitpoints: 60, curhp: 30 })].join(), "true,false");
 }
 
+section("a creature's switches");
+{
+  const wolf = (toggled, listed = true) => ({
+    _id: "wolf", name: "Wolf", recordType: "npcs",
+    data: {
+      ac: 15,
+      actions: [{ _id: "pack", name: "Pack Attack", data: { toggleable: true, predicateValue: "pack-attack", modifiers: [{ _id: "m", data: { type: "damageBonus", field: "all", value: "1d4", valueType: "string", predicate: '["pack-attack"]' } }] } }],
+      ...(listed ? { toggles: [{ _id: "t", name: "Pack Attack", data: { predicateValue: "pack-attack", group: "", toggled } }] } : {}),
+    },
+  });
+  const on = (creature) => ctx.getEffectsAndModifiersForToken(creature, ["damageBonus"], "all").some((mod) => mod.active !== false);
+  assert("off until it's switched on", [on(wolf(false)), on(wolf(true))].join(), "false,true");
+  const written = {};
+  const saved = { setValues: ctx.api.setValues, getValue: ctx.api.getValue };
+  ctx.api.setValues = (values) => Object.assign(written, values);
+  ctx.api.getValue = () => undefined;
+  ctx.syncCreatureToggles(wolf(false, false));
+  assert("its list follows its abilities", (written["data.toggles"] || []).map((toggle) => `${toggle.name}:${toggle.data.predicateValue}:${toggle.data.toggled}`).join(), "Pack Attack:pack-attack:false");
+  Object.assign(ctx.api, saved);
+}
+
 process.exitCode = summary();

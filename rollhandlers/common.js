@@ -9172,6 +9172,20 @@ function updateTogglesList(record, valuesToSet) {
   }
 }
 
+// A creature's switches after one of its abilities' settings changed (the
+// Rules tab of the ability). Characters' are listed by onAddEditFeature.
+function syncCreatureToggles(creature) {
+  if (!creature || creature.recordType !== "npcs") return;
+  const data = {
+    ...(creature.data || {}),
+    actions: api.getValue("data.actions") || creature.data?.actions || [],
+    toggles: api.getValue("data.toggles") || creature.data?.toggles || [],
+  };
+  const values = {};
+  updateTogglesList({ ...creature, data }, values);
+  if (Object.keys(values).length > 0) api.setValues(values);
+}
+
 // This function is called after adding/editing a talent/feature or equipping an item
 function onAddEditFeature(
   record,

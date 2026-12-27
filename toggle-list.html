@@ -20,6 +20,11 @@
         }
       });
     }
+    // A creature's numbers are its own: its modifiers read the switches live
+    if (record.recordType !== "characters") {
+      api.setValues(valuesToSet);
+      return;
+    }
     const recalc = () =>
       api.getRecord(record.recordType, record._id, (updatedRecord) => {
         if (updatedRecord) onAddEditFeature(updatedRecord);
