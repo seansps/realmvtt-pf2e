@@ -1,0 +1,1391 @@
+[
+ {
+  "id": "7f1b9b3a9186c9356dd5ad4b",
+  "name": "All Are One",
+  "why": "\"increase by 10 feet for 1 minute, to a maximum of an additional 30 feet\": each use adds up",
+  "ops": [
+   {
+    "set": "stackable",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6a5269cb64aff01e49647f22",
+  "name": "Conduct",
+  "why": "\"+10-foot status bonus to their Speeds\"; the 1d4 sonic is \"on successful melee Strikes\"",
+  "ops": [
+   {
+    "set": "rules[3].field",
+    "to": "all-speeds"
+   },
+   {
+    "set": "rules[5].field",
+    "to": "melee"
+   }
+  ]
+ },
+ {
+  "id": "675c0ca94f25326f7d15b40d",
+  "name": "Fox's Wager",
+  "why": "\"+5 status bonus to damage against constructs, objects, and structures\"; \"+2 status bonus to Stealth checks against humanoids\": they applied against everyone",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "target:trait:construct"
+     ]
+    }
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "target:trait:construct"
+     ]
+    }
+   },
+   {
+    "set": "rules[2].data",
+    "to": {
+     "predicate": [
+      "target:trait:humanoid"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4d0925d52c11d649485e0398",
+  "name": "Grab Debris",
+  "why": "\"roll 1d4 to determine the type of debris\": it wasn't asked, and the armor scrap's AC looked for something nothing produces",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.grabDebris",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the debris.",
+       "choices": [
+        {
+         "label": "Armor scrap",
+         "value": "{\"value\": \"armor\", \"is_armor\": \"self:effect:grab-debris\"}"
+        },
+        {
+         "label": "Shattered blade",
+         "value": "{\"value\": \"blade\", \"is_blade\": \"self:effect:grab-debris\"}"
+        },
+        {
+         "label": "Unexploded bomb",
+         "value": "{\"value\": \"bomb\", \"is_bomb\": \"self:effect:grab-debris\"}"
+        },
+        {
+         "label": "Faulty wand",
+         "value": "{\"value\": \"wand\", \"is_wand\": \"self:effect:grab-debris\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "armorClassBonus-circumstance",
+      "field": "",
+      "value": 2,
+      "data": {
+       "predicate": [
+        "@record.data.effects.grabDebris.is_armor"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c273eb66a728528e18c44338",
+  "name": "Spell Effect: Hidebound",
+  "why": "\"until the beginning of its next turn\": the target's turn, not the caster's",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "start_turn"
+   }
+  ]
+ },
+ {
+  "id": "4ded54e95c7068cf5faa928d",
+  "name": "Kettle Up (Boiling)",
+  "why": "\"a -2 penalty to Perception checks to hear\": untyped, for hearing; \"target:audible\" is nothing",
+  "ops": [
+   {
+    "set": "rules[0].type",
+    "to": "perceptionPenalty"
+   },
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "auditory"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2ee0555ed22a923cd2494950",
+  "name": "Light: Bioluminescent Stripes",
+  "why": "\"you take a -4 item penalty to Stealth checks to Hide and Sneak\" while you are glowing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "skillPenalty-item",
+     "field": "stealth",
+     "value": 4,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:hide",
+         "action:sneak"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "be05b18f88f1012c1a642ee4",
+  "name": "Luminous Lure (In the Aura)",
+  "why": "The aura is an armor's, on no creature's sheet: its save is here",
+  "ops": [
+   {
+    "mend": "description",
+    "find": "See this ability on the creature that has the aura for its save and results.",
+    "to": "If you begin your turn in the light, you must attempt a DC 26 Will save. On a success, you're slowed 1 for 1 round. On a failure, you're fascinated and must spend at least 1 of your actions on each of your turns to move closer to the light.",
+    "reason": "a placeholder of the conversion, not printed text"
+   },
+   {
+    "button": "description",
+    "find": "DC 26 Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 26
+   },
+   {
+    "button": "description",
+    "find": "slowed 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Slowed",
+    "value": 1
+   },
+   {
+    "button": "description",
+    "find": "fascinated",
+    "kind": "link",
+    "type": "effects",
+    "name": "Fascinated"
+   }
+  ]
+ },
+ {
+  "id": "73296c9712b19495b656a2d1",
+  "name": "Mentor of Legends",
+  "why": "\"temporary Hit Points equal to half your level\": the caster's, not the target's",
+  "ops": [
+   {
+    "set": "rules[0].value.tempHp",
+    "to": "{floor(@caster.data.level/2)}"
+   }
+  ]
+ },
+ {
+  "id": "3882f56834df70aeb2526ba6",
+  "name": "Siphon Torment",
+  "why": "\"the target creature gains temporary Hit Points equal to your level\": the caster's, not the target's",
+  "ops": [
+   {
+    "set": "rules[0].value.tempHp",
+    "to": "@caster.data.level"
+   }
+  ]
+ },
+ {
+  "id": "535e8b2025f1e06b1cbc243d",
+  "name": "Portents of the Haruspex",
+  "why": "\"Roll 1d12 to determine the damage type ... weakness equal to your level\": the type was never asked, and the level was the enemy's; \"before the end of your next turn\" is the witch's",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   },
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.portentsOfTheHaruspex",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the damage type of the 1d12.",
+       "choices": [
+        {
+         "label": "1: Acid",
+         "value": "acid"
+        },
+        {
+         "label": "2-3: Bludgeoning",
+         "value": "bludgeoning"
+        },
+        {
+         "label": "4: Cold",
+         "value": "cold"
+        },
+        {
+         "label": "5: Electricity",
+         "value": "electricity"
+        },
+        {
+         "label": "6: Fire",
+         "value": "fire"
+        },
+        {
+         "label": "7: Mental",
+         "value": "mental"
+        },
+        {
+         "label": "8-9: Piercing",
+         "value": "piercing"
+        },
+        {
+         "label": "10: Poison",
+         "value": "poison"
+        },
+        {
+         "label": "11-12: Slashing",
+         "value": "slashing"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.portentsOfTheHaruspexLevel",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the witch's level.",
+       "choices": [
+        {
+         "label": "4",
+         "value": "4"
+        },
+        {
+         "label": "5",
+         "value": "5"
+        },
+        {
+         "label": "6",
+         "value": "6"
+        },
+        {
+         "label": "7",
+         "value": "7"
+        },
+        {
+         "label": "8",
+         "value": "8"
+        },
+        {
+         "label": "9",
+         "value": "9"
+        },
+        {
+         "label": "10",
+         "value": "10"
+        },
+        {
+         "label": "11",
+         "value": "11"
+        },
+        {
+         "label": "12",
+         "value": "12"
+        },
+        {
+         "label": "13",
+         "value": "13"
+        },
+        {
+         "label": "14",
+         "value": "14"
+        },
+        {
+         "label": "15",
+         "value": "15"
+        },
+        {
+         "label": "16",
+         "value": "16"
+        },
+        {
+         "label": "17",
+         "value": "17"
+        },
+        {
+         "label": "18",
+         "value": "18"
+        },
+        {
+         "label": "19",
+         "value": "19"
+        },
+        {
+         "label": "20",
+         "value": "20"
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "weakness",
+      "field": "",
+      "value": "@record.data.effects.portentsOfTheHaruspex @record.data.effects.portentsOfTheHaruspexLevel"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ca54a325dd3625aa2b313452",
+  "name": "Repel Ambient Magic",
+  "why": "\"saving throws against the next magical attack, cantrip, or spell\": it applied to every save",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "magical"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ac55ba0264af61a4f3ae96c7",
+  "name": "Shielding Wave",
+  "why": "\"equal to half your level (minimum 1)\"; its second pick was kept in a field any effect could overwrite",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "data.effects.shieldingWaveDivisor"
+   },
+   {
+    "set": "rules[2].value",
+    "to": "@record.data.effects.shieldingWave {max(1,floor(@actor.level/@record.data.effects.shieldingWaveDivisor))}"
+   }
+  ]
+ },
+ {
+  "id": "3dcc6fa596da9daf0d0f306d",
+  "name": "Spell Effect: Albatross Curse (Circumstance Bonus)",
+  "why": "\"attacks against the target\": it applied against any enemy within 30 feet",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "target:effect:spell-effect-albatross-curse",
+     {
+      "lte": [
+       "target:distance",
+       30
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9c18602b7a61c0560f19957c",
+  "name": "Spell Effect: Claws of the Otter",
+  "why": "\"you gain a claws unarmed attack ... agile, finesse, unarmed attack that deals 1d4 slashing damage\": the attack didn't exist",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "claws-of-the-otter",
+        "name": "Claws of the Otter",
+        "unidentifiedName": "Claws of the Otter",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/claw.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "slashing",
+          "dice": 1,
+          "die": "d4"
+         },
+         "traits": [
+          "Agile",
+          "Finesse",
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "b2f0c6b18e6986ebb55ac636",
+  "name": "Spell Effect: Snake Fangs",
+  "why": "\"you gain a fangs unarmed attack ... finesse, grapple, unarmed attack that deals 1d8 piercing damage\": the attack didn't exist",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "snake-fangs",
+        "name": "Snake Fangs",
+        "unidentifiedName": "Snake Fangs",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-long-red.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 1,
+          "die": "d8"
+         },
+         "traits": [
+          "Finesse",
+          "Grapple",
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "bbaf92050b1fe2a4b78bfd60",
+  "name": "Spell Effect: Hippocampus Retreat",
+  "why": "\"+2 circumstance bonus to your AC against reactions triggered by this movement\": it applied to every attack",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "trigger:movement"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "58307a7e559f7df88a68003b",
+  "name": "Spell Effect: Keen Smell",
+  "why": "\"a range of 30 feet ... Heightened (3rd) Your scent range increases to 60 feet\": an effect can't read the rank, so it's asked",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.keenSmell",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the spell rank.",
+       "choices": [
+        {
+         "label": "1st or 2nd (30 feet)",
+         "value": "30"
+        },
+        {
+         "label": "3rd or higher (60 feet)",
+         "value": "60"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "sense",
+      "field": "",
+      "value": "Scent (Imprecise) @record.data.effects.keenSmell feet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ce2594f9013b3ab48461dd8d",
+  "name": "Spell Effect: Murmuration",
+  "why": "\"attempts an attack roll or hostile skill check\": it applied to every skill check",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "action:demoralize",
+        "action:disarm",
+        "action:feint",
+        "action:grapple",
+        "action:reposition",
+        "action:shove",
+        "action:steal",
+        "action:trip",
+        "action:tumble-through"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f366a65683918f450977ef09",
+  "name": "Spell Effect: Spirit of the Beast",
+  "why": "\"Heightened (5th) The status bonuses increase to +2 ... (8th) +3\": the bonus read the aspect as a number, so it was always +1",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": "ternary(gte(@record.data.effects.spiritOfTheBeastRank,8),3,ternary(gte(@record.data.effects.spiritOfTheBeastRank,5),2,1))"
+   },
+   {
+    "set": "rules[2].value",
+    "to": "ternary(gte(@record.data.effects.spiritOfTheBeastRank,8),3,ternary(gte(@record.data.effects.spiritOfTheBeastRank,5),2,1))"
+   },
+   {
+    "set": "rules[3].value",
+    "to": "ternary(gte(@record.data.effects.spiritOfTheBeastRank,8),3,ternary(gte(@record.data.effects.spiritOfTheBeastRank,5),2,1))"
+   },
+   {
+    "set": "rules[4].value",
+    "to": "ternary(gte(@record.data.effects.spiritOfTheBeastRank,8),3,ternary(gte(@record.data.effects.spiritOfTheBeastRank,5),2,1))"
+   },
+   {
+    "set": "rules[5].value",
+    "to": "ternary(gte(@record.data.effects.spiritOfTheBeastRank,8),3,ternary(gte(@record.data.effects.spiritOfTheBeastRank,5),2,1))"
+   },
+   {
+    "set": "rules[6].value",
+    "to": "ternary(gte(@record.data.effects.spiritOfTheBeastRank,8),3,ternary(gte(@record.data.effects.spiritOfTheBeastRank,5),2,1))"
+   },
+   {
+    "set": "rules[7].value",
+    "to": "ternary(gte(@record.data.effects.spiritOfTheBeastRank,8),3,ternary(gte(@record.data.effects.spiritOfTheBeastRank,5),2,1))"
+   },
+   {
+    "set": "rules[8].value",
+    "to": "ternary(gte(@record.data.effects.spiritOfTheBeastRank,8),3,ternary(gte(@record.data.effects.spiritOfTheBeastRank,5),2,1))"
+   },
+   {
+    "set": "rules[9].value",
+    "to": "ternary(gte(@record.data.effects.spiritOfTheBeastRank,8),3,ternary(gte(@record.data.effects.spiritOfTheBeastRank,5),2,1))"
+   },
+   {
+    "set": "rules[7].data.predicate",
+    "to": [
+     "@record.data.effects.spiritOfTheBeast.is_insight"
+    ]
+   },
+   {
+    "set": "rules[8].data.predicate",
+    "to": [
+     "@record.data.effects.spiritOfTheBeast.is_insight",
+     "action:seek"
+    ]
+   },
+   {
+    "set": "rules[9].data.predicate",
+    "to": [
+     "@record.data.effects.spiritOfTheBeast.is_insight",
+     {
+      "or": [
+       "action:sense-direction",
+       "action:track"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "choiceSet",
+     "field": "data.effects.spiritOfTheBeastRank",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the spell rank.",
+      "choices": [
+       {
+        "label": "2nd to 4th (+1)",
+        "value": 2
+       },
+       {
+        "label": "5th to 7th (+2)",
+        "value": 5
+       },
+       {
+        "label": "8th or higher (+3)",
+        "value": 8
+       }
+      ],
+      "valueType": "number"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "94b7e4f8457cb18041ac5394",
+  "name": "Spell Effect: Sting of the Sea",
+  "why": "\"a -2 penalty to Perception checks involving vision\" is untyped",
+  "ops": [
+   {
+    "set": "rules[0].type",
+    "to": "perceptionPenalty"
+   }
+  ]
+ },
+ {
+  "id": "888b9c476ea3ff32622c5094",
+  "name": "Stance: Claw Stance",
+  "why": "\"frenzied claw unarmed attacks ... 1d6 slashing\": the attack didn't exist",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "frenzied-claw",
+        "name": "Frenzied Claw",
+        "unidentifiedName": "Frenzied Claw",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/claw.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "slashing",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Agile",
+          "Finesse",
+          "Grapple",
+          "Unarmed",
+          "Versatile P"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": false
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": false
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "57dc66e156d2687377021db1",
+  "name": "Stance: Talon Stance",
+  "why": "\"spinning talon unarmed attacks ... 1d8 slashing\": the attack didn't exist",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "spinning-talon",
+        "name": "Spinning Talon",
+        "unidentifiedName": "Spinning Talon",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/creatures/claws/claw-talons-glowing-orange.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "slashing",
+          "dice": 1,
+          "die": "d8"
+         },
+         "traits": [
+          "Finesse",
+          "Sweep",
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fe338273745a6552a38be2e6",
+  "name": "Viperous Elixir (Lesser)",
+  "why": "\"You gain a fangs unarmed attack that deals 1d6 piercing damage ... item bonus to unarmed attack and damage rolls\" (+1): it was text only",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "fangs",
+        "name": "Fangs",
+        "unidentifiedName": "Fangs",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-long-red.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "attackBonus-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:slug:fangs",
+         "item:slug:jaws"
+        ]
+       },
+       "item:category:unarmed"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:slug:fangs",
+         "item:slug:jaws"
+        ]
+       },
+       "item:category:unarmed"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "233e0daf00b8552a2502d3c5",
+  "name": "Viperous Elixir (Moderate)",
+  "why": "\"You gain a fangs unarmed attack that deals 1d6 piercing damage ... item bonus to unarmed attack and damage rolls\" (+2): it was text only",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "fangs",
+        "name": "Fangs",
+        "unidentifiedName": "Fangs",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-long-red.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "attackBonus-item",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:slug:fangs",
+         "item:slug:jaws"
+        ]
+       },
+       "item:category:unarmed"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus-item",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:slug:fangs",
+         "item:slug:jaws"
+        ]
+       },
+       "item:category:unarmed"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "babd1feccab5b5c6cb866533",
+  "name": "Viperous Elixir (Greater)",
+  "why": "\"You gain a fangs unarmed attack that deals 1d6 piercing damage ... item bonus to unarmed attack and damage rolls\" (+3): it was text only",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "fangs",
+        "name": "Fangs",
+        "unidentifiedName": "Fangs",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-long-red.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "attackBonus-item",
+     "field": "all",
+     "value": 3,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:slug:fangs",
+         "item:slug:jaws"
+        ]
+       },
+       "item:category:unarmed"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus-item",
+     "field": "all",
+     "value": 3,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:slug:fangs",
+         "item:slug:jaws"
+        ]
+       },
+       "item:category:unarmed"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "f22ed78768e3347f1c064428",
+  "name": "Wemmuth Trinket",
+  "why": "The catalyst lasts as long as entangling flora, 1 minute: it ended with the turn",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "minutes"
+   }
+  ]
+ }
+]

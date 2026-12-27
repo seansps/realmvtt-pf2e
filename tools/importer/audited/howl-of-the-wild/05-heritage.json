@@ -1,0 +1,440 @@
+[
+ {
+  "id": "2ef90e161dacbd7443fe655c",
+  "name": "Breaker Surki",
+  "why": "The digging wedge is one of the heritage's evolutions: it needs that evolution (Grand Metamorphosis)",
+  "ops": [
+   {
+    "set": "data.features[Breaker Surki].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:claw",
+     "digging-wedge-active",
+     "evolution:digging-wedge"
+    ]
+   },
+   {
+    "set": "data.features[Breaker Surki].data.modifiers[1].data.predicate",
+    "to": [
+     "item:slug:claw",
+     "digging-wedge-active",
+     "evolution:digging-wedge"
+    ]
+   },
+   {
+    "set": "data.features[Breaker Surki].data.modifiers[2].data.predicate",
+    "to": [
+     "item:slug:claw",
+     "digging-wedge-active",
+     "evolution:digging-wedge"
+    ]
+   },
+   {
+    "set": "data.features[Breaker Surki].data.modifiers[3].data.predicate",
+    "to": [
+     "item:slug:claw",
+     "digging-wedge-active",
+     "evolution:digging-wedge"
+    ]
+   },
+   {
+    "set": "data.features[Breaker Surki].data.modifiers[4].data.predicate",
+    "to": [
+     "item:slug:claw",
+     "digging-wedge-active",
+     "evolution:digging-wedge"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e57355103b0fa8ee64d5d53c",
+  "name": "Carcharodon Merfolk",
+  "why": "\"scent as an imprecise sense with a range of 30 feet\": the range was missing",
+  "ops": [
+   {
+    "set": "data.features[Carcharodon Merfolk].data.modifiers[0].data.value",
+    "to": "Scent (Imprecise) 30 feet"
+   }
+  ]
+ },
+ {
+  "id": "1bad114d60d7ca73ccee328b",
+  "name": "Climbing Animal",
+  "why": "\"You have a land Speed of 20 feet\": the ancestry's is 5",
+  "ops": [
+   {
+    "push": "data.features[Climbing Animal].data.modifiers",
+    "row": {
+     "type": "speed",
+     "field": "land",
+     "modifierType": "none",
+     "value": 20
+    }
+   }
+  ]
+ },
+ {
+  "id": "8b20a841def8ec124c882b18",
+  "name": "Flying Animal",
+  "why": "\"You have a land Speed of 20 feet\": the ancestry's is 5",
+  "ops": [
+   {
+    "set": "data.features[Flying Animal].data.modifiers",
+    "to": []
+   },
+   {
+    "push": "data.features[Flying Animal].data.modifiers",
+    "row": {
+     "type": "speed",
+     "field": "land",
+     "modifierType": "none",
+     "value": 20
+    }
+   }
+  ]
+ },
+ {
+  "id": "67e72809b9a855e5c809a8a2",
+  "name": "Running Animal",
+  "why": "\"You have a land Speed of 30 feet\": the ancestry's is 5",
+  "ops": [
+   {
+    "set": "data.features[Running Animal].data.modifiers",
+    "to": []
+   },
+   {
+    "push": "data.features[Running Animal].data.modifiers",
+    "row": {
+     "type": "speed",
+     "field": "land",
+     "modifierType": "none",
+     "value": 30
+    }
+   }
+  ]
+ },
+ {
+  "id": "a97a81bc866914c060a57db0",
+  "name": "Kaleidoscopic Athamaru",
+  "why": "\"In areas of bright light or dim light\": nothing says the light, so it's offered unticked",
+  "ops": [
+   {
+    "set": "data.features[Kaleidoscopic Athamaru].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.features[Kaleidoscopic Athamaru].data.modifiers[0].data.active",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "000779c06b0ce7e55994deba",
+  "name": "Mottle-Coat Centaur",
+  "why": "Its terrain was kept where Terrain Expertise keeps its own, so either pick changed the other; Hide and Sneak are Stealth, Feint is Deception",
+  "ops": [
+   {
+    "set": "data.features[Mottle-Coat Centaur].data.choices[0].data.flag",
+    "to": "mottleCoatTerrain"
+   },
+   {
+    "set": "data.features[Mottle-Coat Centaur].data.modifiers[0].data.predicate",
+    "to": [
+     "terrain:@record.data.flags.mottleCoatTerrain",
+     {
+      "or": [
+       "action:hide",
+       "action:sneak"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.features[Mottle-Coat Centaur].data.modifiers[1].data.predicate",
+    "to": [
+     "terrain:@record.data.flags.mottleCoatTerrain",
+     "action:feint"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a374bd0c859ab32a00bb1bfa",
+  "name": "Stalker Minotaur",
+  "why": "\"except you must choose rubble\"",
+  "ops": [
+   {
+    "remove": "data.features[Stalker Minotaur].data.providesItems[Terrain Stalker].data.choices[0].data.options[Snow]"
+   },
+   {
+    "remove": "data.features[Stalker Minotaur].data.providesItems[Terrain Stalker].data.choices[0].data.options[Underbrush]"
+   }
+  ]
+ },
+ {
+  "id": "840bb2c4dade10a4f858e12f",
+  "name": "Swimming Animal",
+  "why": "\"if you can move on land, you have base Speed of 20 feet\": the pick now asks, and gives the land Speed",
+  "ops": [
+   {
+    "push": "data.features[Swimming Animal].data.choices[0].data.options",
+    "row": {
+     "_id": "bbc2f6e4d02bd0c11fd57492",
+     "name": "Water-dwelling (can move on land)",
+     "label": "Water-dwelling (can move on land)",
+     "unidentifiedName": "Option",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "slug": "water-dwelling-land",
+      "value": [
+       {
+        "_id": "e0f89b1ff2047dbb44061b83",
+        "name": "Water-dwelling (can move on land)",
+        "recordType": "features",
+        "identified": true,
+        "portrait": "/icons/fantasy/default-icons/feats.webp",
+        "data": {
+         "description": "<p>Choice from Swimming Animal.</p>",
+         "actionType": "passive",
+         "actions": "",
+         "type": "ancestryfeature",
+         "level": 1,
+         "modifiers": [
+          {
+           "_id": "94112728d4ab6f94be67f86c",
+           "name": "Roll Option",
+           "unidentifiedName": "Modifier",
+           "recordType": "records",
+           "identified": true,
+           "data": {
+            "active": true,
+            "type": "rollOption",
+            "option": "swimming-animal:water-dwelling-land"
+           },
+           "fields": {
+            "itemOnly": {
+             "hidden": true
+            },
+            "adjustDegreeOfSuccessBox": {
+             "hidden": true
+            },
+            "adjustModifierBox": {
+             "hidden": true
+            },
+            "activeEffectBox": {
+             "hidden": true
+            },
+            "rollOptionBox": {
+             "hidden": true
+            },
+            "iwrBox": {
+             "hidden": true
+            },
+            "rollNoteBox": {
+             "hidden": true
+            },
+            "field": {
+             "hidden": true
+            },
+            "fieldAllChecks": {
+             "hidden": true
+            },
+            "fieldAttack": {
+             "hidden": true
+            },
+            "fieldAttribute": {
+             "hidden": true
+            },
+            "fieldSave": {
+             "hidden": true
+            },
+            "fieldSkill": {
+             "hidden": true
+            },
+            "modifierType": {
+             "hidden": true
+            },
+            "value": {
+             "hidden": false
+            },
+            "valueType": {
+             "hidden": false
+            }
+           }
+          }
+         ]
+        },
+        "fields": {
+         "actions": {
+          "hidden": true
+         },
+         "levelLabel": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "set": "data.features[Swimming Animal].data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "swimming-animal:water-dwelling",
+       "swimming-animal:water-dwelling-land"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.features[Swimming Animal].data.modifiers",
+    "row": {
+     "type": "speed",
+     "field": "land",
+     "modifierType": "none",
+     "value": 20,
+     "predicate": [
+      "swimming-animal:water-dwelling-land"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "items",
+  "name": "Coral Plates",
+  "from": "40d49171f9dcbc32ab501467",
+  "why": "\"The coral plates are medium armor in the plate armor group that grant a +4 item bonus to AC\"",
+  "record": {
+   "data": {
+    "type": "armor",
+    "itemCategory": "Medium",
+    "level": 1,
+    "levelLabel": "Item 1",
+    "traits": [
+     "Common",
+     "Aquadynamic",
+     "Comfort"
+    ],
+    "traitsList": [
+     {
+      "_id": "d21f4b1f1b20b9a0b150f2b3",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "a0094c93135cd021c37414c0",
+      "name": "Aquadynamic",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "e6d8273baa782016a144de4c",
+      "name": "Comfort",
+      "identified": true,
+      "data": {}
+     }
+    ],
+    "price": {
+     "value": {
+      "cp": 0,
+      "sp": 0,
+      "gp": 0,
+      "pp": 0
+     }
+    },
+    "bundleSize": 1,
+    "count": 1,
+    "bulk": {
+     "value": 0
+    },
+    "usage": "",
+    "group": "Plate",
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Howl of the Wild"
+    },
+    "description": "<p>The coral plates are medium armor in the plate armor group that grant a +4 item bonus to AC, a Dex cap of +1, a check penalty of –2, a Speed penalty of –5 feet, a Strength value of +3, and have the aquadynamic and comfort traits. You can never wear other armor or remove the coral. You can etch armor runes onto the coral.</p>",
+    "acBonus": 4,
+    "dexCap": 1,
+    "checkPenalty": -2,
+    "speedPenalty": -5,
+    "strength": 3,
+    "potency": 0,
+    "resilient": 0,
+    "propertyRunes": [],
+    "runes": {
+     "potency": 0,
+     "resilient": 0,
+     "property": []
+    }
+   }
+  }
+ },
+ {
+  "new": "features",
+  "name": "Coral Athamaru",
+  "why": "The heritage had no feature, so it gave nothing",
+  "record": {
+   "portrait": "/icons/fantasy/magic/water/pseudopod-swirl-blue.webp",
+   "data": {
+    "type": "ancestryfeature",
+    "level": 1,
+    "levelLabel": "Level 1",
+    "actionType": "passive",
+    "actions": "",
+    "traits": [
+     "Common"
+    ],
+    "traitsList": [
+     {
+      "_id": "8553e064c4e034a2b2e35e3e",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     }
+    ],
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Howl of the Wild"
+    },
+    "description": "<p>Coral covers patches of your body, which provides a natural layer of defense. Coral athamarus often choose Coral Symbiotes and other related ancestry feats. The coral plates are medium armor in the plate armor group that grant a +4 item bonus to AC, a Dex cap of +1, a check penalty of –2, a Speed penalty of –5 feet, a Strength value of +3, and have the aquadynamic and comfort traits. You can never wear other armor or remove the coral. You can etch armor runes onto the coral.</p>"
+   }
+  }
+ },
+ {
+  "id": "925e00e513b07c02ae710738",
+  "name": "Coral Athamaru",
+  "why": "It gives the coral plates",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "items",
+     "name": "Coral Plates"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c385f74269cd8b08f3f0b0d1",
+  "name": "Coral Athamaru",
+  "why": "The coral plates (medium armor, +4 AC) were text only",
+  "ops": [
+   {
+    "push": "data.features",
+    "row": {
+     "type": "features",
+     "name": "Coral Athamaru",
+     "level": 1
+    }
+   }
+  ]
+ }
+]

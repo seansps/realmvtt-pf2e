@@ -1,0 +1,38 @@
+[
+ {
+  "new": "effects",
+  "name": "Soaring Flight",
+  "from": "9f125a3f11e716582d9b890b",
+  "why": "\"For 5 minutes, you gain a Fly Speed equal to your land Speed or 20 feet, whichever is greater\"",
+  "record": {
+   "description": "<p>You have magical wings. You gain a fly Speed equal to your land Speed or 20 feet, whichever is greater.</p>",
+   "duration": 5,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": "land"
+    },
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": 20
+    }
+   ]
+  }
+ },
+ {
+  "id": "6a017fdeddc4543752d4cc51",
+  "name": "Soaring Flight",
+  "why": "It lasts 5 minutes and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soaring Flight"
+    }
+   }
+  ]
+ }
+]

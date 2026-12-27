@@ -1,0 +1,88 @@
+[
+ {
+  "id": "33b1a76a84350b891b6a650e",
+  "name": "Administer Ambient Magic",
+  "why": "\"attempt a flat check to recover from persistent bleed damage with the DC reduced to 10\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "flat check",
+    "kind": "flat",
+    "dc": 10
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Dampening Harmonics",
+  "why": "\"grants you resistance 10 to damage dealt by spells and magical abilities with the trait of your magiphage ability, except for force damage ... lasts for 10 minutes\"",
+  "record": {
+   "description": "<p>You have resistance 10 to damage dealt by spells and magical abilities with the trait of your magiphage ability, except for force damage. Each time the field prevents damage, the duration decreases by 1 minute.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "Custom",
+     "value": 10,
+     "data": {
+      "definition": [
+       "item:trait:@record.data.flags.magiphage"
+      ],
+      "exceptions": "force"
+     }
+    }
+   ]
+  },
+  "from": "8b7150cd707758df6f17f9e1"
+ },
+ {
+  "id": "8b7150cd707758df6f17f9e1",
+  "name": "Dampening Harmonics",
+  "why": "Its force field had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Dampening Harmonics"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Death Drone",
+  "why": "\"takes a -2 circumstance penalty to Perception checks that require hearing\"",
+  "record": {
+   "description": "<p>You take a –2 circumstance penalty to Perception checks that require hearing.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "perceptionPenalty-circumstance",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "auditory"
+      ]
+     }
+    }
+   ]
+  },
+  "from": "fc39cf46b2b8b99f8f6e287b"
+ },
+ {
+  "id": "fc39cf46b2b8b99f8f6e287b",
+  "name": "Death Drone",
+  "why": "The Perception penalty had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Death Drone"
+    }
+   }
+  ]
+ }
+]

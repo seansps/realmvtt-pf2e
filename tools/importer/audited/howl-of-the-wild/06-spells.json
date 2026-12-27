@@ -1,0 +1,281 @@
+[
+ {
+  "id": "c4a461c85606172c0d0ab677",
+  "name": "Albatross Curse",
+  "why": "\"You and allies within 30 feet of the target gain a +1 circumstance bonus to attacks against the target\": their effect wasn't linked",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+1 circumstance bonus to attacks",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Albatross Curse (Circumstance Bonus)"
+   }
+  ]
+ },
+ {
+  "id": "2881b912e50f531f3d79e105",
+  "name": "Canopy Crawler",
+  "why": "\"Heightened (5th) The spell's duration increases to 1 hour, and you can target both yourself and your animal companion\"",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "9238a33d839d8f9c29e82f03",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "8b7e3e4443ac9a1aecd920ff",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 5,
+          "duration": "1 hour",
+          "target": "yourself and your animal companion"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "67fe4f643a7f37b5dac6bca8",
+  "name": "Gluttonous Growth",
+  "why": "\"Heightened (+1) The damage ... increases by 2d6\": it was every 2 ranks",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.interval",
+    "to": 1
+   }
+  ]
+ },
+ {
+  "id": "7eee2b0b2532b83b6d59212e",
+  "name": "Murmuration",
+  "why": "\"The damage increases by 1d4, or by 2d4 on a critical failure\": the critical failure's dice counted the caster's level, not the cantrip's rank",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Sonic and Piercing"
+   },
+   {
+    "button": "data.description",
+    "find": "Sonic and Piercing",
+    "kind": "damage",
+    "formula": "(ceil(@actor.level/2))d4 sonic + (ceil(@actor.level/2))d4 piercing"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Primal Chorus",
+  "why": "\"You gain a +1 status bonus to your next Initiative roll in an encounter with an enemy creature that replies to your call\"; heightened (+2) by 1",
+  "record": {
+   "description": "<p>You gain a status bonus to your next initiative roll in an encounter with an enemy creature that replies to your call.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.primalChorus",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the spell rank.",
+      "choices": [
+       {
+        "label": "3rd or 4th (+1)",
+        "value": "1"
+       },
+       {
+        "label": "5th or 6th (+2)",
+        "value": "2"
+       },
+       {
+        "label": "7th or 8th (+3)",
+        "value": "3"
+       },
+       {
+        "label": "9th or 10th (+4)",
+        "value": "4"
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "initiativeBonus-status",
+     "field": "",
+     "value": "@record.data.effects.primalChorus"
+    }
+   ]
+  },
+  "from": "b84ceaeabf5a8eed5be10e7c"
+ },
+ {
+  "id": "b84ceaeabf5a8eed5be10e7c",
+  "name": "Primal Chorus",
+  "why": "Its initiative bonus had no effect",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+1 status bonus to your next Initiative roll",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Primal Chorus"
+   }
+  ]
+ },
+ {
+  "id": "9490e938dfe525fc06701399",
+  "name": "Pulverizing Wake",
+  "why": "\"Make a melee Strike ... you deal an additional 3d8 sonic damage\": it's a Strike, not a spell attack roll, and only the cone's save is the spell's; the 3d8 had no button",
+  "ops": [
+   {
+    "set": "data.defense",
+    "to": {
+     "save": {
+      "basic": true,
+      "statistic": "fortitude"
+     }
+    }
+   },
+   {
+    "set": "data.defenseString",
+    "to": "Basic Fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "3d8 sonic",
+    "kind": "damage",
+    "formula": "3d8 sonic"
+   }
+  ]
+ },
+ {
+  "id": "6264af16360c8ee789d505fa",
+  "name": "Sheltering Wings",
+  "why": "\"its wings provide them cover\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "cover",
+    "kind": "link",
+    "type": "effects",
+    "name": "Cover"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Songbird's Call (In the Aura)",
+  "why": "\"All creatures within the area of whirling birds become concealed\"",
+  "record": {
+   "description": "<p>You're in the whirling birds. You're concealed, and creatures outside the area are concealed to you. If you enter or end your turn in the area, you take piercing damage as the birds peck at you.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "field": "",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  },
+  "from": "2d44d171133da24d891a3f45"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Songbird's Call",
+  "why": "The 15-foot emanation is an aura",
+  "record": {
+   "description": "<p>A storm of songbirds whirls around you in a 15-foot emanation.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "15",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "aff8c8bf0f194b247cd82ff1"
+     }
+    }
+   ]
+  },
+  "from": "2d44d171133da24d891a3f45"
+ },
+ {
+  "id": "2d44d171133da24d891a3f45",
+  "name": "Songbird's Call",
+  "why": "Its 15-foot emanation is an aura",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "storm of songbirds",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Songbird's Call"
+   }
+  ]
+ },
+ {
+  "id": "0541f22d14f2a13a453a2d0f",
+  "name": "Summon Stampede",
+  "why": "\"(basic Reflex save)\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "33564520a27d163f8a59c424",
+  "name": "Summon Warden of the Wild",
+  "why": "The whirlpool's and the wave's \"(basic Reflex save)\" had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ }
+]

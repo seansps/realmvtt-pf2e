@@ -1,0 +1,78 @@
+[
+ {
+  "id": "26c7b49456448e48c8d0fa37",
+  "name": "Bloodline: Psychopomp",
+  "why": "\"a target takes 1 damage per spell rank. The damage is void if the target is living or vitality if the target is undead\": only the Fortitude half was there",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "blood-magic"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank void",
+     "predicate": [
+      "blood-magic",
+      {
+       "not": "target:trait:undead"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "spellDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "@spell.rank vitality",
+     "predicate": [
+      "blood-magic",
+      "target:trait:undead"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "64a90bc1b3e72e68f09df300",
+  "name": "Eldritch Trickster",
+  "why": "\"Choose a multiclass archetype that has a basic, expert, and master spellcasting feat\": the choice offered nothing, as feats carry this as a trait",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"feats\",\"query\":{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^spellcasting-multiclass-archetype$\",\"$options\":\"i\"}}}}"
+   }
+  ]
+ },
+ {
+  "id": "160111c4b74ef386a9c33713",
+  "name": "Greater Resolve",
+  "why": "\"When you roll a success at a Will save, you get a critical success\"; \"When you roll a failure on a Will save against a damaging effect, you take half damage\"",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.adjustment.success",
+    "to": "to-critical-success"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "will",
+     "outcome": "failure",
+     "name": "Greater Resolve",
+     "value": "Against a damaging effect, you take half damage."
+    }
+   }
+  ]
+ }
+]

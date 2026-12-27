@@ -1,0 +1,64 @@
+[
+ {
+  "new": "effects",
+  "name": "Dehydrated",
+  "why": "\"After the first 24 hours outside of water, you take a -1 status penalty to Fortitude saves\": the text names the effect, but the book had none",
+  "record": {
+   "description": "<p>You've been out of water for more than 24 hours. You take a –1 status penalty to Fortitude saves.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "fortitude",
+     "value": 1
+    }
+   ]
+  },
+  "from": "a2b798a8e4cd4bc095c1ca30"
+ },
+ {
+  "id": "a2b798a8e4cd4bc095c1ca30",
+  "name": "Hydration (Merfolk)",
+  "why": "\"Effect: Dehydrated\" led nowhere",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Dehydrated",
+    "kind": "link",
+    "type": "effects",
+    "name": "Dehydrated"
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Dehydrated"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6cb486e3312682c6fecb29f5",
+  "name": "Devourer of Decay",
+  "why": "\"unless it succeeds at a Fortitude saving throw against your spell DC\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude saving throw",
+    "kind": "save",
+    "save": "fortitude"
+   }
+  ]
+ },
+ {
+  "id": "58a4021e4edfaaeb28f3e725",
+  "name": "Magiphage",
+  "why": "\"Choose what tradition of magic you most consumed\": Surki Lore's skill follows the pick, so it has to be in the roll options",
+  "ops": [
+   {
+    "set": "data.choices[0].data.rollOption",
+    "to": "magiphage"
+   }
+  ]
+ }
+]

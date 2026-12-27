@@ -231,13 +231,17 @@ for (const fix of fixes.filter((f) => !f.new)) {
       run(next, (op) => op);
     } catch (error) {
       // Written before patterns.mjs tidied "1d4 fire Damage" labels
-      const labels = (text) => typeof text !== "string" ? text : text.replace(/ (\w+) Persistent Damage(<\/record-link>)/g, " persistent $1$2").replace(/ Damage(<\/record-link>|$)/g, "$1");
-      const again = clone(target.record);
-      try {
-        run(again, (op) => (op.find === undefined ? op : { ...op, find: labels(op.find), ...(op.mend !== undefined ? { to: labels(op.to) } : {}) }));
-      } catch {
-        throw error;
-      }
+      const labels = (after) => (text) => typeof text !== "string" ? text : text.replace(/ (\w+) Persistent Damage(<\/record-link>)/g, ` persistent $1${after}$2`).replace(/ Damage(<\/record-link>|$)/g, "$1");
+      const again = ["", " damage"].map((after) => {
+        const copy = clone(target.record);
+        try {
+          run(copy, (op) => (op.find === undefined ? op : { ...op, find: labels(after)(op.find), ...(op.mend !== undefined ? { to: labels(after)(op.to) } : {}) }));
+          return copy;
+        } catch {
+          return null;
+        }
+      }).find(Boolean);
+      if (!again) throw error;
       Object.assign(next, again);
     }
   } catch (error) {

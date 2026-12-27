@@ -1,0 +1,391 @@
+[
+ {
+  "new": "effects",
+  "name": "Envisioning Mask",
+  "from": "254c395eb4d0ffbb6984ab2c",
+  "why": "\"This effect lasts for 10 minutes\"",
+  "record": {
+   "description": "<p>You lose the ability to produce language and instead communicate wordlessly through a series of psychic projections. This acts as telepathy with a range of 100 feet, but it is understandable to all creatures regardless of whether they have a language.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Olfactory Obfuscator (Lesser)",
+  "from": "7cdfea8f33323d3802de64cf",
+  "why": "\"For 10 minutes after drinking this elixir, your scent is nearly unnoticeable\"",
+  "record": {
+   "description": "<p>Creatures with imprecise scent don't detect you with that sense unless they Seek for you, and you are concealed from creatures that perceive you with precise scent. You gain a +4 item bonus against attempts to Seek you by creatures using only scent-based senses.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Olfactory Obfuscator (Greater)",
+  "from": "d611e158d63175be426d98b5",
+  "why": "\"For 8 hours after drinking this elixir, your scent is nearly unnoticeable\"",
+  "record": {
+   "description": "<p>Creatures with imprecise scent don't detect you with that sense unless they Seek for you, and you are concealed from creatures that perceive you with precise scent. You gain a +4 item bonus against attempts to Seek you by creatures using only scent-based senses.</p>",
+   "duration": 8,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Victory Plate",
+  "from": "d8d00f295e837f0db91d6c93",
+  "why": "\"for 1 minute, you gain resistance 5 to a damage type based on the creature's trait\"",
+  "record": {
+   "description": "<p>You recall your triumph over a creature. For 1 minute, you gain resistance 5 to a damage type based on the creature's trait (resistance 10 to precision for an ooze).</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.victoryPlate",
+     "valueType": "object",
+     "value": {
+      "prompt": "Which victory do you recall?",
+      "choices": [
+       {
+        "label": "Aberration or Fey (mental)",
+        "value": "mental 5"
+       },
+       {
+        "label": "Celestial (good)",
+        "value": "good 5"
+       },
+       {
+        "label": "Construct (poison)",
+        "value": "poison 5"
+       },
+       {
+        "label": "Dragon or Elemental (acid)",
+        "value": "acid 5"
+       },
+       {
+        "label": "Dragon or Elemental (cold)",
+        "value": "cold 5"
+       },
+       {
+        "label": "Dragon or Elemental (electricity)",
+        "value": "electricity 5"
+       },
+       {
+        "label": "Dragon or Elemental (fire)",
+        "value": "fire 5"
+       },
+       {
+        "label": "Dragon or Elemental (sonic)",
+        "value": "sonic 5"
+       },
+       {
+        "label": "Fiend (evil)",
+        "value": "evil 5"
+       },
+       {
+        "label": "Ooze (precision)",
+        "value": "precision 10"
+       },
+       {
+        "label": "Undead (void)",
+        "value": "void 5"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "@record.data.effects.victoryPlate"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Victory Plate (Greater)",
+  "from": "af38ffe77928ef020d3a0f80",
+  "why": "\"for 1 minute, you gain resistance 10 to a damage type based on the creature's trait\"",
+  "record": {
+   "description": "<p>You recall your triumph over a creature. For 1 minute, you gain resistance 10 to a damage type based on the creature's trait (resistance 20 to precision for an ooze).</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.victoryPlateGreater",
+     "valueType": "object",
+     "value": {
+      "prompt": "Which victory do you recall?",
+      "choices": [
+       {
+        "label": "Aberration or Fey (mental)",
+        "value": "mental 10"
+       },
+       {
+        "label": "Celestial (good)",
+        "value": "good 10"
+       },
+       {
+        "label": "Construct (poison)",
+        "value": "poison 10"
+       },
+       {
+        "label": "Dragon or Elemental (acid)",
+        "value": "acid 10"
+       },
+       {
+        "label": "Dragon or Elemental (cold)",
+        "value": "cold 10"
+       },
+       {
+        "label": "Dragon or Elemental (electricity)",
+        "value": "electricity 10"
+       },
+       {
+        "label": "Dragon or Elemental (fire)",
+        "value": "fire 10"
+       },
+       {
+        "label": "Dragon or Elemental (sonic)",
+        "value": "sonic 10"
+       },
+       {
+        "label": "Fiend (evil)",
+        "value": "evil 10"
+       },
+       {
+        "label": "Ooze (precision)",
+        "value": "precision 20"
+       },
+       {
+        "label": "Undead (void)",
+        "value": "void 10"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "@record.data.effects.victoryPlateGreater"
+    }
+   ]
+  }
+ },
+ {
+  "id": "254c395eb4d0ffbb6984ab2c",
+  "name": "Envisioning Mask",
+  "why": "It lasts 10 minutes and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Envisioning Mask"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7cdfea8f33323d3802de64cf",
+  "name": "Olfactory Obfuscator (Lesser)",
+  "why": "It lasts and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Olfactory Obfuscator (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d611e158d63175be426d98b5",
+  "name": "Olfactory Obfuscator (Greater)",
+  "why": "It lasts and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Olfactory Obfuscator (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "47458fe76551eeb0ae3ba44a",
+  "name": "Staff of Nature's Vengeance",
+  "why": "\"permanently has the effects of Shillelagh\": \"a +1 striking weapon\", and three damage dice against aberrations, extraplanar creatures, and undead",
+  "ops": [
+   {
+    "set": "data.potency",
+    "to": 1
+   },
+   {
+    "set": "data.striking",
+    "to": 1
+   },
+   {
+    "set": "data.runes",
+    "to": {
+     "potency": 1,
+     "striking": 1,
+     "property": []
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDiceCount",
+     "modifierType": "none",
+     "field": "",
+     "itemOnly": true,
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "target:trait:aberration",
+        "target:trait:undead",
+        "target:trait:celestial",
+        "target:trait:fiend",
+        "target:trait:monitor",
+        "target:trait:elemental",
+        "target:trait:extraplanar"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b3c22728ada418412b4525b0",
+  "name": "Staff of Nature's Vengeance (Greater)",
+  "why": "\"permanently has the effects of Shillelagh\": \"a +1 striking weapon\", and three damage dice against aberrations, extraplanar creatures, and undead",
+  "ops": [
+   {
+    "set": "data.potency",
+    "to": 1
+   },
+   {
+    "set": "data.striking",
+    "to": 1
+   },
+   {
+    "set": "data.runes",
+    "to": {
+     "potency": 1,
+     "striking": 1,
+     "property": []
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDiceCount",
+     "modifierType": "none",
+     "field": "",
+     "itemOnly": true,
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "target:trait:aberration",
+        "target:trait:undead",
+        "target:trait:celestial",
+        "target:trait:fiend",
+        "target:trait:monitor",
+        "target:trait:elemental",
+        "target:trait:extraplanar"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "6cef2fa95e2920afce058e21",
+  "name": "Staff of Nature's Vengeance (Major)",
+  "why": "\"permanently has the effects of Shillelagh\": \"a +1 striking weapon\", and three damage dice against aberrations, extraplanar creatures, and undead",
+  "ops": [
+   {
+    "set": "data.potency",
+    "to": 1
+   },
+   {
+    "set": "data.striking",
+    "to": 1
+   },
+   {
+    "set": "data.runes",
+    "to": {
+     "potency": 1,
+     "striking": 1,
+     "property": []
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDiceCount",
+     "modifierType": "none",
+     "field": "",
+     "itemOnly": true,
+     "value": 2,
+     "predicate": [
+      {
+       "or": [
+        "target:trait:aberration",
+        "target:trait:undead",
+        "target:trait:celestial",
+        "target:trait:fiend",
+        "target:trait:monitor",
+        "target:trait:elemental",
+        "target:trait:extraplanar"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "d8d00f295e837f0db91d6c93",
+  "name": "Victory Plate",
+  "why": "Its resistance lasts 1 minute and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Victory Plate"
+    }
+   }
+  ]
+ },
+ {
+  "id": "af38ffe77928ef020d3a0f80",
+  "name": "Victory Plate (Greater)",
+  "why": "Its resistance lasts 1 minute and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Victory Plate (Greater)"
+    }
+   },
+   {
+    "set": "data.baseItem",
+    "to": "full-plate"
+   }
+  ]
+ }
+]

@@ -1,0 +1,287 @@
+[
+ {
+  "new": "effects",
+  "name": "Spell Effect: Sepulchral Mask (Failure)",
+  "from": "d6a7890ff4356a5e0052e714",
+  "why": "\"takes a –1 status penalty to Will saves against emotion effects for 1 round\", 1 minute on a critical failure",
+  "record": {
+   "description": "<p>You take a –1 status penalty to Will saves against emotion effects for 1 round.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "will",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "emotion"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Sepulchral Mask (Critical Failure)",
+  "from": "d6a7890ff4356a5e0052e714",
+  "why": "\"takes a –1 status penalty to Will saves against emotion effects for 1 round\", 1 minute on a critical failure",
+  "record": {
+   "description": "<p>You take a –1 status penalty to Will saves against emotion effects for 1 minute.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "will",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "emotion"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Spirit Veil",
+  "from": "b9f919b6d38f02b725db193a",
+  "why": "\"You become Concealed to all creatures\" for 1 minute",
+  "record": {
+   "description": "<p>You are concealed to all creatures, and hidden from undead creatures regardless of what precise senses they have.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "cda2375955620bdf2a946ed3",
+  "name": "Agonizing Despair",
+  "why": "It is a basic save",
+  "ops": [
+   {
+    "set": "data.defenseString",
+    "to": "Basic Will"
+   }
+  ]
+ },
+ {
+  "id": "451c54aa7ed980454e322f10",
+  "name": "Animate Rope",
+  "why": "\"Attempt a spell attack roll against the target's Reflex DC\"",
+  "ops": [
+   {
+    "set": "data.defense",
+    "to": {
+     "passive": {
+      "statistic": "reflex-dc"
+     },
+     "save": null
+    }
+   },
+   {
+    "set": "data.defenseString",
+    "to": "Reflex DC"
+   }
+  ]
+ },
+ {
+  "id": "a8c6c72e79dbb46c2f2e8484",
+  "name": "Beastmaster Trance",
+  "why": "\"the duration to sustained up to 10 minutes\", \"up to 1 hour\"",
+  "ops": [
+   {
+    "set": "data.heightening[0].data.levels[0].data.duration",
+    "to": "10 minutes"
+   },
+   {
+    "set": "data.heightening[0].data.levels[1].data.duration",
+    "to": "1 hour"
+   }
+  ]
+ },
+ {
+  "id": "1dced80490e334b199fed8d6",
+  "name": "Consuming Darkness",
+  "why": "\"taking half damage\", \"takes full damage\", \"takes double damage\": a basic save",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": true
+   },
+   {
+    "set": "data.defenseString",
+    "to": "Basic Reflex"
+   }
+  ]
+ },
+ {
+  "id": "c316355c298b20ce9d270a90",
+  "name": "Dance of Darkness",
+  "why": "\"attempt a Performance check to dance\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Performance check",
+    "kind": "skill",
+    "skill": "performance"
+   }
+  ]
+ },
+ {
+  "id": "6b2a506bb0cde80492f0518f",
+  "name": "Heat Metal",
+  "why": "It is a basic save",
+  "ops": [
+   {
+    "set": "data.defenseString",
+    "to": "Basic Reflex"
+   }
+  ]
+ },
+ {
+  "id": "b6b41585076b5676a2c1f50c",
+  "name": "Rusting Grasp",
+  "why": "\"The grasp deals 8d6 damage (basic Fortitude save)\"; \"Increase the initial damage to creatures or hazards by 2d6\": the spell rolled no damage; \"a basic Reflex save\"",
+  "ops": [
+   {
+    "set": "data.damage",
+    "to": [
+     {
+      "_id": "5ca7eb0e7630dcd4270a129c",
+      "name": "Damage",
+      "unidentifiedName": "Damage",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "formula": "8d6",
+       "type": "untyped",
+       "category": "",
+       "applyMod": false,
+       "kinds": [
+        "damage"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "8d317ec0059d9a3ff3ebf4de",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "interval",
+       "interval": 1,
+       "damage": [
+        {
+         "_id": "e9faa4b43748e1a1a2e9a528",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "2d6"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": false
+       },
+       "levelsBox": {
+        "hidden": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "d6a7890ff4356a5e0052e714",
+  "name": "Sepulchral Mask",
+  "why": "It is a basic save",
+  "ops": [
+   {
+    "set": "data.defenseString",
+    "to": "Basic Will"
+   }
+  ]
+ },
+ {
+  "id": "3616cfd2825e1f7a4b8ab355",
+  "name": "Shadow Illusion",
+  "why": "\"it deals 3d8 damage, instead of the amount listed in illusory creature\": it had 2d8",
+  "ops": [
+   {
+    "set": "data.damage[0].data.formula",
+    "to": "3d8"
+   }
+  ]
+ },
+ {
+  "id": "6efb7c3c96525bc895b0e71a",
+  "name": "Steal Shadow",
+  "why": "The save isn't basic: a success takes no damage and a critical failure takes it \"As failure\"; \"(basic Fortitude save)\" is for Sustaining",
+  "ops": [
+   {
+    "set": "data.defense.save.basic",
+    "to": false
+   },
+   {
+    "set": "data.defenseString",
+    "to": "Fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "40bf5cf2bc5411468709bd04",
+  "name": "Transmute Rock And Mud",
+  "why": "\"they must attempt a Reflex saving throw\" with results of its own, not a basic save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex"
+   }
+  ]
+ }
+]

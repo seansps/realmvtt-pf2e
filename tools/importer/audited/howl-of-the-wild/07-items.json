@@ -1,0 +1,1916 @@
+[
+ {
+  "new": "effects",
+  "name": "Alluring Lantern (In the Aura)",
+  "why": "\"Any creature that begins its turn within 20 feet of you must succeed at a DC 23 Will save\"",
+  "record": {
+   "description": "<p>If you begin your turn within 20 feet of the lure, you must succeed at a DC 23 Will save or become fascinated by it, and you must spend at least one of your actions to move toward it. The fascination ends at the end of your turn.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  },
+  "from": "e3aef09c563ca84cf53679d2"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Alluring Lantern",
+  "why": "\"Until the beginning of your next turn, the lure ... draws creatures closer\"",
+  "record": {
+   "description": "<p>Your lure flashes, drawing creatures within 20 feet closer.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "20",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "4f727393929977a3e70598aa"
+     }
+    }
+   ]
+  },
+  "from": "e3aef09c563ca84cf53679d2"
+ },
+ {
+  "id": "4f727393929977a3e70598aa",
+  "name": "Alluring Lantern (In the Aura)",
+  "why": "Its save is a button",
+  "ops": [
+   {
+    "button": "description",
+    "find": "DC 23 Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 23
+   },
+   {
+    "button": "description",
+    "find": "fascinated",
+    "kind": "link",
+    "type": "effects",
+    "name": "Fascinated"
+   }
+  ]
+ },
+ {
+  "id": "e3aef09c563ca84cf53679d2",
+  "name": "Alluring Lantern",
+  "why": "The raised lure is an aura until your next turn",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Alluring Lantern"
+    }
+   }
+  ]
+ },
+ {
+  "id": "949ec9063ee7fb1331746830",
+  "name": "Amulet of the Hellcat",
+  "why": "\"Stealth checks made while in bright light\": nothing says the light, so it's offered unticked",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[0].data.active",
+    "to": false
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Animal Pheromones (Lesser) (In the Aura)",
+  "why": "\"A designated animal that ends its turn within the affected area must attempt a DC 19 Will saving throw\"",
+  "record": {
+   "description": "<p>If you're an animal of the designated kind and end your turn in the area, you must attempt a DC 19 Will save. On a failure, your attitude toward the creature improves by two steps, on a success by one step, and on a critical failure to helpful. You're then temporarily immune for 24 hours.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  },
+  "from": "481c83c4adfbb39301700395"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Animal Pheromones (Lesser)",
+  "why": "\"The pheromones last for 24 hours ... in a 15-foot radius\"",
+  "record": {
+   "description": "<p>You exude pheromones in a 15-foot radius that calm and influence the designated animals.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "15",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "f086857c6386c8a197f6c46e"
+     }
+    }
+   ]
+  },
+  "from": "481c83c4adfbb39301700395"
+ },
+ {
+  "id": "f086857c6386c8a197f6c46e",
+  "name": "Animal Pheromones (Lesser) (In the Aura)",
+  "why": "Its save is a button",
+  "ops": [
+   {
+    "button": "description",
+    "find": "DC 19 Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 19
+   }
+  ]
+ },
+ {
+  "id": "481c83c4adfbb39301700395",
+  "name": "Animal Pheromones (Lesser)",
+  "why": "The pheromones are a 15-foot aura for 24 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Animal Pheromones (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Animal Pheromones (Moderate) (In the Aura)",
+  "why": "\"A designated animal that ends its turn within the affected area must attempt a DC 27 Will saving throw\"",
+  "record": {
+   "description": "<p>If you're an animal of the designated kind and end your turn in the area, you must attempt a DC 27 Will save. On a failure, your attitude toward the creature improves by two steps, on a success by one step, and on a critical failure to helpful. You're then temporarily immune for 24 hours.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  },
+  "from": "42aa96786fd37ad48eddddc1"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Animal Pheromones (Moderate)",
+  "why": "\"The pheromones last for 24 hours ... in a 15-foot radius\"",
+  "record": {
+   "description": "<p>You exude pheromones in a 15-foot radius that calm and influence the designated animals.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "15",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "6f47d121916725e4ff006685"
+     }
+    }
+   ]
+  },
+  "from": "42aa96786fd37ad48eddddc1"
+ },
+ {
+  "id": "6f47d121916725e4ff006685",
+  "name": "Animal Pheromones (Moderate) (In the Aura)",
+  "why": "Its save is a button",
+  "ops": [
+   {
+    "button": "description",
+    "find": "DC 27 Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 27
+   }
+  ]
+ },
+ {
+  "id": "42aa96786fd37ad48eddddc1",
+  "name": "Animal Pheromones (Moderate)",
+  "why": "The pheromones are a 15-foot aura for 24 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Animal Pheromones (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Animal Pheromones (Greater) (In the Aura)",
+  "why": "\"A designated animal that ends its turn within the affected area must attempt a DC 35 Will saving throw\"",
+  "record": {
+   "description": "<p>If you're an animal of the designated kind and end your turn in the area, you must attempt a DC 35 Will save. On a failure, your attitude toward the creature improves by two steps, on a success by one step, and on a critical failure to helpful. You're then temporarily immune for 24 hours.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  },
+  "from": "65c44746513eff47687ae1b8"
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Animal Pheromones (Greater)",
+  "why": "\"The pheromones last for 24 hours ... in a 15-foot radius\"",
+  "record": {
+   "description": "<p>You exude pheromones in a 15-foot radius that calm and influence the designated animals.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "15",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "3b027292427df2cc9c57f7b3"
+     }
+    }
+   ]
+  },
+  "from": "65c44746513eff47687ae1b8"
+ },
+ {
+  "id": "3b027292427df2cc9c57f7b3",
+  "name": "Animal Pheromones (Greater) (In the Aura)",
+  "why": "Its save is a button",
+  "ops": [
+   {
+    "button": "description",
+    "find": "DC 35 Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 35
+   }
+  ]
+ },
+ {
+  "id": "65c44746513eff47687ae1b8",
+  "name": "Animal Pheromones (Greater)",
+  "why": "The pheromones are a 15-foot aura for 24 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Animal Pheromones (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aroma Concealer",
+  "why": "\"The creature receives a +2 item bonus to Stealth checks to Hide or Sneak against creatures using primarily smell ... lasts for 1 hour\"",
+  "record": {
+   "description": "<p>You gain a +2 item bonus to Stealth checks to Hide or Sneak against creatures using primarily smell, and to the DC to Track you by scent.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "stealth",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:hide",
+         "action:sneak"
+        ]
+       },
+       "olfactory"
+      ]
+     }
+    }
+   ]
+  },
+  "from": "d32b0d60cdad85ea193222d4"
+ },
+ {
+  "id": "d32b0d60cdad85ea193222d4",
+  "name": "Aroma Concealer",
+  "why": "Its hour had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aroma Concealer"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ff567fb9c6204bf5656a8b72",
+  "name": "Bioluminescent Stripes",
+  "why": "\"As a single action, you can activate your bioluminescent stripes\": the light was on for as long as they were worn, apart from the Stealth penalty's switch; the light effect has both now, from the Use button",
+  "ops": [
+   {
+    "remove": "data.equipEffect"
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Bleeding Canines",
+  "why": "\"You gain a jaws unarmed attack that deals 1d8 piercing damage\"",
+  "record": {
+   "description": "<p>You have a jaws unarmed attack that deals 1d8 piercing damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "jaws",
+        "name": "Jaws",
+        "unidentifiedName": "Jaws",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-long-red.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 1,
+          "die": "d8"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "from": "2627c4200555d819d223b8af"
+ },
+ {
+  "id": "2627c4200555d819d223b8af",
+  "name": "Bleeding Canines",
+  "why": "An item's granted items are never read, so its attack didn't exist; an effect gives it while the graft is worn; \"1 persistent bleed damage per weapon damage die\": it was ordinary damage, only for the graft itself",
+  "ops": [
+   {
+    "remove": "data.providesItems"
+   },
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Bleeding Canines"
+    }
+   },
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "@weaponDiceCount bleed-persistent"
+   },
+   {
+    "remove": "data.modifiers[0].data.itemOnly"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Sharpened Canines",
+  "why": "\"You gain a jaws unarmed attack that deals 1d6 piercing damage\"",
+  "record": {
+   "description": "<p>You have a jaws unarmed attack that deals 1d6 piercing damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "jaws",
+        "name": "Jaws",
+        "unidentifiedName": "Jaws",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-long-red.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "from": "68ad3d4b55eca98d432bfe7b"
+ },
+ {
+  "id": "68ad3d4b55eca98d432bfe7b",
+  "name": "Sharpened Canines",
+  "why": "An item's granted items are never read, so its attack didn't exist; an effect gives it while the graft is worn",
+  "ops": [
+   {
+    "remove": "data.providesItems"
+   },
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Sharpened Canines"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Constricting Whip Tail",
+  "why": "\"You gain a tail unarmed attack that deals 1d6 bludgeoning damage\"",
+  "record": {
+   "description": "<p>You have a tail unarmed attack that deals 1d6 bludgeoning damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "tail",
+        "name": "Tail",
+        "unidentifiedName": "Tail",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/tail.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "bludgeoning",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "from": "e1256d1fda1e41fa3ef9e3b0"
+ },
+ {
+  "id": "e1256d1fda1e41fa3ef9e3b0",
+  "name": "Constricting Whip Tail",
+  "why": "An item's granted items are never read, so its attack didn't exist; an effect gives it while the graft is worn",
+  "ops": [
+   {
+    "remove": "data.providesItems"
+   },
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Constricting Whip Tail"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Whip Tail",
+  "why": "\"You gain a tail unarmed attack that deals 1d6 bludgeoning damage\"",
+  "record": {
+   "description": "<p>You have a tail unarmed attack that deals 1d6 bludgeoning damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "tail",
+        "name": "Tail",
+        "unidentifiedName": "Tail",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/tail.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "bludgeoning",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "from": "3cd5d5b554a56a8cf57fe8d4"
+ },
+ {
+  "id": "3cd5d5b554a56a8cf57fe8d4",
+  "name": "Whip Tail",
+  "why": "An item's granted items are never read, so its attack didn't exist; an effect gives it while the graft is worn",
+  "ops": [
+   {
+    "remove": "data.providesItems"
+   },
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Whip Tail"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Deadly Slashing Claws",
+  "why": "\"You gain a claw unarmed attack that deals 1d6 slashing damage\"",
+  "record": {
+   "description": "<p>You have a claw unarmed attack that deals 1d6 slashing damage. It has the agile, deadly d8, finesse traits.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "claw",
+        "name": "Claw",
+        "unidentifiedName": "Claw",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/claw.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "slashing",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Agile",
+          "Deadly d8",
+          "Finesse",
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "from": "bba9f57cd350a31fd6b994d1"
+ },
+ {
+  "id": "bba9f57cd350a31fd6b994d1",
+  "name": "Deadly Slashing Claws",
+  "why": "An item's granted items are never read, so its attack didn't exist; an effect gives it while the graft is worn",
+  "ops": [
+   {
+    "remove": "data.providesItems"
+   },
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Deadly Slashing Claws"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Slashing Claws",
+  "why": "\"You gain a claw unarmed attack that deals 1d4 slashing damage\"",
+  "record": {
+   "description": "<p>You have a claw unarmed attack that deals 1d4 slashing damage. It has the agile, finesse traits.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "claw",
+        "name": "Claw",
+        "unidentifiedName": "Claw",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/claw.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "slashing",
+          "dice": 1,
+          "die": "d4"
+         },
+         "traits": [
+          "Agile",
+          "Finesse",
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "from": "2e01ee01af744055f745cdcb"
+ },
+ {
+  "id": "2e01ee01af744055f745cdcb",
+  "name": "Slashing Claws",
+  "why": "An item's granted items are never read, so its attack didn't exist; an effect gives it while the graft is worn",
+  "ops": [
+   {
+    "remove": "data.providesItems"
+   },
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Slashing Claws"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Goring Horn",
+  "why": "\"You gain a horn unarmed attack that deals 1d8 piercing damage\"",
+  "record": {
+   "description": "<p>You have a horn unarmed attack that deals 1d8 piercing damage. It has the forceful, shove traits.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "horn",
+        "name": "Horn",
+        "unidentifiedName": "Horn",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/horn.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 1,
+          "die": "d8"
+         },
+         "traits": [
+          "Forceful",
+          "Shove",
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "from": "b2f4948338d854874ea00fb9"
+ },
+ {
+  "id": "b2f4948338d854874ea00fb9",
+  "name": "Goring Horn",
+  "why": "An item's granted items are never read, so its attack didn't exist; an effect gives it while the graft is worn",
+  "ops": [
+   {
+    "remove": "data.providesItems"
+   },
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Goring Horn"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Piercing Horn",
+  "why": "\"You gain a horn unarmed attack that deals 1d8 piercing damage\"",
+  "record": {
+   "description": "<p>You have a horn unarmed attack that deals 1d8 piercing damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "horn",
+        "name": "Horn",
+        "unidentifiedName": "Horn",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/horn.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 1,
+          "die": "d8"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "from": "a0f193abfa7da2e1bc79f258"
+ },
+ {
+  "id": "a0f193abfa7da2e1bc79f258",
+  "name": "Piercing Horn",
+  "why": "An item's granted items are never read, so its attack didn't exist; an effect gives it while the graft is worn",
+  "ops": [
+   {
+    "remove": "data.providesItems"
+   },
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Piercing Horn"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Venom Glands",
+  "why": "\"You gain a poison spray unarmed ranged attack that deals 1d4 poison damage\"",
+  "record": {
+   "description": "<p>You have a poison spray unarmed ranged attack that deals 1d4 poison damage with a range increment of 10 feet.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "poison-spray",
+        "name": "Poison Spray",
+        "unidentifiedName": "Poison Spray",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/magic/death/skull-poison-green.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "poison",
+          "dice": 1,
+          "die": "d4"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped",
+         "range": 10
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "from": "641d0d6f642b6688e9cb7375"
+ },
+ {
+  "id": "641d0d6f642b6688e9cb7375",
+  "name": "Venom Glands",
+  "why": "An item's granted items are never read, so its attack didn't exist; an effect gives it while the graft is worn; the critical hit's note was only for the graft itself, on a roll that shows none",
+  "ops": [
+   {
+    "remove": "data.providesItems"
+   },
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Venom Glands"
+    }
+   },
+   {
+    "set": "data.modifiers[0].data.field",
+    "to": "attack-roll"
+   },
+   {
+    "remove": "data.modifiers[0].data.itemOnly"
+   }
+  ]
+ },
+ {
+  "id": "3794d4866cbe50c67bfa744e",
+  "name": "Bloodgorger Scythe",
+  "why": "A scythe is a martial weapon",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Martial"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Camouflaging Chromatophores",
+  "why": "\"For 1 minute, you can Hide without needing cover or concealment to do so\"",
+  "record": {
+   "description": "<p>You can Hide without needing cover or concealment to do so. You still need to end your movement in cover or concealment to Sneak.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  },
+  "from": "47a1f5bae1c0de1bd4a1c5b6"
+ },
+ {
+  "id": "47a1f5bae1c0de1bd4a1c5b6",
+  "name": "Camouflaging Chromatophores (Lesser)",
+  "why": "Its minute had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Camouflaging Chromatophores"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ed9d2838a3516b13cc38e008",
+  "name": "Camouflaging Chromatophores (Greater)",
+  "why": "Its minute had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Camouflaging Chromatophores"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b654c727e4fdced153f172fc",
+  "name": "Chimera Flail",
+  "why": "\"This head does piercing damage instead of the normal bludgeoning damage\": it added a second die; \"You can have only one head slotted at a time\": nothing could slot one; and the dragon head's type changed every weapon's damage",
+  "ops": [
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "0f23c09dd8599f53bbba7f50",
+      "name": "Dragon Head",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "chimera-flail:head:dragon",
+       "group": "head"
+      }
+     },
+     {
+      "_id": "47e4e2d7406214fb928609a2",
+      "name": "Lion Head",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "chimera-flail:head:lion",
+       "group": "head"
+      }
+     },
+     {
+      "_id": "877fd133b257bf325c62be01",
+      "name": "Goat Head",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "chimera-flail:head:goat",
+       "group": "head"
+      }
+     },
+     {
+      "_id": "e1829c21f8ac05600a9b2c99",
+      "name": "Bursting Breath Used",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "chimera-flail:bursting-breath-used"
+      }
+     },
+     {
+      "_id": "a635250e51f90f78e6333cbc",
+      "name": "Pouncing Whirl",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "chimera-flail:pouncing-whirl"
+      }
+     },
+     {
+      "_id": "49b0526f3c87e4daa9460e69",
+      "name": "Pouncing Whirl Used",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "chimera-flail:pouncing-whirl-used"
+      }
+     },
+     {
+      "_id": "1b74497dc5c31b34d2c0ed6b",
+      "name": "Strode Half Your Speed",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "chimera-flail:stride-half"
+      }
+     },
+     {
+      "_id": "4263db73bf0ac0b159c53257",
+      "name": "Charging Horns",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "chimera-flail:charging-horns"
+      }
+     },
+     {
+      "_id": "a4ad85fb3c9084496b974fe3",
+      "name": "Charging Horns Used",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "chimera-flail:charging-horns-used"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[0].data.type",
+    "to": "weaponDamageType"
+   },
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "piercing"
+   },
+   {
+    "set": "data.modifiers[0].data.field",
+    "to": ""
+   },
+   {
+    "set": "data.choices[0].data.options[0].data.value",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[1].data.value",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[2].data.value",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[3].data.value",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[4].data.value",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[5].data.value",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[6].data.value",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[7].data.value",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[8].data.value",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "b5d8a8d39ade11bb04cf0a48",
+  "name": "Compound Eyes",
+  "why": "\"Once per day when you attempt a flat check to target a creature that's concealed\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 1,
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Dweomerveil",
+  "why": "\"select one tradition of magic ... You gain a +1 item bonus to all saves against magic from that tradition until your next daily preparations\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to all saves against magic from the chosen tradition until your next daily preparations.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dweomerveil",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select a tradition.",
+      "choices": [
+       {
+        "label": "Arcane",
+        "value": "arcane"
+       },
+       {
+        "label": "Divine",
+        "value": "divine"
+       },
+       {
+        "label": "Occult",
+        "value": "occult"
+       },
+       {
+        "label": "Primal",
+        "value": "primal"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:@record.data.effects.dweomerveil"
+      ]
+     }
+    }
+   ]
+  },
+  "from": "79414cc5a0ba80cd0f6c2122"
+ },
+ {
+  "id": "79414cc5a0ba80cd0f6c2122",
+  "name": "Dweomerveil",
+  "why": "\"select one tradition of magic\" each day: nothing asked, so the bonus could never apply",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dweomerveil"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Frogskin Tincture (Toxic Skin)",
+  "why": "\"your skin exudes a toxin for 1 hour, affecting any creature that hits you with a jaws Strike or other bite attack\"",
+  "record": {
+   "description": "<p>Your skin exudes a toxin. Any creature that hits you with a jaws Strike or other bite attack is exposed to frogskin tincture poison.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  },
+  "from": "eb623225da64cace14d67bb7"
+ },
+ {
+  "id": "eb623225da64cace14d67bb7",
+  "name": "Frogskin Tincture",
+  "why": "Its hour had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Frogskin Tincture (Toxic Skin)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "43df18af994f046faeecca09",
+  "name": "Giant Catch Pole",
+  "why": "\"you are clumsy 1 while wielding it\"",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Clumsy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "21cf245574ba7c143e95a2ff",
+  "name": "Hive Mother Bottle",
+  "why": "Both damages were one ordinary roll of \"persistent acid\"",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "6d6 acid damage and 1d6 persistent acid damage"
+   },
+   {
+    "button": "data.description",
+    "find": "6d6 acid damage",
+    "kind": "damage",
+    "formula": "6d6 acid"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 persistent acid damage",
+    "kind": "damage",
+    "formula": "1d6 acid",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Tinker Shot",
+  "why": "\"The target takes a -10-foot circumstance penalty to its Speeds for 1 round\"",
+  "record": {
+   "description": "<p>You take a –10-foot circumstance penalty to your Speeds.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  },
+  "from": "aff60801c4ee4ee662c91d65"
+ },
+ {
+  "id": "aff60801c4ee4ee662c91d65",
+  "name": "Hydrocannon",
+  "why": "The piercing configuration's Speed penalty had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tinker Shot"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a4ffeefbda5f250a7d9fc93f",
+  "name": "Land-delver's Chair",
+  "why": "\"You increase your Speed to 20 feet or your swim Speed, whichever is lower\": its switch did nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speed",
+     "field": "land",
+     "modifierType": "none",
+     "value": "{min(20,@record.data.otherSpeeds.swim)}",
+     "predicate": [
+      "in-the-chair"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "42e384c67062178d8e25e49f",
+  "name": "Supramarine Chair",
+  "why": "\"You increase your Speed to 20 feet or your swim Speed, whichever is lower\": its switch did nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speed",
+     "field": "land",
+     "modifierType": "none",
+     "value": "{min(20,@record.data.otherSpeeds.swim)}",
+     "predicate": [
+      "in-the-chair"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f73a13462015633b246c40b1",
+  "name": "Mantis Plate",
+  "why": "\"a +2 item bonus to your Athletics DC\": it went on every Athletics check",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:escape",
+     {
+      "not": "check:statistic:athletics"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9f5a1484cf5394f277e1fda9",
+  "name": "Ommatophoric Mutagen",
+  "why": "A mutagen, filed under Other",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Mutagen"
+   }
+  ]
+ },
+ {
+  "id": "d6eb882fe5865a7c0df84cb2",
+  "name": "Pallesthetic Mutagen",
+  "why": "A mutagen, filed under Other",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Mutagen"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Sargassum Phial",
+  "why": "\"it is slowed 2, enfeebled 2, and takes a -10-foot status penalty to its Speed\" for 1 round",
+  "record": {
+   "description": "<p>You think you have shrunk. You take a –10-foot status penalty to your Speed.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "",
+     "value": 10
+    }
+   ]
+  },
+  "from": "8f630799f957ed31fda55ab5"
+ },
+ {
+  "id": "8f630799f957ed31fda55ab5",
+  "name": "Sargassum Phial",
+  "why": "The third hallucination's Speed penalty had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sargassum Phial"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bae61bb0afcede5787cd9e5e",
+  "name": "Splithead Bow",
+  "why": "\"When you wield the bow in combat, you regain 2 Hit Points at the start of each of your turns\": it waited for a switch",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "encounter"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9ece52af6ed8ee52b5947584",
+  "name": "Tidal Crossbow",
+  "why": "\"On a critical hit, the bow's additional damage is instead 1d4 bludgeoning splash\": the ordinary 1d4 waited for an outcome damage rolls never name",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "check:outcome:critical-success"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4e08e994312e57261c634114",
+  "name": "Viperous Elixir (Lesser)",
+  "why": "An elixir, filed under Other",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Elixir"
+   }
+  ]
+ },
+ {
+  "id": "17493d04fe7fc18345a7b346",
+  "name": "Viperous Elixir (Moderate)",
+  "why": "An elixir, filed under Other",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Elixir"
+   }
+  ]
+ },
+ {
+  "id": "52e7700b142bc99024a3a513",
+  "name": "Viperous Elixir (Greater)",
+  "why": "An elixir, filed under Other",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Elixir"
+   }
+  ]
+ }
+]

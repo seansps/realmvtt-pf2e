@@ -1,0 +1,552 @@
+[
+ {
+  "id": "0f202de16d805b629ccbd71d",
+  "name": "Accelerating Touch",
+  "why": "\"until the end of its next turn\"",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   }
+  ]
+ },
+ {
+  "id": "ddee0397c36ab1b394afcfc5",
+  "name": "Resilient Touch",
+  "why": "\"until the end of their next turn\"",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   }
+  ]
+ },
+ {
+  "id": "c4908aacbad468c35c7978b7",
+  "name": "Amplifying Touch",
+  "why": "\"1 additional spirit damage\": it had no type",
+  "ops": [
+   {
+    "set": "rules[1].valueType",
+    "to": "string"
+   },
+   {
+    "set": "rules[1].value",
+    "to": "1 spirit"
+   }
+  ]
+ },
+ {
+  "id": "726d3f362d4e51fca44bdf7b",
+  "name": "Bloodhound Mask (Lesser)",
+  "why": "\"your Survival check to Track a creature by its scent\": it waited for an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "action:track"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1eeed5ba815df95bc392827d",
+  "name": "Bloodhound Mask (Moderate)",
+  "why": "\"your Survival check to Track a creature by its scent\": it waited for an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "action:track"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "419a8aabaaec9485faddf761",
+  "name": "Bloodhound Mask (Greater)",
+  "why": "\"your Survival check to Track a creature by its scent\": it waited for an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "action:track"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "08a22b5f4fe5534be60c8b6b",
+  "name": "Continuous Flair",
+  "why": "It waited for an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "not": "encounter"
+      },
+      "item:trait:bravado"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "13182ad28435bcd89e8aadfd",
+  "name": "Discordant Voice",
+  "why": "\"their weapon Strikes and unarmed attacks deal an additional 1d6 sonic damage\": it waited for options nothing sets",
+  "ops": [
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "damageBonus",
+     "field": "all",
+     "valueType": "string",
+     "value": "1d6 sonic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9fd906432b6bd680c8d65744",
+  "name": "Empathetic Plea",
+  "why": "\"a -2 circumstance penalty to damage ... -4 if you're an expert in Diplomacy, -6 if you're a master, and -8 if you're legendary\": its value read a field that doesn't exist",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.empatheticPlea",
+      "valueType": "object",
+      "value": {
+       "prompt": "What is the gnome's rank in Diplomacy?",
+       "choices": [
+        {
+         "label": "Trained (–2)",
+         "value": 2
+        },
+        {
+         "label": "Expert (–4)",
+         "value": 4
+        },
+        {
+         "label": "Master (–6)",
+         "value": 6
+        },
+        {
+         "label": "Legendary (–8)",
+         "value": 8
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "damagePenalty-circumstance",
+      "field": "",
+      "value": "@record.data.effects.empatheticPlea"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8440b601555e2d0131b6e767",
+  "name": "Genie Blood Magic",
+  "why": "\"Either you gain a +1 status bonus to Deception ... or a target takes a -1 status penalty to Perception\": it gave both",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.genieBloodMagic",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an option",
+       "choices": [
+        {
+         "label": "+1 bonus to Deception (you)",
+         "value": "{\"value\": \"self\", \"is_self\": \"self:effect:genie-blood-magic\"}"
+        },
+        {
+         "label": "–1 penalty to Perception (target)",
+         "value": "{\"value\": \"target\", \"is_target\": \"self:effect:genie-blood-magic\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "skillBonus-status",
+      "field": "deception",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "@record.data.effects.genieBloodMagic.is_self"
+       ]
+      }
+     },
+     {
+      "type": "perceptionPenalty-status",
+      "field": "",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "@record.data.effects.genieBloodMagic.is_target"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "123aa3d47d73bfd50797620d",
+  "name": "Nymph Blood Magic",
+  "why": "\"either granting you a +1 status bonus to Diplomacy ... or imposing a -1 status penalty on one target's Will saves\": it gave both",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.nymphBloodMagic",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an option",
+       "choices": [
+        {
+         "label": "+1 bonus to Diplomacy (you)",
+         "value": "{\"value\": \"self\", \"is_self\": \"self:effect:nymph-blood-magic\"}"
+        },
+        {
+         "label": "–1 penalty to Will saves (target)",
+         "value": "{\"value\": \"target\", \"is_target\": \"self:effect:nymph-blood-magic\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "skillBonus-status",
+      "field": "diplomacy",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "@record.data.effects.nymphBloodMagic.is_self"
+       ]
+      }
+     },
+     {
+      "type": "savePenalty-status",
+      "field": "will",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "@record.data.effects.nymphBloodMagic.is_target"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7e2e323531e3b8337ac4b679",
+  "name": "Spell Effect: Magic Stone",
+  "why": "\"The stones become +1 striking disrupting Sling Bullets\": only disrupting was there",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "attackBonus-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:group:sling"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponDiceCount",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:group:sling"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "0cddb82f1f8b9fe8b19322a2",
+  "name": "Spell Effect: Vision of Weakness",
+  "why": "\"[You] gain a +2 status bonus to your next attack roll\": the bonus asked for a mark on its own holder's target, so whoever had the effect never got it",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "skillBonus-status",
+      "field": "all",
+      "value": 2,
+      "data": {
+       "predicate": [
+        "attack"
+       ]
+      }
+     },
+     {
+      "type": "attackBonus-status",
+      "field": "all",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e15462f8c52ada6c99713186",
+  "name": "Stance: Gorilla Stance",
+  "why": "\"gorilla slam unarmed attacks. These deal 1d8 bludgeoning damage\" weren't there; \"if you roll a success on an Athletics check to Climb, you get a critical success instead\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "gorilla-slam",
+        "name": "Gorilla Slam",
+        "unidentifiedName": "Gorilla Slam",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/ape-fist.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "bludgeoning",
+          "dice": 1,
+          "die": "d8"
+         },
+         "traits": [
+          "Backswing",
+          "Forceful",
+          "Grapple",
+          "Nonlethal",
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "athletics",
+     "value": {
+      "success": "one-degree-better"
+     },
+     "valueType": "object",
+     "data": {
+      "predicate": [
+       "action:climb"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "e4dc5b635343f84548e54569",
+  "name": "Stance: Gorilla Stance (Gorilla Pound)",
+  "why": "\"gorilla slam unarmed attacks. These deal 1d8 bludgeoning damage\" weren't there; \"if you roll a success on an Athletics check to Climb, you get a critical success instead\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "gorilla-slam",
+        "name": "Gorilla Slam",
+        "unidentifiedName": "Gorilla Slam",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/unarmed-attacks/ape-fist.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "bludgeoning",
+          "dice": 1,
+          "die": "d8"
+         },
+         "traits": [
+          "Backswing",
+          "Forceful",
+          "Grapple",
+          "Nonlethal",
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "athletics",
+     "value": {
+      "success": "one-degree-better"
+     },
+     "valueType": "object",
+     "data": {
+      "predicate": [
+       "action:climb"
+      ]
+     }
+    }
+   }
+  ]
+ }
+]
