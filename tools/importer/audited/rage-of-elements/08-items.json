@@ -1,0 +1,1998 @@
+[
+ {
+  "id": "94604faf0fd183872843fe76",
+  "name": "Aeon Stone (Cymophane Cabochon)",
+  "why": "'+2 item bonus to Perception checks and DCs against Hide, Sneak, and Steal actions': it applied to every Perception check, and never to the DC",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:hide",
+       "action:sneak",
+       "action:steal"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "item",
+     "field": "perception",
+     "value": "2",
+     "predicate": [
+      {
+       "or": [
+        "action:hide",
+        "action:sneak",
+        "action:steal"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aeon Stone (Olivine Pendeloque)",
+  "from": "92f71722b79ec7f38e74ae0a",
+  "why": "Named by its record in this file: 'the calming urges impose a –1 status penalty to your attack rolls' for 1 minute",
+  "record": {
+   "description": "<p>The stone suppresses the triggering effect for 1 minute, but the calming urges impose a –1 status penalty to your attack rolls.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": "1"
+    }
+   ]
+  }
+ },
+ {
+  "id": "92f71722b79ec7f38e74ae0a",
+  "name": "Aeon Stone (Olivine Pendeloque)",
+  "why": "'The stone suppresses the triggering effect for 1 minute, but the calming urges impose a –1 status penalty to your attack rolls': nothing applied it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aeon Stone (Olivine Pendeloque)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b8a4c0e3c989d5bf7e0a375c",
+  "name": "Aeon Stone (Polished Pebble)",
+  "why": "'a +1 item bonus to saves and DCs against attempts to grapple or swallow you': it had no modifiers",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": "1",
+     "predicate": [
+      {
+       "or": [
+        "action:grapple",
+        "action:swallow-whole"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "item",
+     "field": "fortitude",
+     "value": "1",
+     "predicate": [
+      {
+       "or": [
+        "action:grapple",
+        "action:swallow-whole"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "item",
+     "field": "reflex",
+     "value": "1",
+     "predicate": [
+      {
+       "or": [
+        "action:grapple",
+        "action:swallow-whole"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f271c1d7735dfb583af60bd3",
+  "name": "Atmospheric Staff",
+  "why": "'When wielding this staff, you gain a +1 item bonus to saves against forced movement': it had no modifier",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": "1",
+     "predicate": [
+      "forced-movement"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b73c9c2e6ad4b8053834f32d",
+  "name": "Atmospheric Staff (Greater)",
+  "why": "'When wielding this staff, you gain a +1 item bonus to saves against forced movement': it had no modifier",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": "1",
+     "predicate": [
+      "forced-movement"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4f21b41ca908aedd8cdd6c55",
+  "name": "Atmospheric Staff (Lesser)",
+  "why": "'When wielding this staff, you gain a +1 item bonus to saves against forced movement': it had no modifier",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": "1",
+     "predicate": [
+      "forced-movement"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f73f719bf6439a95f461fff6",
+  "name": "Atmospheric Staff (Major)",
+  "why": "'When wielding this staff, you gain a +1 item bonus to saves against forced movement': it had no modifier",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": "1",
+     "predicate": [
+      "forced-movement"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f8f6b6ddc524b52ac1eb2b63",
+  "name": "Bloodburn Censer",
+  "why": "'the smoke deals your choice of fire or poison damage': the poison buttons rolled acid",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "\">2d6 persistent acid</record-link>",
+    "to": "\">2d6 persistent poison</record-link>",
+    "reason": "The text says 'your choice of fire or poison damage'; the button's type was mistaken in conversion"
+   },
+   {
+    "unlink": "data.description",
+    "find": "2d6 persistent poison"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 persistent poison",
+    "kind": "damage",
+    "formula": "2d6 poison",
+    "damageKind": "persistent"
+   },
+   {
+    "mend": "data.description",
+    "find": "\">4d6 acid Persistent</record-link>",
+    "to": "\">4d6 persistent poison</record-link>",
+    "reason": "The text says 'your choice of fire or poison damage'; the button's type was mistaken in conversion"
+   },
+   {
+    "unlink": "data.description",
+    "find": "4d6 persistent poison"
+   },
+   {
+    "button": "data.description",
+    "find": "4d6 persistent poison",
+    "kind": "damage",
+    "formula": "4d6 poison",
+    "damageKind": "persistent"
+   },
+   {
+    "mend": "data.description",
+    "find": "\">6d6 persistent acid</record-link>",
+    "to": "\">6d6 persistent poison</record-link>",
+    "reason": "The text says 'your choice of fire or poison damage'; the button's type was mistaken in conversion"
+   },
+   {
+    "unlink": "data.description",
+    "find": "6d6 persistent poison"
+   },
+   {
+    "button": "data.description",
+    "find": "6d6 persistent poison",
+    "kind": "damage",
+    "formula": "6d6 poison",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "ac0781a0e16d3517d58a56e4",
+  "name": "Broadleaf Shield",
+  "why": "'you gain resistance 3 to a damage type depending on the shield's color. This resistance doubles while you have the shield raised': the color was never asked, so there was no resistance",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the shield's color.",
+     "flag": "broadleafShield",
+     "options": [
+      {
+       "_id": "27ace7670651220ae54623d8",
+       "name": "Pink (void resistance)",
+       "label": "Pink (void resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "void",
+        "value": []
+       }
+      },
+      {
+       "_id": "1571590dbf41f9ae5f8eb444",
+       "name": "Green (fire resistance)",
+       "label": "Green (fire resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      },
+      {
+       "_id": "ff1b6b5b0495eba6a4fdaca7",
+       "name": "Orange (poison resistance)",
+       "label": "Orange (poison resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "poison",
+        "value": []
+       }
+      },
+      {
+       "_id": "3004b23b8291c5454d90c0fa",
+       "name": "Brown (cold resistance)",
+       "label": "Brown (cold resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.flags.broadleafShield 3"
+     },
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.flags.broadleafShield 6",
+      "predicate": [
+       "self:shield:raised"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "01f7e14d2f3c680ee031bde9",
+  "name": "Broadleaf Shield (Greater)",
+  "why": "'you gain resistance 4 to a damage type depending on the shield's color. This resistance doubles while you have the shield raised': the color was never asked, so there was no resistance",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the shield's color.",
+     "flag": "broadleafShield",
+     "options": [
+      {
+       "_id": "1b54c3fba0f06f31fff4af0b",
+       "name": "Pink (void resistance)",
+       "label": "Pink (void resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "void",
+        "value": []
+       }
+      },
+      {
+       "_id": "1d62b1c1ebdd918baf5e81e5",
+       "name": "Green (fire resistance)",
+       "label": "Green (fire resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      },
+      {
+       "_id": "75215c83918acf3b7083a99e",
+       "name": "Orange (poison resistance)",
+       "label": "Orange (poison resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "poison",
+        "value": []
+       }
+      },
+      {
+       "_id": "57d930174ea52b8a6d5b8a72",
+       "name": "Brown (cold resistance)",
+       "label": "Brown (cold resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.flags.broadleafShield 4"
+     },
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.flags.broadleafShield 8",
+      "predicate": [
+       "self:shield:raised"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c4eeb7c2cebb13d361b454fd",
+  "name": "Broadleaf Shield (Major)",
+  "why": "'you gain resistance 5 to a damage type depending on the shield's color. This resistance doubles while you have the shield raised': the color was never asked, so there was no resistance",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the shield's color.",
+     "flag": "broadleafShield",
+     "options": [
+      {
+       "_id": "865900e28aa82570becafcd0",
+       "name": "Pink (void resistance)",
+       "label": "Pink (void resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "void",
+        "value": []
+       }
+      },
+      {
+       "_id": "2e2406fd0dfc675dc274bce6",
+       "name": "Green (fire resistance)",
+       "label": "Green (fire resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      },
+      {
+       "_id": "23ae69a5a35f55b720156e03",
+       "name": "Orange (poison resistance)",
+       "label": "Orange (poison resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "poison",
+        "value": []
+       }
+      },
+      {
+       "_id": "f9b4bdd95434e54d9b57d1b0",
+       "name": "Brown (cold resistance)",
+       "label": "Brown (cold resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.flags.broadleafShield 5"
+     },
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.flags.broadleafShield 10",
+      "predicate": [
+       "self:shield:raised"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "65c8aa55bf9323633948f8ef",
+  "name": "Broadleaf Shield (True)",
+  "why": "'you gain resistance 6 to a damage type depending on the shield's color. This resistance doubles while you have the shield raised': the color was never asked, so there was no resistance",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the shield's color.",
+     "flag": "broadleafShield",
+     "options": [
+      {
+       "_id": "fc638af3c5c3040ede1f9a46",
+       "name": "Pink (void resistance)",
+       "label": "Pink (void resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "void",
+        "value": []
+       }
+      },
+      {
+       "_id": "5ec697510558bf0409745925",
+       "name": "Green (fire resistance)",
+       "label": "Green (fire resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      },
+      {
+       "_id": "75c2f6711c51200d52950917",
+       "name": "Orange (poison resistance)",
+       "label": "Orange (poison resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "poison",
+        "value": []
+       }
+      },
+      {
+       "_id": "0163d1bfb709c07413136f3f",
+       "name": "Brown (cold resistance)",
+       "label": "Brown (cold resistance)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.flags.broadleafShield 6"
+     },
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "",
+      "value": "@record.data.flags.broadleafShield 12",
+      "predicate": [
+       "self:shield:raised"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Candle of Inflamed Passions",
+  "from": "2d0b3730e3f68c9861c85e89",
+  "why": "Given by the aura in this file: 'Creatures in the area take a -1 status penalty to saving throws against emotion effects.'",
+  "record": {
+   "description": "<p>Creatures in the area take a -1 status penalty to saving throws against emotion effects.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "emotion"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Candle of Inflamed Passions",
+  "from": "2d0b3730e3f68c9861c85e89",
+  "why": "'creatures within 10 feet of the candle'; 'the candle burns for 10 minutes'",
+  "record": {
+   "description": "<p>Creatures in the area take a -1 status penalty to saving throws against emotion effects. Once lit, the candle burns for 10 minutes.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "10",
+      "color": "#b3262a",
+      "faction": "all",
+      "effectId": "351678a955ac7ce85cbf61ec"
+     }
+    },
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "emotion"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "2d0b3730e3f68c9861c85e89",
+  "name": "Candle of Inflamed Passions",
+  "why": "'Creatures in the area take a -1 status penalty to saving throws against emotion effects.': nothing applied it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Candle of Inflamed Passions"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Captivating Rosebud",
+  "from": "85ba4228b998cad90e51f73a",
+  "why": "Named by its record in this file: '–1 status penalty to Perception checks for 10 minutes', –2 on a failure",
+  "record": {
+   "description": "<p>The creature takes a –1 status penalty to Perception checks for 10 minutes, or a –2 penalty on a failure or critical failure.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.captivatingRosebud",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the result of the Will save.",
+      "valueType": "number",
+      "choices": [
+       {
+        "label": "Success (-1)",
+        "value": 1
+       },
+       {
+        "label": "Failure or Critical Failure (-2)",
+        "value": 2
+       }
+      ]
+     }
+    },
+    {
+     "type": "perceptionPenalty-status",
+     "field": "",
+     "value": "@record.data.effects.captivatingRosebud"
+    }
+   ]
+  }
+ },
+ {
+  "id": "85ba4228b998cad90e51f73a",
+  "name": "Captivating Rosebud",
+  "why": "'The creature takes a –1 status penalty to Perception checks for 10 minutes. Failure As success, but a –2 penalty': nothing applied it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Captivating Rosebud"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4b3fbdf5cbc4c388cc7dbd13",
+  "name": "Carver-cutter",
+  "why": "'You get a +2 item bonus to Crafting checks for woodworking'; 'This Strike deals an additional 2d6 damage, and on a hit, the creature is Clumsy 1 for 1 minute': neither was there; Chop Down is a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "chop-down"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6",
+     "itemOnly": true,
+     "predicate": [
+      "chop-down"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "Chop Down: the creature is clumsy 1 for 1 minute.",
+     "itemOnly": true,
+     "outcome": "success,criticalSuccess",
+     "predicate": [
+      "chop-down"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "crafting",
+     "value": "2",
+     "active": false,
+     "name": "Carving Chisel (woodworking)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4434385be4bb5aab3a5cbb14",
+  "name": "Carver-cutter (Greater)",
+  "why": "'You get a +2 item bonus to Crafting checks for woodworking'; 'This Strike deals an additional 3d6 damage, and on a hit, the creature is Clumsy 1 for 1 minute': neither was there; Chop Down is a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "chop-down"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "3d6",
+     "itemOnly": true,
+     "predicate": [
+      "chop-down"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "Chop Down: the creature is clumsy 1 for 1 minute.",
+     "itemOnly": true,
+     "outcome": "success,criticalSuccess",
+     "predicate": [
+      "chop-down"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "crafting",
+     "value": "2",
+     "active": false,
+     "name": "Carving Chisel (woodworking)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8d7398d1557a551341a99cae",
+  "name": "Carver-cutter (Major)",
+  "why": "'You get a +2 item bonus to Crafting checks for woodworking'; 'This Strike deals an additional 3d6 damage, and on a hit, the creature is Clumsy 1 for 1 minute': neither was there; Chop Down is a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "chop-down"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "3d6",
+     "itemOnly": true,
+     "predicate": [
+      "chop-down"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "Chop Down: the creature is clumsy 1 for 1 minute.",
+     "itemOnly": true,
+     "outcome": "success,criticalSuccess",
+     "predicate": [
+      "chop-down"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "crafting",
+     "value": "2",
+     "active": false,
+     "name": "Carving Chisel (woodworking)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "00ac37d5a30e5d74eeeac00e",
+  "name": "Carver-cutter (True)",
+  "why": "'You get a +3 item bonus to Crafting checks for woodworking'; 'This Strike deals an additional 4d6 damage, and on a hit, the creature is Clumsy 1 for 1 minute': neither was there; Chop Down is a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "chop-down"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "4d6",
+     "itemOnly": true,
+     "predicate": [
+      "chop-down"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "attack-roll",
+     "value": "Chop Down: the creature is clumsy 1 for 1 minute.",
+     "itemOnly": true,
+     "outcome": "success,criticalSuccess",
+     "predicate": [
+      "chop-down"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "crafting",
+     "value": "3",
+     "active": false,
+     "name": "Carving Chisel (woodworking)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "05aeec332fc9b1079f5f2501",
+  "name": "Conch of Otherworldly Seas",
+  "why": "'a +2 item bonus to Performance checks attempted while using it' waited on a roll option nothing turned on: it's a toggle now",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Chord of Protection",
+  "from": "7eb64c8c4661d137a2db7f90",
+  "why": "Named by its record in this file: 'The target gains a +2 status bonus to AC against the triggering attack'",
+  "record": {
+   "description": "<p>The target gains a +2 status bonus to AC against the triggering attack.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": "2"
+    }
+   ]
+  }
+ },
+ {
+  "id": "7eb64c8c4661d137a2db7f90",
+  "name": "Resonant Guitar",
+  "why": "'a +2 item bonus to Performance checks attempted while using it' waited on a roll option nothing turned on: it's a toggle now; 'The target gains a +2 status bonus to AC against the triggering attack' had no effect",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Chord of Protection"
+    }
+   }
+  ]
+ },
+ {
+  "id": "499738b31804b47fb40105ab",
+  "name": "Curious Teardrop",
+  "why": "'You receive a +4 status bonus to your saving throw against the triggering effect' (an emotion or metal effect): it had no modifier",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": "4",
+     "active": false,
+     "name": "Reflect Emotions"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4f307d5523429657286b2b4c",
+  "name": "Fan of Soothing Winds",
+  "why": "'Frequency once per day per bead', with six beads",
+  "ops": [
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 6,
+     "value": 6,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd1109afec9794e223bfe7ee",
+  "name": "Fan of Soothing Winds (Greater)",
+  "why": "'Frequency once per day per bead', with six beads",
+  "ops": [
+   {
+    "set": "data.uses",
+    "to": {
+     "max": 6,
+     "value": 6,
+     "autoDestroy": false
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Ferrofluid Urchin (Greater)",
+  "from": "9c2aefbb0ef20f76d9929f49",
+  "why": "Named by its record in this file: 'You gain resistance 10 to the triggering damage' (physical)",
+  "record": {
+   "description": "<p>You gain resistance 10 to the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "physical 10"
+    }
+   ]
+  }
+ },
+ {
+  "id": "9c2aefbb0ef20f76d9929f49",
+  "name": "Ferrofluid Urchin (Greater)",
+  "why": "'You gain resistance 10 to the triggering damage': nothing applied it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ferrofluid Urchin (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Ferrofluid Urchin (Lesser)",
+  "from": "02c6002a243b8a04b4761dcc",
+  "why": "Named by its record in this file: 'You gain resistance 3 to the triggering damage' (physical)",
+  "record": {
+   "description": "<p>You gain resistance 3 to the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "physical 3"
+    }
+   ]
+  }
+ },
+ {
+  "id": "02c6002a243b8a04b4761dcc",
+  "name": "Ferrofluid Urchin (Lesser)",
+  "why": "'You gain resistance 3 to the triggering damage': nothing applied it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ferrofluid Urchin (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Ferrofluid Urchin (Moderate)",
+  "from": "d60ff12393e92a0ce3d535e9",
+  "why": "Named by its record in this file: 'You gain resistance 6 to the triggering damage' (physical)",
+  "record": {
+   "description": "<p>You gain resistance 6 to the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "physical 6"
+    }
+   ]
+  }
+ },
+ {
+  "id": "d60ff12393e92a0ce3d535e9",
+  "name": "Ferrofluid Urchin (Moderate)",
+  "why": "'You gain resistance 6 to the triggering damage': nothing applied it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ferrofluid Urchin (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1f96c462b6101e4916c7488d",
+  "name": "Gate Attenuator",
+  "why": "'If you're a kineticist, the attenuator grants you a +1 item bonus to your impulse attack modifier': it had no modifier",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": "1",
+     "predicate": [
+      "item:trait:impulse",
+      "class:kineticist"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "745ca91be524512eec91f020",
+  "name": "Gate Attenuator (Greater)",
+  "why": "'If you're a kineticist, the attenuator grants you a +2 item bonus to your impulse attack modifier': it had no modifier",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": "2",
+     "predicate": [
+      "item:trait:impulse",
+      "class:kineticist"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "293c8e0692d7309bbcd63207",
+  "name": "Gate Attenuator (Major)",
+  "why": "'If you're a kineticist, the attenuator grants you a +2 item bonus to your impulse attack modifier': it had no modifier",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": "2",
+     "predicate": [
+      "item:trait:impulse",
+      "class:kineticist"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Globe of Shrouds",
+  "from": "e2fee45f1112a5b0814213c3",
+  "why": "Given by the aura in this file: 'An ally in the aura is concealed and gains a +2 status bonus to Stealth checks.'",
+  "record": {
+   "description": "<p>An ally in the aura is concealed and gains a +2 status bonus to Stealth checks.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "stealth",
+     "value": "2"
+    },
+    {
+     "type": "addEffect",
+     "field": "",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Globe of Shrouds",
+  "from": "e2fee45f1112a5b0814213c3",
+  "why": "'a hazy 20-foot emanation'",
+  "record": {
+   "description": "<p>An ally in the aura is concealed and gains a +2 status bonus to Stealth checks. Any enemy in the aura that is or becomes invisible appears as a translucent shape to you and your allies.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "20",
+      "color": "#8a8f98",
+      "faction": "friend",
+      "effectId": "998bfc2b85e7e4aef9b265a8"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "e2fee45f1112a5b0814213c3",
+  "name": "Globe of Shrouds",
+  "why": "'An ally in the aura is concealed and gains a +2 status bonus to Stealth checks.': nothing applied it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Globe of Shrouds"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2b29b4539facf6d18a489a84",
+  "name": "Jann's Prism",
+  "why": "'While holding the prism to your eye ... a +2 item bonus to visual Perception checks' waited on a roll option nothing turned on: it's a toggle now",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "janns-prism"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "janns-prism"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "82e011fb970fa49abd443aee",
+  "name": "Jabali's Dice",
+  "why": "'granting a +2 item bonus to your Games Lore check': it had no modifier",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "games lore",
+     "value": "2"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Lash Out!",
+  "from": "daefe6db8847627c5edfffce",
+  "why": "Named by its records in this file: 'Creatures in the aura and in the same body of water as the ship take a -2 circumstance penalty to Athletics checks to Swim.'",
+  "record": {
+   "description": "<p>Creatures in the aura and in the same body of water as the ship take a -2 circumstance penalty to Athletics checks to Swim.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillPenalty-circumstance",
+     "field": "athletics",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "action:swim"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "daefe6db8847627c5edfffce",
+  "name": "Kraken Figurehead",
+  "why": "'Creatures in the aura and in the same body of water as the ship take a -2 circumstance penalty to Athletics checks to Swim.': nothing applied it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Lash Out!"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6a3a1a22ce5f9f06ee85c479",
+  "name": "Kraken Figurehead (Wracking)",
+  "why": "'Creatures in the aura and in the same body of water as the ship take a -2 circumstance penalty to Athletics checks to Swim.': nothing applied it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Lash Out!"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e769e9bca9b2d0e963f4c22b",
+  "name": "Lionfish Spear (Greater)",
+  "why": "'Strikes with this weapon deal an additional 1d6 poison damage': it was added to every Strike",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.itemOnly",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "96312b5f5ffda0dad8fa4934",
+  "name": "Obsidian Edge",
+  "why": "'2d6 fire damage and 2d6 piercing damage': written so both types roll; 'Strikes with this gun sword deal 1 extra fire damage' was missing",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "2d6 fire damage and 2d6 piercing damage"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 fire damage and 2d6 piercing damage",
+    "kind": "damage",
+    "formula": "2d6 fire + 2d6 piercing"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1 fire",
+     "damageType": "fire",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "91e41be28a2dccbad4f6e088",
+  "name": "Obsidian Edge (Greater)",
+  "why": "'3d6 fire damage and 2d6 piercing damage': written so both types roll",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "3d6 fire damage and 2d6 piercing damage"
+   },
+   {
+    "button": "data.description",
+    "find": "3d6 fire damage and 2d6 piercing damage",
+    "kind": "damage",
+    "formula": "3d6 fire + 2d6 piercing"
+   }
+  ]
+ },
+ {
+  "id": "0de78a3b58b56aa7268f44d9",
+  "name": "Obsidian Edge (Major)",
+  "why": "'4d6 fire damage and 3d6 piercing damage': written so both types roll",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "4d6 fire damage and 3d6 piercing damage"
+   },
+   {
+    "button": "data.description",
+    "find": "4d6 fire damage and 3d6 piercing damage",
+    "kind": "damage",
+    "formula": "4d6 fire + 3d6 piercing"
+   }
+  ]
+ },
+ {
+  "id": "16efc63f00bbc7520012e12f",
+  "name": "Obsidian Edge (True)",
+  "why": "'5d6 fire damage and 4d6 piercing damage': written so both types roll",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "5d6 fire damage and 4d6 piercing damage"
+   },
+   {
+    "button": "data.description",
+    "find": "5d6 fire damage and 4d6 piercing damage",
+    "kind": "damage",
+    "formula": "5d6 fire + 4d6 piercing"
+   }
+  ]
+ },
+ {
+  "id": "ead87822317c3b4beff76e8c",
+  "name": "Octopus Potion (Greater)",
+  "why": "'the target takes bludgeoning damage equal to the potion's level': the button had no amount",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "</record-link> #added Effect to determine",
+    "to": "</record-link> to determine",
+    "reason": "'#added Effect' is the roll's label left behind by the conversion"
+   },
+   {
+    "unlink": "data.description",
+    "find": "bludgeoning damage"
+   },
+   {
+    "button": "data.description",
+    "find": "bludgeoning damage",
+    "kind": "damage",
+    "formula": "13 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "c92a4affd8b7beb7b129d21c",
+  "name": "Octopus Potion (Lesser)",
+  "why": "'the target takes bludgeoning damage equal to the potion's level': the button had no amount",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "</record-link> #added Effect to determine",
+    "to": "</record-link> to determine",
+    "reason": "'#added Effect' is the roll's label left behind by the conversion"
+   },
+   {
+    "unlink": "data.description",
+    "find": "bludgeoning damage"
+   },
+   {
+    "button": "data.description",
+    "find": "bludgeoning damage",
+    "kind": "damage",
+    "formula": "6 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "b9d8a1dcf5312e3703d4f6fc",
+  "name": "Octopus Potion (Moderate)",
+  "why": "'the target takes bludgeoning damage equal to the potion's level': the button had no amount",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "</record-link> #added Effect to determine",
+    "to": "</record-link> to determine",
+    "reason": "'#added Effect' is the roll's label left behind by the conversion"
+   },
+   {
+    "unlink": "data.description",
+    "find": "bludgeoning damage"
+   },
+   {
+    "button": "data.description",
+    "find": "bludgeoning damage",
+    "kind": "damage",
+    "formula": "9 bludgeoning"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Rhyton of the Radiant Ifrit (Toast!)",
+  "from": "9a014d95f237064722dec146",
+  "why": "Named by its record in this file: 'You gain a +2 item bonus to Deception, Diplomacy, or Intimidation checks against those creatures for 1 hour.'",
+  "record": {
+   "description": "<p>You gain a +2 item bonus to Deception, Diplomacy, or Intimidation checks against those creatures for 1 hour.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "deception",
+     "value": "2"
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "diplomacy",
+     "value": "2"
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "intimidation",
+     "value": "2"
+    }
+   ]
+  }
+ },
+ {
+  "id": "9a014d95f237064722dec146",
+  "name": "Rhyton of the Radiant Ifrit",
+  "why": "'You gain a +2 item bonus to Deception, Diplomacy, or Intimidation checks against those creatures for 1 hour.': nothing applied it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rhyton of the Radiant Ifrit (Toast!)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "02e511152d62867378679112",
+  "name": "Robe of Stone",
+  "why": "'you gain imprecise tremorsense in a radius of 10 feet': it had no modifier",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "sense",
+     "modifierType": "none",
+     "field": "",
+     "value": "Tremorsense (Imprecise) 10 feet"
+    }
+   }
+  ]
+ },
+ {
+  "id": "33a08992e3405c2c62d7291e",
+  "name": "Rustbringer",
+  "why": "'On Strikes against a creature that's primarily made of metal, it gains the deadly d10 trait'",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "deadly-d10",
+     "itemOnly": true,
+     "predicate": [
+      "target:trait:metal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a14aa49a53539e11517156a3",
+  "name": "Rustbringer (Greater)",
+  "why": "'On Strikes against a creature that's primarily made of metal, it gains the deadly d10 trait'",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "deadly-d10",
+     "itemOnly": true,
+     "predicate": [
+      "target:trait:metal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "65a02d3291eac6bd310a1def",
+  "name": "Scalding Gauntlets",
+  "why": "'A creature you grab or restrain while wearing the gauntlets must succeed at a Fortitude save or take persistent fire damage and be Sickened 1': nothing showed it on a Grapple",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "athletics",
+     "value": "The creature must succeed at a DC 26 Fortitude save or take 2d6 persistent fire damage and be sickened 1 (temporarily immune to being sickened by scalding gauntlets for 1 hour).",
+     "outcome": "success,criticalSuccess",
+     "predicate": [
+      "action:grapple"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "fbafb50811d291b48cdc9ee4",
+  "name": "Scalding Gauntlets (Greater)",
+  "why": "'A creature you grab or restrain while wearing the gauntlets must succeed at a Fortitude save or take persistent fire damage and be Sickened 1': nothing showed it on a Grapple",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "athletics",
+     "value": "The creature must succeed at a DC 28 Fortitude save or take 2d6 persistent fire damage and be sickened 1 (temporarily immune to being sickened by scalding gauntlets for 1 hour).",
+     "outcome": "success,criticalSuccess",
+     "predicate": [
+      "action:grapple"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2e7d207c1732598758d6c528",
+  "name": "Scalding Gauntlets (Major)",
+  "why": "'A creature you grab or restrain while wearing the gauntlets must succeed at a Fortitude save or take persistent fire damage and be Sickened 1': nothing showed it on a Grapple",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "athletics",
+     "value": "The creature must succeed at a DC 32 Fortitude save or take 3d6 persistent fire damage and be sickened 1 (temporarily immune to being sickened by scalding gauntlets for 1 hour).",
+     "outcome": "success,criticalSuccess",
+     "predicate": [
+      "action:grapple"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4c93b841fea4d002053afd6b",
+  "name": "Scalding Gauntlets (True)",
+  "why": "'A creature you grab or restrain while wearing the gauntlets must succeed at a Fortitude save or take persistent fire damage and be Sickened 1': nothing showed it on a Grapple",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "athletics",
+     "value": "The creature must succeed at a DC 36 Fortitude save or take 4d6 persistent fire damage and be sickened 1 (temporarily immune to being sickened by scalding gauntlets for 1 hour).",
+     "outcome": "success,criticalSuccess",
+     "predicate": [
+      "action:grapple"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8f148107c870af8564ad391b",
+  "name": "Sharkskin Robe",
+  "why": "'grants you a swim Speed equal to your land Speed': it had none",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speed",
+     "modifierType": "none",
+     "field": "swim",
+     "value": "land"
+    }
+   }
+  ]
+ },
+ {
+  "id": "52ea1abd03a55b29af506eb5",
+  "name": "Sparkshade Parasol",
+  "why": "'gaining fire resistance 20 against the triggering effect' waited on a roll option nothing turned on: it's a toggle now",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "sparkshade-parasol"
+   }
+  ]
+ },
+ {
+  "id": "7713799389d02f227095ce2e",
+  "name": "Spellsap Grenade",
+  "why": "'deals 3d4 slashing damage and 3 splash damage': the weapon rolled 1d6 with no splash; a bomb is a martial weapon with a 20-foot range increment",
+  "ops": [
+   {
+    "set": "data.damage.dice",
+    "to": 3
+   },
+   {
+    "set": "data.damage.die",
+    "to": "d4"
+   },
+   {
+    "set": "data.splashDamage",
+    "to": 3
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Martial"
+   },
+   {
+    "set": "data.group",
+    "to": "Bomb"
+   },
+   {
+    "set": "data.range",
+    "to": 20
+   },
+   {
+    "unlink": "data.description",
+    "find": "3"
+   },
+   {
+    "mend": "data.description",
+    "find": "3 damage. You gain",
+    "to": "3 slashing splash damage. You gain",
+    "reason": "The conversion dropped the button's type (splash)"
+   }
+  ]
+ },
+ {
+  "id": "ae43a11fc4bbc16e4fcbe5c1",
+  "name": "Spellsap Grenade (Greater)",
+  "why": "'deals 4d4 slashing damage and 4 splash damage': the weapon rolled 1d6 with no splash; a bomb is a martial weapon with a 20-foot range increment",
+  "ops": [
+   {
+    "set": "data.damage.dice",
+    "to": 4
+   },
+   {
+    "set": "data.damage.die",
+    "to": "d4"
+   },
+   {
+    "set": "data.splashDamage",
+    "to": 4
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Martial"
+   },
+   {
+    "set": "data.group",
+    "to": "Bomb"
+   },
+   {
+    "set": "data.range",
+    "to": 20
+   },
+   {
+    "unlink": "data.description",
+    "find": "4"
+   },
+   {
+    "mend": "data.description",
+    "find": "4 damage. You gain",
+    "to": "4 slashing splash damage. You gain",
+    "reason": "The conversion dropped the button's type (splash)"
+   }
+  ]
+ },
+ {
+  "id": "897bfd1b5e98a8c54173938d",
+  "name": "Staff of Metal",
+  "why": "'a +1 circumstance bonus to the attack roll if the target is wearing metal armor or is primarily made of metal': offered on the staff's Strikes",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": "1",
+     "itemOnly": true,
+     "active": false,
+     "name": "Staff of Metal (vs metal)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2a93034d7088fb08aedc727e",
+  "name": "Staff of Metal (Greater)",
+  "why": "'a +1 circumstance bonus to the attack roll if the target is wearing metal armor or is primarily made of metal': offered on the staff's Strikes",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": "1",
+     "itemOnly": true,
+     "active": false,
+     "name": "Staff of Metal (vs metal)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ad12f4f0f1c450af13cbf471",
+  "name": "Staff of Metal (Major)",
+  "why": "'a +1 circumstance bonus to the attack roll if the target is wearing metal armor or is primarily made of metal': offered on the staff's Strikes",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": "1",
+     "itemOnly": true,
+     "active": false,
+     "name": "Staff of Metal (vs metal)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e45dbea2dcf539e2bce1c66b",
+  "name": "Tales in Timber",
+  "why": "'wooden breastplate' is 2 Bulk; 'If you stand still, you gain a +2 item bonus to Deception checks and DCs to appear as an inanimate wooden statue'",
+  "ops": [
+   {
+    "set": "data.bulk",
+    "to": {
+     "value": 2
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "deception",
+     "value": "2",
+     "active": false,
+     "name": "Statue Disguise"
+    }
+   }
+  ]
+ },
+ {
+  "id": "675f22548f0895fa2bf0b01a",
+  "name": "Tales in Timber (Greater)",
+  "why": "'wooden breastplate' is 2 Bulk; 'If you stand still, you gain a +2 item bonus to Deception checks and DCs to appear as an inanimate wooden statue'",
+  "ops": [
+   {
+    "set": "data.bulk",
+    "to": {
+     "value": 2
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "deception",
+     "value": "2",
+     "active": false,
+     "name": "Statue Disguise"
+    }
+   }
+  ]
+ },
+ {
+  "id": "21cd3eed9490a4d1aab47ec9",
+  "name": "Tales in Timber (Major)",
+  "why": "'wooden breastplate' is 2 Bulk; 'If you stand still, you gain a +2 item bonus to Deception checks and DCs to appear as an inanimate wooden statue'",
+  "ops": [
+   {
+    "set": "data.bulk",
+    "to": {
+     "value": 2
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "deception",
+     "value": "2",
+     "active": false,
+     "name": "Statue Disguise"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Thawing Candle",
+  "from": "776ad27ec51d9b3de5ed3def",
+  "why": "'creatures within 10 feet of the candle'; 'the candle burns for 10 minutes'",
+  "record": {
+   "description": "<p>Creatures in the area gain cold resistance 10. Once lit, the candle burns for 10 minutes.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "10",
+      "color": "#d9772b",
+      "faction": "all",
+      "effectId": "2e99fe20944e0810abe8fd83"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "cold 10"
+    }
+   ]
+  }
+ },
+ {
+  "id": "776ad27ec51d9b3de5ed3def",
+  "name": "Thawing Candle",
+  "why": "'Creatures in the area gain cold resistance 10.' within 10 feet: only a plain effect was there, no aura",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Thawing Candle"
+    }
+   }
+  ]
+ },
+ {
+  "id": "03012cfcaeb6140d653ee6ae",
+  "name": "Therapeutic Snap Peas",
+  "why": "'regain 4d8+10 Hit Points': the button dealt damage",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "4d8+10 Hit Points"
+   },
+   {
+    "button": "data.description",
+    "find": "4d8+10 Hit Points",
+    "kind": "heal",
+    "formula": "4d8+10"
+   }
+  ]
+ },
+ {
+  "id": "bb30b4038ae025104504b144",
+  "name": "Zuhra's Gloves",
+  "why": "'a +3 item bonus to your Reflex DC against attempts to Disarm'; 'You lose the gloves' item bonus until the barrier ends' is a toggle",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "wall-of-metal"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "item",
+     "field": "reflex",
+     "value": "3",
+     "predicate": [
+      "action:disarm",
+      {
+       "not": "wall-of-metal"
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

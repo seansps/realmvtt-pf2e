@@ -1,0 +1,655 @@
+[
+ {
+  "new": "effects",
+  "name": "Tear Teeth",
+  "from": "d2399810826b30d7531ccf2c",
+  "why": "\"until the bleeding ends, if the creature would become invisible, it becomes concealed instead\"",
+  "record": {
+   "description": "<p>Until the bleeding ends, if you would become invisible, you become concealed instead.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "id": "d2399810826b30d7531ccf2c",
+  "name": "Blood Red Bludgeon",
+  "why": "\"The bleed damage the creature takes is two dice instead of one\": the Tear Teeth switch changed nothing",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "tear-teeth"
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "2d4 bleed-persistent",
+     "slug": "blood-red-bleed-torn",
+     "critical": true,
+     "itemOnly": true,
+     "predicate": [
+      "tear-teeth"
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tear Teeth"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3f736be1a7462d4d9aa341d1",
+  "name": "Blood Red Bludgeon (Greater)",
+  "why": "\"The bleed damage the creature takes is two dice instead of one\": the Tear Teeth switch changed nothing",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "tear-teeth"
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "2d8 bleed-persistent",
+     "slug": "blood-red-bleed-torn",
+     "critical": true,
+     "itemOnly": true,
+     "predicate": [
+      "tear-teeth"
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tear Teeth"
+    }
+   }
+  ]
+ },
+ {
+  "id": "32afd9dc5b3679a3f9edf563",
+  "name": "Deck of Knaves",
+  "why": "\"when using these cards to entertain others\": the bonuses waited for an option nothing sets, now the player ticks them; the shuffle has \"the effects of Blur\", which is concealment",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[1].data.active",
+    "to": false
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Concealed"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Eversweep (Greater)",
+  "from": "2f9d1c727ad2ea4b2b68323b",
+  "why": "\"wards the space for 24 hours ... Creatures that live in the space or that are invited in gain a +1 circumstance bonus to Will saving throws\"",
+  "record": {
+   "description": "<p>You gain a +1 circumstance bonus to Will saving throws for as long as you remain in the cleaned area.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "saveBonus-circumstance",
+     "field": "will",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "2f9d1c727ad2ea4b2b68323b",
+  "name": "Eversweep (Greater)",
+  "why": "The ward had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Eversweep (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Fairy Glitter",
+  "from": "8dfccdd2e0b672ecc3b76ba1",
+  "why": "\"You gain a +1 item bonus to Diplomacy and Intimidation checks against creatures affected by your glitter\", \"persists ... for 24 hours\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to Diplomacy and Intimidation checks against creatures affected by your glitter. For the first 8 hours, glitter spreads to any creature that touches you.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "diplomacy",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "target:effect:fairy-glitter-spread"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "intimidation",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "target:effect:fairy-glitter-spread"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fairy Glitter (Spread)",
+  "from": "8dfccdd2e0b672ecc3b76ba1",
+  "why": "\"glitter spreads to that creature\", \"persists on you and those you spread it to for 24 hours\"",
+  "record": {
+   "description": "<p>You're covered in fairy glitter. It lasts until you spend 10 minutes cleaning every speck from your person.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "id": "8dfccdd2e0b672ecc3b76ba1",
+  "name": "Fairy Glitter",
+  "why": "Its bonuses had no effect, and using it offered to make you concealed (\"easy to notice unless purposefully concealed\" is not the condition)",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Concealed"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fairy Glitter"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fairy Glitter (Spread)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "634d324e5ffa5f40161ca149",
+  "name": "Hunting Horn Bow",
+  "why": "\"+1 striking shortbow\": a weapon with runes is magical",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Deadly d10",
+     "Magical"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Jester's Bell - Weapon",
+  "from": "360ed5440c0ae3eb92f90dd4",
+  "why": "\"they take a -1 item penalty to skill checks or Strikes that target creatures that aren't you until the start of your next turn\"",
+  "record": {
+   "description": "<p>You take a –1 item penalty to skill checks or Strikes that target creatures other than the bell's wielder.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "attackPenalty-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "not": "target:effect:jesters-bell-weapon-wielder"
+       }
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "not": "target:effect:jesters-bell-weapon-wielder"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Jester's Bell - Weapon (Wielder)",
+  "from": "360ed5440c0ae3eb92f90dd4",
+  "why": "\"creatures that aren't you\": marks the wielder, so the penalty leaves out Strikes against them",
+  "record": {
+   "description": "<p>A creature you struck with your laughing weapon takes no penalty against you.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": []
+  }
+ },
+ {
+  "id": "360ed5440c0ae3eb92f90dd4",
+  "name": "Jester's Bell",
+  "why": "\"Weapon ... Your next Strike causes the target to become irate with you\": had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jester's Bell - Weapon"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jester's Bell - Weapon (Wielder)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "266c06f0725c0c086a617e17",
+  "name": "Jester's Bell (Greater)",
+  "why": "\"Weapon ... Your next Strike causes the target to become irate with you\": had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jester's Bell - Weapon"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jester's Bell - Weapon (Wielder)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2a19708bf7f1bc65e0e621a6",
+  "name": "Jester's Bell (Major)",
+  "why": "\"Weapon ... Your next Strike causes the target to become irate with you\": had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jester's Bell - Weapon"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jester's Bell - Weapon (Wielder)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "blistering invective",
+    "kind": "link",
+    "type": "spells",
+    "name": "Blistering Invective"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Magic Mushroom (Wild)",
+  "from": "cbea0402f34817ac65190b8c",
+  "why": "\"roll twice on the following table ...; you gain both effects for 10 minutes\", \"Double the effect of the mushroom rolled\"",
+  "record": {
+   "description": "<p>You gain the effects of the two mushrooms rolled.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.magicMushroomWildFirst",
+     "value": {
+      "prompt": "Select the first mushroom rolled (not a 6).",
+      "choices": [
+       {
+        "label": "Bigger",
+        "value": "{\"mult\":1,\"deception\":\"0\",\"intimidation\":\"0\",\"diplomacy\":\"0\"}"
+       },
+       {
+        "label": "Cannier",
+        "value": "{\"mult\":1,\"deception\":1,\"intimidation\":\"0\",\"diplomacy\":\"0\",\"is_deception\":\"self:effect:magic-mushroom-wild\"}"
+       },
+       {
+        "label": "Smaller",
+        "value": "{\"mult\":1,\"deception\":\"0\",\"intimidation\":\"0\",\"diplomacy\":\"0\"}"
+       },
+       {
+        "label": "Spicier",
+        "value": "{\"mult\":1,\"deception\":\"0\",\"intimidation\":1,\"diplomacy\":\"0\",\"is_intimidation\":\"self:effect:magic-mushroom-wild\"}"
+       },
+       {
+        "label": "Sweeter",
+        "value": "{\"mult\":1,\"deception\":\"0\",\"intimidation\":\"0\",\"diplomacy\":1,\"is_diplomacy\":\"self:effect:magic-mushroom-wild\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.magicMushroomWildSecond",
+     "value": {
+      "prompt": "Select the second result.",
+      "choices": [
+       {
+        "label": "Bigger",
+        "value": "{\"mult\":1,\"deception\":\"0\",\"intimidation\":\"0\",\"diplomacy\":\"0\"}"
+       },
+       {
+        "label": "Cannier",
+        "value": "{\"mult\":1,\"deception\":1,\"intimidation\":\"0\",\"diplomacy\":\"0\",\"is_deception\":\"self:effect:magic-mushroom-wild\"}"
+       },
+       {
+        "label": "Smaller",
+        "value": "{\"mult\":1,\"deception\":\"0\",\"intimidation\":\"0\",\"diplomacy\":\"0\"}"
+       },
+       {
+        "label": "Spicier",
+        "value": "{\"mult\":1,\"deception\":\"0\",\"intimidation\":1,\"diplomacy\":\"0\",\"is_intimidation\":\"self:effect:magic-mushroom-wild\"}"
+       },
+       {
+        "label": "Sweeter",
+        "value": "{\"mult\":1,\"deception\":\"0\",\"intimidation\":\"0\",\"diplomacy\":1,\"is_diplomacy\":\"self:effect:magic-mushroom-wild\"}"
+       },
+       {
+        "label": "6 (double the first)",
+        "value": "{\"mult\":2,\"deception\":\"0\",\"intimidation\":\"0\",\"diplomacy\":\"0\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.magicMushroomWildSize",
+     "value": {
+      "prompt": "Select your size (your own, unless you rolled Bigger or Smaller).",
+      "choices": [
+       {
+        "label": "Tiny",
+        "value": "tiny"
+       },
+       {
+        "label": "Small",
+        "value": "small"
+       },
+       {
+        "label": "Medium",
+        "value": "medium"
+       },
+       {
+        "label": "Large",
+        "value": "large"
+       },
+       {
+        "label": "Huge",
+        "value": "huge"
+       },
+       {
+        "label": "Gargantuan",
+        "value": "gargantuan"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "size": "@record.data.effects.magicMushroomWildSize"
+     }
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "deception",
+     "value": "{max(@record.data.effects.magicMushroomWildFirst.deception*@record.data.effects.magicMushroomWildSecond.mult,@record.data.effects.magicMushroomWildSecond.deception)}",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "@record.data.effects.magicMushroomWildFirst.is_deception",
+         "@record.data.effects.magicMushroomWildSecond.is_deception"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "intimidation",
+     "value": "{max(@record.data.effects.magicMushroomWildFirst.intimidation*@record.data.effects.magicMushroomWildSecond.mult,@record.data.effects.magicMushroomWildSecond.intimidation)}",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "@record.data.effects.magicMushroomWildFirst.is_intimidation",
+         "@record.data.effects.magicMushroomWildSecond.is_intimidation"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "diplomacy",
+     "value": "{max(@record.data.effects.magicMushroomWildFirst.diplomacy*@record.data.effects.magicMushroomWildSecond.mult,@record.data.effects.magicMushroomWildSecond.diplomacy)}",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "@record.data.effects.magicMushroomWildFirst.is_diplomacy",
+         "@record.data.effects.magicMushroomWildSecond.is_diplomacy"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "cbea0402f34817ac65190b8c",
+  "name": "Magic Mushroom (Wild)",
+  "why": "\"you gain both effects for 10 minutes\": had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Magic Mushroom (Wild)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Shed Tears (In the Aura)",
+  "from": "355e3dcd20e1bb128b164762",
+  "why": "\"any creature that starts its turn adjacent to you takes 2d6 cold damage with a DC 27 basic Fortitude save\"",
+  "record": {
+   "description": "<p>You're adjacent to the wearer of a mourning veil of cold vengeance. If you start your turn here, you take <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 cold', 'standard', '2d6 cold Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 cold&quot;},&quot;tooltip&quot;:&quot;2d6 cold&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 cold</record-link> damage with a <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('fortitude', 27, { basic: true });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;DC 27 basic Fortitude&quot;},&quot;tooltip&quot;:&quot;DC 27 basic Fortitude&quot;,&quot;type&quot;:&quot;macro&quot;}\">DC 27 basic Fortitude</record-link> save. If you critically fail, you're also slowed 1 for 1 round.</p>",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Shed Tears",
+  "from": "355e3dcd20e1bb128b164762",
+  "why": "\"any creature that starts its turn adjacent to you\", \"While your ally that triggered Shed Tears has the dying condition\"",
+  "record": {
+   "description": "<p>While your ally that triggered Shed Tears has the dying condition, any creature that starts its turn adjacent to you takes 2d6 cold damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "5",
+      "color": "#8db8d3",
+      "faction": "all",
+      "effectId": "d385beefe1fd5aa167627412"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "355e3dcd20e1bb128b164762",
+  "name": "Mourning Veil of Cold Vengeance",
+  "why": "The tears chill those adjacent for as long as the ally is dying",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Shed Tears"
+    }
+   }
+  ]
+ },
+ {
+  "id": "424e782bc73062d739e6cbcc",
+  "name": "Silverspine Stud",
+  "why": "\"+2 item bonus to Diplomacy checks to Bon Mot and to Performance checks while acting, orating, or performing comedy\": it applied to every Perform check, now the player ticks it; \"affected by curse of verse (DC 28)\"",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:bon-mot"
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[1].data.active",
+    "to": false
+   },
+   {
+    "button": "data.description",
+    "find": "curse of verse",
+    "kind": "link",
+    "type": "spells",
+    "name": "Curse of Verse"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 28",
+    "kind": "save",
+    "save": "will",
+    "dc": 28
+   }
+  ]
+ },
+ {
+  "id": "8d3dd89c7e90e5e722e74378",
+  "name": "Sparkling Pomegranate",
+  "why": "\"the associated Will save has a DC of 24\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save has a DC of 24",
+    "kind": "save",
+    "save": "will",
+    "dc": 24
+   }
+  ]
+ },
+ {
+  "id": "4c5a9a51e01b2e2d26f404df",
+  "name": "Tea Fancies",
+  "why": "\"with the effects of Pest Form\", for 10 minutes: its effect wasn't offered",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Pest Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "66d46656caa182068861548d",
+  "name": "Wand of Fey Flames",
+  "why": "\"must succeed at a Will save against your spell DC\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "0d24b082056c0f2a8d451975",
+  "name": "Weaver's Wheel",
+  "why": "\"Crafting checks associated with weaving and clothing fabrication\": no roll says so, now the player ticks it",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[0].data.active",
+    "to": false
+   }
+  ]
+ }
+]

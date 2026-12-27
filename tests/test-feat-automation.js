@@ -1894,4 +1894,36 @@ section("greater darkvision, as the map reads it");
   assert("darkvision adds nothing to it", senses("Darkvision (Greater)", "Darkvision"), "Darkvision (Greater)");
 }
 
+section("item bonuses to AC, bulwark, Speed penalties, tripods");
+{
+  const armor = (ac, potency = 0) => ({ _id: "armor", name: "Leather", recordType: "items", data: { type: "armor", category: "light", acBonus: ac, dexCap: 4, carried: "equipped", equipped: "true", invested: "true", runes: { potency } } });
+  const warded = (item, value, name = "Spell Effect: Mystic Armor") => {
+    const token = pc({ ac: 20, inventory: item ? [item] : [] });
+    token.effects = [{ _id: "fx", name, rules: [{ type: "armorClassBonus-item", field: "", valueType: "number", value: String(value) }] }];
+    return ctx.getArmorClassForToken(token) - 20;
+  };
+  assert("an item bonus with no armor", warded(null, 2), 2);
+  assert("only what it beats of the armor's", warded(armor(1), 2), 1);
+  assert("nothing past better armor", warded(armor(1, 2), 2), 0);
+  assert("Mountain Stance adds to the runes", warded(armor(0, 1), 4, "Stance: Mountain Stance"), 4);
+
+  const plated = pc({ dex: 1, inventory: [{ ...armor(6), data: { ...armor(6).data, category: "heavy", traits: ["Bulwark"] } }] });
+  const plain = ctx.getBulwarkModifier(plated, "reflex", false);
+  const mighty = ctx.getBulwarkModifier(plated, "reflex", false, true);
+  assert("bulwark on a save that isn't damaging", [plain.value, plain.active].join(), "2,false");
+  assert("Mighty Bulwark on every Reflex save", [mighty.value, mighty.active].join(), "3,true");
+
+  const atoms = (context) => [...ctx.collectTraitsAndProperties(pc(), context)].includes("damaging-effect");
+  assert("a basic save is against damage", [atoms({ damaging: true }), atoms({})].join(), "true,false");
+
+  const gun = weapon("Arquebus", { traits: ["Kickback"], group: "firearm" });
+  const kick = (record) => ctx.getWeaponTraitModifiers(record, gun).attack[0];
+  const tripod = { _id: "tri", name: "Tripod", recordType: "items", data: { type: "equipment", carried: "equipped", equipped: "true", modifiers: [{ _id: "m", data: { type: "adjustModifier", targetSlug: "kickback", value: "0", valueType: "number", adjustMode: "upgrade", active: true, field: "" } }] } };
+  assert("kickback", kick(pc({ str: 0 })).active, true);
+  assert("a tripod in use steadies it", kick(pc({ str: 0, inventory: [tripod] })).active, false);
+  const silver = pc({ str: 0 });
+  silver.effects = [{ _id: "s", name: "Silver Tripod", rules: [] }];
+  assert("so does a Silver Tripod", kick(silver).active, false);
+}
+
 process.exitCode = summary();

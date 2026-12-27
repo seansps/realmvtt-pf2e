@@ -1,0 +1,260 @@
+[
+ {
+  "new": "effects",
+  "name": "Barkeep's Advice",
+  "from": "d020aef38fb955f171144108",
+  "why": "\"For 24 hours, when that creature fails a skill check or saving throw, they can recall this advice and reroll the check\"",
+  "record": {
+   "description": "<p>When you fail a skill check or saving throw, you can recall the barkeep's advice and reroll the check, using the second result instead. Once you do, this effect ends.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "id": "12bdf97f52f7d5173f1d955b",
+  "name": "Antipaladin",
+  "why": "\"deals 2 extra damage of the chosen type with their Strikes\": it waited for a toggle and a type nothing set",
+  "ops": [
+   {
+    "set": "data.actions[Destructive Vengeance].data.toggleOptions",
+    "to": [
+     {
+      "_id": "f9eb5bf0b2e9896c10ff8cdb",
+      "name": "Spirit",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "destructive-vengeance:spirit",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "5db685b3b8922af490b5c2d0",
+      "name": "Void",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "destructive-vengeance:void",
+       "group": "type"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Destructive Vengeance].data.modifiers[0].data.value",
+    "to": "2 spirit"
+   },
+   {
+    "set": "data.actions[Destructive Vengeance].data.modifiers[0].data.predicate",
+    "to": [
+     "destructive-vengeance:spirit"
+    ]
+   },
+   {
+    "push": "data.actions[Destructive Vengeance].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2 void",
+     "predicate": [
+      "destructive-vengeance:void"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "056d53c5fa197726e2f64b93",
+  "name": "Barkeep",
+  "why": "\"When fighting in their bar and making a nonlethal attack\": nothing said they were in their bar; the advice lasts 24 hours and had no effect to apply",
+  "ops": [
+   {
+    "set": "data.actions[Bar Brawler].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Bar Brawler].data.predicateValue",
+    "to": "bar-brawler"
+   },
+   {
+    "push": "data.actions[Barkeep's Advice].data.effects",
+    "row": {
+     "name": "Barkeep's Advice"
+    }
+   }
+  ]
+ },
+ {
+  "id": "99a9833d4c2d5ebe87c1cd30",
+  "name": "Grasp Of The Damned",
+  "why": "\"takes no damage\", \"half damage\", \"full damage\", \"double damage\": a basic save; doomed 1 to 3",
+  "ops": [
+   {
+    "unlink": "data.actions[Mark for Damnation].data.description",
+    "find": "Will (DC 40)"
+   },
+   {
+    "button": "data.actions[Mark for Damnation].data.description",
+    "find": "Will (DC 40)",
+    "kind": "save",
+    "save": "will",
+    "dc": 40,
+    "basic": true
+   },
+   {
+    "button": "data.actions[Mark for Damnation].data.description",
+    "find": "doomed 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Doomed",
+    "value": 1,
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Mark for Damnation].data.description",
+    "find": "doomed 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Doomed",
+    "value": 1
+   },
+   {
+    "button": "data.actions[Mark for Damnation].data.description",
+    "find": "doomed 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Doomed",
+    "value": 2
+   },
+   {
+    "button": "data.actions[Mark for Damnation].data.description",
+    "find": "doomed 3",
+    "kind": "link",
+    "type": "effects",
+    "name": "Doomed",
+    "value": 3
+   }
+  ]
+ },
+ {
+  "id": "8405a612605b814a27918797",
+  "name": "Green Slime",
+  "why": "\"The target is drained 1\"; \"immediately drained 2\"",
+  "ops": [
+   {
+    "button": "data.actions[Dissolving Ambush].data.description",
+    "find": "drained 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Drained",
+    "value": 1,
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Dissolving Ambush].data.description",
+    "find": "drained 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Drained",
+    "value": 1
+   },
+   {
+    "button": "data.actions[Dissolving Ambush].data.description",
+    "find": "drained 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Drained",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "id": "19fae584ff8970ab24c5573a",
+  "name": "Perilous Flash Flood",
+  "why": "\"takes no damage\", \"half damage\", \"full damage\", \"double damage\": a basic save; the fever is a level 10 hazard's",
+  "ops": [
+   {
+    "unlink": "data.routine",
+    "find": "Fortitude (DC 30)"
+   },
+   {
+    "button": "data.routine",
+    "find": "Fortitude (DC 30)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 30,
+    "basic": true
+   },
+   {
+    "set": "data.actions[Filth Fever].data.affliction.level",
+    "to": 10
+   }
+  ]
+ },
+ {
+  "id": "9f79bbc4c7658a19d370d79c",
+  "name": "Plummeting Doom",
+  "why": "\"attempting a check with a +26 modifier\"",
+  "ops": [
+   {
+    "button": "data.actions[Call of the Ground].data.description",
+    "find": "+26 modifier",
+    "kind": "roll",
+    "formula": "1d20+26"
+   }
+  ]
+ },
+ {
+  "id": "4841ec79279f8633052ff266",
+  "name": "Priest of Pharasma",
+  "why": "\"When the priest casts Heal, they roll d10s instead of d8s\": it changed weapon dice",
+  "ops": [
+   {
+    "set": "data.actions[Healing Hands].data.modifiers[0].data.type",
+    "to": "spellDieSize"
+   },
+   {
+    "set": "data.actions[Healing Hands].data.modifiers[0].data.value",
+    "to": "d10"
+   }
+  ]
+ },
+ {
+  "id": "f70f464c15c00fadc713e496",
+  "name": "Treacherous Scree",
+  "why": "\"takes no damage\", \"half damage\", \"full damage\", \"double damage\": a basic save; \"falls prone\"",
+  "ops": [
+   {
+    "unlink": "data.actions[Rockslide].data.description",
+    "find": "Reflex (DC 21)"
+   },
+   {
+    "button": "data.actions[Rockslide].data.description",
+    "find": "Reflex (DC 21)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 21,
+    "basic": true
+   },
+   {
+    "button": "data.actions[Rockslide].data.description",
+    "find": "prone",
+    "kind": "link",
+    "type": "effects",
+    "name": "Prone",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Rockslide].data.description",
+    "find": "prone",
+    "kind": "link",
+    "type": "effects",
+    "name": "Prone"
+   }
+  ]
+ }
+]

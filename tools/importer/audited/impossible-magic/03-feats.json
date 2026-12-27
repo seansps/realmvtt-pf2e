@@ -1,0 +1,4362 @@
+[
+ {
+  "new": "effects",
+  "name": "Aura: Corrupted Ground",
+  "why": "Corrupted Ground lasts for 1 minute in a 10-foot emanation",
+  "record": {
+   "description": "<p>The ground within 10 feet of you burns with power: a holy creature or psychopomp that ends its turn there takes spirit damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "10",
+      "color": "#5A3A6E",
+      "faction": "all",
+      "effectId": "6b49cdcf1532546cab38d9e5"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/undead/ethereal-corruption-sphere.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Corrupted Ground (In the Aura)",
+  "why": "Marks the creatures in the aura of Corrupted Ground",
+  "record": {
+   "description": "<p>If you are a holy creature or psychopomp, you take spirit damage when you end your turn here, and void damage too if you are a holy living creature.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/skills/undead/ethereal-corruption-sphere.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Hallowed Earth",
+  "why": "Hallowed Earth lasts for 1 minute in a 10-foot emanation",
+  "record": {
+   "description": "<p>The ground within 10 feet of you burns with power: an unholy creature that ends its turn there takes spirit damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "10",
+      "color": "#E8C860",
+      "faction": "all",
+      "effectId": "1a060ad22f1651c1edd6948d"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/hallowed-ground.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Hallowed Earth (In the Aura)",
+  "why": "Marks the creatures in the aura of Hallowed Earth",
+  "record": {
+   "description": "<p>If you are an unholy creature, you take spirit damage when you end your turn here, and vitality damage too if you are an unholy undead creature.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/spells/hallowed-ground.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Beguiling Aura",
+  "why": "\"You gain a 30-foot aura that lasts for 1 minute\"",
+  "record": {
+   "description": "<p>When an enemy within your 30-foot aura fails a saving throw against one of your innate captivator spells, you can also have them Step in a direction of your choice, though they must remain within your aura.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "30",
+      "color": "#D070B8",
+      "faction": "enemy",
+      "effectId": "a038a1dff6deffc300498d01"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/hypnosis-mesmerism-swirl.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Beguiling Aura (In the Aura)",
+  "why": "Marks the enemies in the aura of Beguiling Aura",
+  "record": {
+   "description": "<p>When you fail a saving throw against one of the captivator's innate captivator spells, they can have you Step in a direction of their choice within the aura.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/magic/control/hypnosis-mesmerism-swirl.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Blood Frenzy",
+  "why": "Boost eidolon, temporary HP and -1 to AC for 1 minute",
+  "record": {
+   "description": "<p>Your eidolon is affected by boost eidolon and gains temporary HP equal to your level, but takes a -1 penalty to AC.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": "{min(@weapon.system.damage.dice*2,8)}",
+     "data": {
+      "predicate": [
+       "item:category:unarmed"
+      ]
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "@record.data.level"
+     }
+    },
+    {
+     "type": "armorClassPenalty",
+     "field": "",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/eyes/humanoid-single-red-brown.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Devastating Manifestation",
+  "why": "\"you gain resistance 5 to all damage until the start of your next turn\"",
+  "record": {
+   "description": "<p>You manifested armor or a shield and gain resistance 5 to all damage until the start of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "all-damage 5"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/defensive/shield-barrier-glowing-triangle-blue-yellow.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Edifying Trace",
+  "why": "-1 status penalty to saves against the invocations for 1 minute",
+  "record": {
+   "description": "<p>You take a -1 status penalty to saving throws against the runesmith's invocations.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:invocation"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/glimpse-weakness.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Elemental Defense",
+  "why": "Resistance equal to twice the spell's rank until the beginning of your next turn",
+  "record": {
+   "description": "<p>You gain resistance equal to twice the spell's rank to effects that have the element trait of your spell, until the beginning of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "valueType": "object",
+     "field": "data.effects.elementalDefense",
+     "value": {
+      "prompt": "Select the element trait of your spell.",
+      "choices": [
+       {
+        "label": "Air",
+        "value": "air"
+       },
+       {
+        "label": "Earth",
+        "value": "earth"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Metal",
+        "value": "metal"
+       },
+       {
+        "label": "Water",
+        "value": "water"
+       },
+       {
+        "label": "Wood",
+        "value": "wood"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "valueType": "object",
+     "field": "data.effects.elementalDefenseRank",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "choices": [
+       {
+        "label": "1",
+        "value": 1
+       },
+       {
+        "label": "2",
+        "value": 2
+       },
+       {
+        "label": "3",
+        "value": 3
+       },
+       {
+        "label": "4",
+        "value": 4
+       },
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "Custom",
+     "value": "{2*@record.data.effects.elementalDefenseRank}",
+     "data": {
+      "definition": [
+       "item:trait:@record.data.effects.elementalDefense"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/defensive/shield-barrier-glowing-triangle-teal.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Hobbling Criticals",
+  "why": "A circumstance penalty to Speeds for 1 round, by the save",
+  "record": {
+   "description": "<p>You take a circumstance penalty to your Speeds for 1 round: -10 feet, or -15 feet on a critical failure.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "valueType": "object",
+     "field": "data.effects.hobblingCriticals",
+     "value": {
+      "prompt": "Select the result of the save.",
+      "choices": [
+       {
+        "label": "Success or failure (-10 feet)",
+        "value": 10
+       },
+       {
+        "label": "Critical failure (-15 feet)",
+        "value": 15
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": "@record.data.effects.hobblingCriticals"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/debuff-chains-shackle-movement-red.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Knowledge is Power",
+  "why": "+1 circumstance bonus to the next attack roll, AC and save, for up to 1 minute",
+  "record": {
+   "description": "<p>You gain a +1 circumstance bonus to your next attack roll against the creature, to your AC against its next attack roll, and to your save against its next effect requiring a save. Remove this effect once used.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackBonus-circumstance",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/buffs/arcane-knowledge.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Phase Out",
+  "why": "Resistance to all damage equal to half your level until Dismissed",
+  "record": {
+   "description": "<p>Your eidolon gains resistance to all damage (except force, spirit, and vitality) equal to half your level. They can't use Strikes or actions that require a fully physical form. They can Dismiss this effect.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "all-damage {floor(@record.data.level/2)}",
+     "data": {
+      "exceptions": [
+       "force",
+       "spirit",
+       "vitality"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/magical/spirit-undead-ghost-blue.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Preternatural Parry",
+  "why": "+2 circumstance bonus to AC and saves until the start of your next turn",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to AC and saving throws against the triggering effect until the start of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": 2
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/melee/weapons-crossed-swords-white-blue.webp"
+  }
+ },
+ {
+  "id": "c07d3803cda054f9930277ea",
+  "name": "Advanced Death Dealing",
+  "why": "\"You gain one necromancer feat\": nothing asked which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a necromancer feat of a level no higher than half yours.",
+     "flag": "advancedDeathDealing",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^necromancer$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": "{actor|halfLevel}"
+       },
+       "data.type": "class"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "5b12e21740102d277890adc2",
+  "name": "Advanced Martial Magic",
+  "why": "\"You gain one magus feat\": nothing asked which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a magus feat of a level no higher than half yours.",
+     "flag": "advancedMartialMagic",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^magus$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": "{actor|halfLevel}"
+       },
+       "data.type": "class"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "cf4a113ed7860ecdcc30dd28",
+  "name": "Advanced Rune Magic",
+  "why": "\"You gain one runesmith feat\": nothing asked which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a runesmith feat of a level no higher than half yours.",
+     "flag": "advancedRuneMagic",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^runesmith$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": "{actor|halfLevel}"
+       },
+       "data.type": "class"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "bc60eda162a0871a7d357627",
+  "name": "Advanced Synergy",
+  "why": "\"You gain one summoner feat\": nothing asked which",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a summoner feat of a level no higher than half yours.",
+     "flag": "advancedSynergy",
+     "query": {
+      "type": "feats",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^summoner$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traits": {
+          "$not": {
+           "$elemMatch": {
+            "$regex": "^tandem$",
+            "$options": "i"
+           }
+          }
+         }
+        }
+       ],
+       "data.level": {
+        "$lte": "{actor|halfLevel}"
+       },
+       "data.type": "class"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "cb9b8cd4a8cc662919d3a311",
+  "name": "Basic Synergy",
+  "why": "\"a 1st- or 2nd-level summoner feat\": the query left out the summoner trait and offered every class's feats",
+  "ops": [
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\": \"feats\", \"query\": {\"$and\": [{\"data.traits\": {\"$elemMatch\": {\"$regex\": \"^summoner$\", \"$options\": \"i\"}}}, {\"data.traits\": {\"$not\": {\"$elemMatch\": {\"$regex\": \"^tandem$\", \"$options\": \"i\"}}}}], \"data.level\": {\"$lte\": 2}, \"data.type\": \"class\"}}"
+   }
+  ]
+ },
+ {
+  "id": "f2ed403c29bb291f0d1d8ce2",
+  "name": "Advanced Weaponry",
+  "why": "\"gain one of the following traits, chosen when you gain the feat\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the trait one starting melee unarmed attack gains.",
+     "flag": "advancedWeaponry",
+     "options": [
+      {
+       "_id": "72dac0812e3c4a0d0ffec3db",
+       "name": "Disarm",
+       "label": "Disarm",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "disarm",
+        "value": []
+       }
+      },
+      {
+       "_id": "5f1e0cc463ab44da4a3ecd73",
+       "name": "Grapple",
+       "label": "Grapple",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "grapple",
+        "value": []
+       }
+      },
+      {
+       "_id": "597d0845024dd7994381547c",
+       "name": "Nonlethal",
+       "label": "Nonlethal",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nonlethal",
+        "value": []
+       }
+      },
+      {
+       "_id": "883fe4e421001992f17224c0",
+       "name": "Shove",
+       "label": "Shove",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "shove",
+        "value": []
+       }
+      },
+      {
+       "_id": "e1d101f2dbedca0b96c7d888",
+       "name": "Trip",
+       "label": "Trip",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "trip",
+        "value": []
+       }
+      },
+      {
+       "_id": "bc1e5e4278ddfa8f2268da8c",
+       "name": "Versatile B",
+       "label": "Versatile B",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "versatile-b",
+        "value": []
+       }
+      },
+      {
+       "_id": "99cefcc45a25841a8b85059c",
+       "name": "Versatile P",
+       "label": "Versatile P",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "versatile-p",
+        "value": []
+       }
+      },
+      {
+       "_id": "1eff653a2e218ac3e567d144",
+       "name": "Versatile S",
+       "label": "Versatile S",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "versatile-s",
+        "value": []
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "58ff8e5f9691d7a65c19c79e",
+  "name": "Energy Heart",
+  "why": "\"Choose acid, cold, electricity, or fire\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a damage type.",
+     "flag": "energyHeart",
+     "options": [
+      {
+       "_id": "24033c9a2e95ab1a03cf4e4c",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acid",
+        "value": []
+       }
+      },
+      {
+       "_id": "c0c4c0def8377de087a9779e",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      },
+      {
+       "_id": "d1dc241ec0acbf32eded8bbd",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "electricity",
+        "value": []
+       }
+      },
+      {
+       "_id": "951d1fa8cd916bfb01f1c9ab",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b21474778d9feeef591e2528",
+  "name": "Dual Energy Heart",
+  "why": "\"Choose an additional damage type from the list in Energy Heart\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a damage type.",
+     "flag": "dualEnergyHeart",
+     "options": [
+      {
+       "_id": "4e3cdb2c461b9194b46f6fc9",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acid",
+        "value": []
+       }
+      },
+      {
+       "_id": "3d9a2b15a49057fef2c6e2b5",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      },
+      {
+       "_id": "b6497ef3b09184a15be509c9",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "electricity",
+        "value": []
+       }
+      },
+      {
+       "_id": "3852f6d65369e47090b1d69c",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cac602b5867d34dd55c3297d",
+  "name": "Eidolon's Wrath",
+  "why": "\"You determine the damage type when you gain the feat\": nothing asked and the spell kept its own type; the spell now deals the type chosen",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a damage type.",
+     "flag": "eidolonsWrath",
+     "options": [
+      {
+       "_id": "15c9d37ec548f75830a11f53",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acid",
+        "value": []
+       }
+      },
+      {
+       "_id": "5de1407ccf8424363b54cc1e",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      },
+      {
+       "_id": "0953ff6c507a9621f63afd04",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "electricity",
+        "value": []
+       }
+      },
+      {
+       "_id": "67b57965f016e839cb45cf4d",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      },
+      {
+       "_id": "b91cdd095dc34759254fa7c3",
+       "name": "Sonic",
+       "label": "Sonic",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "sonic",
+        "value": []
+       }
+      },
+      {
+       "_id": "f7fb0fe9c746856618a553ab",
+       "name": "Spirit",
+       "label": "Spirit",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "spirit",
+        "value": []
+       }
+      },
+      {
+       "_id": "eef1cf5fe468f7f1eb14b5a0",
+       "name": "Vitality",
+       "label": "Vitality",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "vitality",
+        "value": []
+       }
+      },
+      {
+       "_id": "bc597b31ea479c79042f797c",
+       "name": "Void",
+       "label": "Void",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "void",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "spellDamageType",
+     "value": "@record.data.flags.eidolonsWrath",
+     "modifierType": "none",
+     "field": "",
+     "predicate": [
+      "item:slug:eidolons-wrath"
+     ],
+     "name": "Eidolon's Wrath"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5641bf0a8ad8ba9f7f71d97f",
+  "name": "Aether Beam",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Force"
+   },
+   {
+    "mend": "data.description",
+    "find": "deals Force damage",
+    "to": "deals 6d6 force damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "6d6 force damage",
+    "kind": "damage",
+    "formula": "((floor(@actor.level/2)*2)-2)d6 force"
+   }
+  ]
+ },
+ {
+  "id": "b76d4d6a6cc99b6becf8cf2a",
+  "name": "Aether Blast",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Force"
+   },
+   {
+    "mend": "data.description",
+    "find": "dealing Force damage",
+    "to": "dealing 1d12 force damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "1d12 force damage",
+    "kind": "damage",
+    "formula": "(floor(@actor.level/4))d12 force"
+   }
+  ]
+ },
+ {
+  "id": "aaeda72f715a9924dfb90859",
+  "name": "Bone Burst",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Piercing"
+   },
+   {
+    "mend": "data.description",
+    "find": "dealing Piercing damage",
+    "to": "dealing 2d10 piercing damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "2d10 piercing damage",
+    "kind": "damage",
+    "formula": "ternary(gte(@actor.level,18),4,ternary(gte(@actor.level,12),3,2))d10 piercing"
+   }
+  ]
+ },
+ {
+  "id": "8a757e973a2e7c54f88cd2d8",
+  "name": "Chain of Words",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Force"
+   },
+   {
+    "mend": "data.description",
+    "find": "dealing Force damage",
+    "to": "dealing 5d6 force damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "5d6 force damage",
+    "kind": "damage",
+    "formula": "(max(5,floor(@actor.level/2)))d6 force"
+   }
+  ]
+ },
+ {
+  "id": "1096d7910f06b227fe77409c",
+  "name": "Healing Nexus",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Healing"
+   },
+   {
+    "mend": "data.description",
+    "find": "heal Healing Hit Points",
+    "to": "heal 30 Hit Points",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "30 Hit Points",
+    "kind": "damage",
+    "formula": "(floor(@actor.level/2)*5+10) healing",
+    "damageKind": "healing"
+   }
+  ]
+ },
+ {
+  "id": "6d7ea8302268816d3961114e",
+  "name": "Inscribed Blast",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Force"
+   },
+   {
+    "mend": "data.description",
+    "find": "takes Force damage",
+    "to": "takes 2d4 force damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "2d4 force damage",
+    "kind": "damage",
+    "formula": "(1+floor(@actor.level/5))d4 force"
+   }
+  ]
+ },
+ {
+  "id": "699f45886c8023804903b502",
+  "name": "Corrupted Ground",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Spirit"
+   },
+   {
+    "mend": "data.description",
+    "find": "takes Spirit damage",
+    "to": "takes 2 spirit damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "2 spirit damage",
+    "kind": "damage",
+    "formula": "(floor((@actor.level-2)/4)*2) spirit"
+   },
+   {
+    "unlink": "data.description",
+    "find": "Void"
+   },
+   {
+    "mend": "data.description",
+    "find": "additional Void damage",
+    "to": "additional 2 void damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "2 void damage",
+    "kind": "damage",
+    "formula": "(floor((@actor.level-2)/4)*2) void"
+   }
+  ]
+ },
+ {
+  "id": "699f45886c8023804903b502",
+  "name": "Corrupted Ground",
+  "why": "\"it takes 2 spirit damage\" and \"an additional 2 void damage\": the printed numbers were lost; the 1-minute, 10-foot aura had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Corrupted Ground"
+    }
+   }
+  ]
+ },
+ {
+  "id": "86d3d7517cefc5bf9c96a1f4",
+  "name": "Hallowed Earth",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Spirit"
+   },
+   {
+    "mend": "data.description",
+    "find": "takes Spirit damage",
+    "to": "takes 2 spirit damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "2 spirit damage",
+    "kind": "damage",
+    "formula": "(floor((@actor.level-2)/4)*2) spirit"
+   },
+   {
+    "unlink": "data.description",
+    "find": "Vitality"
+   },
+   {
+    "mend": "data.description",
+    "find": "additional Vitality damage",
+    "to": "additional 2 vitality damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "2 vitality damage",
+    "kind": "damage",
+    "formula": "(floor((@actor.level-2)/4)*2) vitality"
+   }
+  ]
+ },
+ {
+  "id": "86d3d7517cefc5bf9c96a1f4",
+  "name": "Hallowed Earth",
+  "why": "\"it takes 2 spirit damage\" and \"an additional 2 vitality damage\": the printed numbers were lost; the 1-minute, 10-foot aura had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Hallowed Earth"
+    }
+   }
+  ]
+ },
+ {
+  "id": "14d950516ec6518f76795435",
+  "name": "Beguiling Aura",
+  "why": "\"You gain a 30-foot aura that lasts for 1 minute\": no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Beguiling Aura"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9f6bbd3a616ec5b8b6fde692",
+  "name": "Arcane Fists",
+  "why": "\"The damage die for your fist changes to 1d6\" and \"Your unarmed attacks gain the arcane trait\": neither happened",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDieSize",
+     "value": "d6",
+     "modifierType": "none",
+     "field": "",
+     "predicate": [
+      {
+       "or": [
+        "item:slug:fist",
+        "item:slug:strike"
+       ]
+      }
+     ],
+     "name": "Arcane Fists (d6)"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "value": "arcane",
+     "modifierType": "none",
+     "field": "",
+     "predicate": [
+      "item:category:unarmed"
+     ],
+     "name": "Arcane Fists (arcane)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "dad5263cc87c87d6c9f3cc8b",
+  "name": "Arcane Shroud",
+  "why": "\"choose three of\" six spells: nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the first spell.",
+     "flag": "arcaneShroud1",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "False Vitality",
+         "Fleet Step",
+         "Invisibility",
+         "Mountain Resilience",
+         "Resist Energy",
+         "See the Unseen"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the second spell.",
+     "flag": "arcaneShroud2",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "False Vitality",
+         "Fleet Step",
+         "Invisibility",
+         "Mountain Resilience",
+         "Resist Energy",
+         "See the Unseen"
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the third spell.",
+     "flag": "arcaneShroud3",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "False Vitality",
+         "Fleet Step",
+         "Invisibility",
+         "Mountain Resilience",
+         "Resist Energy",
+         "See the Unseen"
+        ]
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "95579d764a4a81dbf5b024e9",
+  "name": "Awake With a Roar",
+  "why": "\"frightened 3 and stunned 1\" had no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "stunned 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Stunned",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "a9d8ff56ada135aaf82ff30d",
+  "name": "Astral Compound Invocation",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Will Save</record-link> saving throw",
+    "to": ">Will</record-link> saving throw",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "c9414ead1173013ec819278f",
+  "name": "Annihilating Compound Invocation",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Basic Fortitude Save</record-link> saving throw",
+    "to": ">basic Fortitude</record-link> saving throw",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "f7a4573ba28dc2a0666106d3",
+  "name": "Clashing Compound Invocation",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Fortitude Save</record-link> saving throw",
+    "to": ">Fortitude</record-link> saving throw",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "f7a4573ba28dc2a0666106d3",
+  "name": "Clashing Compound Invocation",
+  "why": "\"The target is sickened 1\" on a failure had no link; the save label doubled the word",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "sickened 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Sickened",
+    "value": 1
+   }
+  ]
+ },
+ {
+  "id": "0a36556c104e331803acab8b",
+  "name": "Constricting Hold",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Basic Fortitude Save</record-link> save against",
+    "to": ">basic Fortitude</record-link> save against",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "87ccc6f9596dde78f8c67aff",
+  "name": "Desperate Revival",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Fortitude Save</record-link> saving throw",
+    "to": ">Fortitude</record-link> saving throw",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "7f41d5cb350c6f9c4a38a31f",
+  "name": "March of the Dead",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Fortitude Save</record-link> saving throw",
+    "to": ">Fortitude</record-link> saving throw",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "88f3d2e36ee05cd9a4899d5a",
+  "name": "Ectoplasmic Aura",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Fortitude Save</record-link> saving throw",
+    "to": ">Fortitude</record-link> saving throw",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "7ce53d5c095159a0ec134de2",
+  "name": "Dust Cloud",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Fortitude Save</record-link> saving throw",
+    "to": ">Fortitude</record-link> saving throw",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "5724520f76d9bccd717c94a8",
+  "name": "Dazzling Block",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Fortitude Save</record-link> save against",
+    "to": ">Fortitude</record-link> save against",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "5724520f76d9bccd717c94a8",
+  "name": "Dazzling Block",
+  "why": "\"blinded for 1 round and dazzled for 1 minute\" had no link for dazzled; the save label doubled the word",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "dazzled",
+    "kind": "link",
+    "type": "effects",
+    "name": "Dazzled",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "3e82bd8ca509561dd799bbcb",
+  "name": "Basic Summoner Spellcasting",
+  "why": "\"You become trained in the spell attack modifier and spell DC statistics\": no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d09ffef50211b585dd4d465f",
+  "name": "Expert Magus Spellcasting",
+  "why": "The expert spellcasting benefits make you an expert in spell attack modifier and spell DC: no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "84067113a0787e679bf597e3",
+  "name": "Expert Necromancer Spellcasting",
+  "why": "The expert spellcasting benefits make you an expert in spell attack modifier and spell DC: no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "773a17eba3efd401b28a3241",
+  "name": "Expert Summoner Spellcasting",
+  "why": "The expert spellcasting benefits make you an expert in spell attack modifier and spell DC: no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0c9dad86c3365af94280a3c2",
+  "name": "Expert Hedge Mage Spellcasting",
+  "why": "The expert spellcasting benefits make you an expert in spell attack modifier and spell DC: no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1fd54007a437e4aff375067b",
+  "name": "Expert Captivator Spellcasting",
+  "why": "The expert spellcasting benefits make you an expert in spell attack modifier and spell DC: no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0c374c71d968b0bcf02fa6f3",
+  "name": "Master Magus Spellcasting",
+  "why": "The master spellcasting benefits make you a master in spell attack modifier and spell DC: no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "3"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c54f3b4c90e064ccdd61cbcf",
+  "name": "Master Necromancer Spellcasting",
+  "why": "The master spellcasting benefits make you a master in spell attack modifier and spell DC: no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "3"
+    }
+   }
+  ]
+ },
+ {
+  "id": "798d1f7c4fbfe7cd94b2bc60",
+  "name": "Master Summoner Spellcasting",
+  "why": "The master spellcasting benefits make you a master in spell attack modifier and spell DC: no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "3"
+    }
+   }
+  ]
+ },
+ {
+  "id": "312208f4a2c3af134cd3cda4",
+  "name": "Master Hedge Mage Spellcasting",
+  "why": "The master spellcasting benefits make you a master in spell attack modifier and spell DC: no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "3"
+    }
+   }
+  ]
+ },
+ {
+  "id": "df0ae11ca6242002408f13cf",
+  "name": "Master Captivator Spellcasting",
+  "why": "The master spellcasting benefits make you a master in spell attack modifier and spell DC: no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "3"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c45f6acd0aabed6c45da882a",
+  "name": "Magus Dedication",
+  "why": "\"You're trained in the spell attack modifier and spell DC statistics\": no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b2ce992aae0208555cd4ef4e",
+  "name": "Necromancer Dedication",
+  "why": "\"You're trained in the spell attack modifier and spell DC statistics\": no proficiency row; \"You can use the Command a Thrall action\" but it was not given",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "1"
+    }
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Command a Thrall"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4c659fd1aa774323cc4a7af0",
+  "name": "Runesmith Dedication",
+  "why": "\"a runic repertoire with two 1st-level runes of your choice\": nothing asked; \"trained in runesmith class DC\": no row; class DC row added",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rune for your runic repertoire (rune 1 of 2).",
+     "flag": "runesmithDedicationRune1",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rune$",
+         "$options": "i"
+        }
+       },
+       "data.level": 1
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rune for your runic repertoire (rune 2 of 2).",
+     "flag": "runesmithDedicationRune2",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rune$",
+         "$options": "i"
+        }
+       },
+       "data.level": 1
+      }
+     }
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f0da5369463a5a4e2219608e",
+  "name": "Expanded Glossary",
+  "why": "\"Add two runes of 9th level or lower to your runic repertoire\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rune for your runic repertoire (rune 1 of 2).",
+     "flag": "expandedGlossary1",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rune$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 9
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rune for your runic repertoire (rune 2 of 2).",
+     "flag": "expandedGlossary2",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rune$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 9
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "0035e417a626b52be8b664c1",
+  "name": "Expanded Repertoire",
+  "why": "\"Add two runes of 5th level or lower to your runic repertoire\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rune for your runic repertoire (rune 1 of 2).",
+     "flag": "expandedRepertoire1",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rune$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 5
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rune for your runic repertoire (rune 2 of 2).",
+     "flag": "expandedRepertoire2",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rune$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 5
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "ae5ccb485c582bed93b702e7",
+  "name": "Greater Expanded Repertoire",
+  "why": "\"Add two runes of 9th level or lower to your runic repertoire\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rune for your runic repertoire (rune 1 of 2).",
+     "flag": "greaterExpandedRepertoire1",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rune$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 9
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rune for your runic repertoire (rune 2 of 2).",
+     "flag": "greaterExpandedRepertoire2",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rune$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 9
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "1454908814204aa01f5d5e1c",
+  "name": "Living Lexicon",
+  "why": "\"You add an additional rune to your runic repertoire of any level\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rune for your runic repertoire.",
+     "flag": "livingLexicon",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rune$",
+         "$options": "i"
+        }
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "55f531457e547bf4961f49d5",
+  "name": "Runic Tattoo",
+  "why": "\"Choose one rune you know\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a rune you know for your tattoo.",
+     "flag": "runicTattoo",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^rune$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": "self:level"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "c3dc6cb61319a4c7e05e8fe0",
+  "name": "Forge New Word",
+  "why": "\"choose a spell of 4th rank or lower\" and \"a magical trait of your choosing\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a spell of 4th rank or lower that takes 1 or 2 actions to cast.",
+     "flag": "forgeNewWord",
+     "query": {
+      "type": "spells",
+      "query": {
+       "data.level": {
+        "$lte": 4
+       },
+       "data.traits": {
+        "$not": {
+         "$elemMatch": {
+          "$regex": "^focus$",
+          "$options": "i"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the rune's magical trait.",
+     "flag": "forgeNewWordTrait",
+     "options": [
+      {
+       "_id": "a7f4bc423e476222b9230fda",
+       "name": "Arcane",
+       "label": "Arcane",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcane",
+        "value": []
+       }
+      },
+      {
+       "_id": "f0f92b99a922d8d207098ec8",
+       "name": "Divine",
+       "label": "Divine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "divine",
+        "value": []
+       }
+      },
+      {
+       "_id": "b04abf6498fdc1694630f0c5",
+       "name": "Occult",
+       "label": "Occult",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occult",
+        "value": []
+       }
+      },
+      {
+       "_id": "1cdf0ee73473ad365d7dbb69",
+       "name": "Primal",
+       "label": "Primal",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "primal",
+        "value": []
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "02fbdcac4f7df5c211fabe74",
+  "name": "Runic Expertise",
+  "why": "\"You become an expert in runesmith class DC\": no proficiency row",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": "2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9b00dbe93bb1350a5c17b7a3",
+  "name": "Rune-Singer",
+  "why": "\"Once per 10 minutes, you can Trace a Rune with song alone\": no uses counted",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "PT10M"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6ea0363c49a5fa2d226b677",
+  "name": "Runic Correspondence",
+  "why": "\"Once per day, you can take 1 minute to write a message\": no uses counted",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "022834adf70b193aae7d4587",
+  "name": "Become as Spirit",
+  "why": "\"a +2 circumstance bonus to Escape attempts\": two rows covered every skill and one Perception, none the unarmed attack; the switch did nothing",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.field",
+    "to": "athletics"
+   },
+   {
+    "set": "data.modifiers[1].data.field",
+    "to": "acrobatics"
+   },
+   {
+    "remove": "data.modifiers[2]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "value": 2,
+     "modifierType": "circumstance",
+     "field": "unarmed",
+     "predicate": [
+      "action:escape",
+      "unarmed"
+     ],
+     "name": "Become as Spirit"
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Become as Spirit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5cd792c1cb2780363de30868",
+  "name": "Blood Frenzy",
+  "why": "\"affected by boost eidolon and gains temporary HP equal to your level, but takes a -1 penalty to AC\" for 1 minute: no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Blood Frenzy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a94c3b50d4e43a4c86422d54",
+  "name": "Body Shield",
+  "why": "\"+2 circumstance bonus to AC\": the bonus had no type and stacked with cover and shields",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.modifierType",
+    "to": "circumstance"
+   }
+  ]
+ },
+ {
+  "id": "393b7d9a430b1ae746a6c8af",
+  "name": "Captivator Dedication",
+  "why": "\"You become trained in that skill or become an expert if you were already trained\": the choice listed Deception and Diplomacy twice each, with nothing to tell trained from expert",
+  "ops": [
+   {
+    "set": "data.choices[0].data.options[0].name",
+    "to": "Deception (become trained)"
+   },
+   {
+    "set": "data.choices[0].data.options[0].label",
+    "to": "Deception (become trained)"
+   },
+   {
+    "set": "data.choices[0].data.options[0].data.predicate",
+    "to": [
+     {
+      "lt": [
+       "skill:deception:rank",
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.choices[0].data.options[1].name",
+    "to": "Deception (become an expert)"
+   },
+   {
+    "set": "data.choices[0].data.options[1].label",
+    "to": "Deception (become an expert)"
+   },
+   {
+    "set": "data.choices[0].data.options[1].data.predicate",
+    "to": [
+     {
+      "gte": [
+       "skill:deception:rank",
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.choices[0].data.options[2].name",
+    "to": "Diplomacy (become trained)"
+   },
+   {
+    "set": "data.choices[0].data.options[2].label",
+    "to": "Diplomacy (become trained)"
+   },
+   {
+    "set": "data.choices[0].data.options[2].data.predicate",
+    "to": [
+     {
+      "lt": [
+       "skill:diplomacy:rank",
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.choices[0].data.options[3].name",
+    "to": "Diplomacy (become an expert)"
+   },
+   {
+    "set": "data.choices[0].data.options[3].label",
+    "to": "Diplomacy (become an expert)"
+   },
+   {
+    "set": "data.choices[0].data.options[3].data.predicate",
+    "to": [
+     {
+      "gte": [
+       "skill:diplomacy:rank",
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "57d52f6872fdbb8ed686692a",
+  "name": "Hedge Mage Dedication",
+  "why": "\"choose Arcana, Nature, Occultism, or Religion. You become trained in that skill, or you become expert\": nothing asked; \"trained in the spell attack modifier and spell DC\": no row; \"your choice of Intelligence or Wisdom\": not asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the skill (and tradition) of your hedge mage archetype.",
+     "flag": "hedgeMageSkill",
+     "options": [
+      {
+       "_id": "864f1a7521e2aa61975a0f00",
+       "name": "Arcana (become trained)",
+       "label": "Arcana (become trained)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcana-trained",
+        "value": [
+         {
+          "_id": "aafa9ded0b7e81d4cfd742f1",
+          "name": "Arcana (Hedge Mage Dedication)",
+          "unidentifiedName": "Arcana (Hedge Mage Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Hedge Mage Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "95f2ac69ab8cd16e5e35e7ec",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "predicate": "[{\"lt\": [\"skill:arcana:rank\", 1]}]"
+       }
+      },
+      {
+       "_id": "7fd2a0e9dbcc08bcf92b62ff",
+       "name": "Arcana (become an expert)",
+       "label": "Arcana (become an expert)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcana-expert",
+        "value": [
+         {
+          "_id": "1a939604162cca2539c8351a",
+          "name": "Arcana Expert (Hedge Mage Dedication)",
+          "unidentifiedName": "Arcana Expert (Hedge Mage Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Hedge Mage Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "7424569c0de748c95609f31b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "2"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "predicate": "[{\"gte\": [\"skill:arcana:rank\", 1]}]"
+       }
+      },
+      {
+       "_id": "b6f448dbdf3dc5a1e296242e",
+       "name": "Nature (become trained)",
+       "label": "Nature (become trained)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature-trained",
+        "value": [
+         {
+          "_id": "c445e6900c2e307d2d36d97c",
+          "name": "Nature (Hedge Mage Dedication)",
+          "unidentifiedName": "Nature (Hedge Mage Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Hedge Mage Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "a58f347134921b10d52e2144",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "predicate": "[{\"lt\": [\"skill:nature:rank\", 1]}]"
+       }
+      },
+      {
+       "_id": "d5b2988b26efffac28d166d4",
+       "name": "Nature (become an expert)",
+       "label": "Nature (become an expert)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature-expert",
+        "value": [
+         {
+          "_id": "47a17d857befa286350c9350",
+          "name": "Nature Expert (Hedge Mage Dedication)",
+          "unidentifiedName": "Nature Expert (Hedge Mage Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Hedge Mage Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "cd9e84865327bf3b5243f4e6",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "2"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "predicate": "[{\"gte\": [\"skill:nature:rank\", 1]}]"
+       }
+      },
+      {
+       "_id": "35eaf264a78abcdcddb26ebe",
+       "name": "Occultism (become trained)",
+       "label": "Occultism (become trained)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism-trained",
+        "value": [
+         {
+          "_id": "5655120ea0bc04c1efd0bdea",
+          "name": "Occultism (Hedge Mage Dedication)",
+          "unidentifiedName": "Occultism (Hedge Mage Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Hedge Mage Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "38ed7b76d3dac350045f5768",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "predicate": "[{\"lt\": [\"skill:occultism:rank\", 1]}]"
+       }
+      },
+      {
+       "_id": "9c5c8868eace7ad987404cac",
+       "name": "Occultism (become an expert)",
+       "label": "Occultism (become an expert)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism-expert",
+        "value": [
+         {
+          "_id": "8c70f5d8da1dd5494543c4f3",
+          "name": "Occultism Expert (Hedge Mage Dedication)",
+          "unidentifiedName": "Occultism Expert (Hedge Mage Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Hedge Mage Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "1b9e8cb6d07505b484e97ea8",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "2"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "predicate": "[{\"gte\": [\"skill:occultism:rank\", 1]}]"
+       }
+      },
+      {
+       "_id": "c2815bafa8092055e01a8dd7",
+       "name": "Religion (become trained)",
+       "label": "Religion (become trained)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion-trained",
+        "value": [
+         {
+          "_id": "7b9d2de56a51ce16d77a8fc4",
+          "name": "Religion (Hedge Mage Dedication)",
+          "unidentifiedName": "Religion (Hedge Mage Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Hedge Mage Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "7c49ca17b62cff060665ad7a",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "predicate": "[{\"lt\": [\"skill:religion:rank\", 1]}]"
+       }
+      },
+      {
+       "_id": "4909139557610cabba304a9f",
+       "name": "Religion (become an expert)",
+       "label": "Religion (become an expert)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion-expert",
+        "value": [
+         {
+          "_id": "552b1436224b49e0cd06d6fb",
+          "name": "Religion Expert (Hedge Mage Dedication)",
+          "unidentifiedName": "Religion Expert (Hedge Mage Dedication)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Hedge Mage Dedication</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 2,
+           "proficiencies": [
+            {
+             "_id": "3873a039f30d9c8441fc01c6",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "2"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ],
+        "predicate": "[{\"gte\": [\"skill:religion:rank\", 1]}]"
+       }
+      }
+     ],
+     "rollOption": "hedge-mage-skill"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your key spellcasting attribute.",
+     "flag": "hedgeMageAttribute",
+     "options": [
+      {
+       "_id": "bba3bbfc58b9dba82b2160f8",
+       "name": "Intelligence",
+       "label": "Intelligence",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "int",
+        "value": []
+       }
+      },
+      {
+       "_id": "50aef3d3ee3f8f7593efbbcf",
+       "name": "Wisdom",
+       "label": "Wisdom",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "wis",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "552afdd9d2c7be8b0a395479",
+  "name": "Dual Studies",
+  "why": "\"you become trained in the other skill. At 7th level, you each become an expert\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the skill you become trained in.",
+     "flag": "dualStudies",
+     "options": [
+      {
+       "_id": "fadca19094c4b86183b0c8ae",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acrobatics",
+        "value": [
+         {
+          "_id": "8ff96d3c24f0796b1f927b7f",
+          "name": "Acrobatics (Dual Studies)",
+          "unidentifiedName": "Acrobatics (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "3d533aff84f0eaaecc1ddd88",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "0df141c438c2084f2ff3da22",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "acrobatics",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "75411ef53f84057e868a9ec9",
+       "name": "Arcana",
+       "label": "Arcana",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcana",
+        "value": [
+         {
+          "_id": "34c943c4cbfd1a04ad7c0573",
+          "name": "Arcana (Dual Studies)",
+          "unidentifiedName": "Arcana (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "5eeca4c08b689052c0da7210",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "c46157ae6e2da0d23b649775",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "arcana",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "0aad29d79f9d14d5ba7def37",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "athletics",
+        "value": [
+         {
+          "_id": "1edecd3c25e40cbe52b1b319",
+          "name": "Athletics (Dual Studies)",
+          "unidentifiedName": "Athletics (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "a0e5d52e3dac34d38f72aa21",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "0c44b328b529d8813a1ed372",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "athletics",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "0fb0701639b24ab38adedcf0",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "crafting",
+        "value": [
+         {
+          "_id": "20623187bf3b97f32d83d0ff",
+          "name": "Crafting (Dual Studies)",
+          "unidentifiedName": "Crafting (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "45d23f88df8b1121d136cc79",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "a7f45453518545d4ac13acb0",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "crafting",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "3df0724e499307d2928d9795",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deception",
+        "value": [
+         {
+          "_id": "78085747e98a6a8955a83691",
+          "name": "Deception (Dual Studies)",
+          "unidentifiedName": "Deception (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "794a75d788aa54779e0c3a4e",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "df2b23947643299bd0ac223a",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "deception",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "5889bbd30a661c2dd38f958a",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "diplomacy",
+        "value": [
+         {
+          "_id": "21afcb8a23e96296004dc28f",
+          "name": "Diplomacy (Dual Studies)",
+          "unidentifiedName": "Diplomacy (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "7ec94d551917a3277f1ec901",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "29fef5b5f4b7b465f47ddfb7",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "diplomacy",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "e794bc77890f1fda3dc74afe",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "intimidation",
+        "value": [
+         {
+          "_id": "68bb0dd3c49628f75e18c271",
+          "name": "Intimidation (Dual Studies)",
+          "unidentifiedName": "Intimidation (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "b165bd721d2e00d18e88af3c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "d7a22c62b42df5eda33b1395",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "intimidation",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "a6f9edbe70d76df281d9a2ae",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "medicine",
+        "value": [
+         {
+          "_id": "0b1a8d68459179081fb149ea",
+          "name": "Medicine (Dual Studies)",
+          "unidentifiedName": "Medicine (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "2f28e79da86f4f51140936cf",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "b56ba25cb2c88937a4d1a89e",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "medicine",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "eca2169ec0bde9d10a8bf2b4",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature",
+        "value": [
+         {
+          "_id": "cca744fdbd30fec4474e80f8",
+          "name": "Nature (Dual Studies)",
+          "unidentifiedName": "Nature (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "4b2aa5cbe9478a8d294d73a2",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "ca4b39f2611b0fbcc3852ce9",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "nature",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "05dcbd484b7ec6e825e337c4",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism",
+        "value": [
+         {
+          "_id": "d9332bb8ee41761b253bf300",
+          "name": "Occultism (Dual Studies)",
+          "unidentifiedName": "Occultism (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "e96050e27bbbb6d6c98bc321",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "7a26be5ef23dde8ec3fe70f0",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "occultism",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "7b440165a4af425b7658b831",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "performance",
+        "value": [
+         {
+          "_id": "baa75a1a693c9459f221a3b3",
+          "name": "Performance (Dual Studies)",
+          "unidentifiedName": "Performance (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "68aec532b3cdb7ff7072bb71",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "06d2265ecef0f1a1ebc3f02d",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "performance",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "1bae832048025991d52591d6",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion",
+        "value": [
+         {
+          "_id": "1f78a511d82524c3f9417634",
+          "name": "Religion (Dual Studies)",
+          "unidentifiedName": "Religion (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "fd0d2fd78d5faf70996a388c",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "d30795781cdf97d8bd2f4277",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "religion",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "cf493c26275e9110bdc0b340",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "society",
+        "value": [
+         {
+          "_id": "8cd8875099870b9d515e609d",
+          "name": "Society (Dual Studies)",
+          "unidentifiedName": "Society (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "a91271af91cfc4a1e6ebe759",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "1bae64382538eb5ffd007dc4",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "society",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "ccf097cb94f1248cd9dab763",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "stealth",
+        "value": [
+         {
+          "_id": "af61d3663fa8a987f9ec4244",
+          "name": "Stealth (Dual Studies)",
+          "unidentifiedName": "Stealth (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "6f5457cdd78caf6f018c2af9",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "a7847381b80debda34e61628",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "stealth",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "3d720354b2d53fca19b93012",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "survival",
+        "value": [
+         {
+          "_id": "373b331389e7e762aa9a8a58",
+          "name": "Survival (Dual Studies)",
+          "unidentifiedName": "Survival (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "b28759a73a977175b75b102b",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "cbd149aa7d54399d3453f2b4",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "survival",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "392b26759cb333d3b9456e86",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "thievery",
+        "value": [
+         {
+          "_id": "117c0cc5217e997d22834ed0",
+          "name": "Thievery (Dual Studies)",
+          "unidentifiedName": "Thievery (Dual Studies)",
+          "recordType": "features",
+          "identified": true,
+          "data": {
+           "description": "<p>Choice From: Dual Studies</p>",
+           "actionType": "passive",
+           "actions": "passive",
+           "type": "classfeature",
+           "level": 1,
+           "proficiencies": [
+            {
+             "_id": "fc9123e5a1d5e5458db724a2",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "1"
+             }
+            },
+            {
+             "_id": "2ac5c644fd5622dfd935275d",
+             "name": "Proficiency",
+             "unidentifiedName": "Proficiency",
+             "recordType": "records",
+             "identified": true,
+             "data": {
+              "name": "thievery",
+              "rank": "2",
+              "predicate": "[{\"gte\": [\"self:level\", 7]}]"
+             }
+            }
+           ]
+          },
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "6f5c6a0ddbe276bbaaaf2131",
+  "name": "Capture Magic",
+  "why": "\"You enter your Arcane Cascade stance\": the stance could not be applied from it",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Stance: Arcane Cascade"
+    }
+   }
+  ]
+ },
+ {
+  "id": "df7d3640d25814ad0f2b7fbc",
+  "name": "Devastating Manifestation",
+  "why": "\"each dealing an additional 1d6 spirit damage\" and \"you gain resistance 5 to all damage until the start of your next turn\": neither happened",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "devastating-manifestation"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "value": "1d6 spirit",
+     "modifierType": "none",
+     "field": "all",
+     "predicate": [
+      "devastating-manifestation"
+     ],
+     "name": "Devastating Manifestation"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Devastating Manifestation"
+    }
+   }
+  ]
+ },
+ {
+  "id": "93f4a32669bd435463b1e4c9",
+  "name": "Devastating Spellstrike",
+  "why": "\"take 2 damage of the same damage type ... 3 at 9th level, 4 at 14th level, and 5 at 19th level\": no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "2 damage",
+    "kind": "damage",
+    "formula": "ternary(gte(@actor.level,19),5,ternary(gte(@actor.level,14),4,ternary(gte(@actor.level,9),3,2))) untyped"
+   }
+  ]
+ },
+ {
+  "id": "2984beb14514c160a7c1c96d",
+  "name": "Dimensional Pilfer",
+  "why": "\"If you are veiled, you get a +2 circumstance bonus to this check\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "dimensional-pilfer"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "value": 2,
+     "modifierType": "circumstance",
+     "field": "thievery",
+     "predicate": [
+      "dimensional-pilfer",
+      "self:effect:part-the-veil"
+     ],
+     "fieldSkill": "thievery",
+     "name": "Dimensional Pilfer (veiled)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "594541d2cc6b2b822879b5f2",
+  "name": "Distracting Spellstrike",
+  "why": "\"a status bonus to your Deception check equal to your extra damage from Arcane Cascade\": no automation",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "distracting-spellstrike"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "value": 1,
+     "modifierType": "status",
+     "field": "deception",
+     "predicate": [
+      "distracting-spellstrike",
+      "action:feint",
+      "self:effect:stance-arcane-cascade"
+     ],
+     "fieldSkill": "deception",
+     "name": "Distracting Spellstrike (1)"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "value": 2,
+     "modifierType": "status",
+     "field": "deception",
+     "predicate": [
+      "distracting-spellstrike",
+      "action:feint",
+      "self:effect:stance-arcane-cascade",
+      "feature:weapon-specialization"
+     ],
+     "fieldSkill": "deception",
+     "name": "Distracting Spellstrike (2)"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "value": 3,
+     "modifierType": "status",
+     "field": "deception",
+     "predicate": [
+      "distracting-spellstrike",
+      "action:feint",
+      "self:effect:stance-arcane-cascade",
+      "feature:greater-weapon-specialization"
+     ],
+     "fieldSkill": "deception",
+     "name": "Distracting Spellstrike (3)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c6ce76a674c3ffcbeea76a0a",
+  "name": "Edifying Trace",
+  "why": "\"that target takes a -1 status penalty to saving throws against your invocations for 1 minute\": no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Edifying Trace"
+    }
+   }
+  ]
+ },
+ {
+  "id": "75297a649ac9daae40c99bc2",
+  "name": "Elemental Defense",
+  "why": "\"you gain resistance to effects that have the element traits of your spell equal to twice the spell's rank\": no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Elemental Defense"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0d957dcb2dc1cb53b95f43e2",
+  "name": "Enhance Spell",
+  "why": "The four spellshape feats it names had no links",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Conceal Spell",
+    "kind": "link",
+    "type": "feats",
+    "name": "Conceal Spell"
+   },
+   {
+    "button": "data.description",
+    "find": "Nonlethal Spell",
+    "kind": "link",
+    "type": "feats",
+    "name": "Nonlethal Spell"
+   },
+   {
+    "button": "data.description",
+    "find": "Reach Spell",
+    "kind": "link",
+    "type": "feats",
+    "name": "Reach Spell"
+   },
+   {
+    "button": "data.description",
+    "find": "Widen Spell",
+    "kind": "link",
+    "type": "feats",
+    "name": "Widen Spell"
+   }
+  ]
+ },
+ {
+  "id": "012b6f9e813e8ffa767666cb",
+  "name": "Final Union",
+  "why": "\"You are constantly under the effect of a 10th-rank Bind Heroic Spirit\" (+2 status bonus to attack rolls and saving throws): nothing applied it",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "value": 2,
+     "modifierType": "status",
+     "field": "all",
+     "fieldAttack": "all",
+     "name": "Final Union"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "value": 2,
+     "modifierType": "status",
+     "field": "all",
+     "fieldSave": "all",
+     "name": "Final Union"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9e21dc97cbdcdbc7bea85beb",
+  "name": "Hardened Chassis",
+  "why": "\"You gain resistance 3 to that type of damage. This resistance does not apply if the weapon or attack is adamantine\": the row named a field that does not exist",
+  "ops": [
+   {
+    "set": "data.choices[0].data.rollOption",
+    "to": "hardened-chassis"
+   },
+   {
+    "set": "data.choices[0].data.options[0].data.value",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[1].data.value",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[2].data.value",
+    "to": []
+   },
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "value": 3,
+     "modifierType": "none",
+     "field": "Bludgeoning",
+     "predicate": [
+      "hardened-chassis:bludgeoning"
+     ],
+     "exceptions": [
+      "adamantine"
+     ],
+     "name": "Hardened Chassis (Bludgeoning)"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "value": 3,
+     "modifierType": "none",
+     "field": "Piercing",
+     "predicate": [
+      "hardened-chassis:piercing"
+     ],
+     "exceptions": [
+      "adamantine"
+     ],
+     "name": "Hardened Chassis (Piercing)"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "value": 3,
+     "modifierType": "none",
+     "field": "Slashing",
+     "predicate": [
+      "hardened-chassis:slashing"
+     ],
+     "exceptions": [
+      "adamantine"
+     ],
+     "name": "Hardened Chassis (Slashing)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3e49d19ab8594a3adfd6321a",
+  "name": "Hobbling Criticals",
+  "why": "\"-10-foot circumstance penalty to its Speeds for 1 round\" (-15 on a critical failure): no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Hobbling Criticals"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6ca9d6ee976ce26431a9c468",
+  "name": "Hybrid Study Spell",
+  "why": "\"the conflux spell from a hybrid study of your choice\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a conflux spell.",
+     "flag": "hybridStudySpell",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Thunderous Strike",
+         "Dimensional Assault",
+         "Shielding Strike",
+         "Shooting Star",
+         "Spinning Staff",
+         "Force Fling",
+         "Booming Blast"
+        ]
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd176ea49e7c60ee36b0db76",
+  "name": "Infiltration Automaton",
+  "why": "\"+2 circumstance bonus to Stealth checks against hearing-based Perception checks\": no automation",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "value": 2,
+     "modifierType": "circumstance",
+     "field": "stealth",
+     "fieldSkill": "stealth",
+     "active": false,
+     "name": "Infiltration Automaton (against hearing)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "192c50be5ee3f6632d15208a",
+  "name": "Inspired Memory",
+  "why": "\"about creatures whose magic you have absorbed within the last minute\": the bonus applied to every Recall Knowledge",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "inspired-memory"
+   }
+  ]
+ },
+ {
+  "id": "55bdcbb60be12473ffe96600",
+  "name": "Interstitial Escape",
+  "why": "\"resistance to all damage against the triggering attack equal to 5 + your level\": no automation",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "interstitial-escape"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "value": "{5+@actor.level}",
+     "modifierType": "none",
+     "field": "All Damage",
+     "predicate": [
+      "interstitial-escape"
+     ],
+     "name": "Interstitial Escape"
+    }
+   }
+  ]
+ },
+ {
+  "id": "dcef6388517f4c721b5e2be6",
+  "name": "Knowledge is Power",
+  "why": "\"+1 circumstance bonus to your next attack roll against the creature, to your AC ... and to your save\" for 1 minute: no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Knowledge is Power"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fb07bcbf71cd67f80795d46c",
+  "name": "Living Nexus Dedication",
+  "why": "A line break had split the prerequisites",
+  "ops": [
+   {
+    "set": "data.prerequisites",
+    "to": "trained in martial weapons, trained in Arcana, Nature, Occultism, or Religion"
+   }
+  ]
+ },
+ {
+  "id": "8d29c6819fb215dfa32e3295",
+  "name": "Ostentatious Arrival",
+  "why": "\"1d4 fire damage per spell rank\": the button rolled the words, not dice",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "1d4 fire damage per spell rank"
+   },
+   {
+    "button": "data.description",
+    "find": "1d4 fire damage",
+    "kind": "damage",
+    "formula": "1d4 fire"
+   }
+  ]
+ },
+ {
+  "id": "6b6f8f38f23049254176fe98",
+  "name": "Phase Out",
+  "why": "\"resistance to all damage (except force, spirit, and vitality) equal to half your level\": no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Phase Out"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2f3f57b61d3e4ed2e1457df7",
+  "name": "Preternatural Parry",
+  "why": "\"+2 circumstance bonus to AC and saving throws against the triggering effect until the start of your next turn\": no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Preternatural Parry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e79c6d869eb9575bff86a7de",
+  "name": "Recharging Flurry",
+  "why": "\"-4 if it's your second attack (-3 agile) or -8 if it's your third (-6 agile)\": the rows took 4 (3 agile) off the penalty; it is 1 on the second attack and 2 on the third",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "1/2"
+   },
+   {
+    "set": "data.modifiers[0].data.valueType",
+    "to": "string"
+   },
+   {
+    "set": "data.modifiers[1].data.value",
+    "to": "1/2"
+   },
+   {
+    "set": "data.modifiers[1].data.valueType",
+    "to": "string"
+   }
+  ]
+ },
+ {
+  "id": "c9b962003bb2960d8dfea6bb",
+  "name": "Return Unto Runes",
+  "why": "\"+4 circumstance bonus to AC against the triggering attack\": no automation",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "return-unto-runes"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "armorClassBonus",
+     "value": 4,
+     "modifierType": "circumstance",
+     "field": "",
+     "predicate": [
+      "return-unto-runes"
+     ],
+     "name": "Return Unto Runes"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4e3b8ff50ba0071cb84ca248",
+  "name": "Rune Ward",
+  "why": "\"+1 circumstance bonus to your saving throw and AC against the spell\": most save buttons do not name the spell's tradition, so the switch did nothing on them",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "rune-ward"
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "rune-ward"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d300e0805bed975df7d4a980",
+  "name": "Runesight",
+  "why": "\"You can sense the presence of all rune-bearers within 60 feet as a precise sense\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "sense",
+     "value": "Runesight (precise) 60 feet",
+     "modifierType": "none",
+     "field": "",
+     "name": "Runesight"
+    }
+   }
+  ]
+ },
+ {
+  "id": "89c823f785124dbf8295ca00",
+  "name": "Sanguine Mastery",
+  "why": "\"if an enemy within 30 feet of you is bleeding, you gain fast healing equal to half your level ... deactivated while you have the dying condition\": the switch did nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "fastHealing",
+     "value": "{floor(@actor.level/2)}",
+     "modifierType": "none",
+     "field": "",
+     "predicate": [
+      "sanguine-mastery",
+      {
+       "not": "self:condition:dying"
+      }
+     ],
+     "name": "Sanguine Mastery"
+    }
+   }
+  ]
+ },
+ {
+  "id": "51f8b206acdcc4cacb7537b0",
+  "name": "Sheltering Hand",
+  "why": "\"One or two actions\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "oneToTwoActions"
+   }
+  ]
+ },
+ {
+  "id": "8abd81f524858232e9b40037",
+  "name": "Smithing Weapons",
+  "why": "\"deals 1 additional fire damage\": it dealt the weapon's own type",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "1 fire"
+   },
+   {
+    "set": "data.modifiers[0].data.valueType",
+    "to": "string"
+   }
+  ]
+ },
+ {
+  "id": "6b42f758f818f40884f86e82",
+  "name": "Analyze Magic",
+  "why": "The sheet showed a switch that nothing reads",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "9474c18f5cd65adc33346e9c",
+  "name": "Dismantle Spell",
+  "why": "The sheet showed a switch that nothing reads",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "9ef88ca947646343a1cc3e10",
+  "name": "Elemental Substitution",
+  "why": "The sheet showed a switch that nothing reads",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "5374ccfe98e682a8f4ec8b38",
+  "name": "Flexible Nexus",
+  "why": "The sheet showed a switch that nothing reads",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "d66da7d44e666a37f10c230e",
+  "name": "Overwhelming Harm",
+  "why": "The sheet showed a switch that nothing reads",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "51577e9dc20031902b69659e",
+  "name": "Redirect Spell",
+  "why": "The sheet showed a switch that nothing reads",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "55e24eda2ee0e57750fd4097",
+  "name": "Hush",
+  "why": "the silence spell had no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "silence",
+    "kind": "link",
+    "type": "spells",
+    "name": "Silence",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "55bfedda98011c7c6b5079a2",
+  "name": "Messenger",
+  "why": "\"You gain message\": no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "message",
+    "kind": "link",
+    "type": "spells",
+    "name": "Message",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "id": "e62f2a2131fd79f3c21f1b1a",
+  "name": "Overburn",
+  "why": "\"You gain haste\": no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "haste",
+    "kind": "link",
+    "type": "spells",
+    "name": "Haste",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "3e15b8530b6e4d02f97af22c",
+  "name": "Expanded Necromancy",
+  "why": "\"grisly growths\" had no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "grisly growths",
+    "kind": "link",
+    "type": "spells",
+    "name": "Grisly Growths"
+   }
+  ]
+ },
+ {
+  "id": "c847d89463012d4fd47f5842",
+  "name": "Overloaded Ammunition",
+  "why": "\"explosive ammunition\" had no link; the greater version too",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "explosive ammunition",
+    "kind": "link",
+    "type": "items",
+    "name": "Explosive Ammunition",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "greater explosive ammunition",
+    "kind": "link",
+    "type": "items",
+    "name": "Explosive Ammunition (Greater)"
+   }
+  ]
+ }
+]

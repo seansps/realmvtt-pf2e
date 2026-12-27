@@ -1,0 +1,159 @@
+[
+ {
+  "id": "996a472ccfabc955d5b015f0",
+  "name": "Speaker in Training",
+  "why": "the speaker kinds are centaur-speaker atoms",
+  "ops": [
+   {
+    "set": "data.innateSpells[0].data.predicate",
+    "to": "[\"centaur-speaker:faithspeaker\"]"
+   },
+   {
+    "set": "data.innateSpells[1].data.predicate",
+    "to": "[\"centaur-speaker:greenspeaker\"]"
+   }
+  ]
+ },
+ {
+  "id": "fea26c2f8924d935b2b2571e",
+  "name": "Speaker's Defense",
+  "why": "\"If you're a Faithspeaker ... if you're a Greenspeaker\"",
+  "ops": [
+   {
+    "set": "data.innateSpells[0].data.predicate",
+    "to": "[\"centaur-speaker:faithspeaker\"]"
+   },
+   {
+    "set": "data.innateSpells[1].data.predicate",
+    "to": "[\"centaur-speaker:faithspeaker\"]"
+   },
+   {
+    "set": "data.innateSpells[2].data.predicate",
+    "to": "[\"centaur-speaker:greenspeaker\"]"
+   },
+   {
+    "set": "data.innateSpells[3].data.predicate",
+    "to": "[\"centaur-speaker:greenspeaker\"]"
+   }
+  ]
+ },
+ {
+  "id": "7dd92898029df4eab86cee69",
+  "name": "Merge with the Source",
+  "why": "\"which you can cast once per day as a 7th-rank innate spell\"",
+  "ops": [
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "1",
+     "rank": "7",
+     "fromChoice": "0"
+    }
+   },
+   {
+    "push": "data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "1",
+     "rank": "7",
+     "fromChoice": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7ed7af114b7f1bc607935f0e",
+  "name": "Elytron Surki",
+  "why": "Fly comes with the Glowing Wings evolution",
+  "ops": [
+   {
+    "set": "data.innateSpells[0].data.predicate",
+    "to": "[\"evolution:glowing-wings\"]"
+   }
+  ]
+ },
+ {
+  "id": "845404de4a36d765a6641b26",
+  "name": "Budding Speaker Centaur",
+  "why": "\"You gain one cantrip from the chosen spell list\"",
+  "ops": [
+   {
+    "push": "data.features[Budding Speaker Centaur].data.choices",
+    "row": {
+     "description": "Choose one divine cantrip",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^divine$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "predicate": "[\"centaur-speaker:faithspeaker\"]"
+    }
+   },
+   {
+    "push": "data.features[Budding Speaker Centaur].data.choices",
+    "row": {
+     "description": "Choose one primal cantrip",
+     "query": {
+      "type": "spells",
+      "query": {
+       "$and": [
+        {
+         "data.traits": {
+          "$elemMatch": {
+           "$regex": "^cantrip$",
+           "$options": "i"
+          }
+         }
+        },
+        {
+         "data.traditions": {
+          "$elemMatch": {
+           "$regex": "^primal$",
+           "$options": "i"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "predicate": "[\"centaur-speaker:greenspeaker\"]"
+    }
+   },
+   {
+    "push": "data.features[Budding Speaker Centaur].data.innateSpells",
+    "row": {
+     "tradition": "divine",
+     "uses": "0",
+     "fromChoice": "1"
+    }
+   },
+   {
+    "push": "data.features[Budding Speaker Centaur].data.innateSpells",
+    "row": {
+     "tradition": "primal",
+     "uses": "0",
+     "fromChoice": "2"
+    }
+   }
+  ]
+ }
+]

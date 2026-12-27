@@ -1,0 +1,349 @@
+[
+ {
+  "id": "934c9cbe4adaef7af4d22b74",
+  "name": "Axe of the Dwarven Lords",
+  "why": "\"when Crafting armor, jewelry, metalworking, stonemasonry, snares, traps, and weapons\": it waited for options nothing sets; \"If you are a dwarf, you gain greater darkvision\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "axe-of-the-dwarven-lords:crafting"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:craft",
+     "axe-of-the-dwarven-lords:crafting"
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "or": [
+       "ancestry:dwarf",
+       "self:trait:dwarf"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "df70752ccf0c25b9c3999b56",
+  "name": "Bag of Devouring Type I",
+  "why": "\"Athletics Bonus +15\" for its Grapple",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+15",
+    "kind": "roll",
+    "formula": "1d20+15"
+   }
+  ]
+ },
+ {
+  "id": "d46f171848c3985a09f0b245",
+  "name": "Bag of Devouring Type II",
+  "why": "\"Athletics Bonus +21\" for its Grapple",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+21",
+    "kind": "roll",
+    "formula": "1d20+21"
+   }
+  ]
+ },
+ {
+  "id": "fdb51910c523d96e370496ee",
+  "name": "Bag of Devouring Type III",
+  "why": "\"Athletics Bonus +24\" for its Grapple",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+24",
+    "kind": "roll",
+    "formula": "1d20+24"
+   }
+  ]
+ },
+ {
+  "id": "10138976b8fe80dd9290a6b3",
+  "name": "Bloodeye Coffee",
+  "why": "Stage 1 eases the penalties of fatigued and stage 3 only stops it ending: neither makes you fatigued",
+  "ops": [
+   {
+    "set": "data.affliction.stages[0].conditions",
+    "to": []
+   },
+   {
+    "set": "data.affliction.stages[2].conditions",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "1cf0c7e9f89a17bbca5ef408",
+  "name": "Boots of Dancing",
+  "why": "\"These boots act as Boots of Elvenkind (Greater)\": +2 to Acrobatics and its activation; \"While you wear the boots\"",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "wornshoes"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "acrobatics",
+     "value": 2
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Boots of Elvenkind"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speedBonus",
+     "modifierType": "status",
+     "field": "",
+     "value": 5,
+     "predicate": [
+      "self:effect:boots-of-elvenkind",
+      {
+       "or": [
+        "cloak-of-elvenkind",
+        "cloak-of-elvenkind-greater"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "20ee13aa14e6c6fa1bed15b2",
+  "name": "Deck of Many Things",
+  "why": "The Throne and Euryale cards leave lasting effects that nothing applied",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Throne Card"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Euryale (Curse) Card"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1640272271b6979071a73ae7",
+  "name": "Elder Sign",
+  "why": "\"casts a 10th-rank banishment spell\"; \"casts dispel magic ... +30 modifier for the roll\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "banishment",
+    "kind": "link",
+    "type": "spells",
+    "name": "Banishment"
+   },
+   {
+    "button": "data.description",
+    "find": "dispel magic",
+    "kind": "link",
+    "type": "spells",
+    "name": "Dispel Magic"
+   },
+   {
+    "button": "data.description",
+    "find": "+30 modifier",
+    "kind": "roll",
+    "formula": "1d20+30"
+   }
+  ]
+ },
+ {
+  "id": "1789bb37b80e02d03c256318",
+  "name": "Horns of Naraga",
+  "why": "\"If you are undead, you gain resistance 40 to vitality damage\": it waited for an option nothing sets",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "self:trait:undead"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "35872fdee6a78f8f0b707ae2",
+  "name": "Poisonous Cloak Type I",
+  "why": "\"When you invest this cloak, you lose any resistance to poison damage\"; a cloak is worn",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "worncloak"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "suppressIWR",
+     "modifierType": "none",
+     "field": "resistance",
+     "value": "poison"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "giant scorpion venom",
+    "kind": "link",
+    "type": "items",
+    "name": "Giant Scorpion Venom"
+   }
+  ]
+ },
+ {
+  "id": "9838cfc23e2f8c052e418d9c",
+  "name": "Poisonous Cloak Type II",
+  "why": "\"When you invest this cloak, you lose any resistance to poison damage\"; a cloak is worn",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "worncloak"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "suppressIWR",
+     "modifierType": "none",
+     "field": "resistance",
+     "value": "poison"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "wolfsbane",
+    "kind": "link",
+    "type": "items",
+    "name": "Wolfsbane"
+   }
+  ]
+ },
+ {
+  "id": "7a17feb342f93b243c42290c",
+  "name": "Poisonous Cloak Type III",
+  "why": "\"When you invest this cloak, you lose any resistance to poison damage\"; a cloak is worn",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "worncloak"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "suppressIWR",
+     "modifierType": "none",
+     "field": "resistance",
+     "value": "poison"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3a4cafa64606a6b5bf8d489c",
+  "name": "Poisonous Cloak Type IV",
+  "why": "\"When you invest this cloak, you lose any resistance to poison damage\"; a cloak is worn",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "worncloak"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "suppressIWR",
+     "modifierType": "none",
+     "field": "resistance",
+     "value": "poison"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "hemlock",
+    "kind": "link",
+    "type": "items",
+    "name": "Hemlock"
+   }
+  ]
+ },
+ {
+  "id": "f0b043ac9596c55840490fad",
+  "name": "Shiver",
+  "why": "Stage 1 lowers frightened, it doesn't cause it; stage 3 \"asleep\" is unconscious",
+  "ops": [
+   {
+    "set": "data.affliction.stages[0].conditions",
+    "to": []
+   },
+   {
+    "set": "data.affliction.stages[2].conditions",
+    "to": [
+     {
+      "name": "Unconscious",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ee71137e11f3d42e3fe072e9",
+  "name": "Sphere of Annihilation",
+  "why": "\"both items explode, dealing 14d6 bludgeoning damage\"; \"roll d%\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "14d6 bludgeoning",
+    "kind": "damage",
+    "formula": "14d6 bludgeoning"
+   },
+   {
+    "button": "data.description",
+    "find": "roll d%",
+    "kind": "roll",
+    "formula": "1d100"
+   }
+  ]
+ },
+ {
+  "id": "74aa99ce2913496a7630d65b",
+  "name": "Talisman of the Sphere",
+  "why": "\"takes 8d6 mental damage\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "8d6 mental",
+    "kind": "damage",
+    "formula": "8d6 mental"
+   }
+  ]
+ }
+]

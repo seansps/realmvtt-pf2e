@@ -65,19 +65,21 @@ function isCheckPenaltyApplied(record, bestArmor, context = {}) {
 // Bulwark: +3 instead of the Dexterity modifier on a Reflex save against a
 // damaging effect. A basic save is one; any other Reflex save gets it
 // unticked. Null without bulwark armor, or when it changes nothing.
-function getBulwarkModifier(record, saveType, basic = false) {
+function getBulwarkModifier(record, saveType, basic = false, mighty = false) {
   if (saveType !== "reflex" || record?.recordType !== "characters") return null;
   if (!hasArmorTrait(getBestEquippedArmor(record), "bulwark")) return null;
   const dex = parseInt(record.data?.dex ?? 0, 10) || 0;
-  const value = 3 - dex;
+  // Mighty Bulwark: +4, on every Reflex save
+  const bonus = mighty ? 4 : 3;
+  const value = bonus - dex;
   if (value === 0) return null;
   return {
-    name: "Bulwark (+3 instead of Dex, damaging effects)",
+    name: mighty ? "Mighty Bulwark (+4 instead of Dex)" : "Bulwark (+3 instead of Dex, damaging effects)",
     type: "",
     value,
     isPenalty: value < 0,
     valueType: "number",
-    active: !!basic,
+    active: mighty || !!basic,
   };
 }
 

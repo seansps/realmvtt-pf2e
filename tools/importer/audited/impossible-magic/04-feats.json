@@ -1,0 +1,631 @@
+[
+ {
+  "id": "e6a27fedf245a4e9d114a8bf",
+  "name": "Surging Smash",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Force"
+   },
+   {
+    "mend": "data.description",
+    "find": "dealing Force damage",
+    "to": "dealing 3d6 force damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "3d6 force damage",
+    "kind": "damage",
+    "formula": "(floor(@actor.level/2))d6 force"
+   }
+  ]
+ },
+ {
+  "id": "259c0de48e6d0f7629919208",
+  "name": "Spell Crash",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">basic Reflex</record-link> save against",
+    "to": ">Reflex</record-link> save against",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "f8524628aaeeca7fc949f2cd",
+  "name": "Soulforger Dedication",
+  "why": "\"You bind a suit of armor, shield, or weapon\" and \"Choose one essence power for the armament\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your soulforged armament.",
+     "flag": "soulforgedArmament",
+     "options": [
+      {
+       "_id": "a83aed690d821303322334d8",
+       "name": "Armor",
+       "label": "Armor",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "armor",
+        "value": []
+       }
+      },
+      {
+       "_id": "6988da0a1ede2920531128c2",
+       "name": "Shield",
+       "label": "Shield",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "shield",
+        "value": []
+       }
+      },
+      {
+       "_id": "de179ba712fc408d9b83f183",
+       "name": "Weapon",
+       "label": "Weapon",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "weapon",
+        "value": []
+       }
+      }
+     ],
+     "rollOption": "soulforged-armament"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an essence power for the armament.",
+     "flag": "soulforgedEssence",
+     "options": [
+      {
+       "_id": "19ef87a945929e38a0fd1788",
+       "name": "Adaptable Persona",
+       "label": "Adaptable Persona",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "adaptable-persona",
+        "value": []
+       }
+      },
+      {
+       "_id": "558d68e3d2ffcf8a5dc16d10",
+       "name": "Bounding Spirit",
+       "label": "Bounding Spirit",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "bounding-spirit",
+        "value": []
+       }
+      },
+      {
+       "_id": "2cf48c5083fde0155bb51e9f",
+       "name": "Deep-Seated Fear",
+       "label": "Deep-Seated Fear",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deep-seated-fear",
+        "value": []
+       }
+      },
+      {
+       "_id": "faaa9f191e3fe278963b9afe",
+       "name": "Determined Toughness",
+       "label": "Determined Toughness",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "determined-toughness",
+        "value": []
+       }
+      },
+      {
+       "_id": "79487fbc5b0c9e4b86d3146a",
+       "name": "Harmful Malice",
+       "label": "Harmful Malice",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "harmful-malice",
+        "value": []
+       }
+      },
+      {
+       "_id": "48e462bae73bee1d7a280bcc",
+       "name": "Heroic Heart",
+       "label": "Heroic Heart",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "heroic-heart",
+        "value": []
+       }
+      },
+      {
+       "_id": "e0850e3bbb15ba34e95aa168",
+       "name": "Healing Grace",
+       "label": "Healing Grace",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "healing-grace",
+        "value": []
+       }
+      },
+      {
+       "_id": "acd9bdc28b01ecad99ee4476",
+       "name": "Magical Resilience",
+       "label": "Magical Resilience",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "magical-resilience",
+        "value": []
+       }
+      },
+      {
+       "_id": "e837f0ba93d686b88e376461",
+       "name": "Planar Bond",
+       "label": "Planar Bond",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "planar-bond",
+        "value": []
+       }
+      },
+      {
+       "_id": "f773ee5f2d12ced5e5dc4e40",
+       "name": "Planar Pain",
+       "label": "Planar Pain",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "planar-pain",
+        "value": []
+       }
+      },
+      {
+       "_id": "3aa5c4b4b80f9b26b4198e6a",
+       "name": "Pull of Stasis",
+       "label": "Pull of Stasis",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "pull-of-stasis",
+        "value": []
+       }
+      },
+      {
+       "_id": "902ce7f1d08ed3e847c1b45a",
+       "name": "Reflecting Spirit",
+       "label": "Reflecting Spirit",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "reflecting-spirit",
+        "value": []
+       }
+      },
+      {
+       "_id": "fce3c4e9afb637c604778ca8",
+       "name": "Resolute Defiance",
+       "label": "Resolute Defiance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "resolute-defiance",
+        "value": []
+       }
+      }
+     ],
+     "rollOption": "soulforged-essence"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9aaef9cec7332455ad562fd5",
+  "name": "Soul Arsenal",
+  "why": "\"Choose an additional soulforged armament of a different type ... and choose one essence power for it\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an additional soulforged armament.",
+     "flag": "soulArsenalArmament",
+     "options": [
+      {
+       "_id": "e324651e51ffc10d68189b41",
+       "name": "Armor",
+       "label": "Armor",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "armor",
+        "value": []
+       }
+      },
+      {
+       "_id": "147b6d4aeb6fdd574a5a4ec4",
+       "name": "Shield",
+       "label": "Shield",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "shield",
+        "value": []
+       }
+      },
+      {
+       "_id": "e9d80ef1d231d5d4de3ced28",
+       "name": "Weapon",
+       "label": "Weapon",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "weapon",
+        "value": []
+       }
+      }
+     ],
+     "rollOption": "soulforged-armament"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an essence power for that armament.",
+     "flag": "soulArsenalEssence",
+     "options": [
+      {
+       "_id": "ce307c2102709ddcd9c45241",
+       "name": "Adaptable Persona",
+       "label": "Adaptable Persona",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "adaptable-persona",
+        "value": []
+       }
+      },
+      {
+       "_id": "6e6476df591335822196f8d3",
+       "name": "Bounding Spirit",
+       "label": "Bounding Spirit",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "bounding-spirit",
+        "value": []
+       }
+      },
+      {
+       "_id": "f449b78c81c26a7169d174e4",
+       "name": "Deep-Seated Fear",
+       "label": "Deep-Seated Fear",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deep-seated-fear",
+        "value": []
+       }
+      },
+      {
+       "_id": "3c3ecfc4eab9e9d8deae326b",
+       "name": "Determined Toughness",
+       "label": "Determined Toughness",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "determined-toughness",
+        "value": []
+       }
+      },
+      {
+       "_id": "a3ec30d1059f5708ce6b9750",
+       "name": "Harmful Malice",
+       "label": "Harmful Malice",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "harmful-malice",
+        "value": []
+       }
+      },
+      {
+       "_id": "15d6311dccc8034dd2a143a8",
+       "name": "Heroic Heart",
+       "label": "Heroic Heart",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "heroic-heart",
+        "value": []
+       }
+      },
+      {
+       "_id": "6d629350a099060e9b5ae154",
+       "name": "Healing Grace",
+       "label": "Healing Grace",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "healing-grace",
+        "value": []
+       }
+      },
+      {
+       "_id": "cc7bfa8f0fdd0870a4ce5c39",
+       "name": "Magical Resilience",
+       "label": "Magical Resilience",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "magical-resilience",
+        "value": []
+       }
+      },
+      {
+       "_id": "944eea0dafbe7d039cce389b",
+       "name": "Planar Bond",
+       "label": "Planar Bond",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "planar-bond",
+        "value": []
+       }
+      },
+      {
+       "_id": "9164df3b2918da0601259c21",
+       "name": "Planar Pain",
+       "label": "Planar Pain",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "planar-pain",
+        "value": []
+       }
+      },
+      {
+       "_id": "fd3d97eab70290f125907ea9",
+       "name": "Pull of Stasis",
+       "label": "Pull of Stasis",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "pull-of-stasis",
+        "value": []
+       }
+      },
+      {
+       "_id": "c2667fdec5c28fab2cff0db7",
+       "name": "Reflecting Spirit",
+       "label": "Reflecting Spirit",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "reflecting-spirit",
+        "value": []
+       }
+      },
+      {
+       "_id": "f098982558e72ac2e2d04bda",
+       "name": "Resolute Defiance",
+       "label": "Resolute Defiance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "resolute-defiance",
+        "value": []
+       }
+      }
+     ],
+     "rollOption": "soulforged-essence"
+    }
+   }
+  ]
+ },
+ {
+  "id": "639ec16af3c9f9f6e006e549",
+  "name": "Widespread Fascination",
+  "why": "\"You learn the grave spell for a Grim Fascination other than yours\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a grave spell from another grim fascination.",
+     "flag": "widespreadFascination",
+     "query": {
+      "type": "spells",
+      "query": {
+       "name": {
+        "$in": [
+         "Blood Infusion",
+         "Bone Spear",
+         "Dead Weight",
+         "Life Tap"
+        ]
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "17a08236de60621b128fd68a",
+  "name": "The Taste of Magic",
+  "why": "\"You gain scent as an imprecise sense with a range of 30 feet\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "sense",
+     "value": "Scent (imprecise) 30 feet, magic only",
+     "modifierType": "none",
+     "field": "",
+     "name": "The Taste of Magic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3956e5a9b56567161c376747",
+  "name": "Spatial Awareness",
+  "why": "\"+1 circumstance bonus when you attempt to counteract a teleportation effect\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "allBonus",
+     "value": 1,
+     "modifierType": "circumstance",
+     "field": "counteract",
+     "active": false,
+     "name": "Spatial Awareness (teleportation)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "525cb36e5f92ff4068e8de5a",
+  "name": "Spell-Repelling Form",
+  "why": "\"They gain a +1 status bonus\": the eidolon does, and the row gave it to the summoner",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "33981e21c2d6a125d4c2aaf6",
+  "name": "Student of the Staff",
+  "why": "\"While you're in Arcane Cascade stance, your staff gains the deadly d6 trait\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "value": "deadly-d6",
+     "modifierType": "none",
+     "field": "",
+     "predicate": [
+      "item:base:staff",
+      "self:effect:stance-arcane-cascade"
+     ],
+     "name": "Student of the Staff (deadly d6)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7382327f531cafe25cac8f42",
+  "name": "Tattoo Artist",
+  "why": "\"+1 circumstance bonus to Crafting checks to Craft tattoos. If you're a master in Crafting, this bonus increases to +2\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "value": "ternary(gte(@record.data.crafting,3),2,1)",
+     "modifierType": "circumstance",
+     "field": "crafting",
+     "predicate": [
+      "action:craft",
+      "item:trait:tattoo"
+     ],
+     "fieldSkill": "crafting",
+     "name": "Tattoo Artist"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a9be1ff604a2c61a8c2c62b4",
+  "name": "Wings of Bone and Sinew",
+  "why": "The effect and a switch both gave the fly Speed; the effect keeps the minute",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "306c7c1d9b10d09868c67276",
+  "name": "Spellshifter Dedication",
+  "why": "The sheet showed a switch that nothing reads",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "4ec955ea58cba7681da04d26",
+  "name": "Translocational Adept",
+  "why": "\"translocate\" had no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "translocate",
+    "kind": "link",
+    "type": "spells",
+    "name": "Translocate",
+    "nth": 1
+   }
+  ]
+ }
+]

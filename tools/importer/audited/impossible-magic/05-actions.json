@@ -1,0 +1,818 @@
+[
+ {
+  "new": "effects",
+  "name": "Field of Roots",
+  "why": "A -10-foot circumstance penalty to Speeds until the enemy Escapes",
+  "record": {
+   "description": "<p>You take a -10-foot circumstance penalty to your Speeds until you Escape or leave the eidolon's reach.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/nature/root-vine-entangled-hands.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Essence Form)",
+  "why": "The essence powers that are plain bonuses, by the power chosen in Soulforger Dedication or Soul Arsenal",
+  "record": {
+   "description": "<p>Your soulforged armament is in its essence form. You gain the essence power you chose for it: the bonuses of Bounding Spirit, Deep-Seated Fear, Harmful Malice, Heroic Heart, Healing Grace, Magical Resilience, or Reflecting Spirit.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "thrown-30",
+     "data": {
+      "predicate": [
+       "soulforged-essence:bounding-spirit",
+       "item:melee",
+       {
+        "not": "item:category:unarmed"
+       }
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "intimidation",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "soulforged-essence:deep-seated-fear"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d4 void",
+     "data": {
+      "predicate": [
+       "soulforged-essence:harmful-malice"
+      ]
+     }
+    },
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "soulforged-essence:heroic-heart"
+      ]
+     }
+    },
+    {
+     "type": "perceptionBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "soulforged-essence:heroic-heart"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "soulforged-essence:heroic-heart"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "soulforged-essence:heroic-heart"
+      ]
+     }
+    },
+    {
+     "type": "fastHealing",
+     "field": "",
+     "value": "{floor(@actor.level/2)}",
+     "data": {
+      "predicate": [
+       "soulforged-essence:healing-grace"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "spell",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "soulforged-essence:magical-resilience"
+      ]
+     }
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "soulforged-essence:magical-resilience",
+       "item:type:spell"
+      ]
+     }
+    },
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "soulforged-essence:reflecting-spirit",
+       "origin:item:ranged",
+       {
+        "not": "item:type:spell"
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/purify-soul-path.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Adaptable Persona)",
+  "why": "A climb, swim or (8th) fly Speed equal to your land Speed",
+  "record": {
+   "description": "<p>You gain your choice of a climb Speed or swim Speed equal to your land Speed. If you're 8th level or higher, you can choose a fly Speed instead.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "valueType": "object",
+     "field": "data.effects.adaptablePersona",
+     "value": {
+      "prompt": "Select a Speed.",
+      "choices": [
+       {
+        "label": "Climb",
+        "value": "climb"
+       },
+       {
+        "label": "Swim",
+        "value": "swim"
+       },
+       {
+        "label": "Fly (8th level or higher)",
+        "value": "fly"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "speed",
+     "field": "data.effects.adaptablePersona",
+     "value": "land"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/nature/leaf-oak-wreath-glow-green.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Planar Bond)",
+  "why": "\"You gain resistance equal to your level + 2 to damage of the selected type\"",
+  "record": {
+   "description": "<p>You gain resistance equal to your level + 2 to the damage type you choose.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "valueType": "object",
+     "field": "data.effects.soulforgedPlanarBond",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Spirit",
+        "value": "spirit"
+       },
+       {
+        "label": "Vitality",
+        "value": "vitality"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "@record.data.effects.soulforgedPlanarBond {@record.data.level + 2}"
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/symbols/circled-gem-pink.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Planar Pain)",
+  "why": "\"Attacks with the weapon deal this type of damage instead ... with a +2 status bonus to the damage\"",
+  "record": {
+   "description": "<p>Attacks with your soulforged weapon deal the damage type you choose instead of their physical damage, with a +2 status bonus to the damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "valueType": "object",
+     "field": "data.effects.soulforgedPlanarPain",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Spirit",
+        "value": "spirit"
+       },
+       {
+        "label": "Vitality",
+        "value": "vitality"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weaponDamageType",
+     "field": "",
+     "value": "@record.data.effects.soulforgedPlanarPain",
+     "data": {
+      "predicate": [
+       {
+        "not": "item:category:unarmed"
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "not": "item:category:unarmed"
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/weapons/axes/axe-double-white-red.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Pull of Stasis)",
+  "why": "\"the target takes a -10-foot penalty to its Speeds for 1 round\"",
+  "record": {
+   "description": "<p>You take a -10-foot penalty to your Speeds for 1 round.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/debuff-chains-shackles-movement-purple.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soulforged Armament (Resolute Defiance)",
+  "why": "\"temporary Hit Points equal to your level + 2 that last until the essence effect ends\"",
+  "record": {
+   "description": "<p>Your shield gains a +2 status bonus to its Hardness, and you gain temporary Hit Points equal to your level + 2 that last until the essence effect ends.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "{@record.data.level + 2}"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/defensive/shield-barrier-glowing-blue.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Part the Veil",
+  "why": "You become concealed for 1 minute",
+  "record": {
+   "description": "<p>You are veiled from physical reality and concealed. If you use a hostile action, this effect ends after the action is complete.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/veil.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Rouse the World",
+  "why": "+1 circumstance bonus in your waking world for 10 minutes",
+  "record": {
+   "description": "<p>While in your waking world, you gain a +1 circumstance bonus to Athletics and Acrobatics checks, and to Nature checks to Recall Knowledge about creatures and hazards in the area.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "athletics",
+     "value": 1
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "acrobatics",
+     "value": 1
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "nature",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:recall-knowledge"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/assorted/natures-healing-aura.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Rouse the World (Ally)",
+  "why": "Allies gain the Athletics and Acrobatics bonus only",
+  "record": {
+   "description": "<p>While in the world rouser's waking world, you gain a +1 circumstance bonus to Athletics and Acrobatics checks.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "athletics",
+     "value": 1
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "acrobatics",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/assorted/natures-healing-aura.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Seething Frenzy",
+  "why": "Boost eidolon, temporary Hit Points and -1 to AC for 1 minute",
+  "record": {
+   "description": "<p>Your eidolon is affected by boost eidolon and gains temporary Hit Points equal to your level, but takes a -1 penalty to AC. With Furious Strike, the status bonus from boost eidolon is 3 per damage die.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": "{min(@weapon.system.damage.dice*2,8)}",
+     "data": {
+      "predicate": [
+       "item:category:unarmed",
+       {
+        "not": "furious-strike"
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": "{min(@weapon.system.damage.dice*3,12)}",
+     "data": {
+      "predicate": [
+       "item:category:unarmed",
+       "furious-strike"
+      ]
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "@record.data.level"
+     }
+    },
+    {
+     "type": "armorClassPenalty",
+     "field": "",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/magical/spirit-mischief-fire-ice-blue.webp"
+  }
+ },
+ {
+  "id": "5596ebc9916f3f745336e4da",
+  "name": "Act Together",
+  "why": "\"One to three actions\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "oneToThreeActions"
+   }
+  ]
+ },
+ {
+  "id": "eb10fb5e4b2e7993e5437987",
+  "name": "Trace Rune",
+  "why": "\"One or two actions\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "oneToTwoActions"
+   }
+  ]
+ },
+ {
+  "id": "fd6e99d9c538036ef5507311",
+  "name": "Beast's Charge",
+  "why": "\"If the eidolon moved at least 20 feet ... +1 circumstance bonus to this attack roll\": it applied to every attack",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "beasts-charge"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "084a62fb3a09dbb5311b03fa",
+  "name": "Dragon Breath (Eidolon)",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Untyped"
+   },
+   {
+    "mend": "data.description",
+    "find": "deals Untyped damage",
+    "to": "deals 1d6 damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 damage",
+    "kind": "damage",
+    "formula": "(ceil(@actor.level/2))d6 untyped"
+   }
+  ]
+ },
+ {
+  "id": "084a62fb3a09dbb5311b03fa",
+  "name": "Dragon Breath (Eidolon)",
+  "why": "\"with a basic Reflex save against your spell DC\" had no button; \"deals 1d6 damage\" had lost its number",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "05588ffbff21fc0dee7b6857",
+  "name": "Drain Life",
+  "why": "\"additional void damage equal to half your level\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "void damage equal to half your level",
+    "kind": "damage",
+    "formula": "(floor(@actor.level/2)) void",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "void damage equal to half your level",
+    "kind": "damage",
+    "formula": "(floor(@actor.level/2)) void",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "683c1d0204c8466f2850a458",
+  "name": "Field of Roots",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Reflex Save</record-link> saves against",
+    "to": ">Reflex</record-link> saves against",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "683c1d0204c8466f2850a458",
+  "name": "Field of Roots",
+  "why": "\"takes a -10-foot circumstance penalty to its Speeds\" had no effect; \"The enemy is immobilized\" no link; the save label doubled the word",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Field of Roots"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "immobilized",
+    "kind": "link",
+    "type": "effects",
+    "name": "Immobilized"
+   }
+  ]
+ },
+ {
+  "id": "e561d4937642421030edb248",
+  "name": "Fight with Fear",
+  "why": "\"must attempt a Will save\" had no button; \"The creature is frightened 2\" on a critical failure no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   },
+   {
+    "button": "data.description",
+    "find": "frightened 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Frightened",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "id": "279fbf14f566eca7398ec5ed",
+  "name": "Manifest Soulforged Armament",
+  "why": "\"You gain the armament's essence power\": no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Essence Form)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Adaptable Persona)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Planar Bond)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Planar Pain)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Pull of Stasis)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Soulforged Armament (Resolute Defiance)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "846fe66c1ce43897256dfc78",
+  "name": "Part the Veil",
+  "why": "\"otherwise, it lasts for 1 minute\": no effect says you are veiled",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Part the Veil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fdce98521d6ae73409eb2458",
+  "name": "Plaintive Plea",
+  "why": "\"you can roll twice and take the better result\": nothing did",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "plaintive-plea"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollTwice",
+     "value": "keep-higher",
+     "modifierType": "none",
+     "field": "diplomacy",
+     "predicate": [
+      "plaintive-plea",
+      {
+       "or": [
+        "action:make-an-impression",
+        "action:request"
+       ]
+      }
+     ],
+     "name": "Plaintive Plea"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b1019193e425793bfab30d5b",
+  "name": "Reloading Cascade",
+  "why": "\"You use Arcane Cascade\": the stance could not be applied from it",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Stance: Arcane Cascade"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f3d1390241768753b95f7609",
+  "name": "Rouse the World",
+  "why": "\"you and your allies gain a +1 circumstance bonus to Athletics and Acrobatics checks\" for 10 minutes: no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Rouse the World"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Rouse the World (Ally)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6ca613f444678f828441888e",
+  "name": "Seething Frenzy",
+  "why": "\"affected by boost eidolon and gains temporary Hit Points equal to your level, but takes a -1 penalty to AC\" for 1 minute: no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Seething Frenzy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6b1b954f78b85413cf1b2bdf",
+  "name": "Visions of Sin",
+  "why": "\"must attempt a Will save against your spell DC\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "c66f64c5588a1917cbff249e",
+  "name": "Empower Breath",
+  "why": "The sheet showed a switch that nothing reads",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "d1e22fa863fbde0f0f9d8762",
+  "name": "Tendril Strike",
+  "why": "The sheet showed a switch that nothing reads",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   }
+  ]
+ }
+]

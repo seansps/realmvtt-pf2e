@@ -1,0 +1,949 @@
+[
+ {
+  "new": "effects",
+  "name": "Invocation: Holtrik, Rune of Dwarven Ramparts",
+  "why": "The invocation's status bonus to AC lasts until the beginning of the creature's next turn",
+  "record": {
+   "description": "<p>You Raise the Shield bearing the rune, and the shield's +1 status bonus to AC lasts until the beginning of the creature's next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:shield:raised"
+      ]
+     }
+    }
+   ]
+  },
+  "from": "bb3185b5a02f8206648472d3"
+ },
+ {
+  "new": "effects",
+  "name": "Invocation: Marssyl, Rune of Impact",
+  "why": "The next successful Strike with the weapon deals an additional die of damage",
+  "record": {
+   "description": "<p>The next successful Strike made with the weapon or unarmed attack before the end of its wielder's next turn deals an additional die of damage, and the target must succeed at a Fortitude save or be pushed 10 feet away (20 feet on a critical failure). Remove this effect once used.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1@weaponDie"
+    }
+   ]
+  },
+  "from": "01c1604a1a1a5e309267ece1"
+ },
+ {
+  "new": "effects",
+  "name": "Invocation: Rehgog, Rune of Bestial Might",
+  "why": "The next unarmed Strike deals an additional die of damage",
+  "record": {
+   "description": "<p>The next unarmed Strike you attempt before the start of the runesmith's next turn deals an additional die of damage. Remove this effect once used.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1@weaponDie",
+     "data": {
+      "predicate": [
+       "item:category:unarmed"
+      ]
+     }
+    }
+   ]
+  },
+  "from": "23586ae57908c5d1f0bfa22e"
+ },
+ {
+  "new": "effects",
+  "name": "Invocation: Ulgatus, Rune of Restraint",
+  "why": "For 1 minute, the wearer gains resistance 10 to critical hits (20 at 17th)",
+  "record": {
+   "description": "<p>For 1 minute, the wearer gains resistance 10 to critical hits, or 20 if the rune is 17th level or higher.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "valueType": "object",
+     "field": "data.effects.ulgatusInvocation",
+     "value": {
+      "prompt": "Select the rune's level.",
+      "choices": [
+       {
+        "label": "9th to 16th (10)",
+        "value": 10
+       },
+       {
+        "label": "17th or higher (20)",
+        "value": 20
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "critical-hits @record.data.effects.ulgatusInvocation"
+    }
+   ]
+  },
+  "from": "1cc57691fbefcc9776bc368b"
+ },
+ {
+  "new": "effects",
+  "name": "Invocation: Xinsala, The Well of Virtues",
+  "why": "+20-foot status bonus to Speeds and quickened for 1 round",
+  "record": {
+   "description": "<p>You gain a +20-foot status bonus to your Speeds and are quickened for 1 round. The extra action can be used only to Stride or Strike.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedBonus-status",
+     "field": "all-speeds",
+     "value": 20
+    },
+    {
+     "type": "addEffect",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "count": "1",
+      "effectId": "d76a7550eeaaf770aa2b2f26"
+     }
+    }
+   ]
+  },
+  "from": "5e9705154550630b89dcec9f"
+ },
+ {
+  "new": "effects",
+  "name": "Invocation: Yudici, Rune of Remonstrance",
+  "why": "+1 status bonus to attack rolls and skill checks for 1 round",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to attack rolls and skill checks for 1 round.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  },
+  "from": "eaf3957f05e9bda8b27fcb34"
+ },
+ {
+  "id": "0792bcc518dd7e5e99746d68",
+  "name": "Aberrant Eidolon",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Mental Damage"
+   },
+   {
+    "mend": "data.description",
+    "find": "takes Mental Damage mental damage",
+    "to": "takes 4d6 mental damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "4d6 mental damage",
+    "kind": "damage",
+    "formula": "(4+max(0,ceil((@actor.level-8)/2)))d6 mental"
+   },
+   {
+    "mend": "data.description",
+    "find": ">Basic Will Save</record-link> save against",
+    "to": ">Will</record-link> save against",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "ceea687c38240b432bd1a888",
+  "name": "Camonica, Rune of Perplexity",
+  "why": "\"dealing it 2 mental damage ... increases by 1\" had no button; \"stupefied 2 on a critical failure\" no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "2 mental damage",
+    "kind": "damage",
+    "formula": "(2+floor((@actor.level-1)/2)) mental"
+   },
+   {
+    "button": "data.description",
+    "find": "stupefied 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Stupefied",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "id": "4fabf1ba8b04917e90a98457",
+  "name": "Construct Eidolon",
+  "why": "\"Choose one additional evolution feat of 6th level or lower\" (7th) and \"Choose an evolution feat of 16th level or lower\" (17th): nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an evolution feat of 6th level or lower (Reconfigured Evolution).",
+     "flag": "reconfiguredEvolution",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^evolution$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 6
+       },
+       "data.type": "class"
+      }
+     },
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        7
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an evolution feat of 16th level or lower (Ultimate Reconfiguration).",
+     "flag": "ultimateReconfiguration",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^evolution$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 16
+       },
+       "data.type": "class"
+      }
+     },
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        17
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bfa1c2509baef0313c818ec5",
+  "name": "Dragon Eidolon",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Untyped"
+   },
+   {
+    "mend": "data.description",
+    "find": "deals Untyped damage",
+    "to": "deals 1d6 damage",
+    "reason": "the conversion put the button's name where the printed number was; the number is the button's own at this level"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 damage",
+    "kind": "damage",
+    "formula": "(ceil(@actor.level/2))d6 untyped"
+   },
+   {
+    "mend": "data.description",
+    "find": ">basic Reflex</record-link> save against",
+    "to": ">Reflex</record-link> save against",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "bfa1c2509baef0313c818ec5",
+  "name": "Dragon Eidolon",
+  "why": "\"Skills Intimidation and the skill matching the eidolon's tradition\": the choice of tradition trained nothing; \"you choose the area ... as well as the damage type\": nothing asked; \"deals 1d6 damage\" had lost its number",
+  "ops": [
+   {
+    "set": "data.choices[0].data.rollOption",
+    "to": "dragon-eidolon"
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "arcana",
+     "rank": "1",
+     "predicate": "[\"dragon-eidolon:arcane\"]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "religion",
+     "rank": "1",
+     "predicate": "[\"dragon-eidolon:divine\"]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "occultism",
+     "rank": "1",
+     "predicate": "[\"dragon-eidolon:occult\"]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "nature",
+     "rank": "1",
+     "predicate": "[\"dragon-eidolon:primal\"]"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the area of your eidolon's Dragon Breath.",
+     "flag": "dragonBreathArea",
+     "options": [
+      {
+       "_id": "d79ed78c0ba34d1db71128c9",
+       "name": "60-foot line",
+       "label": "60-foot line",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "60-foot-line",
+        "value": []
+       }
+      },
+      {
+       "_id": "82012410621d0ad09049fc23",
+       "name": "30-foot cone",
+       "label": "30-foot cone",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "30-foot-cone",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the damage type of your eidolon's Dragon Breath.",
+     "flag": "dragonBreathType",
+     "options": [
+      {
+       "_id": "66350351978f406adc426a4f",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acid",
+        "value": []
+       }
+      },
+      {
+       "_id": "e9d368353046d47c43688932",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      },
+      {
+       "_id": "39c69bafb5ab7c84e40182bc",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "electricity",
+        "value": []
+       }
+      },
+      {
+       "_id": "822b7c4335840074eca445ae",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      },
+      {
+       "_id": "20b6cafbfc1758cfba4df4de",
+       "name": "Piercing",
+       "label": "Piercing",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "piercing",
+        "value": []
+       }
+      },
+      {
+       "_id": "4a9591cdb23dcf0e61fb5e4a",
+       "name": "Poison",
+       "label": "Poison",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "poison",
+        "value": []
+       }
+      },
+      {
+       "_id": "66730cd25a3c761c6afa21e8",
+       "name": "Void",
+       "label": "Void",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "void",
+        "value": []
+       }
+      },
+      {
+       "_id": "0890d2d577f27e3077f1ec39",
+       "name": "Force (arcane eidolon)",
+       "label": "Force (arcane eidolon)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "force",
+        "value": []
+       }
+      },
+      {
+       "_id": "14d38457a426a27a8f485643",
+       "name": "Spirit (divine eidolon)",
+       "label": "Spirit (divine eidolon)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "spirit",
+        "value": []
+       }
+      },
+      {
+       "_id": "a2d0972e021977c40fd31aa3",
+       "name": "Mental (occult eidolon)",
+       "label": "Mental (occult eidolon)",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "mental",
+        "value": []
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "3e703b3deda30aa96da1f24c",
+  "name": "Fey Eidolon",
+  "why": "\"Your eidolon gains the Magical Understudy summoner feat\" (1st) and \"gains the Magical Adept feat\" (7th): neither was given",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Magical Understudy"
+    }
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Magical Adept",
+     "predicate": [
+      {
+       "gte": [
+        "self:level",
+        7
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bb3185b5a02f8206648472d3",
+  "name": "Holtrik, Rune of Dwarven Ramparts",
+  "why": "\"the shield's status bonus to AC lasts until the beginning of the creature's next turn\" once invoked: the rune's own effect is gone by then",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Invocation: Holtrik, Rune of Dwarven Ramparts"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b20829ce60895dacccbbcd78",
+  "name": "Kojastri, Rune of Insulation",
+  "why": "\"takes 2 damage of the chosen type\" and \"takes 8d4 damage of the rune's chosen type\" had no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "2 damage",
+    "kind": "damage",
+    "formula": "(2+floor((@actor.level-9)/2)) untyped"
+   },
+   {
+    "button": "data.description",
+    "find": "8d4 damage",
+    "kind": "damage",
+    "formula": "(8+2*floor((@actor.level-9)/2))d4 untyped"
+   }
+  ]
+ },
+ {
+  "id": "01c1604a1a1a5e309267ece1",
+  "name": "Marssyl, Rune of Impact",
+  "why": "\"The next successful Strike ... deals an additional die of damage\": no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Invocation: Marssyl, Rune of Impact"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a087fc225afa9c061d333e2c",
+  "name": "Mastery of Life and Death",
+  "why": "\"you can choose for the spell to do either void or vitality damage\": the toggle did nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "spellDamageType",
+     "value": "vitality",
+     "modifierType": "none",
+     "field": "",
+     "predicate": [
+      "mastery-of-life-and-death",
+      "item:damage:type:void"
+     ],
+     "name": "Mastery of Life and Death (vitality)"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "spellDamageType",
+     "value": "void",
+     "modifierType": "none",
+     "field": "",
+     "predicate": [
+      "mastery-of-life-and-death",
+      "item:damage:type:vitality"
+     ],
+     "name": "Mastery of Life and Death (void)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8350c845255e6f8540724a67",
+  "name": "Ochygholl, The Poisoned Star",
+  "why": "\"takes 10 mental damage\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "10 mental damage",
+    "kind": "damage",
+    "formula": "10 mental"
+   }
+  ]
+ },
+ {
+  "id": "e85c94186305f5de722e6b19",
+  "name": "Ooze Eidolon",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Reflex Save</record-link> save against",
+    "to": ">Reflex</record-link> save against",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "cb6493ac5f4a7e068acca33d",
+  "name": "Plant Eidolon",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Reflex Save</record-link> saves against",
+    "to": ">Reflex</record-link> saves against",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "cb6493ac5f4a7e068acca33d",
+  "name": "Plant Eidolon",
+  "why": "\"The enemy is immobilized\": no link; the save label doubled the word",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "immobilized",
+    "kind": "link",
+    "type": "effects",
+    "name": "Immobilized"
+   }
+  ]
+ },
+ {
+  "id": "907a807a7ff751c2d19a7a1b",
+  "name": "Undead Eidolon",
+  "why": "A button's label held its own name in place of the printed number, or repeated the next word",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": ">Fortitude Save</record-link> save against",
+    "to": ">Fortitude</record-link> save against",
+    "reason": "the button's label doubles the word after it"
+   }
+  ]
+ },
+ {
+  "id": "e188e07dc797cc770668ae6f",
+  "name": "Demon Eidolon",
+  "why": "\"must attempt a Will save against your spell DC\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "b55db4f6419216148e666330",
+  "name": "Ranshu, Rune of Thunder",
+  "why": "\"dealing 3 electricity damage ... increases by 1\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "3 electricity damage",
+    "kind": "damage",
+    "formula": "(3+floor((@actor.level-1)/2)) electricity"
+   }
+  ]
+ },
+ {
+  "id": "23586ae57908c5d1f0bfa22e",
+  "name": "Rehgog, Rune of Bestial Might",
+  "why": "\"The next unarmed Strike ... deals an additional die of damage\": no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Invocation: Rehgog, Rune of Bestial Might"
+    }
+   }
+  ]
+ },
+ {
+  "id": "aaf1ec4b25567c7bfc30fba5",
+  "name": "Rovan, Seal of the Dead Vault",
+  "why": "\"becomes slowed 2\", \"also slowed 2\" and \"becomes petrified\" had no links",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "slowed 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Slowed",
+    "value": 2,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "slowed 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Slowed",
+    "value": 2,
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "petrified",
+    "kind": "link",
+    "type": "effects",
+    "name": "Petrified"
+   }
+  ]
+ },
+ {
+  "id": "14dffe8219b62c2b44fb17c0",
+  "name": "School of Breathtaking Influence",
+  "why": "The wizard's arcane school choice offers the Wizard-Arcane-School tag, which this school alone lacks, so it could not be picked",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Wizard",
+     "Wizard-Arcane-School"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bb25c229776905a1c5e9a062",
+  "name": "Sparkling Targe",
+  "why": "\"These benefits apply whether you're using an actual shield, the shield spell, or ... a raised tome\": only a shield gave the bonus; \"spells and other magical effects\" is the atom magical on a save",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "self:shield:raised",
+     "self:effect:stance-arcane-cascade",
+     {
+      "or": [
+       "magical",
+       "item:magical",
+       "defend-against-magic"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "value": 1,
+     "modifierType": "circumstance",
+     "field": "all",
+     "predicate": [
+      "self:effect:spell-effect-shield",
+      "self:effect:stance-arcane-cascade",
+      {
+       "or": [
+        "magical",
+        "item:magical",
+        "defend-against-magic"
+       ]
+      }
+     ],
+     "fieldSave": "all",
+     "name": "Sparkling Targe (shield spell)"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "value": 2,
+     "modifierType": "circumstance",
+     "field": "all",
+     "predicate": [
+      "self:effect:raise-a-tome",
+      "self:effect:stance-arcane-cascade",
+      {
+       "or": [
+        "magical",
+        "item:magical",
+        "defend-against-magic"
+       ]
+      }
+     ],
+     "fieldSave": "all",
+     "name": "Sparkling Targe (raised tome)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8f580116e792900908fa0de5",
+  "name": "Trolistri, Rune of Forlorn Sorrow",
+  "why": "\"slowed 2 on a critical failure\" had no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "slowed 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Slowed",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "id": "4d449c4ba12dc33fb4dd989f",
+  "name": "Twofold Tine",
+  "why": "\"any extra damage the chosen weapon gains from Arcane Cascade is increased to 2 ... 4 if you have weapon specialization or 6\": no automation",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "twofold-tine"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustModifier",
+     "value": 2,
+     "modifierType": "none",
+     "field": "",
+     "predicate": [
+      "twofold-tine",
+      "self:effect:stance-arcane-cascade"
+     ],
+     "targetSlug": "arcane-cascade-extra-damage",
+     "adjustMode": "upgrade",
+     "name": "Twofold Tine (2)"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustModifier",
+     "value": 4,
+     "modifierType": "none",
+     "field": "",
+     "predicate": [
+      "twofold-tine",
+      "self:effect:stance-arcane-cascade",
+      "feature:weapon-specialization"
+     ],
+     "targetSlug": "arcane-cascade-extra-damage",
+     "adjustMode": "upgrade",
+     "name": "Twofold Tine (4)"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustModifier",
+     "value": 6,
+     "modifierType": "none",
+     "field": "",
+     "predicate": [
+      "twofold-tine",
+      "self:effect:stance-arcane-cascade",
+      "feature:greater-weapon-specialization"
+     ],
+     "targetSlug": "arcane-cascade-extra-damage",
+     "adjustMode": "upgrade",
+     "name": "Twofold Tine (6)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1cc57691fbefcc9776bc368b",
+  "name": "Ulgatus, Rune of Restraint",
+  "why": "\"For 1 minute, the wearer gains resistance 10 to critical hits\" (20 at 17th): no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Invocation: Ulgatus, Rune of Restraint"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5e9705154550630b89dcec9f",
+  "name": "Xinsala, The Well of Virtues",
+  "why": "\"gain a +20-foot status bonus to your Speeds and are quickened for 1 round\": no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Invocation: Xinsala, The Well of Virtues"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eaf3957f05e9bda8b27fcb34",
+  "name": "Yudici, Rune of Remonstrance",
+  "why": "\"gain a +1 status bonus to attack rolls and skill checks for 1 round\": no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Invocation: Yudici, Rune of Remonstrance"
+    }
+   }
+  ]
+ }
+]

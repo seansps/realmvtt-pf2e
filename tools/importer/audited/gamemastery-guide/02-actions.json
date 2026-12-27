@@ -1,0 +1,98 @@
+[
+ {
+  "new": "effects",
+  "name": "Fortify Camp",
+  "from": "000000000000000000000000",
+  "why": "\"Anyone keeping watch or defending the camp gains a +2 circumstance bonus to initiative rolls and Perception checks to Seek\"",
+  "record": {
+   "description": "<p>While keeping watch or defending the camp, you gain a +2 circumstance bonus to initiative rolls and Perception checks to Seek creatures attempting to sneak up on the camp.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "initiativeBonus-circumstance",
+     "field": "",
+     "value": 2
+    },
+    {
+     "type": "perceptionBonus-circumstance",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:seek"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/environment/settlement/tent.webp"
+  }
+ },
+ {
+  "id": "2415697fec8dab52603eb8fb",
+  "name": "Encouraging Words",
+  "why": "\"Attempt a Diplomacy check. The DC is usually 15\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Diplomacy check",
+    "kind": "skill",
+    "skill": "diplomacy",
+    "dc": 15
+   },
+   {
+    "button": "data.description",
+    "find": "DC 20 check",
+    "kind": "skill",
+    "skill": "diplomacy",
+    "dc": 20
+   },
+   {
+    "button": "data.description",
+    "find": "DC 30 check",
+    "kind": "skill",
+    "skill": "diplomacy",
+    "dc": 30
+   },
+   {
+    "button": "data.description",
+    "find": "DC 40 check",
+    "kind": "skill",
+    "skill": "diplomacy",
+    "dc": 40
+   }
+  ]
+ },
+ {
+  "id": "4c60417d895e6b3bd4eebabe",
+  "name": "Fortify Camp",
+  "why": "\"with a successful Crafting check\"; its bonus had no effect to apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Fortify Camp"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Crafting check",
+    "kind": "skill",
+    "skill": "crafting"
+   }
+  ]
+ },
+ {
+  "id": "9425cb1b371fbfa28450fd51",
+  "name": "Map the Area",
+  "why": "\"with a successful Survival check\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Survival check",
+    "kind": "skill",
+    "skill": "survival"
+   }
+  ]
+ }
+]

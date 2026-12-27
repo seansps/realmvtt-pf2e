@@ -1,0 +1,458 @@
+[
+ {
+  "id": "d91fb04b38331c944f00cc59",
+  "name": "Curse of Malicious Animation",
+  "why": "\"it must succeed at a Reflex save against your spell DC or the action is wasted\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Curse of the Toad Prince",
+  "from": "6d217421ffd5bef5dbf06836",
+  "why": "\"The target turns into a Tiny harmless toad for 1 minute, with the effects of pest form\"",
+  "record": {
+   "description": "<p>You're a Tiny harmless toad, with the effects of pest form. You can concentrate on your original form as a 3-action activity, attempting a new Will save to end the effect immediately.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "ac": "{15 + @record.data.level}",
+      "size": "tiny",
+      "speed": "20 feet",
+      "senses": "Low-Light Vision, Scent (Imprecise) 30 feet",
+      "acrobaticsMod": "{max(@record.data.acrobaticsMod, 10)}",
+      "stealthMod": "{max(@record.data.stealthMod, 10)}",
+      "athleticsMod": -4,
+      "traits": [
+       "Animal"
+      ]
+     }
+    },
+    {
+     "type": "weakness",
+     "field": "",
+     "value": "physical 5"
+    }
+   ]
+  }
+ },
+ {
+  "id": "6d217421ffd5bef5dbf06836",
+  "name": "Curse of the Toad Prince",
+  "why": "\"with the effects of pest form\", \"attempting a new Will save\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "pest form",
+    "kind": "link",
+    "type": "spells",
+    "name": "Pest Form"
+   },
+   {
+    "button": "data.description",
+    "find": "new Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Curse of Verse (Success)",
+  "from": "124d403feb52679fb69f3a61",
+  "why": "\"For 1 round ... the target also gains a +1 circumstance bonus to Performance checks to sing, perform poetry\"",
+  "record": {
+   "description": "<p>Whenever you use an action with the linguistic trait or Cast a Spell, you must succeed at a DC 5 flat check or the action is disrupted. You gain a +1 circumstance bonus to Performance checks to sing, perform poetry, or do any other task that would benefit from the ability to rhyme effortlessly.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "performance",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:perform:singing",
+         "action:perform:oratory"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Curse of Verse (Failure)",
+  "from": "124d403feb52679fb69f3a61",
+  "why": "\"As success, but the flat check DC is 8 and the duration is 1 hour\"",
+  "record": {
+   "description": "<p>Whenever you use an action with the linguistic trait or Cast a Spell, you must succeed at a DC 8 flat check or the action is disrupted. You gain a +1 circumstance bonus to Performance checks to sing, perform poetry, or do any other task that would benefit from the ability to rhyme effortlessly.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "performance",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:perform:singing",
+         "action:perform:oratory"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "124d403feb52679fb69f3a61",
+  "name": "Curse of Verse",
+  "why": "\"the flat check DC is 8\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "flat check DC is 8",
+    "kind": "flat",
+    "dc": 8
+   }
+  ]
+ },
+ {
+  "id": "27660e3a99ed36b61ce196d6",
+  "name": "Festive Finery",
+  "why": "\"Heightened (3rd) ... the duration is unlimited, and the ritual targets any number of rooms in an area up to 500 feet in any dimension\"",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "818546d199ac26ab0264344d",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "687d6893f48cbb667a42d4b4",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 3,
+          "duration": "unlimited",
+          "target": "any number of rooms in an area up to 500 feet in any dimension"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Root in Place",
+  "from": "fb8eb5ef0b66687fb8653b8b",
+  "why": "\"becoming a Large adult tree (as one with plants) for 1 minute\"",
+  "record": {
+   "description": "<p>You're a Large adult tree, as one with plants. Your AC is 20, and only status bonuses, status penalties, circumstance bonuses, and circumstance penalties affect you.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "ac": 20,
+      "size": "large"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "fb8eb5ef0b66687fb8653b8b",
+  "name": "Root in Place",
+  "why": "\"(as one with plants)\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "one with plants",
+    "kind": "link",
+    "type": "spells",
+    "name": "One with Plants"
+   }
+  ]
+ },
+ {
+  "id": "10b0fb6adc6213caf5902d30",
+  "name": "Sever Thread",
+  "why": "\"It must attempt a Will saving throw\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will saving throw",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "1bcc23e926c2004009493967",
+  "name": "Shell Game",
+  "why": "\"Heightened (3rd) The range increases to 30 feet, and each of the targets can be of 1 Bulk or less\", \"(7th) the range increases to 60 feet\"",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "b20311c31a24d348b212de72",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "a1cf021af2c02d925c2e14fb",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 3,
+          "range": "30 feet",
+          "target": "2 unattended objects, which must each be of 1 Bulk or less"
+         }
+        },
+        {
+         "_id": "94f819cffcdb87d6d8de2812",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 5,
+          "target": "2 objects, which must each be of 1 Bulk or less; one can be in your possession or in the possession of a willing creature in range"
+         }
+        },
+        {
+         "_id": "dcc51b69af45a8e8c25651a9",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 7,
+          "range": "60 feet",
+          "target": "2 objects, which must each be of 1 Bulk or less; both can be in your possession or in the possession of a willing creature in range"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "618a8cabe2fcebb28fb1231a",
+  "name": "Sweep and Soap",
+  "why": "\"Heightened (2nd) The ritual targets any number of rooms in an area up to 250 feet in any dimension\"",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "5ce4c1b79f27976c0dcf3817",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "d9ea6244d9d3cc7afb4f6de0",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 2,
+          "target": "any number of rooms in an area up to 250 feet in any dimension"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Theatrical Throwdown",
+  "from": "3de6f045714e325ff71948c2",
+  "why": "\"takes a -1 status penalty to attack rolls and skill checks\", sustained up to 3 rounds",
+  "record": {
+   "description": "<p>You take a –1 status penalty to attack rolls and skill checks.</p>",
+   "duration": 3,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "3de6f045714e325ff71948c2",
+  "name": "Theatrical Throwdown",
+  "why": "\"Heightened (+1) The damage increases by 1d6\" was missing. A focus spell's base rank is half the level of the feat that teaches it, and this one comes only from a 10th-level feat: rank 5, where 4d6 is the printed damage, not rank 1",
+  "ops": [
+   {
+    "set": "data.level",
+    "to": 5
+   },
+   {
+    "set": "data.levelLabel",
+    "to": "Focus 5"
+   },
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "1f300b8cfc7f6aa041b507c9",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "interval",
+       "interval": 1,
+       "damage": [
+        {
+         "_id": "6eb9a16179b947d7eb539c57",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "formula": "1d6"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": false
+       },
+       "levelsBox": {
+        "hidden": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5c162e5be04c8215d3deaa6c",
+  "name": "Twist Reality",
+  "why": "\"Heightened (6th) You can target up to 5 creatures\"",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "7fde196e824c21d3ead543f5",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "2826c6142108c414b7391fee",
+         "name": "Rank",
+         "unidentifiedName": "Rank",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 6,
+          "target": "up to 5 creatures"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1452,6 +1452,7 @@ function collectTraitsAndProperties(
   // {"gte":["skill:athletics:rank",2]} resolves) and, for the statistic being
   // rolled, check:statistic:<name>, proficiency:rank:<n> and
   // proficiency:<untrained|trained|expert|master|legendary>
+  if (context.damaging) traits.add("damaging-effect");
   getSkillRankAtoms(token, context.statistic).forEach((atom) =>
     traits.add(atom),
   );
@@ -2745,6 +2746,7 @@ const SITUATIONAL_EFFECT_TRAITS = new Set([
   "darkness", "light", "charm", "controlled", "mechanical", "environmental",
   "paralyze", "nonlethal", "attack", "manipulate", "concentrate", "move",
   "unholy", "holy", "aura", "inhaled", "forced-movement",
+  "damaging-effect", "area-effect",
 ]);
 
 // Basic actions that force their target to move (Player Core pg. 422):
@@ -5509,6 +5511,16 @@ function syncInventoryItemValue(itemDataPath, key, value) {
   entry.data = { ...(entry.data || {}), [key]: value };
 }
 
+// The names of the effects on a creature
+function getEffectNames(record) {
+  const effects = Array.isArray(record?.effects) ? record.effects : record?.data?.effects;
+  return (Array.isArray(effects) ? effects : []).map((effect) => String(effect?.name || "")).filter(Boolean);
+}
+
+function hasEffectNamed(record, name) {
+  return getEffectNames(record).some((entry) => entry.toLowerCase() === name.toLowerCase());
+}
+
 function getBestEquippedArmor(record) {
   // Get the current ac due to armor
   let bestEquippedArmor = {
@@ -5979,7 +5991,13 @@ function getArmorClassForToken(
       !mod.isEffect &&
       !/^all(Bonus|Penalty)/.test(mod.modifierType || "");
     if (!inSheetAc && mod.active) {
-      const value = parseInt(mod.value || 0, 10);
+      let value = parseInt(mod.value || 0, 10);
+      // Armor's own bonus is an item bonus (Player Core pg. 271), so an
+      // effect's (Mystic Armor, Drakeheart Mutagen) adds only what it beats.
+      // Mountain Stance adds to the runes on explorer's clothing
+      if (isCharacter && mod.isEffect && mod.type === "item" && value > 0 && !/mountain stance/i.test(mod.name || "")) {
+        value = Math.max(0, value - Math.max(0, parseInt(bestArmor?.armor?.acBonus, 10) || 0));
+      }
       ac += value;
       if (isCharacter && ["circumstance", "item", "status"].includes(mod.type)) {
         const replaced = sheetModifiers.find(
@@ -6336,6 +6354,10 @@ function updateAttribute({
   if (hasArmorTrait(bestArmor, "hindering")) {
     totalSpeedPenalty += 5;
   }
+  // Unburdened Iron: no Speed reduction from armor, and 5 feet less of any
+  // other penalty
+  const unburdened = hasFeatNamed(record, "Unburdened Iron");
+  if (unburdened) totalSpeedPenalty = Math.max(0, shieldSpeedPenalty - 5);
 
   // Collect speed bonus/penalty modifiers from feats, features, items, and effects.
   // getEffectsAndModifiersForToken already negates penalty values and returns the
@@ -6349,7 +6371,18 @@ function updateAttribute({
     undefined,
     undefined,
     { keepEveryModifier: true },
-  );
+  )
+    // Unfettered Movement: no circumstance penalties to Speed
+    .filter(
+      (mod) =>
+        mod.type !== "circumstance" ||
+        !mod.isPenalty ||
+        !hasEffectNamed(record, "Spell Effect: Unfettered Movement"),
+    )
+    .map((mod) => {
+      const value = parseInt(mod.value, 10) || 0;
+      return unburdened && value < 0 ? { ...mod, value: Math.min(0, value + 5) } : mod;
+    });
   // Land Speed takes bonuses with no field (or "land"/"land-speed", the reference data's
   // selector); a field of fly/swim/climb/burrow targets that movement type
   // "all-speeds" (the reference data's all-speeds) changes land Speed and every other
@@ -9635,6 +9668,8 @@ function rollSave(
   // (options.traits, e.g. a spell's "emotion", "fear", "mental"), which
   // predicates read as item:trait:*, origin:trait:* and the bare trait
   const context = getRollSourceContext(options, saveType, isSpell);
+  // A basic save is against damage (damaging-effect: Guardian Mastery)
+  context.damaging = options.basic === true;
 
   // Get any additional modifiers from effects ("saving-throw" is the reference data's
   // selector for every save)
@@ -9723,7 +9758,7 @@ function rollSave(
 
   // Bulwark armor: +3 instead of Dex against a damaging effect, on for a
   // basic save (armor-traits.js)
-  const bulwark = getBulwarkModifier(record, saveType, options.basic);
+  const bulwark = getBulwarkModifier(record, saveType, options.basic, hasFeatNamed(record, "Mighty Bulwark"));
   if (bulwark) modifiers.push(bulwark);
 
   // Get degree of success adjustments for both the save type and its attribute

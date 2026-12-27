@@ -1,0 +1,256 @@
+[
+ {
+  "id": "80c657d9d716fd79a7cc30ca",
+  "name": "Dreaming Faun",
+  "why": "\"When you rest for 8 or more hours, you recover additional Hit Points equal to your level\"",
+  "ops": [
+   {
+    "push": "data.features[Dreaming Faun].data.modifiers",
+    "row": {
+     "type": "restHealing",
+     "field": "",
+     "modifierType": "none",
+     "value": "@actor.level"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1b8859de4292bf812e030e22",
+  "name": "Fuath Gremlin",
+  "why": "\"You have the amphibious trait\"",
+  "ops": [
+   {
+    "push": "data.features[Fuath Gremlin].data.modifiers",
+    "row": {
+     "type": "trait",
+     "field": "Amphibious",
+     "modifierType": "none",
+     "value": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "68567bfc954f600f3326c5d6",
+  "name": "Gazing Faun",
+  "why": "\"when you Avert your Gaze, you gain a +4 circumstance bonus instead of +2\": it changed a bonus by a name nothing has; the save bonus is only to disbelieve visual illusions, not for every unknown source",
+  "ops": [
+   {
+    "set": "data.features[Gazing Faun].data.modifiers[1].data.predicate",
+    "to": [
+     "item:trait:illusion",
+     "item:trait:visual"
+    ]
+   },
+   {
+    "remove": "data.features[Gazing Faun].data.modifiers[2]"
+   },
+   {
+    "push": "data.features[Gazing Faun].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "field": "all",
+     "modifierType": "circumstance",
+     "value": 4,
+     "predicate": [
+      "self:effect:avert-gaze",
+      "item:trait:visual"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "7466f86a88a28a9d0de1a405",
+  "name": "Naiad Nymph",
+  "why": "\"you regain an additional amount of Hit Points equal to your level if you rest fully submerged in a spring, pond, or river\"",
+  "ops": [
+   {
+    "set": "data.features[Naiad Nymph].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.features[Naiad Nymph].data.predicateValue",
+    "to": "resting-submerged"
+   },
+   {
+    "push": "data.features[Naiad Nymph].data.modifiers",
+    "row": {
+     "type": "restHealing",
+     "field": "",
+     "modifierType": "none",
+     "value": "@actor.level",
+     "predicate": [
+      "resting-submerged"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "actions",
+  "name": "Hesperid Nymph",
+  "why": "\"Once per day, you can store a non-magical object of 5 Bulk or less ... as a 3-action activity\": nothing on the sheet",
+  "record": {
+   "portrait": "/icons/fantasy/consumables/fruit/apple-orange-glass.webp",
+   "data": {
+    "type": "interaction",
+    "actionCategory": "interaction",
+    "actionType": "action",
+    "actions": "threeActions",
+    "traits": [],
+    "traitsList": [],
+    "frequency": {
+     "max": 1,
+     "per": "day"
+    },
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Feybound"
+    },
+    "description": "<p>Once per day, you can store a non-magical object of 5 Bulk or less by weaving it into a golden apple of light as a 3-action activity. The apple is an object with light Bulk. The object reverts to its original state when this ability is used to store a new object, when you Dismiss the effect, or a creature touching the item Interacts to end the effect. It appears in the hand or hands of someone holding the apple if possible, or in the nearest unoccupied space if it isn't being held or is too large to hold.</p>"
+   },
+   "fields": {
+    "actions": {
+     "hidden": false
+    },
+    "levelLabel": {
+     "hidden": true
+    }
+   }
+  }
+ },
+ {
+  "id": "0829d2f6f451b3bbe74c0d0e",
+  "name": "Hesperid Nymph",
+  "why": "\"Once per day, you can store a non-magical object of 5 Bulk or less ... as a 3-action activity\": nothing on the sheet",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "_id": "afc669d876e28de1531d157f",
+     "name": "Hesperid Nymph",
+     "recordType": "features",
+     "identified": true,
+     "portrait": "/icons/fantasy/default-icons/heritage.svg",
+     "data": {
+      "type": "ancestryfeature",
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "description": "<p>As a guardian of sunsets and liminal spaces, you're a rarity among nymphs. You have an affinity with animals that are active during twilight. Your bonded item is equally unique, representing your relationship with sunsets and the passage of time, rather than the literal sun. Once per day, you can store a non-magical object of 5 Bulk or less by weaving it into a golden apple of light as a 3-action activity. The apple is an object with light Bulk. The object reverts to its original state when this ability is used to store a new object, when you Dismiss the effect, or a creature touching the item Interacts to end the effect. It appears in the hand or hands of someone holding the apple if possible, or in the nearest unoccupied space if it isn't being held or is too large to hold.</p>"
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "push": "data.features[0].data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Hesperid Nymph"
+    }
+   }
+  ]
+ },
+ {
+  "new": "actions",
+  "name": "Lampad Nymph",
+  "why": "\"You gain the earth trait. Once per day, you can turn a fist-sized stone into a non-magical object ... as a 3-action activity\": neither was there",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/stone-age-loot/smooth-riverstone.webp",
+   "data": {
+    "type": "interaction",
+    "actionCategory": "interaction",
+    "actionType": "action",
+    "actions": "threeActions",
+    "traits": [],
+    "traitsList": [],
+    "frequency": {
+     "max": 1,
+     "per": "day"
+    },
+    "publication": {
+     "license": "ORC",
+     "remaster": true,
+     "title": "Pathfinder Feybound"
+    },
+    "description": "<p>Once per day, you can turn a fist-sized stone into a non-magical object of light Bulk or smaller as a 3-action activity. The object must be common with a level no higher than half your level, and it can't have intricate moving parts. This ability can't be used to replicate a specific object (for example, the key to a specific lock) unless you've interacted with that object before. Objects created this way crumble to dust after 24 hours.</p>"
+   },
+   "fields": {
+    "actions": {
+     "hidden": false
+    },
+    "levelLabel": {
+     "hidden": true
+    }
+   }
+  }
+ },
+ {
+  "id": "938e7d7fe585ae5db45762e6",
+  "name": "Lampad Nymph",
+  "why": "\"You gain the earth trait. Once per day, you can turn a fist-sized stone into a non-magical object ... as a 3-action activity\": neither was there",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "_id": "7dbbe930ca3f229ebe016a17",
+     "name": "Lampad Nymph",
+     "recordType": "features",
+     "identified": true,
+     "portrait": "/icons/fantasy/default-icons/heritage.svg",
+     "data": {
+      "type": "ancestryfeature",
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "description": "<p>You were born deep underground and have an affinity for caverns, crystals, and burrowing creatures. Your bonded object is made of a mineral or crystal that's meaningful to you. You gain the earth trait. Once per day, you can turn a fist-sized stone into a non-magical object of light Bulk or smaller as a 3-action activity. The object must be common with a level no higher than half your level, and it can't have intricate moving parts. This ability can't be used to replicate a specific object (for example, the key to a specific lock) unless you've interacted with that object before. Objects created this way crumble to dust after 24 hours.</p>"
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": true
+      }
+     }
+    }
+   },
+   {
+    "push": "data.features[0].data.modifiers",
+    "row": {
+     "type": "trait",
+     "field": "Earth",
+     "modifierType": "none",
+     "value": ""
+    }
+   },
+   {
+    "push": "data.features[0].data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Lampad Nymph"
+    }
+   }
+  ]
+ }
+]

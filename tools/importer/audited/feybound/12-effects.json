@@ -1,0 +1,676 @@
+[
+ {
+  "id": "1b0daed6fde10a0dec46d301",
+  "name": "Astral Stitch (In the Aura)",
+  "why": "\"imposing a -2 circumstance penalty to saves against them and to saves or checks to disbelieve them\": no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:illusion"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "perceptionPenalty-circumstance",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:illusion"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "63a9a2a0de71bc4bb08d0554",
+  "name": "Aura: Invigorating Melody",
+  "why": "\"The faun reveler and their allies ... until the end of the faun reveler's next turn\": it reached enemies, never ended and left out the reveler",
+  "ops": [
+   {
+    "set": "rules[0].value.faction",
+    "to": "friend"
+   },
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "speedBonus-status",
+     "field": "all-speeds",
+     "value": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "771350420b2929fa23fb360e",
+  "name": "Aura: Through Bog, Through Bush, Through Brake, Through Briar",
+  "why": "\"a terrifying aura in a 60-foot emanation that lasts for 1 minute\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "minutes"
+   }
+  ]
+ },
+ {
+  "id": "a3c0a9eafb1f5db156ce6066",
+  "name": "Aura: Uncooperative Surroundings",
+  "why": "\"Each enemy in the aura\"",
+  "ops": [
+   {
+    "set": "rules[0].value.faction",
+    "to": "enemy"
+   }
+  ]
+ },
+ {
+  "id": "a315b664e64286f750bd5432",
+  "name": "Aura: Whiffling",
+  "why": "\"they persist until the start of the jabberwock's next turn\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_turn"
+   }
+  ]
+ },
+ {
+  "id": "1ea2ad64e6970c7f4a8c65e9",
+  "name": "Aura: Wild Hunt Link",
+  "why": "\"Other wild hunt creatures\": it reached the player characters",
+  "ops": [
+   {
+    "set": "rules[0].value.faction",
+    "to": "friend"
+   }
+  ]
+ },
+ {
+  "id": "f66d0258ef65913da3e5624e",
+  "name": "Aura: Wild Hunt Link (Wild Hunt Horse)",
+  "why": "\"Other wild hunt creatures\": it reached the player characters",
+  "ops": [
+   {
+    "set": "rules[0].value.faction",
+    "to": "friend"
+   }
+  ]
+ },
+ {
+  "id": "e0b027e2526a741a8285a2dc",
+  "name": "Aura: Wild Hunt Link (Wild Hunt Huntsmaster)",
+  "why": "\"Other wild hunt creatures\": it reached the player characters",
+  "ops": [
+   {
+    "set": "rules[0].value.faction",
+    "to": "friend"
+   }
+  ]
+ },
+ {
+  "id": "90702e692dd24ad77b974a22",
+  "name": "Aura: Wild Hunt Link (Wild Hunt Monarch)",
+  "why": "\"Other wild hunt creatures\": it reached the player characters",
+  "ops": [
+   {
+    "set": "rules[0].value.faction",
+    "to": "friend"
+   }
+  ]
+ },
+ {
+  "id": "ff72c692fa5402267e338ca2",
+  "name": "Aura: Wild Hunt Link (Wild Hunt Scout)",
+  "why": "\"Other wild hunt creatures\": it reached the player characters",
+  "ops": [
+   {
+    "set": "rules[0].value.faction",
+    "to": "friend"
+   }
+  ]
+ },
+ {
+  "id": "25e7d68ee69d1cfc18b98487",
+  "name": "Awaken Sword",
+  "why": "\"the wild hunt huntsmaster's hunting sword Strike\": its rules looked for a shortsword",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     "item:slug:hunting-sword"
+    ]
+   },
+   {
+    "set": "rules[1].data.predicate",
+    "to": [
+     "item:slug:hunting-sword"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0c635e0d1f84a96d5e250ba3",
+  "name": "Blood Rage",
+  "why": "\"take a -2 penalty to their AC\": untyped, not a status penalty",
+  "ops": [
+   {
+    "set": "rules[2].type",
+    "to": "armorClassPenalty"
+   }
+  ]
+ },
+ {
+  "id": "1d8f6cfd61d8e03743a56f5b",
+  "name": "Hollow Grace",
+  "why": "\"Living creatures ... Undead creatures\": nothing sets the options it read, so none of it applied",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     {
+      "nor": [
+       "self:trait:undead",
+       "self:trait:construct"
+      ]
+     },
+     {
+      "or": [
+       "item:trait:emotion",
+       "item:trait:void"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "rules[1].data.predicate",
+    "to": [
+     "self:trait:undead"
+    ]
+   },
+   {
+    "set": "rules[2].data.predicate",
+    "to": [
+     "self:trait:undead"
+    ]
+   },
+   {
+    "set": "rules[3].data.predicate",
+    "to": [
+     "self:trait:undead"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Ill Omen",
+  "from": "4e513d57484af420348c637f",
+  "why": "\"On a critical failure, the creature takes a -1 penalty to attack rolls, skill checks, and saving throws while within the ill omen aura and becomes immune to fortune effects for 1 day\"",
+  "record": {
+   "description": "<p>You take a –1 penalty to attack rolls, skill checks, and saving throws while within the ill omen aura, and you're immune to fortune effects.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "attackPenalty",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:effect:ill-omen-in-the-aura"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:effect:ill-omen-in-the-aura"
+      ]
+     }
+    },
+    {
+     "type": "savePenalty",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:effect:ill-omen-in-the-aura"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "227e3bea9536d95903780e0b",
+  "name": "Cat Sith",
+  "why": "\"Effect: Ill Omen\": the critical failure's effect was missing",
+  "ops": [
+   {
+    "push": "data.actions[Ill Omen].data.effects",
+    "row": {
+     "name": "Ill Omen"
+    }
+   }
+  ]
+ },
+ {
+  "id": "835497b351e36f33fca0f985",
+  "name": "Invigorating Melody",
+  "why": "\"until the end of your next turn\", on yourself",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   }
+  ]
+ },
+ {
+  "id": "109d715530b0760a5c8a3ec0",
+  "name": "Invigorating Melody (In the Aura)",
+  "why": "\"allies in a 60-foot emanation gain a +5-foot status bonus to their Speeds\": no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speedBonus-status",
+     "field": "all-speeds",
+     "value": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "e99e527ba2c4b234f645dfbf",
+  "name": "Invigorating Melody (In the Aura) (2)",
+  "why": "\"allies in a 60-foot emanation gain a +5-foot status bonus to their Speeds\": no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speedBonus-status",
+     "field": "all-speeds",
+     "value": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "d17bb6bf7ee704d7fe55cbdd",
+  "name": "Magic Mushroom (Bigger)",
+  "why": "\"increases your size by one category\": no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "choiceSet",
+     "field": "data.effects.magicMushroomBigger",
+     "value": {
+      "prompt": "Select your new size, one category larger than your own.",
+      "choices": [
+       {
+        "label": "Small",
+        "value": "small"
+       },
+       {
+        "label": "Medium",
+        "value": "medium"
+       },
+       {
+        "label": "Large",
+        "value": "large"
+       },
+       {
+        "label": "Huge",
+        "value": "huge"
+       },
+       {
+        "label": "Gargantuan",
+        "value": "gargantuan"
+       }
+      ],
+      "valueType": "string"
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "size": "@record.data.effects.magicMushroomBigger"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "451fc1f6109c3173d70722a3",
+  "name": "Magic Mushroom (Smaller)",
+  "why": "\"decreases your size by one category\": no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "choiceSet",
+     "field": "data.effects.magicMushroomSmaller",
+     "value": {
+      "prompt": "Select your new size, one category smaller than your own.",
+      "choices": [
+       {
+        "label": "Tiny",
+        "value": "tiny"
+       },
+       {
+        "label": "Small",
+        "value": "small"
+       },
+       {
+        "label": "Medium",
+        "value": "medium"
+       },
+       {
+        "label": "Large",
+        "value": "large"
+       },
+       {
+        "label": "Huge",
+        "value": "huge"
+       }
+      ],
+      "valueType": "string"
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "value": {
+      "size": "@record.data.effects.magicMushroomSmaller"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "494601fa4c5dd5d2c05a46f0",
+  "name": "Obvious Flattery",
+  "why": "\"a +1 circumstance bonus to the next saving throw they attempt before the end of their next turn\": the text was another ability's",
+  "ops": [
+   {
+    "mend": "description",
+    "find": "to AC against the triggering attack",
+    "to": "to the next saving throw you attempt before the end of your next turn",
+    "reason": "the conversion gave this effect Spoilsport's text"
+   }
+  ]
+ },
+ {
+  "id": "d39c371c8587d8a889bb0e34",
+  "name": "Riddle Lover",
+  "why": "\"a +1 status bonus to saves against the poludnica's spells and sunstroke haze aura\": untyped, and tied to a name no save has; now offered on each save",
+  "ops": [
+   {
+    "set": "rules[1].type",
+    "to": "saveBonus-status"
+   },
+   {
+    "set": "rules[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:slug:sunstroke-haze",
+       "target:poludnica"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e94f9a9872cf778251f32988",
+  "name": "Soothing Song (In the Aura)",
+  "why": "\"you and all allies in the aura gain a +1 status bonus to Will saves\": no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-status",
+     "field": "will",
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "c0bd17180b6f85421705eb85",
+  "name": "Stellar Dance Zenith",
+  "why": "\"additional force damage equal to the number of weapon damage dice\": it had no type, the feats' choice changed the whole weapon's damage, one type was read from a question never asked, and every zenith gave the Wanderers' Speed",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.stellarDanceZenith",
+      "value": {
+       "prompt": "Select the damage type (force, unless a feat lets you choose another).",
+       "choices": [
+        {
+         "label": "Force",
+         "value": "force"
+        },
+        {
+         "label": "Cold",
+         "value": "cold"
+        },
+        {
+         "label": "Acid",
+         "value": "acid"
+        },
+        {
+         "label": "Bludgeoning",
+         "value": "bludgeoning"
+        },
+        {
+         "label": "Electricity",
+         "value": "electricity"
+        },
+        {
+         "label": "Fire",
+         "value": "fire"
+        },
+        {
+         "label": "Mental",
+         "value": "mental"
+        },
+        {
+         "label": "Piercing",
+         "value": "piercing"
+        },
+        {
+         "label": "Poison",
+         "value": "poison"
+        },
+        {
+         "label": "Slashing",
+         "value": "slashing"
+        },
+        {
+         "label": "Sonic",
+         "value": "sonic"
+        },
+        {
+         "label": "Spirit",
+         "value": "spirit"
+        },
+        {
+         "label": "Vitality",
+         "value": "vitality"
+        },
+        {
+         "label": "Void",
+         "value": "void"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "all",
+      "value": "@weaponDiceCount @record.data.effects.stellarDanceZenith",
+      "data": {
+       "predicate": [
+        "self:effect:stellar-dance",
+        {
+         "or": [
+          "item:trait:agile",
+          "item:trait:finesse",
+          "item:trait:unarmed"
+         ]
+        }
+       ]
+      },
+      "slug": "stellar-dance-zenith",
+      "valueType": "string"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c1b71107026b0dbb94a1744b",
+  "name": "Unluck",
+  "why": "\"roll twice and take the worse result on the next check it attempts\": no roll reads \"check\"",
+  "ops": [
+   {
+    "set": "rules[0].field",
+    "to": "all"
+   }
+  ]
+ },
+ {
+  "id": "eeb777e838ba942b2ddb5b2f",
+  "name": "Wand of Fey Flames",
+  "why": "\"-2 status penalty to their Will saves against spells with the illusion or mental trait\": not offered when the save's source isn't known",
+  "ops": [
+   {
+    "set": "rules[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:type:spell",
+       "spell"
+      ]
+     },
+     {
+      "or": [
+       "illusion",
+       "mental"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b9b7852c9d09bcaa4d1a2493",
+  "name": "Wild Hunt Link (Wild Hunt Horse) (In the Aura)",
+  "why": "\"Other wild hunt creatures in the area, except wild hunt horses, gain a +10-foot status bonus to their Speed\": no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speedBonus-status",
+     "field": "",
+     "value": 10,
+     "data": {
+      "predicate": [
+       "self:trait:wild hunt",
+       {
+        "not": "self:effect:aura-wild-hunt-link-wild-hunt-horse"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "54000257ac4080639a49ca9e",
+  "name": "Wild Hunt Link (Wild Hunt Scout) (In the Aura)",
+  "why": "\"gain the scout's Deny Advantage ability\": no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "offGuardPrevention",
+     "field": "",
+     "value": "@record.data.level",
+     "data": {
+      "predicate": [
+       "self:trait:wild hunt"
+      ]
+     },
+     "valueType": "string"
+    }
+   }
+  ]
+ },
+ {
+  "id": "017ea2a85d8831fe5a80fa97",
+  "name": "Wild Link",
+  "why": "\"While your hunting partner is in the emanation\": every ally got it",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "self:effect:hunting-partner"
+     ]
+    }
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "self:effect:hunting-partner"
+     ]
+    }
+   }
+  ]
+ }
+]

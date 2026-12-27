@@ -34,12 +34,14 @@ function getWeaponTraitModifiers(record, weapon, { isNPCAttack = false, damageDi
   const traits = getTraitNameList(weapon.data?.traits);
   if (traits.includes("kickback")) {
     const str = parseInt(record?.data?.str || "0", 10) || 0;
+    // A tripod in use, or its kin (Silver Tripod's effect)
+    const stabilizer = getKickbackStabilizer(record, weapon);
     result.attack.push({
-      name: str >= 2 ? "Kickback (ignored: Strength +2)" : "Kickback",
+      name: stabilizer ? `Kickback (ignored: ${stabilizer})` : str >= 2 ? "Kickback (ignored: Strength +2)" : "Kickback",
       type: "circumstance",
       value: -2,
       isPenalty: true,
-      active: str < 2,
+      active: str < 2 && !stabilizer,
     });
     result.damage.push({ name: "Kickback", type: "", value: 1, active: true });
   }
@@ -52,6 +54,17 @@ function getWeaponTraitModifiers(record, weapon, { isNPCAttack = false, damageDi
     });
   }
   return result;
+}
+
+// What steadies a kickback weapon: an effect named for a tripod, or equipped
+// gear whose adjustModifier takes the kickback penalty away and that isn't
+// waiting on its switch. "" without one.
+function getKickbackStabilizer(record, weapon) {
+  const effect = getEffectNames(record).find((name) => /tripod|monopod|gunner's saddle/i.test(name));
+  if (effect) return effect.replace(/^(?:Spell )?Effect: /, "");
+  const found = getEffectsAndModifiersForToken(record, ["adjustModifier"], undefined, weapon?._id, undefined, { item: weapon })
+    .find((mod) => mod.active !== false && String(mod.targetSlug || "").toLowerCase() === "kickback");
+  return found ? found.name || "stabilizer" : "";
 }
 
 // "Jousting-D6" -> "d6", or ""
