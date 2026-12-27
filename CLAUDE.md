@@ -152,6 +152,9 @@ When adding a new kind of attack roll, pass `turnAttack` (from `getTurnAttackMet
 - `save.js` keeps the result on that token at `data.lastSave` (`{ degree, saveType, dc }`), and a basic save's card says what damage it takes.
 - A damage card with `metadata.basicSave` (`{ saveType }`) has an Apply by Saves button. A spell's damage button sets it from the Basic box. An ability's damage buttons (`executeDamageMacro`) get it from `updateDamageMacros` when the description's save button is basic: the module converter writes `rollSavingThrow('reflex', 28, { basic: true })` for the reference data's `@Check[reflex|dc:28|basic]`, with `undefined` for the DC of one without a DC. Older imports without the flag get no button. `applyDamageBySaves` applies it to each selected creature by its most recent save (no time limit and no save-type check; the card names the save it used): none, half, full or double. Each damaged creature's damage card is headed by one bold line ("Fireball: applied by Reflex failure, full damage"); the rest share one card. A save is never marked used, so it can be applied again (another damage part, or redoing it).
 
+- A save button with no DC gets one when the card is made (`fillSaveDCs`, in `updateDamageMacros`): the user's class DC, spell DC or the higher, as the words around the button say, or a spell's own (`saveDC` in the context). It can't be worked out at the click, which runs with the saving creature selected.
+- Half damage on a failed save (Greater Rogue Reflexes, Greater Resolve, Third Path to Perfection): `hasHalfOnFailure` reads it from the features' text; `metadata.halfOnFailure` goes to the card and `data.lastSave.half`, which Apply by Saves reads.
+
 ### Animal companions (characters)
 
 Animal companions are characters, as the PF2e Companion Compendia builds them. Their ancestry is the companion type, their class is "Animal Companion", and their stages (Mature, Nimble, Savage, Specialized) are feats, all in a data module. `rollhandlers/animal-companions.js` holds the ruleset's part; common.js calls it:
@@ -183,6 +186,10 @@ Animal companions are characters, as the PF2e Companion Compendia builds them. T
 ### Cover
 
 `rollhandlers/cover.js` (Player Core pg. 424): Strike and spell attack prompts get `getCoverModifiers`, an unticked modifier ("Target AC +2 (Standard Cover)", "Target AC +1 (Lesser Cover: Goblin in the way)"), offered as a reminder like Blessed Swiftness. Cover is the GM's call (Sean, 2026-11-05: "be light on automation around cover"), so it only counts when someone ticks it. `getDetectedCover` asks the platform's `api.getCover(attacker, target, { method: "center" })`: its `degree` (walls, closed doors and windows, terrain, 3D props) is standard, greater or total cover, and a creature in its `creatures` with `centerLine` gives lesser cover, or standard when it's two or more sizes larger than both. Only the best applies. Dead creatures, hazards, vehicles and tokens hidden from the players (`visible: false`) don't count. Total cover gives no modifier. It adds only what it beats of the target's best circumstance bonus to AC (`getBestCircumstanceAcBonus`: modifiers, effects, and `getRaisedShieldAcBonus`). A target with an effect whose name starts with "Cover" is skipped: the GM placed it by hand. The `coverNotice` campaign setting (default Yes) floats the detected cover over the target, as Sean's 5e and Level Up rulesets do.
+
+### Item bonuses to AC and Speed
+
+Armor's bonus is an item bonus, so an effect's item bonus to AC (Mystic Armor, Drakeheart Mutagen) adds only what it beats of the armor's own (`getArmorClassForToken`); Mountain Stance adds to it. Unburdened Iron ignores armor's Speed penalty and takes 5 feet off any other; Unfettered Movement drops circumstance penalties to Speed.
 
 ### Immunities, weaknesses and resistances
 
@@ -396,6 +403,16 @@ Animal companions are characters, as the PF2e Companion Compendia builds them. T
 
 Items in use (equipped, and invested if they must be: `getActiveInventoryItems`, common.js) list their toggles (`updateTogglesList`) and roll options, and their `data.choices` are asked when they're equipped or invested (`hasOpenItemChoice`, the "Items" group of `processChoices`). The pick is kept on the item.
 
+### Innate spells from features and items
+
+`rollhandlers/innate-spells.js` (global script `InnateSpells`): a feat, feature, heritage, item or background gives its innate spells as rows of its `data.innateSpells`: `{ _id, name, data: { spell: { _id, name } or fromChoice: "0" (the record's own choice by index), tradition, rank, uses, per, pool, predicate, level } }`. `onAddEditFeature` keeps one automatic "<Tradition> Innate Spells" entry per tradition in step with them.
+- `rank`: "" (the spell's own), "3", "half" (half the level, rounded up), "half-1", or steps by level "1;7:2;9:3". `uses`: "0" is at will. `per`: "PT1H", "PT10M", or "P1W" (left to the player); otherwise a day. Rows with the same `pool` share their uses ("Charm, Command, or Sanctuary" once per day).
+- Items count only while in use (`getActiveInventoryItems`).
+
+### Creature switches
+
+A creature's abilities are switched on and off on its sheet, under Attacks: `data.toggles`, the list characters have. `updateTogglesList` works for both; module creatures ship with theirs, and `syncCreatureToggles` (the ability's Rules tab) keeps it current. An ability whose modifier waits on its own name (`["pack-attack"]`) needs `toggleable: true` and that `predicateValue`, or it's always on. `hp-percent` and `hp-remaining` in a comparison read the creature's Hit Points. `data.saveBonus` counts only when it's a plain number (`getNpcSaveBonus`).
+
 ### Healing tools (Treat Wounds and Battle Medicine, persistent damage, rest, regeneration)
 
 `rollhandlers/healing-tools.js`:
@@ -473,6 +490,10 @@ Rarity isn't filtered (the GM's call), as the wand's list. Hooks: the last step 
 - Versatile with any damage type: a weapon with a versatile trait other than B, P or S (`hasOtherVersatileType`) shows the `versatileType` dropdown (`getVersatileOptions`) instead of the checkboxes; `getWeaponDamageInfo` uses `getVersatileDamageType`.
 - Hands: `getHandsHeld(item)` (equipped and held: 2 for two hands or a 1+ weapon on its two-hand button, else 1; worn, carried and unarmed are 0), `getHandsInUse(record, changes)` `{ held, free, reallyFree }`. Roll options `hands-free:<n>` (shields and free-hand weapons don't count) and `hands-free:but-really:<n>`, as the reference data's. Each held weapon adds `self:weapon:melee` or `self:weapon:ranged` and `self:weapon:hands-held:<n>` (`getHeldWeaponAtoms`; Inexorable Iron's melee weapon in two hands). `data.handsLabel` ("Hands n/2", Actions tab, shown only past 2: `fields.handsLabel.hidden`) is written by `getHandsValues` (only on a change) from `onAddEditFeature`, `onItemEquippedFor`, Stow, Drop, Draw and the hand button. More than 2 is a notification (`noteHandsInUse`), never a block.
 - Loading: `getLoadCapacity`, the one place that says how many loads a weapon holds, as the reference data's `ammo.capacity` (1 for a weapon fed by a magazine: repeating, or ammo with `uses.max` > 1; else capacity N, 2 for double barrel, else 1), `getLoadedCount` (`data.loadedCount`; one shot when only `loadedAmmo` is set). Reload (`reloadWeapon`, `getReloadValues`) loads one up to the capacity; a shot (`getShotValues`) uses one, or two for both barrels, which expend `max(2, expend)` as the reference data's (`data.doubleBarrel`, `isFiringBothBarrels`, which steps the damage, striking and fatal dice up: `stepUpDie`). Only one barrel loaded: a note, and one fires. The card's `reloadNote` (attack.js) says what's left, and for a repeating weapon whose magazine ran out, that a new one takes a free hand and 3 Interact actions (`getMagazineNote`).
+
+- Kickback also stops with a stabilizer in use (`getKickbackStabilizer`: a tripod's `adjustModifier` on `kickback`, or an effect named for one). Fatal aim is fatal only in two hands.
+- Trait atoms: "Thrown 20" gives `item:trait:thrown-20` and `item:trait:thrown`; "Deadly d8" gives `deadly-d8` and `deadly`. The sheet's "Unarmed Strike" is also `item:slug:fist`.
+- Runes from an effect (`weaponRune`): `getAlteredWeapon` lists them in `data.grantedRunes`, and their damage and critical effects apply as an etched rune's do, unless the effect has damage rules of its own (`hasOwnRuneDamage`; `wholeRune: true` on the rule says those are something else).
 
 ### Class extras (Hero Points, Rage temporary HP, panache, cursebound)
 
