@@ -1083,6 +1083,7 @@ function collectTraitsAndProperties(
       traits.add(`self:type:character`);
     }
   }
+  if (hasOwnVoidHealing(token)) traits.add("self:negative-healing");
 
   // Collect conditions from effects (e.g., "Prone" becomes "self:condition:prone")
   if (token?.effects) {
@@ -1920,6 +1921,21 @@ function getShieldAtoms(token) {
   return atoms;
 }
 
+// self:negative-healing, for a creature's own rules (void resistance only for
+// the living): the undead trait or any voidHealing modifier. Its predicate
+// isn't checked: that would need the atoms being built here.
+function hasOwnVoidHealing(token) {
+  const data = token?.data || token?.record?.data || {};
+  const list = (value) => (Array.isArray(value) ? value : []);
+  if (list(data.traits).some((trait) => String(trait?.name || trait || "").toLowerCase() === "undead")) return true;
+  const entries = [...list(data.features), ...list(data.ancestries), ...list(data.heritages), ...list(data.classes)];
+  return (
+    [...entries, ...entries.flatMap((entry) => list(entry?.data?.features)), ...list(data.feats), ...list(data.bonusFeats)].some((entry) =>
+      list(entry?.data?.modifiers).some((mod) => mod?.data?.type === "voidHealing" && mod.data.active !== false),
+    ) || list(token?.effects).some((effect) => list(effect?.rules).some((rule) => rule?.type === "voidHealing"))
+  );
+}
+
 // Whether a creature heals from void damage (and is harmed by vitality), as
 // applyDamage decides it: the undead trait, or a voidHealing modifier
 // (Dhampir). The lookup only runs when the creature has such a modifier
@@ -2409,6 +2425,7 @@ function updateRollOptions(record, valuesToSet) {
   collectChoiceRollOptions(record.data?.feats);
   collectChoiceRollOptions(record.data?.bonusFeats);
   collectChoiceRollOptions(record.data?.features);
+  collectChoiceRollOptions(getActiveInventoryItems(record));
   (record.data?.ancestries || []).forEach((ancestry) =>
     collectChoiceRollOptions(ancestry.data?.features),
   );
@@ -4991,7 +5008,8 @@ function onItemInvested(value) {
   if (warning) {
     api.showNotification(warning, "yellow", "Investiture");
   }
-  onAddEditFeature(record, undefined, true);
+  // Investing an item that needs a choice asks for it
+  onAddEditFeature(record, undefined, `${value}` !== "true" || !hasOpenItemChoice(item));
 }
 
 // Returns the proper fields object for the given item
@@ -5395,10 +5413,12 @@ function onItemEquippedFor(itemDataPath, newValue) {
   // A scroll or wand (its spell maybe just set) gets its row in the Scrolls
   // and Wands entry first (item-spells.js)
   const afterWrite = (updated) => {
+    // Putting on an item that needs a choice asks for it
+    const skipChoices = newValue !== "equipped" || !hasOpenItemChoice(item);
     if (getItemSpellKind(item)) {
-      syncItemSpells(updated, (fresh) => onAddEditFeature(fresh, undefined, true));
+      syncItemSpells(updated, (fresh) => onAddEditFeature(fresh, undefined, skipChoices));
     } else {
-      onAddEditFeature(updated, undefined, true);
+      onAddEditFeature(updated, undefined, skipChoices);
     }
   };
   if (Object.keys(valuesToSet).length > 0) {
@@ -6467,6 +6487,13 @@ function processChoices(record, depth = 0) {
       dataPath: "data.bonusFeats",
       features: bonusFeats,
     },
+    {
+      // Asked when the item is put on. An item's level isn't the
+      // character's: it doesn't hold the choice back.
+      name: "Items",
+      dataPath: "data.inventory",
+      features: getActiveInventoryItems(record),
+    },
   ];
 
   // Collect traits for predicate evaluation
@@ -6479,7 +6506,7 @@ function processChoices(record, depth = 0) {
     for (const feature of group.features) {
       // If this feature is for our level or lower, check for choices
       const featureLevel = feature.data?.level || 0;
-      if (featureLevel <= characterLevel) {
+      if (featureLevel <= characterLevel || group.dataPath === "data.inventory") {
         const choiceObjects = feature.data?.choices || [];
 
         // Check each choice object to see if a selection has been made
@@ -6859,6 +6886,9 @@ function promptForChoices(record, choicesToMake, index, depth = 0) {
     } else if (featureDataPath === "data.bonusFeats") {
       const bonusFeats = record.data?.bonusFeats || [];
       currentFeature = bonusFeats.find((f) => f._id === feature._id) || feature;
+    } else if (featureDataPath === "data.inventory") {
+      const inventory = record.data?.inventory || [];
+      currentFeature = inventory.find((f) => f._id === feature._id) || feature;
     }
 
     // Clone the current feature (not the stale one) and update its choice
@@ -7088,6 +7118,13 @@ function promptForChoices(record, choicesToMake, index, depth = 0) {
       }
 
       valuesToSet["data.bonusFeats"] = bonusFeats;
+    } else if (featureDataPath === "data.inventory") {
+      // Items the choice gave are already at the end of the list
+      valuesToSet["data.inventory"] = (
+        valuesToSet["data.inventory"] ||
+        record.data?.inventory ||
+        []
+      ).map((f) => (f._id === feature._id ? updatedFeature : f));
     }
 
     // Features picked by a choice on a feat or heritage feature (Kineticist
@@ -8848,7 +8885,29 @@ function setProvidedItems(record, callback = undefined) {
   }
 }
 
-// Update toggles list with all toggleable items from actions, feats, and features
+// The inventory items whose own rules are at work: equipped, and invested if
+// they must be (as getEffectsAndModifiersForToken decides it)
+function getActiveInventoryItems(record) {
+  return (record?.data?.inventory || []).filter(
+    (item) =>
+      item?.data?.carried === "equipped" &&
+      (!itemRequiresInvestment(item) || item.data?.invested === "true"),
+  );
+}
+
+// Whether an item still has a choice nobody made (Faith Tattoo's deity)
+function hasOpenItemChoice(item) {
+  return (item?.data?.choices || []).some(
+    (choice) =>
+      !(choice?.data?.choices || []).length &&
+      ((choice?.data?.options || []).length > 0 ||
+        !!`${choice?.data?.query || ""}`.trim() ||
+        choice?.data?.isTextInput === true),
+  );
+}
+
+// Update toggles list with all toggleable items from actions, feats,
+// features and the items in use
 function updateTogglesList(record, valuesToSet) {
   const toggleableItems = [];
   const seenNames = new Set();
@@ -8903,6 +8962,7 @@ function updateTogglesList(record, valuesToSet) {
     .forEach(addTogglesFrom);
   (record.data?.ancestries?.[0]?.data?.features || []).forEach(addTogglesFrom);
   (record.data?.heritages?.[0]?.data?.features || []).forEach(addTogglesFrom);
+  getActiveInventoryItems(record).forEach(addTogglesFrom);
 
   // Get existing toggles to preserve their state
   const existingToggles = record.data?.toggles || [];

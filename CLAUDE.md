@@ -394,6 +394,8 @@ Animal companions are characters, as the PF2e Companion Compendia builds them. T
   - Crossing a limit posts a chat card (`getEncumbranceMessage`), with an Apply_Encumbered button when the character becomes encumbered. It's posted only for changes the user made: `updateTotalBulk(record, true, true)` (adding, removing, using or selling an item, coins, a count). The tab's onload never posts it.
   - `speedPenalty` (untyped) and `speedPenalty-circumstance`/`-item`/`-status` effect types exist. The reference data's Encumbered is an untyped -10 to all Speeds plus Clumsy 1.
 
+Items in use (equipped, and invested if they must be: `getActiveInventoryItems`, common.js) list their toggles (`updateTogglesList`) and roll options, and their `data.choices` are asked when they're equipped or invested (`hasOpenItemChoice`, the "Items" group of `processChoices`). The pick is kept on the item.
+
 ### Healing tools (Treat Wounds and Battle Medicine, persistent damage, rest, regeneration)
 
 `rollhandlers/healing-tools.js`:

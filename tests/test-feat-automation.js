@@ -1758,4 +1758,43 @@ section("Rage temporary HP and Superstition Instinct");
   Object.assign(ctx.api, { getSelectedOrDroppedToken: saved.sel, setValueOnToken: saved.setOn, showPrompt: saved.prompt, addEffect: saved.add, addEffects: saved.addAll, addEffectById: saved.byId });
 }
 
+section("worn items: toggles, choices and void healing");
+{
+  const item = (name, data) => ({ _id: name, name, recordType: "items", data: { type: "equipment", carried: "equipped", traits: [], ...data } });
+  const flute = item("Seer's Flute", { toggleable: true, predicateValue: "seers-flute" });
+  const names = (inventory) => {
+    const written = {};
+    ctx.updateTogglesList(pc({ inventory }), written);
+    return (written["data.toggles"] || []).map((t) => t.data.predicateValue).join();
+  };
+  assert("an equipped item's toggle is listed", names([flute]), "seers-flute");
+  assert("one in the pack isn't", names([item("Seer's Flute", { ...flute.data, carried: "carried" })]), "");
+  assert("one that needs investing waits for it", names([item("Seer's Flute", { ...flute.data, traits: ["Invested"] })]), "");
+  assert("invested, it's listed", names([item("Seer's Flute", { ...flute.data, traits: ["Invested"], invested: "true" })]), "seers-flute");
+
+  const choice = (picked = []) => ({ _id: "c1", name: "Feature Choice", data: { description: "Choose an energy", rollOption: "scale", choices: picked, options: [{ _id: "o1", name: "Fire", data: { value: [], slug: "fire" } }] } });
+  const scale = item("Dragon Breath Scale", { level: 12, choices: [choice()] });
+  const saved = { prompt: ctx.api.showPrompt, set: ctx.api.setValues, get: ctx.api.getRecord };
+  let asked = 0;
+  let stored = null;
+  ctx.api.showPrompt = (...args) => {
+    asked += 1;
+    args.find((arg) => typeof arg === "function")?.(["o1"]);
+  };
+  ctx.api.setValues = (values) => {
+    stored = values;
+  };
+  ctx.processChoices(pc({ level: 1, inventory: [item("Rope"), scale] }));
+  assert("an item's choice is asked, whatever its level", asked, 1);
+  assert("the pick is kept on the item, the rest of the inventory stays", (stored?.["data.inventory"] || []).map((i) => `${i.name}:${(i.data.choices?.[0]?.data.choices || []).length}`).join(), "Rope:0,Dragon Breath Scale:1");
+  ctx.processChoices(pc({ level: 1, inventory: [item("Dragon Breath Scale", { choices: [choice(['{"name":"Fire"}'])] })] }));
+  assert("a made choice isn't asked again", asked, 1);
+  Object.assign(ctx.api, { showPrompt: saved.prompt, setValues: saved.set, getRecord: saved.get });
+  assert("open choices are noticed", `${ctx.hasOpenItemChoice(scale)}|${ctx.hasOpenItemChoice(flute)}`, "true|false");
+
+  const dhampir = pc({ feats: [feat("Dhampir", [{ type: "voidHealing", active: true, value: "" }])] });
+  assertIncludes("void healing is a predicate atom", traitsFor(dhampir), "self:negative-healing");
+  assertNotIncludes("the living don't have it", traitsFor(pc()), "self:negative-healing");
+}
+
 process.exitCode = summary();
