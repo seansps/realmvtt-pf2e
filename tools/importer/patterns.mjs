@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadData } from "./build-module.mjs";
 import { loadConverted, nameKey } from "./compare-reference.mjs";
+import { linkText } from "./link-text.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const data = loadData();
@@ -77,6 +78,53 @@ function tidy(value, name, theirs, basics) {
   return value;
 }
 
+// ---- Words that vanished with their link ("You gain the ."): put back from
+// the reference, when the words on both sides of the gap agree
+const rx = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function fillGaps(html, name, theirs) {
+  if (!theirs || !html) return html;
+  const source = theirs.replace(/&nbsp;/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ");
+  return html.replace(/([A-Za-z0-9’',()]+(?: [A-Za-z0-9’',()]+){0,3})(?: {2,}| (?=[.,;]))([A-Za-z0-9’'()]+(?: [A-Za-z0-9’'()]+){0,2}|[.,;])/g, (all, before, after, at) => {
+    // Not inside a tag, and not where a link or tag simply follows
+    if (/<[^>]*$/.test(html.slice(Math.max(0, at - 2000), at)) || /<[^>]*$/.test(html.slice(0, at).split(">").pop())) return all;
+    const found = source.match(new RegExp(`${rx(before)} ((?:[^.;]){1,70}?) ?${rx(after)}`));
+    if (!found || !found[1].trim() || found[1].split(" ").length > 8) return all;
+    // "greater [Greater Astral]": the link's own name repeats the word
+    const last = before.split(" ").pop().toLowerCase();
+    if (found[1].trim().toLowerCase().startsWith(`${last} `)) found[1] = found[1].trim().slice(last.length + 1);
+    note("lost words put back", `${name}: ${before} [${found[1].trim()}] ${after}`);
+    return `${before} ${found[1].trim()}${/^[.,;]/.test(after) ? "" : " "}${after}`;
+  });
+}
+
+// ---- Links the reference has and our words lack: on the same words
+const HEX = /(?<![0-9a-f])[0-9a-f]{24}(?![0-9a-f])/g;
+const theirs24 = new Map(converted.map((e) => [e.record._id, e]));
+const byName = new Map();
+for (const e of data) byName.set(`${e.type}|${nameKey(e.record.name)}`, [...(byName.get(`${e.type}|${nameKey(e.record.name)}`) || []), e]);
+const ourId = (hex) => {
+  const t = theirs24.get(hex);
+  const list = t && byName.get(`${t.type}|${nameKey(t.record.name)}`);
+  return list && (list.find((e) => e.book.title === t.record.category) || list.find((e) => e.book.group !== "Legacy") || list[0]).record._id;
+};
+const theirRecord = new Map(converted.map((e) => [`${e.type}|${nameKey(e.record.name)}|${e.record.category}`, e.record]));
+function addLinks(mine, from, name) {
+  if (!mine?.data?.description || !from?.data?.description) return;
+  // Only links that lead to one of our records, or roll something
+  const source = [...from.data.description.matchAll(/<record-link\b[\s\S]*?<\/record-link>/g)].map((m) => {
+    const hex = m[0].match(HEX)?.[0];
+    return hex ? (ourId(hex) ? m[0].replace(HEX, (h) => ourId(h) || h) : "") : m[0];
+  }).join(" ");
+  const { html } = linkText(mine.data.description, source);
+  // An effect with no words of its own is the reviewers' to offer
+  const next = html.startsWith(mine.data.description) ? mine.data.description : html.replace(/(?:\n<p><record-link\b[^>]*>[\s\S]*?<\/record-link><\/p>)+$/, (tail) => (mine.data.description.endsWith(tail) ? tail : ""));
+  if (plain(next) !== plain(mine.data.description)) return;
+  const n = (next.match(/<record-link/g) || []).length - (mine.data.description.match(/<record-link/g) || []).length;
+  if (n <= 0) return;
+  mine.data.description = next;
+  for (let i = 0; i < n; i++) note("links on our words", name);
+}
+
 const spells = new Map();
 for (const e of data) if (e.type === "spells") {
   const key = e.record.name.toLowerCase();
@@ -94,6 +142,12 @@ for (const e of data) {
   const theirs = theirText.get(`${type}|${nameKey(record.name)}|${book.title}`);
   const tidied = tidy(record, record.name, theirs, theirBasic.get(`${type}|${nameKey(record.name)}|${book.title}`));
   for (const k of Object.keys(record)) record[k] = tidied[k];
+  if (record.data?.description) record.data.description = fillGaps(record.data.description, record.name, theirs);
+  if (type !== "effects") {
+    const from = theirRecord.get(`${type}|${nameKey(record.name)}|${book.title}`);
+    addLinks(record, from, record.name);
+    if (type === "npcs" && from) for (const a of record.data.actions || []) addLinks(a, (from.data.actions || []).find((x) => nameKey(x.name) === nameKey(a.name)), `${record.name}, ${a.name}`);
+  }
   const d = record.data;
 
   // Persistent damage is written "1d6 bleed-persistent"
@@ -121,6 +175,12 @@ for (const e of data) {
     if (bonus && (d.group === "Bomb" || (d.traits || []).includes("Bomb")) && !(d.modifiers || []).some((m) => m.data?.type === "attackBonus")) {
       d.modifiers = [...(d.modifiers || []), { _id: id("bomb", record._id), name: "New Modifier", unidentifiedName: "Modifier", recordType: "records", identified: true, data: { active: true, valueType: "number", type: "attackBonus", field: "all", modifierType: "item", value: bonus, itemOnly: true }, fields: JSON.parse(JSON.stringify(HIDDEN)) }];
       note("bomb attack bonuses", record.name);
+    }
+    // Equipment with an activation has a Use button. Staves and wands cast
+    // from theirs, runes and spellhearts are part of what they're on.
+    if (["equipment", "weapon", "armor", "shield", "backpack"].includes(d.type) && !d.hasUseBtn && /<strong>\s*Activate/.test(d.description || "") && !(d.traits || []).some((t) => /^(?:staff|wand|spellheart|coda|grimoire)$/i.test(t)) && !/etched|affixed/i.test(d.usage || "") && !/Activate<\/strong>\s*(?:—|-)?\s*Cast a Spell/.test(d.description)) {
+      d.hasUseBtn = true;
+      note("Use buttons", record.name);
     }
     // A staff casts the spells its list links
     if (/\bstaff\b|coda/i.test(`${record.name} ${(d.traits || []).join(" ")}`)) {

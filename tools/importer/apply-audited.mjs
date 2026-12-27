@@ -133,6 +133,8 @@ function apply(record, op, slug, key) {
     const outside = html.split(/(<record-link[\s\S]*?<\/record-link>)/);
     const spots = outside.flatMap((piece, i) => (i % 2 ? [] : [...piece.matchAll(new RegExp(op.find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"))].filter((m) => !/<[^>]*$/.test(piece.slice(0, m.index))).map((m) => [i, m.index])));
     const nth = op.nth ? op.nth - 1 : 0;
+    // Already a link or button on those words
+    if (!spots.length && outside.some((piece, i) => i % 2 && plain(piece).toLowerCase() === plain(op.find).toLowerCase())) return;
     if (!spots.length) throw new Error(`text "${op.find}" isn't there outside a link`);
     if (spots.length > 1 && !op.nth) throw new Error(`text "${op.find}" is there ${spots.length} times: give nth`);
     if (!spots[nth]) throw new Error(`no ${op.nth}. "${op.find}"`);
@@ -148,6 +150,9 @@ function apply(record, op, slug, key) {
     // Conversion damage only (raw code, doubled words): its reason is required
     if (!op.reason) throw new Error("mend needs a reason");
     const { parent, key: k } = walk(record, op.mend);
+    // Mended meanwhile (patterns.mjs): the words it asks for are there
+    const words = (html) => plain(html).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (!parent[k].includes(op.find) && words(op.to).split(" ").length > 1 && words(parent[k]).includes(words(op.to))) return;
     if (parent[k].split(op.find).length !== 2) throw new Error(`mend text is there ${parent[k].split(op.find).length - 1} times`);
     parent[k] = parent[k].replace(op.find, () => op.to);
   } else throw new Error(`unknown op ${Object.keys(op)[0]}`);
