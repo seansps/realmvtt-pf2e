@@ -104,6 +104,30 @@ for (const e of data) {
   quotes++;
 }
 
+// A condition's value is in its link's name ("Clumsy 2"): the Apply buttons
+// and afflictions read it there. Some links have it in their label only.
+const CONDITIONS = /^(?:clumsy|doomed|drained|dying|enfeebled|frightened|sickened|slowed|stunned|stupefied|wounded)$/i;
+let valued = 0;
+const nameValues = (value) => {
+  if (Array.isArray(value)) return value.map(nameValues);
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, nameValues(v)]));
+  if (typeof value !== "string" || !value.includes("<record-link")) return value;
+  return value.replace(/(<record-link\b[^>]*?recordlink=")([^"]*)("[^>]*>)([\s\S]*?)(<\/record-link>)/g, (all, open, attr, mid, label, close) => {
+    const name = attr.match(/&quot;name&quot;:&quot;([^&]*)&quot;,&quot;recordType&quot;:&quot;effects&quot;/)?.[1];
+    const number = label.replace(/<[^>]+>/g, "").match(/\s(\d+)\s*$/)?.[1];
+    if (!name || !number || !CONDITIONS.test(name)) return all;
+    valued++;
+    const next = attr
+      .replace(`&quot;name&quot;:&quot;${name}&quot;`, `&quot;name&quot;:&quot;${name} ${number}&quot;`)
+      .replace(/&quot;tooltip&quot;:&quot;[^&]*&quot;/, `&quot;tooltip&quot;:&quot;${name} ${number}&quot;`);
+    return open + next + mid + label + close;
+  });
+};
+for (const e of data) {
+  const next = nameValues(e.record);
+  for (const k of Object.keys(e.record)) e.record[k] = next[k];
+}
+
 // Printed facts our older records lack. Only empty fields the ruleset reads;
 // what they imply for automation is for the review.
 const FACTS = {
@@ -177,4 +201,4 @@ if (!process.argv.includes("--dry-run")) {
 }
 fs.writeFileSync(path.join(here, "out", "repair.json"), JSON.stringify({ fixed, left }, null, 1));
 const tally = (list, k) => Object.entries(list.reduce((o, x) => ({ ...o, [x[k]]: (o[x[k]] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1]).map(([n, c]) => `${c} ${n}`).join(", ");
-console.log(`Filled ${Object.entries(added).map(([k, n]) => `${n} ${k}`).join(", ") || "nothing"}\nQuotes in ${quotes} records\nRepaired ${fixed.length}: ${tally(fixed, "kind")}\nLeft ${left.length}: ${tally(left, "kind")}\n  why: ${tally(left, "why")}`);
+console.log(`${valued} condition links given their value\nFilled ${Object.entries(added).map(([k, n]) => `${n} ${k}`).join(", ") || "nothing"}\nQuotes in ${quotes} records\nRepaired ${fixed.length}: ${tally(fixed, "kind")}\nLeft ${left.length}: ${tally(left, "kind")}\n  why: ${tally(left, "why")}`);

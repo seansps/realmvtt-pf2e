@@ -89,32 +89,36 @@ function getStageInterval(text) {
 }
 
 function parseStage(html) {
-  const links = getLinks(html);
   const damage = [];
   const conditions = [];
-  links.forEach(({ link }) => {
+  getLinks(html).forEach(({ link }) => {
     const code = decodeEntities(link?.value?.code || "");
     const damageMatch = code.match(/executeDamageMacro\(\s*['"]([^'"]+)['"]/);
     if (damageMatch) damage.push(damageMatch[1]);
-    if (link?.type === "effects" && link?.value?.name) conditions.push(splitCondition(link.value.name));
+    if (link?.type === "effects" && link?.value?.name) {
+      const condition = splitCondition(link.value.name);
+      conditions.push({ ...condition, name: capitalizeCondition(condition.name) });
+    }
   });
-  const full = stripHtml(html).replace(/^Stage \d+\s*/i, "").replace(/;\s*$/, "").trim();
-  const found = getStageInterval(full);
   // The stage's own effects end at its interval
+  const clean = (value) => stripHtml(value).replace(/^Stage \d+\s*/i, "").replace(/;\s*$/, "").trim();
+  const full = clean(html);
+  const found = getStageInterval(full);
   const text = found ? full.slice(0, found.end).trim() : full;
   const note = found ? full.slice(found.end).replace(/^[.;\s]+/, "").trim() : "";
-  if (!damage.length) {
-    const re = /(\d+d\d+(?:\s*[+-]\s*\d+)?|\b\d+)\s+(persistent\s+)?([a-z]+)\s+damage/gi;
-    let match;
-    while ((match = re.exec(text))) damage.push(`${match[1].replace(/\s+/g, "")} ${match[2] ? "persistent " : ""}${match[3].toLowerCase()}`);
-  }
-  if (!conditions.length) {
-    const lower = text.toLowerCase().replace(/flat-footed/g, "off-guard");
-    TEXT_CONDITIONS.forEach((name) => {
-      const match = lower.match(new RegExp(`\\b${name}(?:\\s+(\\d+))?\\b`));
-      if (match) conditions.push({ name: capitalizeCondition(name), value: match[1] ? parseInt(match[1], 10) : 1 });
-    });
-  }
+  // What isn't a link: a stage can link some of its damage and conditions only
+  const rest = clean(`${html || ""}`.replace(/<record-link[^>]*>[\s\S]*?<\/record-link>/g, " | "));
+  const restEnd = getStageInterval(rest);
+  const unlinked = restEnd ? rest.slice(0, restEnd.end) : rest;
+  const re = /(\d+d\d+(?:\s*[+-]\s*\d+)?|\b\d+)\s+(persistent\s+)?([a-z]+)\s+damage/gi;
+  let match;
+  while ((match = re.exec(unlinked))) damage.push(`${match[1].replace(/\s+/g, "")} ${match[2] ? "persistent " : ""}${match[3].toLowerCase()}`);
+  const lower = unlinked.toLowerCase().replace(/flat-footed/g, "off-guard");
+  TEXT_CONDITIONS.forEach((name) => {
+    if (conditions.some((condition) => condition.name.toLowerCase() === name)) return;
+    const value = lower.match(new RegExp(`\\b${name}(?:\\s+(\\d+))?\\b`));
+    if (value) conditions.push({ name: capitalizeCondition(name), value: value[1] ? parseInt(value[1], 10) : 1 });
+  });
   return { text, ...(note ? { note } : {}), damage, conditions, interval: found ? found.time : null };
 }
 
