@@ -1,0 +1,1107 @@
+[
+ {
+  "new": "effects",
+  "name": "Marinade",
+  "from": "2408ce7aa668e6f5c78e2ef3",
+  "why": "'a –2 circumstance penalty to Fortitude saves against Roast for as long as it is taking persistent fire damage'",
+  "record": {
+   "description": "<p>You take a –2 circumstance penalty to Fortitude saves against Roast for as long as you are taking persistent fire damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "fortitude",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "action:roast"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Shift Mood",
+  "from": "76a502a4ddef14ee8ef3aff3",
+  "why": "'a +4 status bonus to a certain skill and to their Will DC against that skill'",
+  "record": {
+   "description": "<p>The capritellix gains a +4 status bonus to a certain skill and to their Will DC against that skill.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.shiftMood",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select a mood.",
+      "valueType": "object",
+      "choices": [
+       {
+        "label": "Angry (Intimidation)",
+        "value": "{\"value\": \"angry\", \"is_angry\": \"self:effect:shift-mood\", \"skill\": \"intimidation\"}"
+       },
+       {
+        "label": "Gregarious (Performance)",
+        "value": "{\"value\": \"gregarious\", \"is_gregarious\": \"self:effect:shift-mood\", \"skill\": \"performance\"}"
+       },
+       {
+        "label": "Serene (Diplomacy)",
+        "value": "{\"value\": \"serene\", \"is_serene\": \"self:effect:shift-mood\", \"skill\": \"diplomacy\"}"
+       },
+       {
+        "label": "Sly (Deception)",
+        "value": "{\"value\": \"sly\", \"is_sly\": \"self:effect:shift-mood\", \"skill\": \"deception\"}"
+       }
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "intimidation",
+     "value": "4",
+     "data": {
+      "predicate": [
+       "@record.data.effects.shiftMood.is_angry"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "performance",
+     "value": "4",
+     "data": {
+      "predicate": [
+       "@record.data.effects.shiftMood.is_gregarious"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "diplomacy",
+     "value": "4",
+     "data": {
+      "predicate": [
+       "@record.data.effects.shiftMood.is_serene"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "deception",
+     "value": "4",
+     "data": {
+      "predicate": [
+       "@record.data.effects.shiftMood.is_sly"
+      ]
+     }
+    },
+    {
+     "type": "saveDCBonus-status",
+     "field": "will",
+     "value": "4",
+     "data": {
+      "predicate": [
+       "@record.data.effects.shiftMood.is_angry",
+       {
+        "or": [
+         "action:demoralize",
+         "action:coerce"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveDCBonus-status",
+     "field": "will",
+     "value": "4",
+     "data": {
+      "predicate": [
+       "@record.data.effects.shiftMood.is_serene",
+       {
+        "or": [
+         "action:make-an-impression",
+         "action:request"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveDCBonus-status",
+     "field": "will",
+     "value": "4",
+     "data": {
+      "predicate": [
+       "@record.data.effects.shiftMood.is_gregarious",
+       "action:perform"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dig In",
+  "from": "046fc2b7b736e765903c8e18",
+  "why": "'negates the effects of top-heavy, grants the beast a +2 status bonus to its AC and Fortitude saves, and increases the damage of its statue Strike by 1d8'",
+  "record": {
+   "description": "<p>The carved beast can't Stride nor use its roots Strike. It gains a +2 status bonus to its AC and Fortitude saves, and the damage of its statue Strike increases by 1d8.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": "2"
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "fortitude",
+     "value": "2"
+    },
+    {
+     "type": "damageBonus",
+     "field": "statue",
+     "value": "1d8"
+    }
+   ]
+  }
+ },
+ {
+  "id": "331ef29ded1c3f5eed2033e2",
+  "name": "Downcast",
+  "why": "'until the end of the despairing pall's next turn'",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura of Hospitality",
+  "from": "2f8422f12d2d18230e3bd928",
+  "why": "Given by the aura: 'Willing creatures in the emanation gain a +2 status bonus to Society and Diplomacy checks.'",
+  "record": {
+   "description": "<p>Willing creatures in the emanation gain a +2 status bonus to Society and Diplomacy checks.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "society",
+     "value": "2"
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "diplomacy",
+     "value": "2"
+    }
+   ]
+  }
+ },
+ {
+  "id": "6381b2548f47b45d4e884f56",
+  "name": "Aura: Aura Of Hospitality",
+  "why": "'Willing creatures in the emanation gain a +2 status bonus to Society and Diplomacy checks.': the aura gave only itself",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "d63837696e4792d3860531a7"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "To the Hilt",
+  "from": "2f8422f12d2d18230e3bd928",
+  "why": "Named by its action: 'dealing an extra 3d6 bleed Persistent damage on a hit'",
+  "record": {
+   "description": "<p>The jambiya Strike deals an extra 3d6 persistent bleed damage on a hit.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "jambiya",
+     "value": "3d6 bleed-persistent",
+     "data": {
+      "predicate": [
+       "item:melee"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "A Thousand Cuts",
+  "from": "6b237787380476109f26afa6",
+  "why": "'has weakness 2 to slashing damage until the bleeding is stopped'",
+  "record": {
+   "description": "<p>You have weakness 2 to slashing damage until the bleeding is stopped.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weakness",
+     "field": "",
+     "value": "slashing 2"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Attuned Element",
+  "from": "ec2ecdfdb3d070cd0f72aa3d",
+  "why": "'They gain the corresponding trait, a movement Speed, a cantrip, resistance'",
+  "record": {
+   "description": "<p>The gennayn gains the corresponding trait, a movement Speed, a cantrip, resistance 5, and an elemental damage type for their fist attack based on their attuned element.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.attunedElement",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select an element.",
+      "valueType": "object",
+      "choices": [
+       {
+        "label": "Air",
+        "value": "{\"element\": \"Air\", \"resist\": \"electricity\", \"speed\": \"fly\", \"feet\": 30}"
+       },
+       {
+        "label": "Earth",
+        "value": "{\"element\": \"Earth\", \"resist\": \"bludgeoning\", \"speed\": \"burrow\", \"feet\": 15}"
+       },
+       {
+        "label": "Fire",
+        "value": "{\"element\": \"Fire\", \"resist\": \"fire\", \"speed\": \"fly\", \"feet\": 30}"
+       },
+       {
+        "label": "Metal",
+        "value": "{\"element\": \"Metal\", \"resist\": \"slashing\", \"speed\": \"burrow\", \"feet\": 15}"
+       },
+       {
+        "label": "Water",
+        "value": "{\"element\": \"Water\", \"resist\": \"cold\", \"speed\": \"swim\", \"feet\": 20}"
+       },
+       {
+        "label": "Wood",
+        "value": "{\"element\": \"Wood\", \"resist\": \"piercing\", \"speed\": \"climb\", \"feet\": 15}"
+       }
+      ]
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "@record.data.effects.attunedElement.resist 5"
+    },
+    {
+     "type": "speed",
+     "field": "@record.data.effects.attunedElement.speed",
+     "value": "@record.data.effects.attunedElement.feet"
+    },
+    {
+     "type": "trait",
+     "field": "@record.data.effects.attunedElement.element",
+     "value": ""
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Juice Shower",
+  "from": "c83ea3d11e6e06237906b56f",
+  "why": "'a –10-foot status penalty to its Speeds and everything is Concealed to it'",
+  "record": {
+   "description": "<p>You take a –10-foot status penalty to your Speeds and everything is concealed to you. You can Interact to clear off the juice.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": "10"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Raise Shells",
+  "from": "c83ea3d11e6e06237906b56f",
+  "why": "'a +2 circumstance bonus to AC until the start of their next turn'",
+  "record": {
+   "description": "<p>The troop gains a +2 circumstance bonus to AC until the start of their next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": "2"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "All Made One",
+  "from": "0f05702cb145db57446f8cea",
+  "why": "'dealing an extra 1d6 damage of the listed type'",
+  "record": {
+   "description": "<p>The jann shuyookh's Strikes deal an extra 1d6 damage of the chosen element's type.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.allMadeOne",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select an element.",
+      "valueType": "object",
+      "choices": [
+       {
+        "label": "Air",
+        "value": "{\"element\": \"air\", \"type\": \"electricity\"}"
+       },
+       {
+        "label": "Earth",
+        "value": "{\"element\": \"earth\", \"type\": \"bludgeoning\"}"
+       },
+       {
+        "label": "Fire",
+        "value": "{\"element\": \"fire\", \"type\": \"fire\"}"
+       },
+       {
+        "label": "Metal",
+        "value": "{\"element\": \"metal\", \"type\": \"electricity\"}"
+       },
+       {
+        "label": "Water",
+        "value": "{\"element\": \"water\", \"type\": \"bludgeoning\"}"
+       },
+       {
+        "label": "Wood",
+        "value": "{\"element\": \"wood\", \"type\": \"piercing\"}"
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "",
+     "value": "1d6 @record.data.effects.allMadeOne.type"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Hardened Shell (Lava Otter)",
+  "from": "06d96d4dfe268cffdb595a32",
+  "why": "'its outer layer of lava hardens to a rocky shell, deactivating its molten form and imposing weakness 5 to bludgeoning damage'",
+  "record": {
+   "description": "<p>The outer layer of lava hardened to a rocky shell, deactivating its molten form and imposing weakness 5 to bludgeoning damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weakness",
+     "field": "",
+     "value": "bludgeoning 5"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Hardened Shell (Living Magma)",
+  "from": "e372bc36e0a927fb0b83120d",
+  "why": "'its outer layer of lava hardens to a rocky shell, deactivating its molten form and imposing weakness 15 to bludgeoning damage'",
+  "record": {
+   "description": "<p>The outer layer of lava hardened to a rocky shell, deactivating its molten form and imposing weakness 15 to bludgeoning damage.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weakness",
+     "field": "",
+     "value": "bludgeoning 15"
+    }
+   ]
+  }
+ },
+ {
+  "id": "58caeeb7c7a60c364d502521",
+  "name": "Abysium Horror",
+  "why": "Ranged Strike (Radioactive Shrapnel) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "3612d61cdc7afa41af4a4614",
+  "name": "Anemos",
+  "why": "Ranged Strike (Thunderbolt) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "4e2c3f42465c55be35f7a014",
+  "name": "Ardande Gardener",
+  "why": "Ranged Strike (Shortbow) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "b99266dcfd453252f5a1202f",
+  "name": "Austral, The South Wind",
+  "why": "Ranged Strike (Thunderbolt) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "b6fe8b6700d13c10bcbed1cd",
+  "name": "Boiling Spring",
+  "why": "Ranged Strike (Heat Wave) was marked Melee; Freeze and Shatter: both damage types roll from the button",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "unlink": "data.actions[Freeze and Shatter].data.description",
+    "find": "4d6 piercing damage plus 4d6 cold damage"
+   },
+   {
+    "button": "data.actions[Freeze and Shatter].data.description",
+    "find": "4d6 piercing damage plus 4d6 cold damage",
+    "kind": "damage",
+    "formula": "4d6 piercing + 4d6 cold"
+   }
+  ]
+ },
+ {
+  "id": "fd55abb3774358f20f17e73c",
+  "name": "Boreal, The North Wind",
+  "why": "Ranged Strike (Thunderbolt) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "2408ce7aa668e6f5c78e2ef3",
+  "name": "Brochmaw",
+  "why": "Ranged Strike (Hot Oil) was marked Melee; Marinade's penalty had no effect to put on the creature",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "push": "data.actions[Marinade].data.effects",
+    "row": {
+     "name": "Marinade"
+    }
+   }
+  ]
+ },
+ {
+  "id": "76a502a4ddef14ee8ef3aff3",
+  "name": "Capritellix",
+  "why": "Ranged Strike (Eye Beam) was marked Melee; Shift Mood's +4 had no effect, and a creature can't switch a toggle",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.actions[Shift Mood].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Shift Mood].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Shift Mood].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Shift Mood].data.effects",
+    "row": {
+     "name": "Shift Mood"
+    }
+   },
+   {
+    "set": "data.actions[Plentiful Metals].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "d6dcfb25af5360f55969d95f",
+  "name": "Crystal Strider",
+  "why": "Ranged Strike (Crystal Dart) was marked Melee; Trample 'Large or smaller' creatures needs a Huge one; Release Light's 'cast ... as an innate primal spell' had lost its spell's name",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.size",
+    "to": "huge"
+   },
+   {
+    "set": "data.traits[0]",
+    "to": "Huge"
+   },
+   {
+    "set": "data.traitsList[0].name",
+    "to": "Huge"
+   },
+   {
+    "mend": "data.actions[Release Light].data.description",
+    "find": "to cast  as an",
+    "to": "to cast Chromatic Ray as an",
+    "reason": "A dead link's words were lost: its spell list has 'Chromatic Ray (Release Light)'"
+   }
+  ]
+ },
+ {
+  "id": "dfb360cb9d64805e7b1a228a",
+  "name": "Cullitox",
+  "why": "Ranged Strike (Tail Spike) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "6bd8083e7f2725b352fc053a",
+  "name": "Despairing Pall",
+  "why": "Ranged Strike (Lightning Bolt) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "bba5badcca4ccd45fd843063",
+  "name": "Elder Outcrop",
+  "why": "Ranged Strike (Rock) was marked Melee; Dust Eternal's aura named no effect",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.actions[Dust Eternal].data.auraEffect.rules[0].value.effectId",
+    "to": "bd06b2378885832513d4a8a5"
+   }
+  ]
+ },
+ {
+  "id": "ebb48ab1008003386234d6ac",
+  "name": "Eural, The East Wind",
+  "why": "Ranged Strike (Thunderbolt) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "2f8422f12d2d18230e3bd928",
+  "name": "Faydhaan Shuyookh",
+  "why": "Ranged Strike (Jambiya) was marked Melee; The aura gave nothing ('+2 status bonus to Society and Diplomacy checks'), and To the Hilt was a toggle a creature can't switch with damage that wasn't persistent; To the Hilt was a toggle a creature can't switch",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.actions[Aura of Hospitality].data.auraEffect.rules[0].value.effectId",
+    "to": "d63837696e4792d3860531a7"
+   },
+   {
+    "set": "data.actions[To the Hilt].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[To the Hilt].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[To the Hilt].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[To the Hilt].data.effects",
+    "row": {
+     "name": "To the Hilt"
+    }
+   }
+  ]
+ },
+ {
+  "id": "dcebae044402cbdcf1bd2b5b",
+  "name": "Jaathoom Shuyookh",
+  "why": "Ranged Strike (Jambiya, Crashing Wind) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.attacks[3].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "419c4975a6700109b7b2bfca",
+  "name": "Jabali Shuyookh",
+  "why": "Ranged Strike (Rock) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "0f05702cb145db57446f8cea",
+  "name": "Jann Shuyookh",
+  "why": "Ranged Strike (Composite Longbow) was marked Melee; 'applies to cold, electricity, and fire damage': cold and electricity were missing; All Made One waited on options nothing sets and rolled the weapon's die for 1d6",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "push": "data.resistances",
+    "row": {
+     "_id": "9ca03664fd1378d8151f1d0d",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "cold",
+      "value": 10
+     }
+    }
+   },
+   {
+    "push": "data.resistances",
+    "row": {
+     "_id": "6264d0937898cbfd25b569d9",
+     "name": "New IWR",
+     "unidentifiedName": "IWR",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "type": "electricity",
+      "value": 10
+     }
+    }
+   },
+   {
+    "set": "data.actions[All Made One].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[All Made One].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[All Made One].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[All Made One].data.effects",
+    "row": {
+     "name": "All Made One"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f7ef427ca36a580593a3f6f1",
+  "name": "Kizidhar Shuyookh",
+  "why": "Ranged Strike (Spear) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "cd8d2281daebf01161cedc23",
+  "name": "Living Grove",
+  "why": "Ranged Strike (Nuts) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "edc114a9b31ffda57db9e0cf",
+  "name": "Living Lodestone",
+  "why": "Ranged Strike (Hurled Metal Object) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "10b368ef8598ba5024a18112",
+  "name": "Asp of Grief",
+  "why": "'+1 Status to All Saves vs. Emotion' had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[+1 Status to All Saves vs. Emotion].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": "1",
+     "predicate": [
+      "emotion"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4c8445f53471e971b73edb20",
+  "name": "Avalanche Legion",
+  "why": "'As Trample; Gargantuan or smaller' lost its word",
+  "ops": [
+   {
+    "mend": "data.actions[Trample into the Earth].data.description",
+    "find": "As ;",
+    "to": "As Trample;",
+    "reason": "A dead link's word was lost in conversion"
+   }
+  ]
+ },
+ {
+  "id": "7a34d754db9881afe56d6a97",
+  "name": "Brass Bastion",
+  "why": "Molten Demise: both damage types roll from the button; 'Metal weapons wielded by a brass bastion superheat, dealing 1d10 additional fire damage': its fist got it too",
+  "ops": [
+   {
+    "unlink": "data.actions[Molten Demise].data.description",
+    "find": "4d6 piercing damage and 4d6 fire damage"
+   },
+   {
+    "button": "data.actions[Molten Demise].data.description",
+    "find": "4d6 piercing damage and 4d6 fire damage",
+    "kind": "damage",
+    "formula": "4d6 piercing + 4d6 fire"
+   },
+   {
+    "set": "data.actions[Heat Weapon].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "item:trait:unarmed"
+     },
+     {
+      "not": "item:slug:fist"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "843be66cbb73cda2af0b5b5d",
+  "name": "Coldmire Pond",
+  "why": "Constrict: both damage types roll from the button",
+  "ops": [
+   {
+    "unlink": "data.actions[Constrict].data.description",
+    "find": "1d6 bludgeoning plus 1d6 cold"
+   },
+   {
+    "button": "data.actions[Constrict].data.description",
+    "find": "1d6 bludgeoning plus 1d6 cold",
+    "kind": "damage",
+    "formula": "1d6 bludgeoning + 1d6 cold"
+   }
+  ]
+ },
+ {
+  "id": "e372bc36e0a927fb0b83120d",
+  "name": "Living Magma",
+  "why": "Engulf: both damage types roll from the button; Molten Form: weakness 15 to bludgeoning comes only once the shell hardens; it always applied",
+  "ops": [
+   {
+    "unlink": "data.actions[Engulf].data.description",
+    "find": "2d10[bludgeoning],4d6 fire"
+   },
+   {
+    "mend": "data.actions[Engulf].data.description",
+    "find": "2d10[bludgeoning],4d6 fire",
+    "to": "2d10 bludgeoning plus 4d6 fire",
+    "reason": "The conversion left its formula code in the label"
+   },
+   {
+    "button": "data.actions[Engulf].data.description",
+    "find": "2d10 bludgeoning plus 4d6 fire",
+    "kind": "damage",
+    "formula": "2d10 bludgeoning + 4d6 fire"
+   },
+   {
+    "set": "data.actions[Molten Form].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Molten Form].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Molten Form].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Molten Form].data.effects",
+    "row": {
+     "name": "Hardened Shell (Living Magma)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "046fc2b7b736e765903c8e18",
+  "name": "Carved Beast",
+  "why": "Dig In was a toggle a creature can't switch; Top-Heavy made every failed Athletics check critical ('fails to Trip'), and the prone penalties are '–5 status' on 'any check or save' and the DC",
+  "ops": [
+   {
+    "set": "data.actions[Dig In].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Dig In].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Dig In].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Dig In].data.effects",
+    "row": {
+     "name": "Dig In"
+    }
+   },
+   {
+    "set": "data.actions[Top-Heavy].data.modifiers",
+    "to": [
+     {
+      "type": "adjustDegreeOfSuccess",
+      "field": "athletics",
+      "fieldAdjust": "athletics",
+      "adjustment": {
+       "all": "none",
+       "success": "none",
+       "failure": "one-degree-worse",
+       "criticalFailure": "none"
+      },
+      "predicate": [
+       "action:trip",
+       {
+        "not": "self:effect:dig-in"
+       }
+      ]
+     },
+     {
+      "type": "savePenalty",
+      "modifierType": "status",
+      "field": "all",
+      "value": "5",
+      "predicate": [
+       {
+        "not": "self:effect:dig-in"
+       },
+       {
+        "or": [
+         "inflicts:prone",
+         "action:trip"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "saveDCPenalty",
+      "modifierType": "none",
+      "field": "reflex",
+      "value": "5",
+      "predicate": [
+       {
+        "not": "self:effect:dig-in"
+       },
+       "action:trip"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6b237787380476109f26afa6",
+  "name": "Ferrous Butterfly",
+  "why": "A Thousand Cuts' weakness had no effect to put on the creature",
+  "ops": [
+   {
+    "push": "data.actions[A Thousand Cuts].data.effects",
+    "row": {
+     "name": "A Thousand Cuts"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ec2ecdfdb3d070cd0f72aa3d",
+  "name": "Gennayn",
+  "why": "Attuned Element waited on options nothing sets, and earth resists bludgeoning and water cold",
+  "ops": [
+   {
+    "set": "data.actions[Attuned Element].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Attuned Element].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Attuned Element].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Attuned Element].data.effects",
+    "row": {
+     "name": "Attuned Element"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c83ea3d11e6e06237906b56f",
+  "name": "Harvest Regiment",
+  "why": "Raise Shells was a toggle a creature can't switch, and Juice Shower had no effect",
+  "ops": [
+   {
+    "push": "data.actions[Juice Shower].data.effects",
+    "row": {
+     "name": "Juice Shower"
+    }
+   },
+   {
+    "set": "data.actions[Raise Shells].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Raise Shells].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Raise Shells].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Raise Shells].data.effects",
+    "row": {
+     "name": "Raise Shells"
+    }
+   }
+  ]
+ },
+ {
+  "id": "40b53595b029d88549ac1868",
+  "name": "Ifrit Shuyookh",
+  "why": "'takes 4d6 fire damage at the end of each of its turns' had no button",
+  "ops": [
+   {
+    "button": "data.actions[Burning Grasp].data.description",
+    "find": "4d6 fire",
+    "kind": "damage",
+    "formula": "4d6 fire"
+   }
+  ]
+ },
+ {
+  "id": "06d96d4dfe268cffdb595a32",
+  "name": "Lava Otter",
+  "why": "Molten Form: weakness 5 to bludgeoning comes only once the shell hardens; it always applied",
+  "ops": [
+   {
+    "set": "data.actions[Molten Form].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Molten Form].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Molten Form].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Molten Form].data.effects",
+    "row": {
+     "name": "Hardened Shell (Lava Otter)"
+    }
+   }
+  ]
+ }
+]

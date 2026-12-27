@@ -948,7 +948,7 @@
   "why": "Named by its record in this file: 'The target gains a +2 status bonus to AC against the triggering attack'",
   "record": {
    "description": "<p>The target gains a +2 status bonus to AC against the triggering attack.</p>",
-   "duration": 1,
+   "duration": 0,
    "durationUnit": "end_turn",
    "rules": [
     {
@@ -1035,7 +1035,7 @@
   "why": "Named by its record in this file: 'You gain resistance 10 to the triggering damage' (physical)",
   "record": {
    "description": "<p>You gain resistance 10 to the triggering damage.</p>",
-   "duration": 1,
+   "duration": 0,
    "durationUnit": "end_turn",
    "rules": [
     {
@@ -1066,7 +1066,7 @@
   "why": "Named by its record in this file: 'You gain resistance 3 to the triggering damage' (physical)",
   "record": {
    "description": "<p>You gain resistance 3 to the triggering damage.</p>",
-   "duration": 1,
+   "duration": 0,
    "durationUnit": "end_turn",
    "rules": [
     {
@@ -1097,7 +1097,7 @@
   "why": "Named by its record in this file: 'You gain resistance 6 to the triggering damage' (physical)",
   "record": {
    "description": "<p>You gain resistance 6 to the triggering damage.</p>",
-   "duration": 1,
+   "duration": 0,
    "durationUnit": "end_turn",
    "rules": [
     {
@@ -1791,8 +1791,14 @@
      "field": "all",
      "value": "1",
      "itemOnly": true,
-     "active": false,
-     "name": "Staff of Metal (vs metal)"
+     "predicate": [
+      {
+       "or": [
+        "target:trait:metal",
+        "trigger:metal-armor"
+       ]
+      }
+     ]
     }
    }
   ]
@@ -1810,8 +1816,14 @@
      "field": "all",
      "value": "1",
      "itemOnly": true,
-     "active": false,
-     "name": "Staff of Metal (vs metal)"
+     "predicate": [
+      {
+       "or": [
+        "target:trait:metal",
+        "trigger:metal-armor"
+       ]
+      }
+     ]
     }
    }
   ]
@@ -1829,8 +1841,14 @@
      "field": "all",
      "value": "1",
      "itemOnly": true,
-     "active": false,
-     "name": "Staff of Metal (vs metal)"
+     "predicate": [
+      {
+       "or": [
+        "target:trait:metal",
+        "trigger:metal-armor"
+       ]
+      }
+     ]
     }
    }
   ]

@@ -1,0 +1,1252 @@
+[
+ {
+  "new": "effects",
+  "name": "Volcanic Hammer",
+  "from": "b6818e1ba033a17e25a14afe",
+  "why": "Named by its action: 'deals one extra weapon die of damage and 2d6 fire Persistent damage'",
+  "record": {
+   "description": "<p>The warhammer Strike deals one extra weapon die of damage and 2d6 persistent fire damage.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "warhammer",
+     "value": "1d8"
+    },
+    {
+     "type": "damageBonus",
+     "field": "warhammer",
+     "value": "2d6 fire-persistent"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Swinging Spear",
+  "from": "e5347c5963956a34cd17e220",
+  "why": "Named by its action: 'deals an additional 2d6 bludgeoning damage'",
+  "record": {
+   "description": "<p>The spear Strike deals an additional 2d6 bludgeoning damage on a hit.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "spear",
+     "value": "2d6 bludgeoning"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Retract",
+  "from": "e5347c5963956a34cd17e220",
+  "why": "'gaining greater cover'; 'a –2 circumstance penalty to auditory Perception checks'",
+  "record": {
+   "description": "<p>The murajau has greater cover and takes a –2 circumstance penalty to auditory Perception checks. The bonus to Stealth applies only if the murajau is undetected.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": "4"
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "reflex",
+     "value": "4",
+     "data": {
+      "predicate": [
+       "area-effect"
+      ]
+     }
+    },
+    {
+     "type": "perceptionPenalty-circumstance",
+     "field": "",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "auditory"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Resonance (Metal)",
+  "from": "01fd4ca935643a7b85fcf31a",
+  "why": "Given by the wisp's aura: 'Creatures in the area gain a +1 status bonus to attack and damage rolls made with metal we...'",
+  "record": {
+   "description": "<p>Creatures in the area gain a +1 status bonus to attack and damage rolls made with metal weapons or effects with the metal trait; a creature with the elemental and metal traits gains this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": "1",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           "self:trait:metal"
+          ]
+         },
+         "item:trait:metal",
+         "trigger:metal-weapon"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": "1",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           "self:trait:metal"
+          ]
+         },
+         "item:trait:metal",
+         "trigger:metal-weapon"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Resonance (Metal)",
+  "from": "01fd4ca935643a7b85fcf31a",
+  "why": "The wisps' shared aura was the wood wisp's",
+  "record": {
+   "description": "<p>Aura 30 feet; affects all creatures. Creatures in the area gain a +1 status bonus to attack and damage rolls made with metal weapons or effects with the metal trait; a creature with the elemental and metal traits gains this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "30",
+      "color": "#9A9A9A",
+      "faction": "all",
+      "effectId": "25104eedd8041fa66847ee20"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Resonance (Wood)",
+  "from": "8e1b9ece9a2f9ad4e43a1ca3",
+  "why": "Given by the wisp's aura: 'A creature in the area gains a +1 status bonus to attack and damage rolls for effects with...'",
+  "record": {
+   "description": "<p>A creature in the area gains a +1 status bonus to attack and damage rolls for effects with the plant or wood trait; a creature with the elemental trait and either plant trait or wood trait gains this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": "1",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           {
+            "or": [
+             "self:trait:plant",
+             "self:trait:wood"
+            ]
+           }
+          ]
+         },
+         "item:trait:plant",
+         "item:trait:wood"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "value": "1",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           {
+            "or": [
+             "self:trait:plant",
+             "self:trait:wood"
+            ]
+           }
+          ]
+         },
+         "item:trait:plant",
+         "item:trait:wood"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "82c94875a4202947a47d7f9b",
+  "name": "Aura: Resonance",
+  "why": "The wood wisp's aura named no effect",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "dd8d6a55cc8a684476492b4f"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Battle Form",
+  "from": "79f8c1a2941bef8dd108f784",
+  "why": "'In battle form, its Speed is 15 feet, it's Clumsy 1, and it has the following Strike. Melee limb (reach 20 feet), Damage 4d8+9 bludgeoning'",
+  "record": {
+   "description": "<p>The nanoshard swarm's Speed is 15 feet, it's clumsy 1, and it has a limb Strike.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "field": "",
+     "value": "10"
+    },
+    {
+     "type": "allPenalty-status",
+     "field": "dex",
+     "value": "1"
+    },
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "attacks": [
+       {
+        "_id": "limb",
+        "name": "Limb",
+        "unidentifiedName": "Limb",
+        "recordType": "npc_attacks",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "",
+        "data": {
+         "weaponType": "Melee",
+         "bonus": 19,
+         "strike1": "Strike +19",
+         "strike2": "+14 (MAP -5)",
+         "strike3": "+9 (MAP -10)",
+         "traits": [
+          "Reach-20"
+         ],
+         "damageRolls": [
+          {
+           "_id": "limb-damage-1",
+           "name": "Limb",
+           "unidentifiedName": "Limb",
+           "recordType": "damageRolls",
+           "identified": true,
+           "data": {
+            "formula": "4d8",
+            "type": "bludgeoning",
+            "category": "",
+            "modifier": 9
+           }
+          }
+         ],
+         "damage": "4d8+9 bludgeoning",
+         "damageTooltip": "Roll 4d8+9 bludgeoning damage",
+         "critical": "Critical",
+         "criticalTooltip": "Roll 2 x (4d8+9 bludgeoning) damage",
+         "attackEffects": [],
+         "attackEffectsLabel": ""
+        },
+        "fields": {
+         "strike1": {
+          "hidden": false
+         },
+         "strike2": {
+          "hidden": false
+         },
+         "strike3": {
+          "hidden": false
+         },
+         "critical": {
+          "hidden": false
+         },
+         "damage": {
+          "hidden": false
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fire-fueled Rage",
+  "from": "af4348809a08acf7b8042425",
+  "why": "'gains 15 temporary Hit Points, deals 2 additional damage with melee Strikes, and has a –1 penalty to AC'",
+  "record": {
+   "description": "<p>The guardian gains 15 temporary Hit Points, deals 2 additional damage with melee Strikes, and has a –1 penalty to AC. They can't Raise their Shield or use actions with the concentrate trait except for Seek.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": 15
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "melee",
+     "value": "2"
+    },
+    {
+     "type": "armorClassPenalty",
+     "field": "",
+     "value": "1"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Flesh of Wood",
+  "from": "af4348809a08acf7b8042425",
+  "why": "'They are stunned, have resistance 10 to all damage, and have regeneration 40 (deactivated by fire)'",
+  "record": {
+   "description": "<p>The guardian's body is solid wood. They are stunned, have resistance 10 to all damage, and have regeneration 40 (deactivated by fire). This ends once the guardian has 100 HP or more, though they can choose to stay in this form indefinitely.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "all-damage 10"
+    },
+    {
+     "type": "fastHealing",
+     "field": "",
+     "value": "40"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Crumbling Carapace",
+  "from": "27dfdfd36ea72af633f81b77",
+  "why": "'lose its resistance to physical damage and its heavy ability, but it gains a rust cloud aura and a 35-foot land Speed'",
+  "record": {
+   "description": "<p>The rust scarab lost its resistance to physical damage and its heavy ability, but it gains a rust cloud aura and a 35-foot land Speed.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedBonus",
+     "field": "",
+     "value": "10"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Roll Up",
+  "from": "2d430d218b44a8e1731458d7",
+  "why": "'gains resistance 10 to physical damage'",
+  "record": {
+   "description": "<p>The pine pangolin is prone, gains resistance 10 to physical damage and total immunity to falling damage from heights of 50 feet or less. The only action it can take is to Stand, and the effects end once it Stands.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "physical 10"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Shell Defense",
+  "from": "96e6184b05ee03419ea3bfef",
+  "why": "'This increases their AC to 26, but they can't act except to reemerge'",
+  "record": {
+   "description": "<p>The tantriog's AC is 26, but they can't act except to reemerge, which they can do as a single action.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus",
+     "field": "",
+     "value": "2"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Field (Zuhra Shuyookh)",
+  "from": "63d2d9fa272d30d90188076b",
+  "why": "Given by the aura: 'Strikes with metallic weapons made by or against creatures in this aura take a –2 status penalty to the attack roll.'",
+  "record": {
+   "description": "<p>Strikes with metallic weapons made by or against creatures in this aura take a –2 status penalty to the attack roll.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "trigger:metal-weapon"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Magnetic Field (Zuhra Shuyookh)",
+  "from": "63d2d9fa272d30d90188076b",
+  "why": "'10 feet'; the linked aura is the living lodestone's 60-foot one",
+  "record": {
+   "description": "<p>Aura 10 feet; affects all creatures. All squares in the aura are difficult terrain for creatures wearing metal armor or made of metal. Strikes with metallic weapons made by or against creatures in this aura take a –2 status penalty to the attack roll. Zuhras ignore these effects.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "10",
+      "color": "#9A9A9A",
+      "faction": "all",
+      "effectId": "a5e20cf97dd5354cf90c1261"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "b05797cab82e01c9fa30b518",
+  "name": "Melomach",
+  "why": "Ranged Strike (Lightning) was marked Melee; Scream: none, half, full or double damage is a basic save's",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "unlink": "data.actions[Scream].data.description",
+    "find": "DC 32 Fortitude"
+   },
+   {
+    "button": "data.actions[Scream].data.description",
+    "find": "DC 32 Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 32,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "55f1bcefa38cee8dd83eb46d",
+  "name": "Mercurial",
+  "why": "Ranged Strike (Shuriken) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "8a8ada25a730a2df4f7dad18",
+  "name": "Moss Sloth",
+  "why": "Ranged Strike (Fruit) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "4692e0206ef2d264629a9808",
+  "name": "Munsahir Gatecrasher",
+  "why": "Ranged Strike (Flame Jet) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "b6818e1ba033a17e25a14afe",
+  "name": "Munsahir Trooper",
+  "why": "Ranged Strike (Dueling Pistol) was marked Melee; Volcanic Hammer was a toggle a creature can't switch",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.actions[Volcanic Hammer].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Volcanic Hammer].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Volcanic Hammer].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Volcanic Hammer].data.effects",
+    "row": {
+     "name": "Volcanic Hammer"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e5347c5963956a34cd17e220",
+  "name": "Murajau",
+  "why": "Ranged Strike (Spear) was marked Melee; Swinging Spear was a toggle a creature can't switch; 'a +2 circumstance bonus to all defenses against being shoved or tripped' had no modifier, nor Retract an effect",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.actions[Swinging Spear].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Swinging Spear].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Swinging Spear].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Swinging Spear].data.effects",
+    "row": {
+     "name": "Swinging Spear"
+    }
+   },
+   {
+    "push": "data.actions[Hefty Defense].data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "circumstance",
+     "field": "fortitude",
+     "value": "2",
+     "predicate": [
+      {
+       "or": [
+        "action:shove",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Hefty Defense].data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "modifierType": "circumstance",
+     "field": "reflex",
+     "value": "2",
+     "predicate": [
+      {
+       "or": [
+        "action:shove",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Hefty Defense].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": "2",
+     "predicate": [
+      {
+       "or": [
+        "action:shove",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Retract].data.effects",
+    "row": {
+     "name": "Retract"
+    }
+   }
+  ]
+ },
+ {
+  "id": "38621bd30febc3eb15acab39",
+  "name": "Nursery Crawler",
+  "why": "Ranged Strike (Seed) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "37967071bf1299187e73ba74",
+  "name": "Ore Louse",
+  "why": "Ranged Strike (Oxidizing Spit) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "96e6184b05ee03419ea3bfef",
+  "name": "Tantriog",
+  "why": "Ranged Strike (Spitball) was marked Melee; 'This increases their AC to 26' (from 24) had no effect",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "push": "data.actions[Shell Defense].data.effects",
+    "row": {
+     "name": "Shell Defense"
+    }
+   }
+  ]
+ },
+ {
+  "id": "78f2f0dcc3a9a2943b6ddf71",
+  "name": "Twins of Rowan",
+  "why": "Ranged Strike (Stump) was marked Melee; The beacon's aura named no effect; 'deactivates the aura for 1d6 rounds' had a leftover",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.actions[Beacon of the Rowan Guard].data.auraEffect.rules[0].value.effectId",
+    "to": "a10b0b91b7c18eb1b7b2027c"
+   },
+   {
+    "mend": "data.actions[Beacon of the Rowan Guard].data.description",
+    "find": "</record-link> #rounds Deactivated rounds",
+    "to": "</record-link> rounds",
+    "reason": "'#rounds Deactivated' is the roll's label left behind by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "ccd70726754b00e7b54dac08",
+  "name": "Vault Builder",
+  "why": "Ranged Strike (Crystal Shard) was marked Melee; '+2 Status to Recall Knowledge About Earth' waited on an option nothing sets; it's offered on the roll now; '+1 Status to All Saves vs. Magic' had no modifier; '+4 Status to All Saves vs. Earth' had no modifier",
+  "ops": [
+   {
+    "set": "data.attacks[3].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.actions[+2 Status to Recall Knowledge About Earth].data.modifiers[0].data.predicate",
+    "to": [
+     "action:recall-knowledge",
+     "trigger:about-earth"
+    ]
+   },
+   {
+    "push": "data.actions[+1 Status to All Saves vs. Magic].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": "1",
+     "predicate": [
+      "magical"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[+4 Status to All Saves vs. Earth].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": "4",
+     "predicate": [
+      "item:trait:earth"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bc6241f78c1bee1bdc648396",
+  "name": "Vault Keeper",
+  "why": "Ranged Strike (Crystal Shard) was marked Melee; '+2 Status to Recall Knowledge About Earth' waited on an option nothing sets; it's offered on the roll now",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.actions[+2 Status to Recall Knowledge About Earth].data.modifiers[0].data.predicate",
+    "to": [
+     "action:recall-knowledge",
+     "trigger:about-earth"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "115bb27066ea2e7f325bb180",
+  "name": "Veiled Current",
+  "why": "Ranged Strike (Static Scream) was marked Melee; 'as if the veiled current had Engulfed the creature' lost its word",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "mend": "data.actions[Envelop].data.description",
+    "find": "the veiled current had  the creature",
+    "to": "the veiled current had Engulfed the creature",
+    "reason": "A dead link's word was lost in conversion"
+   }
+  ]
+ },
+ {
+  "id": "2c0db2c0ad63dc93041b547d",
+  "name": "Talos Gadgeteer",
+  "why": "Ranged Strike (Light Hammer) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[2].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "e003e201e66e5f3cb2c435e1",
+  "name": "Zephyr, The West Wind",
+  "why": "Ranged Strike (Thunderbolt) was marked Melee",
+  "ops": [
+   {
+    "set": "data.attacks[1].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "id": "667b59f87e6bb243e381a01a",
+  "name": "Sootsoldiers",
+  "why": "A troop is Gargantuan, as every other troop in the book",
+  "ops": [
+   {
+    "set": "data.size",
+    "to": "gargantuan"
+   },
+   {
+    "set": "data.traits[0]",
+    "to": "Gargantuan"
+   },
+   {
+    "set": "data.traitsList[0].name",
+    "to": "Gargantuan"
+   }
+  ]
+ },
+ {
+  "id": "7dbead05702b816a0e55bfa9",
+  "name": "Sootsoldiers (The Radiant Host)",
+  "why": "A troop is Gargantuan, as every other troop in the book",
+  "ops": [
+   {
+    "set": "data.size",
+    "to": "gargantuan"
+   },
+   {
+    "set": "data.traits[0]",
+    "to": "Gargantuan"
+   },
+   {
+    "set": "data.traitsList[0].name",
+    "to": "Gargantuan"
+   }
+  ]
+ },
+ {
+  "id": "83a7646c97b12565fa190ea6",
+  "name": "Metal Scamp",
+  "why": "Breathe Shrapnel: both damage types roll from the button",
+  "ops": [
+   {
+    "unlink": "data.actions[Breathe Shrapnel].data.description",
+    "find": "2d4)[slashing],(1d4 bleed"
+   },
+   {
+    "mend": "data.actions[Breathe Shrapnel].data.description",
+    "find": "2d4)[slashing],(1d4 bleed",
+    "to": "2d4 slashing plus 1d4 bleed",
+    "reason": "The conversion left its formula code in the label"
+   },
+   {
+    "button": "data.actions[Breathe Shrapnel].data.description",
+    "find": "2d4 slashing plus 1d4 bleed",
+    "kind": "damage",
+    "formula": "2d4 slashing + 1d4 bleed-persistent"
+   }
+  ]
+ },
+ {
+  "id": "90fe42ef00b4434168532a4f",
+  "name": "Oregorger",
+  "why": "Searing Spew: both damage types roll from the button",
+  "ops": [
+   {
+    "unlink": "data.actions[Searing Spew].data.description",
+    "find": "6d6[acid],6d6 slashing"
+   },
+   {
+    "mend": "data.actions[Searing Spew].data.description",
+    "find": "6d6[acid],6d6 slashing",
+    "to": "6d6 acid plus 6d6 slashing",
+    "reason": "The conversion left its formula code in the label"
+   },
+   {
+    "button": "data.actions[Searing Spew].data.description",
+    "find": "6d6 acid plus 6d6 slashing",
+    "kind": "damage",
+    "formula": "6d6 acid + 6d6 slashing"
+   }
+  ]
+ },
+ {
+  "id": "63d2d9fa272d30d90188076b",
+  "name": "Zuhra Shuyookh",
+  "why": "Magnetic Storm: both damage types roll from the button; Its Magnetic Field was the living lodestone's 60-foot aura and gave nothing; a zuhra shuyookh is a rare metal creature, as its kin",
+  "ops": [
+   {
+    "unlink": "data.actions[Magnetic Storm].data.description",
+    "find": "8d6[slashing],3d12 electricity"
+   },
+   {
+    "mend": "data.actions[Magnetic Storm].data.description",
+    "find": "8d6[slashing],3d12 electricity",
+    "to": "8d6 slashing plus 3d12 electricity",
+    "reason": "The conversion left its formula code in the label"
+   },
+   {
+    "button": "data.actions[Magnetic Storm].data.description",
+    "find": "8d6 slashing plus 3d12 electricity",
+    "kind": "damage",
+    "formula": "8d6 slashing + 3d12 electricity"
+   },
+   {
+    "set": "data.actions[Magnetic Field].data.auraEffect.rules[0].value.effectId",
+    "to": "a5e20cf97dd5354cf90c1261"
+   },
+   {
+    "set": "data.actions[Magnetic Field].data.auraEffect.rules[0].value.range",
+    "to": "10"
+   },
+   {
+    "unlink": "data.actions[Magnetic Field].data.description",
+    "find": "Aura: Magnetic Field"
+   },
+   {
+    "button": "data.actions[Magnetic Field].data.description",
+    "find": "Aura: Magnetic Field",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Magnetic Field (Zuhra Shuyookh)"
+   },
+   {
+    "set": "data.traits[1]",
+    "to": "Rare"
+   },
+   {
+    "set": "data.traitsList[1].name",
+    "to": "Rare"
+   },
+   {
+    "push": "data.traits",
+    "row": "Metal"
+   },
+   {
+    "push": "data.traitsList",
+    "row": {
+     "_id": "6662caf913332fc5bde0cdb8",
+     "name": "Metal",
+     "identified": true,
+     "data": {}
+    }
+   }
+  ]
+ },
+ {
+  "id": "d0ce99127fe623237a8bf918",
+  "name": "Solar Crow",
+  "why": "Blinding Heat: none, half, full or double damage is a basic save's",
+  "ops": [
+   {
+    "unlink": "data.actions[Blinding Heat].data.description",
+    "find": "DC 29 Reflex"
+   },
+   {
+    "button": "data.actions[Blinding Heat].data.description",
+    "find": "DC 29 Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 29,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "345ae77beaf69702b920c94b",
+  "name": "Snapdrake",
+  "why": "Spray Pollen's save deals no damage, so it isn't a basic one",
+  "ops": [
+   {
+    "unlink": "data.actions[Spray Pollen].data.description",
+    "find": "DC 25 Reflex"
+   },
+   {
+    "button": "data.actions[Spray Pollen].data.description",
+    "find": "DC 25 Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 25
+   }
+  ]
+ },
+ {
+  "id": "aa498d8e7c8016ba24aa9bf2",
+  "name": "Veldenar",
+  "why": "Viscous Breath's aura named no effect; 'The veldenar Engulfs the creatures' lost its word",
+  "ops": [
+   {
+    "set": "data.actions[Viscous Breath].data.auraEffect.rules[0].value.effectId",
+    "to": "ebcf551186d0d48f1cac01d2"
+   },
+   {
+    "mend": "data.actions[Vacuum].data.description",
+    "find": "The veldenar  the creatures",
+    "to": "The veldenar Engulfs the creatures",
+    "reason": "A dead link's word was lost in conversion"
+   }
+  ]
+ },
+ {
+  "id": "9ec05eb2bd199f56edb24768",
+  "name": "Vegetable Lamb",
+  "why": "'grows 1d4 edible flowers' had a leftover",
+  "ops": [
+   {
+    "mend": "data.actions[Nature's Bounty].data.description",
+    "find": "</record-link> #edible Flowers edible",
+    "to": "</record-link> edible",
+    "reason": "'#edible Flowers' is the roll's label left behind by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "45a993bd033ecce6fd01dba2",
+  "name": "Lomori Sprout",
+  "why": "'until it Escapes' had a leftover",
+  "ops": [
+   {
+    "mend": "data.actions[Take Root].data.description",
+    "find": "until it Escape (Escapes)",
+    "to": "until it Escapes",
+    "reason": "The conversion printed the action's name and its label"
+   }
+  ]
+ },
+ {
+  "id": "01fd4ca935643a7b85fcf31a",
+  "name": "Metal Wisp",
+  "why": "Resonance's aura named no effect; In Concert looked for a field nothing rolls ('a check to Aid')",
+  "ops": [
+   {
+    "set": "data.actions[Resonance].data.auraEffect.rules[0].value.effectId",
+    "to": "25104eedd8041fa66847ee20"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.field",
+    "to": "skill-check"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.fieldAdjust",
+    "to": "skill-check"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.predicate",
+    "to": [
+     "action:aid"
+    ]
+   },
+   {
+    "unlink": "data.actions[Resonance].data.description",
+    "find": "Aura: Resonance"
+   },
+   {
+    "button": "data.actions[Resonance].data.description",
+    "find": "Aura: Resonance",
+    "kind": "link",
+    "type": "effects",
+    "name": "Aura: Resonance (Metal)"
+   }
+  ]
+ },
+ {
+  "id": "8e1b9ece9a2f9ad4e43a1ca3",
+  "name": "Wood Wisp",
+  "why": "Resonance's aura named no effect; In Concert looked for a field nothing rolls ('a check to Aid')",
+  "ops": [
+   {
+    "set": "data.actions[Resonance].data.auraEffect.rules[0].value.effectId",
+    "to": "dd8d6a55cc8a684476492b4f"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.field",
+    "to": "skill-check"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.fieldAdjust",
+    "to": "skill-check"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.predicate",
+    "to": [
+     "action:aid"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "79f8c1a2941bef8dd108f784",
+  "name": "Nanoshard Swarm",
+  "why": "'While in swarm form, the nanoshard swarm's Speed is 25 feet': it had none; Battle Form's Speed, clumsy and limb Strike had no effect",
+  "ops": [
+   {
+    "set": "data.speed.value",
+    "to": 25
+   },
+   {
+    "set": "data.actions[Swarm Form].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Battle Form].data.effects",
+    "row": {
+     "name": "Battle Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "af4348809a08acf7b8042425",
+  "name": "Nightwood Guardian",
+  "why": "Fire-fueled Rage used the barbarian's Rage; Flesh of Wood waited on options nothing sets",
+  "ops": [
+   {
+    "unlink": "data.actions[Fire-fueled Rage].data.description",
+    "find": "Effect: Rage"
+   },
+   {
+    "mend": "data.actions[Fire-fueled Rage].data.description",
+    "find": "Effect: Rage",
+    "to": "Effect: Fire-fueled Rage",
+    "reason": "The conversion linked the barbarian's Rage"
+   },
+   {
+    "button": "data.actions[Fire-fueled Rage].data.description",
+    "find": "Effect: Fire-fueled Rage",
+    "kind": "link",
+    "type": "effects",
+    "name": "Fire-fueled Rage"
+   },
+   {
+    "set": "data.actions[Fire-fueled Rage].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Flesh of Wood].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Flesh of Wood].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Flesh of Wood].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Flesh of Wood].data.effects",
+    "row": {
+     "name": "Flesh of Wood"
+    }
+   }
+  ]
+ },
+ {
+  "id": "27dfdfd36ea72af633f81b77",
+  "name": "Rust Scarab",
+  "why": "Its resistance waited on Hit Point options nothing sets, so it never had it; adamantine wasn't excepted",
+  "ops": [
+   {
+    "set": "data.actions[Crumbling Carapace].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Crumbling Carapace].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Crumbling Carapace].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Crumbling Carapace].data.effects",
+    "row": {
+     "name": "Crumbling Carapace"
+    }
+   },
+   {
+    "set": "data.actions[Crumbling Carapace].data.modifiers",
+    "to": [
+     {
+      "type": "resistance",
+      "modifierType": "none",
+      "field": "Physical",
+      "value": "5",
+      "exceptions": "adamantine",
+      "predicate": [
+       {
+        "not": "self:effect:crumbling-carapace"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2d430d218b44a8e1731458d7",
+  "name": "Pine Pangolin",
+  "why": "Roll Up was a toggle a creature can't switch",
+  "ops": [
+   {
+    "set": "data.actions[Roll Up].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Roll Up].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Roll Up].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Roll Up].data.effects",
+    "row": {
+     "name": "Roll Up"
+    }
+   }
+  ]
+ },
+ {
+  "id": "be9db0856839fb2a8b0859e1",
+  "name": "Whipping Willow",
+  "why": "'When saving against an effect attempting to knock them Prone, a whipping willow achieves one degree of success better' had no modifier",
+  "ops": [
+   {
+    "push": "data.actions[Grounded].data.modifiers",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "fieldAdjust": "saving-throw",
+     "adjustment": {
+      "all": "one-degree-better",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "predicate": [
+      "inflicts:prone"
+     ]
+    }
+   }
+  ]
+ }
+]

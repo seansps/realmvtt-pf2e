@@ -1,0 +1,4316 @@
+[
+ {
+  "id": "b714c437ec4b0458c337245f",
+  "name": "Alloy Flesh and Steel",
+  "why": "'resistance 10 to physical damage, except adamantine'; 'Your fist Strikes have a 1d10 damage die': the exception was missing and the fist was a 1d4 \"Strike\"",
+  "ops": [
+   {
+    "set": "rules[11].data",
+    "to": {
+     "exceptions": [
+      "adamantine"
+     ]
+    }
+   },
+   {
+    "set": "rules[15].value.granted_inventory[0].name",
+    "to": "Fist"
+   },
+   {
+    "set": "rules[15].value.granted_inventory[0].unidentifiedName",
+    "to": "Fist"
+   },
+   {
+    "set": "rules[15].value.granted_inventory[0].data.damage",
+    "to": {
+     "damageType": "bludgeoning",
+     "dice": 1,
+     "die": "d10"
+    }
+   },
+   {
+    "set": "rules[15].value.granted_inventory[0].data.traits",
+    "to": [
+     "Agile",
+     "Finesse",
+     "Nonlethal",
+     "Unarmed"
+    ]
+   },
+   {
+    "set": "rules[15].value.granted_inventory[0].data.group",
+    "to": "Brawling"
+   }
+  ]
+ },
+ {
+  "id": "e16cdbfcc80627378117362c",
+  "name": "Spell Effect: Ferrous Form",
+  "why": "'resistance 10 to physical damage, except adamantine'; 'Your fist Strikes have a 1d10 damage die': the exception was missing and the fist was a 1d4 \"Strike\"",
+  "ops": [
+   {
+    "set": "rules[12].data",
+    "to": {
+     "exceptions": [
+      "adamantine"
+     ]
+    }
+   },
+   {
+    "set": "rules[15].value.granted_inventory[0].name",
+    "to": "Fist"
+   },
+   {
+    "set": "rules[15].value.granted_inventory[0].unidentifiedName",
+    "to": "Fist"
+   },
+   {
+    "set": "rules[15].value.granted_inventory[0].data.damage",
+    "to": {
+     "damageType": "bludgeoning",
+     "dice": 1,
+     "die": "d10"
+    }
+   },
+   {
+    "set": "rules[15].value.granted_inventory[0].data.traits",
+    "to": [
+     "Agile",
+     "Finesse",
+     "Nonlethal",
+     "Unarmed"
+    ]
+   },
+   {
+    "set": "rules[15].value.granted_inventory[0].data.group",
+    "to": "Brawling"
+   }
+  ]
+ },
+ {
+  "id": "561e157e12c76a3c33746969",
+  "name": "Aura Junction (Air)",
+  "why": "'a +10-foot status bonus to land and fly Speed': a Speed isn't a sum, and fly replaced land",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "value": "10"
+     },
+     {
+      "type": "speedBonus-status",
+      "field": "fly",
+      "value": "10"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e6fc7bc6af9610671174bbe8",
+  "name": "Aura Junction (Fire)",
+  "why": "'weakness to fire from your fire impulses ... equal to half your level (minimum weakness 1)': it covered nothing (no definition) and asked for the level",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "effects": {
+        "auraJunctionFire": "{max(1, floor(@caster.data.level/2))}"
+       }
+      }
+     },
+     {
+      "type": "weakness",
+      "field": "",
+      "value": "custom @record.data.effects.auraJunctionFire",
+      "data": {
+       "definition": [
+        "item:trait:fire",
+        "item:trait:impulse"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1c53d1b5905f3aaf0f8f0c45",
+  "name": "Aura Junction (Metal)",
+  "why": "'enemies in the aura take a -1 status penalty to attacks with metal objects': the penalty was missing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "trigger:metal-weapon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d029825884821f6724bd03d7",
+  "name": "Aura Junction (Water)",
+  "why": "'fire resistance equal to half the kineticist's level': it's read from the kineticist, not asked",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "effects": {
+        "auraJunctionWater": "{floor(@caster.data.level/2)}"
+       }
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "fire @record.data.effects.auraJunctionWater"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5ca620428b3bea57a296af24",
+  "name": "Aura Junction (Wood)",
+  "why": "'Any ally that begins its turn in the aura gains 1 temporary Hit Point' (2 at 10th, 3 at 15th): it came on entering, and asked for the level",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "effects": {
+        "auraJunctionWood": "{ternary(gte(@caster.data.level,15), 3, ternary(gte(@caster.data.level,10), 2, 1))}"
+       }
+      }
+     },
+     {
+      "type": "turnStartTempHp",
+      "field": "",
+      "value": "@record.data.effects.auraJunctionWood"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4264668cd91f03dd2d2beab9",
+  "name": "Air Gate",
+  "why": "Its hidden copy of \"Aura: Kinetic Aura\" is a duplicate nothing reads; the junction's own aura is linked in the text",
+  "ops": [
+   {
+    "remove": "data.auraEffect"
+   }
+  ]
+ },
+ {
+  "id": "e26c95774098fab592cf3c12",
+  "name": "Fire Gate",
+  "why": "Its hidden copy of \"Aura: Kinetic Aura\" is a duplicate nothing reads; the junction's own aura is linked in the text",
+  "ops": [
+   {
+    "remove": "data.auraEffect"
+   }
+  ]
+ },
+ {
+  "id": "bf38c1d93a170f28f1fbedb5",
+  "name": "Metal Gate",
+  "why": "Its hidden copy of \"Aura: Kinetic Aura\" is a duplicate nothing reads; the junction's own aura is linked in the text",
+  "ops": [
+   {
+    "remove": "data.auraEffect"
+   }
+  ]
+ },
+ {
+  "id": "cffb3aff2cbadd585a1939a7",
+  "name": "Water Gate",
+  "why": "Its hidden copy of \"Aura: Kinetic Aura\" is a duplicate nothing reads; the junction's own aura is linked in the text",
+  "ops": [
+   {
+    "remove": "data.auraEffect"
+   }
+  ]
+ },
+ {
+  "id": "78f5eced0c34eed743c18a27",
+  "name": "Wood Gate",
+  "why": "Its hidden copy of \"Aura: Kinetic Aura\" is a duplicate nothing reads; the junction's own aura is linked in the text",
+  "ops": [
+   {
+    "remove": "data.auraEffect"
+   }
+  ]
+ },
+ {
+  "id": "a10b0b91b7c18eb1b7b2027c",
+  "name": "Beacon of the Rowan Guard",
+  "why": "'a creature with the elemental trait and either the plant trait or wood trait gains fast healing 10 and a +2 circumstance bonus to all attack and damage rolls': everyone got the bonus, and nobody the healing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "fastHealing",
+      "field": "",
+      "value": "10",
+      "data": {
+       "predicate": [
+        "self:trait:elemental",
+        {
+         "or": [
+          "self:trait:plant",
+          "self:trait:wood"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "attackBonus-circumstance",
+      "field": "all",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "self:trait:elemental",
+        {
+         "or": [
+          "self:trait:plant",
+          "self:trait:wood"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "damageBonus-circumstance",
+      "field": "",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "self:trait:elemental",
+        {
+         "or": [
+          "self:trait:plant",
+          "self:trait:wood"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "215dca73c2bdcadec71a060c",
+  "name": "Conductive Sphere",
+  "why": "'resistance to electricity equal to the level of the origin and add the shock rune to all your Strikes with metal objects': it used the ally's level, and the rune was missing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.conductiveSphereWeapon",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a metal weapon.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "effects": {
+        "conductiveSphere": "{@caster.data.level}"
+       }
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "electricity @record.data.effects.conductiveSphere"
+     },
+     {
+      "type": "weaponRune",
+      "field": "",
+      "value": "Shock",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.conductiveSphereWeapon"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e574ab81c563df0f4b9d1052",
+  "name": "Consume Power",
+  "why": "'a status bonus equal to half your level': the rule was there twice and its formula couldn't be read",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   },
+   {
+    "set": "rules[0].value",
+    "to": "{floor(@record.data.level/2)}"
+   }
+  ]
+ },
+ {
+  "id": "0214f73bd163d88ac510a9c0",
+  "name": "Cyclonic Ascent",
+  "why": "'a fly Speed equal to your land Speed or 30 feet, whichever is greater': it had no rule",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speed",
+      "field": "fly",
+      "value": "land"
+     },
+     {
+      "type": "speed",
+      "field": "fly",
+      "value": "30"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d04acd9f7fa33feaa027c360",
+  "name": "Elementalist Dedication",
+  "why": "'resistance equal to half your level (minimum 1 resistance) against damage dealt by effects with your attuned elemental trait': the choices waited on options nothing sets, and the pick was read from the wrong place",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.elementalistDedication",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an element from your elemental philosophy.",
+       "valueType": "string",
+       "choices": [
+        {
+         "label": "Air",
+         "value": "air"
+        },
+        {
+         "label": "Earth",
+         "value": "earth"
+        },
+        {
+         "label": "Fire",
+         "value": "fire"
+        },
+        {
+         "label": "Metal",
+         "value": "metal"
+        },
+        {
+         "label": "Water",
+         "value": "water"
+        },
+        {
+         "label": "Wood",
+         "value": "wood"
+        }
+       ]
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "custom {max(1,floor(@record.data.level/2))}",
+      "data": {
+       "definition": [
+        "item:trait:@record.data.effects.elementalistDedication"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "765faee2dd2920369fbdb73d",
+  "name": "Eternal Torch",
+  "why": "'You create a torch-like flame ... as bright and hot as a torch': it gave no light, and +1 fire damage to every Strike",
+  "ops": [
+   {
+    "set": "rules[0].field",
+    "to": "eternal-torch"
+   },
+   {
+    "set": "rules[1].value.granted_inventory[0].name",
+    "to": "Eternal Torch"
+   },
+   {
+    "set": "rules[1].value.granted_inventory[0].unidentifiedName",
+    "to": "Eternal Torch"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "light",
+     "field": "",
+     "value": {
+      "range": "{ternary(gte(@record.data.level,8),120,40)}",
+      "intensity": 3,
+      "color": "#ffae3d",
+      "flicker": 0.5,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "ccf5c0f8edfdeef2b2015a41",
+  "name": "Fold Form",
+  "why": "'the movement Speeds and Strikes of the chosen form ... Its attack bonus is unchanged, and its damage bonus is +3': it gave every form's Strike at once, unnamed, with no bonus, and no Speeds",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.foldForm",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an animal.",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Ape",
+         "value": "{\"form\": \"ape\", \"speeds\": [{\"_id\": \"fold-ape-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 25, \"type\": \"land\"}}, {\"_id\": \"fold-ape-1\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 20, \"type\": \"climb\"}}], \"attacks\": [{\"_id\": \"fold-ape-fist\", \"name\": \"Fist\", \"unidentifiedName\": \"Fist\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-ape-fist-damage-1\", \"name\": \"Fist\", \"unidentifiedName\": \"Fist\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d6\", \"type\": \"bludgeoning\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d6+3 bludgeoning\", \"damageTooltip\": \"Roll 2d6+3 bludgeoning damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d6+3 bludgeoning) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Bear",
+         "value": "{\"form\": \"bear\", \"speeds\": [{\"_id\": \"fold-bear-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 30, \"type\": \"land\"}}], \"attacks\": [{\"_id\": \"fold-bear-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-bear-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d8\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d8+3 piercing\", \"damageTooltip\": \"Roll 2d8+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d8+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}, {\"_id\": \"fold-bear-claw\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+7 (MAP -4)\", \"strike3\": \"+3 (MAP -8)\", \"traits\": [\"Unarmed\", \"Agile\"], \"damageRolls\": [{\"_id\": \"fold-bear-claw-damage-1\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"1d8\", \"type\": \"slashing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"1d8+3 slashing\", \"damageTooltip\": \"Roll 1d8+3 slashing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (1d8+3 slashing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Bull",
+         "value": "{\"form\": \"bull\", \"speeds\": [{\"_id\": \"fold-bull-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 30, \"type\": \"land\"}}], \"attacks\": [{\"_id\": \"fold-bull-horn\", \"name\": \"Horn\", \"unidentifiedName\": \"Horn\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-bull-horn-damage-1\", \"name\": \"Horn\", \"unidentifiedName\": \"Horn\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d8\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d8+3 piercing\", \"damageTooltip\": \"Roll 2d8+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d8+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Canine",
+         "value": "{\"form\": \"canine\", \"speeds\": [{\"_id\": \"fold-canine-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 40, \"type\": \"land\"}}], \"attacks\": [{\"_id\": \"fold-canine-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-canine-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d8\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d8+3 piercing\", \"damageTooltip\": \"Roll 2d8+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d8+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Cat",
+         "value": "{\"form\": \"cat\", \"speeds\": [{\"_id\": \"fold-cat-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 40, \"type\": \"land\"}}], \"attacks\": [{\"_id\": \"fold-cat-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-cat-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d6\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d6+3 piercing\", \"damageTooltip\": \"Roll 2d6+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d6+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}, {\"_id\": \"fold-cat-claw\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+7 (MAP -4)\", \"strike3\": \"+3 (MAP -8)\", \"traits\": [\"Unarmed\", \"Agile\"], \"damageRolls\": [{\"_id\": \"fold-cat-claw-damage-1\", \"name\": \"Claw\", \"unidentifiedName\": \"Claw\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"1d10\", \"type\": \"slashing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"1d10+3 slashing\", \"damageTooltip\": \"Roll 1d10+3 slashing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (1d10+3 slashing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Crab",
+         "value": "{\"form\": \"crab\", \"speeds\": [{\"_id\": \"fold-crab-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 25, \"type\": \"land\"}}, {\"_id\": \"fold-crab-1\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 15, \"type\": \"swim\"}}], \"attacks\": [{\"_id\": \"fold-crab-big-claw\", \"name\": \"Big Claw\", \"unidentifiedName\": \"Big Claw\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-crab-big-claw-damage-1\", \"name\": \"Big Claw\", \"unidentifiedName\": \"Big Claw\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d8\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d8+3 piercing\", \"damageTooltip\": \"Roll 2d8+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d8+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}, {\"_id\": \"fold-crab-little-claw\", \"name\": \"Little Claw\", \"unidentifiedName\": \"Little Claw\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+7 (MAP -4)\", \"strike3\": \"+3 (MAP -8)\", \"traits\": [\"Unarmed\", \"Agile\"], \"damageRolls\": [{\"_id\": \"fold-crab-little-claw-damage-1\", \"name\": \"Little Claw\", \"unidentifiedName\": \"Little Claw\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d4\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d4+3 piercing\", \"damageTooltip\": \"Roll 2d4+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d4+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Crocodile",
+         "value": "{\"form\": \"crocodile\", \"speeds\": [{\"_id\": \"fold-crocodile-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 25, \"type\": \"land\"}}, {\"_id\": \"fold-crocodile-1\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 30, \"type\": \"swim\"}}], \"attacks\": [{\"_id\": \"fold-crocodile-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-crocodile-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d8\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d8+3 piercing\", \"damageTooltip\": \"Roll 2d8+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d8+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}, {\"_id\": \"fold-crocodile-tail\", \"name\": \"Tail\", \"unidentifiedName\": \"Tail\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+7 (MAP -4)\", \"strike3\": \"+3 (MAP -8)\", \"traits\": [\"Unarmed\", \"Agile\"], \"damageRolls\": [{\"_id\": \"fold-crocodile-tail-damage-1\", \"name\": \"Tail\", \"unidentifiedName\": \"Tail\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"1d8\", \"type\": \"bludgeoning\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"1d8+3 bludgeoning\", \"damageTooltip\": \"Roll 1d8+3 bludgeoning damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (1d8+3 bludgeoning) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Deer",
+         "value": "{\"form\": \"deer\", \"speeds\": [{\"_id\": \"fold-deer-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 50, \"type\": \"land\"}}], \"attacks\": [{\"_id\": \"fold-deer-antler\", \"name\": \"Antler\", \"unidentifiedName\": \"Antler\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-deer-antler-damage-1\", \"name\": \"Antler\", \"unidentifiedName\": \"Antler\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d6\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d6+3 piercing\", \"damageTooltip\": \"Roll 2d6+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d6+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Frog",
+         "value": "{\"form\": \"frog\", \"speeds\": [{\"_id\": \"fold-frog-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 25, \"type\": \"land\"}}, {\"_id\": \"fold-frog-1\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 25, \"type\": \"swim\"}}], \"attacks\": [{\"_id\": \"fold-frog-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-frog-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d6\", \"type\": \"bludgeoning\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d6+3 bludgeoning\", \"damageTooltip\": \"Roll 2d6+3 bludgeoning damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d6+3 bludgeoning) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}, {\"_id\": \"fold-frog-tongue\", \"name\": \"Tongue\", \"unidentifiedName\": \"Tongue\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\", \"Reach-15\"], \"damageRolls\": [{\"_id\": \"fold-frog-tongue-damage-1\", \"name\": \"Tongue\", \"unidentifiedName\": \"Tongue\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d4\", \"type\": \"bludgeoning\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d4+3 bludgeoning\", \"damageTooltip\": \"Roll 2d4+3 bludgeoning damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d4+3 bludgeoning) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Orca",
+         "value": "{\"form\": \"orca\", \"speeds\": [{\"_id\": \"fold-orca-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 35, \"type\": \"swim\"}}], \"attacks\": [{\"_id\": \"fold-orca-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-orca-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d8\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d8+3 piercing\", \"damageTooltip\": \"Roll 2d8+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d8+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Seal",
+         "value": "{\"form\": \"seal\", \"speeds\": [{\"_id\": \"fold-seal-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 20, \"type\": \"land\"}}, {\"_id\": \"fold-seal-1\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 30, \"type\": \"swim\"}}], \"attacks\": [{\"_id\": \"fold-seal-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\", \"Grapple\"], \"damageRolls\": [{\"_id\": \"fold-seal-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d6\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d6+3 piercing\", \"damageTooltip\": \"Roll 2d6+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d6+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Shark",
+         "value": "{\"form\": \"shark\", \"speeds\": [{\"_id\": \"fold-shark-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 35, \"type\": \"swim\"}}], \"attacks\": [{\"_id\": \"fold-shark-jaws\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-shark-jaws-damage-1\", \"name\": \"Jaws\", \"unidentifiedName\": \"Jaws\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d8\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}], \"damage\": \"2d8+3 piercing\", \"damageTooltip\": \"Roll 2d8+3 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d8+3 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        },
+        {
+         "label": "Snake",
+         "value": "{\"form\": \"snake\", \"speeds\": [{\"_id\": \"fold-snake-0\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 20, \"type\": \"land\"}}, {\"_id\": \"fold-snake-1\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 20, \"type\": \"climb\"}}, {\"_id\": \"fold-snake-2\", \"name\": \"Speed\", \"unidentifiedName\": \"Speed\", \"recordType\": \"records\", \"identified\": true, \"data\": {\"value\": 20, \"type\": \"swim\"}}], \"attacks\": [{\"_id\": \"fold-snake-fangs\", \"name\": \"Fangs\", \"unidentifiedName\": \"Fangs\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 11, \"strike1\": \"Strike +11\", \"strike2\": \"+6 (MAP -5)\", \"strike3\": \"+1 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fold-snake-fangs-damage-1\", \"name\": \"Fangs\", \"unidentifiedName\": \"Fangs\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d4\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 3}}, {\"_id\": \"fold-snake-fangs-damage-2\", \"name\": \"Fangs\", \"unidentifiedName\": \"Fangs\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"1d6\", \"type\": \"poison\", \"category\": \"\"}}], \"damage\": \"2d4+3 piercing plus 1d6 poison\", \"damageTooltip\": \"Roll 2d4+3 piercing plus 1d6 poison damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d4+3 piercing plus 1d6 poison) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "override",
+      "field": "",
+      "value": {
+       "attacks": "@record.data.effects.foldForm.attacks",
+       "speeds": "@record.data.effects.foldForm.speeds"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f6d773a455a90bc6c9c2985b",
+  "name": "Furnace Form",
+  "why": "'a fly Speed of 40 feet' was missing; 'Your unarmed attacks deal 1d4 additional fire damage' tested an option nothing sets; the 3d6 fire button rolled nothing",
+  "ops": [
+   {
+    "set": "rules[4].data",
+    "to": {
+     "predicate": [
+      "item:category:unarmed"
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "40"
+    }
+   },
+   {
+    "mend": "description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Furnace Form'); if (!targetEffect) { api.showNotification('Furnace Form effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.furnaceForm || '1', 10); const ourToken = api.getToken(); api.promptRoll('3d6 Fire Damage', \\&quot;3d6\\&quot; + ' fire', [], { rollName: '3d6 Fire Damage', damageType: 'fire', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 Fire Damage&quot;},&quot;tooltip&quot;:&quot;3d6 Fire Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 Fire</record-link>",
+    "to": "3d6 Fire",
+    "reason": "The conversion's button looked for this effect on the target and rolled nothing"
+   },
+   {
+    "button": "description",
+    "find": "3d6 Fire",
+    "kind": "damage",
+    "formula": "3d6 fire"
+   }
+  ]
+ },
+ {
+  "id": "219b349d3d8fa1f1c338d318",
+  "name": "Ghosts in the Storm (Move)",
+  "why": "'You are concealed, and your Strikes gain the shock rune': neither was there",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "addEffect",
+      "field": "",
+      "value": {
+       "count": "1",
+       "effectId": "ff3d1a6bb3c0cca21e7455e9"
+      }
+     },
+     {
+      "type": "weaponRune",
+      "field": "",
+      "value": "Shock"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Glowing Lantern Fruit (Directed Light)",
+  "from": "e35ed85705bfe91ff12b4832",
+  "why": "The cone the item's text gives when some leaves are closed; one effect lit both at once",
+  "record": {
+   "description": "<p>You closed some of the glowing lantern fruit's reflective leaves, making the light directional.</p>",
+   "duration": 8,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "value": {
+      "range": "120",
+      "intensity": 3,
+      "color": "#975335",
+      "flicker": 0.5,
+      "falloff": 0.5,
+      "angle": 1.57
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "e35ed85705bfe91ff12b4832",
+  "name": "Glowing Lantern Fruit (Lantern Light)",
+  "why": "'sheds bright light in a 60-foot radius': the radius and the cone were lit together",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   },
+   {
+    "remove": "rules[0].data"
+   }
+  ]
+ },
+ {
+  "id": "8d7fc1c38dc7731256a61d36",
+  "name": "Glowing Lantern Fruit",
+  "why": "'You can Interact with the glowing lantern fruit to open or close some of its reflective leaves, making the light directional'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Glowing Lantern Fruit (Directed Light)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "57d09a55cef06dada41fdc30",
+  "name": "Kindle Inner Flames",
+  "why": "'Level (12th) The status bonus to Reflex saves and Acrobatics checks is +2' is the kineticist's level, not the ally's",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "effects": {
+        "kindleInnerFlames": "{ternary(gte(@caster.data.level,12),2,1)}"
+       }
+      }
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "reflex",
+      "value": "@record.data.effects.kindleInnerFlames"
+     },
+     {
+      "type": "skillBonus-status",
+      "field": "acrobatics",
+      "value": "@record.data.effects.kindleInnerFlames"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "850a88989f7b730f36217f33",
+  "name": "Orchard's Endurance",
+  "why": "'resistance 5 ... Level (+4) The resistance increases by 2' is the kineticist's level, not the ally's",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "effects": {
+        "orchardsEndurance": "{ternary(gte(@caster.data.level,18),7,5)}"
+       }
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "bludgeoning @record.data.effects.orchardsEndurance"
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "piercing @record.data.effects.orchardsEndurance"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ea9f83a77088fc81bbc2ca5d",
+  "name": "Metallic Skin",
+  "why": "'resistance 10 to physical damage (except adamantine), but you take a –10-foot penalty to Speed': the exception was missing, and a Speed isn't a sum",
+  "ops": [
+   {
+    "set": "rules[2].data",
+    "to": {
+     "exceptions": [
+      "adamantine"
+     ]
+    }
+   },
+   {
+    "set": "rules[1]",
+    "to": {
+     "type": "speedPenalty",
+     "field": "",
+     "valueType": "number",
+     "value": "10"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9b5b356d7b113df5c8a31ebc",
+  "name": "Nimbus Breath",
+  "why": "'gain a fly speed equal to your land speed or 20, whichever is higher': it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "land"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "20"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3c65693b67eeb947f87a4f20",
+  "name": "Spell Effect: Conductive Weapon",
+  "why": "'The target becomes a +1 shock weapon'; against metal 'the electricity damage die from the shock rune is 1d12': there was no +1 and no rune, and the d12 tested an option nothing sets",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.conductiveWeapon",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a weapon.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "attackBonus-item",
+      "field": "all",
+      "value": "1",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.conductiveWeapon"
+       ]
+      }
+     },
+     {
+      "type": "weaponRune",
+      "field": "",
+      "value": "Shock",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.conductiveWeapon",
+        {
+         "not": "target:trait:metal"
+        }
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "1d12 electricity",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.conductiveWeapon",
+        "target:trait:metal"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dc00a6a5b9dc6345a363f04c",
+  "name": "Spell Effect: Flame Dancer",
+  "why": "'The target's unarmed Strikes deal additional fire damage. Critical hits with these Strikes also deal persistent fire damage': both tested an option nothing sets, and the persistent damage wasn't for critical hits only",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "item:category:unarmed"
+     ]
+    }
+   },
+   {
+    "set": "rules[1].predicate",
+    "to": [
+     "item:category:unarmed"
+    ]
+   },
+   {
+    "set": "rules[2].data",
+    "to": {
+     "predicate": [
+      "item:category:unarmed",
+      "check:outcome:critical-success"
+     ]
+    }
+   },
+   {
+    "set": "rules[2].predicate",
+    "to": [
+     "item:category:unarmed",
+     "check:outcome:critical-success"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "59381b3f5a83e2413c623e6a",
+  "name": "Strum of Thunder",
+  "why": "'This item gains the thundering rune': it had no rule",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponRune",
+     "field": "",
+     "value": "Thundering",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.effectStrumOfThunderWeapon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fa0c44a5f9152d343ab12b36",
+  "name": "Thermal Nimbus",
+  "why": "'You and allies in your kinetic aura gain resistance equal to your level to damage of that type': the kineticist's type and level were asked of each ally",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "effects": {
+        "thermalNimbusGiven": "@caster.data.effects.thermalNimbusType"
+       }
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "effects": {
+        "thermalNimbusLevel": "{@caster.data.level}"
+       }
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "@record.data.effects.thermalNimbusGiven @record.data.effects.thermalNimbusLevel"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "05791e0c4e555ceadf14dc66",
+  "name": "Weapon Infusion",
+  "why": "'Add one of the following traits of your choice: agile, backswing, forceful, reach, sweep', or one of three ranged options: it had no rule",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.weaponInfusion",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an alteration.",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Melee: Agile",
+         "value": "{\"value\": \"agile\", \"trait\": \"agile\"}"
+        },
+        {
+         "label": "Melee: Backswing",
+         "value": "{\"value\": \"backswing\", \"trait\": \"backswing\"}"
+        },
+        {
+         "label": "Melee: Forceful",
+         "value": "{\"value\": \"forceful\", \"trait\": \"forceful\"}"
+        },
+        {
+         "label": "Melee: Reach",
+         "value": "{\"value\": \"reach\", \"trait\": \"reach\"}"
+        },
+        {
+         "label": "Melee: Sweep",
+         "value": "{\"value\": \"sweep\", \"trait\": \"sweep\"}"
+        },
+        {
+         "label": "Ranged: 100 feet, volley 30 feet",
+         "value": "{\"value\": \"volley\", \"trait\": \"volley-30\", \"range\": \"100\"}"
+        },
+        {
+         "label": "Ranged: 50 feet, propulsive",
+         "value": "{\"value\": \"propulsive\", \"trait\": \"propulsive\", \"range\": \"50\"}"
+        },
+        {
+         "label": "Ranged: 20 feet, thrown",
+         "value": "{\"value\": \"thrown\", \"trait\": \"thrown-20\", \"range\": \"\"}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "weaponTrait",
+      "field": "",
+      "value": "@record.data.effects.weaponInfusion.trait",
+      "data": {
+       "predicate": [
+        "item:trait:impulse"
+       ]
+      }
+     },
+     {
+      "type": "weaponRange",
+      "field": "",
+      "value": "@record.data.effects.weaponInfusion.range",
+      "data": {
+       "predicate": [
+        "item:trait:impulse"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0d3a67fd1b8b7eb04da0f1c7",
+  "name": "Spell Effect: Elemental Gift",
+  "why": "Each element's benefit: the choice was empty, so none applied, and every target got +30 Speed and temporary Hit Points",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.elementalGift",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an element. For wood, apply Spell Effect: Elemental Gift (Wood) instead.",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Air",
+         "value": "{\"value\": \"air\", \"is_air\": \"self:effect:spell-effect-elemental-gift\"}"
+        },
+        {
+         "label": "Earth",
+         "value": "{\"value\": \"earth\", \"is_earth\": \"self:effect:spell-effect-elemental-gift\"}"
+        },
+        {
+         "label": "Fire",
+         "value": "{\"value\": \"fire\", \"is_fire\": \"self:effect:spell-effect-elemental-gift\"}"
+        },
+        {
+         "label": "Metal (unarmed attacks)",
+         "value": "{\"value\": \"metal\", \"is_metal\": \"self:effect:spell-effect-elemental-gift\"}"
+        },
+        {
+         "label": "Metal (metal weapon)",
+         "value": "{\"value\": \"metal\", \"is_metal\": \"self:effect:spell-effect-elemental-gift\", \"is_weapon\": \"self:effect:spell-effect-elemental-gift\"}"
+        },
+        {
+         "label": "Water",
+         "value": "{\"value\": \"water\", \"is_water\": \"self:effect:spell-effect-elemental-gift\"}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "value": "30",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_air"
+       ]
+      }
+     },
+     {
+      "type": "speed",
+      "field": "fly",
+      "value": "land",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_air"
+       ]
+      }
+     },
+     {
+      "type": "speedPenalty",
+      "field": "fly",
+      "value": "30",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_air"
+       ]
+      }
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "fortitude",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_earth",
+        {
+         "or": [
+          "action:shove",
+          "action:trip"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "reflex",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_earth",
+        {
+         "or": [
+          "action:shove",
+          "action:trip"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "all",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_earth",
+        "inflicts:prone"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "melee",
+      "value": "1d6 fire-persistent",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_fire"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "1d4 electricity",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_metal",
+        {
+         "or": [
+          "item:category:unarmed",
+          "@record.data.effects.elementalGift.is_weapon"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "attackBonus-status",
+      "field": "all",
+      "value": "1",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_metal",
+        {
+         "or": [
+          "item:category:unarmed",
+          "@record.data.effects.elementalGift.is_weapon"
+         ]
+        },
+        {
+         "or": [
+          "target:trait:metal",
+          "trigger:metal-armor"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "fire 5",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_water"
+       ]
+      }
+     },
+     {
+      "type": "speed",
+      "field": "swim",
+      "value": "land",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalGift.is_water"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Elemental Gift (Wood)",
+  "from": "0d3a67fd1b8b7eb04da0f1c7",
+  "why": "'The target gains a number of temporary Hit Points equal to the spell's rank, then gains half that number of temporary HP at the start of each of its turns'; one effect can't leave the other elements' Hit Points alone",
+  "record": {
+   "description": "<p>The target gains a number of temporary Hit Points equal to the spell's rank, then gains half that number of temporary HP at the start of each of its turns.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.elementalGiftWood",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "valueType": "number",
+      "choices": [
+       {
+        "label": "4",
+        "value": 4
+       },
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ]
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": "@record.data.effects.elementalGiftWood"
+     }
+    },
+    {
+     "type": "turnStartTempHp",
+     "field": "",
+     "value": "{floor(@record.data.effects.elementalGiftWood/2)}"
+    }
+   ]
+  }
+ },
+ {
+  "id": "d374ec484e205520d2a76440",
+  "name": "Elemental Gift",
+  "why": "The wood option's temporary Hit Points are an effect of their own",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Spell Effect: Elemental Gift</record-link></p>",
+    "to": "Spell Effect: Elemental Gift</record-link></p><p>Spell Effect: Elemental Gift (Wood)</p>",
+    "reason": "A link to the effect for this option, after the spell's effect link"
+   },
+   {
+    "button": "data.description",
+    "find": "Spell Effect: Elemental Gift (Wood)",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Elemental Gift (Wood)"
+   }
+  ]
+ },
+ {
+  "id": "36bb4473087da9bef9b6330d",
+  "name": "Spell Effect: Elemental Absorption",
+  "why": "'resistance 5 to damage dealt by effects with the chosen elemental trait; if you choose water, you also gain resistance to cold damage': the choice was empty",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.elementalAbsorption",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an element.",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Air",
+         "value": "{\"value\": \"air\", \"is_air\": \"self:effect:spell-effect-elemental-absorption\"}"
+        },
+        {
+         "label": "Earth",
+         "value": "{\"value\": \"earth\", \"is_earth\": \"self:effect:spell-effect-elemental-absorption\"}"
+        },
+        {
+         "label": "Fire",
+         "value": "{\"value\": \"fire\", \"is_fire\": \"self:effect:spell-effect-elemental-absorption\"}"
+        },
+        {
+         "label": "Metal",
+         "value": "{\"value\": \"metal\", \"is_metal\": \"self:effect:spell-effect-elemental-absorption\"}"
+        },
+        {
+         "label": "Water",
+         "value": "{\"value\": \"water\", \"is_water\": \"self:effect:spell-effect-elemental-absorption\"}"
+        },
+        {
+         "label": "Wood",
+         "value": "{\"value\": \"wood\", \"is_wood\": \"self:effect:spell-effect-elemental-absorption\"}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.elementalAbsorptionRank",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the spell's rank.",
+       "valueType": "number",
+       "choices": [
+        {
+         "label": "3",
+         "value": 3
+        },
+        {
+         "label": "4",
+         "value": 4
+        },
+        {
+         "label": "5",
+         "value": 5
+        },
+        {
+         "label": "6",
+         "value": 6
+        },
+        {
+         "label": "7",
+         "value": 7
+        },
+        {
+         "label": "8",
+         "value": 8
+        },
+        {
+         "label": "9",
+         "value": 9
+        },
+        {
+         "label": "10",
+         "value": 10
+        }
+       ]
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "custom {5*floor(@record.data.effects.elementalAbsorptionRank/3)}",
+      "data": {
+       "definition": [
+        "item:trait:@record.data.effects.elementalAbsorption.value"
+       ]
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "cold {5*floor(@record.data.effects.elementalAbsorptionRank/3)}",
+      "data": {
+       "predicate": [
+        "@record.data.effects.elementalAbsorption.is_water"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fb778523400c73dbfb09375d",
+  "name": "Spell Effect: Glass Form",
+  "why": "'The target becomes Concealed, has no scent, and can't bleed': neither was there",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "field": "",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "immunity",
+     "field": "",
+     "value": "bleed"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1b23ccce8abd4ae59da1ce75",
+  "name": "Spell Effect: Mantle of the Melting Heart",
+  "why": "'pick two of the options below': the options were never asked, so every option's resistance and immunity applied and none of the rest",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.meltingHeartFirst",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the first option.",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Copper Core",
+         "value": "{\"value\": \"copper_core\", \"is_copper_core\": \"self:effect:spell-effect-mantle-of-the-melting-heart\"}"
+        },
+        {
+         "label": "Golden Flesh",
+         "value": "{\"value\": \"golden_flesh\", \"is_golden_flesh\": \"self:effect:spell-effect-mantle-of-the-melting-heart\"}"
+        },
+        {
+         "label": "Reactive Touch",
+         "value": "{\"value\": \"reactive_touch\", \"is_reactive_touch\": \"self:effect:spell-effect-mantle-of-the-melting-heart\"}"
+        },
+        {
+         "label": "Weighted Grasp",
+         "value": "{\"value\": \"weighted_grasp\", \"is_weighted_grasp\": \"self:effect:spell-effect-mantle-of-the-melting-heart\"}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.meltingHeartSecond",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the second option (not the same as the first).",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Copper Core",
+         "value": "{\"value\": \"copper_core\", \"is_copper_core\": \"self:effect:spell-effect-mantle-of-the-melting-heart\"}"
+        },
+        {
+         "label": "Golden Flesh",
+         "value": "{\"value\": \"golden_flesh\", \"is_golden_flesh\": \"self:effect:spell-effect-mantle-of-the-melting-heart\"}"
+        },
+        {
+         "label": "Reactive Touch",
+         "value": "{\"value\": \"reactive_touch\", \"is_reactive_touch\": \"self:effect:spell-effect-mantle-of-the-melting-heart\"}"
+        },
+        {
+         "label": "Weighted Grasp",
+         "value": "{\"value\": \"weighted_grasp\", \"is_weighted_grasp\": \"self:effect:spell-effect-mantle-of-the-melting-heart\"}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "electricity 10",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.meltingHeartFirst.is_copper_core",
+          "@record.data.effects.meltingHeartSecond.is_copper_core"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "immunity",
+      "field": "",
+      "value": "poison",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.meltingHeartFirst.is_golden_flesh",
+          "@record.data.effects.meltingHeartSecond.is_golden_flesh"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "immunity",
+      "field": "",
+      "value": "disease",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.meltingHeartFirst.is_golden_flesh",
+          "@record.data.effects.meltingHeartSecond.is_golden_flesh"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "saveBonus-circumstance",
+      "field": "all",
+      "value": "2",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.meltingHeartFirst.is_golden_flesh",
+          "@record.data.effects.meltingHeartSecond.is_golden_flesh"
+         ]
+        },
+        {
+         "or": [
+          "poison",
+          "disease"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "2d6 acid",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.meltingHeartFirst.is_reactive_touch",
+          "@record.data.effects.meltingHeartSecond.is_reactive_touch"
+         ]
+        },
+        "item:category:unarmed",
+        "target:trait:metal"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "cabled-fist",
+      "value": "1d6 poison",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.meltingHeartFirst.is_weighted_grasp",
+          "@record.data.effects.meltingHeartSecond.is_weighted_grasp"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "override",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "granted_inventory": [
+        {
+         "_id": "strike",
+         "name": "Strike",
+         "unidentifiedName": "Strike",
+         "recordType": "items",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "",
+         "carried": "equipped",
+         "data": {
+          "type": "weapon",
+          "itemCategory": "Unarmed",
+          "group": "Flail",
+          "damage": {
+           "damageType": "bludgeoning",
+           "dice": 1,
+           "die": "d4"
+          },
+          "traits": [
+           "Disarm",
+           "Finesse",
+           "Reach",
+           "Trip",
+           "Unarmed"
+          ],
+          "count": 1,
+          "carried": "equipped"
+         },
+         "fields": {
+          "invested": {
+           "hidden": true
+          },
+          "useBtn": {
+           "hidden": true
+          },
+          "handBtn": {
+           "hidden": false
+          },
+          "rangeToggleBtn": {
+           "hidden": true
+          },
+          "rangeToggleBtnDisabled": {
+           "hidden": true
+          },
+          "meleeToggleBtnDisabled": {
+           "hidden": false
+          },
+          "ammoFields": {
+           "hidden": true
+          },
+          "ammo": {
+           "hidden": true
+          },
+          "reloadBtn": {
+           "hidden": true
+          },
+          "loadedAmmo": {
+           "hidden": true
+          },
+          "ammoSelect": {
+           "hidden": true
+          },
+          "dropBtn": {
+           "hidden": true
+          },
+          "stowBtn": {
+           "hidden": true
+          },
+          "versatilePiercing": {
+           "hidden": true
+          },
+          "versatileBludgeoning": {
+           "hidden": true
+          },
+          "versatileSlashing": {
+           "hidden": true
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "rules[8].value.granted_inventory[0].name",
+    "to": "Cabled Fist"
+   },
+   {
+    "set": "rules[8].value.granted_inventory[0].unidentifiedName",
+    "to": "Cabled Fist"
+   }
+  ]
+ },
+ {
+  "id": "a4f91a24e33484c02c3b0ddb",
+  "name": "Spell Effect: Mantle of the Unwavering Heart",
+  "why": "'pick two of the options below': the options were never asked, so every target became Large and clumsy with the aura; 'fast healing 3' was missing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.unwaveringHeartFirst",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the first option.",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Evergreen Vitality",
+         "value": "{\"value\": \"evergreen_vitality\", \"is_evergreen_vitality\": \"self:effect:spell-effect-mantle-of-the-unwavering-heart\"}"
+        },
+        {
+         "label": "Overwhelming Perfume (apply its own effect too)",
+         "value": "{\"value\": \"overwhelming_perfume\", \"is_overwhelming_perfume\": \"self:effect:spell-effect-mantle-of-the-unwavering-heart\"}"
+        },
+        {
+         "label": "Towering Trunk",
+         "value": "{\"value\": \"towering_trunk\", \"is_towering_trunk\": \"self:effect:spell-effect-mantle-of-the-unwavering-heart\"}"
+        },
+        {
+         "label": "Unyielding Will",
+         "value": "{\"value\": \"unyielding_will\", \"is_unyielding_will\": \"self:effect:spell-effect-mantle-of-the-unwavering-heart\"}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.unwaveringHeartSecond",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the second option (not the same as the first).",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Evergreen Vitality",
+         "value": "{\"value\": \"evergreen_vitality\", \"is_evergreen_vitality\": \"self:effect:spell-effect-mantle-of-the-unwavering-heart\"}"
+        },
+        {
+         "label": "Overwhelming Perfume (apply its own effect too)",
+         "value": "{\"value\": \"overwhelming_perfume\", \"is_overwhelming_perfume\": \"self:effect:spell-effect-mantle-of-the-unwavering-heart\"}"
+        },
+        {
+         "label": "Towering Trunk",
+         "value": "{\"value\": \"towering_trunk\", \"is_towering_trunk\": \"self:effect:spell-effect-mantle-of-the-unwavering-heart\"}"
+        },
+        {
+         "label": "Unyielding Will",
+         "value": "{\"value\": \"unyielding_will\", \"is_unyielding_will\": \"self:effect:spell-effect-mantle-of-the-unwavering-heart\"}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "fastHealing",
+      "field": "",
+      "value": "3",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.unwaveringHeartFirst.is_evergreen_vitality",
+          "@record.data.effects.unwaveringHeartSecond.is_evergreen_vitality"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "saveBonus",
+      "field": "all",
+      "value": "2",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.unwaveringHeartFirst.is_evergreen_vitality",
+          "@record.data.effects.unwaveringHeartSecond.is_evergreen_vitality"
+         ]
+        },
+        {
+         "or": [
+          "poison",
+          "disease"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "creatureSize",
+      "field": "",
+      "value": "large",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.unwaveringHeartFirst.is_towering_trunk",
+          "@record.data.effects.unwaveringHeartSecond.is_towering_trunk"
+         ]
+        },
+        {
+         "or": [
+          "self:size:tiny",
+          "self:size:small",
+          "self:size:medium"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "allPenalty-status",
+      "field": "dex",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.unwaveringHeartFirst.is_towering_trunk",
+          "@record.data.effects.unwaveringHeartSecond.is_towering_trunk"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "immunity",
+      "field": "",
+      "value": "fascinated",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.unwaveringHeartFirst.is_unyielding_will",
+          "@record.data.effects.unwaveringHeartSecond.is_unyielding_will"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "saveBonus",
+      "field": "all",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.unwaveringHeartFirst.is_unyielding_will",
+          "@record.data.effects.unwaveringHeartSecond.is_unyielding_will"
+         ]
+        },
+        "mental"
+       ]
+      }
+     },
+     {
+      "type": "saveDCBonus",
+      "field": "fortitude",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.unwaveringHeartFirst.is_unyielding_will",
+          "@record.data.effects.unwaveringHeartSecond.is_unyielding_will"
+         ]
+        },
+        "mental"
+       ]
+      }
+     },
+     {
+      "type": "saveDCBonus",
+      "field": "reflex",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.unwaveringHeartFirst.is_unyielding_will",
+          "@record.data.effects.unwaveringHeartSecond.is_unyielding_will"
+         ]
+        },
+        "mental"
+       ]
+      }
+     },
+     {
+      "type": "saveDCBonus",
+      "field": "will",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.unwaveringHeartFirst.is_unyielding_will",
+          "@record.data.effects.unwaveringHeartSecond.is_unyielding_will"
+         ]
+        },
+        "mental"
+       ]
+      }
+     },
+     {
+      "type": "override",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "granted_inventory": [
+        {
+         "_id": "strike",
+         "name": "Strike",
+         "unidentifiedName": "Strike",
+         "recordType": "items",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/unarmed-attacks/branch.webp",
+         "carried": "equipped",
+         "data": {
+          "type": "weapon",
+          "itemCategory": "Unarmed",
+          "group": "Brawling",
+          "damage": {
+           "damageType": "bludgeoning",
+           "dice": 2,
+           "die": "d8"
+          },
+          "traits": [
+           "Unarmed",
+           "Magical"
+          ],
+          "count": 1,
+          "carried": "equipped"
+         },
+         "fields": {
+          "invested": {
+           "hidden": true
+          },
+          "useBtn": {
+           "hidden": true
+          },
+          "handBtn": {
+           "hidden": false
+          },
+          "rangeToggleBtn": {
+           "hidden": true
+          },
+          "rangeToggleBtnDisabled": {
+           "hidden": true
+          },
+          "meleeToggleBtnDisabled": {
+           "hidden": false
+          },
+          "ammoFields": {
+           "hidden": true
+          },
+          "ammo": {
+           "hidden": true
+          },
+          "reloadBtn": {
+           "hidden": true
+          },
+          "loadedAmmo": {
+           "hidden": true
+          },
+          "ammoSelect": {
+           "hidden": true
+          },
+          "dropBtn": {
+           "hidden": true
+          },
+          "stowBtn": {
+           "hidden": true
+          },
+          "versatilePiercing": {
+           "hidden": true
+          },
+          "versatileBludgeoning": {
+           "hidden": true
+          },
+          "versatileSlashing": {
+           "hidden": true
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "rules[11].value.granted_inventory[0].name",
+    "to": "Grasping Branch"
+   },
+   {
+    "set": "rules[11].value.granted_inventory[0].unidentifiedName",
+    "to": "Grasping Branch"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Mantle of the Unwavering Heart (Overwhelming Perfume)",
+  "from": "a4f91a24e33484c02c3b0ddb",
+  "why": "'A cloud of potent floral scent surrounds you in a 15-foot emanation'; an aura can't wait on a choice in the same effect",
+  "record": {
+   "description": "<p>Creatures in the aura can't benefit from the scent ability and are sickened 1 as long as they remain in the aura. The sickness is a disease effect.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "15",
+      "color": "#968650",
+      "faction": "all",
+      "effectId": "3e5e3ebfe2b76d8c680272e5"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "20581983df798000504e744f",
+  "name": "Mantle of the Unwavering Heart",
+  "why": "The Overwhelming Perfume option's aura is an effect of its own",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Spell Effect: Mantle of the Unwavering Heart</record-link></p>",
+    "to": "Spell Effect: Mantle of the Unwavering Heart</record-link></p><p>Spell Effect: Mantle of the Unwavering Heart (Overwhelming Perfume)</p>",
+    "reason": "A link to the effect for this option, after the spell's effect link"
+   },
+   {
+    "button": "data.description",
+    "find": "Spell Effect: Mantle of the Unwavering Heart (Overwhelming Perfume)",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Mantle of the Unwavering Heart (Overwhelming Perfume)"
+   }
+  ]
+ },
+ {
+  "id": "51f183cce50a238547f39776",
+  "name": "Spell Effect: Rousing Splash",
+  "why": "'The target gains 1d4 temporary Hit Points ... Heightened (+1) increases by 1d4': it gave 1",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.rousingSplash",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the spell's rank.",
+       "valueType": "number",
+       "choices": [
+        {
+         "label": "1",
+         "value": 1
+        },
+        {
+         "label": "2",
+         "value": 2
+        },
+        {
+         "label": "3",
+         "value": 3
+        },
+        {
+         "label": "4",
+         "value": 4
+        },
+        {
+         "label": "5",
+         "value": 5
+        },
+        {
+         "label": "6",
+         "value": 6
+        },
+        {
+         "label": "7",
+         "value": 7
+        },
+        {
+         "label": "8",
+         "value": 8
+        },
+        {
+         "label": "9",
+         "value": 9
+        },
+        {
+         "label": "10",
+         "value": 10
+        }
+       ]
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "tempHp": "@roll({@record.data.effects.rousingSplash}d4)"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1a60aee9200943bc413a966f",
+  "name": "Spell Effect: Take Root",
+  "why": "'+1 circumstance bonus to your Fortitude DC against attempts to Shove you and ... to your Reflex DC against attempts to Disarm or Trip you': it was on saves; the spell lasts 1 round",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "saveDCBonus-circumstance",
+      "field": "fortitude",
+      "value": "1",
+      "data": {
+       "predicate": [
+        "action:shove"
+       ]
+      }
+     },
+     {
+      "type": "saveDCBonus-circumstance",
+      "field": "reflex",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "action:disarm",
+          "action:trip"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "801370f402c158135ceda58f",
+  "name": "Spell Effect: Tempest Cloak",
+  "why": "'+2 circumstance bonus to your AC against physical ranged attacks' tested what AC can't see; the aura named no effect (it's only difficult terrain, so only its circle is kept)",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "aura",
+      "field": "",
+      "value": {
+       "range": "5",
+       "color": "#5259A2",
+       "faction": "all",
+       "effectId": " "
+      }
+     },
+     {
+      "type": "armorClassBonus-circumstance",
+      "field": "",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "origin:item:ranged"
+       ]
+      }
+     },
+     {
+      "type": "saveBonus-circumstance",
+      "field": "all",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "auditory"
+       ]
+      }
+     },
+     {
+      "type": "saveDCBonus-circumstance",
+      "field": "fortitude",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "auditory"
+       ]
+      }
+     },
+     {
+      "type": "saveDCBonus-circumstance",
+      "field": "reflex",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "auditory"
+       ]
+      }
+     },
+     {
+      "type": "saveDCBonus-circumstance",
+      "field": "will",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "auditory"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "rules[0].value.effectId",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "e2988d10509ef647694640a6",
+  "name": "Spell Effect: Thermal Remedy",
+  "why": "'Choose one of the benefits listed below ... Heightened (4th) two ... Heightened (7th) all three': every benefit's resistance and Hit Points came at once and the saves never",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.thermalRemedy",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the benefits. For temporary Hit Points, apply Spell Effect: Thermal Remedy (Temporary Hit Points) too.",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Fire resistance (2nd)",
+         "value": "{\"value\": \"fire\", \"is_fire\": \"self:effect:spell-effect-thermal-remedy\", \"fire\": 2}"
+        },
+        {
+         "label": "Bonus vs. disease (2nd)",
+         "value": "{\"value\": \"disease\", \"is_disease\": \"self:effect:spell-effect-thermal-remedy\", \"bonus\": 1}"
+        },
+        {
+         "label": "Fire resistance (4th)",
+         "value": "{\"value\": \"fire\", \"is_fire\": \"self:effect:spell-effect-thermal-remedy\", \"fire\": 3}"
+        },
+        {
+         "label": "Bonus vs. disease (4th)",
+         "value": "{\"value\": \"disease\", \"is_disease\": \"self:effect:spell-effect-thermal-remedy\", \"bonus\": 2}"
+        },
+        {
+         "label": "Both (4th)",
+         "value": "{\"value\": \"fire\", \"is_fire\": \"self:effect:spell-effect-thermal-remedy\", \"fire\": 3, \"bonus\": 2, \"is_disease\": \"self:effect:spell-effect-thermal-remedy\"}"
+        },
+        {
+         "label": "Both (7th)",
+         "value": "{\"value\": \"fire\", \"is_fire\": \"self:effect:spell-effect-thermal-remedy\", \"fire\": 5, \"bonus\": 3, \"is_disease\": \"self:effect:spell-effect-thermal-remedy\"}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "fire @record.data.effects.thermalRemedy.fire",
+      "data": {
+       "predicate": [
+        "@record.data.effects.thermalRemedy.is_fire"
+       ]
+      }
+     },
+     {
+      "type": "saveBonus-circumstance",
+      "field": "all",
+      "value": "@record.data.effects.thermalRemedy.bonus",
+      "data": {
+       "predicate": [
+        "@record.data.effects.thermalRemedy.is_disease",
+        "disease"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Thermal Remedy (Temporary Hit Points)",
+  "from": "e2988d10509ef647694640a6",
+  "why": "'Gain 5 temporary Hit Points' (10 at 4th, 15 at 7th); one effect can't leave the other benefits' Hit Points alone",
+  "record": {
+   "description": "<p>Gain temporary Hit Points.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.thermalRemedyTempHp",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "valueType": "number",
+      "choices": [
+       {
+        "label": "2nd-3rd (5)",
+        "value": 5
+       },
+       {
+        "label": "4th-6th (10)",
+        "value": 10
+       },
+       {
+        "label": "7th or higher (15)",
+        "value": 15
+       }
+      ]
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": "@record.data.effects.thermalRemedyTempHp"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "a6d8ae33cdd6acf4d5ab0af7",
+  "name": "Thermal Remedy",
+  "why": "The temporary Hit Points benefit is an effect of its own",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "Spell Effect: Thermal Remedy</record-link></p>",
+    "to": "Spell Effect: Thermal Remedy</record-link></p><p>Spell Effect: Thermal Remedy (Temporary Hit Points)</p>",
+    "reason": "A link to the effect for this option, after the spell's effect link"
+   },
+   {
+    "button": "data.description",
+    "find": "Spell Effect: Thermal Remedy (Temporary Hit Points)",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Thermal Remedy (Temporary Hit Points)"
+   }
+  ]
+ },
+ {
+  "id": "6eab7ee5b506c47d8a8734ab",
+  "name": "Spell Effect: Tremorsense",
+  "why": "'You gain tremorsense as an imprecise sense with a range of 30 feet'",
+  "ops": [
+   {
+    "set": "rules[0].type",
+    "to": "sense"
+   }
+  ]
+ },
+ {
+  "id": "2f2f0f6a1111aaad8b02c4d9",
+  "name": "Stance: Geologic Attunement",
+  "why": "'You gain tremorsense (imprecise) in your kinetic aura. At 13th level this becomes precise tremorsense': the range and the 13th-level sense were missing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "sense",
+      "field": "",
+      "value": "Tremorsense (Imprecise) @record.data.effects.auraRadius feet",
+      "data": {
+       "predicate": [
+        {
+         "lt": [
+          "self:level",
+          13
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "sense",
+      "field": "",
+      "value": "Tremorsense (Precise) @record.data.effects.auraRadius feet",
+      "data": {
+       "predicate": [
+        {
+         "gte": [
+          "self:level",
+          13
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "072e0562356df6481389d018",
+  "name": "Spell Effect: Wooden Fists",
+  "why": "'Your fists deal 1d6 bludgeoning damage, lose the nonlethal trait, and have reach' (2d6 at 3rd, 3d6 at 7th, 4d6 at 9th): it was a 1d4 \"Strike\" without reach",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.woodenFists",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the spell's rank.",
+       "valueType": "number",
+       "choices": [
+        {
+         "label": "1st-2nd (1d6)",
+         "value": 1
+        },
+        {
+         "label": "3rd-6th (2d6)",
+         "value": 2
+        },
+        {
+         "label": "7th-8th (3d6)",
+         "value": 3
+        },
+        {
+         "label": "9th-10th (4d6)",
+         "value": 4
+        }
+       ]
+      }
+     },
+     {
+      "type": "weaponDiceCount",
+      "field": "",
+      "value": "@record.data.effects.woodenFists",
+      "data": {
+       "predicate": [
+        "item:slug:wooden-fist"
+       ]
+      }
+     },
+     {
+      "type": "override",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "granted_inventory": [
+        {
+         "_id": "strike",
+         "name": "Strike",
+         "unidentifiedName": "Strike",
+         "recordType": "items",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "",
+         "carried": "equipped",
+         "data": {
+          "type": "weapon",
+          "itemCategory": "Unarmed",
+          "group": "",
+          "damage": {
+           "damageType": "bludgeoning",
+           "dice": 1,
+           "die": "d4"
+          },
+          "traits": [],
+          "count": 1,
+          "carried": "equipped"
+         },
+         "fields": {
+          "invested": {
+           "hidden": true
+          },
+          "useBtn": {
+           "hidden": true
+          },
+          "handBtn": {
+           "hidden": false
+          },
+          "rangeToggleBtn": {
+           "hidden": true
+          },
+          "rangeToggleBtnDisabled": {
+           "hidden": true
+          },
+          "meleeToggleBtnDisabled": {
+           "hidden": false
+          },
+          "ammoFields": {
+           "hidden": true
+          },
+          "ammo": {
+           "hidden": true
+          },
+          "reloadBtn": {
+           "hidden": true
+          },
+          "loadedAmmo": {
+           "hidden": true
+          },
+          "ammoSelect": {
+           "hidden": true
+          },
+          "dropBtn": {
+           "hidden": true
+          },
+          "stowBtn": {
+           "hidden": true
+          },
+          "versatilePiercing": {
+           "hidden": true
+          },
+          "versatileBludgeoning": {
+           "hidden": true
+          },
+          "versatileSlashing": {
+           "hidden": true
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "rules[2].value.granted_inventory[0].name",
+    "to": "Wooden Fist"
+   },
+   {
+    "set": "rules[2].value.granted_inventory[0].unidentifiedName",
+    "to": "Wooden Fist"
+   },
+   {
+    "set": "rules[2].value.granted_inventory[0].data.damage",
+    "to": {
+     "damageType": "bludgeoning",
+     "dice": 1,
+     "die": "d6"
+    }
+   },
+   {
+    "set": "rules[2].value.granted_inventory[0].data.traits",
+    "to": [
+     "Agile",
+     "Finesse",
+     "Magical",
+     "Reach",
+     "Unarmed"
+    ]
+   },
+   {
+    "set": "rules[2].value.granted_inventory[0].data.group",
+    "to": "Brawling"
+   }
+  ]
+ },
+ {
+  "id": "75937faab39a1f25dd85dc00",
+  "name": "Spike Skin",
+  "why": "'resistance 4 to all physical damage (except adamantine) ... Level (+2) The resistance and damage each increase by 2': it's level - 4, the kineticist's, and adamantine wasn't excepted",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "effects": {
+        "spikeSkin": "{max(4, @caster.data.level - 4)}"
+       }
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "physical @record.data.effects.spikeSkin",
+      "data": {
+       "exceptions": [
+        "adamantine"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "01e0f46dddf0ddd509e0db0d",
+  "name": "Spiny Lodestone - Armor",
+  "why": "'+1 item bonus to Athletics checks and resistance 2 to nonlethal damage' (greater 5, major +2 and 10): the choices waited on options nothing sets and the bonus was read from the wrong place",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.spinyLodestoneArmor",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Spiny Lodestone",
+         "value": "{\"value\": \"standard\", \"is_standard\": \"self:effect:spiny-lodestone-armor\", \"modifier\": 1, \"resistance\": 2}"
+        },
+        {
+         "label": "Spiny Lodestone (Greater)",
+         "value": "{\"value\": \"greater\", \"is_greater\": \"self:effect:spiny-lodestone-armor\", \"modifier\": 1, \"resistance\": 5}"
+        },
+        {
+         "label": "Spiny Lodestone (Major)",
+         "value": "{\"value\": \"major\", \"is_major\": \"self:effect:spiny-lodestone-armor\", \"modifier\": 2, \"resistance\": 10}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "skillBonus-item",
+      "field": "athletics",
+      "value": "@record.data.effects.spinyLodestoneArmor.modifier"
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "custom @record.data.effects.spinyLodestoneArmor.resistance",
+      "data": {
+       "definition": [
+        "item:trait:nonlethal"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6ef9d5eafdcd09a2ce97e561",
+  "name": "Spiny Lodestone - Weapon",
+  "why": "'an additional 1d4 piercing damage' (greater 1d6, major 1d8): it waited on options nothing sets",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.spinyLodestoneWeapon",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Spiny Lodestone",
+         "value": "{\"value\": \"standard\", \"is_standard\": \"self:effect:spiny-lodestone-weapon\"}"
+        },
+        {
+         "label": "Spiny Lodestone (Greater)",
+         "value": "{\"value\": \"greater\", \"is_greater\": \"self:effect:spiny-lodestone-weapon\"}"
+        },
+        {
+         "label": "Spiny Lodestone (Major)",
+         "value": "{\"value\": \"major\", \"is_major\": \"self:effect:spiny-lodestone-weapon\"}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.effectSpinyLodestoneWeapon",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a weapon.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "1d4 piercing",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.effectSpinyLodestoneWeapon",
+        "@record.data.effects.spinyLodestoneWeapon.is_standard"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "1d6 piercing",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.effectSpinyLodestoneWeapon",
+        "@record.data.effects.spinyLodestoneWeapon.is_greater"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "1d8 piercing",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.effectSpinyLodestoneWeapon",
+        "@record.data.effects.spinyLodestoneWeapon.is_major"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "990fc4c2a576be9d5f02de66",
+  "name": "Thorn Triad - Armor",
+  "why": "'resistance 2 to bludgeoning and piercing damage ... or double the resistance for a non-cantrip spell' (greater 4, major 6): the choices waited on options nothing sets",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.thornTriadArmorSpell",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the item variety and the spell.",
+       "valueType": "string",
+       "choices": [
+        {
+         "label": "Thorn Triad, cantrip",
+         "value": "2"
+        },
+        {
+         "label": "Thorn Triad, non-cantrip",
+         "value": "4"
+        },
+        {
+         "label": "Greater, non-cantrip",
+         "value": "8"
+        },
+        {
+         "label": "Major, cantrip",
+         "value": "6"
+        },
+        {
+         "label": "Major, non-cantrip",
+         "value": "12"
+        }
+       ]
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "valueType": "string",
+      "value": "bludgeoning @record.data.effects.thornTriadArmorSpell"
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "valueType": "string",
+      "value": "piercing @record.data.effects.thornTriadArmorSpell"
+     },
+     {
+      "type": "weakness",
+      "field": "",
+      "valueType": "string",
+      "value": "fire 3"
+     }
+    ]
+   },
+   {
+    "set": "rules[0].value.choices[1].label",
+    "to": "Thorn Triad, non-cantrip; Greater, cantrip"
+   }
+  ]
+ },
+ {
+  "id": "50976069d0ea5ccd0841bbe4",
+  "name": "Thorn Triad - Weapon",
+  "why": "'an additional 1d4 persistent bleed damage' (greater 1d6, major 1d8): it waited on options nothing sets",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.thornTriadWeapon",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "valueType": "object",
+       "choices": [
+        {
+         "label": "Thorn Triad",
+         "value": "{\"value\": \"standard\", \"is_standard\": \"self:effect:thorn-triad-weapon\"}"
+        },
+        {
+         "label": "Thorn Triad (Greater)",
+         "value": "{\"value\": \"greater\", \"is_greater\": \"self:effect:thorn-triad-weapon\"}"
+        },
+        {
+         "label": "Thorn Triad (Major)",
+         "value": "{\"value\": \"major\", \"is_major\": \"self:effect:thorn-triad-weapon\"}"
+        }
+       ]
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.effectThornTriadWeapon",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a weapon.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "1d4 bleed-persistent",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.effectThornTriadWeapon",
+        "@record.data.effects.thornTriadWeapon.is_standard"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "1d6 bleed-persistent",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.effectThornTriadWeapon",
+        "@record.data.effects.thornTriadWeapon.is_greater"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "1d8 bleed-persistent",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.effectThornTriadWeapon",
+        "@record.data.effects.thornTriadWeapon.is_major"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b24feacbf38490e1bae4a94b",
+  "name": "Spun Cloud (White)",
+  "why": "'a +10-foot item bonus to its land Speed and fly Speed (if it has one)': a Speed isn't a sum, and fly replaced land",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-item",
+      "field": "",
+      "value": "10"
+     },
+     {
+      "type": "speedBonus-item",
+      "field": "fly",
+      "value": "10"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1e4819433dfbb20888d85d67",
+  "name": "Stance: Assume Earth's Mantle",
+  "why": "'+1 circumstance bonus to your Fortitude saves and a +2 circumstance bonus to your Fortitude or Reflex DCs against attempts to Shove you, Trip you'; 'a climb Speed equal to your land Speed': the +2 was on every check, and there was no climb Speed",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "creatureSize",
+      "field": "",
+      "value": "large",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "self:size:tiny",
+          "self:size:small",
+          "self:size:medium"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "speed",
+      "field": "climb",
+      "value": "land"
+     },
+     {
+      "type": "saveBonus-circumstance",
+      "field": "fortitude",
+      "value": "1"
+     },
+     {
+      "type": "saveDCBonus-circumstance",
+      "field": "fortitude",
+      "value": "2",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "action:shove",
+          "action:trip",
+          "inflicts:prone"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "saveDCBonus-circumstance",
+      "field": "reflex",
+      "value": "2",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "action:shove",
+          "action:trip",
+          "inflicts:prone"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5ef5640918dcdd0320ed797c",
+  "name": "Stance: Crowned in Tempest's Fury",
+  "why": "'If you don't have a fly Speed, you gain a 20-foot fly Speed'; 'a +10-foot status bonus to all your Speeds': no fly Speed, and a Speed isn't a sum",
+  "ops": [
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "speedBonus-status",
+     "field": "all-speeds",
+     "valueType": "string",
+     "value": "10"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "20"
+    }
+   }
+  ]
+ },
+ {
+  "id": "33f10af672d005f63a42085d",
+  "name": "Stance: Desert Wind",
+  "why": "'that impulse deals 1 additional slashing damage, or 2 if the impulse has a single target': it was always doubled",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "{floor(@record.data.level/2) - 2} slashing",
+      "data": {
+       "predicate": [
+        "item:trait:air",
+        "item:trait:impulse"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "{floor(@record.data.level/2) - 2} slashing",
+      "data": {
+       "predicate": [
+        "item:trait:air",
+        "item:trait:impulse",
+        "trigger:single-target"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5ec0cf04245f165b56f9144b",
+  "name": "Stance: Steam Knight",
+  "why": "'You gain a +10-foot status bonus to your Speed': a Speed isn't a sum",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "value": "10"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "40f64da417af8fc824420f58",
+  "name": "Stance: Shattershields",
+  "why": "A stance doesn't stack with itself: '+1 circumstance bonus to AC'",
+  "ops": [
+   {
+    "set": "stackable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "57ceee772212bbde3456530d",
+  "name": "Jann's Prism (Jann's Light)",
+  "why": "'you gain resistance 5 to two damage types based on the colors chosen': the picks were read from the wrong place, so there was no resistance",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "light",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "40",
+       "intensity": 3,
+       "color": "#969696",
+       "flicker": 0,
+       "falloff": 0.5,
+       "angle": 0
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.jannsLightOne",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a resistance.",
+       "choices": [
+        {
+         "label": "Acid",
+         "value": "acid"
+        },
+        {
+         "label": "Electricity",
+         "value": "electricity"
+        },
+        {
+         "label": "Fire",
+         "value": "fire"
+        },
+        {
+         "label": "Force",
+         "value": "force"
+        },
+        {
+         "label": "Mental",
+         "value": "mental"
+        },
+        {
+         "label": "Poison",
+         "value": "poison"
+        },
+        {
+         "label": "Sonic",
+         "value": "sonic"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.jannsLightTwo",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a resistance.",
+       "choices": [
+        {
+         "label": "Acid",
+         "value": "acid"
+        },
+        {
+         "label": "Electricity",
+         "value": "electricity"
+        },
+        {
+         "label": "Fire",
+         "value": "fire"
+        },
+        {
+         "label": "Force",
+         "value": "force"
+        },
+        {
+         "label": "Mental",
+         "value": "mental"
+        },
+        {
+         "label": "Poison",
+         "value": "poison"
+        },
+        {
+         "label": "Sonic",
+         "value": "sonic"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "valueType": "string",
+      "value": "@record.data.effects.jannsLightOne 5"
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "valueType": "string",
+      "value": "@record.data.effects.jannsLightTwo 5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b9b3c35fea615f33ba1c3092",
+  "name": "Sharkskin Robe",
+  "why": "'your weapon or unarmed attack gains the benefit of the underwater weapon property rune': it had no rule",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "weaponRune",
+      "field": "",
+      "value": "Underwater"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spell Effect: Element Embodied (Lush Growth)",
+  "from": "68bda7729cf076e65bc37cb7",
+  "why": "Given by the wood elemental's aura: 'any time a creature in the area regains HP from a healing vitality effect, the aura grants a +5 status bonus to the healing'",
+  "record": {
+   "description": "<p>Any time a creature in the area regains HP from a healing vitality effect, the aura grants a +5 status bonus to the healing.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "healingReceivedBonus-status",
+     "field": "",
+     "value": "5",
+     "data": {
+      "predicate": [
+       "item:trait:healing",
+       "item:trait:vitality"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "25b52329c70f6b7ee6a662c2",
+  "name": "Spell Effect: Element Embodied (Air)",
+  "why": "'Your attack modifier is +34, and you use the listed damage'; Acrobatics or Athletics '+36': the attacks read numbers nothing sets, the skill was 23, and the aura named no effect",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "valueType": "object",
+      "value": {
+       "ac": "{25 + @record.data.level}",
+       "senses": "Darkvision",
+       "size": "gargantuan",
+       "acrobaticsMod": "{max(@record.data.acrobaticsMod, 36)}",
+       "speed": "Fly 80 feet",
+       "attacks": [
+        {
+         "_id": "gust",
+         "name": "Gust",
+         "unidentifiedName": "Gust",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/magic/air/air-pressure-shield-blue.webp",
+         "data": {
+          "weaponType": "Melee",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Reach-25"
+          ],
+          "damageRolls": [
+           {
+            "_id": "gust-damage-1",
+            "name": "Gust",
+            "unidentifiedName": "Gust",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "3d12",
+             "type": "bludgeoning",
+             "category": "",
+             "modifier": 11
+            }
+           }
+          ],
+          "damage": "3d12+11 bludgeoning",
+          "damageTooltip": "Roll 3d12+11 bludgeoning damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (3d12+11 bludgeoning) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        },
+        {
+         "_id": "lightning-lash",
+         "name": "Lightning Lash",
+         "unidentifiedName": "Lightning Lash",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/magic/lightning/bolt-strike-streak-yellow.webp",
+         "data": {
+          "weaponType": "Ranged",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Range-Increment-80"
+          ],
+          "damageRolls": [
+           {
+            "_id": "lightning-lash-damage-1",
+            "name": "Lightning Lash",
+            "unidentifiedName": "Lightning Lash",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "3d12",
+             "type": "electricity",
+             "category": "",
+             "modifier": 4
+            }
+           }
+          ],
+          "damage": "3d12+4 electricity",
+          "damageTooltip": "Roll 3d12+4 electricity damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (3d12+4 electricity) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        }
+       ],
+       "tempHp": 30,
+       "traits": [
+        "Elemental",
+        "Air"
+       ]
+      }
+     },
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "30",
+       "color": "#505050",
+       "faction": "all",
+       "effectId": ""
+      }
+     }
+    ]
+   },
+   {
+    "mend": "description",
+    "find": "bludgeoning plus  10 feet",
+    "to": "bludgeoning plus Push 10 feet",
+    "reason": "A dead link's word was lost; the spell prints 'plus Push 10 feet'"
+   }
+  ]
+ },
+ {
+  "id": "a6f41ee61c1185f648e4a08f",
+  "name": "Spell Effect: Element Embodied (Earth)",
+  "why": "'Your attack modifier is +34, and you use the listed damage'; Acrobatics or Athletics '+36': the attacks read numbers nothing sets, the skill was 23, and the aura named no effect",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "valueType": "object",
+      "value": {
+       "ac": "{25 + @record.data.level}",
+       "resistances": [
+        {
+         "type": "physical",
+         "value": 5
+        }
+       ],
+       "senses": "Darkvision",
+       "size": "gargantuan",
+       "athleticsMod": "{max(@record.data.athleticsMod, 36)}",
+       "speed": "30 feet, Burrow 20 feet",
+       "attacks": [
+        {
+         "_id": "fist",
+         "name": "Fist",
+         "unidentifiedName": "Fist",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/unarmed-attacks/fist-earth-elemental.webp",
+         "data": {
+          "weaponType": "Melee",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Reach-25"
+          ],
+          "damageRolls": [
+           {
+            "_id": "fist-damage-1",
+            "name": "Fist",
+            "unidentifiedName": "Fist",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "3d12",
+             "type": "bludgeoning",
+             "category": "",
+             "modifier": 15
+            }
+           }
+          ],
+          "damage": "3d12+15 bludgeoning",
+          "damageTooltip": "Roll 3d12+15 bludgeoning damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (3d12+15 bludgeoning) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        },
+        {
+         "_id": "rock",
+         "name": "Rock",
+         "unidentifiedName": "Rock",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/magic/earth/projectile-boulder-debris.webp",
+         "data": {
+          "weaponType": "Ranged",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Range-Increment-40"
+          ],
+          "damageRolls": [
+           {
+            "_id": "rock-damage-1",
+            "name": "Rock",
+            "unidentifiedName": "Rock",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "4d8",
+             "type": "bludgeoning",
+             "category": "",
+             "modifier": 6
+            }
+           }
+          ],
+          "damage": "4d8+6 bludgeoning",
+          "damageTooltip": "Roll 4d8+6 bludgeoning damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (4d8+6 bludgeoning) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        }
+       ],
+       "tempHp": 40,
+       "traits": [
+        "Elemental",
+        "Earth"
+       ]
+      }
+     },
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "30",
+       "color": "#505050",
+       "faction": "all",
+       "effectId": ""
+      }
+     }
+    ]
+   },
+   {
+    "mend": "description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Spell Effect: Element Embodied (Earth)'); if (!targetEffect) { api.showNotification('Spell Effect: Element Embodied (Earth) effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.elementEmbodied(earth) || '1', 10); const amount = 5; const ourToken = api.getToken(); api.promptRoll('Piercing Damage', `${amount} piercing`, [], { rollName: 'Piercing Damage', damageType: 'piercing', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Piercing Damage&quot;},&quot;tooltip&quot;:&quot;Piercing Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">Piercing</record-link>",
+    "to": "5 piercing",
+    "reason": "The conversion's button looked for this effect on the target and rolled nothing, with its amount lost: the spell prints '5 piercing damage'"
+   },
+   {
+    "button": "description",
+    "find": "5 piercing",
+    "kind": "damage",
+    "formula": "5 piercing"
+   }
+  ]
+ },
+ {
+  "id": "69e73a012059164abaf940f7",
+  "name": "Spell Effect: Element Embodied (Fire)",
+  "why": "'Your attack modifier is +34, and you use the listed damage'; Acrobatics or Athletics '+36': the attacks read numbers nothing sets, the skill was 23, and the aura named no effect",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "valueType": "object",
+      "value": {
+       "ac": "{25 + @record.data.level}",
+       "immunities": [
+        {
+         "type": "fire"
+        }
+       ],
+       "senses": "Darkvision",
+       "size": "gargantuan",
+       "acrobaticsMod": "{max(@record.data.acrobaticsMod, 36)}",
+       "speed": "50 feet",
+       "attacks": [
+        {
+         "_id": "fire-mote",
+         "name": "Fire Mote",
+         "unidentifiedName": "Fire Mote",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "",
+         "data": {
+          "weaponType": "Ranged",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Range-Increment-60"
+          ],
+          "damageRolls": [
+           {
+            "_id": "fire-mote-damage-1",
+            "name": "Fire Mote",
+            "unidentifiedName": "Fire Mote",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "4d8",
+             "type": "fire",
+             "category": "",
+             "modifier": 6
+            }
+           }
+          ],
+          "damage": "4d8+6 fire",
+          "damageTooltip": "Roll 4d8+6 fire damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (4d8+6 fire) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        },
+        {
+         "_id": "tendril",
+         "name": "Tendril",
+         "unidentifiedName": "Tendril",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/magic/fire/projectile-bolt-zigzag-orange.webp",
+         "data": {
+          "weaponType": "Melee",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Reach-25"
+          ],
+          "damageRolls": [
+           {
+            "_id": "tendril-damage-1",
+            "name": "Tendril",
+            "unidentifiedName": "Tendril",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "3d10",
+             "type": "fire",
+             "category": "",
+             "modifier": 12
+            }
+           },
+           {
+            "_id": "tendril-damage-2",
+            "name": "Tendril",
+            "unidentifiedName": "Tendril",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "2d6",
+             "type": "fire",
+             "category": "persistent"
+            }
+           }
+          ],
+          "damage": "3d10+12 fire plus 2d6 persistent fire",
+          "damageTooltip": "Roll 3d10+12 fire plus 2d6 persistent fire damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (3d10+12 fire plus 2d6 persistent fire) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        }
+       ],
+       "tempHp": 30,
+       "traits": [
+        "Elemental",
+        "Fire"
+       ],
+       "weaknesses": [
+        {
+         "type": "cold",
+         "value": 10
+        }
+       ]
+      }
+     },
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "30",
+       "color": "#505050",
+       "faction": "all",
+       "effectId": ""
+      }
+     }
+    ]
+   },
+   {
+    "mend": "description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect =&gt; effect?.name === 'Spell Effect: Element Embodied (Fire)'); if (!targetEffect) { api.showNotification('Spell Effect: Element Embodied (Fire) effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) =&gt; id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.elementEmbodied(fire) || '1', 10); const ourToken = api.getToken(); api.promptRoll('5d6 Fire Damage', \\&quot;5d6\\&quot; + ' fire', [], { rollName: '5d6 Fire Damage', damageType: 'fire', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] , basicSave: { saveType: 'reflex', source: 'Spell Effect: Element Embodied (Fire)' } }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;5d6 Fire Damage&quot;},&quot;tooltip&quot;:&quot;5d6 Fire Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">5d6 Fire</record-link>",
+    "to": "5d6 Fire",
+    "reason": "The conversion's button looked for this effect on the target and rolled nothing"
+   },
+   {
+    "button": "description",
+    "find": "5d6 Fire",
+    "kind": "damage",
+    "formula": "5d6 fire"
+   },
+   {
+    "mend": "description",
+    "find": "</strong> 4d8+6 bludgeoning.",
+    "to": "</strong> 4d8+6 fire.",
+    "reason": "The spell prints the fire mote as 4d8+6 fire"
+   }
+  ]
+ },
+ {
+  "id": "84d149f8a76fb574b0fa95aa",
+  "name": "Spell Effect: Element Embodied (Metal)",
+  "why": "'Your attack modifier is +34, and you use the listed damage'; Acrobatics or Athletics '+36': the attacks read numbers nothing sets, the skill was 23, and the aura named no effect",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "valueType": "object",
+      "value": {
+       "ac": "{25 + @record.data.level}",
+       "resistances": [
+        {
+         "type": "electricity",
+         "value": 10
+        }
+       ],
+       "senses": "Darkvision",
+       "size": "gargantuan",
+       "acrobaticsMod": "{max(@record.data.acrobaticsMod, 36)}",
+       "speed": "40 feet, Fly 40 feet",
+       "attacks": [
+        {
+         "_id": "blade",
+         "name": "Blade",
+         "unidentifiedName": "Blade",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/unarmed-attacks/blade.webp",
+         "data": {
+          "weaponType": "Melee",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Reach-25",
+           "Versatile-S"
+          ],
+          "damageRolls": [
+           {
+            "_id": "blade-damage-1",
+            "name": "Blade",
+            "unidentifiedName": "Blade",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "3d12",
+             "type": "piercing",
+             "category": "",
+             "modifier": 15
+            }
+           }
+          ],
+          "damage": "3d12+15 piercing",
+          "damageTooltip": "Roll 3d12+15 piercing damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (3d12+15 piercing) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        },
+        {
+         "_id": "metal-shard",
+         "name": "Metal Shard",
+         "unidentifiedName": "Metal Shard",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/skills/melee/blade-tips-triple-steel.webp",
+         "data": {
+          "weaponType": "Ranged",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Range-Increment-40",
+           "Versatile-S"
+          ],
+          "damageRolls": [
+           {
+            "_id": "metal-shard-damage-1",
+            "name": "Metal Shard",
+            "unidentifiedName": "Metal Shard",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "4d8",
+             "type": "piercing",
+             "category": "",
+             "modifier": 6
+            }
+           }
+          ],
+          "damage": "4d8+6 piercing",
+          "damageTooltip": "Roll 4d8+6 piercing damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (4d8+6 piercing) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        }
+       ],
+       "tempHp": 30,
+       "traits": [
+        "Elemental",
+        "Metal"
+       ]
+      }
+     },
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "30",
+       "color": "#505050",
+       "faction": "all",
+       "effectId": ""
+      }
+     }
+    ]
+   },
+   {
+    "mend": "description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const targets = api.getSelectedOrDroppedToken(); const record = targets?.[0]; if (record) { const effectsArray = Array.isArray(record.effects) ? record.effects : (record.data?.effects || []); const targetEffect = effectsArray.find(effect => effect?.name === 'Spell Effect: Element Embodied (Metal)'); if (!targetEffect) { api.showNotification('Spell Effect: Element Embodied (Metal) effect not found', 'yellow', 'Notice'); return; } const effectIds = record.effectIds || []; const count = effectIds.filter((id) => id === targetEffect._id).length || 1; const itemLevel = parseInt(record?.data?.effects?.elementEmbodied(metal) || '1', 10); const ourToken = api.getToken(); api.promptRoll('2d12 Electricity Damage', \\&quot;2d12\\&quot; + ' electricity', [], { rollName: '2d12 Electricity Damage', damageType: 'electricity', isSpell: true, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d12 Electricity Damage&quot;},&quot;tooltip&quot;:&quot;2d12 Electricity Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d12 Electricity</record-link>",
+    "to": "2d12 Electricity",
+    "reason": "The conversion's button looked for this effect on the target and rolled nothing"
+   },
+   {
+    "button": "description",
+    "find": "2d12 Electricity",
+    "kind": "damage",
+    "formula": "2d12 electricity"
+   },
+   {
+    "button": "description",
+    "find": "basic Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "f4827634ff3a85682d1dc20b",
+  "name": "Spell Effect: Element Embodied (Water)",
+  "why": "'Your attack modifier is +34, and you use the listed damage'; Acrobatics or Athletics '+36': the attacks read numbers nothing sets, the skill was 23, and the aura named no effect",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "valueType": "object",
+      "value": {
+       "ac": "{25 + @record.data.level}",
+       "resistances": [
+        {
+         "type": "fire",
+         "value": 10
+        }
+       ],
+       "senses": "Darkvision",
+       "size": "gargantuan",
+       "athleticsMod": "{max(@record.data.athleticsMod, 36)}",
+       "speed": "40 feet, Swim 80 feet",
+       "attacks": [
+        {
+         "_id": "water-spout",
+         "name": "Water Spout",
+         "unidentifiedName": "Water Spout",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "",
+         "data": {
+          "weaponType": "Ranged",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Range-Increment-60"
+          ],
+          "damageRolls": [
+           {
+            "_id": "water-spout-damage-1",
+            "name": "Water Spout",
+            "unidentifiedName": "Water Spout",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "4d8",
+             "type": "bludgeoning",
+             "category": "",
+             "modifier": 6
+            }
+           }
+          ],
+          "damage": "4d8+6 bludgeoning",
+          "damageTooltip": "Roll 4d8+6 bludgeoning damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (4d8+6 bludgeoning) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        },
+        {
+         "_id": "wave",
+         "name": "Wave",
+         "unidentifiedName": "Wave",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/unarmed-attacks/water-spout.webp",
+         "data": {
+          "weaponType": "Melee",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Reach-25"
+          ],
+          "damageRolls": [
+           {
+            "_id": "wave-damage-1",
+            "name": "Wave",
+            "unidentifiedName": "Wave",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "3d12",
+             "type": "bludgeoning",
+             "category": "",
+             "modifier": 18
+            }
+           }
+          ],
+          "damage": "3d12+18 bludgeoning",
+          "damageTooltip": "Roll 3d12+18 bludgeoning damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (3d12+18 bludgeoning) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        }
+       ],
+       "tempHp": 30,
+       "traits": [
+        "Elemental",
+        "Water"
+       ]
+      }
+     },
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "30",
+       "color": "#505050",
+       "faction": "all",
+       "effectId": ""
+      }
+     }
+    ]
+   },
+   {
+    "mend": "description",
+    "find": "plus  or Pull",
+    "to": "plus Push or Pull",
+    "reason": "A dead link's word was lost; the spell prints 'plus Push or Pull 10 feet'"
+   }
+  ]
+ },
+ {
+  "id": "68bda7729cf076e65bc37cb7",
+  "name": "Spell Effect: Element Embodied (Wood)",
+  "why": "'Your attack modifier is +34, and you use the listed damage'; Acrobatics or Athletics '+36': the attacks read numbers nothing sets, the skill was 23, and the aura named no effect",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "valueType": "object",
+      "value": {
+       "ac": "{25 + @record.data.level}",
+       "resistances": [
+        {
+         "type": "physical",
+         "value": 5
+        }
+       ],
+       "senses": "Darkvision",
+       "size": "gargantuan",
+       "athleticsMod": "{max(@record.data.athleticsMod, 36)}",
+       "speed": "30 feet, Climb 35 feet",
+       "attacks": [
+        {
+         "_id": "branch",
+         "name": "Branch",
+         "unidentifiedName": "Branch",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/magic/nature/root-vine-hand-strike.webp",
+         "data": {
+          "weaponType": "Melee",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Reach-25"
+          ],
+          "damageRolls": [
+           {
+            "_id": "branch-damage-1",
+            "name": "Branch",
+            "unidentifiedName": "Branch",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "3d10",
+             "type": "piercing",
+             "category": "",
+             "modifier": 18
+            }
+           }
+          ],
+          "damage": "3d10+18 piercing",
+          "damageTooltip": "Roll 3d10+18 piercing damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (3d10+18 piercing) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        },
+        {
+         "_id": "seed",
+         "name": "Seed",
+         "unidentifiedName": "Seed",
+         "recordType": "npc_attacks",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/magic/nature/seed-acorn-glowing-green.webp",
+         "data": {
+          "weaponType": "Ranged",
+          "bonus": 34,
+          "strike1": "Strike +34",
+          "strike2": "+29 (MAP -5)",
+          "strike3": "+24 (MAP -10)",
+          "traits": [
+           "Unarmed",
+           "Magical",
+           "Range-Increment-40"
+          ],
+          "damageRolls": [
+           {
+            "_id": "seed-damage-1",
+            "name": "Seed",
+            "unidentifiedName": "Seed",
+            "recordType": "damageRolls",
+            "identified": true,
+            "data": {
+             "formula": "4d8",
+             "type": "bludgeoning",
+             "category": "",
+             "modifier": 6
+            }
+           }
+          ],
+          "damage": "4d8+6 bludgeoning",
+          "damageTooltip": "Roll 4d8+6 bludgeoning damage",
+          "critical": "Critical",
+          "criticalTooltip": "Roll 2 x (4d8+6 bludgeoning) damage",
+          "attackEffects": [],
+          "attackEffectsLabel": ""
+         },
+         "fields": {
+          "strike1": {
+           "hidden": false
+          },
+          "strike2": {
+           "hidden": false
+          },
+          "strike3": {
+           "hidden": false
+          },
+          "critical": {
+           "hidden": false
+          },
+          "damage": {
+           "hidden": false
+          }
+         }
+        }
+       ],
+       "tempHp": 40,
+       "traits": [
+        "Elemental",
+        "Wood"
+       ],
+       "weaknesses": [
+        {
+         "type": "axe-vulnerability",
+         "value": 10
+        }
+       ]
+      }
+     },
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "30",
+       "color": "#505050",
+       "faction": "all",
+       "effectId": "43c84839fcbeb4fa0b2cdfe7"
+      }
+     },
+     {
+      "type": "healingReceivedBonus-status",
+      "field": "",
+      "value": "5",
+      "data": {
+       "predicate": [
+        "item:trait:healing",
+        "item:trait:vitality"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "mend": "description",
+    "find": "</strong> 3d10+18 bludgeoning",
+    "to": "</strong> 3d10+18 piercing",
+    "reason": "The spell prints the branch as 3d10+18 piercing"
+   }
+  ]
+ }
+]

@@ -1,0 +1,2627 @@
+[
+ {
+  "id": "1a7f87fe226b267bfebae1b6",
+  "name": "A Challenge for Heroes (Enemy)",
+  "why": "\"deals an additional 10 spirit damage to you with each successful Strike or spell it targets you with\": spells were missing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "spellDamageBonus",
+     "field": "all",
+     "valueType": "string",
+     "value": "10 spirit",
+     "data": {
+      "predicate": [
+       "target:effect:a-challenge-for-heroes-challenger"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "cantripDamageBonus",
+     "field": "all",
+     "valueType": "string",
+     "value": "10 spirit",
+     "data": {
+      "predicate": [
+       "target:effect:a-challenge-for-heroes-challenger"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "caa72dcaa7237c0090c4baab",
+  "name": "Absolve Sins",
+  "why": "\"uses the outcome one degree of success worse than the result of their saving throw\": it gave nothing and never ended",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 0
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "valueType": "object",
+     "value": {
+      "all": "one-degree-worse",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "ffa4318f9c2382d73ec14f93",
+  "name": "Apparition's Enhancement",
+  "why": "\"one wielded weapon or unarmed attack you have deals an extra 1d6 spirit damage and gains the divine trait\": it never asked which",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.apparitionsEnhancement",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the weapon or unarmed attack.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "@record.data.effects.apparitionsEnhancement",
+      "valueType": "string",
+      "value": "1d6 spirit"
+     },
+     {
+      "type": "weaponTrait",
+      "field": "",
+      "valueType": "string",
+      "value": "Divine",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.apparitionsEnhancement"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ff60bf4378eab562e285a361",
+  "name": "Aura: Discomfiting Whispers",
+  "why": "\"must succeed at a Will save\": the aura shows its range; \"self\" does nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "6b85f769421d694fb6f9462e",
+  "name": "Aura: Fetching Bangles",
+  "why": "\"must succeed at a Will save against your class DC or its move action is disrupted\": the aura shows its range; \"self\" does nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "606ea08adac9b3d011070d02",
+  "name": "Aura: Garden of Healing",
+  "why": "\"heals each creature within the emanation\": the aura shows its range; \"self\" does nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "7b9b80dd9a45f5ce52c6fa5c",
+  "name": "Aura: My Kingdom, My Blood",
+  "why": "a reaction to damage, nothing an ally keeps: the aura shows its range; \"self\" does nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "66f6ff462e437cf57d20d936",
+  "name": "Aura: Nymph's Grace",
+  "why": "\"must succeed at a Will saving throw or become confused\": the aura shows its range; \"self\" does nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "78d30c18864458cc3b636692",
+  "name": "Aura: Spellsurge",
+  "why": "the chosen ability, nothing a creature keeps: the aura shows its range; \"self\" does nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "c4cddc8b52f9cda958f1a9d6",
+  "name": "Aura: Aura",
+  "why": "\"30 feet. Vulot's breath-stealing influence radiates out from their body\": Vulot's and the Weaver of Webs' auras shared one effect with no name of its own and a 10-foot range",
+  "ops": [
+   {
+    "set": "name",
+    "to": "Aura: Suffocated by a Thousand Breaths"
+   },
+   {
+    "set": "rules[0].value.range",
+    "to": "30"
+   },
+   {
+    "set": "rules[0].value.effectId",
+    "to": ""
+   },
+   {
+    "mend": "description",
+    "find": "10 feet",
+    "to": "30 feet",
+    "reason": "our own summary: Vulot's aura is 30 feet"
+   },
+   {
+    "mend": "description",
+    "find": "aura, mental",
+    "to": "aura, incapacitation",
+    "reason": "our own summary: the traits Vulot's aura has"
+   }
+  ]
+ },
+ {
+  "id": "861035e9cd605e41acdf9fbe",
+  "name": "Bless Ally",
+  "why": "\"That ally can roll twice and use the higher result for the next Will save\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "field": "will",
+     "valueType": "string",
+     "value": "keep-higher"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7e7e3d1ee7b2cf6b456197d4",
+  "name": "Bloc Tactics",
+  "why": "\"+4 status bonus to Deception checks to prevent others from seeing through their disguises, and lets them add their level even if untrained ... smoke, fumes, and inhaled substances\": it waited on an option nothing sets; it is done at daily preparations",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "skillBonus-status",
+      "field": "deception",
+      "valueType": "number",
+      "value": "4",
+      "data": {
+       "predicate": [
+        "action:impersonate"
+       ]
+      }
+     },
+     {
+      "type": "skillBonus",
+      "field": "deception",
+      "valueType": "string",
+      "value": "@record.data.level",
+      "data": {
+       "predicate": [
+        "action:impersonate",
+        "proficiency:untrained"
+       ]
+      }
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "all",
+      "valueType": "number",
+      "value": "3",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "item:trait:inhaled",
+          "environment:smoke-or-fumes"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "days"
+   }
+  ]
+ },
+ {
+  "id": "9516c047a0dbfe5ecd7330ef",
+  "name": "Break the Sun's Legs",
+  "why": "\"granting you greater darkvision\"",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": "Darkvision (Greater)"
+   }
+  ]
+ },
+ {
+  "id": "3d5afa4e418823540b9b2fa4",
+  "name": "Celestial Armaments",
+  "why": "\"When you critically hit a target with the weapon, the target must succeed at a Fortitude save ... or be blinded for 1d4 rounds\": the roll didn't say so",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollNote",
+     "field": "attack-roll",
+     "valueType": "string",
+     "value": "On a critical hit, the target must succeed at a Fortitude save against your class DC or spell DC (whichever is higher) or be blinded for 1d4 rounds.",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.celestialArmaments"
+      ]
+     }
+    }
+   },
+   {
+    "button": "description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   },
+   {
+    "button": "description",
+    "find": "blinded",
+    "kind": "link",
+    "type": "effects",
+    "name": "Blinded"
+   }
+  ]
+ },
+ {
+  "id": "5598563a8545d43e83ac0c3f",
+  "name": "Channel Divine Spark",
+  "why": "\"you shed bright light for 60 feet (and dim light to the next 60 feet)\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "light",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "120",
+      "intensity": 3,
+      "color": "#ffc629",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "b464fa001de9b3847606bdaf",
+  "name": "Channel the Godmind",
+  "why": "\"you gain precise motion sense out to 60 feet, you can see invisible creatures and objects, and you gain the benefits of truesight\": it gave nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "sense",
+     "field": "",
+     "valueType": "string",
+     "value": "Motion Sense (Precise) 60 feet"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "sense",
+     "field": "",
+     "valueType": "string",
+     "value": "Truesight 60 feet"
+    }
+   }
+  ]
+ },
+ {
+  "id": "74373a00d5b4e444b95413c3",
+  "name": "Channeled Protection",
+  "why": "\"If the spell was at least 7th rank, the status bonus increase to +2\": Yes waited on an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[0].value.choices",
+    "to": [
+     {
+      "label": "No",
+      "value": "1"
+     },
+     {
+      "label": "Yes",
+      "value": "2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4eab8cadae00c823f91702bf",
+  "name": "Chosen Ward",
+  "why": "\"+1 circumstance bonus to their AC and Reflex saves\": it waited on an option nothing sets",
+  "ops": [
+   {
+    "remove": "rules[0].data"
+   },
+   {
+    "remove": "rules[1].data"
+   }
+  ]
+ },
+ {
+  "id": "6f45ce6d5e6b33ca3d5c2cd5",
+  "name": "City of Sin",
+  "why": "\"circumstance penalty to saves against mental effects and to their Coerce and Request DCs\": the DCs were missing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveDCPenalty-circumstance",
+     "field": "will",
+     "valueType": "string",
+     "value": "@record.data.effects.cityOfSin",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:coerce",
+         "action:request"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "353b7882d1f1bf0b496d2a61",
+  "name": "Crash Against Me",
+  "why": "\"resistance equal to your level to the chosen damage type\": the choice was empty while no type was switched on",
+  "ops": [
+   {
+    "set": "rules[0].value.choices",
+    "to": [
+     {
+      "label": "Bludgeoning",
+      "value": "bludgeoning"
+     },
+     {
+      "label": "Piercing",
+      "value": "piercing"
+     },
+     {
+      "label": "Slashing",
+      "value": "slashing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "13f5e96e3699b6fd758f5065",
+  "name": "Crash Against Me (Clang)",
+  "why": "\"until the start of the enemy's next turn\": it counted the turns of the one who applied it",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "start_turn"
+   }
+  ]
+ },
+ {
+  "id": "6b09e13db16a9c4a0e26770e",
+  "name": "Don Thy Fervor",
+  "why": "\"you gain a +2 circumstance bonus to counteract checks\": the bonus went to every check",
+  "ops": [
+   {
+    "set": "rules[3].field",
+    "to": "counteract"
+   }
+  ]
+ },
+ {
+  "id": "e3c5c7118b920ce7fb4c7e74",
+  "name": "Embody the Storm",
+  "why": "\"+4 status bonus to AC against ranged projectiles\": it waited on options nothing sets",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "origin:item:ranged"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "52ec4cb29d69078172da5cce",
+  "name": "Fly on Shadowed Wings",
+  "why": "\"you gain a fly Speed equal to your land Speed\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "valueType": "string",
+     "value": "land"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e3353946e13f004f1e627630",
+  "name": "Gird Champion (Hierophant)",
+  "why": "\"treat this weapon as a simple weapon for the purposes of proficiency\"; \"deal an additional 1d6 spirit damage with Strikes made with your favored weapon\": the damage went to every weapon",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.girdChampionHierophant",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the favored weapon.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "valueType": "string",
+      "value": "1d6 spirit",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.girdChampionHierophant"
+       ]
+      }
+     },
+     {
+      "type": "weaponProficiency",
+      "field": "",
+      "valueType": "string",
+      "value": "data.attackProficiencies.simple",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.girdChampionHierophant"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "34c052ccb2e0c0f032506793",
+  "name": "Godspeed",
+  "why": "\"+10-foot status bonus to all your Speeds\": it was +10 to every check",
+  "ops": [
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "speedBonus-status",
+     "field": "all-speeds",
+     "valueType": "number",
+     "value": "10"
+    }
+   }
+  ]
+ },
+ {
+  "id": "21ddc1d54e87aab84e1947af",
+  "name": "Lord of the Fiends",
+  "why": "\"whenever you roll a success on a Deception, Diplomacy, or Intimidation check against a fiend, you get a critical success instead\": it gave nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "adjustDegreeOfSuccess",
+      "field": "deception",
+      "valueType": "object",
+      "value": {
+       "all": "none",
+       "success": "one-degree-better",
+       "failure": "none",
+       "criticalFailure": "none"
+      },
+      "data": {
+       "predicate": [
+        "target:trait:fiend"
+       ]
+      }
+     },
+     {
+      "type": "adjustDegreeOfSuccess",
+      "field": "diplomacy",
+      "valueType": "object",
+      "value": {
+       "all": "none",
+       "success": "one-degree-better",
+       "failure": "none",
+       "criticalFailure": "none"
+      },
+      "data": {
+       "predicate": [
+        "target:trait:fiend"
+       ]
+      }
+     },
+     {
+      "type": "adjustDegreeOfSuccess",
+      "field": "intimidation",
+      "valueType": "object",
+      "value": {
+       "all": "none",
+       "success": "one-degree-better",
+       "failure": "none",
+       "criticalFailure": "none"
+      },
+      "data": {
+       "predicate": [
+        "target:trait:fiend"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b5d502474917fdb7982fc80c",
+  "name": "Mythic Allies",
+  "why": "\"a number of additional Hit Points equal to your level\": it added the level to every check, and its +4 to the next Strike led nowhere",
+  "ops": [
+   {
+    "set": "rules[3]",
+    "to": {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "@record.data.level"
+     }
+    }
+   },
+   {
+    "set": "rules[4].value.effectId",
+    "to": "8a055071b495019644ceb918"
+   }
+  ]
+ },
+ {
+  "id": "38c7e098f8adc41bbee62a25",
+  "name": "Pass Vengeful Judgment",
+  "why": "\"+2 status bonus to Intimidation checks against creatures in the area\": it waited on an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "environment:creatures-in-the-judged-area"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "59b7b98f6eb79cd2249a6b2a",
+  "name": "Pierce the Eye",
+  "why": "\"a creature Administering First Aid to stop this persistent bleed damage takes a -2 circumstance penalty to the Medicine check\": it waited on an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "action:administer-first-aid"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "19fa537bdcb33bf214f667d9",
+  "name": "Race the Skies",
+  "why": "\"a fly Speed equal to your Speed or 20 feet, whichever is greater\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "valueType": "number",
+     "value": "20"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0a41327cbc80b6120be0d1a4",
+  "name": "Red-Gold Mortality",
+  "why": "\"it must attempt a Will save against your class DC\": no button",
+  "ops": [
+   {
+    "button": "description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "d3aa33b0e1a4a15cd906c53c",
+  "name": "Relinquish Control",
+  "why": "\"spells and effects that give you the controlled condition or attempt to influence your actions\"; \"Recall Knowledge checks made using Lore skills granted by your attuned apparitions\": the second waited on an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "inflicts:controlled",
+        "environment:would-influence-your-actions"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[1]",
+    "to": {
+     "type": "skillBonus-circumstance",
+     "field": "lore-skill-check",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "action:recall-knowledge",
+       "environment:lore-from-an-attuned-apparition"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "52379e1a932b91f74b37b238",
+  "name": "Shadow Sheath Weapon",
+  "why": "The feature gives the damage; this one read a value nothing sets",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   }
+  ]
+ },
+ {
+  "id": "71797ddf15b1b3d8e1e8f8a5",
+  "name": "Shard of Self-Destruction",
+  "why": "\"the spirit damage increases to 2d6\": the button rolled untyped damage",
+  "ops": [
+   {
+    "unlink": "description",
+    "find": "2d6"
+   },
+   {
+    "button": "description",
+    "find": "2d6",
+    "kind": "damage",
+    "formula": "2d6 spirit"
+   }
+  ]
+ },
+ {
+  "id": "b4012bbcffe1c6aa2c44cfe3",
+  "name": "Shining Glory",
+  "why": "\"the status bonus they receive to saving throws against fear increases to +3\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-status",
+     "field": "all",
+     "valueType": "number",
+     "value": "3",
+     "data": {
+      "predicate": [
+       "item:trait:fear"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d4ea8965f2fc61c157a2a678",
+  "name": "Smoky Protections",
+  "why": "\"you gain a fly Speed equal to your land Speed\": it gave nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "valueType": "string",
+     "value": "land"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7c814003020588b82a81c9b0",
+  "name": "Soul Vessel Mount",
+  "why": "\"+20-foot status bonus to its Speed\": it overwrote the Speed",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "valueType": "number",
+      "value": "20"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "598b366ff42d824d28b127d7",
+  "name": "Spell Effect: Arcane Explosion",
+  "why": "\"the incorporeal trait\"; \"except force damage, spirit damage, and damage from Strikes with the ghost touch property rune\", \"double the resistance against non-magical damage\"",
+  "ops": [
+   {
+    "set": "rules[3].data",
+    "to": {
+     "exceptions": [
+      "force",
+      "spirit",
+      "ghost-touch"
+     ],
+     "doubleVs": [
+      "non-magical"
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "traits": [
+       "Incorporeal"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "3a23717344b0cc41bd532394",
+  "name": "Spell Effect: Devouring Dark Form",
+  "why": "\"a tentacle unarmed attack with 10-foot reach that deals 1d8 bludgeoning damage and has the grapple trait\": the attack was named \"Strike\", had no id, and its form choice was empty; the other forms are their own spells' effects",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "granted_inventory": [
+        {
+         "_id": "devouring-dark-form-tentacle",
+         "name": "Tentacle",
+         "unidentifiedName": "Tentacle",
+         "recordType": "items",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/unarmed-attacks/tentacle.webp",
+         "carried": "equipped",
+         "data": {
+          "type": "weapon",
+          "itemCategory": "Unarmed",
+          "group": "Brawling",
+          "damage": {
+           "damageType": "bludgeoning",
+           "dice": 1,
+           "die": "d8"
+          },
+          "traits": [
+           "Grapple",
+           "Reach-10",
+           "Unarmed"
+          ],
+          "count": 1,
+          "carried": "equipped"
+         },
+         "fields": {
+          "invested": {
+           "hidden": true
+          },
+          "useBtn": {
+           "hidden": true
+          },
+          "handBtn": {
+           "hidden": false
+          },
+          "rangeToggleBtn": {
+           "hidden": true
+          },
+          "rangeToggleBtnDisabled": {
+           "hidden": true
+          },
+          "meleeToggleBtnDisabled": {
+           "hidden": false
+          },
+          "ammoFields": {
+           "hidden": true
+          },
+          "ammo": {
+           "hidden": true
+          },
+          "reloadBtn": {
+           "hidden": true
+          },
+          "loadedAmmo": {
+           "hidden": true
+          },
+          "ammoSelect": {
+           "hidden": true
+          },
+          "dropBtn": {
+           "hidden": true
+          },
+          "stowBtn": {
+           "hidden": true
+          },
+          "versatilePiercing": {
+           "hidden": true
+          },
+          "versatileBludgeoning": {
+           "hidden": true
+          },
+          "versatileSlashing": {
+           "hidden": true
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "button": "description",
+    "find": "animal form",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Animal Form (Shark)"
+   },
+   {
+    "button": "description",
+    "find": "elemental form",
+    "kind": "link",
+    "type": "effects",
+    "name": "Spell Effect: Elemental Form"
+   }
+  ]
+ },
+ {
+  "id": "493507cd7ac43b687f26fe29",
+  "name": "Spell Effect: Discomfiting Whispers",
+  "why": "\"roll twice on their first attack roll that round and take the lower result\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "field": "attack-roll",
+     "valueType": "string",
+     "value": "keep-lower"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8b2dc0ca1463150bed6ffcbc",
+  "name": "Spell Effect: Embodiment of Battle",
+  "why": "\"your proficiency with martial weapons is equal to your proficiency with simple weapons\"; \"this reaction gains the apparition trait\": the attack and damage bonuses were there twice, the proficiency was missing and the reaction had no id",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.embodimentOfBattle",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select Level",
+       "choices": [
+        {
+         "label": "1",
+         "value": 1
+        },
+        {
+         "label": "2",
+         "value": 2
+        },
+        {
+         "label": "3",
+         "value": 3
+        },
+        {
+         "label": "4",
+         "value": 4
+        },
+        {
+         "label": "5",
+         "value": 5
+        },
+        {
+         "label": "6",
+         "value": 6
+        },
+        {
+         "label": "7",
+         "value": 7
+        },
+        {
+         "label": "8",
+         "value": 8
+        },
+        {
+         "label": "9",
+         "value": 9
+        },
+        {
+         "label": "10",
+         "value": 10
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "attackBonus-status",
+      "field": "all",
+      "valueType": "string",
+      "value": "ternary(gte(@record.data.effects.embodimentOfBattle,7),3,ternary(gte(@record.data.effects.embodimentOfBattle,4),2,1))"
+     },
+     {
+      "type": "damageBonus-status",
+      "field": "",
+      "valueType": "string",
+      "value": "ternary(gte(@record.data.effects.embodimentOfBattle,7),3,ternary(gte(@record.data.effects.embodimentOfBattle,4),2,1))"
+     },
+     {
+      "type": "weaponProficiency",
+      "field": "",
+      "valueType": "string",
+      "value": "data.attackProficiencies.simple",
+      "data": {
+       "predicate": [
+        "item:category:martial"
+       ]
+      }
+     },
+     {
+      "type": "override",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "actions": [
+        {
+         "_id": "b05908d291523baf52345f6f",
+         "name": "Reactive Strike",
+         "recordType": "actions",
+         "identified": true,
+         "unidentifiedName": "Unidentified Action",
+         "data": {
+          "type": "reaction",
+          "actions": "reaction",
+          "actionType": "action",
+          "actionCategory": "defensive",
+          "description": "<p><strong>Trigger</strong> A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using.</p>\n<hr />\n<p>You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike.</p>",
+          "traits": [
+           "Apparition"
+          ],
+          "traitsList": []
+         },
+         "portrait": "/icons/fantasy/actions/Reaction.webp",
+         "fields": {
+          "actions": {
+           "hidden": false
+          }
+         },
+         "category": "Pathfinder 2e - Player Core"
+        }
+       ]
+      }
+     },
+     {
+      "type": "spellAttackPenalty-status",
+      "field": "",
+      "valueType": "number",
+      "value": "2"
+     },
+     {
+      "type": "spellDCPenalty-status",
+      "field": "",
+      "valueType": "number",
+      "value": "2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "848f0ea5c448af6736f61d51",
+  "name": "Spell Effect: Manifest Will",
+  "why": "\"Any creature that begins its turn in the emanation is affected based on your patron's tradition\": every tradition applied at once, and the primal one lowered every check by 10",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.manifestWill",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a tradition.",
+       "choices": [
+        {
+         "label": "Arcane",
+         "value": "{\"tradition\": \"arcane\", \"isArcane\": \"self:effect:spell-effect-manifest-will\", \"hp\": 0}"
+        },
+        {
+         "label": "Divine",
+         "value": "{\"tradition\": \"divine\", \"hp\": 2}"
+        },
+        {
+         "label": "Occult",
+         "value": "{\"tradition\": \"occult\", \"isOccult\": \"self:effect:spell-effect-manifest-will\", \"hp\": 0}"
+        },
+        {
+         "label": "Primal",
+         "value": "{\"tradition\": \"primal\", \"isPrimal\": \"self:effect:spell-effect-manifest-will\", \"hp\": 0}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.manifestWillRank",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select Level",
+       "choices": [
+        {
+         "label": "1",
+         "value": 1
+        },
+        {
+         "label": "2",
+         "value": 2
+        },
+        {
+         "label": "3",
+         "value": 3
+        },
+        {
+         "label": "4",
+         "value": 4
+        },
+        {
+         "label": "5",
+         "value": 5
+        },
+        {
+         "label": "6",
+         "value": 6
+        },
+        {
+         "label": "7",
+         "value": 7
+        },
+        {
+         "label": "8",
+         "value": 8
+        },
+        {
+         "label": "9",
+         "value": 9
+        },
+        {
+         "label": "10",
+         "value": 10
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "weakness",
+      "field": "",
+      "valueType": "string",
+      "value": "spells @record.data.effects.manifestWillRank",
+      "data": {
+       "predicate": [
+        "@record.data.effects.manifestWill.isArcane"
+       ]
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "valueType": "object",
+      "value": {
+       "tempHp": "{@record.data.effects.manifestWill.hp*@record.data.effects.manifestWillRank}"
+      }
+     },
+     {
+      "type": "armorClassBonus-circumstance",
+      "field": "",
+      "valueType": "number",
+      "value": "1",
+      "data": {
+       "predicate": [
+        "@record.data.effects.manifestWill.isOccult"
+       ]
+      }
+     },
+     {
+      "type": "speedPenalty-status",
+      "field": "all-speeds",
+      "valueType": "number",
+      "value": "10",
+      "data": {
+       "predicate": [
+        "@record.data.effects.manifestWill.isPrimal"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "299154c8c63f2feeb2147db8",
+  "name": "Spell Effect: River Carving Mountains",
+  "why": "\"you have lesser cover against ranged attacks and gain a +10-foot status bonus to each Speed you have\": it was +10 to every check, and the cover was missing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-status",
+      "field": "all-speeds",
+      "valueType": "number",
+      "value": "10"
+     },
+     {
+      "type": "armorClassBonus-circumstance",
+      "field": "",
+      "valueType": "number",
+      "value": "1",
+      "data": {
+       "predicate": [
+        "origin:item:ranged"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c81d79301ce737517cb0b234",
+  "name": "Spell Effect: Traveling Workshop",
+  "why": "\"you are trained in Crafting and Thievery\", then expert at 3rd, master at 5th and legendary at 9th: it gave nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.travelingWorkshop",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the rank of the spell.",
+       "choices": [
+        {
+         "label": "1st or 2nd (trained)",
+         "value": "{\"untrained\": 2, \"trained\": 0, \"expert\": 0, \"master\": 0}"
+        },
+        {
+         "label": "3rd or 4th (expert)",
+         "value": "{\"untrained\": 4, \"trained\": 2, \"expert\": 0, \"master\": 0}"
+        },
+        {
+         "label": "5th to 8th (master)",
+         "value": "{\"untrained\": 6, \"trained\": 4, \"expert\": 2, \"master\": 0}"
+        },
+        {
+         "label": "9th or 10th (legendary)",
+         "value": "{\"untrained\": 8, \"trained\": 6, \"expert\": 4, \"master\": 2}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "skillBonus",
+      "field": "crafting",
+      "valueType": "string",
+      "value": "{@record.data.level+@record.data.effects.travelingWorkshop.untrained}",
+      "data": {
+       "predicate": [
+        "proficiency:untrained"
+       ]
+      }
+     },
+     {
+      "type": "skillBonus",
+      "field": "crafting",
+      "valueType": "string",
+      "value": "@record.data.effects.travelingWorkshop.trained",
+      "data": {
+       "predicate": [
+        "proficiency:trained"
+       ]
+      }
+     },
+     {
+      "type": "skillBonus",
+      "field": "crafting",
+      "valueType": "string",
+      "value": "@record.data.effects.travelingWorkshop.expert",
+      "data": {
+       "predicate": [
+        "proficiency:expert"
+       ]
+      }
+     },
+     {
+      "type": "skillBonus",
+      "field": "crafting",
+      "valueType": "string",
+      "value": "@record.data.effects.travelingWorkshop.master",
+      "data": {
+       "predicate": [
+        "proficiency:master"
+       ]
+      }
+     },
+     {
+      "type": "skillBonus",
+      "field": "thievery",
+      "valueType": "string",
+      "value": "{@record.data.level+@record.data.effects.travelingWorkshop.untrained}",
+      "data": {
+       "predicate": [
+        "proficiency:untrained"
+       ]
+      }
+     },
+     {
+      "type": "skillBonus",
+      "field": "thievery",
+      "valueType": "string",
+      "value": "@record.data.effects.travelingWorkshop.trained",
+      "data": {
+       "predicate": [
+        "proficiency:trained"
+       ]
+      }
+     },
+     {
+      "type": "skillBonus",
+      "field": "thievery",
+      "valueType": "string",
+      "value": "@record.data.effects.travelingWorkshop.expert",
+      "data": {
+       "predicate": [
+        "proficiency:expert"
+       ]
+      }
+     },
+     {
+      "type": "skillBonus",
+      "field": "thievery",
+      "valueType": "string",
+      "value": "@record.data.effects.travelingWorkshop.master",
+      "data": {
+       "predicate": [
+        "proficiency:master"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0f335e6e78bc5a7a99fd1539",
+  "name": "Spell Effect: Vindicator's Mark",
+  "why": "\"the marked target takes an additional +2 damage from all your weapon or unarmed attacks\": the Vindicator feature gives the damage; this one never worked out its number",
+  "ops": [
+   {
+    "remove": "rules[2]"
+   },
+   {
+    "remove": "rules[1]"
+   }
+  ]
+ },
+ {
+  "id": "ed6f4bbe5edc94e5d0419c12",
+  "name": "Stance: Channeler's Stance",
+  "why": "\"a status bonus to the spell's damage equal to the spell's rank\": it was a weapon damage bonus, which spells never read",
+  "ops": [
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "spellDamageBonus-status",
+     "field": "all",
+     "valueType": "string",
+     "value": "@spell.rank",
+     "data": {
+      "predicate": [
+       "item:damage:category:energy",
+       {
+        "or": [
+         "item:tag:apparition-spell",
+         {
+          "and": [
+           "item:trait:animist",
+           "item:trait:focus"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "bc525f150c0a0084246d5338",
+  "name": "Stance: Forest's Heart",
+  "why": "\"unarmed attacks. These deal 4d8 bludgeoning damage, are in the brawling group, and have the finesse, grapple, and reach 30 feet traits\": it gave no attack",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "granted_inventory": [
+        {
+         "_id": "forests-heart-roots-and-vines",
+         "name": "Roots and Vines",
+         "unidentifiedName": "Roots and Vines",
+         "recordType": "items",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/unarmed-attacks/tentacle.webp",
+         "carried": "equipped",
+         "data": {
+          "type": "weapon",
+          "itemCategory": "Unarmed",
+          "group": "Brawling",
+          "damage": {
+           "damageType": "bludgeoning",
+           "dice": 4,
+           "die": "d8"
+          },
+          "traits": [
+           "Finesse",
+           "Grapple",
+           "Reach-30",
+           "Unarmed"
+          ],
+          "count": 1,
+          "carried": "equipped"
+         },
+         "fields": {
+          "invested": {
+           "hidden": true
+          },
+          "useBtn": {
+           "hidden": true
+          },
+          "handBtn": {
+           "hidden": false
+          },
+          "rangeToggleBtn": {
+           "hidden": true
+          },
+          "rangeToggleBtnDisabled": {
+           "hidden": true
+          },
+          "meleeToggleBtnDisabled": {
+           "hidden": false
+          },
+          "ammoFields": {
+           "hidden": true
+          },
+          "ammo": {
+           "hidden": true
+          },
+          "reloadBtn": {
+           "hidden": true
+          },
+          "loadedAmmo": {
+           "hidden": true
+          },
+          "ammoSelect": {
+           "hidden": true
+          },
+          "dropBtn": {
+           "hidden": true
+          },
+          "stowBtn": {
+           "hidden": true
+          },
+          "versatilePiercing": {
+           "hidden": true
+          },
+          "versatileBludgeoning": {
+           "hidden": true
+          },
+          "versatileSlashing": {
+           "hidden": true
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": -1
+   },
+   {
+    "set": "durationUnit",
+    "to": "rounds"
+   }
+  ]
+ },
+ {
+  "id": "f70f90ab5dd5966b37b47f4e",
+  "name": "Stance: Haft Striker Stance",
+  "why": "\"a simple weapon dealing 1d4 bludgeoning damage ... club group ... agile and finesse\": the haft had no id or type, so it couldn't be kept as an item",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "granted_inventory": [
+        {
+         "_id": "haft-striker-haft",
+         "name": "Haft",
+         "unidentifiedName": "Haft",
+         "recordType": "items",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/weapons/staves/staff-simple.webp",
+         "carried": "equipped",
+         "data": {
+          "type": "weapon",
+          "itemCategory": "Simple",
+          "group": "Club",
+          "damage": {
+           "damageType": "bludgeoning",
+           "dice": 1,
+           "die": "d4"
+          },
+          "traits": [
+           "Agile",
+           "Finesse"
+          ],
+          "count": 1,
+          "carried": "equipped"
+         },
+         "fields": {
+          "invested": {
+           "hidden": true
+          },
+          "useBtn": {
+           "hidden": true
+          },
+          "handBtn": {
+           "hidden": false
+          },
+          "rangeToggleBtn": {
+           "hidden": true
+          },
+          "rangeToggleBtnDisabled": {
+           "hidden": true
+          },
+          "meleeToggleBtnDisabled": {
+           "hidden": false
+          },
+          "ammoFields": {
+           "hidden": true
+          },
+          "ammo": {
+           "hidden": true
+          },
+          "reloadBtn": {
+           "hidden": true
+          },
+          "loadedAmmo": {
+           "hidden": true
+          },
+          "ammoSelect": {
+           "hidden": true
+          },
+          "dropBtn": {
+           "hidden": true
+          },
+          "stowBtn": {
+           "hidden": true
+          },
+          "versatilePiercing": {
+           "hidden": true
+          },
+          "versatileBludgeoning": {
+           "hidden": true
+          },
+          "versatileSlashing": {
+           "hidden": true
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6537a046abd6a28052f205a7",
+  "name": "Stance: Immovable Object",
+  "why": "\"if an effect would knock you prone, you aren't knocked prone\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "immunity",
+     "field": "",
+     "valueType": "string",
+     "value": "prone"
+    }
+   }
+  ]
+ },
+ {
+  "id": "add46e1a79bd573cda0585c0",
+  "name": "Stance: Jester's Gambol",
+  "why": "\"resistance equal to half your level against damage dealt to you by animals, beasts, fey, fungi, and plants\": it gave nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "resistance",
+      "field": "",
+      "valueType": "string",
+      "value": "all-damage {floor(@record.data.level/2)}",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "origin:trait:animal",
+          "origin:trait:beast",
+          "origin:trait:fey",
+          "origin:trait:fungus",
+          "origin:trait:plant"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": -1
+   },
+   {
+    "set": "durationUnit",
+    "to": "rounds"
+   }
+  ]
+ },
+ {
+  "id": "6b16154e749c315e45be9815",
+  "name": "Steal Death",
+  "why": "\"fast healing 5 ... If you use this reaction again within that minute, you and your mount's fast healing increases by 1\": it gave nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "fastHealing",
+     "field": "",
+     "valueType": "string",
+     "value": "{4+@effect.count}"
+    }
+   }
+  ]
+ },
+ {
+  "id": "61879c93e3860b198814fa3b",
+  "name": "Stymie the Gods",
+  "why": "\"as well as the spells, Strikes, and abilities of extraplanar creatures\": it waited on an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        {
+         "and": [
+          "item:type:spell",
+          {
+           "or": [
+            "item:trait:divine",
+            "origin:trait:divine"
+           ]
+          }
+         ]
+        },
+        "origin:trait:celestial",
+        "origin:trait:elemental",
+        "origin:trait:fiend",
+        "origin:trait:monitor"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[2].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        {
+         "and": [
+          "magical",
+          {
+           "or": [
+            "item:trait:divine",
+            "origin:trait:divine"
+           ]
+          }
+         ]
+        },
+        "origin:trait:celestial",
+        "origin:trait:elemental",
+        "origin:trait:fiend",
+        "origin:trait:monitor",
+        "origin:extraplanar-creature"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a45230f4f0cc2092648b873a",
+  "name": "Survive the Wilds",
+  "why": "\"choose cold, electricity, fire, poison, or sonic damage\"; \"creates an aura in a 15-foot emanation. You and all allies in the emanation\": poison was missing, no type was offered while the pelt's switch was off, and the aura gave out itself, aura and all",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.surviveTheWilds",
+      "valueType": "object",
+      "value": {
+       "prompt": "Choose the damage type the pelt is attuned to.",
+       "choices": [
+        {
+         "label": "Cold",
+         "value": "cold"
+        },
+        {
+         "label": "Electricity",
+         "value": "electricity"
+        },
+        {
+         "label": "Fire",
+         "value": "fire"
+        },
+        {
+         "label": "Poison",
+         "value": "poison"
+        },
+        {
+         "label": "Sonic",
+         "value": "sonic"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "15",
+       "color": "#945050",
+       "faction": "friend",
+       "effectId": "5a4b196d0f1fa52c865d58b7"
+      }
+     },
+     {
+      "type": "armorClassBonus-circumstance",
+      "field": "",
+      "valueType": "number",
+      "value": "2",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "item:trait:@record.data.effects.surviveTheWilds",
+          "origin:trait:@record.data.effects.surviveTheWilds"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "saveBonus-circumstance",
+      "field": "all",
+      "valueType": "number",
+      "value": "2",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "item:trait:@record.data.effects.surviveTheWilds",
+          "origin:trait:@record.data.effects.surviveTheWilds"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Survive the Wilds (Ally)",
+  "from": "a45230f4f0cc2092648b873a",
+  "why": "\"You and all allies in the emanation gain a +2 circumstance bonus\": what the aura gives the allies, without the aura",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to AC and saving throws against effects with the trait the pelt is attuned to while you are in the emanation.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.surviveTheWilds",
+     "valueType": "object",
+     "value": {
+      "prompt": "Choose the damage type the pelt is attuned to.",
+      "choices": [
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Poison",
+        "value": "poison"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:@record.data.effects.surviveTheWilds",
+         "origin:trait:@record.data.effects.surviveTheWilds"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:@record.data.effects.surviveTheWilds",
+         "origin:trait:@record.data.effects.surviveTheWilds"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "5d8826eca937f389f5a08e6a",
+  "name": "Terrifying Mien",
+  "why": "\"resistance against bludgeoning, piercing, and slashing damage against Strikes made by creatures with the frightened condition ... four times the value\": its damage type was \"custom\"",
+  "ops": [
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "resistance",
+     "field": "",
+     "valueType": "string",
+     "value": "physical {4*@effect.count}",
+     "data": {
+      "predicate": [
+       "origin:condition:frightened",
+       "origin:action:trait:attack",
+       {
+        "not": "item:type:spell"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "77783f60388f869e8791d3bd",
+  "name": "To War!",
+  "why": "\"+2 status bonus to damage against any foe damaged by your apocalypse mount this round\": it waited on an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "environment:foe-damaged-by-the-apocalypse-mount"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4cd33784dda4422c1bfce45a",
+  "name": "Towering Presence",
+  "why": "\"Your reach increases by 5 feet ... +2 status bonus to melee damage\": the reach was missing and the damage went to ranged Strikes too",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": {
+     "size": "large",
+     "reach": 10
+    }
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "item:melee"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "09b00043c8b630dbaccfc366",
+  "name": "Ultimatum of Liberation",
+  "why": "\"which increases to +3 if they are within 30 feet\": it waited on an option nothing sets, and the +3 was missing",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "origin:the-oppressor-or-its-allies"
+     ]
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-status",
+     "field": "will",
+     "valueType": "number",
+     "value": "3",
+     "data": {
+      "predicate": [
+       "origin:the-oppressor-or-its-allies",
+       "environment:within-30-feet-of-the-liberator"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "2c93486f643a1b3b7189f729",
+  "name": "Vindication Edge",
+  "why": "\"they take a -1 status penalty to their saving throws against divine spells you cast\"; -2 when the vindicator is 17th level, as its spell attack bonus is",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.vindicationEdge",
+      "valueType": "object",
+      "value": {
+       "prompt": "What is the vindicator's level?",
+       "choices": [
+        {
+         "label": "16th or lower",
+         "value": 1
+        },
+        {
+         "label": "17th or higher",
+         "value": 2
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "savePenalty-status",
+      "field": "all",
+      "valueType": "string",
+      "value": "@record.data.effects.vindicationEdge",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "item:trait:divine",
+          "origin:trait:divine"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "75daa2f5b0eacfa0f9dd05ba",
+  "name": "Virulent Strike",
+  "why": "\"the target must attempt a new saving throw ... If your attack was a critical hit, the target takes a -4 circumstance penalty to the save\": it never ended",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 0
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   }
+  ]
+ },
+ {
+  "id": "0cec2c3dbaf670ad7aa5f7a9",
+  "name": "Whose Cry is Thunder",
+  "why": "\"takes 1d6 electricity damage\": no button",
+  "ops": [
+   {
+    "button": "description",
+    "find": "1d6 electricity",
+    "kind": "damage",
+    "formula": "1d6 electricity"
+   }
+  ]
+ },
+ {
+  "id": "75340bee9d3b6edcfad95a69",
+  "name": "Wither Away",
+  "why": "\"a part of its body you chose withers\": enfeebled 1 and stupefied 1 led nowhere, the Legs lowered every check by 10 and the Torso's weakness always applied",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.witherAwayPart",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the part that withers.",
+       "choices": [
+        {
+         "label": "Arms",
+         "value": "{\"part\": \"arms\", \"isArms\": \"self:effect:wither-away\"}"
+        },
+        {
+         "label": "Head",
+         "value": "{\"part\": \"head\", \"isHead\": \"self:effect:wither-away\"}"
+        },
+        {
+         "label": "Legs",
+         "value": "{\"part\": \"legs\", \"isLegs\": \"self:effect:wither-away\"}"
+        },
+        {
+         "label": "Torso",
+         "value": "{\"part\": \"torso\", \"isTorso\": \"self:effect:wither-away\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.witherAwaySecondPart",
+      "valueType": "object",
+      "value": {
+       "prompt": "On a critical failure, select a second part.",
+       "choices": [
+        {
+         "label": "None (not a critical failure)",
+         "value": "{\"part\": \"none\"}"
+        },
+        {
+         "label": "Arms",
+         "value": "{\"part\": \"arms\", \"isArms\": \"self:effect:wither-away\"}"
+        },
+        {
+         "label": "Head",
+         "value": "{\"part\": \"head\", \"isHead\": \"self:effect:wither-away\"}"
+        },
+        {
+         "label": "Legs",
+         "value": "{\"part\": \"legs\", \"isLegs\": \"self:effect:wither-away\"}"
+        },
+        {
+         "label": "Torso",
+         "value": "{\"part\": \"torso\", \"isTorso\": \"self:effect:wither-away\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "allPenalty-status",
+      "field": "str",
+      "valueType": "number",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.witherAwayPart.isArms",
+          "@record.data.effects.witherAwaySecondPart.isArms"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "damagePenalty-status",
+      "field": "str",
+      "valueType": "number",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.witherAwayPart.isArms",
+          "@record.data.effects.witherAwaySecondPart.isArms"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "allPenalty-status",
+      "field": "cha",
+      "valueType": "number",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.witherAwayPart.isHead",
+          "@record.data.effects.witherAwaySecondPart.isHead"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "allPenalty-status",
+      "field": "int",
+      "valueType": "number",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.witherAwayPart.isHead",
+          "@record.data.effects.witherAwaySecondPart.isHead"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "allPenalty-status",
+      "field": "wis",
+      "valueType": "number",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.witherAwayPart.isHead",
+          "@record.data.effects.witherAwaySecondPart.isHead"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "speedPenalty-status",
+      "field": "all-speeds",
+      "valueType": "number",
+      "value": "10",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.witherAwayPart.isLegs",
+          "@record.data.effects.witherAwaySecondPart.isLegs"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "weakness",
+      "field": "",
+      "valueType": "string",
+      "value": "slashing 10",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "@record.data.effects.witherAwayPart.isTorso",
+          "@record.data.effects.witherAwaySecondPart.isTorso"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "868a48d535c29c643b08a285",
+  "name": "Zealous Inevitability",
+  "why": "\"a status penalty to their saving throws against divine spells equal to their doomed value\": the value wasn't read",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": "@actor.conditions.doomed.value"
+   },
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "item:trait:divine",
+      "magical",
+      "self:condition:doomed"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cb3937e996cf8e1db1aaff46",
+  "name": "Harvest Blood",
+  "why": "\"+1 circumstance bonus to saving throws against that creature's spells\": a save against a spell doesn't have the option it waited on",
+  "ops": [
+   {
+    "set": "rules[2].data",
+    "to": {
+     "predicate": [
+      "magical",
+      "origin:mark:harvest-blood"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Spilled Secrets",
+  "from": "",
+  "why": "\"Any creature that speaks within this aura must succeed at a DC 34 Will save\": it shared a nameless effect with another creature's aura",
+  "record": {
+   "description": "<p>A creature that speaks within the 60-foot aura must succeed at a Will save or divulge some kind of secret instead.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "60",
+      "color": "#26D88E",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/unholy/silhouette-robe-evil-power.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Bond with Mortals",
+  "from": "",
+  "why": "\"increase their current and maximum Hit Points by 10 and gain a +2 status bonus to their attack and damage rolls, as well as to skill checks they make using Deception, Stealth, or Thievery\"",
+  "record": {
+   "description": "<p>Your current and maximum Hit Points increase by 10, and you gain a +2 status bonus to your attack and damage rolls, and to skill checks you make using Deception, Stealth, or Thievery, while the bond lasts.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "hitpoints",
+     "field": "",
+     "valueType": "number",
+     "value": "10"
+    },
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "valueType": "number",
+     "value": "2"
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "",
+     "valueType": "number",
+     "value": "2"
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "deception",
+     "valueType": "number",
+     "value": "2"
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "stealth",
+     "valueType": "number",
+     "value": "2"
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "thievery",
+     "valueType": "number",
+     "value": "2"
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/telepathic-bond.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Bloodboils",
+  "from": "",
+  "why": "\"gain weakness 10 to physical damage for 1 day\"",
+  "record": {
+   "description": "<p>You have weakness 10 to physical damage for 1 day, as the boils explode messily each time you sustain another wound. The disease also ends if you receive magical healing that brings you to your Hit Point maximum.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "weakness",
+     "field": "",
+     "valueType": "string",
+     "value": "physical 10"
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/boil-blood.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Nightmare Cocoon",
+  "from": "",
+  "why": "\"imparts a -2 circumstance penalty to any Will saves the target attempts against the Weaver's spells until the beginning of the Weaver's next turn\"",
+  "record": {
+   "description": "<p>You take a –2 circumstance penalty to any Will saves you attempt against the Weaver's spells until the beginning of the Weaver's next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "will",
+     "valueType": "number",
+     "value": "2",
+     "data": {
+      "predicate": [
+       "magical"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/control/fear-fright-mask-orange.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Change Shape (Sublime Breath)",
+  "from": "",
+  "why": "\"the observer gains a +1 circumstance bonus to Crafting and Performance checks and takes a -1 circumstance penalty to Will saves against the sublime breath or to any check or DC that would attempt to capture or restrain them\"",
+  "record": {
+   "description": "<p>While you can observe the sublime breath in this shape, you gain a +1 circumstance bonus to Crafting and Performance checks and take a –1 circumstance penalty to Will saves against the sublime breath and to any check that would attempt to capture or restrain them.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "crafting",
+     "valueType": "number",
+     "value": "1"
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "performance",
+     "valueType": "number",
+     "value": "1"
+    },
+    {
+     "type": "savePenalty-circumstance",
+     "field": "will",
+     "valueType": "number",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "environment:against-the-sublime-breath"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-circumstance",
+     "field": "athletics",
+     "valueType": "number",
+     "value": "1",
+     "data": {
+      "predicate": [
+       "action:grapple",
+       "environment:against-the-sublime-breath"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/divine-inspiration.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Change Shape (Immortal Trickster)",
+  "from": "",
+  "why": "\"his Speed increases to 35 feet, and he gains a bite\"; \"In raven form, he is Tiny, gains a fly Speed of 25 feet, and gains a beak\": the ability had no form to choose",
+  "record": {
+   "description": "<p>You take the shape of a coyote, fox, or raven. You lose your innate spells, attacks, and special actions, but your statistics don't otherwise change and you can still speak.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.changeShapeImmortalTrickster",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select a shape.",
+      "choices": [
+       {
+        "label": "Coyote",
+        "value": "{\"size\": \"small\", \"speed\": \"35 feet\", \"attacks\": [{\"_id\": \"coyote-bite\", \"name\": \"Bite\", \"unidentifiedName\": \"Bite\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/default-icons/melee.svg\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 23, \"strike1\": \"Strike +23\", \"strike2\": \"+18 (MAP -5)\", \"strike3\": \"+13 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"coyote-bite-damage-1\", \"name\": \"Bite\", \"unidentifiedName\": \"Bite\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d6\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 4}}], \"damage\": \"2d6+4 piercing\", \"damageTooltip\": \"Roll 2d6+4 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d6+4 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       },
+       {
+        "label": "Fox",
+        "value": "{\"size\": \"tiny\", \"speed\": \"35 feet\", \"attacks\": [{\"_id\": \"fox-bite\", \"name\": \"Bite\", \"unidentifiedName\": \"Bite\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/default-icons/melee.svg\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 23, \"strike1\": \"Strike +23\", \"strike2\": \"+18 (MAP -5)\", \"strike3\": \"+13 (MAP -10)\", \"traits\": [\"Unarmed\"], \"damageRolls\": [{\"_id\": \"fox-bite-damage-1\", \"name\": \"Bite\", \"unidentifiedName\": \"Bite\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d6\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 4}}], \"damage\": \"2d6+4 piercing\", \"damageTooltip\": \"Roll 2d6+4 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d6+4 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       },
+       {
+        "label": "Raven",
+        "value": "{\"size\": \"tiny\", \"speed\": \"30 feet, Fly 25 feet\", \"attacks\": [{\"_id\": \"raven-beak\", \"name\": \"Beak\", \"unidentifiedName\": \"Beak\", \"recordType\": \"npc_attacks\", \"identified\": true, \"icon\": \"GiBarbedNails\", \"portrait\": \"/icons/fantasy/unarmed-attacks/beak.webp\", \"data\": {\"weaponType\": \"Melee\", \"bonus\": 23, \"strike1\": \"Strike +23\", \"strike2\": \"+19 (MAP -4)\", \"strike3\": \"+15 (MAP -8)\", \"traits\": [\"Agile\", \"Unarmed\"], \"damageRolls\": [{\"_id\": \"raven-beak-damage-1\", \"name\": \"Beak\", \"unidentifiedName\": \"Beak\", \"recordType\": \"damageRolls\", \"identified\": true, \"data\": {\"formula\": \"2d4\", \"type\": \"piercing\", \"category\": \"\", \"modifier\": 4}}], \"damage\": \"2d4+4 piercing\", \"damageTooltip\": \"Roll 2d4+4 piercing damage\", \"critical\": \"Critical\", \"criticalTooltip\": \"Roll 2 x (2d4+4 piercing) damage\", \"attackEffects\": [], \"attackEffectsLabel\": \"\"}, \"fields\": {\"strike1\": {\"hidden\": false}, \"strike2\": {\"hidden\": false}, \"strike3\": {\"hidden\": false}, \"critical\": {\"hidden\": false}, \"damage\": {\"hidden\": false}}}]}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "override",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "size": "@record.data.effects.changeShapeImmortalTrickster.size",
+      "speed": "@record.data.effects.changeShapeImmortalTrickster.speed",
+      "attacks": "@record.data.effects.changeShapeImmortalTrickster.attacks"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/abilities/wolf-howl-moon-white.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Absorb Shadows",
+  "from": "",
+  "why": "\"You gain a number of temporary Hit Points equal to four times the effect's counteract rank. These temporary Hit Points last for 1 hour\"",
+  "record": {
+   "description": "<p>You gain a number of temporary Hit Points equal to four times the effect's counteract rank. If the effect was causing darkness, that darkness is counteracted within 15 feet of you for as long as you have them.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.absorbShadows",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select the effect's counteract rank.",
+      "choices": [
+       {
+        "label": "1",
+        "value": 1
+       },
+       {
+        "label": "2",
+        "value": 2
+       },
+       {
+        "label": "3",
+        "value": 3
+       },
+       {
+        "label": "4",
+        "value": 4
+       },
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "{4*@record.data.effects.absorbShadows}"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/weapons/polearms/spear-ice-crystal-blue.webp"
+  }
+ }
+]

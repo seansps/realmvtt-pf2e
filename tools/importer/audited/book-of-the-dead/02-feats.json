@@ -1,0 +1,1137 @@
+[
+ {
+  "new": "effects",
+  "name": "Brains!",
+  "from": "879ce1a7cda1cecc71afbe2e",
+  "why": "\"You gain a +1 status bonus on skill checks to Recall Knowledge for 1 hour\"",
+  "record": {
+   "description": "<p>You gain a +1 status bonus on skill checks to Recall Knowledge for 1 hour. If the humanoid had a higher modifier to the skill check you're using than you do, the status bonus increases to +2.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.brains",
+     "valueType": "object",
+     "value": {
+      "prompt": "Was the humanoid's modifier to the skill higher than yours?",
+      "choices": [
+       {
+        "label": "No (+1)",
+        "value": 1
+       },
+       {
+        "label": "Yes (+2)",
+        "value": 2
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": "@record.data.effects.brains",
+     "data": {
+      "predicate": [
+       "action:recall-knowledge"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Feverish Enzymes",
+  "from": "160979be26c6d3935d97b33c",
+  "why": "\"the target halves any healing it receives until the start of your next turn\"",
+  "record": {
+   "description": "<p>You halve any healing you receive. You or an adjacent ally can spend two Interact actions to squeeze the enzymes from the wound and remove the effect.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Feverish Enzymes (Satiated)",
+  "from": "160979be26c6d3935d97b33c",
+  "why": "\"boost your enzymes, increasing the duration to 1 minute\"",
+  "record": {
+   "description": "<p>You halve any healing you receive. You or an adjacent ally can spend two Interact actions to squeeze the enzymes from the wound and remove the effect.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Frightful Aura (In the Aura)",
+  "from": "ef9d332a29cabcfae08f5b4d",
+  "why": "\"The aura is a 15-foot emanation\": it had no aura",
+  "record": {
+   "description": "<p>You're in the Frightful Aura aura. An enemy that enters or ends its turn in the aura must attempt a Will save against the higher of the lich's spell DC or class DC: frightened 1 on a failure, frightened 2 on a critical failure. A creature that succeeds is temporarily immune for 1 minute.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Frightful Aura",
+  "from": "ef9d332a29cabcfae08f5b4d",
+  "why": "\"The aura is a 15-foot emanation\": it had no aura",
+  "record": {
+   "description": "<p>Aura (15 feet) from Frightful Aura.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "15",
+      "color": "#39c5bb",
+      "faction": "enemy",
+      "effectId": "dce9389eb1dc66e3b1444976"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mummy's Despair (In the Aura)",
+  "from": "ef9d332a29cabcfae08f5b4d",
+  "why": "\"You gain an aura of despair in a 30-foot emanation lasting 5 rounds\": it had no aura",
+  "record": {
+   "description": "<p>You're in the Mummy's Despair aura. A creature that enters or begins its turn in the aura must succeed at a Will save against the higher of the mummy's class DC or spell DC or be frightened 1 (frightened 2 on a critical failure). A creature that succeeds at the save is temporarily immune for 10 minutes.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Mummy's Despair",
+  "from": "ef9d332a29cabcfae08f5b4d",
+  "why": "\"You gain an aura of despair in a 30-foot emanation lasting 5 rounds\": it had no aura",
+  "record": {
+   "description": "<p>Aura (30 feet) from Mummy's Despair.</p>",
+   "duration": 5,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "30",
+      "color": "#39c5bb",
+      "faction": "all",
+      "effectId": "c90f39c11c947d232c37dd7a"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Ghost Flight",
+  "from": "2ad1007e337e9a54a4be17a7",
+  "why": "\"For 10 minutes, your fly Speed doesn't restrict you to only a few inches off the ground\"",
+  "record": {
+   "description": "<p>Your fly Speed doesn't restrict you to only a few inches off the ground, allowing you to travel to any height you choose.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Unlimited Ghost Flight",
+  "from": "5368e3614ded31b95126b3ae",
+  "why": "\"you gain a +10-foot status bonus to your fly Speed for 10 minutes\"",
+  "record": {
+   "description": "<p>You gain a +10-foot status bonus to your fly Speed.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedBonus-status",
+     "field": "fly",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Safeguard Soul",
+  "from": "a1cfc2d6d14a042c0f4e0789",
+  "why": "\"While your spiral is glowing, your allies in the light of the spiral gain this benefit as well\"",
+  "record": {
+   "description": "<p>While your spiral is glowing, your allies in its light gain the benefit of Safeguard Soul.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.safeguardSoulLight",
+     "valueType": "object",
+     "value": {
+      "prompt": "How far does your spiral shine?",
+      "choices": [
+       {
+        "label": "10 feet",
+        "value": 10
+       },
+       {
+        "label": "20 feet (two other Soul Warden feats)",
+        "value": 20
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "{@record.data.effects.safeguardSoulLight}",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "9ae359ead20189d5523cca98"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Light: Soul Warden Dedication (Two Feats)",
+  "from": "4319e4a28a8cf2b147f82a5b",
+  "why": "\"When you have at least two other feats from this archetype, the spiral glows with bright light in a 10-foot radius (and dim light for the next 10 feet)\"",
+  "record": {
+   "description": "<p>Light (10 ft. bright, 20 ft. dim) from Soul Warden Dedication, when you have at least two other feats from this archetype.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "20",
+      "intensity": 3,
+      "color": "#0056a1",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Storm Shroud",
+  "from": "023b22fc5eac425314ed2762",
+  "why": "\"You become Concealed for 1 minute\"",
+  "record": {
+   "description": "<p>You are concealed for 1 minute. You can't use this concealment to Hide or Sneak.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Well-Armed",
+  "from": "6accde2aec407863797c8160",
+  "why": "\"increasing your reach by 5 feet for any one-handed weapon held in that arm\"",
+  "record": {
+   "description": "<p>You wield your removed arm in the other one, increasing your reach by 5 feet for any one-handed weapon held in that arm. You don't have a free hand while holding the arm.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Reach",
+     "data": {
+      "predicate": [
+       "item:melee",
+       "item:hands-held:1",
+       {
+        "not": "item:category:unarmed"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "bc70f1add322cbcc868e0f19",
+  "name": "Accursed Touch",
+  "why": "\"When you critically hit with a fist Strike\": the default fist is named Strike, which the rule didn't match",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.field",
+    "to": "strike-damage"
+   },
+   {
+    "set": "data.modifiers[2].data.field",
+    "to": "strike-damage"
+   },
+   {
+    "set": "data.modifiers[3].data.field",
+    "to": "strike-damage"
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "lte": [
+       "self:level",
+       13
+      ]
+     },
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "gte": [
+       "self:level",
+       14
+      ]
+     },
+     {
+      "not": {
+       "gte": [
+        "self:level",
+        20
+       ]
+      }
+     },
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     {
+      "gte": [
+       "self:level",
+       20
+      ]
+     },
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9d23c84a5508dda1a78f627b",
+  "name": "Channel Rot",
+  "why": "\"any melee weapon you wield instead of only your fist Strikes\": it doubled the fists' damage and noted ranged Strikes",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "item:slug:fist",
+        "item:slug:unarmed-strike",
+        "item:slug:strike"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "lte": [
+       "self:level",
+       13
+      ]
+     },
+     "item:melee",
+     {
+      "not": {
+       "or": [
+        "item:slug:fist",
+        "item:slug:unarmed-strike",
+        "item:slug:strike"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "gte": [
+       "self:level",
+       14
+      ]
+     },
+     {
+      "not": {
+       "gte": [
+        "self:level",
+        20
+       ]
+      }
+     },
+     "item:melee",
+     {
+      "not": {
+       "or": [
+        "item:slug:fist",
+        "item:slug:unarmed-strike",
+        "item:slug:strike"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     {
+      "gte": [
+       "self:level",
+       20
+      ]
+     },
+     "item:melee",
+     {
+      "not": {
+       "or": [
+        "item:slug:fist",
+        "item:slug:unarmed-strike",
+        "item:slug:strike"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "533f889167a0e05d99de146f",
+  "name": "Ankle Biter",
+  "why": "\"While you are Prone, you are always Taking Cover against ranged attacks, you ignore the status penalty on your attack rolls from being prone\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "armorClassBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": 4,
+     "predicate": [
+      "self:condition:prone",
+      "origin:item:ranged"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "self:condition:prone"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5822ef6837d672a7d8ba69d4",
+  "name": "Bone Missile",
+  "why": "\"2 extra void damage\", \"3 at 12th level and 4 at 19th level\": its formula didn't work out",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "ternary(gte(@actor.level,19),4,ternary(gte(@actor.level,12),3,2)) void"
+   }
+  ]
+ },
+ {
+  "id": "879ce1a7cda1cecc71afbe2e",
+  "name": "Brains!",
+  "why": "Its bonus lasts 1 hour and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Brains!"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d87a88da24e822f6d25d19c3",
+  "name": "Consecrated Aura",
+  "why": "\"must succeed at a Will save against your spell DC\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "21cf0aa4fef0ac528b8c5f9c",
+  "name": "Feast",
+  "why": "\"you gain a number of temporary Hit Points equal to half your level\"; \"You can instead choose to gain temporary Hit Points equal to double your level\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "feast:double"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "actionTempHp",
+     "modifierType": "none",
+     "field": "",
+     "value": "{floor(@actor.level/2)}",
+     "predicate": [
+      "action:feast",
+      {
+       "not": "feast:double"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "actionTempHp",
+     "modifierType": "none",
+     "field": "",
+     "value": "{2*@actor.level}",
+     "predicate": [
+      "action:feast",
+      "feast:double"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "160979be26c6d3935d97b33c",
+  "name": "Feverish Enzymes",
+  "why": "\"This attack deals void damage instead of its normal type\": it added a damage die",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.type",
+    "to": "weaponDamageType"
+   },
+   {
+    "set": "data.modifiers[0].data.field",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "void"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "feverish-enzymes",
+     "item:category:unarmed",
+     {
+      "or": [
+       "item:slug:claw",
+       "item:slug:jaws"
+      ]
+     }
+    ]
+   },
+   {
+    "remove": "data.modifiers[1]"
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Feverish Enzymes"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Feverish Enzymes (Satiated)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3a044ae9398da87879b50779",
+  "name": "Frightful Aura",
+  "why": "\"The aura is a 15-foot emanation\": it had no aura",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Frightful Aura"
+    }
+   },
+   {
+    "set": "data.auraEffect",
+    "to": {
+     "_id": "c32abb602440278219e4c466",
+     "name": "Aura: Frightful Aura"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7bfa891b4d3e92a2f7eaaf74",
+  "name": "Mummy's Despair",
+  "why": "\"You gain an aura of despair in a 30-foot emanation lasting 5 rounds\": it had no aura",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Mummy's Despair"
+    }
+   },
+   {
+    "set": "data.auraEffect",
+    "to": {
+     "_id": "25bd7de1995fb121deaf2f3d",
+     "name": "Aura: Mummy's Despair"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1d8e3cdb15c4966cea47e9f8",
+  "name": "Ghost Dedication",
+  "why": "\"Your unarmed attacks become magical and deal void damage instead of their normal type\"",
+  "ops": [
+   {
+    "set": "data.modifiers[6].data.type",
+    "to": "weaponDamageType"
+   },
+   {
+    "set": "data.modifiers[6].data.field",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[6].data.value",
+    "to": "void"
+   },
+   {
+    "set": "data.modifiers[6].data.predicate",
+    "to": [
+     "item:category:unarmed"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2ad1007e337e9a54a4be17a7",
+  "name": "Ghost Flight",
+  "why": "It lasts 10 minutes and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Ghost Flight"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5368e3614ded31b95126b3ae",
+  "name": "Unlimited Ghost Flight",
+  "why": "Its bonus lasts 10 minutes and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Unlimited Ghost Flight"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d5ba229d5abff5f9ef11d440",
+  "name": "Ghostly Resistance",
+  "why": "\"This resistance increases to 2 if the source is non-magical\"; \"At 10th level, the resistance increases to 2, or 4\": below 16th level the higher number was missing",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.field",
+    "to": "Custom"
+   },
+   {
+    "set": "data.modifiers[1].data.value",
+    "to": "ternary(gte(@actor.level,16),3,ternary(gte(@actor.level,10),2,1))"
+   },
+   {
+    "set": "data.modifiers[1].data.definition",
+    "to": "[\"item:magical\"]"
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[2].data.value",
+    "to": "ternary(gte(@actor.level,16),5,ternary(gte(@actor.level,10),4,2))"
+   },
+   {
+    "set": "data.modifiers[2].data.definition",
+    "to": "[{\"not\":\"item:magical\"}]"
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": ""
+   },
+   {
+    "remove": "data.modifiers[3]"
+   }
+  ]
+ },
+ {
+  "id": "9a72ae696a8c42399e9276ce",
+  "name": "Hand of the Lich",
+  "why": "\"it deals void damage instead of bludgeoning damage\": the default fist is named Strike, which the rule didn't match, and the void damage waited for an option nothing sets",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.type",
+    "to": "weaponDamageType"
+   },
+   {
+    "set": "data.modifiers[1].data.field",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[1].data.value",
+    "to": "void"
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.field",
+    "to": "strike-damage"
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     },
+     "target:mode:living"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a52dd8882e2a5022e323a7cc",
+  "name": "Macabre Virtuoso",
+  "why": "\"you gain a +2 circumstance bonus to your primary check\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "create-undead-ritual"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "create-undead-ritual"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "59eda864ad0a1ca2ce60ba23",
+  "name": "Skeleton Commander",
+  "why": "\"a +2 circumstance bonus to Religion checks for create undead rituals\": it waited for an option nothing sets",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "create-undead-ritual"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "create-undead-ritual"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6f4ece2514783cf43c52436e",
+  "name": "Mummy Dedication",
+  "why": "\"The damage die for your fist increases to 1d6\", \"loses the nonlethal trait\": the default fist is named Strike, which the rule didn't match",
+  "ops": [
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "118edafbf2ba282b1125a165",
+  "name": "Zombie Dedication",
+  "why": "\"Your fist loses the nonlethal trait\": the default fist is named Strike, which the rule didn't match",
+  "ops": [
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "or": [
+       "item:slug:fist",
+       "item:slug:unarmed-strike",
+       "item:slug:strike"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "195c0594316115c59a2ccd35",
+  "name": "Necromancer's Visage",
+  "why": "\"it must attempt a Will save against your spell DC\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "e030a09cc1d9f71ce9a81bd3",
+  "name": "Nocturnal Kindred",
+  "why": "\"a +1 circumstance bonus to Make an Impression on such animals\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 1,
+     "predicate": [
+      "action:make-an-impression",
+      "target:trait:animal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a1cfc2d6d14a042c0f4e0789",
+  "name": "Safeguard Soul",
+  "why": "\"your allies in the light of the spiral gain this benefit\": it had no aura",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Aura: Safeguard Soul"
+    }
+   },
+   {
+    "set": "data.auraEffect",
+    "to": {
+     "_id": "2a470a9af7f80d4dba16f379",
+     "name": "Aura: Safeguard Soul"
+    }
+   }
+  ]
+ },
+ {
+  "id": "262054b7afb3f2e740ec6edb",
+  "name": "Slayer's Strike",
+  "why": "\"Any further Strikes you make against the same creature ... deal extra vitality damage equal to the number of weapon dice\"",
+  "ops": [
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "7600122588510e4d860b0b83",
+      "name": "Further Strikes",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "slayers-strike:further",
+       "group": ""
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount vitality",
+     "predicate": [
+      "slayers-strike:further",
+      {
+       "not": "slayers-strike"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "e3f7a64fa8e2112d1dded7c6",
+  "name": "Soul Warden Dedication",
+  "why": "The spiral shines farther with two other feats",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Light: Soul Warden Dedication (Two Feats)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "023b22fc5eac425314ed2762",
+  "name": "Storm Shroud",
+  "why": "It lasts 1 minute and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Storm Shroud"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5baa7151c31e75cd7f4079fd",
+  "name": "Terrain Form",
+  "why": "\"with the effects of the gaseous form spell\"",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Spell Effect: Vapor Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "39b58245d39c40300d570fe2",
+  "name": "Undead Slayer Dedication",
+  "why": "\"You become trained in two Lore skills, each about a specific type of undead\"",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your first Lore skill, about a specific type of undead",
+     "isTextInput": true,
+     "flag": "undeadLore1"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "{flag:undeadLore1} Lore",
+     "rank": "1"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your second Lore skill, about a specific type of undead",
+     "isTextInput": true,
+     "flag": "undeadLore2"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "{flag:undeadLore2} Lore",
+     "rank": "1"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6accde2aec407863797c8160",
+  "name": "Well-Armed",
+  "why": "Its reach lasts and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Well-Armed"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5648c9842777a150278dbe8",
+  "name": "Lich Dedication",
+  "why": "\"You gain a unique Soul Cage\"",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "items",
+     "name": "Soul Cage"
+    }
+   }
+  ]
+ }
+]

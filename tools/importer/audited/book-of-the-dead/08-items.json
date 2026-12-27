@@ -1,0 +1,216 @@
+[
+ {
+  "new": "effects",
+  "name": "Bottled Sunlight",
+  "from": "ae0c9812cf8be59e0054e758",
+  "why": "\"For 1 hour, the bottle sheds bright light in a 20-foot radius (and dim light to the next 40 feet)\"",
+  "record": {
+   "description": "<p>The bottle sheds bright light in a 20-foot radius (and dim light to the next 40 feet).</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "60",
+      "intensity": 3,
+      "color": "#ffe9a0",
+      "flicker": 0,
+      "falloff": 0.67,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Ectoplasmic Tracer",
+  "from": "73a9309e7aa479f34a925476",
+  "why": "\"This marks any incorporeal creatures in the cone for 1d4 days\"",
+  "record": {
+   "description": "<p>You're marked by an ectoplasmic tracer for 1d4 days. Anyone attempting to Track you gains a +2 item bonus to the check. Removing it takes 10 minutes.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "id": "ae0c9812cf8be59e0054e758",
+  "name": "Bottled Sunlight (Lesser)",
+  "why": "Its light lasts 1 hour and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Bottled Sunlight"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5aeaf96454fcd25faa1a65d",
+  "name": "Bottled Sunlight (Moderate)",
+  "why": "Its light lasts 1 hour and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Bottled Sunlight"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bf279dabe59415537fc1c4cf",
+  "name": "Bottled Sunlight (Greater)",
+  "why": "Its light lasts 1 hour and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Bottled Sunlight"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5a94eb769a795b3f987e3d47",
+  "name": "Bottled Sunlight (Major)",
+  "why": "Its light lasts 1 hour and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Bottled Sunlight"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3bf4d77287ae525ffe28544e",
+  "name": "Dawnlight",
+  "why": "\"spell attack roll and counteract modifier are +7\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+7",
+    "kind": "roll",
+    "formula": "1d20+7"
+   }
+  ]
+ },
+ {
+  "id": "38a21161587c6667bdb4ac61",
+  "name": "Dawnlight (Greater)",
+  "why": "\"spell attack roll and counteract modifier are +13\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+13",
+    "kind": "roll",
+    "formula": "1d20+13"
+   }
+  ]
+ },
+ {
+  "id": "5bd638a275633d342e74a8b7",
+  "name": "Dawnlight (Major)",
+  "why": "\"spell attack roll and counteract modifier are +18\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+18",
+    "kind": "roll",
+    "formula": "1d20+18"
+   }
+  ]
+ },
+ {
+  "id": "73a9309e7aa479f34a925476",
+  "name": "Ectoplasmic Tracer",
+  "why": "The mark lasts 1d4 days and had no effect to apply",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ectoplasmic Tracer"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cf006ccc8c0138536010beec",
+  "name": "Final Rest",
+  "why": "\"greater striking silver longsword\"",
+  "ops": [
+   {
+    "set": "data.material",
+    "to": {
+     "type": "silver",
+     "grade": "high"
+    }
+   }
+  ]
+ },
+ {
+  "id": "79211be713d81f536084904c",
+  "name": "Grim Ring",
+  "why": "\"a secret Perception check for you against the undead's Stealth or Deception DC, as appropriate, with a +2 item bonus\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "modifierType": "item",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "target:trait:undead",
+      {
+       "or": [
+        "action:seek",
+        "action:sense-motive"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "35365eeb06c02a8c77abf7d6",
+  "name": "Lady's Chalice",
+  "why": "\"it deals 2d6 spirit damage and 2 spirit splash damage\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "2d6 spirit damage",
+    "kind": "damage",
+    "formula": "2d6 spirit"
+   },
+   {
+    "button": "data.description",
+    "find": "2 spirit splash damage",
+    "kind": "damage",
+    "formula": "2 spirit"
+   }
+  ]
+ },
+ {
+  "id": "de5c15560235a6d0a5c65988",
+  "name": "Life Salt",
+  "why": "\"life salt deals 1 persistent vitality damage\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1 persistent vitality damage",
+    "kind": "damage",
+    "formula": "1 vitality",
+    "damageKind": "persistent"
+   }
+  ]
+ }
+]

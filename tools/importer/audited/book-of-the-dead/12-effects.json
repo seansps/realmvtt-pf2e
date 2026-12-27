@@ -1,0 +1,340 @@
+[
+ {
+  "new": "effects",
+  "name": "Accelerating Inquest (Target)",
+  "from": "d0652056e9883915394de46a",
+  "why": "\"a +2 circumstance bonus to AC against that creature\": the mark goes on the creature, the bonus on the raw nerve",
+  "record": {
+   "description": "<p>The raw nerve that probed you gains a +2 circumstance bonus to AC against you until the start of its next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "field": "",
+     "value": "accelerating-inquest",
+     "valueType": "string"
+    }
+   ]
+  }
+ },
+ {
+  "id": "d0652056e9883915394de46a",
+  "name": "Accelerating Inquest",
+  "why": "The mark and the bonus were on one creature, so the bonus never counted; \"until the start of the raw nerve's next turn\"",
+  "ops": [
+   {
+    "remove": "rules[0]"
+   }
+  ]
+ },
+ {
+  "id": "3da74bc47ab1eebcbc6ab26c",
+  "name": "Raw Nerve",
+  "why": "Accelerating Inquest needs its mark on the target",
+  "ops": [
+   {
+    "push": "data.actions[Accelerating Inquest].data.effects",
+    "row": {
+     "name": "Accelerating Inquest (Target)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d55d8b75b445f786d3f18f13",
+  "name": "Aura: Tortured Gaze",
+  "why": "\"30 foot or 60 foot if the tormented is at 125 HP or lower\": it had 10",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.torturedGaze",
+      "valueType": "object",
+      "value": {
+       "prompt": "Tortured Gaze",
+       "choices": [
+        {
+         "label": "30 feet",
+         "value": 30
+        },
+        {
+         "label": "60 feet (125 HP or lower)",
+         "value": 60
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "{@record.data.effects.torturedGaze}",
+       "color": "#39c5bb",
+       "faction": "all",
+       "effectId": "79bff4fca8806772b26c0afd"
+      }
+     }
+    ]
+   },
+   {
+    "mend": "description",
+    "find": "10 feet",
+    "to": "30 or 60 feet",
+    "reason": "the converter wrote its own wrong range"
+   }
+  ]
+ },
+ {
+  "id": "a6681311f8cd7cac31b4900f",
+  "name": "Corpse Stench (In the Aura)",
+  "why": "\"While within the aura, the creature takes a -2 circumstance penalty to saves against disease and to recover from the sickened condition\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:disease",
+         "action:retch"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "b1ff1bf724ade2ad84b43121",
+  "name": "Field of Undeath (20 ft) (In the Aura)",
+  "why": "\"Allies within the aura who have void healing gain fast healing 2\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "fastHealing",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "self:negative-healing"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "b5dc23f53f1cb8f52d047067",
+  "name": "Field of Undeath (40 ft) (In the Aura)",
+  "why": "\"Allies within the aura who have void healing gain fast healing 4\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "fastHealing",
+     "field": "",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "self:negative-healing"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "4319e4a28a8cf2b147f82a5b",
+  "name": "Light: Soul Warden Dedication",
+  "why": "\"shedding dim blue light in a 10-foot radius\": it had 20",
+  "ops": [
+   {
+    "set": "rules[0].value.range",
+    "to": "10"
+   },
+   {
+    "mend": "description",
+    "find": "20 ft. dim",
+    "to": "10 ft. dim",
+    "reason": "the converter wrote its own wrong range"
+   }
+  ]
+ },
+ {
+  "id": "4bc7ae2e059a92f7937bb6ea",
+  "name": "Mystery Ingredients (In the Aura)",
+  "why": "\"a -2 status penalty to checks to Identify Alchemy, Recall Knowledge about alchemical subjects\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "skillPenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:identify-alchemy"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "skillPenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:recall-knowledge",
+       "target:trait:alchemical"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "a8397adc7a41dd4f7545e706",
+  "name": "Parry Dance",
+  "why": "\"until the end of their next turn\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   }
+  ]
+ },
+ {
+  "id": "9ae359ead20189d5523cca98",
+  "name": "Safeguard Soul",
+  "why": "\"death effects, possession effects, and effects that attempt to manipulate or steal your soul\"",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "item:trait:death",
+        "item:trait:possession",
+        "item:trait:soul"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c517468a0eebca29c5303ee1",
+  "name": "Shadow Rapier",
+  "why": "\"changing the damage type to void. This shadow-shrouded rapier has a reach of 30 feet\": it added 1d6 damage",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "weaponDamageType",
+      "field": "",
+      "value": "void",
+      "data": {
+       "predicate": [
+        "item:slug:rapier"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e73db22b794cbc7c3f099f1e",
+  "name": "Spell Effect: Hallowed Ground",
+  "why": "\"undead creatures have weakness 1 to vitality damage\": it waited for an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "self:trait:undead"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "075231b1ece407197e2d37d1",
+  "name": "Spiral Sworn",
+  "why": "\"Spells you cast from spell slots gain a status bonus to damage against these creatures\": it waited for an option nothing sets",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "item:spell-slot",
+      "target:mode:undead"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2d72f66e8e3f490e1980302",
+  "name": "Undying Conviction",
+  "why": "\"Undead creatures under your control ... gain a +2 status bonus to saving throws to resist vitality damage\": every ally got it",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "self:trait:undead",
+      "self:effect:under-control",
+      {
+       "or": [
+        "vitality",
+        "item:trait:vitality"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "self:trait:undead",
+      "self:effect:under-control",
+      "inflicts:controlled"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026ce847cc1ce7a394d7b66",
+  "name": "Wear Skin",
+  "why": "\"a +4 status bonus to its Deception DC\"",
+  "ops": [
+   {
+    "set": "rules[0].type",
+    "to": "saveDCBonus-status"
+   }
+  ]
+ }
+]

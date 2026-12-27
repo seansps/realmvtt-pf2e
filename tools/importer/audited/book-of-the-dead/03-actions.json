@@ -1,0 +1,92 @@
+[
+ {
+  "id": "4c0e2acf65a89f138a043d54",
+  "name": "Slayer's Identification",
+  "why": "\"with a +1 circumstance bonus. If you're a master in the skill you're using to Recall Knowledge, you gain a +2 circumstance bonus instead\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "slayers-identification"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "slayers-identification",
+      "action:recall-knowledge"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "slayers-identification",
+      "action:recall-knowledge",
+      {
+       "or": [
+        "proficiency:master",
+        "proficiency:legendary"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "3fc412f586e8c1e98ef73bd9",
+  "name": "Undead",
+  "why": "\"is immune to death effects, disease, poison, and Unconscious\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Death Effects",
+     "value": ""
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Disease",
+     "value": ""
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Poison",
+     "value": ""
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Unconscious",
+     "value": ""
+    }
+   }
+  ]
+ }
+]

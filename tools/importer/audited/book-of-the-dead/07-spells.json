@@ -1,0 +1,89 @@
+[
+ {
+  "new": "effects",
+  "name": "Spell Effect: Eyes of the Dead",
+  "from": "0adb457ed8cce52c581f4e1c",
+  "why": "\"This lack of awareness makes you Off-Guard\" for the duration",
+  "record": {
+   "description": "<p>You perceive through the target's senses. You're off-guard, and you can't take actions with the attack or move traits or cast spells.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "0adb457ed8cce52c581f4e1c",
+  "name": "Eyes of the Dead",
+  "why": "\"The range increases to 100 miles and the duration to sustained up to 10 minutes\": the heightening was only text",
+  "ops": [
+   {
+    "set": "data.heightening",
+    "to": [
+     {
+      "_id": "1e1bacfdc12fb5460cf7e913",
+      "name": "Heightening",
+      "unidentifiedName": "Heightening",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "type": "fixed",
+       "levels": [
+        {
+         "_id": "054f7dee6db2454796fe9b1f",
+         "name": "Rank 6",
+         "unidentifiedName": "Rank 6",
+         "recordType": "records",
+         "identified": true,
+         "data": {
+          "rank": 6,
+          "level": 6,
+          "range": "100 miles",
+          "duration": "10 minutes"
+         }
+        }
+       ]
+      },
+      "fields": {
+       "intervalBox": {
+        "hidden": true
+       },
+       "levelsBox": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b96d0c3f141cdc9ed7942687",
+  "name": "Shambling Horror",
+  "why": "The spell raises a corpse and makes no attack roll: it had an attack against AC",
+  "ops": [
+   {
+    "set": "data.defense",
+    "to": {
+     "passive": {
+      "statistic": ""
+     },
+     "save": null
+    }
+   },
+   {
+    "set": "data.defenseString",
+    "to": ""
+   }
+  ]
+ }
+]
