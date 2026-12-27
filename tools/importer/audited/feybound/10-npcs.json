@@ -1,0 +1,1396 @@
+[
+ {
+  "new": "effects",
+  "name": "Wild Ride",
+  "why": "\"Their land Speed becomes 90 feet until an hour passes, they stop moving, they enter an encounter, or they take damage\"",
+  "record": {
+   "description": "<p>Your land Speed is 90 feet. The effect ends if you stop moving, enter an encounter, or take damage.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "speedBonus",
+     "value": 50
+    }
+   ],
+   "portrait": "/icons/fantasy/environment/creatures/horse-white.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Curse of Fragility (Success)",
+  "why": "\"gains the puntzelken's weakness to bludgeoning damage and falling vulnerability\" for 1 round",
+  "record": {
+   "description": "<p>You have weakness 10 to bludgeoning damage, and you double any damage you take from falling before applying that weakness.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "weakness",
+     "value": "bludgeoning 10"
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/artifacts/cracked-mask-of-illusions.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Curse of Fragility (Failure)",
+  "why": "\"gains the puntzelken's weakness to bludgeoning damage and falling vulnerability\" for 24 hours",
+  "record": {
+   "description": "<p>You have weakness 10 to bludgeoning damage, and you double any damage you take from falling before applying that weakness.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "weakness",
+     "value": "bludgeoning 10"
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/artifacts/cracked-mask-of-illusions.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Curse of Fragility (Critical Failure)",
+  "why": "\"gains the puntzelken's weakness to bludgeoning damage and falling vulnerability\" for 1 week",
+  "record": {
+   "description": "<p>You have weakness 10 to bludgeoning damage, and you double any damage you take from falling before applying that weakness.</p>",
+   "duration": 7,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "weakness",
+     "value": "bludgeoning 10"
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/artifacts/cracked-mask-of-illusions.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soul Theft (Queen)",
+  "why": "\"For 24 hours, she gains a +2 status bonus to that statistic, and the target takes a –2 status penalty to it\"",
+  "record": {
+   "description": "<p>You stole training from a soul: you gain a +2 status bonus to the chosen statistic for 24 hours.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.soulTheftQueen",
+     "value": {
+      "prompt": "Select the stolen statistic.",
+      "choices": [
+       {
+        "label": "Perception",
+        "value": "{\"value\": \"perception\", \"is_perception\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Attack modifier",
+        "value": "{\"value\": \"attack\", \"is_attack\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Acrobatics",
+        "value": "{\"value\": \"acrobatics\", \"is_acrobatics\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Arcana",
+        "value": "{\"value\": \"arcana\", \"is_arcana\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Athletics",
+        "value": "{\"value\": \"athletics\", \"is_athletics\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Crafting",
+        "value": "{\"value\": \"crafting\", \"is_crafting\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Deception",
+        "value": "{\"value\": \"deception\", \"is_deception\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Diplomacy",
+        "value": "{\"value\": \"diplomacy\", \"is_diplomacy\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Intimidation",
+        "value": "{\"value\": \"intimidation\", \"is_intimidation\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Medicine",
+        "value": "{\"value\": \"medicine\", \"is_medicine\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Nature",
+        "value": "{\"value\": \"nature\", \"is_nature\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Occultism",
+        "value": "{\"value\": \"occultism\", \"is_occultism\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Performance",
+        "value": "{\"value\": \"performance\", \"is_performance\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Religion",
+        "value": "{\"value\": \"religion\", \"is_religion\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Society",
+        "value": "{\"value\": \"society\", \"is_society\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Stealth",
+        "value": "{\"value\": \"stealth\", \"is_stealth\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Survival",
+        "value": "{\"value\": \"survival\", \"is_survival\": \"self:effect:soul-theft-queen\"}"
+       },
+       {
+        "label": "Thievery",
+        "value": "{\"value\": \"thievery\", \"is_thievery\": \"self:effect:soul-theft-queen\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "perceptionBonus-status",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_perception"
+      ]
+     }
+    },
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_attack"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "acrobatics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_acrobatics"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "arcana",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_arcana"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_athletics"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "crafting",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_crafting"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "deception",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_deception"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "diplomacy",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_diplomacy"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "intimidation",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_intimidation"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "medicine",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_medicine"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "nature",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_nature"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "occultism",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_occultism"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "performance",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_performance"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "religion",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_religion"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "society",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_society"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "stealth",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_stealth"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "survival",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_survival"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "thievery",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftQueen.is_thievery"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/aberrant/soul-siphon.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soul Theft (Target)",
+  "why": "\"For 24 hours, she gains a +2 status bonus to that statistic, and the target takes a –2 status penalty to it\"",
+  "record": {
+   "description": "<p>The queen sluagh stole your training: you take a –2 status penalty to the chosen statistic for 24 hours.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.soulTheftTarget",
+     "value": {
+      "prompt": "Select the stolen statistic.",
+      "choices": [
+       {
+        "label": "Perception",
+        "value": "{\"value\": \"perception\", \"is_perception\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Attack modifier",
+        "value": "{\"value\": \"attack\", \"is_attack\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Acrobatics",
+        "value": "{\"value\": \"acrobatics\", \"is_acrobatics\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Arcana",
+        "value": "{\"value\": \"arcana\", \"is_arcana\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Athletics",
+        "value": "{\"value\": \"athletics\", \"is_athletics\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Crafting",
+        "value": "{\"value\": \"crafting\", \"is_crafting\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Deception",
+        "value": "{\"value\": \"deception\", \"is_deception\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Diplomacy",
+        "value": "{\"value\": \"diplomacy\", \"is_diplomacy\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Intimidation",
+        "value": "{\"value\": \"intimidation\", \"is_intimidation\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Medicine",
+        "value": "{\"value\": \"medicine\", \"is_medicine\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Nature",
+        "value": "{\"value\": \"nature\", \"is_nature\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Occultism",
+        "value": "{\"value\": \"occultism\", \"is_occultism\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Performance",
+        "value": "{\"value\": \"performance\", \"is_performance\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Religion",
+        "value": "{\"value\": \"religion\", \"is_religion\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Society",
+        "value": "{\"value\": \"society\", \"is_society\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Stealth",
+        "value": "{\"value\": \"stealth\", \"is_stealth\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Survival",
+        "value": "{\"value\": \"survival\", \"is_survival\": \"self:effect:soul-theft-target\"}"
+       },
+       {
+        "label": "Thievery",
+        "value": "{\"value\": \"thievery\", \"is_thievery\": \"self:effect:soul-theft-target\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "perceptionPenalty-status",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_perception"
+      ]
+     }
+    },
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_attack"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "acrobatics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_acrobatics"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "arcana",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_arcana"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_athletics"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "crafting",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_crafting"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "deception",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_deception"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "diplomacy",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_diplomacy"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "intimidation",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_intimidation"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "medicine",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_medicine"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "nature",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_nature"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "occultism",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_occultism"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "performance",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_performance"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "religion",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_religion"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "society",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_society"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "stealth",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_stealth"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "survival",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_survival"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "thievery",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "@record.data.effects.soulTheftTarget.is_thievery"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/aberrant/soul-siphon.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Curse of Misery",
+  "why": "\"cursed for 1 minute. This curse imparts a –1 status penalty to a victim's AC and saving throws against the sangoi who cursed them\"",
+  "record": {
+   "description": "<p>You take a –1 status penalty to your AC and saving throws against the sangoi who cursed you. When you attempt the flat check to recover from persistent bleed damage, roll twice and take the worse result.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "armorClassPenalty-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "origin:trait:fey",
+       "origin:level:7"
+      ]
+     }
+    },
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "origin:sangoi"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/bloodmage/bloodmage-heart.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "That's New!",
+  "why": "\"granting the performer a +2 status bonus to Performance checks for 1 minute\"",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to Performance checks.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "performance",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/roaring-applause.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Hollow Heart Curse",
+  "why": "\"the victim is off-guard to sorrow stitchers and takes a –2 status penalty to attack rolls if they can see a sorrow stitcher\"",
+  "record": {
+   "description": "<p>You're immune to emotion effects, except those that cause fear or sorrow. You're off-guard to sorrow stitchers and take a –2 status penalty to attack rolls while you can see one.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassPenalty-circumstance",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "origin:trait:fey",
+       "origin:level:8"
+      ]
+     }
+    },
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "origin:sorrow-stitcher-in-sight"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/hollow-heart.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mycosomes",
+  "why": "\"is infected with their fungal mycosomes for 1 minute if it isn't already\"",
+  "record": {
+   "description": "<p>You're infected with fungal mycosomes and more susceptible to sporgouts' abilities.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [],
+   "portrait": "/icons/fantasy/skills/undead/toxic-mushroom.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Cruel Net",
+  "why": "\"the stooge's target is off-guard and takes a –10-foot circumstance penalty to its Speeds\"",
+  "record": {
+   "description": "<p>You're off-guard and take a –10-foot circumstance penalty to your Speeds until you Escape (DC 22) or the net is removed.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    },
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/environment/traps/grate-chainlink.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Wild Hunt Link (Wild Hunt Hound) (In the Aura)",
+  "why": "\"Other wild hunt creatures in the area, except wild hunt hounds, gain a constant See the Unseen innate spell\"",
+  "record": {
+   "description": "<p>You're linked to a wild hunt hound: if you're a wild hunt creature other than a hound, you can see the unseen.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "sense",
+     "value": "See Invisibility",
+     "data": {
+      "predicate": [
+       "self:trait:wild hunt",
+       {
+        "not": "self:effect:aura-wild-hunt-link-wild-hunt-hound"
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/aberrant/demon-hound-head.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Wild Hunt Link (Wild Hunt Hound)",
+  "why": "\"Other wild hunt creatures in the area ... gain a constant See the Unseen\": it had no aura; the archer, horse, huntsmaster and scout print 500 feet",
+  "record": {
+   "description": "<p>Other wild hunt creatures within 500 feet, except wild hunt hounds, gain a constant see the unseen.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "500",
+      "color": "#39c5bb",
+      "faction": "friend",
+      "effectId": "5ad9972aa7c53931411dd0e8"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/aberrant/demon-hound-head.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Boot on their Neck",
+  "why": "\"takes a –5-foot penalty to its Speed until the end of its next turn\"",
+  "record": {
+   "description": "<p>You take a –5-foot penalty to your Speed.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "value": 5
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/goblin/goblin-stomp.webp"
+  }
+ },
+ {
+  "id": "b3519c24a9cf951d1ee09a53",
+  "name": "Risen Fetch",
+  "why": "\"Regeneration 50 (Deactivated by Fire or Void)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 50 (Deactivated by Fire or Void)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "cabf2eb9743a6e181c4fd3e3",
+  "name": "Sard",
+  "why": "An affliction has its creature's level (19); Sard Venom had 0",
+  "ops": [
+   {
+    "set": "data.actions[Sard Venom].data.affliction.level",
+    "to": 19
+   }
+  ]
+ },
+ {
+  "id": "d3b1fc9f5f1d38872c1cc182",
+  "name": "Thrasfyr",
+  "why": "\"Regeneration 25 (Deactivated by Acid or Cold)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 25 (Deactivated by Acid or Cold)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "9df0ede52637a6e4686c763a",
+  "name": "Wild Hunt Horse",
+  "why": "Bleed damage is always persistent",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.damageRolls[0].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[0].data.damage",
+    "to": "1d8 persistent bleed + 3d10+11 bludgeoning"
+   },
+   {
+    "set": "data.attacks[0].data.damageTooltip",
+    "to": "Roll 1d8 persistent bleed + 3d10+11 bludgeoning damage"
+   },
+   {
+    "set": "data.attacks[0].data.criticalTooltip",
+    "to": "Roll 2 * (1d8 persistent bleed + 3d10+11 bludgeoning) damage"
+   }
+  ]
+ },
+ {
+  "id": "aedf18edf879c37b7e010178",
+  "name": "Oceanid Queen",
+  "why": "Change Shape: \"any Small or Medium humanoid form\": nothing turned the Small one on",
+  "ops": [
+   {
+    "set": "data.actions[(Nymph Queen) Change Shape].data.toggleOptions",
+    "to": [
+     {
+      "_id": "bcc0a17cd5e29c26d1846580",
+      "name": "Small Humanoid",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:humanoid-small",
+       "group": "shape"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "316c7fea4ced712ec25f5b66",
+  "name": "Summer Hora Queen",
+  "why": "Change Shape: \"any Small or Medium humanoid form\": nothing turned the Small one on",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.toggleOptions",
+    "to": [
+     {
+      "_id": "8b5b03f45e9da9bf0074e5b8",
+      "name": "Small Humanoid",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:humanoid-small",
+       "group": "shape"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1660b0938765a395e3fe0ec0",
+  "name": "Poludnica",
+  "why": "Sunstroke Haze: \"the emanation increases to 30 feet\": it offered the 10-foot aura twice; Master of the Fields: \"any checks to Earn Income\"",
+  "ops": [
+   {
+    "set": "data.actions[Sunstroke Haze].data.effects",
+    "to": [
+     {
+      "name": "Aura: Sunstroke Haze (10 ft)"
+     },
+     {
+      "name": "Aura: Sunstroke Haze (30 ft)"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Master of the Fields].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:subsist",
+       "action:earn-income"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cb402e757b88aacbf5b0d783",
+  "name": "Puka",
+  "why": "Wild Ride: \"Frequency once per day\"; \"Their land Speed becomes 90 feet\" (from 40)",
+  "ops": [
+   {
+    "set": "data.actions[Wild Ride].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   },
+   {
+    "push": "data.actions[Wild Ride].data.effects",
+    "row": {
+     "name": "Wild Ride"
+    }
+   }
+  ]
+ },
+ {
+  "id": "26a425b80fff2bec7cb7ed05",
+  "name": "Puntzelken",
+  "why": "Curse of Fragility: \"gains the puntzelken's weakness to bludgeoning damage\"",
+  "ops": [
+   {
+    "push": "data.actions[Curse of Fragility].data.effects",
+    "row": {
+     "name": "Curse of Fragility (Success)"
+    }
+   },
+   {
+    "push": "data.actions[Curse of Fragility].data.effects",
+    "row": {
+     "name": "Curse of Fragility (Failure)"
+    }
+   },
+   {
+    "push": "data.actions[Curse of Fragility].data.effects",
+    "row": {
+     "name": "Curse of Fragility (Critical Failure)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8cde00830d082c2d46ca09e0",
+  "name": "Queen Sluagh",
+  "why": "Soul Theft: \"she gains a +2 status bonus to that statistic, and the target takes a –2 status penalty to it\"; Ghostly Swoop: \"this resistance is doubled against non-magical damage\"",
+  "ops": [
+   {
+    "push": "data.actions[Soul Theft].data.effects",
+    "row": {
+     "name": "Soul Theft (Target)"
+    }
+   },
+   {
+    "push": "data.actions[Soul Theft].data.effects",
+    "row": {
+     "name": "Soul Theft (Queen)"
+    }
+   },
+   {
+    "set": "data.actions[Ghostly Swoop].data.modifiers[2].data.doubleVs",
+    "to": "non-magical"
+   }
+  ]
+ },
+ {
+  "id": "a606df83c90047ab83c0543d",
+  "name": "Sluagh Reaper",
+  "why": "Ghostly Swoop: \"this resistance is doubled against non-magical damage\"; Its list is \"Primal Innate Spells\", and its tradition was divine",
+  "ops": [
+   {
+    "set": "data.actions[Ghostly Swoop].data.modifiers[2].data.doubleVs",
+    "to": "non-magical"
+   },
+   {
+    "set": "data.spells[Primal Innate Spells].data.tradition",
+    "to": "Primal"
+   }
+  ]
+ },
+ {
+  "id": "1b9a4fb16d15f12138594e33",
+  "name": "Murderous Rhapsody",
+  "why": "\"is quickened for as long as they have these temporary Hit Points\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "d76a7550eeaaf770aa2b2f26"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "7cefd4a071f5b88bd87a8961",
+  "name": "Sangoi",
+  "why": "Curse of Misery: \"–1 status penalty to a victim's AC and saving throws\"",
+  "ops": [
+   {
+    "push": "data.actions[Curse of Misery].data.effects",
+    "row": {
+     "name": "Curse of Misery"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fe861303390abd86727af34b",
+  "name": "Seilenos",
+  "why": "\"+2 Status to All Saves vs. Fear\" gave +1; That's New!: \"+2 status bonus to Performance checks for 1 minute\"",
+  "ops": [
+   {
+    "set": "data.actions[+2 Status to All Saves vs. Fear].data.modifiers[0].data.value",
+    "to": "2"
+   },
+   {
+    "push": "data.actions[That's New!].data.effects",
+    "row": {
+     "name": "That's New!"
+    }
+   }
+  ]
+ },
+ {
+  "id": "793d014066bb8c57c04b8897",
+  "name": "Selkie",
+  "why": "Change Shape prints \"fist +14 (agile, finesse, nonlethal, unarmed), Damage 1d4+6 bludgeoning\"; its human form had no switch, and the seal form it starts in had no swim Speed; a destroyed coat makes edge of mourning \"2d6 mental damage instead of 1d6\"",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.toggleOptions",
+    "to": [
+     {
+      "_id": "075cf88880b03408c6ab1519",
+      "name": "Human",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:human",
+       "group": "shape"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Change Shape].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "change-shape:human"
+     }
+    ]
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "cedd791c21f04cfdaec1453f",
+     "name": "Fist",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+10 (MAP -4)",
+      "strike3": "+6 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "4f386c6ec4fba46af175b43c",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4+6",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d4+6 bludgeoning) damage",
+      "damage": "1d4+6 bludgeoning",
+      "damageTooltip": "Roll 1d4+6 bludgeoning damage",
+      "traits": [
+       "Agile",
+       "Finesse",
+       "Nonlethal",
+       "Unarmed"
+      ],
+      "traitsList": [
+       {
+        "_id": "37f866d4d8b392b641529fd0",
+        "name": "Agile",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "12fc73655568d1ca53b210db",
+        "name": "Finesse",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "3abdae7bdc1c6059a0041ff5",
+        "name": "Nonlethal",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "6befa40f7ffa50c80cbf0ea4",
+        "name": "Unarmed",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": "<p>In human form.</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.actions[Sealskin Coat].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6 mental",
+     "predicate": [
+      "sealskin-coat",
+      "item:slug:dagger"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b7980ab36b2926aa2e3a80c8",
+  "name": "Shadow Collector",
+  "why": "Sneak Attack: \"an additional 1d6 precision damage\"; it dealt 2d6",
+  "ops": [
+   {
+    "set": "data.actions[Sneak Attack].data.modifiers[0].data.value",
+    "to": "1d6 precision"
+   }
+  ]
+ },
+ {
+  "id": "50762327569d18824bed68aa",
+  "name": "Sorrow Stitcher",
+  "why": "Sneak Attack: \"an additional 1d6 precision damage\"; it dealt 2d6; Hollow Heart Curse: \"–2 status penalty to attack rolls\"",
+  "ops": [
+   {
+    "set": "data.actions[Sneak Attack].data.modifiers[0].data.value",
+    "to": "1d6 precision"
+   },
+   {
+    "push": "data.actions[Hollow Heart Curse].data.effects",
+    "row": {
+     "name": "Hollow Heart Curse"
+    }
+   }
+  ]
+ },
+ {
+  "id": "303c6181ad420f282225d6e1",
+  "name": "Sporgout",
+  "why": "Mycosomes: \"infected ... for 1 minute\", which Fungal Decomposition needs; its telepathy (100 feet) had no aura",
+  "ops": [
+   {
+    "push": "data.actions[Mycosomes].data.effects",
+    "row": {
+     "name": "Mycosomes"
+    }
+   },
+   {
+    "push": "data.actions[Telepathy].data.effects",
+    "row": {
+     "name": "Aura: Telepathy (100 feet)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "16e5bfe24409567126a06af3",
+  "name": "Spriggan Stooge",
+  "why": "Bully's Bludgeon: \"a ringed fist Strike with a +2 circumstance bonus\": it waited on a spiked gauntlet; Cruel Net: \"–10-foot circumstance penalty to its Speeds\"",
+  "ops": [
+   {
+    "set": "data.actions[Bully's Bludgeon].data.modifiers[0].data.predicate",
+    "to": [
+     "bullys-bludgeon",
+     "item:slug:ringed-fist"
+    ]
+   },
+   {
+    "set": "data.actions[Bully's Bludgeon].data.modifiers[1].data.predicate",
+    "to": [
+     "bullys-bludgeon",
+     "item:slug:ringed-fist"
+    ]
+   },
+   {
+    "push": "data.actions[Cruel Net].data.effects",
+    "row": {
+     "name": "Cruel Net"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b56e928c417cf63877869f26",
+  "name": "Spriggan Warlord",
+  "why": "Bully's Bludgeon: \"a morningstar Strike with a +2 circumstance bonus to its attack roll\"",
+  "ops": [
+   {
+    "push": "data.actions[Bully's Bludgeon].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "bullys-bludgeon",
+      "item:slug:morningstar"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "fb63c1d847e75462c1de6851",
+  "name": "Ujdavipr",
+  "why": "Change Shape: nothing turned its Small and Tiny forms on",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.toggleOptions",
+    "to": [
+     {
+      "_id": "8b5b03f45e9da9bf0074e5b8",
+      "name": "Small Humanoid",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:humanoid-small",
+       "group": "shape"
+      }
+     },
+     {
+      "_id": "119382a2c915498bfc094dc6",
+      "name": "Giant Flying Squirrel",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:squirrel-giant",
+       "group": "shape"
+      }
+     },
+     {
+      "_id": "3a4c6bb720fbf1e4000fe837",
+      "name": "Snake",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:snake",
+       "group": "shape"
+      }
+     },
+     {
+      "_id": "b199bd1a4836167ab3941708",
+      "name": "Squirrel",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:squirrel",
+       "group": "shape"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7fc2c4bc1b85489ccd967d8f",
+  "name": "Wild Hunt Archer",
+  "why": "\"Chaotic\" isn't a trait of this book; no other wild hunt creature has it",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Medium",
+     "Rare",
+     "Fey",
+     "Wild Hunt"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d1e200663a1645c8dc0458d5",
+  "name": "Wild Hunt Hound",
+  "why": "Wild Hunt Link: \"Other wild hunt creatures in the area\" gain see the unseen",
+  "ops": [
+   {
+    "push": "data.actions[Wild Hunt Link].data.effects",
+    "row": {
+     "name": "Aura: Wild Hunt Link (Wild Hunt Hound)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "793e4120cd3e092afb27194e",
+  "name": "Wild Hunt Huntsmaster",
+  "why": "Boot on their Neck: \"must attempt a Fortitude save\", \"–5-foot penalty to its Speed\"",
+  "ops": [
+   {
+    "button": "data.actions[Boot on their Neck].data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   },
+   {
+    "push": "data.actions[Boot on their Neck].data.effects",
+    "row": {
+     "name": "Boot on their Neck"
+    }
+   }
+  ]
+ }
+]

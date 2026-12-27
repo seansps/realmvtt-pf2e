@@ -1,0 +1,77 @@
+[
+ {
+  "id": "ad75d87462fd3f82424f428a",
+  "name": "(Divine Warden) Divine Destruction",
+  "why": "\"dealing 1d6 spirit damage per level\": the button rolled 1d6 at any level",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "1d6 spirit"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 spirit",
+    "kind": "damage",
+    "formula": "(@actor.level)d6 spirit"
+   }
+  ]
+ },
+ {
+  "id": "14cf963aef0a66fa20eb77dc",
+  "name": "(Swarm Strider) Draw Bugs",
+  "why": "\"They regain the listed number of HP, which is typically 5 HP\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "5 HP",
+    "kind": "heal",
+    "formula": "5"
+   }
+  ]
+ },
+ {
+  "id": "3e8c1848c5bd4f75e661bd22",
+  "name": "(Swarm Strider) Squirming Embrace",
+  "why": "\"with a basic Reflex save\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "21e86325fc927d30d9e2128f",
+  "name": "(Zombie) Ankle Biter",
+  "why": "\"While prone, the zombie isn't off-guard, it ignores the status penalty to its attack rolls\": prone still took 2 from its AC and its attacks",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "self:condition:prone"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "armorClassBonus",
+     "modifierType": "none",
+     "field": "ac",
+     "value": 2,
+     "predicate": [
+      "self:condition:prone"
+     ]
+    }
+   }
+  ]
+ }
+]

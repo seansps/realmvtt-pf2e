@@ -1,0 +1,730 @@
+[
+ {
+  "id": "aa1b2562f6d5656007f9db8a",
+  "name": "Kimenhul",
+  "why": "\"claw +38 ... plus Improved Grab\": it had no Improved Grab to use",
+  "ops": [
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Improved Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "free",
+      "actions": "free",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Trigger</strong> The monster's last action was a successful Strike that lists Improved Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with as a free action. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Improved Grab as an action and choose one creature it's grabbing or restraining with an appendage that has Improved Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "4c967a97-e9d6-4534-977a-53834f94f97b",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ]
+     },
+     "portrait": "/icons/fantasy/actions/FreeAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Bestiary",
+     "_id": "b3a05c1e7f2d4a6b8c9d0e1f"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Spiritual Rope",
+  "from": "7e45eba9002d63b2e34797d2",
+  "why": "\"A kami who wears a spiritual rope gains resistance 5 to unholy, a +1 status bonus to AC against evil creatures, and a +1 status bonus to saving throws against effects from evil creatures\"; \"loses its magic after 24 hours\"",
+  "record": {
+   "description": "<p>You wear a spiritual rope, which gives you resistance 5 to unholy, a +1 status bonus to AC against evil creatures, and a +1 status bonus to saving throws against effects from evil creatures.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "unholy 5"
+    },
+    {
+     "type": "armorClassBonus-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "origin:trait:evil"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "origin:trait:evil"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp"
+  }
+ },
+ {
+  "id": "07f55671a6b4f6feed42cee2",
+  "name": "Kodama",
+  "why": "\"a +1 status bonus to AC against evil creatures, and a +1 status bonus to saving throws against effects from evil creatures. A kodama always wears a spiritual rope\"",
+  "ops": [
+   {
+    "push": "data.actions[Spiritual Rope].data.modifiers",
+    "row": {
+     "modifierType": "status",
+     "field": "ac",
+     "type": "armorClassBonus",
+     "value": 1,
+     "predicate": [
+      "origin:trait:evil"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Spiritual Rope].data.modifiers",
+    "row": {
+     "modifierType": "status",
+     "field": "all",
+     "type": "saveBonus",
+     "value": 1,
+     "predicate": [
+      "origin:trait:evil"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Spiritual Rope].data.effects",
+    "row": {
+     "name": "Spiritual Rope"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f2cfa9d479dab7e2c1a9f4dd",
+  "name": "Krampus",
+  "why": "\"On melee attacks against the naughty target, Krampus's spiked chain gains the agile trait\"",
+  "ops": [
+   {
+    "push": "data.actions[Punish the Naughty].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "type": "weaponTrait",
+     "value": "Agile",
+     "predicate": [
+      "punish-the-naughty",
+      "item:slug:spiked-chain"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "15b6d9d777a008c2ccf53cfa",
+  "name": "Regression",
+  "why": "\"The target shrinks one size\": it made every target Medium",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.regression",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select the target's size after shrinking.",
+       "choices": [
+        {
+         "label": "Small to Tiny",
+         "value": "tiny"
+        },
+        {
+         "label": "Medium to Small",
+         "value": "small"
+        },
+        {
+         "label": "Large to Medium",
+         "value": "medium"
+        },
+        {
+         "label": "Huge to Large",
+         "value": "large"
+        },
+        {
+         "label": "Gargantuan to Huge",
+         "value": "huge"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "override",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "size": "@record.data.effects.regression"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "72bf3a31b2e3485782f5f43f",
+  "name": "Ledalusca",
+  "why": "\"ice shell +10, Damage 1d6+4 physical plus 1d4 cold\", \"a type that matches the new shape\": it had no such Strike and the text had lost the physical damage; \"resistance 5 to the triggering damage\" is physical",
+  "ops": [
+   {
+    "set": "data.actions[Shell Block].data.modifiers[0].data.field",
+    "to": "Physical"
+   },
+   {
+    "remove": "data.actions[Freeze Shell].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Freeze Shell].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Freeze Shell].data.toggleable",
+    "to": false
+   },
+   {
+    "mend": "data.actions[Freeze Shell].data.description",
+    "find": "<strong>Damage</strong> <record-link",
+    "to": "<strong>Damage</strong> 1d6+4 physical plus <record-link",
+    "reason": "The conversion lost half of the Strike's damage"
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "ea958d01e97da2e3430dd38f",
+     "name": "Ice Shell (Bludgeoning)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 10,
+      "strike1": "Strike +10",
+      "strike2": "+5 (MAP -5)",
+      "strike3": "+0 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "20ed1bbae2998639c75db488",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6+4",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       },
+       {
+        "_id": "fab8c5add1fa567492fa4e40",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4",
+         "type": "cold",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d6+4 bludgeoning + 1d4 cold) damage",
+      "damage": "1d6+4 bludgeoning + 1d4 cold",
+      "damageTooltip": "Roll 1d6+4 bludgeoning + 1d4 cold damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "0aa5353ac1f5a23e2c8d255f",
+     "name": "Ice Shell (Piercing)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 10,
+      "strike1": "Strike +10",
+      "strike2": "+5 (MAP -5)",
+      "strike3": "+0 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "1f678b5b3c9b0194c3c13525",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6+4",
+         "type": "piercing",
+         "category": ""
+        }
+       },
+       {
+        "_id": "6cda28a9095f3f3e350a75bb",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4",
+         "type": "cold",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d6+4 piercing + 1d4 cold) damage",
+      "damage": "1d6+4 piercing + 1d4 cold",
+      "damageTooltip": "Roll 1d6+4 piercing + 1d4 cold damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "0cbda8fcff84efcdd6d1ffbd",
+     "name": "Ice Shell (Slashing)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 10,
+      "strike1": "Strike +10",
+      "strike2": "+5 (MAP -5)",
+      "strike3": "+0 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "ff177c92bbb3140e2b1239f0",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6+4",
+         "type": "slashing",
+         "category": ""
+        }
+       },
+       {
+        "_id": "7168f9ba3582d49cbdf8db12",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4",
+         "type": "cold",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d6+4 slashing + 1d4 cold) damage",
+      "damage": "1d6+4 slashing + 1d4 cold",
+      "damageTooltip": "Roll 1d6+4 slashing + 1d4 cold damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "7eb6123d97ad2473a58ad46c",
+  "name": "Leng Ghoul",
+  "why": "The jaws deliver Leng Ghoul Fever; the Strike named \"Ghoul Ghoul Fever\"",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.attackEffects",
+    "to": [
+     "Leng Ghoul Fever",
+     "Paralysis"
+    ]
+   },
+   {
+    "set": "data.attacks[0].data.attackEffectsLabel",
+    "to": "(plus Leng Ghoul Fever and Paralysis)"
+   }
+  ]
+ },
+ {
+  "id": "079b600ca7c05a9c5a76ba32",
+  "name": "Barbed Net",
+  "why": "\"If the Strike was a critical success, the target is also immobilized\": every hit immobilized (its link is in the ability's text)",
+  "ops": [
+   {
+    "remove": "rules[3]"
+   },
+   {
+    "remove": "rules[0]"
+   }
+  ]
+ },
+ {
+  "id": "be6666e5ee04c0abb994821b",
+  "name": "Levaloch",
+  "why": "\"a +2 circumstance bonus to their Fortitude DC against being Shoved\": it was a bonus to saves",
+  "ops": [
+   {
+    "set": "data.actions[Stable Stance].data.modifiers[0].data.predicate",
+    "to": [
+     "forced-movement"
+    ]
+   },
+   {
+    "push": "data.actions[Stable Stance].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "fortitude",
+     "type": "saveDCBonus",
+     "value": 2,
+     "predicate": [
+      "action:shove"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c55400ec84253ba543876ed9",
+  "name": "Lifeleecher Brawler",
+  "why": "\"The lifeleecher's tusks have the effects of the ghost touch property rune on attacks against incorporeal undead\"",
+  "ops": [
+   {
+    "push": "data.actions[Ghost Hunter].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "type": "weaponRune",
+     "value": "Ghost Touch",
+     "predicate": [
+      "item:slug:tusk",
+      "target:trait:incorporeal",
+      "target:trait:undead"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "f60a63c06e286d7736d4ff72",
+  "name": "Love Siktempora",
+  "why": "\"always roll Dimension of Time Lore for initiative. When it does, it gains a +2 circumstance bonus\": nothing turned the bonus on",
+  "ops": [
+   {
+    "set": "data.actions[Temporal Sense].data.modifiers[0].data.predicate",
+    "to": [
+     "check:statistic:dimension-of-time-lore"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7090e165180052363049b335",
+  "name": "Misery Siktempora",
+  "why": "\"always roll Dimension of Time Lore for initiative. When it does, it gains a +2 circumstance bonus\": nothing turned the bonus on",
+  "ops": [
+   {
+    "set": "data.actions[Temporal Sense].data.modifiers[0].data.predicate",
+    "to": [
+     "check:statistic:dimension-of-time-lore"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "587c20746cf942cfabd1c7c8",
+  "name": "Runic Resistance",
+  "why": "\"resistance 5 to one damage type\": the resistance read a value that isn't there",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": "@record.data.effects.runicResistance 5"
+   }
+  ]
+ },
+ {
+  "id": "8b6289ae77cf27912d5f7b23",
+  "name": "Manticore Paaridar",
+  "why": "\"gains resistance 5 to physical damage from the attack\"",
+  "ops": [
+   {
+    "set": "data.actions[Sharp Riposte].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Sharp Riposte].data.predicateValue",
+    "to": "sharp-riposte"
+   },
+   {
+    "push": "data.actions[Sharp Riposte].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "Physical",
+     "type": "resistance",
+     "value": 5,
+     "predicate": [
+      "sharp-riposte"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Musk (Megatherium)",
+  "from": "b81c058cc41b68612498e51d",
+  "why": "\"While inside the aura, affected creatures take a -1 circumstance penalty to recover from the sickened condition\"",
+  "record": {
+   "description": "<p>While inside the aura, you take a -1 circumstance penalty to recover from the sickened condition if you're affected by the musk.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "fortitude",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:retch"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "98da295f584a43d6916af4f9",
+  "name": "Aura: Musk",
+  "why": "\"While inside the aura, affected creatures take a -1 circumstance penalty to recover from the sickened condition\"",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "bf38a830eaf6f332366fa8c4"
+   }
+  ]
+ },
+ {
+  "id": "e52c8d399648502b74a729a6",
+  "name": "Mezlan",
+  "why": "\"granting themself a reach of 20 feet with their polymorphic appendages until the end of their next turn\"",
+  "ops": [
+   {
+    "set": "data.actions[Extend Limb].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Extend Limb].data.predicateValue",
+    "to": "extend-limb"
+   },
+   {
+    "push": "data.actions[Extend Limb].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "type": "weaponTrait",
+     "value": "Reach 20",
+     "predicate": [
+      "extend-limb",
+      "item:slug:polymorphic-appendage"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "31d6a4a8f1c3657d08dea4e6",
+  "name": "Mithral Golem",
+  "why": "\"becomes fully liquid ... gains immunity to precision damage\": it was immune at all times",
+  "ops": [
+   {
+    "set": "data.actions[Liquefy].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Liquefy].data.predicateValue",
+    "to": "liquefy"
+   },
+   {
+    "set": "data.actions[Liquefy].data.modifiers[0].data.predicate",
+    "to": [
+     "liquefy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a6b2e0de3ab858facfa14903",
+  "name": "Song of the Swamp",
+  "why": "\"a +2 status bonus to damage rolls and saves against fear for 1 round\": the save bonus was +1 and it never ended",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": "2"
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "2fff1817ba800061d5861d06",
+  "name": "Moon Hag",
+  "why": "\"gains a +2 status bonus to AC and initiative rolls\": initiative was missing; the coven's own spells were blank",
+  "ops": [
+   {
+    "push": "data.actions[Moonlight's Kiss].data.modifiers",
+    "row": {
+     "modifierType": "status",
+     "field": "",
+     "type": "initiativeBonus",
+     "value": 2,
+     "predicate": [
+      "moonlights-kiss"
+     ]
+    }
+   },
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "up to 5th: , , , , , , , , and . Individual",
+    "to": "up to 5th: <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6645192348fb3d8b75cc86a&quot;,&quot;name&quot;:&quot;Augury&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Augury&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/augury.webp&quot;},&quot;tooltip&quot;:&quot;Augury&quot;,&quot;type&quot;:&quot;spells&quot;}\">augury</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;46f712ecb1de0af339dd793e&quot;,&quot;name&quot;:&quot;Charm&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Charm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/charm.webp&quot;},&quot;tooltip&quot;:&quot;Charm&quot;,&quot;type&quot;:&quot;spells&quot;}\">charm</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d80c5575b9a7e2453e2fb42e&quot;,&quot;name&quot;:&quot;Clairaudience&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairaudience&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/orb-hand-green.webp&quot;},&quot;tooltip&quot;:&quot;Clairaudience&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairaudience</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0a980eadbc6ccf665a9a3665&quot;,&quot;name&quot;:&quot;Clairvoyance&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairvoyance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/clairvoyance.webp&quot;},&quot;tooltip&quot;:&quot;Clairvoyance&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairvoyance</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f2e947bb9917b849502638d1&quot;,&quot;name&quot;:&quot;Dream Message&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dream Message&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/trades/music-singing-voice-blue.webp&quot;},&quot;tooltip&quot;:&quot;Dream Message&quot;,&quot;type&quot;:&quot;spells&quot;}\">dream message</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8941b7a86d75ce87f2bc612d&quot;,&quot;name&quot;:&quot;Illusory Disguise&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Disguise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/illusory-disguise.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Disguise&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory disguise</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d06db9937d258e39e8ce2058&quot;,&quot;name&quot;:&quot;Illusory Scene&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Scene&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/environment/wilderness/cave-entrance-vulcano.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Scene&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory scene</record-link></em>, prying eye, and <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8631ebbc6ff79bce72a97b3b&quot;,&quot;name&quot;:&quot;Talking Corpse&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Talking Corpse&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/talking-corpse.webp&quot;},&quot;tooltip&quot;:&quot;Talking Corpse&quot;,&quot;type&quot;:&quot;spells&quot;}\">talking corpse</record-link></em>. Individual",
+    "reason": "Links the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "87e49ffa66beecfc7dada5db",
+  "name": "Moose",
+  "why": "\"making a Strike with a -2 circumstance penalty to the attack roll\"",
+  "ops": [
+   {
+    "push": "data.actions[Kick Back].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "all",
+     "type": "attackPenalty",
+     "value": 2,
+     "predicate": [
+      "kick-back"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2e7cb686c06461660d3e3c4b",
+  "name": "Mothman",
+  "why": "\"a Will save against the mothman's portentous gaze\" (DC 25) had no button",
+  "ops": [
+   {
+    "button": "data.actions[Focus Gaze].data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 25
+   }
+  ]
+ }
+]

@@ -1,0 +1,1257 @@
+[
+ {
+  "new": "effects",
+  "name": "Goring Charge",
+  "why": "\"the target takes a –2 circumstance penalty to its next Fortitude save against blossom siphon\"",
+  "record": {
+   "description": "<p>You take a –2 circumstance penalty to your next Fortitude save against the blooming guardian's siphon. Remove this effect after that save.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "fortitude",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:void"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/bones/horn-antler-pink-white.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Inflate Anemones",
+  "why": "\"giving each passenger a +2 circumstance bonus to AC until the beginning of the decapod dinghy's next turn\"",
+  "record": {
+   "description": "<p>The decapod dinghy's anemones envelop you, giving you a +2 circumstance bonus to AC.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/sea-loot/glowing-sea-coral.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Kettle Up (Boiling)",
+  "why": "\"causes all creatures within 30 feet to take a –2 penalty to Perception checks to hear sources other than the flynkett\"",
+  "record": {
+   "description": "<p>Your boiling kettle whistles. Creatures within 30 feet take a –2 penalty to Perception checks to hear sources other than you.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#9BB7C9",
+      "faction": "all",
+      "effectId": "4ded54e95c7068cf5faa928d"
+     }
+    }
+   ]
+  },
+  "from": "4ded54e95c7068cf5faa928d"
+ },
+ {
+  "new": "effects",
+  "name": "Terrifying Display",
+  "why": "\"While a creature is frightened by this ability, it's off-guard to the ape\"",
+  "record": {
+   "description": "<p>While you're frightened, you're off-guard to the ghost ape. Remove this effect when you're no longer frightened.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassPenalty-circumstance",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "self:condition:frightened",
+       "origin:trait:ethereal",
+       "origin:level:4"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/assorted/shadowy-beast-attack.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Gold?",
+  "why": "\"they gain a +1 status bonus to the next saving throw they attempt within 1 minute\"",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to the next saving throw you attempt within 1 minute. Remove this effect after that save.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/currency/money-bag-with-coins.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Uncanny Mimicry",
+  "why": "\"creatures gain a +1 circumstance bonus to all saving throws against the mocking chorus' abilities for 1 minute\"",
+  "record": {
+   "description": "<p>You recognized the mocking chorus's voice: you gain a +1 circumstance bonus to saving throws against its abilities.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "origin:mocking-chorus"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/creatures/birds/songbird-yellow-flying.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Defensive Posture (In the Aura)",
+  "why": "\"granting a +1 circumstance bonus to AC [to] adjacent allies\"",
+  "record": {
+   "description": "<p>You're adjacent to a protoceratops in its Defensive Posture: you gain a +1 circumstance bonus to AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/shield/heater-steel-grey.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Defensive Posture",
+  "why": "\"remains in its Defensive Posture until the start of its next turn, but only grants the bonus while allies remain adjacent\"",
+  "record": {
+   "description": "<p>You present your sturdy frill. Allies adjacent to you gain a +1 circumstance bonus to AC.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "5",
+      "color": "#2664D8",
+      "faction": "friend",
+      "effectId": "4f860f24ab38f1e9061ee81a"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/shield/heater-steel-grey.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Royal Basilisk Venom",
+  "why": "\"Saving Throw DC 36 ... Maximum Duration 6 rounds\": the affliction had no effect to hold its stage",
+  "record": {
+   "description": "<p><strong>Saving Throw</strong> DC 36 Fortitude</p><p><strong>Maximum Duration</strong> 6 rounds</p><p><strong>Stage 1</strong> 2d10 poison damage and clumsy 2 (1 round)</p><p><strong>Stage 2</strong> 3d10 poison damage and clumsy 3 (1 round)</p><p><strong>Stage 3</strong> 4d10 poison damage, clumsy 3, and slowed 1 (1 round)</p><p><em>The stacks are the stage (3 stages).</em></p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "stackable": true
+  },
+  "from": "a70e793e93b920599ccca45c"
+ },
+ {
+  "new": "effects",
+  "name": "Telepathic Pounce (Success)",
+  "why": "\"a –5 foot status penalty to its Speeds for one round\"",
+  "record": {
+   "description": "<p>You take a –5-foot status penalty to your Speeds.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 5
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/animus-mine.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Telepathic Pounce (Failure)",
+  "why": "\"a –10 foot status penalty to its Speeds for one round\"",
+  "record": {
+   "description": "<p>You take a –10-foot status penalty to your Speeds.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/animus-mine.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Skymetal Metamorphosis (Abysium)",
+  "why": "\"Any creature that begins its turn within 30 feet of the stargut hydra is sickened 1\"",
+  "record": {
+   "description": "<p>Nauseating radiation from the abysium in your body. A creature that begins its turn within 30 feet of you is sickened 1.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#4CC38A",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/materials/abysium-chunk.webp"
+  }
+ },
+ {
+  "id": "43d6c2ea4ab753515d498fb4",
+  "name": "Almiraj",
+  "why": "\"persistent bleed damage\"; Reactive Strike (Horn only): \"Fleeing creatures take an additional 1d6 persistent bleed damage\" on that Strike only: a switch",
+  "ops": [
+   {
+    "set": "data.actions[Reactive Strike (Horn only)].data.modifiers[0].data.value",
+    "to": "1d6 bleed-persistent"
+   },
+   {
+    "set": "data.actions[Goring Charge].data.modifiers[0].data.value",
+    "to": "1d6 bleed-persistent"
+   },
+   {
+    "set": "data.actions[Reactive Strike (Horn only)].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Reactive Strike (Horn only)].data.predicateValue",
+    "to": "reactive-strike-horn"
+   }
+  ]
+ },
+ {
+  "id": "3c71671548049fc569222231",
+  "name": "Ascendant Griffon",
+  "why": "\"persistent bleed damage\"",
+  "ops": [
+   {
+    "set": "data.actions[Razor-Edged Flight].data.modifiers[0].data.value",
+    "to": "2d6 bleed-persistent"
+   }
+  ]
+ },
+ {
+  "id": "289c5d6e793fca748148b08b",
+  "name": "Carnotaurus",
+  "why": "\"persistent bleed damage\"",
+  "ops": [
+   {
+    "set": "data.actions[Vicious Mauling].data.modifiers[0].data.value",
+    "to": "1d8 bleed-persistent"
+   }
+  ]
+ },
+ {
+  "id": "4e3a14f14babe9613bbeb8e1",
+  "name": "Crying Cicada",
+  "why": "An affliction has its creature's level (3); Crying Cicada Poison had 0",
+  "ops": [
+   {
+    "set": "data.actions[Crying Cicada Poison].data.affliction.level",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "c0bc7348441f30db9502fb52",
+  "name": "Desert Manticore",
+  "why": "An affliction has its creature's level (12); Manticore Venom had 0",
+  "ops": [
+   {
+    "set": "data.actions[Manticore Venom].data.affliction.level",
+    "to": 12
+   }
+  ]
+ },
+ {
+  "id": "01036613f702928b4e2a50bf",
+  "name": "Giant Coppermouth",
+  "why": "An affliction has its creature's level (7); Coppermouth Venom had 0; Stage 3 prints no interval; the poison's others, and its 6-round maximum, are by the round",
+  "ops": [
+   {
+    "set": "data.actions[Coppermouth Venom].data.affliction.level",
+    "to": 7
+   },
+   {
+    "set": "data.actions[Coppermouth Venom].data.affliction.stages[2].interval",
+    "to": {
+     "value": 1,
+     "unit": "round"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2b10f4820f23464c958a799d",
+  "name": "Giant Fangtooth",
+  "why": "\"persistent bleed damage\"",
+  "ops": [
+   {
+    "set": "data.actions[Deep Puncture].data.modifiers[0].data.value",
+    "to": "1d8 bleed-persistent"
+   }
+  ]
+ },
+ {
+  "id": "ec059e9f838b1f713b6518f5",
+  "name": "Karkadann",
+  "why": "\"persistent bleed damage\"",
+  "ops": [
+   {
+    "set": "data.actions[Impaling Charge].data.modifiers[0].data.value",
+    "to": "1d10 bleed-persistent"
+   }
+  ]
+ },
+ {
+  "id": "5511e6c8874cc91329212874",
+  "name": "Mammoth Land Star",
+  "why": "An affliction has its creature's level (8); Spiny Venom had 0; The stages print no interval, so no save was asked for again; \"Maximum Duration 6 rounds\" counts rounds",
+  "ops": [
+   {
+    "set": "data.actions[Spiny Venom].data.affliction.level",
+    "to": 8
+   },
+   {
+    "set": "data.actions[Spiny Venom].data.affliction.stages[0].interval",
+    "to": {
+     "value": 1,
+     "unit": "round"
+    }
+   },
+   {
+    "set": "data.actions[Spiny Venom].data.affliction.stages[1].interval",
+    "to": {
+     "value": 1,
+     "unit": "round"
+    }
+   },
+   {
+    "set": "data.actions[Spiny Venom].data.affliction.stages[2].interval",
+    "to": {
+     "value": 1,
+     "unit": "round"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ce71c32152598e3963d6305c",
+  "name": "Sky Fisher",
+  "why": "An affliction has its creature's level (11); Sky Fisher Venom had 0",
+  "ops": [
+   {
+    "set": "data.actions[Sky Fisher Venom].data.affliction.level",
+    "to": 11
+   }
+  ]
+ },
+ {
+  "id": "102e2ef46a7d1b4a6f13bdd4",
+  "name": "Barded Manticore",
+  "why": "Arrange Scales: \"resistance 15 to their choice of bludgeoning, piercing, or slashing damage\"",
+  "ops": [
+   {
+    "set": "data.actions[Arrange Scales].data.toggleOptions",
+    "to": [
+     {
+      "_id": "020fc5f45234a18f61c670df",
+      "name": "Bludgeoning",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "arrange-scales:bludgeoning",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "769ee482a5869534803c47da",
+      "name": "Piercing",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "arrange-scales:piercing",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "cf6c1e037735342e4e48e7d0",
+      "name": "Slashing",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "arrange-scales:slashing",
+       "group": "type"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "799bb74bf6b8bba35d27bc86",
+  "name": "Blooming Guardian",
+  "why": "Goring Charge: \"a –2 circumstance penalty to its next Fortitude save\"; Budding Siphon: \"they gain 10 temporary Hit Points\"",
+  "ops": [
+   {
+    "push": "data.actions[Goring Charge].data.effects",
+    "row": {
+     "name": "Goring Charge"
+    }
+   },
+   {
+    "button": "data.actions[Budding Siphon].data.description",
+    "find": "10 temporary Hit Points",
+    "kind": "heal",
+    "formula": "10 temp"
+   }
+  ]
+ },
+ {
+  "id": "86af0c6e5a654e19c16594d3",
+  "name": "Chaos Falcon",
+  "why": "Storm Bolt \"always deals the damage type of their storm nexus aura\": the modifier added a seventh die to a printed 6d6",
+  "ops": [
+   {
+    "remove": "data.actions[Storm Nexus].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "e253d4c3098820a62ef064c5",
+  "name": "Decapod Dinghy",
+  "why": "Inflate Anemones: \"+2 circumstance bonus to AC\"",
+  "ops": [
+   {
+    "push": "data.actions[Inflate Anemones].data.effects",
+    "row": {
+     "name": "Inflate Anemones"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cbc1ca43d190e8e998a6fb3a",
+  "name": "Flynkett",
+  "why": "Kettle Up: \"all creatures within 30 feet ... –2 penalty to Perception checks to hear\"; Spill: \"If the flynkett was boiling, the damage is increased to 4d8\"",
+  "ops": [
+   {
+    "push": "data.actions[Kettle Up].data.effects",
+    "row": {
+     "name": "Aura: Kettle Up (Boiling)"
+    }
+   },
+   {
+    "button": "data.actions[Spill].data.description",
+    "find": "4d8",
+    "kind": "damage",
+    "formula": "4d8 acid"
+   }
+  ]
+ },
+ {
+  "id": "679a49d8d9062fdc99d04255",
+  "name": "Ghost Ape",
+  "why": "Terrifying Display: \"it's off-guard to the ape\"",
+  "ops": [
+   {
+    "push": "data.actions[Terrifying Display].data.effects",
+    "row": {
+     "name": "Terrifying Display"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9934a7e74a1aa3cd31b92494",
+  "name": "Giant Tardigrade",
+  "why": "Tun State: \"gaining regeneration 5\" is never automatic, and nothing turned its predicate on",
+  "ops": [
+   {
+    "remove": "data.actions[Tun State].data.modifiers[1]"
+   }
+  ]
+ },
+ {
+  "id": "050e513d8b9b27ae8b7486d3",
+  "name": "Greater Chimera",
+  "why": "Three-Headed Strike: \"each at a –2 penalty\": nothing turned its predicate on",
+  "ops": [
+   {
+    "set": "data.actions[Three-Headed Strike].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Three-Headed Strike].data.predicateValue",
+    "to": "three-head-strike"
+   }
+  ]
+ },
+ {
+  "id": "8554614843394de68a111d2e",
+  "name": "Hexmoth",
+  "why": "\"immune to one type of energy it consumed most\": nothing chose it; the 1d@dieSize modifier added a die to a printed 2d8+6; \"a counteract check ... with a +16 modifier\"",
+  "ops": [
+   {
+    "remove": "data.actions[Advanced Arcanovore].data.modifiers[5]"
+   },
+   {
+    "set": "data.actions[Advanced Arcanovore].data.toggleOptions",
+    "to": [
+     {
+      "_id": "84900592c9465764fe38fd68",
+      "name": "Acid",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "advanced-arcanovore:acid",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "b09f9d9c04e32c9f6334c5fe",
+      "name": "Cold",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "advanced-arcanovore:cold",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "85e9fc4fa9193951d2b91273",
+      "name": "Electricity",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "advanced-arcanovore:electricity",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "ec41b99bcae3774671275c71",
+      "name": "Fire",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "advanced-arcanovore:fire",
+       "group": "type"
+      }
+     },
+     {
+      "_id": "f140965f0873210daa4231b0",
+      "name": "Sonic",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "advanced-arcanovore:sonic",
+       "group": "type"
+      }
+     }
+    ]
+   },
+   {
+    "button": "data.actions[Arcane Consumption].data.description",
+    "find": "+16",
+    "kind": "roll",
+    "formula": "1d20+16"
+   }
+  ]
+ },
+ {
+  "id": "109fe16e1684c9997100d075",
+  "name": "Hexworm",
+  "why": "Arcane Consumption: \"a counteract check against the target with a +11 modifier\"",
+  "ops": [
+   {
+    "button": "data.actions[Arcane Consumption].data.description",
+    "find": "+11",
+    "kind": "roll",
+    "formula": "1d20+11"
+   }
+  ]
+ },
+ {
+  "id": "617df44add2e656451e398f4",
+  "name": "Hooplamander",
+  "why": "\"While it's Wheels Up ... its Speed increases to 40 feet\" (from 25)",
+  "ops": [
+   {
+    "set": "data.actions[Wheels Up].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Wheels Up].data.predicateValue",
+    "to": "wheels-up"
+   },
+   {
+    "push": "data.actions[Wheels Up].data.modifiers",
+    "row": {
+     "type": "speedBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": 15,
+     "predicate": [
+      "wheels-up"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b4493a01c1112d7be2e0f4e7",
+  "name": "Lightning Turtle",
+  "why": "Sparking Shell: \"Shell Shock deals another 4d6 damage\"",
+  "ops": [
+   {
+    "button": "data.actions[Sparking Shell].data.description",
+    "find": "4d6",
+    "kind": "damage",
+    "formula": "4d6 electricity"
+   }
+  ]
+ },
+ {
+  "id": "5fc96dbacf919c7531eaeab0",
+  "name": "Majungasaurus",
+  "why": "\"Frightened creatures are off-guard to a majungasaurus\"",
+  "ops": [
+   {
+    "push": "data.actions[Frightened Prey].data.modifiers",
+    "row": {
+     "type": "offGuardTarget",
+     "modifierType": "none",
+     "field": "",
+     "value": "",
+     "predicate": [
+      "target:condition:frightened"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "26344457ebbc8eee84aa9bca",
+  "name": "Marp",
+  "why": "Gold?: \"+1 status bonus to the next saving throw\"",
+  "ops": [
+   {
+    "push": "data.actions[Gold?].data.effects",
+    "row": {
+     "name": "Gold?"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ea57e2f8478f17aa4e75c480",
+  "name": "Mirror Wolf",
+  "why": "Bond with Mortal: \"loses their immunity to disease, paralysis, and poison, along with their resistance to all damage\"; the 1d@dieSize modifiers stood for the change of damage type and added a die",
+  "ops": [
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[5]"
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "type": "suppressIWR",
+     "modifierType": "none",
+     "field": "immunity",
+     "value": "disease,paralyzed,poison",
+     "predicate": [
+      "bond-with-mortal"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "type": "suppressIWR",
+     "modifierType": "none",
+     "field": "resistance",
+     "value": "all-damage",
+     "predicate": [
+      "bond-with-mortal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "89251166e4ca3f30e98b2873",
+  "name": "Mjolgat",
+  "why": "Hammerhead: \"deals an extra die of damage\"; a creature's Strike has no @dieSize, and its bone crest is d10",
+  "ops": [
+   {
+    "set": "data.actions[Hammerhead].data.modifiers[0].data.value",
+    "to": "1d10 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "9f6647731470f0a7a3191976",
+  "name": "Mocking Chorus",
+  "why": "Uncanny Mimicry: \"+1 circumstance bonus to all saving throws ... for 1 minute\"",
+  "ops": [
+   {
+    "push": "data.actions[Uncanny Mimicry].data.effects",
+    "row": {
+     "name": "Uncanny Mimicry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c930597f42162f5ef2f41dc7",
+  "name": "Protoceratops",
+  "why": "Defensive Posture: \"+1 circumstance bonus to AC [to] adjacent allies\"",
+  "ops": [
+   {
+    "push": "data.actions[Defensive Posture].data.effects",
+    "row": {
+     "name": "Aura: Defensive Posture"
+    }
+   }
+  ]
+ },
+ {
+  "id": "09b58cc7e92216d7bdc7321a",
+  "name": "Royal Basilisk",
+  "why": "Royal Basilisk Venom: \"Saving Throw DC 36\", with stages and no way to expose a creature to it",
+  "ops": [
+   {
+    "set": "data.actions[Royal Basilisk Venom].data.affliction",
+    "to": {
+     "name": "Royal Basilisk Venom",
+     "kind": "poison",
+     "virulent": false,
+     "level": 13,
+     "save": "fortitude",
+     "dc": 36,
+     "onset": null,
+     "maxDuration": {
+      "value": 6,
+      "unit": "round"
+     },
+     "stages": [
+      {
+       "text": "2d10 poison damage and Clumsy 2 (1 round)",
+       "damage": [
+        "2d10 poison"
+       ],
+       "conditions": [
+        {
+         "name": "Clumsy",
+         "value": 2
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      },
+      {
+       "text": "3d10 poison damage and Clumsy 3 (1 round)",
+       "damage": [
+        "3d10 poison"
+       ],
+       "conditions": [
+        {
+         "name": "Clumsy",
+         "value": 3
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      },
+      {
+       "text": "4d10 poison damage, clumsy 3, and Slowed 1 (1 round)",
+       "damage": [
+        "4d10 poison"
+       ],
+       "conditions": [
+        {
+         "name": "Clumsy",
+         "value": 3
+        },
+        {
+         "name": "Slowed",
+         "value": 1
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      }
+     ],
+     "effectId": "545d9956febdde44a1a01ca7"
+    }
+   },
+   {
+    "button": "data.actions[Royal Basilisk Venom].data.description",
+    "find": "DC 36",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 36
+   }
+  ]
+ },
+ {
+  "id": "8ecb54fabd63cd59bfdaca28",
+  "name": "Scroungefeather",
+  "why": "Grab Debris and Tossed Scraps print three Strikes: \"+12 attack modifier that deals 2d10+6 slashing\", \"+14 attack modifier that deals 2d6+6 force\", \"+12 modifier ... 2d10 + 5 bludgeoning\"",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "bab0ea26f9c6ede23f00ac0f",
+     "name": "Broken Blade",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 12,
+      "strike1": "Strike +12",
+      "strike2": "+7 (MAP -5)",
+      "strike3": "+2 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "b51a8e4247230f94322281f8",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d10+6",
+         "type": "slashing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d10+6 slashing) damage",
+      "damage": "2d10+6 slashing",
+      "damageTooltip": "Roll 2d10+6 slashing damage",
+      "traits": [],
+      "traitsList": [],
+      "attackEffects": [],
+      "description": "<p>Only while it holds a shattered blade (Grab Debris).</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "42967abfe233539935efac8d",
+     "name": "Magic Bolt",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+9 (MAP -5)",
+      "strike3": "+4 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "20fd91b2583499356ff28d5e",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6+6",
+         "type": "force",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6+6 force) damage",
+      "damage": "2d6+6 force",
+      "damageTooltip": "Roll 2d6+6 force damage",
+      "traits": [
+       "Magical"
+      ],
+      "traitsList": [
+       {
+        "_id": "1174533bbd2ef28b51c7f611",
+        "name": "Magical",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": "<p>Only while it holds a faulty wand (Grab Debris).</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "d6c9066943fc547d38c66e87",
+     "name": "Tossed Scraps",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 12,
+      "strike1": "Strike +12",
+      "strike2": "+7 (MAP -5)",
+      "strike3": "+2 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "0e313412d40ada3f3509e8cf",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d10+5",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d10+5 bludgeoning) damage",
+      "damage": "2d10+5 bludgeoning",
+      "damageTooltip": "Roll 2d10+5 bludgeoning damage",
+      "traits": [
+       "Range 20"
+      ],
+      "traitsList": [
+       {
+        "_id": "9cd3d915aaf18e254830d8cc",
+        "name": "Range 20",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": "<p>Only while it has Grabbed Debris. An unexploded bomb deals fire damage instead, and 3 fire splash damage.</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "button": "data.actions[Grab Debris].data.description",
+    "find": "1d4",
+    "kind": "roll",
+    "formula": "1d4"
+   }
+  ]
+ },
+ {
+  "id": "c889226f7e65f788c1a48f44",
+  "name": "Shotalashu",
+  "why": "Telepathic Pounce: \"a –5 foot status penalty to its Speeds\", \"a –10 foot status penalty to its Speeds\"",
+  "ops": [
+   {
+    "push": "data.actions[Telepathic Pounce].data.effects",
+    "row": {
+     "name": "Telepathic Pounce (Success)"
+    }
+   },
+   {
+    "push": "data.actions[Telepathic Pounce].data.effects",
+    "row": {
+     "name": "Telepathic Pounce (Failure)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2af56aed9ebb72dd37307a28",
+  "name": "Stargut Hydra",
+  "why": "Skymetal Metamorphosis: \"at least one metamorphosis\", each with its own benefit, and none could be turned on",
+  "ops": [
+   {
+    "set": "data.actions[Skymetal Metamorphosis].data.toggleOptions",
+    "to": [
+     {
+      "_id": "4835708fcc3f9c1daeef5d93",
+      "name": "Adamantine",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "skymetal:adamantine",
+       "group": ""
+      }
+     },
+     {
+      "_id": "e4d14466bb1ac8245f146192",
+      "name": "Djezet",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "skymetal:djezet",
+       "group": ""
+      }
+     },
+     {
+      "_id": "bbd822028149752d4f36f543",
+      "name": "Noqual (Target Casts Spells)",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "skymetal:noqual",
+       "group": ""
+      }
+     },
+     {
+      "_id": "d674f40a181757cebac297d4",
+      "name": "Siccatite (Superheated)",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "skymetal:superheated",
+       "group": ""
+      }
+     },
+     {
+      "_id": "0a5e785c52ec922c681cc5ce",
+      "name": "Siccatite (Chilled)",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "skymetal:chilled",
+       "group": ""
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Skymetal Metamorphosis].data.modifiers",
+    "row": {
+     "type": "weaponMaterial",
+     "modifierType": "none",
+     "field": "",
+     "value": "adamantine",
+     "predicate": [
+      "skymetal:adamantine"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Skymetal Metamorphosis].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "Physical",
+     "value": "10",
+     "predicate": [
+      "skymetal:adamantine"
+     ],
+     "exceptions": "adamantine"
+    }
+   },
+   {
+    "push": "data.actions[Skymetal Metamorphosis].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "magical",
+      "skymetal:djezet"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Skymetal Metamorphosis].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "status",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "skymetal:noqual"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Skymetal Metamorphosis].data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": "",
+     "predicate": [
+      "skymetal:superheated"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Skymetal Metamorphosis].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "modifierType": "none",
+     "field": "Cold",
+     "value": "10",
+     "predicate": [
+      "skymetal:superheated"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Skymetal Metamorphosis].data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Cold",
+     "value": "",
+     "predicate": [
+      "skymetal:chilled"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Skymetal Metamorphosis].data.modifiers",
+    "row": {
+     "type": "weakness",
+     "modifierType": "none",
+     "field": "Fire",
+     "value": "10",
+     "predicate": [
+      "skymetal:chilled"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Skymetal Metamorphosis].data.effects",
+    "row": {
+     "name": "Aura: Skymetal Metamorphosis (Abysium)"
+    }
+   }
+  ]
+ }
+]

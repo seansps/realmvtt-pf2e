@@ -1,0 +1,919 @@
+[
+ {
+  "id": "17000afb187e229adf3618dd",
+  "name": "Abrikandilu",
+  "why": "\"infected with the demon's self-loathing\" is Loathsome Bite, not \"Mutilating Bite\"; \"the demon takes a -2 penalty to Will saves against Intimidation checks\" had nothing",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.attackEffects",
+    "to": [
+     "Loathsome Bite"
+    ]
+   },
+   {
+    "set": "data.attacks[Jaws].data.attackEffectsLabel",
+    "to": "(plus Loathsome Bite)"
+   },
+   {
+    "set": "data.actions[Hatred of Mirrors].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Hatred of Mirrors].data.predicateValue",
+    "to": "hatred-of-mirrors"
+   },
+   {
+    "push": "data.actions[Hatred of Mirrors].data.modifiers",
+    "row": {
+     "type": "saveDCPenalty",
+     "modifierType": "none",
+     "field": "will",
+     "value": 2,
+     "predicate": [
+      "hatred-of-mirrors",
+      {
+       "or": [
+        "action:demoralize",
+        "action:coerce"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Wolfstorm (In the Aura)",
+  "why": "\"Creatures within the mist become concealed, and creatures outside the mist become concealed to creatures within it\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/air/fog-gas-smoke-dense-blue.webp",
+   "description": "<p>You're in the adlet's freezing mist: you're concealed to creatures outside it, and they're concealed to you. An adlet sees through the mist.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "6c765722c840bbfd88f43dc6",
+  "name": "Aura: Wolfstorm",
+  "why": "\"Creatures within the mist become concealed\": the aura gave nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "97d3fff9814842abb1d08253"
+   }
+  ]
+ },
+ {
+  "id": "761572d2238a558391e768d4",
+  "name": "Adlet",
+  "why": "\"Weapons wielded by an adlet gain the effect of the frost property rune\": its spear dealt no cold damage",
+  "ops": [
+   {
+    "push": "data.actions[Frozen Weapons].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "value": "1d6 cold",
+     "predicate": [
+      "item:slug:spear"
+     ],
+     "modifierType": "none",
+     "field": "all"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2577c128d7659b9ed39c15d9",
+  "name": "Air Wisp",
+  "why": "\"When [the] wisp rolls a critical failure on a check to Aid\": it changed the result of every check",
+  "ops": [
+   {
+    "set": "data.actions[In Concert].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[In Concert].data.predicateValue",
+    "to": "in-concert"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.predicate",
+    "to": [
+     "in-concert"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1a627b507f57539efc12f16f",
+  "name": "Akizendri",
+  "why": "\"they gain the listed amount of resistance to that damage type\" (6): the effect's own rule reads a field that doesn't exist",
+  "ops": [
+   {
+    "push": "data.actions[Protean Anatomy].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "",
+     "value": "@record.data.effects.proteanAnatomy 6",
+     "predicate": [
+      "self:effect:protean-anatomy"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "99c4a631462a76229950c4f2",
+  "name": "Allosaurus",
+  "why": "Its jaws list Grab, which it didn't have",
+  "ops": [
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Grab and choose one creature it's grabbing or restraining with an appendage that has Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [],
+      "traitsList": []
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "bb6ba84bcbc0ae825d38086e"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a0b8d607ec76df83cac5883f",
+  "name": "Ambush Copse",
+  "why": "\"43 (45 in forests)\": the forest's 2 waited on an option nothing sets; \"three log Strikes, each at a -2 penalty\" was only a note",
+  "ops": [
+   {
+    "remove": "data.actions[Feign Copse].data.modifiers[1]"
+   },
+   {
+    "push": "data.actions[Feign Copse].data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "deception",
+     "value": 2,
+     "predicate": [
+      "feign-copse",
+      "terrain:forest"
+     ],
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.actions[Pulverizing Barrage].data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "value": 2,
+     "predicate": [
+      "pulverizing-barrage",
+      "item:slug:log"
+     ],
+     "modifierType": "none",
+     "field": "all"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Eternal Luminosity",
+  "why": "\"naturally sheds brilliant light like a torch\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/fire/flame-enshrouded-spirit.webp",
+   "description": "<p>You shed brilliant light like a torch.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "40",
+      "intensity": 3,
+      "color": "#ffd27a",
+      "flicker": 0.2,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "a44042e4bfe42afd9478cf93",
+  "name": "Anguished Flame",
+  "why": "\"sheds brilliant light like a torch\"; \"attempt a Fortitude save against the anguished flame's solar flare\" (DC 33)",
+  "ops": [
+   {
+    "push": "data.actions[Eternal Luminosity].data.effects",
+    "row": {
+     "name": "Eternal Luminosity"
+    }
+   },
+   {
+    "button": "data.actions[Focus Gaze].data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 33,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "5446746b294b59e599cea3c0",
+  "name": "Hurtful Critique",
+  "why": "\"take a -1 circumstance penalty to attack rolls (-2 on a critical failure)\": it was a bonus of -1, which any circumstance bonus replaced",
+  "ops": [
+   {
+    "set": "rules[1].type",
+    "to": "attackPenalty-circumstance"
+   }
+  ]
+ },
+ {
+  "id": "7aae6b44d5209daa9350db8d",
+  "name": "Arboreal Reaper",
+  "why": "Bleed damage is persistent: the thorns dealt it once",
+  "ops": [
+   {
+    "set": "data.attacks[Thorns].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[Thorns].data.damage",
+    "to": "2d8+5 piercing + 1d4 persistent bleed"
+   },
+   {
+    "set": "data.attacks[Thorns].data.damageTooltip",
+    "to": "Roll 2d8+5 piercing + 1d4 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[Thorns].data.criticalTooltip",
+    "to": "Roll 2 * (2d8+5 piercing + 1d4 persistent bleed) damage"
+   }
+  ]
+ },
+ {
+  "id": "f893158d885de2b8a9184a44",
+  "name": "Argorth",
+  "why": "\"stupefied 1 for 1 minute\" and \"stupefied 2 for 1 minute\"",
+  "ops": [
+   {
+    "button": "data.actions[Unnatural Shriek].data.description",
+    "find": "stupefed 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Stupefied",
+    "value": 1
+   },
+   {
+    "button": "data.actions[Unnatural Shriek].data.description",
+    "find": "stupefed 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Stupefied",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Idle Transmutation",
+  "why": "\"they choose whether the metal they use is adamantine, cold iron, dawnsilver, or any other solid precious metal\"",
+  "record": {
+   "portrait": "/icons/fantasy/commodities/currency/silver-ingots.webp",
+   "description": "<p>Your metal needles are made of the precious metal you chose.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.idleTransmutation",
+     "valueType": "object",
+     "value": {
+      "prompt": "Which metal?",
+      "choices": [
+       {
+        "label": "Adamantine",
+        "value": "adamantine"
+       },
+       {
+        "label": "Cold Iron",
+        "value": "cold-iron"
+       },
+       {
+        "label": "Dawnsilver",
+        "value": "dawnsilver"
+       },
+       {
+        "label": "Orichalcum",
+        "value": "orichalcum"
+       },
+       {
+        "label": "Silver",
+        "value": "silver"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weaponMaterial",
+     "value": "@record.data.effects.idleTransmutation",
+     "data": {
+      "predicate": [
+       "item:slug:metal-needle"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "7ce56321f8fed8a89f29d0eb",
+  "name": "Assault Alloy",
+  "why": "\"Each time they make a metal needle Strike ... they choose\" the metal: nothing asked",
+  "ops": [
+   {
+    "push": "data.actions[Idle Transmutation].data.effects",
+    "row": {
+     "name": "Idle Transmutation"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Steal Voice",
+  "why": "\"the target takes a -2 circumstance penalty to saving throws against that attic whisperer's aura of sobs\" for 1 hour",
+  "record": {
+   "portrait": "/icons/fantasy/spells/concealments-curtain.webp",
+   "description": "<p>You can't speak, and you take a –2 circumstance penalty to saving throws against the attic whisperer's aura of sobs. On a critical failure, this lasts until the attic whisperer is destroyed or the curse is removed.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "will",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:aura",
+       "item:trait:auditory",
+       "item:trait:emotion"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "a434c3a53cc8f35279994b27",
+  "name": "Attic Whisperer",
+  "why": "\"the target takes a -2 circumstance penalty to saving throws against that attic whisperer's aura of sobs\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Steal Voice].data.effects",
+    "row": {
+     "name": "Steal Voice"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a4005ddf89feb6c892a29ebf",
+  "name": "Augur",
+  "why": "\"attempt a Will save against feel the blades\" (DC 17)",
+  "ops": [
+   {
+    "button": "data.actions[Focus Gaze].data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 17
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Herald Heresy",
+  "why": "\"Affected creatures gain a cumulative +1 circumstance bonus (up to a total of +4) to saves against all future attempts to Herald Heresy for 1 minute\"",
+  "record": {
+   "portrait": "/icons/fantasy/spells/crisis-of-faith.webp",
+   "description": "<p>You're growing inured to the blasphemies: you gain a +1 circumstance bonus to saves against Herald Heresy for each time it has affected you, up to +4.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-circumstance",
+     "field": "will",
+     "value": "{min(@effect.count, 4)}",
+     "data": {
+      "predicate": [
+       "item:trait:auditory",
+       "item:trait:unholy"
+      ]
+     }
+    }
+   ],
+   "stackable": true
+  }
+ },
+ {
+  "id": "d1921a7bed60ea308536ca6b",
+  "name": "Ayngavhaul",
+  "why": "\"a cumulative +1 circumstance bonus (up to a total of +4) to saves\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Herald Heresy].data.effects",
+    "row": {
+     "name": "Herald Heresy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "46184e157d9165a679dce7f7",
+  "name": "Badger",
+  "why": "\"When it is wounded 3\" was written twice",
+  "ops": [
+   {
+    "mend": "data.actions[Ferocity].data.description",
+    "find": "When it is <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;3889be8d5d70d0218726ea9a&quot;,&quot;name&quot;:&quot;Wounded&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Wounded&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/wounded.webp&quot;},&quot;tooltip&quot;:&quot;Wounded&quot;,&quot;type&quot;:&quot;effects&quot;}\">Wounded</record-link>{<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;3889be8d5d70d0218726ea9a&quot;,&quot;name&quot;:&quot;Wounded&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Wounded&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/wounded.webp&quot;},&quot;tooltip&quot;:&quot;Wounded&quot;,&quot;type&quot;:&quot;effects&quot;}\">Wounded 3</record-link>}",
+    "to": "When it is <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;3889be8d5d70d0218726ea9a&quot;,&quot;name&quot;:&quot;Wounded&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Wounded&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/wounded.webp&quot;},&quot;tooltip&quot;:&quot;Wounded&quot;,&quot;type&quot;:&quot;effects&quot;}\">Wounded 3</record-link>",
+    "reason": "The condition's name was doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "fac196424c80dab0f5cc4c7c",
+  "name": "Baomal",
+  "why": "\"6d6+10 slashing and piercing damage\": the button's formula didn't work",
+  "ops": [
+   {
+    "unlink": "data.actions[Shell Rake].data.description",
+    "find": "6d6+10 slashing and piercing damage"
+   },
+   {
+    "button": "data.actions[Shell Rake].data.description",
+    "find": "6d6+10 slashing and piercing damage",
+    "kind": "damage",
+    "formula": "6d6+10 slashing"
+   }
+  ]
+ },
+ {
+  "id": "36e26b6cfbdaa6748350704d",
+  "name": "Beetle Carapace",
+  "why": "\"The hatch can also be Forced Open\": doubled by the conversion",
+  "ops": [
+   {
+    "mend": "data.actions[Abdomen Cache].data.description",
+    "find": "Force-Open (Forced Open)",
+    "to": "Forced Open",
+    "reason": "doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Glorious Visage (Weakness 15)",
+  "why": "\"gaining the trait corresponding to their choice ... also gains weakness 15 to the opposing sanctification\": both weaknesses were always on",
+  "record": {
+   "portrait": "/icons/fantasy/skills/cleric/divine-guardian.webp",
+   "description": "<p>You sanctify yourself as holy or unholy. You and your Strikes gain that trait, and you gain weakness 15 to the opposing one.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.gloriousVisage",
+     "valueType": "object",
+     "value": {
+      "prompt": "Sanctify as holy or unholy?",
+      "choices": [
+       {
+        "label": "Holy",
+        "value": "unholy"
+       },
+       {
+        "label": "Unholy",
+        "value": "holy"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weakness",
+     "value": "@record.data.effects.gloriousVisage 15"
+    },
+    {
+     "type": "trait",
+     "field": "",
+     "value": "Holy",
+     "data": {
+      "predicate": [
+       {
+        "eq": [
+         "@record.data.effects.gloriousVisage",
+         "unholy"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "trait",
+     "field": "",
+     "value": "Unholy",
+     "data": {
+      "predicate": [
+       {
+        "eq": [
+         "@record.data.effects.gloriousVisage",
+         "holy"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Holy",
+     "data": {
+      "predicate": [
+       {
+        "eq": [
+         "@record.data.effects.gloriousVisage",
+         "unholy"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Unholy",
+     "data": {
+      "predicate": [
+       {
+        "eq": [
+         "@record.data.effects.gloriousVisage",
+         "holy"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "dbc98722447a6fee53e1cdf8",
+  "name": "Bikkhasura",
+  "why": "\"weakness 15 to the opposing sanctification\": it had both weaknesses at all times; a skill named \"+38\"",
+  "ops": [
+   {
+    "remove": "data.skills[0]"
+   },
+   {
+    "remove": "data.actions[Glorious Visage].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Glorious Visage].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Glorious Visage].data.effects",
+    "row": {
+     "name": "Glorious Visage (Weakness 15)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "87c26bf0379a75c71d5a2880",
+  "name": "Bison",
+  "why": "\"This Strike gains the fatal d12 trait\": it gained deadly",
+  "ops": [
+   {
+    "set": "data.actions[Pointed Charge].data.modifiers[0].data.value",
+    "to": "Fatal d12"
+   }
+  ]
+ },
+ {
+  "id": "7c0e573cd68bb93bf21404bc",
+  "name": "Fiery Form",
+  "why": "\"gain the fire trait and a fly Speed of 60 feet\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "trait",
+     "field": "Fire",
+     "value": ""
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": 60
+    }
+   }
+  ]
+ },
+ {
+  "id": "0e954815b98190be72e9e68d",
+  "name": "Blood Hag",
+  "why": "The coven's spell names were lost; \"The hag regains 15 Hit Points\"; its fire resistance was given twice, and stayed 10 beside its fiery form's immunity",
+  "ops": [
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "up to 5th: , , , , , , , , and . Individual",
+    "to": "up to 5th: <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6645192348fb3d8b75cc86a&quot;,&quot;name&quot;:&quot;Augury&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Augury&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/augury.webp&quot;},&quot;tooltip&quot;:&quot;Augury&quot;,&quot;type&quot;:&quot;spells&quot;}\">augury</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;46f712ecb1de0af339dd793e&quot;,&quot;name&quot;:&quot;Charm&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Charm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/charm.webp&quot;},&quot;tooltip&quot;:&quot;Charm&quot;,&quot;type&quot;:&quot;spells&quot;}\">charm</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d80c5575b9a7e2453e2fb42e&quot;,&quot;name&quot;:&quot;Clairaudience&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairaudience&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/orb-hand-green.webp&quot;},&quot;tooltip&quot;:&quot;Clairaudience&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairaudience</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0a980eadbc6ccf665a9a3665&quot;,&quot;name&quot;:&quot;Clairvoyance&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairvoyance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/clairvoyance.webp&quot;},&quot;tooltip&quot;:&quot;Clairvoyance&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairvoyance</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f2e947bb9917b849502638d1&quot;,&quot;name&quot;:&quot;Dream Message&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dream Message&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/trades/music-singing-voice-blue.webp&quot;},&quot;tooltip&quot;:&quot;Dream Message&quot;,&quot;type&quot;:&quot;spells&quot;}\">dream message</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8941b7a86d75ce87f2bc612d&quot;,&quot;name&quot;:&quot;Illusory Disguise&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Disguise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/illusory-disguise.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Disguise&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory disguise</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d06db9937d258e39e8ce2058&quot;,&quot;name&quot;:&quot;Illusory Scene&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Scene&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/environment/wilderness/cave-entrance-vulcano.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Scene&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory scene</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;998e18ddfe1403b21b88c3c6&quot;,&quot;name&quot;:&quot;Scouting Eye&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Scouting Eye&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/prying-eye.webp&quot;},&quot;tooltip&quot;:&quot;Scouting Eye&quot;,&quot;type&quot;:&quot;spells&quot;}\">scouting eye</record-link></em>, and <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8631ebbc6ff79bce72a97b3b&quot;,&quot;name&quot;:&quot;Talking Corpse&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Talking Corpse&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/talking-corpse.webp&quot;},&quot;tooltip&quot;:&quot;Talking Corpse&quot;,&quot;type&quot;:&quot;spells&quot;}\">talking corpse</record-link></em>. Individual",
+    "reason": "A link the conversion lost, name and all"
+   },
+   {
+    "button": "data.actions[Drain Blood].data.description",
+    "find": "15 Hit Points",
+    "kind": "heal",
+    "formula": "15"
+   },
+   {
+    "remove": "data.actions[Assume Fiery Form].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Paint",
+  "why": "\"That creature also takes a -2 status penalty to Perception checks and saves against them\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/paints/bright-red-paint-bottle.webp",
+   "description": "<p>Your blood was used to Paint: you take a –2 status penalty to Perception checks and saves against the painted illusion.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "perceptionPenalty-status",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "illusion"
+      ]
+     }
+    },
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "illusion"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "ba1101b85b2c0e9ee64f23a3",
+  "name": "Blood Painter",
+  "why": "\"a spell attack modifier of +20 and DC 28\": the entry had them swapped; the claw's bleed was dealt once; the Paint penalty had nothing to apply",
+  "ops": [
+   {
+    "set": "data.spells[0].data.dc",
+    "to": 28
+   },
+   {
+    "set": "data.spells[0].data.mod",
+    "to": 20
+   },
+   {
+    "set": "data.attacks[Claw].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[Claw].data.damage",
+    "to": "3d8+8 slashing + 1d8 persistent bleed"
+   },
+   {
+    "set": "data.attacks[Claw].data.damageTooltip",
+    "to": "Roll 3d8+8 slashing + 1d8 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[Claw].data.criticalTooltip",
+    "to": "Roll 2 * (3d8+8 slashing + 1d8 persistent bleed) damage"
+   },
+   {
+    "push": "data.actions[Paint].data.effects",
+    "row": {
+     "name": "Paint"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Gray Aura",
+  "why": "\"15 feet. The bodach is always surrounded by a pall of gloomy gray\"",
+  "record": {
+   "portrait": "/icons/fantasy/spells/solid-fog.webp",
+   "description": "<p>15 feet. A creature that isn't a fey or hag and enters the aura or begins its turn there must attempt a DC 21 Will save or become slowed.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "15",
+      "color": "#7A7F87",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "0d78479ee5c11f42be1bae81",
+  "name": "Bodach",
+  "why": "\"15 feet\": Gray Aura showed no range; \"stupefied 2 on a critical failure\"",
+  "ops": [
+   {
+    "push": "data.actions[Gray Aura].data.effects",
+    "row": {
+     "name": "Aura: Gray Aura"
+    }
+   },
+   {
+    "button": "data.actions[Mumbletongue].data.description",
+    "find": "stupefed 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Stupefied",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "id": "775cf413af1e1eb897fbc8bb",
+  "name": "Brood Leech Swarm Venom",
+  "why": "Stage 1 \"-5-foot status penalty to Speed\", stage 2 \"-10-foot status penalty to Speed\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 5
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10,
+     "data": {
+      "predicate": [
+       {
+        "gte": [
+         "self:condition:brood-leech-swarm-venom",
+         2
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "d1284d9e89337101bb948ab0",
+  "name": "Bythos",
+  "why": "\"attempt a save against the bythos's confusing gaze\" (DC 34 Will)",
+  "ops": [
+   {
+    "button": "data.actions[Focused Gaze].data.description",
+    "find": "save against the bythos",
+    "kind": "save",
+    "save": "will",
+    "dc": 34
+   }
+  ]
+ },
+ {
+  "id": "ad3525bfb10e8b7be5bedbff",
+  "name": "Calikang",
+  "why": "\"While in this state ... is immune to disease\": it always was, and the +4 to Fortitude never applied; \"acid, cold, electricity, fire, or sonic\", with d8s for electricity: the button had raw code",
+  "ops": [
+   {
+    "set": "data.actions[Suspended Animation].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Suspended Animation].data.predicateValue",
+    "to": "suspended-animation"
+   },
+   {
+    "set": "data.actions[Suspended Animation].data.modifiers[0].data.predicate",
+    "to": [
+     "suspended-animation"
+    ]
+   },
+   {
+    "set": "data.actions[Suspended Animation].data.modifiers[1].data.predicate",
+    "to": [
+     "suspended-animation"
+    ]
+   },
+   {
+    "set": "data.actions[Suspended Animation].data.modifiers[2].data.predicate",
+    "to": [
+     "suspended-animation"
+    ]
+   },
+   {
+    "unlink": "data.actions[Energy Breath].data.description",
+    "find": "13d6 @item.flags.pf2e.rulesSelections.breathWeapon"
+   },
+   {
+    "mend": "data.actions[Energy Breath].data.description",
+    "find": "13d6 @item.flags.pf2e.rulesSelections.breathWeapon",
+    "to": "13d6",
+    "reason": "raw code in place of the chosen type"
+   },
+   {
+    "remove": "data.actions[Energy Breath].data.modifiers[0]"
+   },
+   {
+    "button": "data.actions[Energy Breath].data.description",
+    "find": "acid",
+    "kind": "damage",
+    "formula": "13d6 acid",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Energy Breath].data.description",
+    "find": "cold",
+    "kind": "damage",
+    "formula": "13d6 cold",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Energy Breath].data.description",
+    "find": "electricity",
+    "kind": "damage",
+    "formula": "13d8 electricity",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Energy Breath].data.description",
+    "find": "fire",
+    "kind": "damage",
+    "formula": "13d6 fire",
+    "nth": 1
+   },
+   {
+    "button": "data.actions[Energy Breath].data.description",
+    "find": "sonic",
+    "kind": "damage",
+    "formula": "13d6 sonic",
+    "nth": 1
+   }
+  ]
+ }
+]

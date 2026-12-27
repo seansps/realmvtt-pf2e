@@ -70,6 +70,12 @@ const damageText = (rolls) => (rolls || []).map((r) => `${r.data.formula} ${r.da
 const KNOWN = /^(?:target|item|origin|action|check|damage|self:(?:condition|effect|shield|armor|level|hp|trait)|hp-|trigger)/;
 const UNSET = /change-shape:|change-formation|dragon-head:/;
 
+const STRIKE_ICONS = JSON.parse(fs.readFileSync(path.join(here, "strike-icons.json"), "utf8"));
+const weapons = data
+  .filter((e) => e.type === "items" && e.record.data.type === "weapon" && /^[A-Za-z' -]{4,}$/.test(e.record.name) && !/default-icons/.test(e.record.portrait) && !/^(?:claw|fist|horn|spikes?|boomerang wing)$/i.test(e.record.name))
+  .map((e) => [e.record.name.toLowerCase(), e.record.portrait])
+  .sort((x, y) => y[0].length - x[0].length);
+
 for (const { book, type, record } of data) {
   if (type !== "npcs") continue;
   const d = record.data;
@@ -224,6 +230,18 @@ for (const { book, type, record } of data) {
       note("save bonuses from their names", `${who}: ${ability.name} ${a.modifiers[0].data.predicate}`);
     }
     if (nameKey(ability.name) === nameKey("All-Around Vision") && !(a.modifiers || []).length) (a.modifiers = [{ _id: id("vision", record._id), name: "New Modifier", unidentifiedName: "Modifier", recordType: "records", identified: true, data: { active: true, valueType: "number", type: "offGuardPrevention", modifierType: "none", field: "flanking", value: "99" } }]), note("All-Around Vision", who);
+  }
+
+  // ---- A Strike on the default icon: its weapon's, or its kind's
+  // (strike-icons.json, picked by eye)
+  for (const attack of d.attacks || []) {
+    if (!/(?:^|\/)(?:melee|ranged)\.svg$/.test(attack.portrait || "melee.svg")) continue;
+    const name = attack.name.toLowerCase();
+    const weapon = weapons.find(([word]) => new RegExp(`\\b${word.replace(/[^a-z0-9 -]/g, ".")}\\b`).test(name));
+    const kind = STRIKE_ICONS.find(([words]) => new RegExp(`\\b(?:${words})`).test(name));
+    const icon = weapon?.[1] || kind?.[1];
+    if (icon) (attack.portrait = icon), note("Strike icons", `${who}: ${attack.name}`);
+    else note("Strikes still on the default icon", attack.name);
   }
 
   // ---- Switches. An ability whose modifier waits on its own name was

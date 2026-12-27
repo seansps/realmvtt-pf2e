@@ -1,0 +1,655 @@
+[
+ {
+  "id": "b98fdbd70616f56792fda45d",
+  "name": "Recount Epic",
+  "why": "\"gain a +1 circumstance bonus to Acrobatics, Athletics, and Performance checks\": the bonuses were untyped",
+  "ops": [
+   {
+    "set": "rules[0].type",
+    "to": "skillBonus-circumstance"
+   },
+   {
+    "set": "rules[1].type",
+    "to": "skillBonus-circumstance"
+   },
+   {
+    "set": "rules[2].type",
+    "to": "skillBonus-circumstance"
+   }
+  ]
+ },
+ {
+  "id": "dfc914c9c1fcc3579914e55d",
+  "name": "Ravener",
+  "why": "\"treats an attack roll as a critical hit on a roll of 19 or 20, as long as the attack roll was a success\": every hit was a critical hit",
+  "ops": [
+   {
+    "set": "data.actions[Vicious Criticals].data.modifiers[0].data.predicate",
+    "to": [
+     "check:total:natural:19"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "e0d8511973836e73267d3724",
+  "name": "Soul Anchor",
+  "why": "\"gains fast healing equal to the dragon's level for 1 minute\": the effect healed nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.soulAnchor",
+      "value": {
+       "prompt": "The dragon's level",
+       "choices": [
+        {
+         "label": "Young (11)",
+         "value": "11"
+        },
+        {
+         "label": "Adult (15)",
+         "value": "15"
+        },
+        {
+         "label": "Ancient (20)",
+         "value": "20"
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "fastHealing",
+      "field": "",
+      "value": "@record.data.effects.soulAnchor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Soul Shield",
+  "why": "\"the creature gains resistance 5 [10] to physical and spirit damage that applies to the half of damage it receives ... remains for 1 hour\"",
+  "record": {
+   "description": "<p>Your life is linked with the requiem dragon's, and you gain resistance to physical and spirit damage (5 from an adult dragon, 10 from an ancient one) that applies to the half of damage you receive.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.soulShield",
+     "value": {
+      "prompt": "The dragon",
+      "choices": [
+       {
+        "label": "Adult",
+        "value": "5"
+       },
+       {
+        "label": "Ancient",
+        "value": "10"
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "physical @record.data.effects.soulShield"
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "spirit @record.data.effects.soulShield"
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/life-link.webp"
+  }
+ },
+ {
+  "id": "ed9e6699fbe21a9cd1ceaf4a",
+  "name": "Requiem Dragon (Adult, Spellcaster)",
+  "why": "\"resistance 5 to physical and spirit damage\" for 1 hour had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Soul Shield].data.effects",
+    "row": {
+     "name": "Soul Shield"
+    }
+   }
+  ]
+ },
+ {
+  "id": "63af378157b739f0e45c0b37",
+  "name": "Requiem Dragon (Adult)",
+  "why": "\"resistance 5 to physical and spirit damage\" for 1 hour had nothing to apply; only the spellcaster has prepared spells",
+  "ops": [
+   {
+    "push": "data.actions[Soul Shield].data.effects",
+    "row": {
+     "name": "Soul Shield"
+    }
+   },
+   {
+    "remove": "data.spells[Divine Prepared Spells]"
+   }
+  ]
+ },
+ {
+  "id": "1fe89753e409f878e3f67419",
+  "name": "Requiem Dragon (Ancient, Spellcaster)",
+  "why": "\"resistance 10 to physical and spirit damage\" for 1 hour had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Soul Shield].data.effects",
+    "row": {
+     "name": "Soul Shield"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ddd5a4d0a27365842561285a",
+  "name": "Requiem Dragon (Ancient)",
+  "why": "\"resistance 10 to physical and spirit damage\" for 1 hour had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Soul Shield].data.effects",
+    "row": {
+     "name": "Soul Shield"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d0d16c7bd927cc841af7ed40",
+  "name": "Resurrection Dragon (Adult, Spellcaster)",
+  "why": "\"The dragon then gains 2d8 temporary Hit Points\"; \"can Sustain summon undead or invoke spirits\"",
+  "ops": [
+   {
+    "button": "data.actions[Siphon Life].data.description",
+    "find": "2d8",
+    "kind": "heal",
+    "formula": "2d8 temp"
+   },
+   {
+    "button": "data.actions[Risen Commander].data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead"
+   },
+   {
+    "button": "data.actions[Risen Commander].data.description",
+    "find": "invoke spirits",
+    "kind": "link",
+    "type": "spells",
+    "name": "Invoke Spirits"
+   }
+  ]
+ },
+ {
+  "id": "b9e705f06f78bdc7c9a90d79",
+  "name": "Resurrection Dragon (Adult)",
+  "why": "\"The dragon then gains 2d8 temporary Hit Points\"; \"can Sustain summon undead or invoke spirits\"",
+  "ops": [
+   {
+    "button": "data.actions[Siphon Life].data.description",
+    "find": "2d8",
+    "kind": "heal",
+    "formula": "2d8 temp"
+   },
+   {
+    "button": "data.actions[Risen Commander].data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead"
+   },
+   {
+    "button": "data.actions[Risen Commander].data.description",
+    "find": "invoke spirits",
+    "kind": "link",
+    "type": "spells",
+    "name": "Invoke Spirits"
+   }
+  ]
+ },
+ {
+  "id": "f6ed19d228116061c05a7a1f",
+  "name": "Resurrection Dragon (Ancient, Spellcaster)",
+  "why": "\"The dragon then gains 3d8 temporary Hit Points\"; \"can Sustain summon undead or invoke spirits\"",
+  "ops": [
+   {
+    "button": "data.actions[Siphon Life].data.description",
+    "find": "3d8",
+    "kind": "heal",
+    "formula": "3d8 temp"
+   },
+   {
+    "button": "data.actions[Risen Commander].data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead"
+   },
+   {
+    "button": "data.actions[Risen Commander].data.description",
+    "find": "invoke spirits",
+    "kind": "link",
+    "type": "spells",
+    "name": "Invoke Spirits"
+   }
+  ]
+ },
+ {
+  "id": "8bdb6ed0aceb686aed27b9ea",
+  "name": "Resurrection Dragon (Ancient)",
+  "why": "\"The dragon then gains 3d8 temporary Hit Points\"; \"can Sustain summon undead or invoke spirits\"",
+  "ops": [
+   {
+    "button": "data.actions[Siphon Life].data.description",
+    "find": "3d8",
+    "kind": "heal",
+    "formula": "3d8 temp"
+   }
+  ]
+ },
+ {
+  "id": "3086b55b88ced05bc9e10b41",
+  "name": "Resurrection Dragon (Young, Spellcaster)",
+  "why": "\"The dragon then gains 1d8 temporary Hit Points\"; \"can Sustain summon undead or invoke spirits\"",
+  "ops": [
+   {
+    "button": "data.actions[Siphon Life].data.description",
+    "find": "1d8",
+    "kind": "heal",
+    "formula": "1d8 temp"
+   },
+   {
+    "button": "data.actions[Risen Commander].data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead"
+   },
+   {
+    "button": "data.actions[Risen Commander].data.description",
+    "find": "invoke spirits",
+    "kind": "link",
+    "type": "spells",
+    "name": "Invoke Spirits"
+   }
+  ]
+ },
+ {
+  "id": "d50577287a53cde90d343ec6",
+  "name": "Resurrection Dragon (Young)",
+  "why": "\"The dragon then gains 1d8 temporary Hit Points\"; \"can Sustain summon undead or invoke spirits\"",
+  "ops": [
+   {
+    "button": "data.actions[Siphon Life].data.description",
+    "find": "1d8",
+    "kind": "heal",
+    "formula": "1d8 temp"
+   },
+   {
+    "button": "data.actions[Risen Commander].data.description",
+    "find": "summon undead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Undead"
+   },
+   {
+    "button": "data.actions[Risen Commander].data.description",
+    "find": "invoke spirits",
+    "kind": "link",
+    "type": "spells",
+    "name": "Invoke Spirits"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Shifting Runes",
+  "why": "\"The dragon gains immunity to that damage type, and their detonating runes and Runic Breath deal that damage type\"",
+  "record": {
+   "description": "<p>The runes on your scales have one type of energy. You're immune to that damage type, and your detonating runes and Runic Breath deal it.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.shiftingRunes",
+     "value": {
+      "prompt": "Damage type",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "immunity",
+     "field": "",
+     "value": "@record.data.effects.shiftingRunes"
+    }
+   ],
+   "portrait": "/icons/fantasy/commodities/treasure/token-runed-circles-blue.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Detonating Rune",
+  "why": "\"Detonating runes fade after 1 minute if not detonated\"",
+  "record": {
+   "description": "<p>You have a detonating rune on you. If you would receive another, this one detonates instead. A creature can use an Interact action to remove it.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [],
+   "portrait": "/icons/fantasy/commodities/treasure/talisman-embossed-rune-red.webp"
+  }
+ },
+ {
+  "id": "6d2f99109ad194749fa2f4ef",
+  "name": "Rune Dragon (Adult, Spellcaster)",
+  "why": "\"The dragon gains immunity to that damage type\": the immunity read a field that doesn't exist; a detonating rune stays for 1 minute",
+  "ops": [
+   {
+    "remove": "data.actions[Shifting Runes].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Shifting Runes].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Shifting Runes].data.effects",
+    "row": {
+     "name": "Shifting Runes"
+    }
+   },
+   {
+    "push": "data.actions[Detonating Rune].data.effects",
+    "row": {
+     "name": "Detonating Rune"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2e68de1fc30e8882743055c4",
+  "name": "Rune Dragon (Adult)",
+  "why": "\"The dragon gains immunity to that damage type\": the immunity read a field that doesn't exist; a detonating rune stays for 1 minute",
+  "ops": [
+   {
+    "remove": "data.actions[Shifting Runes].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Shifting Runes].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Shifting Runes].data.effects",
+    "row": {
+     "name": "Shifting Runes"
+    }
+   },
+   {
+    "push": "data.actions[Detonating Rune].data.effects",
+    "row": {
+     "name": "Detonating Rune"
+    }
+   }
+  ]
+ },
+ {
+  "id": "736352b38d77d0120728c40e",
+  "name": "Rune Dragon (Ancient, Spellcaster)",
+  "why": "\"The dragon gains immunity to that damage type\": the immunity read a field that doesn't exist; a detonating rune stays for 1 minute",
+  "ops": [
+   {
+    "remove": "data.actions[Shifting Runes].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Shifting Runes].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Shifting Runes].data.effects",
+    "row": {
+     "name": "Shifting Runes"
+    }
+   },
+   {
+    "push": "data.actions[Detonating Rune].data.effects",
+    "row": {
+     "name": "Detonating Rune"
+    }
+   }
+  ]
+ },
+ {
+  "id": "75bec7f7f9022820705af4dd",
+  "name": "Rune Dragon (Ancient)",
+  "why": "\"The dragon gains immunity to that damage type\": the immunity read a field that doesn't exist; a detonating rune stays for 1 minute",
+  "ops": [
+   {
+    "remove": "data.actions[Shifting Runes].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Shifting Runes].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Shifting Runes].data.effects",
+    "row": {
+     "name": "Shifting Runes"
+    }
+   },
+   {
+    "push": "data.actions[Detonating Rune].data.effects",
+    "row": {
+     "name": "Detonating Rune"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0b1987580b88812835eb8aa4",
+  "name": "Rune Dragon (Young, Spellcaster)",
+  "why": "\"The dragon gains immunity to that damage type\": the immunity read a field that doesn't exist; a detonating rune stays for 1 minute",
+  "ops": [
+   {
+    "remove": "data.actions[Shifting Runes].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Shifting Runes].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Shifting Runes].data.effects",
+    "row": {
+     "name": "Shifting Runes"
+    }
+   },
+   {
+    "push": "data.actions[Detonating Rune].data.effects",
+    "row": {
+     "name": "Detonating Rune"
+    }
+   }
+  ]
+ },
+ {
+  "id": "beccac5e1e89c1fe7162a8dd",
+  "name": "Rune Dragon (Young)",
+  "why": "\"The dragon gains immunity to that damage type\": the immunity read a field that doesn't exist; a detonating rune stays for 1 minute",
+  "ops": [
+   {
+    "remove": "data.actions[Shifting Runes].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Shifting Runes].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Shifting Runes].data.effects",
+    "row": {
+     "name": "Shifting Runes"
+    }
+   },
+   {
+    "push": "data.actions[Detonating Rune].data.effects",
+    "row": {
+     "name": "Detonating Rune"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f1943f96f938227f36b541b7",
+  "name": "Sabosan",
+  "why": "The jaws' bleed damage is persistent",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.damageRolls[1].data.category",
+    "to": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "ff78356c48857a0f87cad112",
+  "name": "Sacristan",
+  "why": "\"must immediately attempt a Will save against staggering servitude\" (DC 27)",
+  "ops": [
+   {
+    "button": "data.actions[Focus Gaze].data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will",
+    "dc": 27
+   }
+  ]
+ },
+ {
+  "id": "09c836a0c8752afb7fa787e1",
+  "name": "Drain Life",
+  "why": "\"the sceaduinar gains 5 temporary Hit Points\"; \"the tzitzimitl gains 20 temporary Hit Points\": it read a field that doesn't exist",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.drainLife",
+      "value": {
+       "prompt": "Temporary Hit Points",
+       "choices": [
+        {
+         "label": "Sceaduinar (5)",
+         "value": "5"
+        },
+        {
+         "label": "Tzitzimitl (20)",
+         "value": "20"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "tempHp": "@record.data.effects.drainLife"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "045988e8f14a034dc7f96b30",
+  "name": "Sceaduinar",
+  "why": "\"The sceaduinar's melee Strikes have the benefits of the Ghost Touch property rune\"; \"gains 5 temporary Hit Points\"",
+  "ops": [
+   {
+    "push": "data.actions[Entropic Touch].data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "field": "",
+     "modifierType": "none",
+     "value": "Ghost Touch"
+    }
+   },
+   {
+    "push": "data.actions[Drain Life].data.modifiers",
+    "row": {
+     "type": "actionTempHp",
+     "field": "",
+     "modifierType": "none",
+     "value": 5,
+     "predicate": [
+      "action:drain-life"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "30ac1500ef8683f272d88b48",
+  "name": "Severed Head",
+  "why": "\"the target takes an additional 1d4 slashing damage and 1 persistent bleed damage\"",
+  "ops": [
+   {
+    "push": "data.actions[Gnash].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "none",
+     "value": "1 bleed-persistent",
+     "predicate": [
+      "gnash"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "44fbb02dfde356042902386e",
+  "name": "Shade (Dead Vault)",
+  "why": "\"Additional Ability rend (bite)\" lost its link's label; its Rend lists the bite",
+  "ops": [
+   {
+    "mend": "data.actions[Planar Incarnation - Dead Vault (The Caged)].data.description",
+    "find": "<strong>Additional Ability</strong>  bite;",
+    "to": "<strong>Additional Ability</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;e769f39b67d21a34014e52f7&quot;,&quot;name&quot;:&quot;Rend&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Rend&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Rend&quot;,&quot;type&quot;:&quot;actions&quot;}\">Rend</record-link> bite;",
+    "reason": "a link lost its label"
+   }
+  ]
+ }
+]

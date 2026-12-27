@@ -1,0 +1,548 @@
+[
+ {
+  "new": "effects",
+  "name": "Cat Sith's Mark",
+  "why": "\"Whenever the cursed creature rolls a critical success on a skill check or saving throw, it gets a success instead\"",
+  "record": {
+   "description": "<p>You are cursed with misfortune. Whenever you roll a critical success on a skill check or saving throw, you get a success instead. Each day, you can attempt a DC 10 flat check to break the curse.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/commodities/bones/skull-feline-beige.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Courtly Game (Fallen Knight)",
+  "why": "\"the target instead takes a –1 penalty to Will saves for the duration\", \"the next year and a day\"",
+  "record": {
+   "description": "<p>You strayed from your path. You take a –1 penalty to Will saves for a year and a day. Use this only if your abilities don't rely on edicts or anathema.</p>",
+   "duration": 366,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "savePenalty",
+     "field": "will",
+     "value": 1
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/weapons/axes/corrupted-green-axe.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Jaunty Jig",
+  "why": "\"becoming off-guard and taking a –10-foot circumstance penalty to all its Speeds for 1 round\"",
+  "record": {
+   "description": "<p>You dance: you're off-guard and take a –10-foot circumstance penalty to all your Speeds.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    },
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/bard/enchanted-flute-performance.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Lurker's Glow",
+  "why": "\"The creature is lined in golden light for 1 minute and can't be concealed during this time\"",
+  "record": {
+   "description": "<p>You're lined in golden light and can't be concealed. If you become invisible, you're concealed rather than undetected.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [],
+   "portrait": "/icons/fantasy/skills/assorted/phoenix-rising.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Lurker's Glow (Critical Failure)",
+  "why": "\"the creature sheds bright light in a 20-foot emanation for the duration of the effect\"",
+  "record": {
+   "description": "<p>You're lined in golden light and can't be concealed. If you become invisible, you're concealed rather than undetected. You shed bright light in a 20-foot emanation.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "light",
+     "value": {
+      "range": "20",
+      "intensity": 3,
+      "color": "#E8C15A",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/assorted/phoenix-rising.webp"
+  }
+ },
+ {
+  "id": "6468a4c93a49d502941cd8dd",
+  "name": "Baobhan Sith",
+  "why": "Bleed damage is always persistent",
+  "ops": [
+   {
+    "set": "data.attacks[0].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[0].data.damage",
+    "to": "2d6+6 slashing + 1d6 persistent bleed"
+   },
+   {
+    "set": "data.attacks[0].data.damageTooltip",
+    "to": "Roll 2d6+6 slashing + 1d6 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[0].data.criticalTooltip",
+    "to": "Roll 2 * (2d6+6 slashing + 1d6 persistent bleed) damage"
+   }
+  ]
+ },
+ {
+  "id": "716110de5a0035960b5315e6",
+  "name": "Choxani",
+  "why": "An affliction has its creature's level (3); Discoloring Curse had 0",
+  "ops": [
+   {
+    "set": "data.actions[Discoloring Curse].data.affliction.level",
+    "to": 3
+   }
+  ]
+ },
+ {
+  "id": "4c56481c8c1625a9b463d80a",
+  "name": "Fetch Behemoth",
+  "why": "\"Regeneration 45 (Deactivated by Fire or Void)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing; Swat Projectile: \"+4 circumstance bonus to AC against the triggering attack\", not to saves",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 45 (Deactivated by Fire or Void)].data.modifiers[0]"
+   },
+   {
+    "remove": "data.actions[Swat Projectile].data.modifiers[1]"
+   }
+  ]
+ },
+ {
+  "id": "79ca9b23c6ff501ce8c0a295",
+  "name": "Fetch Stalker",
+  "why": "\"Regeneration 40 (Deactivated by Fire or Void)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 40 (Deactivated by Fire or Void)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "f61a0302754ef33e63ddb79e",
+  "name": "Huldra",
+  "why": "\"Regeneration 5 (Deactivated by Acid or Fire)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 5 (Deactivated by Acid or Fire)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "b7666a0e2b6934c4806b54a1",
+  "name": "Jabberwock",
+  "why": "\"Regeneration 25 (Deactivated by Vorpal Weapons)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 25 (Deactivated by Vorpal Weapons)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "f4318608b73f966a2fdfe91e",
+  "name": "Nornhound",
+  "why": "\"Regeneration 15 (Deactivated by Cold Iron)\" is regeneration, already read from its name; the modifier offered it a second time as fast healing",
+  "ops": [
+   {
+    "remove": "data.actions[Regeneration 15 (Deactivated by Cold Iron)].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "1c0cf01d1db640115a94e580",
+  "name": "Bogey",
+  "why": "Surprise Attack: \"On the first round of combat, creatures that haven't acted yet are off-guard\"",
+  "ops": [
+   {
+    "push": "data.actions[Surprise Attack].data.modifiers",
+    "row": {
+     "type": "offGuardTarget",
+     "modifierType": "none",
+     "field": "",
+     "value": "",
+     "predicate": [
+      "encounter:round:1",
+      {
+       "lt": [
+        "self:participant:initiative:rank",
+        "target:participant:initiative:rank"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c1f8cf80bedfcfece0e56a53",
+  "name": "Bogeyman",
+  "why": "Surprise Attack: \"On the first round of combat, creatures that haven't acted yet are off-guard\"",
+  "ops": [
+   {
+    "push": "data.actions[Surprise Attack].data.modifiers",
+    "row": {
+     "type": "offGuardTarget",
+     "modifierType": "none",
+     "field": "",
+     "value": "",
+     "predicate": [
+      "encounter:round:1",
+      {
+       "lt": [
+        "self:participant:initiative:rank",
+        "target:participant:initiative:rank"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "891cbfd531c42593419a6fde",
+  "name": "Bugaboo",
+  "why": "Surprise Attack: \"On the first round of combat, creatures that haven't acted yet are off-guard\"",
+  "ops": [
+   {
+    "push": "data.actions[Surprise Attack].data.modifiers",
+    "row": {
+     "type": "offGuardTarget",
+     "modifierType": "none",
+     "field": "",
+     "value": "",
+     "predicate": [
+      "encounter:round:1",
+      {
+       "lt": [
+        "self:participant:initiative:rank",
+        "target:participant:initiative:rank"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "65502bd34c80282d92b95f0e",
+  "name": "Asterid Queen",
+  "why": "Focus Beauty: \"is stunned for 1 hour\"; Change Shape: \"any Small or Medium humanoid form\": nothing turned the Small one on",
+  "ops": [
+   {
+    "button": "data.actions[(Nymph Queen) Focus Beauty].data.description",
+    "find": "stunned",
+    "kind": "link",
+    "type": "effects",
+    "name": "Stunned"
+   },
+   {
+    "set": "data.actions[(Nymph Queen) Change Shape].data.toggleOptions",
+    "to": [
+     {
+      "_id": "bcc0a17cd5e29c26d1846580",
+      "name": "Small Humanoid",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:humanoid-small",
+       "group": "shape"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "227e3bea9536d95903780e0b",
+  "name": "Cat Sith",
+  "why": "Its lines \"Effect: Ill Omen\" and \"Effect: Cat Sith's Mark\" were plain words, and the Mark had no effect",
+  "ops": [
+   {
+    "push": "data.actions[Cat Sith's Mark].data.effects",
+    "row": {
+     "name": "Cat Sith's Mark"
+    }
+   },
+   {
+    "button": "data.actions[Cat Sith's Mark].data.description",
+    "find": "Effect: Cat Sith's Mark",
+    "kind": "link",
+    "type": "effects",
+    "name": "Cat Sith's Mark"
+   },
+   {
+    "button": "data.actions[Ill Omen].data.description",
+    "find": "Effect: Ill Omen",
+    "kind": "link",
+    "type": "effects",
+    "name": "Ill Omen"
+   }
+  ]
+ },
+ {
+  "id": "e50bbf0c2b757317aa6b5b89",
+  "name": "Cu Sith",
+  "why": "Worry Prey: \"a jaws Strike ... with a +2 circumstance bonus to the attack roll\"",
+  "ops": [
+   {
+    "set": "data.actions[Worry Prey].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Worry Prey].data.predicateValue",
+    "to": "worry-prey"
+   },
+   {
+    "push": "data.actions[Worry Prey].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "worry-prey",
+      "item:slug:jaws"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5e88c0adde92c85bae77f2bc",
+  "name": "Faun Instigator",
+  "why": "\"4 temporary Hit Points that last 1 minute\"; it has Push 5 feet, but no Strike listed Push (the faun reveler's horns do)",
+  "ops": [
+   {
+    "button": "data.actions[Keep the Party Going].data.description",
+    "find": "4 temporary Hit Points",
+    "kind": "heal",
+    "formula": "4 temp"
+   },
+   {
+    "set": "data.attacks[Horns].data.attackEffects",
+    "to": [
+     "Push"
+    ]
+   },
+   {
+    "set": "data.attacks[Horns].data.attackEffectsLabel",
+    "to": "(plus Push)"
+   }
+  ]
+ },
+ {
+  "id": "dabc828ae9a1a17135c0f518",
+  "name": "Goodfellow",
+  "why": "It offered two copies of one aura; Lost with their Fears: \"Frequency once per round\"",
+  "ops": [
+   {
+    "set": "data.actions[Through Bog, Through Bush, Through Brake, Through Briar].data.effects",
+    "to": [
+     {
+      "name": "Aura: Through Bog, Through Bush, Through Brake, Through Briar"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Lost with their Fears].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "round"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9c1b6268631e2518988797f5",
+  "name": "Green Knight",
+  "why": "Gallant Axe \"gains the vorpal rune\": the rune waited on a greataxe, and the Strike is the Gallant Axe; Courtly Game: \"–1 penalty to Will saves\"",
+  "ops": [
+   {
+    "set": "data.actions[Gallant Axe].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:gallant-axe"
+    ]
+   },
+   {
+    "push": "data.actions[Courtly Game].data.effects",
+    "row": {
+     "name": "Courtly Game (Fallen Knight)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f1f72b4451972870984daef6",
+  "name": "Gremlin Swarm",
+  "why": "Grem-a-pult: \"Frequency once per round\"; \"The gremlin swarm then loses 1d4 Hit Points\" was a healing button",
+  "ops": [
+   {
+    "set": "data.actions[Grem-a-pult].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "round"
+    }
+   },
+   {
+    "unlink": "data.actions[Grem-a-pult].data.description",
+    "find": "1d4 Healing"
+   },
+   {
+    "mend": "data.actions[Grem-a-pult].data.description",
+    "find": "loses 1d4 Healing Hit Points",
+    "to": "loses 1d4 Hit Points",
+    "reason": "\"Healing\" is the label the conversion gave the button"
+   },
+   {
+    "button": "data.actions[Grem-a-pult].data.description",
+    "find": "1d4",
+    "kind": "damage",
+    "formula": "1d4"
+   }
+  ]
+ },
+ {
+  "id": "cddb5ee79ff2b48cfc4396eb",
+  "name": "Hungersome Wolf",
+  "why": "Stalk Prey: \"+2 circumstance bonus to Perception checks to Seek their prey and Survival checks to Track their prey\"",
+  "ops": [
+   {
+    "set": "data.actions[Stalk Prey].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Stalk Prey].data.predicateValue",
+    "to": "stalk-prey"
+   },
+   {
+    "push": "data.actions[Stalk Prey].data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "stalk-prey",
+      "action:seek"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Stalk Prey].data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "survival",
+     "value": 2,
+     "predicate": [
+      "stalk-prey",
+      "action:track"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b879b5538dbcc403b90311f2",
+  "name": "Jack-o’-Lantern",
+  "why": "Spit Summons: \"Frequency once per day\"",
+  "ops": [
+   {
+    "set": "data.actions[Spit Summons].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3487bac948dc57a02d9164db",
+  "name": "Kirakor",
+  "why": "Jaunty Jig: \"–10-foot circumstance penalty to all its Speeds for 1 round\"",
+  "ops": [
+   {
+    "push": "data.actions[Jaunty Jig].data.effects",
+    "row": {
+     "name": "Jaunty Jig"
+    }
+   }
+  ]
+ },
+ {
+  "id": "403cf416b4ffec18082d5cae",
+  "name": "Laluxi",
+  "why": "Flickerwing: \"+2 circumstance bonus to AC against the triggering attack\"",
+  "ops": [
+   {
+    "set": "data.actions[Flickerwing].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Flickerwing].data.predicateValue",
+    "to": "flickerwing"
+   },
+   {
+    "push": "data.actions[Flickerwing].data.modifiers",
+    "row": {
+     "type": "armorClassBonus",
+     "modifierType": "circumstance",
+     "field": "",
+     "value": 2,
+     "predicate": [
+      "flickerwing"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "9ab8e113dacabfb6036eb096",
+  "name": "Lurker In Light",
+  "why": "Lurker's Glow: \"lined in golden light for 1 minute\"",
+  "ops": [
+   {
+    "push": "data.actions[Lurker's Glow].data.effects",
+    "row": {
+     "name": "Lurker's Glow"
+    }
+   },
+   {
+    "push": "data.actions[Lurker's Glow].data.effects",
+    "row": {
+     "name": "Lurker's Glow (Critical Failure)"
+    }
+   }
+  ]
+ }
+]

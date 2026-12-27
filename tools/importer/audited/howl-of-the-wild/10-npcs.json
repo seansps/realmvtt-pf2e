@@ -1,0 +1,682 @@
+[
+ {
+  "new": "effects",
+  "name": "Petrify Body Part (Face)",
+  "why": "\"It is dazzled\" \"for 1 minute\"",
+  "record": {
+   "description": "<p>A film of stone partially blocks your vision: you're dazzled.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "e89eaec9a0fe8c5bad02b7ab"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/stone-skin.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Petrify Body Part (Hand)",
+  "why": "\"Attack rolls with weapons held in that hand take a –2 status penalty\" \"for 1 minute\"",
+  "record": {
+   "description": "<p>One of your hands is petrified. You can't Release items from it or use it for fine manipulation, and attack rolls with weapons held in it take a –2 status penalty.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "not": "item:unarmed"
+       }
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/stone-skin.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Petrify Body Part (Leg)",
+  "why": "\"a –10 status penalty to its Speed\" \"for 1 minute\"",
+  "record": {
+   "description": "<p>Your leg is inflexible and heavy: you take a –10-foot status penalty to your Speed.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "value": 10
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/stone-skin.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Arcane Harmony",
+  "why": "\"The spell gains a +2 status bonus to damage per spell rank\"",
+  "record": {
+   "description": "<p>The next spell you Cast gains a +2 status bonus to damage per spell rank. Remove this effect after that spell.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "spellDamageBonus-status",
+     "field": "all",
+     "value": "{2*@spell.rank}"
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/bard/enchanted-flute-with-musical-notes.webp"
+  }
+ },
+ {
+  "id": "97dc7bf1be23701a28efe0fc",
+  "name": "Stonefish Swarm",
+  "why": "An affliction has its creature's level (2); Stonefish Swarm Venom had 0; Stage 2: \"1d6 poison and Clumsy 2\" had no damage",
+  "ops": [
+   {
+    "set": "data.actions[Stonefish Swarm Venom].data.affliction.level",
+    "to": 2
+   },
+   {
+    "set": "data.actions[Stonefish Swarm Venom].data.affliction.stages[1].damage",
+    "to": [
+     "1d6 poison"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5458d94b1e743e8b17e68d4e",
+  "name": "Sunscale Serpent",
+  "why": "An affliction has its creature's level (14); Sun's Touch had 0; Bond with Mortal: \"loses their immunity to disease, paralysis, and poison, along with their resistance to all damage\"; the 1d@dieSize modifiers stood for the change of damage type and added a die",
+  "ops": [
+   {
+    "set": "data.actions[Sun's Touch].data.affliction.level",
+    "to": 14
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[6]"
+   },
+   {
+    "remove": "data.actions[Bond with Mortal].data.modifiers[5]"
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "type": "suppressIWR",
+     "modifierType": "none",
+     "field": "immunity",
+     "value": "disease,paralyzed,poison",
+     "predicate": [
+      "bond-with-mortal"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Bond with Mortal].data.modifiers",
+    "row": {
+     "type": "suppressIWR",
+     "modifierType": "none",
+     "field": "resistance",
+     "value": "all-damage",
+     "predicate": [
+      "bond-with-mortal"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a7f960d8b6166d01227d66ef",
+  "name": "Wereshark",
+  "why": "\"persistent bleed damage\"; Change Shape prints \"fist +14 for 1d4+7 bludgeoning\" and \"jaws +14 for 1d12+7 piercing\"; Fish Fork makes a jaws Strike it didn't have; nothing turned its forms on, the hybrid it starts in included; Fish Fork's own button deals its 1d4 bleed",
+  "ops": [
+   {
+    "set": "data.actions[Fish Fork].data.modifiers[0].data.value",
+    "to": "1d4 bleed-persistent"
+   },
+   {
+    "set": "data.actions[Change Shape].data.toggleOptions",
+    "to": [
+     {
+      "_id": "3636616907912efef2afe004",
+      "name": "Human",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:humanoid",
+       "group": "shape"
+      }
+     },
+     {
+      "_id": "b2ea76ec354228545e2ffb6c",
+      "name": "Shark",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:animal",
+       "group": "shape"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Change Shape].data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "nor": [
+       "change-shape:humanoid",
+       "change-shape:animal"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Change Shape].data.modifiers[4].data.predicate",
+    "to": [
+     {
+      "nor": [
+       "change-shape:humanoid",
+       "change-shape:animal"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "85029160693ad8eb59f60a96",
+     "name": "Jaws",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+9 (MAP -5)",
+      "strike3": "+4 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "eef19b96594f1221702d182f",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d12+7",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d12+7 piercing) damage",
+      "damage": "1d12+7 piercing",
+      "damageTooltip": "Roll 1d12+7 piercing damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "traitsList": [
+       {
+        "_id": "989dfd8a3aaf9aa906b0203a",
+        "name": "Unarmed",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "7152f4a8a69dde06415320f4",
+     "name": "Fist",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+10 (MAP -4)",
+      "strike3": "+6 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "8947ddc50468c57f1384a8c4",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4+7",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d4+7 bludgeoning) damage",
+      "damage": "1d4+7 bludgeoning",
+      "damageTooltip": "Roll 1d4+7 bludgeoning damage",
+      "traits": [
+       "Agile",
+       "Unarmed"
+      ],
+      "traitsList": [
+       {
+        "_id": "19c179b90ec5d6f625fe044e",
+        "name": "Agile",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "f38aa5f25a8779726eb78f66",
+        "name": "Unarmed",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": "<p>In human form.</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "remove": "data.actions[Fish Fork].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Fish Fork].data.toggleable",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "d1f20b789b803a06798f9dc7",
+  "name": "Stony Bat",
+  "why": "Petrify Body Part: \"partially petrified for 1 minute, with an effect varying with the body part\"",
+  "ops": [
+   {
+    "push": "data.actions[Petrify Body Part].data.effects",
+    "row": {
+     "name": "Petrify Body Part (Face)"
+    }
+   },
+   {
+    "push": "data.actions[Petrify Body Part].data.effects",
+    "row": {
+     "name": "Petrify Body Part (Hand)"
+    }
+   },
+   {
+    "push": "data.actions[Petrify Body Part].data.effects",
+    "row": {
+     "name": "Petrify Body Part (Leg)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "47d13f25b87736a14468574f",
+  "name": "Swordfish",
+  "why": "Fast Sweep: \"with a +1 circumstance bonus to its attack rolls\"",
+  "ops": [
+   {
+    "set": "data.actions[Fast Sweep].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Fast Sweep].data.predicateValue",
+    "to": "fast-sweep"
+   },
+   {
+    "push": "data.actions[Fast Sweep].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "fast-sweep",
+      "item:slug:bill"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ce6375f548f0938f49889f79",
+  "name": "Virtuosic Lyrebird",
+  "why": "Arcane Harmony: \"+2 status bonus to damage per spell rank\"",
+  "ops": [
+   {
+    "push": "data.actions[Arcane Harmony].data.effects",
+    "row": {
+     "name": "Arcane Harmony"
+    }
+   }
+  ]
+ },
+ {
+  "id": "84674c5fff41a383071aa5e0",
+  "name": "Weremoose",
+  "why": "Change Shape prints \"fist +11 for 1d4+6 bludgeoning\" and \"antler and hoof +11 for 1d8+6 bludgeoning\"; Thundering Charge makes an antler Strike it didn't have; nothing turned its human form on",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.toggleOptions",
+    "to": [
+     {
+      "_id": "3636616907912efef2afe004",
+      "name": "Human",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "change-shape:humanoid",
+       "group": "shape"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "b968fd05c59158602127743a",
+     "name": "Antler",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 11,
+      "strike1": "Strike +11",
+      "strike2": "+6 (MAP -5)",
+      "strike3": "+1 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "e09eeb054933451df9d51f9e",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d8+6",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d8+6 bludgeoning) damage",
+      "damage": "1d8+6 bludgeoning",
+      "damageTooltip": "Roll 1d8+6 bludgeoning damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "traitsList": [
+       {
+        "_id": "73efee44e58e77fad16fa3eb",
+        "name": "Unarmed",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "15e43c086ae244e3f3efb446",
+     "name": "Hoof",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 11,
+      "strike1": "Strike +11",
+      "strike2": "+6 (MAP -5)",
+      "strike3": "+1 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "f6c2cbcd18ddfb6cb02b9e02",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d8+6",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d8+6 bludgeoning) damage",
+      "damage": "1d8+6 bludgeoning",
+      "damageTooltip": "Roll 1d8+6 bludgeoning damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "traitsList": [
+       {
+        "_id": "a0ccf8dbce21944cd4cf1f09",
+        "name": "Unarmed",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "81f604279484f75aa116b61c",
+     "name": "Fist",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "",
+      "bonus": 11,
+      "strike1": "Strike +11",
+      "strike2": "+7 (MAP -4)",
+      "strike3": "+3 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "c1ca527db2b3eb04dbff75e0",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d4+6",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d4+6 bludgeoning) damage",
+      "damage": "1d4+6 bludgeoning",
+      "damageTooltip": "Roll 1d4+6 bludgeoning damage",
+      "traits": [
+       "Agile",
+       "Unarmed"
+      ],
+      "traitsList": [
+       {
+        "_id": "a432c45d89d0f807cec7698e",
+        "name": "Agile",
+        "identified": true,
+        "data": {}
+       },
+       {
+        "_id": "7298c1a40ee344e9d508200c",
+        "name": "Unarmed",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "attackEffects": [],
+      "description": "<p>In human form.</p>"
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "areaFireLabel": {
+       "hidden": true
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fbd4f9b6b92972daeaefefec",
+  "name": "Reflective Skin (In the Aura)",
+  "why": "\"Other creatures in the aura are dazzled\": it gave nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "e89eaec9a0fe8c5bad02b7ab"
+     }
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "4e5383b0a7d1a361f3412b82",
+  "name": "Flawless Celestial Shawl",
+  "why": "\"On any Crafting check the tennin attempts using the shawl, they use the outcome one degree of success better\"; a switch, since only checks made with it count",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "flawless-celestial-shawl-crafting"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "crafting",
+     "fieldAdjust": "crafting",
+     "adjustment": {
+      "all": "one-degree-better",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "predicate": [
+      "flawless-celestial-shawl-crafting"
+     ]
+    }
+   }
+  ]
+ }
+]
