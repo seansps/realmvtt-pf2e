@@ -1,0 +1,1771 @@
+[
+ {
+  "id": "d350fe5ac6e26618d9a26c9c",
+  "name": "Ankhrav Carapace",
+  "why": "\"a burrow Speed equal to half your Speed\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "burrow",
+     "value": "half"
+    }
+   }
+  ]
+ },
+ {
+  "id": "da00fc74d4516d708fa66733",
+  "name": "Deep Sea Plate",
+  "why": "\"a swim Speed equal to half your Speed\"; it lasts 1 hour",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "swim",
+     "value": "half"
+    }
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "hours"
+   }
+  ]
+ },
+ {
+  "id": "39289e1f7ab9473358ae3e74",
+  "name": "Gasp for Air",
+  "why": "\"a 10-foot swim Speed\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "swim",
+     "value": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "7a056a351cf64570c59427ee",
+  "name": "Spell Effect: Wings of the Valkyrie",
+  "why": "\"a fly Speed equal to your Speed\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "land"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd83b2551a267a09572560d2",
+  "name": "Spell Effect: Wings of the Valkyrie (Heightened)",
+  "why": "\"a fly Speed equal to your Speed\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "land"
+    }
+   }
+  ]
+ },
+ {
+  "id": "af5ca9b7c9f441e500763eae",
+  "name": "The Hammer of Hooves (Mount Speed)",
+  "why": "\"+10-foot status bonus to their mount's Speeds\": it was +10 to every roll",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-status",
+      "field": "all-speeds",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "40ce8437a62505bfe5143155",
+  "name": "The Hammer of Hooves",
+  "why": "\"For 10 minutes\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 10
+   },
+   {
+    "set": "durationUnit",
+    "to": "minutes"
+   }
+  ]
+ },
+ {
+  "id": "220fe15a42ad68af158774af",
+  "name": "Swift Standard",
+  "why": "\"+5-foot status bonus to land Speeds\", +10 and +15 for the higher grades: one dead rule for all three",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.swiftStandard",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Swift Standard",
+         "value": "5"
+        },
+        {
+         "label": "Swift Standard (Greater)",
+         "value": "10"
+        },
+        {
+         "label": "Swift Standard (Major)",
+         "value": "15"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "value": "@record.data.effects.swiftStandard"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bbf2757d9e5c33cf928cb7c9",
+  "name": "Hobble Pursuit",
+  "why": "\"a circumstance penalty to your Speeds\" by the save; it was a penalty to every roll, and Slowed on a success too",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.hobblePursuit",
+      "value": {
+       "prompt": "Select the degree of success.",
+       "choices": [
+        {
+         "label": "Success",
+         "value": "5"
+        },
+        {
+         "label": "Failure",
+         "value": "10"
+        },
+        {
+         "label": "Critical Failure",
+         "value": "15"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "speedPenalty-circumstance",
+      "field": "all-speeds",
+      "value": "@record.data.effects.hobblePursuit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "76760247dfef98b492d00ec9",
+  "name": "Hampering Fusillade",
+  "why": "\"–10-foot circumstance penalty to your Speed\": its value type stopped it",
+  "ops": [
+   {
+    "set": "rules[0].valueType",
+    "to": "number"
+   }
+  ]
+ },
+ {
+  "id": "438fce079362dffe24033e10",
+  "name": "Hasty Traps",
+  "why": "\"–5-foot status penalty to your Speeds\": its value type stopped it",
+  "ops": [
+   {
+    "set": "rules[0].valueType",
+    "to": "number"
+   }
+  ]
+ },
+ {
+  "id": "60770356a9ec0daef984ea63",
+  "name": "Aura: Aura",
+  "why": "The Shield paragon benefit's aura had no name",
+  "ops": [
+   {
+    "set": "name",
+    "to": "Aura: Paragon Benefit (Shield)"
+   }
+  ]
+ },
+ {
+  "id": "9923df628de259bed462c37d",
+  "name": "Paragon Benefit (Shield)",
+  "why": "Its aura's link said \"Aura: Aura\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;60770356a9ec0daef984ea63&quot;,&quot;name&quot;:&quot;Aura: Aura&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Aura&quot;},&quot;tooltip&quot;:&quot;Aura: Aura&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Aura</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;60770356a9ec0daef984ea63&quot;,&quot;name&quot;:&quot;Aura: Paragon Benefit (Shield)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Paragon Benefit (Shield)&quot;},&quot;tooltip&quot;:&quot;Aura: Paragon Benefit (Shield)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Paragon Benefit (Shield)</record-link>",
+    "reason": "the aura's name lost by the conversion"
+   },
+   {
+    "set": "data.auraEffect.name",
+    "to": "Aura: Paragon Benefit (Shield)"
+   },
+   {
+    "set": "data.auraEffect.rules",
+    "to": [
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "15",
+       "color": "#26D88E",
+       "faction": "friend",
+       "effectId": "dc4ce80eb699b43e93e18b0d"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "732e6fdbd8a88b50e2010aea",
+  "name": "Commander's Banner",
+  "why": "\"+1 status bonus to Will saves and DCs against fear effects\": the DC half was missing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveDCBonus-status",
+     "field": "will",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:fear",
+         "action:demoralize"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "dd70dee1689214b0f3013b0e",
+  "name": "Aura: Commanders Banner",
+  "why": "\"+1 status bonus to Will saves and DCs against fear effects\": the DC half was missing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveDCBonus-status",
+     "field": "will",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:fear",
+         "action:demoralize"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "c360a9d4bd6732ad74e52a3e",
+  "name": "Commander's Banner (Glorious Banner)",
+  "why": "\"+2 status bonus to Will saves and DCs against fear effects\": the DC half was missing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveDCBonus-status",
+     "field": "will",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:fear",
+         "action:demoralize"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "40e5404a346c239861ec18d0",
+  "name": "Aura: Glorious Banner",
+  "why": "\"+2 status bonus to Will saves and DCs against fear effects\": the DC half was missing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveDCBonus-status",
+     "field": "will",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:fear",
+         "action:demoralize"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "b1fef02af9f982f96e72751e",
+  "name": "Commander's Banner",
+  "why": "Its aura's copy was unresolved",
+  "ops": [
+   {
+    "set": "data.auraEffect.rules",
+    "to": [
+     {
+      "type": "aura",
+      "field": "",
+      "valueType": "object",
+      "value": {
+       "range": "30",
+       "color": "#7F26D8",
+       "faction": "friend",
+       "effectId": "732e6fdbd8a88b50e2010aea"
+      }
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "will",
+      "valueType": "number",
+      "value": "1",
+      "data": {
+       "predicate": [
+        "item:trait:fear"
+       ]
+      }
+     },
+     {
+      "field": "will",
+      "valueType": "number",
+      "type": "saveDCBonus-status",
+      "value": "1",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "item:trait:fear",
+          "action:demoralize"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "23848973e749cc71cc37315d",
+  "name": "Banner of the Restful",
+  "why": "\"item bonus to Perception DCs\": it was +1 to every roll",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "saveDCBonus-item",
+      "field": "perception",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "85b63da28d62ef587dc6024b",
+  "name": "Blazing Banner",
+  "why": "\"Whenever you critically succeed with a Strike\": it was on every hit",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "check:outcome:critical-success"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "41bc08fa8eb21fc984ec8451",
+  "name": "Knave's Standard",
+  "why": "\"critically succeed with a Strike against an off-guard target\": it was on every hit",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "check:outcome:critical-success",
+      "target:condition:off-guard"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "124fc37f60ce6b2fa3d8d35a",
+  "name": "Hexwise Banner",
+  "why": "A second resistance read a value nothing sets",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   }
+  ]
+ },
+ {
+  "id": "6b8fdd8b6e3dbaad61e27b8c",
+  "name": "Arcane Standard",
+  "why": "\"weakness 5 to that damage type\" (10 for the greater): it gave both",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.arcaneStandard",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Arcane Standard",
+         "value": "5"
+        },
+        {
+         "label": "Arcane Standard (Greater)",
+         "value": "10"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.arcaneStandardType",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an option",
+       "choices": [
+        {
+         "label": "Acid",
+         "value": "acid"
+        },
+        {
+         "label": "Cold",
+         "value": "cold"
+        },
+        {
+         "label": "Electricity",
+         "value": "electricity"
+        },
+        {
+         "label": "Fire",
+         "value": "fire"
+        },
+        {
+         "label": "Sonic",
+         "value": "sonic"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "weakness",
+      "field": "",
+      "value": "@record.data.effects.arcaneStandardType @record.data.effects.arcaneStandard"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fcb35e03c41ec77b8d73cb36",
+  "name": "Stalwart's Banner",
+  "why": "\"5 temporary Hit Points and a +1 status bonus to your Fortitude DC and Reflex DC\" (10 and +2, 15 and +3): it always gave 15, and no DC",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.stalwartsBanner",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Stalwart's Banner",
+         "value": "1"
+        },
+        {
+         "label": "Stalwart's Banner (Greater)",
+         "value": "2"
+        },
+        {
+         "label": "Stalwart's Banner (Major)",
+         "value": "3"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "tempHp": "{5*@record.data.effects.stalwartsBanner}"
+      }
+     },
+     {
+      "type": "saveDCBonus-status",
+      "field": "fortitude",
+      "value": "@record.data.effects.stalwartsBanner",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "action:trip",
+          "action:reposition",
+          "action:shove",
+          "inflicts:prone",
+          "forced-movement"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "saveDCBonus-status",
+      "field": "reflex",
+      "value": "@record.data.effects.stalwartsBanner",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "action:trip",
+          "action:reposition",
+          "action:shove",
+          "inflicts:prone",
+          "forced-movement"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8c4a9a023025c60bdfae5739",
+  "name": "Timepiece Standard",
+  "why": "\"5 temporary Hit Points\" (10 for the major): it always gave 10",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.timepieceStandard",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Timepiece Standard",
+         "value": "5"
+        },
+        {
+         "label": "Timepiece Standard (Major)",
+         "value": "10"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "tempHp": "@record.data.effects.timepieceStandard"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "92f458328e4c281137b7804e",
+  "name": "Titan's Standard",
+  "why": "\"becomes Large\", \"clumsy 1, and its reach increases by 5 feet\": the clumsy was unresolved and the reach missing (10 feet from Tiny's 0 or a larger creature's 5)",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "",
+      "value": {
+       "size": "large",
+       "reach": 10
+      }
+     },
+     {
+      "type": "addEffect",
+      "field": "",
+      "value": {
+       "count": "1",
+       "effectId": "ab20e046ce336fc42c227445"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6e84cfef088acd61ed7381a5",
+  "name": "Chivalric Emblem",
+  "why": "\"attack rolls and damage with that weapon against the creature that damaged that ally\": any weapon counted, and a mark on yourself",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.chivalricEmblem",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a weapon.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "attackBonus-circumstance",
+      "field": "all",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.chivalricEmblem",
+        "origin:the-marked-creature"
+       ]
+      }
+     },
+     {
+      "type": "damageBonus-circumstance",
+      "field": "",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.chivalricEmblem",
+        "origin:the-marked-creature"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4469b99b6fcf7d4b9cb292cd",
+  "name": "Commandant's Scabbard",
+  "why": "\"+4 status bonus to damage with the selected weapon\": every weapon had it",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "data.effects.commandantsScabbard"
+   }
+  ]
+ },
+ {
+  "id": "7b501e93ef26373e15f3f461",
+  "name": "Commanding Draw",
+  "why": "\"You roll twice and take the better result with the selected weapon\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "field": "attack-roll",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.commandingDraw"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "8408a942e0ea251977ee725c",
+  "name": "Convert Arrows",
+  "why": "\"are considered adamantine, cold iron, dawnsilver, or silver\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "@record.data.effects.convertArrows",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.convertArrowsWeapon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "97c393bc82699857a8fa6779",
+  "name": "Ethereal Crescent",
+  "why": "\"gains the effects of a ghost touch rune, or astral rune\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.etherealCrescent",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Ethereal Crescent",
+         "value": "Ghost Touch"
+        },
+        {
+         "label": "Ethereal Crescent (Greater)",
+         "value": "Astral"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.etherealCrescentWeapon",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a weapon.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "weaponRune",
+      "field": "",
+      "value": "@record.data.effects.etherealCrescent",
+      "data": {
+       "predicate": [
+        "item:id:@record.data.effects.etherealCrescentWeapon"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c0347bb1120b7ff08a6d1eff",
+  "name": "Featherlight Fletching",
+  "why": "\"doubles its range increment\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponRange",
+     "field": "",
+     "value": "x2",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.featherlightFletching"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "ec40b5f6d49c62b6af041c2e",
+  "name": "Hand of Mercy",
+  "why": "\"Your weapon gains the nonlethal trait\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Nonlethal",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.handOfMercy"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "63447c72b9f065b56f9b948d",
+  "name": "Mighty Counterweight",
+  "why": "\"Your weapon deals\": every weapon did",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "data.effects.mightyCounterweight"
+   }
+  ]
+ },
+ {
+  "id": "13c598fc92a77399a73a17ba",
+  "name": "Morph Jewel",
+  "why": "\"Your weapon's damage becomes that type\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponDamageType",
+     "field": "",
+     "value": "@record.data.effects.morphJewel",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.morphJewelWeapon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "52a96d75495e6fff7ad74613",
+  "name": "Transmuting Ingot",
+  "why": "\"Your selected weapon counts as\" the metal",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponMaterial",
+     "field": "",
+     "value": "@record.data.effects.transmutingIngot",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.transmutingIngotWeapon"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "599a7d9ed1270a11b9780eb2",
+  "name": "Valorous Coin",
+  "why": "\"with the selected weapon\": every weapon had it",
+  "ops": [
+   {
+    "set": "rules[2].field",
+    "to": "data.effects.valorousCoin"
+   },
+   {
+    "set": "rules[3].field",
+    "to": "data.effects.valorousCoin"
+   }
+  ]
+ },
+ {
+  "id": "2aeb0ead2d72fc0a816bc957",
+  "name": "Spell Effect: Helpful Reload",
+  "why": "\"with the chosen weapon\": every weapon had it",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "data.effects.helpfulReload"
+   }
+  ]
+ },
+ {
+  "id": "423ac7107a7e40a412918d80",
+  "name": "Slayer's Stone",
+  "why": "\"additional 1d6 precision damage to creatures with the chosen trait\": its condition read a name nothing sets",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.slayersStone",
+      "value": {
+       "prompt": "Select an option",
+       "choices": [
+        {
+         "label": "Aberration",
+         "value": "{\"a\":\"aberration\",\"b\":\"aberration\"}"
+        },
+        {
+         "label": "Animal",
+         "value": "{\"a\":\"animal\",\"b\":\"animal\"}"
+        },
+        {
+         "label": "Beast",
+         "value": "{\"a\":\"beast\",\"b\":\"beast\"}"
+        },
+        {
+         "label": "Celestial",
+         "value": "{\"a\":\"celestial\",\"b\":\"celestial\"}"
+        },
+        {
+         "label": "Construct",
+         "value": "{\"a\":\"construct\",\"b\":\"construct\"}"
+        },
+        {
+         "label": "Dragon",
+         "value": "{\"a\":\"dragon\",\"b\":\"dragon\"}"
+        },
+        {
+         "label": "Elemental",
+         "value": "{\"a\":\"elemental\",\"b\":\"elemental\"}"
+        },
+        {
+         "label": "Fey",
+         "value": "{\"a\":\"fey\",\"b\":\"fey\"}"
+        },
+        {
+         "label": "Fiend",
+         "value": "{\"a\":\"fiend\",\"b\":\"fiend\"}"
+        },
+        {
+         "label": "Giant",
+         "value": "{\"a\":\"giant\",\"b\":\"giant\"}"
+        },
+        {
+         "label": "Monitor",
+         "value": "{\"a\":\"monitor\",\"b\":\"monitor\"}"
+        },
+        {
+         "label": "Ooze",
+         "value": "{\"a\":\"ooze\",\"b\":\"ooze\"}"
+        },
+        {
+         "label": "Fungus and Plant",
+         "value": "{\"a\":\"fungus\",\"b\":\"plant\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.slayersStoneWeapon",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a weapon.",
+       "valueType": "fromData",
+       "dataPath": "inventory",
+       "labelPath": "name",
+       "valuePath": "_id",
+       "filter": "data.type === \"weapon\""
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "data.effects.slayersStoneWeapon",
+      "value": "1d6 precision",
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "target:trait:@record.data.effects.slayersStone.a",
+          "target:trait:@record.data.effects.slayersStone.b"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bd54c6e27b6479c7592112a8",
+  "name": "Bragging Rights (Success or Better)",
+  "why": "\"You and allies gain a +1 status bonus to attack rolls against the target\": no rule; ticked in the prompt against it",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "attackBonus-status",
+      "field": "all",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "origin:the-marked-creature"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c5cbf3fa9d101fbf4f95763f",
+  "name": "Bragging Rights (Failure or Worse)",
+  "why": "\"–1\" or \"–2 status penalty to attack rolls against the target\": no rule; ticked in the prompt against it",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.braggingRights",
+      "value": {
+       "prompt": "Select the degree of success.",
+       "choices": [
+        {
+         "label": "Failure",
+         "value": "1"
+        },
+        {
+         "label": "Critical Failure",
+         "value": "2"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "attackPenalty-status",
+      "field": "all",
+      "value": "@record.data.effects.braggingRights",
+      "data": {
+       "predicate": [
+        "origin:the-marked-creature"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d0e247cebc7f47880428ad8a",
+  "name": "Ride Them Down!",
+  "why": "\"on the next attack roll they make against the target you just damaged\": the allies' effect looked for a mark that isn't theirs",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "attackBonus-circumstance",
+      "field": "all",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "origin:the-marked-creature"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bcdf2badbd65225be7922881",
+  "name": "Bad Deal",
+  "why": "\"roll your next attack roll, saving throw, or skill check twice and use the worse result\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "rollTwice",
+      "field": "attack-roll",
+      "value": "keep-lower"
+     },
+     {
+      "type": "rollTwice",
+      "field": "saving-throw",
+      "value": "keep-lower"
+     },
+     {
+      "type": "rollTwice",
+      "field": "skill-check",
+      "value": "keep-lower"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "0afbb048b1b091371f8324f3",
+  "name": "The Truth As I See It",
+  "why": "\"When using Deception to Lie, you can roll twice and take the better result\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "field": "deception",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       "action:lie"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "45cdefe6ba822a19a7f179b0",
+  "name": "Spell Effect: Filter Air",
+  "why": "\"one degree of success higher on your saving throws against inhaled poisons and diseases\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "value": {
+      "all": "one-degree-better"
+     },
+     "data": {
+      "predicate": [
+       "item:trait:inhaled",
+       {
+        "or": [
+         "item:trait:disease",
+         "item:trait:poison"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "999c0d40bd9a745ef4aa214e",
+  "name": "Spell Effect: Curse of Recoil (Critical Failure)",
+  "why": "\"your ranged attacks\": it was all attacks",
+  "ops": [
+   {
+    "set": "rules[0].field",
+    "to": "ranged"
+   }
+  ]
+ },
+ {
+  "id": "6a198a291b8baadabb9f213c",
+  "name": "Spell Effect: Curse of Recoil (Failure)",
+  "why": "\"your ranged attack\": it was all attacks; it lacked off-guard and never ended",
+  "ops": [
+   {
+    "set": "rules[0].field",
+    "to": "ranged"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "field": "",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    }
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_turn"
+   }
+  ]
+ },
+ {
+  "id": "e81ade24d488337fcdfe8eb7",
+  "name": "The Bigger They Are (Commander)",
+  "why": "\"a circumstance bonus\"",
+  "ops": [
+   {
+    "set": "rules[1].type",
+    "to": "skillBonus-circumstance"
+   }
+  ]
+ },
+ {
+  "id": "d5b04dfb7739214b7f92bb63",
+  "name": "Inspirational Salute",
+  "why": "\"saves against fear effects\": its condition was misspelled",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "item:trait:fear"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "45611555d1bece090c75a8e3",
+  "name": "Overconfident Facade",
+  "why": "\"Intimidation checks to Demoralize and Diplomacy checks to Make an Impression\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "skillBonus-item",
+      "field": "diplomacy",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "action:make-an-impression"
+       ]
+      }
+     },
+     {
+      "type": "skillBonus-item",
+      "field": "intimidation",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "action:demoralize"
+       ]
+      }
+     },
+     {
+      "type": "skillPenalty-item",
+      "field": "athletics",
+      "valueType": "number",
+      "value": "1"
+     },
+     {
+      "type": "skillPenalty-item",
+      "field": "acrobatics",
+      "valueType": "number",
+      "value": "1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "af75cdfeae5e6736ae26b42d",
+  "name": "Predator's Advantage",
+  "why": "\"Reflex saves against a deinonychus pack's Jaws and Claws\": its condition never held",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "action:jaws-and-claws"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4134886622d7923d91dff994",
+  "name": "Troop Harrowing",
+  "why": "\"a status penalty to your saving throw or AC\", 1 or 2 by the result: it read a name nothing sets",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.troopHarrowing",
+      "value": {
+       "prompt": "Select the degree of success.",
+       "choices": [
+        {
+         "label": "Success",
+         "value": "1"
+        },
+        {
+         "label": "Critical Success",
+         "value": "2"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "armorClassPenalty-status",
+      "field": "",
+      "value": "@record.data.effects.troopHarrowing"
+     },
+     {
+      "type": "savePenalty-status",
+      "field": "all",
+      "value": "@record.data.effects.troopHarrowing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4fffa75735af6e528dba6655",
+  "name": "Do No Harm",
+  "why": "\"–4\" (greater –8) \"status penalty to damage rolls until the end of your next turn\": it read a name nothing sets; spells' damage too",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.medicsArmband",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Medic's Armband",
+         "value": "4"
+        },
+        {
+         "label": "Medic's Armband (Greater)",
+         "value": "8"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "damagePenalty-status",
+      "field": "",
+      "value": "@record.data.effects.medicsArmband"
+     },
+     {
+      "type": "spellDamagePenalty-status",
+      "field": "",
+      "value": "@record.data.effects.medicsArmband"
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "bd3f584ade34640c31dbbb0a",
+  "name": "Dismal Harvest",
+  "why": "\"15\" at 9th level, not 20: the step was rounded up",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": {
+     "tempHp": "{10 + (floor((@record.data.level - 6)/2) * 5)}"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8d1f1eb9129f80f49809fb4b",
+  "name": "Siphoning Grip",
+  "why": "\"temporary hit points\" by actions: the amount wasn't read; it lasts 1 minute",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": {
+     "tempHp": "@record.data.effects.siphoningGrip"
+    }
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "minutes"
+   }
+  ]
+ },
+ {
+  "id": "a5beb77ddc3e94fc567502ef",
+  "name": "Fueled by Spite",
+  "why": "It lasts 1 round",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "rounds"
+   }
+  ]
+ },
+ {
+  "id": "dc7ba344fda0942d1cbcdddf",
+  "name": "Forward March!",
+  "why": "\"Hustle for 1 additional hour. If you enter an encounter during this time period\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "hours"
+   }
+  ]
+ },
+ {
+  "id": "10fe0839a746866a89dca474",
+  "name": "Hand Chords",
+  "why": "It lasts until the end of your next turn",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "4b8b99b42b25097b4dc26037",
+  "name": "Harden Chitin",
+  "why": "\"resistance 10 to all damage (except mental and spirit)\"",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "exceptions": [
+      "mental",
+      "spirit"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "6aa36855fa677d782f299064",
+  "name": "Living Shields",
+  "why": "\"You gain a +2 circumstance bonus to AC\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "value": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "1282f9c7bb46085f9aaaf22e",
+  "name": "Season of Grit",
+  "why": "\"resistance 5 to persistent damage\": the word it used matches nothing",
+  "ops": [
+   {
+    "set": "rules[1]",
+    "to": {
+     "type": "resistance",
+     "field": "Custom",
+     "valueType": "number",
+     "value": "5",
+     "data": {
+      "definition": "[\"damage:category:persistent\"]"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "96a5889a33278b2af5ca8718",
+  "name": "Spell Effect: Shielding Formation",
+  "why": "\"+1 circumstance bonus to AC. You can end this bonus to gain resistance 10 to all damage\": it gave both at once",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.shieldingFormation",
+      "value": {
+       "prompt": "Select a benefit.",
+       "choices": [
+        {
+         "label": "+1 circumstance bonus to AC",
+         "value": "{\"ac\":1,\"resist\":0}"
+        },
+        {
+         "label": "End the bonus: resistance 10 to all damage",
+         "value": "{\"ac\":0,\"resist\":10}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "armorClassBonus-circumstance",
+      "field": "",
+      "value": "@record.data.effects.shieldingFormation.ac"
+     },
+     {
+      "type": "resistance",
+      "field": "",
+      "value": "all-damage @record.data.effects.shieldingFormation.resist"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a14e060fe1142296826b4c3e",
+  "name": "Toothy Knife",
+  "why": "\"The DC of your flat check to end persistent bleed damage is 17\" (19 for the greater)",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.toothyKnife",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Toothy Knife",
+         "value": "+2"
+        },
+        {
+         "label": "Toothy Knife (Greater)",
+         "value": "+4"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "persistentRecoveryDC",
+      "field": "bleed",
+      "value": "@record.data.effects.toothyKnife"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "32cb96cf72f8bdf81222459d",
+  "name": "Invented Vulnerability",
+  "why": "A critical success's weakness was a formula left as text",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.inventedVulnerabilityCritical",
+      "value": {
+       "prompt": "Select the degree of success.",
+       "choices": [
+        {
+         "label": "Success",
+         "value": "0"
+        },
+        {
+         "label": "Critical Success",
+         "value": "1"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.inventedVulnerabilityDamage",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select a damage type.",
+       "choices": [
+        {
+         "label": "Bludgeoning",
+         "value": "bludgeoning"
+        },
+        {
+         "label": "Piercing",
+         "value": "piercing"
+        },
+        {
+         "label": "Slashing",
+         "value": "slashing"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "effects": {
+        "inventedVulnerabilityValue": "{5 + @record.data.effects.inventedVulnerabilityCritical * (floor(@caster.data.level/2) - 2)}"
+       }
+      }
+     },
+     {
+      "type": "weakness",
+      "field": "",
+      "valueType": "string",
+      "value": "@record.data.effects.inventedVulnerabilityDamage @record.data.effects.inventedVulnerabilityValue"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3405caf5e7179254c90e733a",
+  "name": "Bedroll of Deep Slumber",
+  "why": "\"+1 status bonus to saves against mental effects that occur while you are asleep\"; the Hit Points \"last while you sleep and for 1 minute after\", not 1 minute",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:mental",
+       "self:condition:unconscious"
+      ]
+     }
+    }
+   },
+   {
+    "set": "duration",
+    "to": 0
+   },
+   {
+    "set": "durationUnit",
+    "to": "indefinite"
+   }
+  ]
+ },
+ {
+  "id": "2f6e7b58324c497bcdb441dd",
+  "name": "Stance: Hampering Stance",
+  "why": "\"squares in a 5-foot emanation are difficult terrain for your enemies\": it had no aura",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "aura",
+     "value": {
+      "range": "5",
+      "color": "#8a6d3b",
+      "faction": "enemy",
+      "effectId": ""
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "a8f35a3c8165f2950456c900",
+  "name": "Blinding Bottle",
+  "why": "The stages' poison damage was raw code",
+  "ops": [
+   {
+    "mend": "description",
+    "find": "<strong>Stage 1</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:incapacitation,poison', 'standard', 'traits:incapacitation,poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:incapacitation,poison&quot;},&quot;tooltip&quot;:&quot;traits:incapacitation,poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:incapacitation,poison</record-link>",
+    "to": "<strong>Stage 1</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('3d6 poison', 'standard', '3d6 poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;3d6 poison&quot;},&quot;tooltip&quot;:&quot;3d6 poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">3d6 poison</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "mend": "description",
+    "find": "<strong>Stage 2</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:incapacitation,poison', 'standard', 'traits:incapacitation,poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:incapacitation,poison&quot;},&quot;tooltip&quot;:&quot;traits:incapacitation,poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:incapacitation,poison</record-link>",
+    "to": "<strong>Stage 2</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 poison', 'standard', '4d6 poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 poison&quot;},&quot;tooltip&quot;:&quot;4d6 poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 poison</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "mend": "description",
+    "find": "<strong>Stage 3</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:incapacitation,poison', 'standard', 'traits:incapacitation,poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:incapacitation,poison&quot;},&quot;tooltip&quot;:&quot;traits:incapacitation,poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:incapacitation,poison</record-link>",
+    "to": "<strong>Stage 3</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('5d6 poison', 'standard', '5d6')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;5d6&quot;},&quot;tooltip&quot;:&quot;5d6&quot;,&quot;type&quot;:&quot;macro&quot;}\">5d6</record-link>",
+    "reason": "raw code where the damage was"
+   },
+   {
+    "mend": "description",
+    "find": "<strong>Stage 4</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('traits:incapacitation,poison', 'standard', 'traits:incapacitation,poison')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;traits:incapacitation,poison&quot;},&quot;tooltip&quot;:&quot;traits:incapacitation,poison&quot;,&quot;type&quot;:&quot;macro&quot;}\">traits:incapacitation,poison</record-link>",
+    "to": "<strong>Stage 4</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('6d6 poison', 'standard', '6d6')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;6d6&quot;},&quot;tooltip&quot;:&quot;6d6&quot;,&quot;type&quot;:&quot;macro&quot;}\">6d6</record-link>",
+    "reason": "raw code where the damage was"
+   }
+  ]
+ }
+]
