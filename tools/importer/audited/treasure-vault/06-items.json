@@ -1,0 +1,4262 @@
+[
+ {
+  "id": "28c05914fc8052407ce58a7f",
+  "name": "Fury Cocktail (Moderate)",
+  "why": "Benefit and drawback last 1 hour; Animalistic grants an unarmed attack; Titanic makes you clumsy 1",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fury Cocktail (Moderate)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fury Cocktail (Animalistic Jaws)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fury Cocktail (Animalistic Claw)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Clumsy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5ee8bde236a7a62892ca3781",
+  "name": "Gaffe Glasses",
+  "why": "\"making you think they grant a +1 item bonus to Diplomacy when they grant none\"",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "a90ddf65784fdff0bc22c82f",
+  "name": "Galvanic Chew",
+  "why": "\"Galvanic Chew\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Galvanic Chew"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4af495b5758346007a4046eb",
+  "name": "Gambler's Staff",
+  "why": "\"+2 circumstance bonus to checks to Earn Income from gambling (typically using Games Lore)\"; \"nudge the odds\" at 5th was no link, so the staff lacked it",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "games lore",
+     "value": 2,
+     "predicate": [
+      "action:earn-income"
+     ]
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "nudge the odds",
+    "kind": "link",
+    "type": "spells",
+    "name": "Nudge the Odds"
+   }
+  ]
+ },
+ {
+  "id": "046dd4957655d85d70611f45",
+  "name": "Gearbinder Oil (Greater)",
+  "why": "\"The DC for saves is 38\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 38
+   }
+  ]
+ },
+ {
+  "id": "5fd0ed331f95ed6bbb6c1ea7",
+  "name": "Gearbinder Oil (Lesser)",
+  "why": "\"The DC for saves is 20\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 20
+   }
+  ]
+ },
+ {
+  "id": "2fad087978b2590985847dbe",
+  "name": "Gearbinder Oil (Moderate)",
+  "why": "\"The DC for saves is 29\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 29
+   }
+  ]
+ },
+ {
+  "id": "d2e08e79fe0c5525e1c1d8f9",
+  "name": "Gelid Shard",
+  "why": "\"a +2 status bonus to all saves against emotion effects\"",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.modifierType",
+    "to": "status"
+   }
+  ]
+ },
+ {
+  "id": "fd5f1ab2ad4346c016cfbcd5",
+  "name": "Ghost Lantern",
+  "why": "\"Ghost Lantern\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ghost Lantern"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e4743680507aa3df0a122d8a",
+  "name": "Ghostcaller's Planchette",
+  "why": "\"Ghostcaller's Planchette - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ghostcaller's Planchette - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ghostcaller's Planchette - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e2e84dd5fb0a40fc8e96a97e",
+  "name": "Ghostcaller's Planchette (Greater)",
+  "why": "\"Ghostcaller's Planchette - Armor\" exists but Use never offers it; \"You cast tempest of shades\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ghostcaller's Planchette - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ghostcaller's Planchette - Weapon"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "tempest of shades",
+    "kind": "link",
+    "type": "spells",
+    "name": "Tempest of Shades"
+   }
+  ]
+ },
+ {
+  "id": "9114a991fa52c77f0ff9d4dd",
+  "name": "Ghostcaller's Planchette - Armor",
+  "why": "\"Attacks by incorporeal creatures count as ghost touch\": the exception was an unread code",
+  "ops": [
+   {
+    "set": "rules[1].data.exceptions",
+    "to": [
+     "ghost-touch",
+     {
+      "definition": [
+       "origin:trait:incorporeal"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "rules[2].data.exceptions",
+    "to": [
+     "ghost-touch",
+     {
+      "definition": [
+       "origin:trait:incorporeal"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "d2e237797fb8880fea20b78a",
+  "name": "Ghosthand's Comet",
+  "why": "\"It deals 5d8 force damage\" with its major striking rune, which adds 3 dice to the base 2; The activation changes the damage type",
+  "ops": [
+   {
+    "set": "data.damage.dice",
+    "to": 2
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ghosthand's Comet"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6fd8c17782e964cf80638654",
+  "name": "Ghoul Stiletto",
+  "why": "The struck creature emits a stench aura for 1 minute",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Ghoul Stiletto"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a5407c6ee23b03ede8c9c0bd",
+  "name": "Ginger Chew",
+  "why": "\"Ginger Chew\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ginger Chew"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7d73a6a5ebc15996b430110b",
+  "name": "Glimmering Missive",
+  "why": "The dust lasts 1 hour",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Glimmering Missive"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c9e0c09f6a8b516ebb1753b9",
+  "name": "Golden Breath Fulu",
+  "why": "Five traits run together into one; \"you regain 75 Hit Points and attempt a flat check to end any persistent damage\"",
+  "ops": [
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[Consumable-Fulu-Healing-Magical-Talisman-Vitality]"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Golden Breath Fulu"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "75 Hit Points",
+    "kind": "heal",
+    "formula": "75"
+   }
+  ]
+ },
+ {
+  "id": "1ebe889943c1e281d35768db",
+  "name": "Goz Mask",
+  "why": "The activation lasts",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Goz Mask"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b1bbfe54cf7cbf3b995b1a3c",
+  "name": "Goz Mask (Greater)",
+  "why": "The activation lasts",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Goz Mask (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f1388e753247a82e5995b55b",
+  "name": "Goz Mask (Major)",
+  "why": "The activation lasts",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Goz Mask (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5a11678ee870c58edaad5fcc",
+  "name": "Gravemist Taper",
+  "why": "\"The flat check to overcome the concealed state from the mist rises to 7\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "flat check",
+    "kind": "flat",
+    "dc": 7
+   }
+  ]
+ },
+ {
+  "id": "a7d20ce4f572869a85d0aa2f",
+  "name": "Grinning Pugwampi",
+  "why": "The misfortune has an effect per result",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Grinning Pugwampi (Success)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Grinning Pugwampi (Failure)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f60722b5db764d09bfc89121",
+  "name": "Grounding Spike",
+  "why": "\"additional electricity damage equal to the number of grounding spike's damage dice\" to a target struck by a polarizing mace in the last round; A critical hit makes such a target off-guard",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weapon.system.damage.dice electricity",
+     "itemOnly": true,
+     "predicate": [
+      "target:effect:polarizing-mace"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Off-Guard"
+    }
+   }
+  ]
+ },
+ {
+  "id": "39e71b6180d79ed1b3ce10a5",
+  "name": "Grudgestone",
+  "why": "The mark was on the user, so \"against the triggering creature\" never held; the mark is its own effect now",
+  "ops": [
+   {
+    "remove": "rules[1]"
+   }
+  ]
+ },
+ {
+  "id": "74b15ad54b0afd28a76b93ce",
+  "name": "Grudgestone",
+  "why": "The user gets the bonus, the triggering creature the mark",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Grudgestone"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Grudgestone (Target)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "996d8be2f824fd4c42cf02ed",
+  "name": "Grudgestone (Greater)",
+  "why": "The user gets the bonus, the triggering creature the mark",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Grudgestone"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Grudgestone (Target)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "98d6743b5518bb7239f5781e",
+  "name": "Guardian Staff",
+  "why": "\"until the start of your next turn\": the staff wielder's, not the ally's",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "d670663f05ded8efdac9e784",
+  "name": "Guardian Staff",
+  "why": "\"Guardian Staff\" exists but Use never offers it; Unlinked spells in its list are missing from the prepared staff",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Guardian Staff"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "spirit link",
+    "kind": "link",
+    "type": "spells",
+    "name": "Spirit Link"
+   }
+  ]
+ },
+ {
+  "id": "e0854aa8ac074af5afc214d4",
+  "name": "Guardian Staff (Greater)",
+  "why": "\"Guardian Staff\" exists but Use never offers it; Unlinked spells in its list are missing from the prepared staff",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Guardian Staff"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "spirit link",
+    "kind": "link",
+    "type": "spells",
+    "name": "Spirit Link"
+   }
+  ]
+ },
+ {
+  "id": "154bfa5fd604cc8e0e305df9",
+  "name": "Guardian Staff (Major)",
+  "why": "\"Guardian Staff\" exists but Use never offers it; Unlinked spells in its list are missing from the prepared staff",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Guardian Staff"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "spiritual guardian",
+    "kind": "link",
+    "type": "spells",
+    "name": "Spiritual Guardian"
+   },
+   {
+    "button": "data.description",
+    "find": "spirit link",
+    "kind": "link",
+    "type": "spells",
+    "name": "Spirit Link"
+   }
+  ]
+ },
+ {
+  "id": "b613561351fd7a6e5f4a0acc",
+  "name": "Harrow Spellcards",
+  "why": "The benefit lasts until used or your next daily preparations; \"roll 1d6\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Harrow Spellcards"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "roll 1d6",
+    "kind": "roll",
+    "formula": "1d6"
+   }
+  ]
+ },
+ {
+  "id": "3f24faa89cbb9f1de589506d",
+  "name": "Healing Vapor (Lesser)",
+  "why": "The vapors' bonus lasts 10 minutes",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Healing Vapor (Lesser)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "1 Hit Point",
+    "kind": "heal",
+    "formula": "1"
+   }
+  ]
+ },
+ {
+  "id": "b871b092761563fd0c9b1176",
+  "name": "Healing Vapor (Moderate)",
+  "why": "The vapors' bonus lasts 10 minutes",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Healing Vapor (Moderate)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "1 Hit Point",
+    "kind": "heal",
+    "formula": "1"
+   }
+  ]
+ },
+ {
+  "id": "08ffdc4be53dc1a8b9d4317f",
+  "name": "Healing Vapor (Greater)",
+  "why": "The vapors' bonus lasts 10 minutes",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Healing Vapor (Greater)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "2 Hit Points",
+    "kind": "heal",
+    "formula": "2"
+   }
+  ]
+ },
+ {
+  "id": "224c50e49c7a6f2959dc0a22",
+  "name": "Healing Vapor (Major)",
+  "why": "The vapors' bonus lasts 10 minutes",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Healing Vapor (Major)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "3 Hit Points",
+    "kind": "heal",
+    "formula": "3"
+   }
+  ]
+ },
+ {
+  "id": "d920c678d00661cad84ee4dc",
+  "name": "Heartblood Ring",
+  "why": "Each stage lasts a week or a month",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Heartblood Ring (Stage 1)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Heartblood Ring (Stage 2)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Heartblood Ring (Stage 3)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Doomed"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "regenerate",
+    "kind": "link",
+    "type": "spells",
+    "name": "Regenerate"
+   }
+  ]
+ },
+ {
+  "id": "415e3377e12ce8c33042d300",
+  "name": "Heartening Missive (Bull)",
+  "why": "The benefit lasts 24 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Heartening Missive (Bull)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "38d8686ff23b36f7ae877573",
+  "name": "Heartening Missive (Rabbit)",
+  "why": "The benefit lasts 24 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Heartening Missive (Rabbit)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fe4c89e1353b58cf57521561",
+  "name": "Heartening Missive (Turtle)",
+  "why": "The benefit lasts 24 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Heartening Missive (Turtle)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b9dc435f2a3d673dedc2f567",
+  "name": "Heartening Missive (Butterfly)",
+  "why": "The benefit lasts 24 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Heartening Missive (Butterfly)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cbe40998e0e19a76d228e05c",
+  "name": "Heckling Tools",
+  "why": "The penalty had no automation; \"DC 17 Deception or Diplomacy check\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Heckling Tools"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "DC 17 Deception",
+    "kind": "skill",
+    "skill": "deception",
+    "dc": 17
+   },
+   {
+    "button": "data.description",
+    "find": "Diplomacy",
+    "kind": "skill",
+    "skill": "diplomacy",
+    "dc": 17
+   },
+   {
+    "button": "data.description",
+    "find": "+9",
+    "kind": "roll",
+    "formula": "1d20+9",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "+9",
+    "kind": "roll",
+    "formula": "1d20+9"
+   }
+  ]
+ },
+ {
+  "id": "2ee315b812a05d9d05159f5a",
+  "name": "Hell Staff",
+  "why": "Unlinked spells in its list are missing from the prepared staff",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "summon lesser servitor",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Lesser Servitor",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "summon lesser servitor",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Lesser Servitor",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "darkvision",
+    "kind": "link",
+    "type": "spells",
+    "name": "Darkvision",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "summon lesser servitor",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Lesser Servitor",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "summon lesser servitor",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Lesser Servitor"
+   },
+   {
+    "button": "data.description",
+    "find": "darkvision",
+    "kind": "link",
+    "type": "spells",
+    "name": "Darkvision"
+   },
+   {
+    "button": "data.description",
+    "find": "summon fiend",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Fiend",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "summon fiend",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Fiend",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "summon fiend",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Fiend"
+   }
+  ]
+ },
+ {
+  "id": "9ad4b2f454faecfc9334346c",
+  "name": "Helmsman's Recourse",
+  "why": "The item bonus is also \"to Sailing Lore\"; The activation lasts 10 minutes",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "sailing lore",
+     "value": 1
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Helmsman's Recourse"
+    }
+   }
+  ]
+ },
+ {
+  "id": "82acb52a45d3bfde91196fd9",
+  "name": "Helmsman's Recourse (Greater)",
+  "why": "The item bonus is also \"to Sailing Lore\"; The activation lasts 10 minutes",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "sailing lore",
+     "value": 1
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Helmsman's Recourse"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2a6ed3d45dd50fd44a385d33",
+  "name": "Helmsman's Recourse (Major)",
+  "why": "The item bonus is also \"to Sailing Lore\"; The activation lasts 10 minutes",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "modifierType": "item",
+     "field": "sailing lore",
+     "value": 2
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Helmsman's Recourse (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "64a8e7e2a16d98771d10f06e",
+  "name": "Hexing Jar",
+  "why": "Printed usage is worn; the bonus asks for the patron skill; \"Hexing Jar\" exists but Use never offers it",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "worn"
+   },
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Hexing Jar (Patron Skill)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Hexing Jar"
+    }
+   }
+  ]
+ },
+ {
+  "id": "67349747f38c2107c50f0216",
+  "name": "Hovering Potion",
+  "why": "The potion lasts 5 minutes",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Hovering Potion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7ad43147a85baae87020a669",
+  "name": "Hungering Maw",
+  "why": "The bonus had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Hungering Maw"
+    }
+   }
+  ]
+ },
+ {
+  "id": "da7907e4b7c21655f4ac6f88",
+  "name": "Illuminated Folio",
+  "why": "\"Illuminated Folio\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Illuminated Folio"
+    }
+   }
+  ]
+ },
+ {
+  "id": "af466a15bd7bd2b162218940",
+  "name": "Immortal Bastion",
+  "why": "The deflect melee bonus and the 100 temporary Hit Points were never offered",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Immortal Bastion"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Immortal Bastion (Deflect Melee)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "32958638e6259555c13fcbfb",
+  "name": "Immortal Bastion",
+  "why": "\"temporary Hit Points that last until the start of your next turn\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_turn"
+   }
+  ]
+ },
+ {
+  "id": "39b45416505ba48fe734e470",
+  "name": "Immovable",
+  "why": "It leaves you immobilized until Dismissed; \"DC 40 Athletics check to Force Open\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Immobilized"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "DC 40 Athletics check",
+    "kind": "skill",
+    "skill": "athletics",
+    "dc": 40
+   }
+  ]
+ },
+ {
+  "id": "260092bcac253203b859aa4a",
+  "name": "Immovable Potion",
+  "why": "The potion lasts 1 minute",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Immovable Potion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "511b46c0010f4c5e3cfdafbe",
+  "name": "Imp Shot",
+  "why": "\"Imp Shot\" exists but Use never offers it; \"you must attempt a DC 11 flat check\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Imp Shot"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "DC 11 flat check",
+    "kind": "flat",
+    "dc": 11
+   }
+  ]
+ },
+ {
+  "id": "c9079e78cb21add692849f46",
+  "name": "Implosion Dust (Greater)",
+  "why": "The dust shrinks for up to 6 rounds; \"The save DC is 38\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Implosion Dust"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude saving throw",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 38
+   }
+  ]
+ },
+ {
+  "id": "fc42b92a9121aa59b437f39e",
+  "name": "Implosion Dust (Lesser)",
+  "why": "The dust shrinks for up to 6 rounds; \"The save DC is 20\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Implosion Dust"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude saving throw",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 20
+   }
+  ]
+ },
+ {
+  "id": "59765158be54ee9efc0fdd37",
+  "name": "Implosion Dust (Moderate)",
+  "why": "The dust shrinks for up to 6 rounds; \"The save DC is 29\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Implosion Dust"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude saving throw",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 29
+   }
+  ]
+ },
+ {
+  "id": "a5b70d990c50fb8dc4777d20",
+  "name": "Inquisitive Quill",
+  "why": "Skill and Will rolls without a button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+9",
+    "kind": "roll",
+    "formula": "1d20+9"
+   },
+   {
+    "button": "data.description",
+    "find": "+12",
+    "kind": "roll",
+    "formula": "1d20+12"
+   },
+   {
+    "button": "data.description",
+    "find": "+10",
+    "kind": "roll",
+    "formula": "1d20+10"
+   },
+   {
+    "button": "data.description",
+    "find": "+11",
+    "kind": "roll",
+    "formula": "1d20+11"
+   }
+  ]
+ },
+ {
+  "id": "bf02e9615d2bae730d2a1c3e",
+  "name": "Insight Coffee (Greater)",
+  "why": "\"Insight Coffee\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Insight Coffee"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7bd1e0a6ac6653cc2c03e386",
+  "name": "Insight Coffee (Lesser)",
+  "why": "\"Insight Coffee\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Insight Coffee"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3ce2d8bd6108a1be2e97deeb",
+  "name": "Insight Coffee (Moderate)",
+  "why": "\"Insight Coffee\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Insight Coffee"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0bfe184e1f4166b5e01dbc60",
+  "name": "Instinct Crown",
+  "why": "\"Each crown is fashioned to represent the instinct it's tied to\": the choice lacked Dragon and asked everyone a size; \"your animal's unarmed attacks\" covered every weapon; \"a saving throw against magic\" read a weapon's atom; the temporary Hit Points didn't resolve",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "field": "data.effects.instinctCrownBoon",
+      "valueType": "object",
+      "type": "choiceSet",
+      "value": {
+       "prompt": "Select the instinct the crown is tied to. It must match your own.",
+       "choices": [
+        {
+         "label": "Animal Instinct",
+         "value": "{\"value\":\"animal-instinct\",\"is_animal_instinct\":\"self:effect:instinct-crown\"}"
+        },
+        {
+         "label": "Dragon Instinct",
+         "value": "{\"value\":\"dragon-instinct\",\"is_dragon_instinct\":\"self:effect:instinct-crown\"}"
+        },
+        {
+         "label": "Fury Instinct",
+         "value": "{\"value\":\"fury-instinct\",\"is_fury_instinct\":\"self:effect:instinct-crown\"}"
+        },
+        {
+         "label": "Giant Instinct",
+         "value": "{\"value\":\"giant-instinct\",\"is_giant_instinct\":\"self:effect:instinct-crown\"}"
+        },
+        {
+         "label": "Spirit Instinct",
+         "value": "{\"value\":\"spirit-instinct\",\"is_spirit_instinct\":\"self:effect:instinct-crown\"}"
+        },
+        {
+         "label": "Superstition Instinct",
+         "value": "{\"value\":\"superstition-instinct\",\"is_superstition_instinct\":\"self:effect:instinct-crown\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "field": "all",
+      "valueType": "number",
+      "type": "damageBonus",
+      "value": "3",
+      "data": {
+       "predicate": [
+        "@record.data.effects.instinctCrownBoon.is_animal_instinct",
+        "feature:animal-instinct",
+        "self:effect:rage",
+        "item:category:unarmed",
+        {
+         "or": [
+          "animal-instinct:ape",
+          {
+           "not": "item:slug:fist"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "field": "",
+      "valueType": "string",
+      "type": "weaponTrait",
+      "value": "deadly-d8",
+      "data": {
+       "predicate": [
+        "@record.data.effects.instinctCrownBoon.is_animal_instinct",
+        "feature:animal-instinct",
+        "self:effect:rage",
+        "item:category:unarmed",
+        {
+         "or": [
+          "animal-instinct:ape",
+          {
+           "not": "item:slug:fist"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "field": "data",
+      "valueType": "object",
+      "type": "override",
+      "value": {
+       "tempHp": "{10 + @record.data.tempHp}"
+      },
+      "data": {
+       "predicate": [
+        "feature:animal-instinct",
+        "@record.data.effects.instinctCrownBoon.is_animal_instinct",
+        "self:effect:rage"
+       ]
+      }
+     },
+     {
+      "field": "",
+      "valueType": "string",
+      "type": "creatureSize",
+      "value": "large",
+      "data": {
+       "predicate": [
+        "@record.data.effects.instinctCrownBoon.is_giant_instinct",
+        "feature:giant-instinct"
+       ]
+      }
+     },
+     {
+      "field": "all",
+      "valueType": "number",
+      "type": "damageBonus",
+      "value": "2",
+      "data": {
+       "predicate": [
+        "@record.data.effects.instinctCrownBoon.is_giant_instinct",
+        "feature:giant-instinct",
+        "self:effect:rage",
+        "item:oversized"
+       ]
+      }
+     },
+     {
+      "field": "Physical",
+      "valueType": "string",
+      "type": "resistance",
+      "value": "{@actor.abilities.con.mod + 3}",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_spirit_instinct",
+        "feature:raging-resistance",
+        "feature:spirit-instinct"
+       ],
+       "exceptions": "magical"
+      }
+     },
+     {
+      "field": "Physical",
+      "valueType": "string",
+      "type": "resistance",
+      "value": "{floor((@actor.abilities.con.mod + 3)/2)}",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_spirit_instinct",
+        "feature:raging-resistance",
+        "feature:spirit-instinct"
+       ]
+      }
+     },
+     {
+      "field": "Poison",
+      "valueType": "string",
+      "type": "resistance",
+      "value": "{@actor.abilities.con.mod + 3}",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_spirit_instinct",
+        "feature:raging-resistance",
+        "feature:spirit-instinct"
+       ],
+       "exceptions": "magical"
+      }
+     },
+     {
+      "field": "Poison",
+      "valueType": "string",
+      "type": "resistance",
+      "value": "{floor((@actor.abilities.con.mod + 3)/2)}",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_spirit_instinct",
+        "feature:raging-resistance",
+        "feature:spirit-instinct"
+       ]
+      }
+     },
+     {
+      "field": "Custom",
+      "valueType": "string",
+      "type": "resistance",
+      "value": "{@actor.abilities.con.mod + 3}",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_superstition_instinct",
+        "feature:raging-resistance",
+        "feature:superstition-instinct"
+       ],
+       "definition": "[\"item:type:spell\",{\"or\":[\"item:trait:arcane\",\"item:trait:divine\",\"item:trait:occult\",\"item:trait:primal\"]}]"
+      }
+     },
+     {
+      "field": "Physical",
+      "valueType": "string",
+      "type": "resistance",
+      "value": "{@actor.abilities.con.mod + 8}",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_spirit_instinct",
+        "feature:raging-resistance",
+        "feature:spirit-instinct",
+        "feat:unstoppable-juggernaut"
+       ],
+       "exceptions": "magical"
+      }
+     },
+     {
+      "field": "Physical",
+      "valueType": "string",
+      "type": "resistance",
+      "value": "{floor((@actor.abilities.con.mod + 8)/2)}",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_spirit_instinct",
+        "feature:raging-resistance",
+        "feature:spirit-instinct",
+        "feat:unstoppable-juggernaut"
+       ]
+      }
+     },
+     {
+      "field": "Poison",
+      "valueType": "string",
+      "type": "resistance",
+      "value": "{@actor.abilities.con.mod + 8}",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_spirit_instinct",
+        "feature:raging-resistance",
+        "feature:spirit-instinct",
+        "feat:unstoppable-juggernaut"
+       ],
+       "exceptions": "magical"
+      }
+     },
+     {
+      "field": "Poison",
+      "valueType": "string",
+      "type": "resistance",
+      "value": "{floor((@actor.abilities.con.mod + 8)/2)}",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_spirit_instinct",
+        "feature:raging-resistance",
+        "feature:spirit-instinct",
+        "feat:unstoppable-juggernaut"
+       ]
+      }
+     },
+     {
+      "field": "Custom",
+      "valueType": "string",
+      "type": "resistance",
+      "value": "{@actor.abilities.con.mod + 8}",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_superstition_instinct",
+        "feature:raging-resistance",
+        "feature:superstition-instinct",
+        "feat:unstoppable-juggernaut"
+       ],
+       "definition": "[\"item:type:spell\",{\"or\":[\"item:trait:arcane\",\"item:trait:divine\",\"item:trait:occult\",\"item:trait:primal\"]}]"
+      }
+     },
+     {
+      "field": "saving-throw",
+      "valueType": "string",
+      "type": "rollTwice",
+      "value": "keep-higher",
+      "data": {
+       "predicate": [
+        "self:effect:rage",
+        "@record.data.effects.instinctCrownBoon.is_superstition_instinct",
+        "feature:superstition-instinct",
+        "magical"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "4848fd4067074055cd83b3d9",
+  "name": "Instinct Crown",
+  "why": "The boon lasts until the end of your rage and was never offered; Fury's is quickened; \"take 2d6 damage each time they do\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Instinct Crown"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Quickened"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 damage",
+    "kind": "damage",
+    "formula": "2d6"
+   }
+  ]
+ },
+ {
+  "id": "60cb2819d9a1596783ac7eb6",
+  "name": "Jolt Coil",
+  "why": "\"Jolt Coil - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jolt Coil - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jolt Coil - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "47d521288d017316fd80b44e",
+  "name": "Jolt Coil (Greater)",
+  "why": "\"Jolt Coil - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jolt Coil - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jolt Coil - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "55e2a0d077caddffecbed2bc",
+  "name": "Jolt Coil (Major)",
+  "why": "\"Jolt Coil - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jolt Coil - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jolt Coil - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd0e61e6efaf21077f1f80b8",
+  "name": "Journeybread (Power)",
+  "why": "\"Journeybread (Power)\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Journeybread (Power)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5cb101afa7808c7074ede4af",
+  "name": "Judgment Thurible",
+  "why": "Both benefits last after a spell and had no effect",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Judgment Thurible - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Judgment Thurible - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "518e4c8c47a5a280553b7b41",
+  "name": "Judgment Thurible (Greater)",
+  "why": "Both benefits last after a spell and had no effect",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Judgment Thurible - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Judgment Thurible - Weapon (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bd2f4df1255ab3eafc87db1e",
+  "name": "Judgment Thurible (Major)",
+  "why": "Both benefits last after a spell and had no effect; \"You cast summon deific herald\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Judgment Thurible - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Judgment Thurible - Weapon (Greater)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "summon deific herald",
+    "kind": "link",
+    "type": "spells",
+    "name": "Summon Deific Herald"
+   }
+  ]
+ },
+ {
+  "id": "34defd6625ce919b04ca1e5f",
+  "name": "Jug of Fond Remembrance",
+  "why": "Neither bonus had an effect; the swig leaves you stupefied 1",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jug of Fond Remembrance (Shared Sip)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jug of Fond Remembrance (Swig)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Stupefied"
+    }
+   }
+  ]
+ },
+ {
+  "id": "26206ca0e14d7fa96c932841",
+  "name": "Jyoti's Feather",
+  "why": "\"Jyoti's Feather - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jyoti's Feather - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jyoti's Feather - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "17f2db7893eaa55e2c199b87",
+  "name": "Jyoti's Feather (Greater)",
+  "why": "\"Jyoti's Feather - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jyoti's Feather - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jyoti's Feather - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d4534024805dd04dbc94b8f2",
+  "name": "Jyoti's Feather (Major)",
+  "why": "\"Jyoti's Feather - Armor\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jyoti's Feather - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Jyoti's Feather - Weapon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7b13a9f18a954325571d0cd4",
+  "name": "Kaldemash's Lament",
+  "why": "The damage type and the duel's initiative had no automation; \"Basic Reflex Save\" without the basic flag",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Kaldemash's Lament"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Kaldemash's Lament (Duel)"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 45)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 45)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 45,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "21e35e251f51bc18f8c8134b",
+  "name": "Kindled Tome",
+  "why": "Two traits run together into one; Learning a fire spell had no automation; \"dealing 2d6 persistent fire damage\"",
+  "ops": [
+   {
+    "remove": "data.traits[1]"
+   },
+   {
+    "remove": "data.traitsList[Grimoire-Intelligent]"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Kindled Tome"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 persistent fire damage",
+    "kind": "damage",
+    "formula": "2d6 fire",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "+17",
+    "kind": "roll",
+    "formula": "1d20+17",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "+17",
+    "kind": "roll",
+    "formula": "1d20+17"
+   }
+  ]
+ },
+ {
+  "id": "eac81fe7a3c9105a49072f46",
+  "name": "Kraken Bottle",
+  "why": "Kraken ink (Monster Core 212) is a poison whose stage 2 is sickened 2; the stage's own text says so",
+  "ops": [
+   {
+    "set": "data.affliction.kind",
+    "to": "poison"
+   },
+   {
+    "set": "data.affliction.stages[1].conditions[0].value",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "96e461e78fdd66f3809a954f",
+  "name": "Laurel of the Empath",
+  "why": "\"when you roll Perception for initiative\"; \"+4 item bonus to all Perception checks made concerning the target\"",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "check:statistic:perception"
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "modifierType": "item",
+     "field": "",
+     "value": 4,
+     "predicate": [
+      "target:mark:laurel-of-the-empath"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Laurel of the Empath"
+    }
+   }
+  ]
+ },
+ {
+  "id": "09f665d937c52ee084667eb8",
+  "name": "Librarian Staff (Greater)",
+  "why": "Unlinked spells in its list are missing from the prepared staff",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "translate",
+    "kind": "link",
+    "type": "spells",
+    "name": "Translate"
+   },
+   {
+    "button": "data.description",
+    "find": "quick sort",
+    "kind": "link",
+    "type": "spells",
+    "name": "Quick Sort"
+   }
+  ]
+ },
+ {
+  "id": "9f774892f4025d189b177dbb",
+  "name": "Life Shot (Greater)",
+  "why": "\"Life Shot\" exists but Use never offers it; \"restores 7d4+10 Hit Points\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Life Shot"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "7d4+10 Hit Points",
+    "kind": "heal",
+    "formula": "7d4+10"
+   }
+  ]
+ },
+ {
+  "id": "93444c32dfd195d3bb89de3d",
+  "name": "Life Shot (Lesser)",
+  "why": "\"Life Shot\" exists but Use never offers it; \"restores 3d4+3 Hit Points\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Life Shot"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "3d4+3 Hit Points",
+    "kind": "heal",
+    "formula": "3d4+3"
+   }
+  ]
+ },
+ {
+  "id": "94bb7c8a2488937197e492f5",
+  "name": "Life Shot (Major)",
+  "why": "\"Life Shot\" exists but Use never offers it; \"restores 8d4+11 Hit Points\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Life Shot"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "8d4+11 Hit Points",
+    "kind": "heal",
+    "formula": "8d4+11"
+   }
+  ]
+ },
+ {
+  "id": "6496ae978e71f60605f5f80f",
+  "name": "Life Shot (Moderate)",
+  "why": "\"Life Shot\" exists but Use never offers it; \"restores 5d4+7 Hit Points\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Life Shot"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "5d4+7 Hit Points",
+    "kind": "heal",
+    "formula": "5d4+7"
+   }
+  ]
+ },
+ {
+  "id": "08ead9ce7f3434498ef012b7",
+  "name": "Life Shot (True)",
+  "why": "\"Life Shot\" exists but Use never offers it; \"restores 10d4+14 Hit Points\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Life Shot"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "10d4+14 Hit Points",
+    "kind": "heal",
+    "formula": "10d4+14"
+   }
+  ]
+ },
+ {
+  "id": "aa068fef2ac7ad136d8cf192",
+  "name": "Life Shot (Minor)",
+  "why": "\"Life Shot\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Life Shot"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6dfb3c346ac8eaa32495973a",
+  "name": "Life-Boosting Oil (Greater)",
+  "why": "\"Life-Boosting Oil\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Life-Boosting Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ac632d91a36acfa49a5f6b0d",
+  "name": "Life-Boosting Oil (Lesser)",
+  "why": "\"Life-Boosting Oil\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Life-Boosting Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5cf77f55d06450a314021273",
+  "name": "Life-Boosting Oil (Major)",
+  "why": "\"Life-Boosting Oil\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Life-Boosting Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a614909830d4c561ef1486c9",
+  "name": "Life-Boosting Oil (Moderate)",
+  "why": "\"Life-Boosting Oil\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Life-Boosting Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8df595633aaf050f9b81f125",
+  "name": "Lightning Rod Shot",
+  "why": "The shot stays active for 1 minute",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Lightning Rod Shot"
+    }
+   }
+  ]
+ },
+ {
+  "id": "38c4866c76327fcf35ddbb14",
+  "name": "Lightweave Scarf",
+  "why": "\"Lightweave Scarf (Armor)\" exists but Use never offers it; the weapon benefit confuses",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Lightweave Scarf (Armor)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Confused"
+    }
+   }
+  ]
+ },
+ {
+  "id": "958416f77f75cb5595995eff",
+  "name": "Lightweave Scarf (Greater)",
+  "why": "\"Lightweave Scarf (Armor)\" exists but Use never offers it; the weapon benefit confuses",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Lightweave Scarf (Armor)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Confused"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5625bca689ee679d93617163",
+  "name": "Lightweave Scarf (Major)",
+  "why": "\"Lightweave Scarf (Armor)\" exists but Use never offers it; the weapon benefit confuses",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Lightweave Scarf (Armor)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Confused"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7503ce88cd794f1b6cac8502",
+  "name": "Linnorm's Sankeit",
+  "why": "\"Basic Reflex Save\" without the basic flag",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 38)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 38)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 38,
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 38)",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 38)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 38,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "7476536914e0c3119ec0a5f5",
+  "name": "Living Leaf Weave",
+  "why": "The activation lasts 3 rounds",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Living Leaf Weave"
+    }
+   }
+  ]
+ },
+ {
+  "id": "26c01d5beb914c3071219f1e",
+  "name": "Lodestone Bomb",
+  "why": "\"You gain a +2 item bonus to attack rolls\"; the 2d4 persistent damage is only for metal targets, so it is a button and not on every hit",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 2,
+     "itemOnly": true
+    }
+   },
+   {
+    "remove": "data.damage.persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "2d4 persistent force damage",
+    "kind": "damage",
+    "formula": "2d4 force",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "cc2ba8d7b3fa74ee16f00674",
+  "name": "Lodestone Bomb (Greater)",
+  "why": "\"You gain a +3 item bonus to attack rolls\"; the 3d4 persistent damage is only for metal targets, so it is a button and not on every hit",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 3,
+     "itemOnly": true
+    }
+   },
+   {
+    "remove": "data.damage.persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "3d4 persistent force damage",
+    "kind": "damage",
+    "formula": "3d4 force",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "16d952967a0cc52fb52b4687",
+  "name": "Luckless Dice",
+  "why": "\"when you use them to gamble, the GM rolls secretly, granting you the lower result\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollTwice",
+     "modifierType": "none",
+     "field": "games lore",
+     "value": "keep-lower",
+     "predicate": [
+      "action:gamble"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "367df5b49fed97df5e86ac55",
+  "name": "Lyrakien Staff",
+  "why": "\"Price 225 gp\"",
+  "ops": [
+   {
+    "set": "data.price.value.gp",
+    "to": 225
+   }
+  ]
+ },
+ {
+  "id": "910d16bf3ed48507571f494b",
+  "name": "Lyrakien Staff (Greater)",
+  "why": "\"dream message\" at 4th was no link, so the staff lacked it",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "dream message",
+    "kind": "link",
+    "type": "spells",
+    "name": "Dream Message"
+   }
+  ]
+ },
+ {
+  "id": "7bf0b696b2cbe8b2a9aa7165",
+  "name": "Magnetic Shield",
+  "why": "The activation lasts 3 rounds",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Magnetic Shield"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Magnetic Shield (Shield Block)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ca7fb8823119bbe6b45cd4c2",
+  "name": "Magnetic Shot (Greater)",
+  "why": "\"and is deadly d12\"; \"a target wearing metal armor or made of metal\": the first has no trait, so the bonus is offered to tick",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "deadly-d12",
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "target:trait:metal",
+       "action:against-metal"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "50bbc72e83b551839e49ed7b",
+  "name": "Magnetic Shot (Lesser)",
+  "why": "\"and is deadly d8\"; \"a target wearing metal armor or made of metal\": the first has no trait, so the bonus is offered to tick",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "deadly-d8",
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "target:trait:metal",
+       "action:against-metal"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "612a972ccdaa0eee954a078e",
+  "name": "Magnetic Shot (Moderate)",
+  "why": "\"and is deadly d10\"; \"a target wearing metal armor or made of metal\": the first has no trait, so the bonus is offered to tick",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "modifierType": "none",
+     "field": "",
+     "value": "deadly-d10",
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "or": [
+       "target:trait:metal",
+       "action:against-metal"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5952377c5003a062ddc5b3f6",
+  "name": "Majordomo Torc",
+  "why": "Skill rolls without a button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+13",
+    "kind": "roll",
+    "formula": "1d20+13",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "+13",
+    "kind": "roll",
+    "formula": "1d20+13",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "+13",
+    "kind": "roll",
+    "formula": "1d20+13"
+   }
+  ]
+ },
+ {
+  "id": "5de3d7ffe4abc3a1908dd234",
+  "name": "Mender's Soup",
+  "why": "The soup lasts 24 hours",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Mender's Soup"
+    }
+   }
+  ]
+ },
+ {
+  "id": "158b0d87ebcc0dbd46a2e597",
+  "name": "Merciful Balm",
+  "why": "\"Merciful Balm\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Merciful Balm"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a8020c9b3f1a0ae63d440620",
+  "name": "Mind's Light Circlet",
+  "why": "\"Until the start of your next turn, that creature sheds bright light\": the psychic's turn",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "9ae553ed27d202b78fe38ddf",
+  "name": "Mind's Light Circlet",
+  "why": "\"Mind's Light Circlet\" exists but Use never offers it",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Mind's Light Circlet"
+    }
+   }
+  ]
+ },
+ {
+  "id": "45ab29cfd93e687b54e291cb",
+  "name": "Miraculous Paintbrush",
+  "why": "\"attempt a DC 30 Crafting check\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 30 Crafting check",
+    "kind": "skill",
+    "skill": "crafting",
+    "dc": 30
+   }
+  ]
+ },
+ {
+  "id": "aa2750622896ba9e95dd2c1e",
+  "name": "Mirror Goggles (Greater)",
+  "why": "\"the DC is 40\": the button rolled against the lesser version's 20",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Fortitude Save (DC 20)"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude Save (DC 20)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 40
+   }
+  ]
+ },
+ {
+  "id": "e94d35e166f6e02cb2b5486b",
+  "name": "Mirror Goggles (Moderate)",
+  "why": "\"the DC is 30\": the button rolled against the lesser version's 20",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Fortitude Save (DC 20)"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude Save (DC 20)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 30
+   }
+  ]
+ },
+ {
+  "id": "1229e79631d69549064f454d",
+  "name": "Misleading",
+  "why": "\"The armor casts mislead\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "mislead",
+    "kind": "link",
+    "type": "spells",
+    "name": "Mislead"
+   }
+  ]
+ },
+ {
+  "id": "e6691af546f252572a8b3762",
+  "name": "Missive Mint",
+  "why": "\"DC 15 Crafting check to Identify Alchemy\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 15 Crafting check",
+    "kind": "skill",
+    "skill": "crafting",
+    "dc": 15
+   }
+  ]
+ },
+ {
+  "id": "6bca18703ad506698bd80e88",
+  "name": "Moonlit Spellgun (Greater)",
+  "why": "\"The damage is 12d8 at night, or 12d6 at other times\"; \"a range increment of 30 feet\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "12d8",
+    "kind": "damage",
+    "formula": "12d8 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "12d6",
+    "kind": "damage",
+    "formula": "12d6 fire"
+   },
+   {
+    "set": "data.range",
+    "to": 30
+   }
+  ]
+ },
+ {
+  "id": "a86add78091c109a1bf91eec",
+  "name": "Moonlit Spellgun (Lesser)",
+  "why": "\"The damage is 3d8 at night, or 3d6 at other times\"; \"a range increment of 30 feet\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "3d8",
+    "kind": "damage",
+    "formula": "3d8 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "3d6",
+    "kind": "damage",
+    "formula": "3d6 fire"
+   },
+   {
+    "set": "data.range",
+    "to": 30
+   }
+  ]
+ },
+ {
+  "id": "8eba4210513a4b860141c2c8",
+  "name": "Moonlit Spellgun (Major)",
+  "why": "\"The damage is 18d8 at night, or 18d6 at other times\"; \"a range increment of 30 feet\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "18d8",
+    "kind": "damage",
+    "formula": "18d8 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "18d6",
+    "kind": "damage",
+    "formula": "18d6 fire"
+   },
+   {
+    "set": "data.range",
+    "to": 30
+   }
+  ]
+ },
+ {
+  "id": "e70eb7fbe2082ed80a44d9f2",
+  "name": "Moonlit Spellgun (Minor)",
+  "why": "\"The damage is 1d8 at night, or 1d6 at other times\"; \"a range increment of 30 feet\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "1d8",
+    "kind": "damage",
+    "formula": "1d8 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6",
+    "kind": "damage",
+    "formula": "1d6 fire"
+   },
+   {
+    "set": "data.range",
+    "to": 30
+   }
+  ]
+ },
+ {
+  "id": "6d351d1369ae7a36eeab8eb4",
+  "name": "Moonlit Spellgun (Moderate)",
+  "why": "\"The damage is 7d8 at night, or 7d6 at other times\"; \"a range increment of 30 feet\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "7d8",
+    "kind": "damage",
+    "formula": "7d8 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "7d6",
+    "kind": "damage",
+    "formula": "7d6 fire"
+   },
+   {
+    "set": "data.range",
+    "to": 30
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Fury Cocktail (Animalistic Jaws)",
+  "from": "28c05914fc8052407ce58a7f",
+  "why": "\"You gain an unarmed attack in the brawling group of your choice\"",
+  "record": {
+   "description": "<p>You gain a jaws attack that deals 1d6 piercing damage, in the brawling group.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "override",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "jaws",
+        "name": "Jaws",
+        "unidentifiedName": "Jaws",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-long-red.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "piercing",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fury Cocktail (Animalistic Claw)",
+  "from": "28c05914fc8052407ce58a7f",
+  "why": "\"You gain an unarmed attack in the brawling group of your choice\"",
+  "record": {
+   "description": "<p>You gain a claw attack that has the agile trait and deals 1d4 slashing damage, in the brawling group.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "override",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "claw",
+        "name": "Claw",
+        "unidentifiedName": "Claw",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/commodities/claws/claw-bear-brown-grey.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "slashing",
+          "dice": 1,
+          "die": "d4"
+         },
+         "traits": [
+          "Unarmed",
+          "Agile"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Ghosthand's Comet",
+  "from": "d2e237797fb8880fea20b78a",
+  "why": "\"For the triggering Strike, Ghosthand's Comet changes its damage type to your choice of acid, cold, electricity, fire, or sonic\"",
+  "record": {
+   "description": "<p>For the triggering Strike, Ghosthand's Comet changes its damage type to your choice of acid, cold, electricity, fire, or sonic.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.ghosthandsComet",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weaponDamageType",
+     "value": "@record.data.effects.ghosthandsComet",
+     "data": {
+      "predicate": [
+       "item:slug:ghosthands-comet"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Ghoul Stiletto (In the Aura)",
+  "from": "6fd8c17782e964cf80638654",
+  "why": "\"any creature that starts or ends its turn in the aura must succeed at a DC 17 Fortitude save\"",
+  "record": {
+   "description": "<p>You're in the stench aura. If you start or end your turn in it, you must succeed at a DC 17 Fortitude save or become sickened 1 (plus slowed 1 as long as you're sickened on a critical failure). On a success, you're temporarily immune to all stench auras for 1 minute.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Ghoul Stiletto",
+  "from": "6fd8c17782e964cf80638654",
+  "why": "\"The creature emits a stench aura in a 10-foot emanation for 1 minute\"",
+  "record": {
+   "description": "<p>You emit a stench aura in a 10-foot emanation for 1 minute, which affects you too.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "10",
+      "color": "#7a8f3a",
+      "faction": "all",
+      "effectId": "ec007cb39133e7f102e2135f"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Glimmering Missive",
+  "from": "7d73a6a5ebc15996b430110b",
+  "why": "\"covered in sparkling dust that remains luminous for 1 hour\"",
+  "record": {
+   "description": "<p>You're covered in luminous dust. If you're visible, you can't be concealed; if you're invisible, you're concealed rather than undetected.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Goz Mask",
+  "from": "1ebe889943c1e281d35768db",
+  "why": "\"You ignore concealment caused by fog, smoke, and other obscuring vapors for 1 minute\"",
+  "record": {
+   "description": "<p>You ignore concealment caused by fog, smoke, and other obscuring vapors.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Goz Mask (Greater)",
+  "from": "b1bbfe54cf7cbf3b995b1a3c",
+  "why": "\"The effect lasts for 10 minutes\"",
+  "record": {
+   "description": "<p>You ignore concealment caused by fog, smoke, and other obscuring vapors.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Grinning Pugwampi (Success)",
+  "from": "a7d20ce4f572869a85d0aa2f",
+  "why": "\"must roll twice and take the worse result on the next check it attempts\"",
+  "record": {
+   "description": "<p>You must roll twice and take the worse result on the next check you attempt. Remove this effect after that check.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "",
+     "value": "keep-lower"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Grinning Pugwampi (Failure)",
+  "from": "a7d20ce4f572869a85d0aa2f",
+  "why": "\"on all checks until the end of its next turn\"",
+  "record": {
+   "description": "<p>You must roll twice and take the worse result on all checks until the end of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "",
+     "value": "keep-lower"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Grudgestone (Target)",
+  "from": "74b15ad54b0afd28a76b93ce",
+  "why": "\"your Strikes with the affixed weapon against the triggering creature\"",
+  "record": {
+   "description": "<p>The grudgestone's user has a status bonus to damage rolls against you with the affixed weapon.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "grudgestone"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Harrow Spellcards",
+  "from": "b613561351fd7a6e5f4a0acc",
+  "why": "\"The next time you attempt a check of the same type as your result, roll twice and take the better result\"",
+  "record": {
+   "description": "<p>The next time you attempt a check of the drawn type, roll twice and take the better result. Remove this effect after that check.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.harrowSpellcards",
+     "value": {
+      "prompt": "Select the card drawn.",
+      "choices": [
+       {
+        "label": "Hammers (Athletics)",
+        "value": "{\"value\":\"athletics\",\"is_athletics\":\"self:effect:harrow-spellcards\"}"
+       },
+       {
+        "label": "Keys (Acrobatics)",
+        "value": "{\"value\":\"acrobatics\",\"is_acrobatics\":\"self:effect:harrow-spellcards\"}"
+       },
+       {
+        "label": "Shields (Survival)",
+        "value": "{\"value\":\"survival\",\"is_survival\":\"self:effect:harrow-spellcards\"}"
+       },
+       {
+        "label": "Books (any Recall Knowledge)",
+        "value": "{\"value\":\"books\",\"is_books\":\"self:effect:harrow-spellcards\"}"
+       },
+       {
+        "label": "Stars (Religion)",
+        "value": "{\"value\":\"religion\",\"is_religion\":\"self:effect:harrow-spellcards\"}"
+       },
+       {
+        "label": "Crowns (Diplomacy)",
+        "value": "{\"value\":\"diplomacy\",\"is_diplomacy\":\"self:effect:harrow-spellcards\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "rollTwice",
+     "field": "athletics",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       "@record.data.effects.harrowSpellcards.is_athletics"
+      ]
+     }
+    },
+    {
+     "type": "rollTwice",
+     "field": "acrobatics",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       "@record.data.effects.harrowSpellcards.is_acrobatics"
+      ]
+     }
+    },
+    {
+     "type": "rollTwice",
+     "field": "survival",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       "@record.data.effects.harrowSpellcards.is_survival"
+      ]
+     }
+    },
+    {
+     "type": "rollTwice",
+     "field": "religion",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       "@record.data.effects.harrowSpellcards.is_religion"
+      ]
+     }
+    },
+    {
+     "type": "rollTwice",
+     "field": "diplomacy",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       "@record.data.effects.harrowSpellcards.is_diplomacy"
+      ]
+     }
+    },
+    {
+     "type": "rollTwice",
+     "field": "skill-check",
+     "value": "keep-higher",
+     "data": {
+      "predicate": [
+       "@record.data.effects.harrowSpellcards.is_books",
+       "action:recall-knowledge"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Healing Vapor (Lesser)",
+  "from": "3f24faa89cbb9f1de589506d",
+  "why": "\"Each creature regains 1 Hit Point every 2 minutes and gets a +1 bonus\"; the vapors last 10 minutes",
+  "record": {
+   "description": "<p>While in the vapors, you regain 1 Hit Point every 2 minutes and gain a +1 item bonus to saving throws against diseases and poisons.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:disease",
+         "item:trait:poison"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Healing Vapor (Moderate)",
+  "from": "b871b092761563fd0c9b1176",
+  "why": "\"Each creature regains 1 Hit Point every minute and gets a +1 bonus\"; the vapors last 10 minutes",
+  "record": {
+   "description": "<p>While in the vapors, you regain 1 Hit Point every minute and gain a +1 item bonus to saving throws against diseases and poisons.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:disease",
+         "item:trait:poison"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Healing Vapor (Greater)",
+  "from": "08ffdc4be53dc1a8b9d4317f",
+  "why": "\"Each creature regains 2 Hit Points every minute and gets a +2 bonus\"; the vapors last 10 minutes",
+  "record": {
+   "description": "<p>While in the vapors, you regain 2 Hit Points every minute and gain a +2 item bonus to saving throws against diseases and poisons.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:disease",
+         "item:trait:poison"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Healing Vapor (Major)",
+  "from": "224c50e49c7a6f2959dc0a22",
+  "why": "\"Each creature regains 3 Hit Points every minute and gets a +3 bonus\"; the vapors last 10 minutes",
+  "record": {
+   "description": "<p>While in the vapors, you regain 3 Hit Points every minute and gain a +3 item bonus to saving throws against diseases and poisons.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 3,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:disease",
+         "item:trait:poison"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Heartblood Ring (Stage 1)",
+  "from": "d920c678d00661cad84ee4dc",
+  "why": "\"You have fast healing equal to half your level, as well as resistance to void damage and poison damage equal to half your level\"",
+  "record": {
+   "description": "<p>You have fast healing, resistance to void and poison damage equal to half your level, and a +1 circumstance bonus to saving throws against death effects, disease, paralysis, poison, and sleep. Saving throws against death, paralyze, or sleep effects are one step better.</p>",
+   "duration": 7,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "resistance",
+     "field": "Void",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "resistance",
+     "field": "Poison",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:death",
+         "item:trait:disease",
+         "item:trait:paralyze",
+         "item:trait:poison",
+         "item:trait:sleep"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "value": {
+      "all": "one-degree-better",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:death",
+         "item:trait:paralyze",
+         "item:trait:sleep"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Heartblood Ring (Stage 2)",
+  "from": "d920c678d00661cad84ee4dc",
+  "why": "\"You gain low-light vision, or you gain darkvision if your ancestry already has low-light vision\"",
+  "record": {
+   "description": "<p>You keep stage 1's benefits and gain low-light vision, or darkvision if your ancestry already has low-light vision. Your current and maximum Hit Points are reduced by 2 × your level, and you're doomed 1.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "resistance",
+     "field": "Void",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "resistance",
+     "field": "Poison",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:death",
+         "item:trait:disease",
+         "item:trait:paralyze",
+         "item:trait:poison",
+         "item:trait:sleep"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "value": {
+      "all": "one-degree-better",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:death",
+         "item:trait:paralyze",
+         "item:trait:sleep"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.heartbloodVision",
+     "value": {
+      "prompt": "Select the vision you gain.",
+      "choices": [
+       {
+        "label": "Low-Light Vision",
+        "value": "Low-Light Vision"
+       },
+       {
+        "label": "Darkvision (your ancestry has low-light vision)",
+        "value": "Darkvision"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "sense",
+     "value": "@record.data.effects.heartbloodVision"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Heartblood Ring (Stage 3)",
+  "from": "d920c678d00661cad84ee4dc",
+  "why": "\"You gain darkvision and now have fast healing equal to your level\"",
+  "record": {
+   "description": "<p>You keep stage 1's other benefits, gain darkvision, and have fast healing equal to your level. Your current and maximum Hit Points are reduced by 4 × your level, and you're doomed 2.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "fastHealing",
+     "value": "@actor.level"
+    },
+    {
+     "type": "resistance",
+     "field": "Void",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "resistance",
+     "field": "Poison",
+     "value": "{floor(@actor.level/2)}"
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:death",
+         "item:trait:disease",
+         "item:trait:paralyze",
+         "item:trait:poison",
+         "item:trait:sleep"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "saving-throw",
+     "value": {
+      "all": "one-degree-better",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:trait:death",
+         "item:trait:paralyze",
+         "item:trait:sleep"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "sense",
+     "value": "Darkvision"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Heartening Missive (Bull)",
+  "from": "415e3377e12ce8c33042d300",
+  "why": "\"+1 item bonus to Fortitude saves for the next 24 hours\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to Fortitude saves.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "fortitude",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Heartening Missive (Rabbit)",
+  "from": "38d8686ff23b36f7ae877573",
+  "why": "\"+1 item bonus to Reflex saves for the next 24 hours\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to Reflex saves.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "reflex",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Heartening Missive (Turtle)",
+  "from": "fe4c89e1353b58cf57521561",
+  "why": "\"+1 item bonus to Will saves for the next 24 hours\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to Will saves.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "will",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Heartening Missive (Butterfly)",
+  "from": "b9dc435f2a3d673dedc2f567",
+  "why": "\"when the recipient fails a Diplomacy or Performance check, they can improve the result\"",
+  "record": {
+   "description": "<p>Once, when you fail a Diplomacy or Performance check, you can improve a failure to a success or a critical failure to a failure. Remove this effect after using it.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "diplomacy",
+     "value": {
+      "all": "none",
+      "success": "none",
+      "failure": "to-success",
+      "criticalFailure": "to-failure"
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "performance",
+     "value": {
+      "all": "none",
+      "success": "none",
+      "failure": "to-success",
+      "criticalFailure": "to-failure"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Heckling Tools",
+  "from": "cbe40998e0e19a76d228e05c",
+  "why": "\"you take a –2 circumstance penalty to checks made using heckling tools\"",
+  "record": {
+   "description": "<p>You take a –2 circumstance penalty to checks made using the heckling tools. Apply it for such checks.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.hecklingTools",
+     "value": {
+      "prompt": "Select the skill the tools are used for.",
+      "choices": [
+       {
+        "label": "Crafting",
+        "value": "crafting"
+       },
+       {
+        "label": "Deception",
+        "value": "deception"
+       },
+       {
+        "label": "Medicine",
+        "value": "medicine"
+       },
+       {
+        "label": "Performance",
+        "value": "performance"
+       },
+       {
+        "label": "Survival",
+        "value": "survival"
+       },
+       {
+        "label": "Thievery",
+        "value": "thievery"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "skillPenalty-circumstance",
+     "field": "@record.data.effects.hecklingTools",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Helmsman's Recourse",
+  "from": "9ad4b2f454faecfc9334346c",
+  "why": "\"For 10 minutes, you don't sink if you haven't succeeded at a Swim action on a turn\"",
+  "record": {
+   "description": "<p>You don't sink if you haven't succeeded at a Swim action on a turn, and if you're submerged, you automatically ascend 10 feet at the end of your turn.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Helmsman's Recourse (Major)",
+  "from": "2a6ed3d45dd50fd44a385d33",
+  "why": "\"you can breathe underwater for 10 minutes\"",
+  "record": {
+   "description": "<p>You can breathe underwater. You don't sink if you haven't succeeded at a Swim action on a turn, and if you're submerged, you automatically ascend 10 feet at the end of your turn.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Hexing Jar (Patron Skill)",
+  "from": "64a8e7e2a16d98771d10f06e",
+  "why": "\"giving you a +2 item bonus to your patron skill\"",
+  "record": {
+   "description": "<p>You gain a +2 item bonus to your patron skill.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.hexingJarSkill",
+     "value": {
+      "prompt": "Select your patron skill.",
+      "choices": [
+       {
+        "label": "Arcana",
+        "value": "arcana"
+       },
+       {
+        "label": "Nature",
+        "value": "nature"
+       },
+       {
+        "label": "Occultism",
+        "value": "occultism"
+       },
+       {
+        "label": "Religion",
+        "value": "religion"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "@record.data.effects.hexingJarSkill",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Hovering Potion",
+  "from": "67349747f38c2107c50f0216",
+  "why": "\"enables you to defy gravity for 5 minutes\"",
+  "record": {
+   "description": "<p>You float several inches off the ground. If you Stride, you can move 10 feet up or down in the air. You can use the Arrest a Fall reaction as if you had a fly Speed.</p>",
+   "duration": 5,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Hungering Maw",
+  "from": "7ad43147a85baae87020a669",
+  "why": "\"you gain a +4 item bonus to your saving throw against the triggering effect\"",
+  "record": {
+   "description": "<p>You gain a +4 item bonus to your saving throw against the triggering possession effect.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 4,
+     "data": {
+      "predicate": [
+       "item:trait:possession"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Immortal Bastion (Deflect Melee)",
+  "from": "af466a15bd7bd2b162218940",
+  "why": "\"you gain a +2 circumstance bonus to AC against melee attacks instead of +1, and you gain 10 temporary Hit Points that last until the start of your next turn\"",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to AC against melee attacks and 10 temporary Hit Points.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "origin:item:melee"
+      ]
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": "10"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Immovable Potion",
+  "from": "260092bcac253203b859aa4a",
+  "why": "\"rendering you immobilized for 1 minute or until you Dismiss the activation\"",
+  "record": {
+   "description": "<p>You're anchored in place and immobilized. The DC to move you from your place, including knocking you prone, is 40.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "3654d1563b28a23954e35731"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Implosion Dust",
+  "from": "fc42b92a9121aa59b437f39e",
+  "why": "\"This penalty is –2 for every step lower than its normal size the creature is\"",
+  "record": {
+   "description": "<p>Each stack is one size step below your normal size. The reach of your Strikes decreases by 5 feet per step, and you take a –2 status penalty to physical melee damage per step.</p>",
+   "duration": 6,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "damagePenalty-status",
+     "field": "melee",
+     "valueType": "stack",
+     "value": "*2"
+    }
+   ],
+   "stackable": true
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Judgment Thurible - Armor",
+  "from": "5cb101afa7808c7074ede4af",
+  "why": "\"casts 3rd-rank protection on you, with a duration of 1 round\"",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to AC and saving throws.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "value": 1
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Judgment Thurible - Weapon",
+  "from": "5cb101afa7808c7074ede4af",
+  "why": "\"the weapon gains a rune that lasts until the end of your next turn\"",
+  "record": {
+   "description": "<p>The affixed weapon has the holy or unholy rune, whichever your deity allows.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.judgmentThuribleWeapon",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.judgmentThuribleRune",
+     "value": {
+      "prompt": "Select the rune your deity allows.",
+      "choices": [
+       {
+        "label": "Holy",
+        "value": "Holy"
+       },
+       {
+        "label": "Unholy",
+        "value": "Unholy"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weaponRune",
+     "value": "@record.data.effects.judgmentThuribleRune",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.judgmentThuribleWeapon"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Judgment Thurible - Weapon (Greater)",
+  "from": "518e4c8c47a5a280553b7b41",
+  "why": "\"The additional damage from the rune granted by the thurible is 2d6\"",
+  "record": {
+   "description": "<p>The affixed weapon has the holy or unholy trait, whichever your deity allows, and deals an additional 2d6 spirit damage.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.judgmentThuribleWeapon",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.judgmentThuribleRune",
+     "value": {
+      "prompt": "Select the rune your deity allows.",
+      "choices": [
+       {
+        "label": "Holy",
+        "value": "Holy"
+       },
+       {
+        "label": "Unholy",
+        "value": "Unholy"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weaponTrait",
+     "value": "@record.data.effects.judgmentThuribleRune",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.judgmentThuribleWeapon"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "2d6 spirit",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.judgmentThuribleWeapon"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Jug of Fond Remembrance (Shared Sip)",
+  "from": "34defd6625ce919b04ca1e5f",
+  "why": "\"+2 circumstance bonus to your next Diplomacy check to Make an Impression or Request something from that creature any time within the next month\"",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to your next Diplomacy check to Make an Impression on or Request something from the creature you shared a sip with. Remove this effect after that check.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "diplomacy",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:make-an-impression",
+         "action:request"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Jug of Fond Remembrance (Swig)",
+  "from": "34defd6625ce919b04ca1e5f",
+  "why": "\"Recall Knowledge about a creature you can see, with a +2 circumstance bonus to the check. If you fail but don't critically fail this check, you get a success instead\"",
+  "record": {
+   "description": "<p>You gain a +2 circumstance bonus to the check to Recall Knowledge, and a failure is a success instead.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:recall-knowledge"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "skill-check",
+     "value": {
+      "all": "none",
+      "success": "none",
+      "failure": "to-success",
+      "criticalFailure": "none"
+     },
+     "data": {
+      "predicate": [
+       "action:recall-knowledge"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Kaldemash's Lament",
+  "from": "7b13a9f18a954325571d0cd4",
+  "why": "\"damage type changes to either electricity, fire, or force until you change the type again\"",
+  "record": {
+   "description": "<p>Kaldemash's Lament deals the chosen damage type.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.kaldemashsLament",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Force",
+        "value": "force"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weaponDamageType",
+     "value": "@record.data.effects.kaldemashsLament",
+     "data": {
+      "predicate": [
+       "item:slug:kaldemashs-lament"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Kaldemash's Lament (Duel)",
+  "from": "7b13a9f18a954325571d0cd4",
+  "why": "\"You roll twice and take the higher result on your initiative roll for the duel\"",
+  "record": {
+   "description": "<p>You roll twice and take the higher result on your initiative roll for the duel.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "initiative",
+     "value": "keep-higher"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Kindled Tome",
+  "from": "21e35e251f51bc18f8c8134b",
+  "why": "\"you treat your result as one step better than you rolled\"",
+  "record": {
+   "description": "<p>You treat your result on the check to Learn a Spell with the fire trait as one step better.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "skill-check",
+     "value": {
+      "all": "one-degree-better",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "none"
+     },
+     "data": {
+      "predicate": [
+       "action:learn-a-spell"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Laurel of the Empath",
+  "from": "96e461e78fdd66f3809a954f",
+  "why": "\"you gain a +4 item bonus to all Perception checks made concerning the target for one month\"",
+  "record": {
+   "description": "<p>The laurel's wearer has a +4 item bonus to Perception checks concerning you.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "value": "laurel-of-the-empath"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Lightning Rod Shot",
+  "from": "8df595633aaf050f9b81f125",
+  "why": "\"the target of this shot takes a –1 circumstance penalty to the save\"; \"This shot remains active for 1 minute\"",
+  "record": {
+   "description": "<p>You take a –1 circumstance penalty to saves against spells and attacks that deal electricity damage, and 1 additional electricity damage for each die of electricity damage they deal to you. You take 1 electricity damage for each die of electricity damage dealt to a creature or target within 10 feet. The effect ends if you regain any Hit Points.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:electricity"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Living Leaf Weave",
+  "from": "7476536914e0c3119ec0a5f5",
+  "why": "\"The bonus is equal to the elixir's item bonus, and lasts for 3 rounds\"",
+  "record": {
+   "description": "<p>You gain an item bonus equal to the installed elixir of life's to Athletics checks to Grapple, to your Fortitude DC against Grapple, Disarm, or Shove, and to your Reflex DC against Trip.</p>",
+   "duration": 3,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.livingLeafWeave",
+     "value": {
+      "prompt": "Select the installed elixir of life.",
+      "choices": [
+       {
+        "label": "Minor or Lesser (+1)",
+        "value": 1
+       },
+       {
+        "label": "Moderate or Greater (+2)",
+        "value": 2
+       },
+       {
+        "label": "Major (+3)",
+        "value": 3
+       },
+       {
+        "label": "True (+4)",
+        "value": 4
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "athletics",
+     "value": "@record.data.effects.livingLeafWeave",
+     "data": {
+      "predicate": [
+       "action:grapple"
+      ]
+     }
+    },
+    {
+     "type": "saveDCBonus-item",
+     "field": "fortitude",
+     "value": "@record.data.effects.livingLeafWeave",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:grapple",
+         "action:disarm",
+         "action:shove"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "saveDCBonus-item",
+     "field": "reflex",
+     "value": "@record.data.effects.livingLeafWeave",
+     "data": {
+      "predicate": [
+       "action:trip"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Shield",
+  "from": "7bf0b696b2cbe8b2a9aa7165",
+  "why": "\"The shield becomes an electromagnet for 3 rounds\"",
+  "record": {
+   "description": "<p>While the shield is raised, its circumstance bonus to AC increases by 1 against attacks made with weapons primarily made of metal.</p>",
+   "duration": 3,
+   "durationUnit": "rounds",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Shield (Shield Block)",
+  "from": "7bf0b696b2cbe8b2a9aa7165",
+  "why": "\"you also gain a +1 item bonus to Disarm attempts against that weapon until the end of your next turn\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to Disarm attempts against the metal weapon you blocked.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "athletics",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:disarm"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Mender's Soup",
+  "from": "5de3d7ffe4abc3a1908dd234",
+  "why": "\"You gain a +1 item bonus to Crafting checks to Repair and restore an additional 5 Hit Points\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to Crafting checks to Repair and restore an additional 5 Hit Points to items you successfully Repair.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "crafting",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:repair"
+      ]
+     }
+    }
+   ]
+  }
+ }
+]

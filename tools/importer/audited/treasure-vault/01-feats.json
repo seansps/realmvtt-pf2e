@@ -1,0 +1,354 @@
+[
+ {
+  "id": "966639fc5494972c71f21d6f",
+  "name": "Ursine Avenger Form",
+  "why": "The form's effect wasn't offered on use: 'you gain a jaws unarmed attack ... and a claws unarmed attack'",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Ursine Avenger Form"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bea1af9f743d6c7684a8f02d",
+  "name": "Ursine Avenger Form",
+  "why": "The effect granted nothing: 'a jaws unarmed attack that deals 1d8 piercing damage and a claws unarmed attack that deals 1d6 slashing damage and has the agile trait'",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "value": {
+       "granted_inventory": [
+        {
+         "_id": "jaws",
+         "name": "Jaws",
+         "unidentifiedName": "Jaws",
+         "recordType": "items",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/creatures/abilities/mouth-teeth-long-red.webp",
+         "carried": "equipped",
+         "data": {
+          "type": "weapon",
+          "itemCategory": "Unarmed",
+          "group": "Brawling",
+          "damage": {
+           "damageType": "piercing",
+           "dice": 1,
+           "die": "d8"
+          },
+          "traits": [
+           "Unarmed"
+          ],
+          "count": 1,
+          "carried": "equipped"
+         },
+         "fields": {
+          "invested": {
+           "hidden": true
+          },
+          "useBtn": {
+           "hidden": true
+          },
+          "handBtn": {
+           "hidden": false
+          },
+          "rangeToggleBtn": {
+           "hidden": true
+          },
+          "rangeToggleBtnDisabled": {
+           "hidden": true
+          },
+          "meleeToggleBtnDisabled": {
+           "hidden": false
+          },
+          "ammoFields": {
+           "hidden": true
+          },
+          "ammo": {
+           "hidden": true
+          },
+          "reloadBtn": {
+           "hidden": true
+          },
+          "loadedAmmo": {
+           "hidden": true
+          },
+          "ammoSelect": {
+           "hidden": true
+          },
+          "dropBtn": {
+           "hidden": true
+          },
+          "stowBtn": {
+           "hidden": true
+          },
+          "versatilePiercing": {
+           "hidden": true
+          },
+          "versatileBludgeoning": {
+           "hidden": true
+          },
+          "versatileSlashing": {
+           "hidden": true
+          }
+         }
+        },
+        {
+         "_id": "claws",
+         "name": "Claws",
+         "unidentifiedName": "Claws",
+         "recordType": "items",
+         "identified": true,
+         "icon": "GiBarbedNails",
+         "portrait": "/icons/fantasy/commodities/claws/claw-bear-brown-grey.webp",
+         "carried": "equipped",
+         "data": {
+          "type": "weapon",
+          "itemCategory": "Unarmed",
+          "group": "Brawling",
+          "damage": {
+           "damageType": "slashing",
+           "dice": 1,
+           "die": "d6"
+          },
+          "traits": [
+           "Unarmed",
+           "Agile"
+          ],
+          "count": 1,
+          "carried": "equipped"
+         },
+         "fields": {
+          "invested": {
+           "hidden": true
+          },
+          "useBtn": {
+           "hidden": true
+          },
+          "handBtn": {
+           "hidden": false
+          },
+          "rangeToggleBtn": {
+           "hidden": true
+          },
+          "rangeToggleBtnDisabled": {
+           "hidden": true
+          },
+          "meleeToggleBtnDisabled": {
+           "hidden": false
+          },
+          "ammoFields": {
+           "hidden": true
+          },
+          "ammo": {
+           "hidden": true
+          },
+          "reloadBtn": {
+           "hidden": true
+          },
+          "loadedAmmo": {
+           "hidden": true
+          },
+          "ammoSelect": {
+           "hidden": true
+          },
+          "dropBtn": {
+           "hidden": true
+          },
+          "stowBtn": {
+           "hidden": true
+          },
+          "versatilePiercing": {
+           "hidden": true
+          },
+          "versatileBludgeoning": {
+           "hidden": true
+          },
+          "versatileSlashing": {
+           "hidden": true
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cbf26c1e1edff1b58a2ef115",
+  "name": "Fearsome Fangs",
+  "why": "The form's attack is named claws ('The base damage of your claws unarmed attack'), so the predicate for 'claw' never matched",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "self:effect:ursine-avenger-form",
+     {
+      "or": [
+       "item:slug:claw",
+       "item:slug:claws"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cf73872153589d2a1b4b2077",
+  "name": "Senses of the Bear",
+  "why": "'While in ursine form, you gain low-light vision': the sense had no condition",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "self:effect:ursine-avenger-form"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "11d47e5ef8f831b743021eec",
+  "name": "Great Bear",
+  "why": "Its Enlarge effect wasn't offered, and nothing reads the great-bear switch",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Great Bear"
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "832ca0664d6f654a4c2acd2b",
+  "name": "Master Snowcasting",
+  "why": "'You gain the master spellcasting benefits'",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "6fa934dc76c93feece7ae547",
+  "name": "Tattoo Artist",
+  "why": "'+1 circumstance bonus to Crafting checks to Craft tattoos. If you're a master in Crafting, this bonus increases to +2'",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "crafting",
+     "fieldSkill": "crafting",
+     "modifierType": "circumstance",
+     "value": "ternary(gte(@record.data.crafting,3),2,1)",
+     "predicate": [
+      "action:craft",
+      "item:trait:tattoo"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c7f7e9b3644bebc3ab31d257",
+  "name": "Winter's Kiss",
+  "why": "'you gain resistance to fire equal to half your level', or your level if you already had that much from another feat or heritage",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Fire",
+     "value": "{floor(@actor.level/2)}"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "Fire",
+     "value": "@actor.level",
+     "predicate": [
+      "winters-kiss-full-level"
+     ]
+    }
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "winters-kiss-full-level"
+    }
+   },
+   {
+    "set": "data.toggleOptions[0].name",
+    "to": "Already have fire resistance equal to half your level"
+   }
+  ]
+ },
+ {
+  "id": "d93f756dd26dedfc2431e861",
+  "name": "Call Ursine Ally",
+  "why": "The summon trait was there twice (Summoning, Summon)",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Archetype",
+     "Primal",
+     "Summon"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "e471db91-6126-4ad9-afa9-a89b032197c3",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "6e3c5da1-0c3c-4300-9944-f0b64189b1b9",
+      "name": "Archetype",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "ea50358a-6d0f-4d6e-a6b1-ec4974d34d52",
+      "name": "Primal",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "1cd5ba176bf0f6bfa434cbbd",
+      "name": "Summon",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ }
+]

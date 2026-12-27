@@ -1,0 +1,3853 @@
+[
+ {
+  "new": "effects",
+  "name": "Sluggish Bracelet",
+  "from": "cb524a8ea604ef11060c5056",
+  "why": "\"You take a –10-foot penalty to your Speed for 1 minute\"",
+  "record": {
+   "description": "<p>You take a –10-foot penalty to your Speed.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "field": "",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soaring Wings (Major)",
+  "from": "d814c4507ce47dabd917a1f0",
+  "why": "\"the effect lasts until you Dismiss the activation\"",
+  "record": {
+   "description": "<p>You gain a fly Speed equal to either your land Speed or 20 feet, whichever is greater, until you Dismiss the activation.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": "land"
+    },
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": 20
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Solar Shellflower",
+  "from": "6013a81cc9ac268fdf4124c5",
+  "why": "\"For the next 1 minute ... 3d4 additional persistent fire damage\"",
+  "record": {
+   "description": "<p>Whenever you Strike an enemy with the solar shellflower, the target takes 3d4 additional persistent fire damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "3d4 fire-persistent",
+     "data": {
+      "predicate": [
+       "item:slug:solar-shellflower"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Soothing Powder (Greater)",
+  "from": "23fe92817f0bb56fe60668fd",
+  "why": "\"the powder persists for 1 minute, lowering the DCs of flat checks against that type of persistent damage\"",
+  "record": {
+   "description": "<p>The DC of flat checks to end the chosen type of persistent damage is 10.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.soothingPowder",
+     "value": {
+      "prompt": "Select the powder's damage type.",
+      "choices": [
+       {
+        "label": "Bleed",
+        "value": "bleed"
+       },
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Poison",
+        "value": "poison"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Mental",
+        "value": "mental"
+       },
+       {
+        "label": "Spirit",
+        "value": "spirit"
+       },
+       {
+        "label": "Vitality",
+        "value": "vitality"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "persistentRecoveryDC",
+     "field": "@record.data.effects.soothingPowder",
+     "value": "10"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spectacles of Inquiry",
+  "from": "fc69d4dc17685b3612f5aa0b",
+  "why": "\"a +3 item bonus on Perception checks you make to use Sense Motive against that creature ... until you Activate the item again\"",
+  "record": {
+   "description": "<p>The wearer of the spectacles has a +3 item bonus to Perception checks to Sense Motive against you.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "tokenMark",
+     "field": "",
+     "value": "spectacles-of-inquiry"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spectacles of Piercing Sight",
+  "from": "44e91b10b905ab8a798d8b63",
+  "why": "\"You can see into and through solid matter for 1 minute\"",
+  "record": {
+   "description": "<p>You can see into and through solid matter up to 20 feet away.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "sense",
+     "field": "",
+     "value": "See Through Solid Matter 20 feet"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Sprite Apple (Chartreuse)",
+  "from": "c6f482117c74ed1ddf01e9ae",
+  "why": "\"gaining a +1 item bonus to Nature checks and to Diplomacy checks attempted against animals or plants\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to Nature checks and to Diplomacy checks attempted against animals or plants.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "nature",
+     "value": 1
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "diplomacy",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "target:trait:animal",
+         "target:trait:plant"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Sprite Apple (Chartreuse)",
+  "from": "c6f482117c74ed1ddf01e9ae",
+  "why": "\"For 10 minutes ... you shed bright light in a 20-foot emanation (and dim light for the next 20 feet)\"",
+  "record": {
+   "description": "<p>You shed bright light in a 20-foot emanation (and dim light for the next 20 feet). Creatures in the bright light are subject to the apple's effect.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "value": {
+      "range": "40",
+      "intensity": 3,
+      "color": "#b7e34b",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    },
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "20",
+      "color": "#b7e34b",
+      "faction": "all",
+      "effectId": "8feb366f8b3180c02ba653cc"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Sprite Apple (Golden)",
+  "from": "218b098146594eb42bbf2eaa",
+  "why": "\"taking a –1 item penalty to their Will DC against Diplomacy checks\"",
+  "record": {
+   "description": "<p>You take a –1 item penalty to your Will DC against Diplomacy checks.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "saveDCPenalty-item",
+     "field": "will",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:make-an-impression",
+         "action:request",
+         "action:bon-mot"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Sprite Apple (Golden)",
+  "from": "218b098146594eb42bbf2eaa",
+  "why": "\"For 10 minutes ... you shed bright light in a 20-foot emanation (and dim light for the next 20 feet)\"",
+  "record": {
+   "description": "<p>You shed bright light in a 20-foot emanation (and dim light for the next 20 feet). Creatures in the bright light are subject to the apple's effect.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "value": {
+      "range": "40",
+      "intensity": 3,
+      "color": "#ffd24a",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    },
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "20",
+      "color": "#ffd24a",
+      "faction": "all",
+      "effectId": "468115e31347b0bb4d1c0b8e"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Sprite Apple (Pink)",
+  "from": "9962433ff80b97e7e2a15473",
+  "why": "\"gaining a +1 item bonus to Performance checks\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to Performance checks.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "performance",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Sprite Apple (Pink)",
+  "from": "9962433ff80b97e7e2a15473",
+  "why": "\"For 10 minutes ... you shed bright light in a 20-foot emanation (and dim light for the next 20 feet)\"",
+  "record": {
+   "description": "<p>You shed bright light in a 20-foot emanation (and dim light for the next 20 feet). Creatures in the bright light are subject to the apple's effect.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "value": {
+      "range": "40",
+      "intensity": 3,
+      "color": "#ff9ecb",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    },
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "20",
+      "color": "#ff9ecb",
+      "faction": "all",
+      "effectId": "ff569dfd92c1662e27ce8fff"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Sprite Apple (Teal)",
+  "from": "b093f57fedf2b818094aa2ce",
+  "why": "\"gaining a +1 item bonus to saving throws against fear effects\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to saving throws against fear effects.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:fear"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Sprite Apple (Teal)",
+  "from": "b093f57fedf2b818094aa2ce",
+  "why": "\"For 10 minutes ... you shed bright light in a 20-foot emanation (and dim light for the next 20 feet)\"",
+  "record": {
+   "description": "<p>You shed bright light in a 20-foot emanation (and dim light for the next 20 feet). Creatures in the bright light are subject to the apple's effect.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "light",
+     "field": "",
+     "value": {
+      "range": "40",
+      "intensity": 3,
+      "color": "#4fd1c5",
+      "flicker": 0,
+      "falloff": 0.5,
+      "angle": 0
+     }
+    },
+    {
+     "type": "aura",
+     "field": "",
+     "value": {
+      "range": "20",
+      "color": "#4fd1c5",
+      "faction": "all",
+      "effectId": "556e682fceea0d099468d2c5"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spyglass Eye",
+  "from": "133372d9cd7688aa64a67fd0",
+  "why": "\"as though you were looking through a fine spyglass for 1 minute\"",
+  "record": {
+   "description": "<p>You see as though through a fine spyglass, with a +1 item bonus to Perception checks to notice details at a distance.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "perceptionBonus-item",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "environment:distance"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Stage Fright Missive",
+  "from": "06a62a3d4a5eb5d92a40be98",
+  "why": "\"for 1 hour, taking a –1 status penalty to Deception, Diplomacy, Intimidation, and Performance checks\"",
+  "record": {
+   "description": "<p>You take a –1 status penalty to Deception, Diplomacy, Intimidation, and Performance checks. If you attempt to speak or perform in front of an audience, you become sickened 1.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillPenalty-status",
+     "field": "deception",
+     "value": 1
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "diplomacy",
+     "value": 1
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "intimidation",
+     "value": 1
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "performance",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Starfall Shield",
+  "from": "8834c38dcf667714ca0bc8ed",
+  "why": "\"the shield glows red-hot for 10 minutes, during which it gains the effect of the greater flaming property rune\"",
+  "record": {
+   "description": "<p>The shield glows red-hot and gains the effect of the greater flaming property rune.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "weaponRune",
+     "field": "",
+     "value": "Greater Flaming",
+     "data": {
+      "predicate": [
+       "item:slug:starfall-shield"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Starsong Nectar (Fortune)",
+  "from": "1567cfe7d8eb95334db3d78b",
+  "why": "\"Until the start of your next turn, roll two d20s ... and take the higher result\"",
+  "record": {
+   "description": "<p>You roll twice and take the higher result on attack rolls, Perception checks, saving throws, and skill checks.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "rollTwice",
+     "field": "attack-roll",
+     "value": "keep-higher"
+    },
+    {
+     "type": "rollTwice",
+     "field": "perception",
+     "value": "keep-higher"
+    },
+    {
+     "type": "rollTwice",
+     "field": "saving-throw",
+     "value": "keep-higher"
+    },
+    {
+     "type": "rollTwice",
+     "field": "skill-check",
+     "value": "keep-higher"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Submersible Helmet",
+  "from": "78ce1d8b116e1d4796d0d0f8",
+  "why": "\"You can breathe underwater for 8 hours ... a swim Speed equal to your land Speed\"",
+  "record": {
+   "description": "<p>You can breathe underwater and have a swim Speed equal to your land Speed.</p>",
+   "duration": 8,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "swim",
+     "value": "land"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Submersible Helmet (Greater)",
+  "from": "94c5dcf2ee5e0d08c90b1790",
+  "why": "\"Its activation lasts until your next daily preparations\"",
+  "record": {
+   "description": "<p>You can breathe underwater and have a swim Speed equal to your land Speed.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "swim",
+     "value": "land"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Tentacle Potion (Lesser)",
+  "from": "b7a6383bd238bd1d59ed5deb",
+  "why": "\"The limb lasts 1 hour\"",
+  "record": {
+   "description": "<p>You have a long, flexible limb of ectoplasm that can perform simple Interact actions.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Tentacle Potion (Moderate)",
+  "from": "e73090766170d6527027e839",
+  "why": "\"This potion lasts 8 hours\"",
+  "record": {
+   "description": "<p>You have a long, flexible limb of ectoplasm that can perform simple Interact actions. It can hold an item of up to light Bulk or an anchor point.</p>",
+   "duration": 8,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Tentacle Potion (Greater)",
+  "from": "95c2b23ce8ec06d9f54b4ca9",
+  "why": "\"This potion lasts 24 hours\"",
+  "record": {
+   "description": "<p>You have a long, flexible limb of ectoplasm that can perform simple Interact actions. It can hold an item of up to 1 Bulk or help hold one of up to 2 Bulk, and make an unarmed attack.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "override",
+     "field": "",
+     "value": {
+      "granted_inventory": [
+       {
+        "_id": "tentacle",
+        "name": "Tentacle",
+        "unidentifiedName": "Tentacle",
+        "recordType": "items",
+        "identified": true,
+        "icon": "GiBarbedNails",
+        "portrait": "/icons/fantasy/consumables/food/soup-broth-bowl-tentacle.webp",
+        "carried": "equipped",
+        "data": {
+         "type": "weapon",
+         "itemCategory": "Unarmed",
+         "group": "Brawling",
+         "damage": {
+          "damageType": "bludgeoning",
+          "dice": 1,
+          "die": "d6"
+         },
+         "traits": [
+          "Sweep",
+          "Unarmed"
+         ],
+         "count": 1,
+         "carried": "equipped"
+        },
+        "fields": {
+         "invested": {
+          "hidden": true
+         },
+         "useBtn": {
+          "hidden": true
+         },
+         "handBtn": {
+          "hidden": false
+         },
+         "rangeToggleBtn": {
+          "hidden": true
+         },
+         "rangeToggleBtnDisabled": {
+          "hidden": true
+         },
+         "meleeToggleBtnDisabled": {
+          "hidden": false
+         },
+         "ammoFields": {
+          "hidden": true
+         },
+         "ammo": {
+          "hidden": true
+         },
+         "reloadBtn": {
+          "hidden": true
+         },
+         "loadedAmmo": {
+          "hidden": true
+         },
+         "ammoSelect": {
+          "hidden": true
+         },
+         "dropBtn": {
+          "hidden": true
+         },
+         "stowBtn": {
+          "hidden": true
+         },
+         "versatilePiercing": {
+          "hidden": true
+         },
+         "versatileBludgeoning": {
+          "hidden": true
+         },
+         "versatileSlashing": {
+          "hidden": true
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thousand-Pains Fulu (Blade)",
+  "from": "41080fd57a566b09ff367b6a",
+  "why": "\"Failure or critical failure primes the target for persistent damage ... within the fulu's duration\" of 1 minute",
+  "record": {
+   "description": "<p>You take 1d6 persistent slashing damage if you fail to take an action with the manipulate or move trait on your turn.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thousand-Pains Fulu (Burl)",
+  "from": "b9d0406195db794ee958ec85",
+  "why": "\"Failure or critical failure primes the target for persistent damage ... within the fulu's duration\" of 1 minute",
+  "record": {
+   "description": "<p>You take 2d8 persistent poison damage if you take fire damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thousand-Pains Fulu (Icicle)",
+  "from": "9e6870293960e0e738743af7",
+  "why": "\"Failure or critical failure primes the target for persistent damage ... within the fulu's duration\" of 1 minute",
+  "record": {
+   "description": "<p>You take 2d6 persistent cold damage if you take damage from a poison or disease effect or become sickened.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thousand-Pains Fulu (Needle)",
+  "from": "baba58069a753a7e99eda0aa",
+  "why": "\"Failure or critical failure primes the target for persistent damage ... within the fulu's duration\" of 1 minute",
+  "record": {
+   "description": "<p>You take 2d6 persistent piercing damage if you take an action with the move trait.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thousand-Pains Fulu (Stone)",
+  "from": "614a07609d490262664857eb",
+  "why": "\"Failure or critical failure primes the target for persistent damage ... within the fulu's duration\" of 1 minute",
+  "record": {
+   "description": "<p>You take 1d6 persistent bludgeoning damage if you take electricity damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thousand-Pains Fulu (Void)",
+  "from": "15c049cab4b4826baad0740d",
+  "why": "\"Failure or critical failure primes the target for persistent damage ... within the fulu's duration\" of 1 minute",
+  "record": {
+   "description": "<p>You take 2d10 persistent void damage if you take any other damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Tlil Mask",
+  "from": "fc3dc16e262c15c73be6a4f8",
+  "why": "\"The effect lasts for 1 minute\"",
+  "record": {
+   "description": "<p>Your vision up to 60 feet sees through small amounts of living plant matter. Creatures can't be concealed from you due to living plants.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Tlil Mask (Greater)",
+  "from": "7746fec9b190c04fd2ed6240",
+  "why": "\"The effect lasts for 10 minutes\"",
+  "record": {
+   "description": "<p>Your vision up to 60 feet sees through small amounts of living plant matter. Creatures can't be concealed from you due to living plants.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Tooth and Claw Tattoo",
+  "from": "3fae4867df0376d1f228acfa",
+  "why": "\"You gain an unarmed attack matching the tattoo for 1 minute\"",
+  "record": {
+   "description": "<p>You have an unarmed attack matching your tattoo, with the same damage and traits as your best unarmed attack. It deals bludgeoning damage for a fist or frog's jaws, piercing for an antler, fangs, horns, or most jaws, or slashing for claws.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Troll Hide",
+  "from": "5bbd33a107841f73bb4b22b2",
+  "why": "\"for 8 rounds. At the start of each of your turns, you regain Hit Points equal to the level of the loaded elixirs\"",
+  "record": {
+   "description": "<p>At the start of each of your turns, you regain Hit Points equal to the level of the loaded elixirs of life. Electricity or fire damage deactivates the armor until the end of your next turn.</p>",
+   "duration": 8,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.trollHide",
+     "value": {
+      "prompt": "Select the loaded elixirs of life.",
+      "choices": [
+       {
+        "label": "Minor (level 1)",
+        "value": "1"
+       },
+       {
+        "label": "Lesser (level 5)",
+        "value": "5"
+       },
+       {
+        "label": "Moderate (level 9)",
+        "value": "9"
+       },
+       {
+        "label": "Greater (level 13)",
+        "value": "13"
+       },
+       {
+        "label": "Major (level 15)",
+        "value": "15"
+       },
+       {
+        "label": "True (level 19)",
+        "value": "19"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "fastHealing",
+     "field": "",
+     "value": "@record.data.effects.trollHide"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Unbreakable Heart",
+  "from": "f8be1e26a0e6a5b39e14e2ef",
+  "why": "\"Your beloved gains 5 temporary Hit Points that last for 10 minutes\"",
+  "record": {
+   "description": "<p>You gain 5 temporary Hit Points.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "override",
+     "field": "data",
+     "value": {
+      "tempHp": "5"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Unending Itch",
+  "from": "1257be5d4548d2dade6a7264",
+  "why": "\"Maximum Duration 5 minutes; Stages 1–5 1d6 poison damage (1 round)\"",
+  "record": {
+   "description": "<p>An itch that can't be soothed. Each stage deals 1d6 poison damage (1 round). Maximum Duration 5 minutes. The stacks are the stage (5 stages).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "stackable": true
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Vaccine (Greater)",
+  "from": "4eba4413ec59948b4ffe2225",
+  "why": "\"a +2 item bonus on all saving throws against other strains of the same disease\"; \"The duration is 1 year\"",
+  "record": {
+   "description": "<p>You are immune to one strain of a disease and gain a +2 item bonus to saving throws against its other strains.</p>",
+   "duration": 365,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:disease",
+       "environment:vaccinated-disease"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Vaccine (Lesser)",
+  "from": "981cf313f52cf7b250cfe6bb",
+  "why": "\"a +2 item bonus on all saving throws against other strains of the same disease\"; \"The duration is 24 hours\"",
+  "record": {
+   "description": "<p>You are immune to one strain of a disease and gain a +2 item bonus to saving throws against its other strains.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:disease",
+       "environment:vaccinated-disease"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Vaccine (Major)",
+  "from": "3444001fcc9919d3a1f6dd2f",
+  "why": "\"a +2 item bonus on all saving throws against other strains of the same disease\"; \"The duration is permanent\"",
+  "record": {
+   "description": "<p>You are immune to one strain of a disease and gain a +2 item bonus to saving throws against its other strains.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:disease",
+       "environment:vaccinated-disease"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Vaccine (Minor)",
+  "from": "8b41460c1d8bfaa2bcf9c1a6",
+  "why": "\"a +2 item bonus on all saving throws against other strains of the same disease\"; \"The duration is 1 hour\"",
+  "record": {
+   "description": "<p>You are immune to one strain of a disease and gain a +2 item bonus to saving throws against its other strains.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:disease",
+       "environment:vaccinated-disease"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Vaccine (Moderate)",
+  "from": "9e134806d7efaa4574240b77",
+  "why": "\"a +2 item bonus on all saving throws against other strains of the same disease\"; \"The duration is 1 week\"",
+  "record": {
+   "description": "<p>You are immune to one strain of a disease and gain a +2 item bonus to saving throws against its other strains.</p>",
+   "duration": 7,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "saveBonus-item",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "item:trait:disease",
+       "environment:vaccinated-disease"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Vaultbreaker's Harness",
+  "from": "2ca62fcf5b10201113c290f3",
+  "why": "\"a +1 item bonus to Stealth checks and a +10-foot item bonus to your Speed for 1 minute\"",
+  "record": {
+   "description": "<p>You gain a +1 item bonus to Stealth checks and a +10-foot item bonus to your Speed.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "stealth",
+     "value": 1
+    },
+    {
+     "type": "speedBonus-item",
+     "field": "",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Violin of the Waves",
+  "from": "5385a39b61bdbb531dddaa24",
+  "why": "\"For the next day ... the crew of the ship takes a –2 status penalty to skill checks\"",
+  "record": {
+   "description": "<p>You take a –2 status penalty to skill checks to do anything other than participate in revelry.</p>",
+   "duration": 1,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "skillPenalty-status",
+     "field": "all",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "ad624aacb3607b29771e0089",
+  "name": "Skunk Bomb (Moderate)",
+  "why": "\"You gain a +1 item bonus to attack rolls\" and \"The Fortitude DC is 17\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "field": "all",
+     "modifierType": "item",
+     "value": 1,
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.modifiers[0].data.field",
+    "to": "attack-roll"
+   },
+   {
+    "set": "data.modifiers[0].data.outcome",
+    "to": "success,criticalSuccess"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude DC is 17",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 17
+   }
+  ]
+ },
+ {
+  "id": "e2c0d27dfc8b16817208c84f",
+  "name": "Sleuth's Pipe",
+  "why": "\"+1 item bonus to Perception checks to Sense Motive, and if you're an investigator, any checks you make to Pursue a Lead\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "field": "",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "action:sense-motive"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "all",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "class:investigator",
+      "action:pursue-a-lead"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "field": "",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "class:investigator",
+      "action:pursue-a-lead"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cb524a8ea604ef11060c5056",
+  "name": "Sluggish Bracelet",
+  "why": "\"Thereafter, it grants you no bonus to Acrobatics checks, and it imposes a –5-foot status penalty to your Speed\"; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "sluggish-bracelet-fused"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "sluggish-bracelet-fused"
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speedPenalty",
+     "field": "",
+     "modifierType": "status",
+     "value": 5,
+     "predicate": [
+      "sluggish-bracelet-fused"
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sluggish Bracelet"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b049a65406ef53b20b907cd5",
+  "name": "Smoldering Armor",
+  "why": "\"The armor casts fire shield on you\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Fire Shield"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "10f33bbff1b22ca45579a1c4",
+  "name": "Smother Shroud",
+  "why": "Stage 2 \"must succeed at a DC 10 flat check\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 10 flat check",
+    "kind": "flat",
+    "dc": 10
+   }
+  ]
+ },
+ {
+  "id": "9b0fae418bbebbdb007732f4",
+  "name": "Snarling Badger (Greater)",
+  "why": "\"It casts heroism on you\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Heroism"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7ca014bd9b41b8b2356d8fc1",
+  "name": "Snarling Badger (Lesser)",
+  "why": "\"It casts heroism on you\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Heroism"
+    }
+   }
+  ]
+ },
+ {
+  "id": "95042de3e35b02152d19bbee",
+  "name": "Snarling Badger (Moderate)",
+  "why": "\"It casts heroism on you\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Heroism"
+    }
+   }
+  ]
+ },
+ {
+  "id": "da394d5d924a60341bbd3101",
+  "name": "Soaring Wings",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Soaring Wings"
+    }
+   }
+  ]
+ },
+ {
+  "id": "706d64fb1fa66c870809837c",
+  "name": "Soaring Wings (Greater)",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Soaring Wings"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d814c4507ce47dabd917a1f0",
+  "name": "Soaring Wings (Major)",
+  "why": "You fly only while it is activated: \"the effect lasts until you Dismiss the activation\"; It has an activation to Use",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Soaring Wings (Major)"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "5d1e057d84ce034a43c4c3a6",
+  "name": "Socialite Staff",
+  "why": "The bonus is only \"on members of high society\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "high-society"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "action:make-an-impression",
+     "high-society"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "6013a81cc9ac268fdf4124c5",
+  "name": "Solar Shellflower",
+  "why": "\"For the next 1 minute, whenever you Strike an enemy with the solar shellflower\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Solar Shellflower"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "23fe92817f0bb56fe60668fd",
+  "name": "Soothing Powder (Greater)",
+  "why": "\"The target can immediately attempt a new flat check\"; it then \"persists for 1 minute\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "new flat check",
+    "kind": "flat",
+    "dc": 10
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Soothing Powder (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1babcf01d25ffafde4599566",
+  "name": "Soothing Powder (Lesser)",
+  "why": "\"The target can immediately attempt a new flat check ... lowers the DC to 10\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "new flat check",
+    "kind": "flat",
+    "dc": 10
+   }
+  ]
+ },
+ {
+  "id": "ebb6cf20ca99305d981c0ffc",
+  "name": "Soothing Toddy",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Soothing Toddy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3ef01fcb6e6462ecd77d4d1e",
+  "name": "Soothing Tonic (Greater)",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Soothing Tonic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c8ac3c3793b70a3f01065ed9",
+  "name": "Soothing Tonic (Lesser)",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Soothing Tonic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d572e9c59faf9dae2bd29402",
+  "name": "Soothing Tonic (Major)",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Soothing Tonic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d7e066409ba3dae8eb2a8ac0",
+  "name": "Soothing Tonic (Moderate)",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Soothing Tonic"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c0c0ebca05303f6cf0f9d7c9",
+  "name": "Spark Dancer",
+  "why": "\"deals fire or electricity damage, alternating with each attack\"; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "spark-dancer-electricity"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDamageType",
+     "field": "",
+     "value": "electricity",
+     "predicate": [
+      "spark-dancer-electricity"
+     ],
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "104359e60fde778036b00f71",
+  "name": "Sparking Spellgun (Greater)",
+  "why": "\"The damage is 10d6, and the persistent damage is 5d4\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "10d6",
+    "kind": "damage",
+    "formula": "10d6 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "5d4",
+    "kind": "damage",
+    "formula": "5d4 fire",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "817c296e4eed5d1848a5ae1f",
+  "name": "Sparking Spellgun (Lesser)",
+  "why": "\"The damage is 4d6, and the persistent damage is 1d4\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "4d6",
+    "kind": "damage",
+    "formula": "4d6 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "1d4",
+    "kind": "damage",
+    "formula": "1d4 fire",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "58c7e92171a50310be665a49",
+  "name": "Sparking Spellgun (Moderate)",
+  "why": "\"The damage is 7d6, and the persistent damage is 3d4\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "7d6",
+    "kind": "damage",
+    "formula": "7d6 fire"
+   },
+   {
+    "button": "data.description",
+    "find": "3d4",
+    "kind": "damage",
+    "formula": "3d4 fire",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "901bf88c122bd9d6d290a21d",
+  "name": "Sparkler",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sparkler"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fc69d4dc17685b3612f5aa0b",
+  "name": "Spectacles of Inquiry",
+  "why": "\"You gain a +3 item bonus on Perception checks you make to use Sense Motive against that creature\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "perceptionBonus",
+     "field": "",
+     "modifierType": "item",
+     "value": 3,
+     "predicate": [
+      "action:sense-motive",
+      "target:mark:spectacles-of-inquiry"
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spectacles of Inquiry"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "44e91b10b905ab8a798d8b63",
+  "name": "Spectacles of Piercing Sight",
+  "why": "\"You can see into and through solid matter for 1 minute\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spectacles of Piercing Sight"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "70ff029251dfb31b8b2dc81c",
+  "name": "Spiderfoot Brew (Greater)",
+  "why": "\"granting you a climb Speed and an item bonus\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spiderfoot Brew (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ff898d38e53947c87ded4cc7",
+  "name": "Spiderfoot Brew (Lesser)",
+  "why": "\"granting you a climb Speed and an item bonus\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spiderfoot Brew (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "91359bd135b6843b091c3a5b",
+  "name": "Spiderfoot Brew (Moderate)",
+  "why": "\"granting you a climb Speed and an item bonus\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spiderfoot Brew (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a7898e663d3a731967dfb2dd",
+  "name": "Spiritual Warhorn (Greater)",
+  "why": "\"with a +22 attack modifier\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+22 attack modifier",
+    "kind": "roll",
+    "formula": "1d20+22"
+   }
+  ]
+ },
+ {
+  "id": "0989e76faf00af950f318705",
+  "name": "Spiritual Warhorn (Lesser)",
+  "why": "\"with a +11 attack modifier\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+11 attack modifier",
+    "kind": "roll",
+    "formula": "1d20+11"
+   }
+  ]
+ },
+ {
+  "id": "850dda8a950c4594af1b1d15",
+  "name": "Spiritual Warhorn (Major)",
+  "why": "\"with a +29 attack modifier\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+29 attack modifier",
+    "kind": "roll",
+    "formula": "1d20+29"
+   }
+  ]
+ },
+ {
+  "id": "75acf3767be8ecaf1934c26d",
+  "name": "Spiritual Warhorn (Moderate)",
+  "why": "\"with a +17 attack modifier\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+17 attack modifier",
+    "kind": "roll",
+    "formula": "1d20+17"
+   }
+  ]
+ },
+ {
+  "id": "c6f482117c74ed1ddf01e9ae",
+  "name": "Sprite Apple (Chartreuse)",
+  "why": "It sheds light for 10 minutes and affects \"creatures in the bright light\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Sprite Apple (Chartreuse)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "218b098146594eb42bbf2eaa",
+  "name": "Sprite Apple (Golden)",
+  "why": "It sheds light for 10 minutes and affects \"creatures in the bright light\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Sprite Apple (Golden)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9962433ff80b97e7e2a15473",
+  "name": "Sprite Apple (Pink)",
+  "why": "It sheds light for 10 minutes and affects \"creatures in the bright light\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Sprite Apple (Pink)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b093f57fedf2b818094aa2ce",
+  "name": "Sprite Apple (Teal)",
+  "why": "It sheds light for 10 minutes and affects \"creatures in the bright light\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Sprite Apple (Teal)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b7ea4e2b2019f3c197b9dd76",
+  "name": "Spurned Lute",
+  "why": "\"using an instrument other than the lute, you take a –4 circumstance penalty\": nothing turned it on",
+  "ops": [
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "playing-other-than-spurned-lute"
+    }
+   },
+   {
+    "set": "data.toggleOptions[0].name",
+    "to": "Another instrument"
+   }
+  ]
+ },
+ {
+  "id": "133372d9cd7688aa64a67fd0",
+  "name": "Spyglass Eye",
+  "why": "\"as though you were looking through a fine spyglass for 1 minute\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spyglass Eye"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b7f41c6d41fa5dc13c76c760",
+  "name": "Staff of Earth",
+  "why": "\"your Fortitude saves and DC against effects that Shove you or knock you prone\": either one, and the DC too",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:shove",
+       "inflicts:prone"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "field": "fortitude",
+     "modifierType": "circumstance",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "action:shove",
+        "inflicts:prone"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "39cc214e8454fe969fcd5702",
+  "name": "Staff of Earth (Greater)",
+  "why": "\"your Fortitude saves and DC against effects that Shove you or knock you prone\": either one, and the DC too",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:shove",
+       "inflicts:prone"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "field": "fortitude",
+     "modifierType": "circumstance",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "action:shove",
+        "inflicts:prone"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "0d9a2eac673534f0972a66ac",
+  "name": "Staff of Earth (Major)",
+  "why": "\"your Fortitude saves and DC against effects that Shove you or knock you prone\": either one, and the DC too",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:shove",
+       "inflicts:prone"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "field": "fortitude",
+     "modifierType": "circumstance",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "action:shove",
+        "inflicts:prone"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "06a62a3d4a5eb5d92a40be98",
+  "name": "Stage Fright Missive",
+  "why": "\"overcome with embarrassment for 1 hour, taking a –1 status penalty\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Stage Fright Missive"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8834c38dcf667714ca0bc8ed",
+  "name": "Starfall Shield",
+  "why": "\"glows red-hot for 10 minutes, during which it gains the effect of the greater flaming property rune\"; \"Basic Reflex Save (DC 40)\": a basic save; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Starfall Shield"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 40)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 40)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 40,
+    "basic": true
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "90365fd61cb8e228155dbc45",
+  "name": "Stargazer",
+  "why": "\"On a critical hit ... dazzling the struck creature for 1 round\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "field": "attack-roll",
+     "value": "On a critical hit, the struck creature is Dazzled for 1 round.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1567cfe7d8eb95334db3d78b",
+  "name": "Starsong Nectar",
+  "why": "Its effects have no Apply button; \"you must succeed at a DC 6 flat check\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 6 flat check",
+    "kind": "flat",
+    "dc": 6
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Starsong Nectar"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Starsong Nectar (Fortune)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9a0889650f03d7f78d2f1230",
+  "name": "Stone Body Mutagen (Greater)",
+  "why": "\"You gain resistance to physical damage (except bludgeoning)\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Stone Body Mutagen (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a5b2754fa2b3a3ff8f693016",
+  "name": "Stone Body Mutagen (Lesser)",
+  "why": "\"You gain resistance to physical damage (except bludgeoning)\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Stone Body Mutagen (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0a8178414245ebbac008ddfe",
+  "name": "Stone Body Mutagen (Moderate)",
+  "why": "\"You gain resistance to physical damage (except bludgeoning)\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Stone Body Mutagen (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "78ce1d8b116e1d4796d0d0f8",
+  "name": "Submersible Helmet",
+  "why": "\"You can breathe underwater for 8 hours ... a swim Speed equal to your land Speed\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Submersible Helmet"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "94c5dcf2ee5e0d08c90b1790",
+  "name": "Submersible Helmet (Greater)",
+  "why": "\"Its activation lasts until your next daily preparations\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Submersible Helmet (Greater)"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "32c847da2ef5d7413ae53835",
+  "name": "Sure-Step Crampons",
+  "why": "\"a +2 circumstance bonus to your Fortitude and Reflex DCs against attempts to Shove or Trip you\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "field": "fortitude",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "sure-step-crampons",
+      {
+       "or": [
+        "action:shove",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveDCBonus",
+     "field": "reflex",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "sure-step-crampons",
+      {
+       "or": [
+        "action:shove",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "83c0e70a8a462b7a6226cdbd",
+  "name": "Sure-Step Potion",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Sure-Step Potion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cb7af7ce1bb0fb2d63a5609c",
+  "name": "Swallow-Spike (Greater)",
+  "why": "\"the damage increases to 3d6, and the extra damage ... increases to 2d6\": the button rolled the lesser rune's 2d6",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "2d6"
+   },
+   {
+    "button": "data.description",
+    "find": "3d6",
+    "kind": "damage",
+    "formula": "3d6 piercing"
+   },
+   {
+    "button": "data.description",
+    "find": "2d6",
+    "kind": "damage",
+    "formula": "2d6 piercing",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "id": "d80519f521e1171bda9f3f69",
+  "name": "Swallow-Spike (Major)",
+  "why": "\"the damage increases to 5d6\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "5d6",
+    "kind": "damage",
+    "formula": "5d6 piercing"
+   }
+  ]
+ },
+ {
+  "id": "e8e2518130830e79a2d7b609",
+  "name": "Swarmeater's Clasp",
+  "why": "\"You recover 3d10+8 Hit Points\"; It has an activation to Use",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "3d10+8 Hit Points",
+    "kind": "heal",
+    "formula": "3d10+8"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "1bb204792497f682b2b1dc4b",
+  "name": "Tactician's Helm",
+  "why": "A Reactive Strike adds a charge; the note was limited to the helm's own attacks, so it never showed; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.field",
+    "to": "attack-roll"
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": false
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "encounter",
+     "action:reactive-strike"
+    ]
+   },
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "On a successful Reactive Strike, add one charge to the tactician's helm."
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tactician's Helm (Move It!)"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b7a6383bd238bd1d59ed5deb",
+  "name": "Tentacle Potion (Lesser)",
+  "why": "The limb lasts for hours; it had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tentacle Potion (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e73090766170d6527027e839",
+  "name": "Tentacle Potion (Moderate)",
+  "why": "The limb lasts for hours; it had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tentacle Potion (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "95c2b23ce8ec06d9f54b4ca9",
+  "name": "Tentacle Potion (Greater)",
+  "why": "The limb lasts for hours; it had no effect",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tentacle Potion (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "da29de8fb8fa125b6602f8eb",
+  "name": "Theatrical Mutagen (Greater)",
+  "why": "\"You gain the listed item bonus\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Theatrical Mutagen (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "756eedb42ab04e3a3c8ac74a",
+  "name": "Theatrical Mutagen (Lesser)",
+  "why": "\"You gain the listed item bonus\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Theatrical Mutagen (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9d3471bfc5f870c970b2396b",
+  "name": "Theatrical Mutagen (Major)",
+  "why": "\"You gain the listed item bonus\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Theatrical Mutagen (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2d47b59942ae511f74b8d622",
+  "name": "Theatrical Mutagen (Moderate)",
+  "why": "\"You gain the listed item bonus\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Theatrical Mutagen (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "41080fd57a566b09ff367b6a",
+  "name": "Thousand-Pains Fulu (Blade)",
+  "why": "\"must attempt a basic Fortitude save\"; \"The DC is 23\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC is 23",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 23,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 persistent slashing damage",
+    "kind": "damage",
+    "formula": "1d6 slashing",
+    "damageKind": "persistent"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thousand-Pains Fulu (Blade)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b9d0406195db794ee958ec85",
+  "name": "Thousand-Pains Fulu (Burl)",
+  "why": "\"must attempt a basic Fortitude save\"; \"The DC is 35\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC is 35",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 35,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "2d8 persistent poison damage",
+    "kind": "damage",
+    "formula": "2d8 poison",
+    "damageKind": "persistent"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thousand-Pains Fulu (Burl)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9e6870293960e0e738743af7",
+  "name": "Thousand-Pains Fulu (Icicle)",
+  "why": "\"must attempt a basic Fortitude save\"; \"The DC is 30\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC is 30",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 30,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 persistent cold damage",
+    "kind": "damage",
+    "formula": "2d6 cold",
+    "damageKind": "persistent"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thousand-Pains Fulu (Icicle)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "baba58069a753a7e99eda0aa",
+  "name": "Thousand-Pains Fulu (Needle)",
+  "why": "\"must attempt a basic Fortitude save\"; \"The DC is 27\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC is 27",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 27,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 persistent piercing damage",
+    "kind": "damage",
+    "formula": "2d6 piercing",
+    "damageKind": "persistent"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thousand-Pains Fulu (Needle)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "614a07609d490262664857eb",
+  "name": "Thousand-Pains Fulu (Stone)",
+  "why": "\"must attempt a basic Fortitude save\"; \"The DC is 19\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC is 19",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 19,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 persistent bludgeoning damage",
+    "kind": "damage",
+    "formula": "1d6 bludgeoning",
+    "damageKind": "persistent"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thousand-Pains Fulu (Stone)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "15c049cab4b4826baad0740d",
+  "name": "Thousand-Pains Fulu (Void)",
+  "why": "\"must attempt a basic Fortitude save\"; \"The DC is 38\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC is 38",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 38,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "2d10 persistent void damage",
+    "kind": "damage",
+    "formula": "2d10 void",
+    "damageKind": "persistent"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Thousand-Pains Fulu (Void)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "06dcbd3ee0836b00db8f9114",
+  "name": "Thunder Sling",
+  "why": "Reload 1, one hand: ammunition fields its table entry needs",
+  "ops": [
+   {
+    "set": "data.hands",
+    "to": "1"
+   },
+   {
+    "set": "data.expend",
+    "to": 1
+   },
+   {
+    "set": "data.baseItem",
+    "to": "thunder-sling"
+   }
+  ]
+ },
+ {
+  "id": "42e65be396a7b445e9db8dbc",
+  "name": "Thunderblast Slippers (Greater)",
+  "why": "\"the damage is 3d6 of each type, and the Fortitude DC is 34\"; It has an activation to Use",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Basic Fortitude Save (DC 25)"
+   },
+   {
+    "button": "data.description",
+    "find": "3d6 of each type",
+    "kind": "damage",
+    "formula": "3d6 bludgeoning + 3d6 sonic"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude DC is 34",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 34,
+    "basic": true
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b3b1d272ba328b270f3aab04",
+  "name": "Thundercrasher",
+  "why": "\"On a critical hit, the target must succeed at a Fortitude save against your class DC\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "field": "attack-roll",
+     "value": "On a critical hit, the target must succeed at a Fortitude save against your class DC or be Deafened for 1 minute.",
+     "itemOnly": true,
+     "outcome": "criticalSuccess"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "fc3dc16e262c15c73be6a4f8",
+  "name": "Tlil Mask",
+  "why": "\"The effect lasts for 1 minute\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tlil Mask"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "7746fec9b190c04fd2ed6240",
+  "name": "Tlil Mask (Greater)",
+  "why": "\"The effect lasts for 10 minutes\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tlil Mask (Greater)"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d3bb3cda027b7a2a8095603f",
+  "name": "Tome of Restorative Cleansing (Greater)",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tome of Restorative Cleansing"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9459ada35f22f01f0211d3b0",
+  "name": "Tome of Restorative Cleansing (Lesser)",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tome of Restorative Cleansing"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7d2ce27e8a473452a9053bf3",
+  "name": "Tome of Restorative Cleansing (Moderate)",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tome of Restorative Cleansing"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3fae4867df0376d1f228acfa",
+  "name": "Tooth and Claw Tattoo",
+  "why": "\"You gain an unarmed attack matching the tattoo for 1 minute\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tooth and Claw Tattoo"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "2b94ce90115c9f4963a5278e",
+  "name": "Tooth and Claw Tattoo (Greater)",
+  "why": "\"You gain an unarmed attack matching the tattoo for 1 minute\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tooth and Claw Tattoo"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "4ffa619f1f6f5601a0eaef81",
+  "name": "Tooth and Claw Tattoo (Major)",
+  "why": "\"You gain an unarmed attack matching the tattoo for 1 minute\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tooth and Claw Tattoo"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "677385741d1ab11fb571431b",
+  "name": "Torrent Spellgun (Greater)",
+  "why": "\"deals bludgeoning damage\"; \"The damage is 12d6\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "12d6",
+    "kind": "damage",
+    "formula": "12d6 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "91383387fcd1188332798c79",
+  "name": "Torrent Spellgun (Lesser)",
+  "why": "\"deals bludgeoning damage\"; \"The damage is 2d6\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "2d6",
+    "kind": "damage",
+    "formula": "2d6 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "6dd7d695c9afbdb1d13524dc",
+  "name": "Torrent Spellgun (Major)",
+  "why": "\"deals bludgeoning damage\"; \"The damage is 16d6\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "16d6",
+    "kind": "damage",
+    "formula": "16d6 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "0f389a5d62a2406497ce82be",
+  "name": "Torrent Spellgun (Moderate)",
+  "why": "\"deals bludgeoning damage\"; \"The damage is 7d6\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "7d6",
+    "kind": "damage",
+    "formula": "7d6 bludgeoning"
+   }
+  ]
+ },
+ {
+  "id": "0d89491dd9647d3c096baa3f",
+  "name": "Tracker's Stew",
+  "why": "Its effect has no Apply button on Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tracker's Stew"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5db4febd742ae912c374b827",
+  "name": "Tremorsensors",
+  "why": "\"gaining tremorsense ... for the next 10 minutes\": its effect was never linked",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Tremorsensors"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9add10c35deef888904fca2b",
+  "name": "Triangular Teeth",
+  "why": "\"+1 item bonus to Survival checks to navigate bodies of water\": its own roll option turned it on for every Survival check; \"+2 status bonus to damage with the next Strike you make against the attacker\"",
+  "ops": [
+   {
+    "remove": "data.modifiers[1]"
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "navigate-water"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "modifierType": "status",
+     "value": 2,
+     "predicate": [
+      "target:mark:triangular-teeth-damage"
+     ]
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Triangular Teeth"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5bbd33a107841f73bb4b22b2",
+  "name": "Troll Hide",
+  "why": "\"for 8 rounds. At the start of each of your turns, you regain Hit Points\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Troll Hide"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "09c0d32e5d12d82d3d435335",
+  "name": "Trollhound Vest",
+  "why": "\"in communities traditionally plagued by troll attacks\": nothing turned the bonus on; \"healing you for 3d8 Hit Points\"; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "troll-plagued-community"
+   },
+   {
+    "button": "data.description",
+    "find": "3d8 Hit Points",
+    "kind": "heal",
+    "formula": "3d8"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "5d3c03998f48db6db10ad8fc",
+  "name": "Trueshape Bomb",
+  "why": "\"You gain a +2 item bonus to attack rolls\"; \"The Fortitude DC is 30\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "field": "all",
+     "modifierType": "item",
+     "value": 2,
+     "itemOnly": true
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude DC is 30",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 30
+   }
+  ]
+ },
+ {
+  "id": "4e7cd8291fbc391adcad93dd",
+  "name": "Trueshape Bomb (Greater)",
+  "why": "\"You gain a +3 item bonus to attack rolls\"; \"The Fortitude DC is 40\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "field": "all",
+     "modifierType": "item",
+     "value": 3,
+     "itemOnly": true
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude DC is 40",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 40
+   }
+  ]
+ },
+ {
+  "id": "4908e275067b90336d0196fd",
+  "name": "Turnabout Shield",
+  "why": "\"Make a ranged Strike ... with an attack modifier of +19\"; It has an activation to Use",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+19",
+    "kind": "roll",
+    "formula": "1d20+19"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "0aa34f65407563f47e624db6",
+  "name": "Tyrant Ampoule",
+  "why": "\"dealing 2d10+12 bludgeoning damage\"; \"Basic Reflex Save (DC 27)\": a basic save",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "2d10+12 bludgeoning",
+    "kind": "damage",
+    "formula": "2d10+12 bludgeoning"
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 27)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 27)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 27,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "f8be1e26a0e6a5b39e14e2ef",
+  "name": "Unbreakable Heart",
+  "why": "\"5 temporary Hit Points that last for 10 minutes\"; \"The tattoo casts guidance on your beloved\"",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Unbreakable Heart"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spell Effect: Guidance"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1257be5d4548d2dade6a7264",
+  "name": "Unending Itch",
+  "why": "\"DC 34 Fortitude; Maximum Duration 5 minutes; Stages 1–5 1d6 poison damage (1 round)\": it had no affliction",
+  "ops": [
+   {
+    "set": "data.affliction",
+    "to": {
+     "name": "Unending Itch",
+     "kind": "poison",
+     "virulent": true,
+     "level": 14,
+     "save": "fortitude",
+     "dc": 34,
+     "onset": null,
+     "maxDuration": {
+      "value": 5,
+      "unit": "minute"
+     },
+     "stages": [
+      {
+       "text": "1d6 poison damage (1 round)",
+       "damage": [
+        "1d6 poison"
+       ],
+       "conditions": [],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      },
+      {
+       "text": "1d6 poison damage (1 round)",
+       "damage": [
+        "1d6 poison"
+       ],
+       "conditions": [],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      },
+      {
+       "text": "1d6 poison damage (1 round)",
+       "damage": [
+        "1d6 poison"
+       ],
+       "conditions": [],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      },
+      {
+       "text": "1d6 poison damage (1 round)",
+       "damage": [
+        "1d6 poison"
+       ],
+       "conditions": [],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      },
+      {
+       "text": "1d6 poison damage (1 round)",
+       "damage": [
+        "1d6 poison"
+       ],
+       "conditions": [],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      }
+     ],
+     "effectId": "c91f8c43748c7162433d39be"
+    }
+   }
+  ]
+ },
+ {
+  "id": "da7ab6434568d9bcd2fa77cb",
+  "name": "Unfathomable Stargazer",
+  "why": "\"a +2 item bonus on all checks to do so\"; \"a –4 circumstance penalty to Survival checks to Sense Direction or navigate\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "observing-the-skies"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "occultism",
+     "modifierType": "item",
+     "value": 2,
+     "predicate": [
+      "observing-the-skies"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "field": "survival",
+     "modifierType": "circumstance",
+     "value": 4,
+     "predicate": [
+      "action:sense-direction"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5bc6b0b3c8431bef1371d451",
+  "name": "Unifying Emblem (Lyrune-Quah)",
+  "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "speaking-shoanti"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "diplomacy",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "speaking-shoanti"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b179ae577cfe967f83540b29",
+  "name": "Unifying Emblem (Shadde-Quah)",
+  "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "speaking-shoanti"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "diplomacy",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "speaking-shoanti"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "1bb60eff02de7517cb72a548",
+  "name": "Unifying Emblem (Shriikirri-Quah)",
+  "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "speaking-shoanti"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "diplomacy",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "speaking-shoanti"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f280b69bcc5eba56eaea40c6",
+  "name": "Unifying Emblem (Shundar-Quah)",
+  "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "speaking-shoanti"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "diplomacy",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "speaking-shoanti"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "27b8407fdcb04b64b0ed9c81",
+  "name": "Unifying Emblem (Sklar-Quah)",
+  "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "speaking-shoanti"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "diplomacy",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "speaking-shoanti"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b5cfb8fe9c57907ee3c05d07",
+  "name": "Unifying Emblem (Skoan-Quah)",
+  "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "speaking-shoanti"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "diplomacy",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "speaking-shoanti"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6e3c2da6b26e106f066e1bd9",
+  "name": "Unifying Emblem (Tamiir-Quah)",
+  "why": "\"a +1 item bonus on Diplomacy checks you make when speaking Shoanti\"; It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "speaking-shoanti"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "diplomacy",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "speaking-shoanti"
+     ]
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "cd03e8b5f7f95106c787cbfe",
+  "name": "Ursine Avenger Hood",
+  "why": "\"+1 item bonus to Nature checks to Command an Animal, which increases to +2 if the animal is a bear\"; \"a –1 item penalty to all Diplomacy checks to Gather Information or Make an Impression if they go more than 5 days\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "nature",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "action:command-an-animal"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "nature",
+     "modifierType": "item",
+     "value": 2,
+     "predicate": [
+      "action:command-an-animal",
+      "commanding-a-bear"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillPenalty",
+     "field": "diplomacy",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "longing-for-the-wilderness",
+      {
+       "or": [
+        "action:gather-information",
+        "action:make-an-impression"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "commanding-a-bear"
+    }
+   },
+   {
+    "set": "data.toggleOptions[0].name",
+    "to": "The animal is a bear"
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "longing-for-the-wilderness"
+    }
+   },
+   {
+    "set": "data.toggleOptions[1].name",
+    "to": "5 days without wilderness"
+   }
+  ]
+ },
+ {
+  "id": "4eba4413ec59948b4ffe2225",
+  "name": "Vaccine (Greater)",
+  "why": "\"a +2 item bonus on all saving throws against other strains of the same disease\"; \"The duration is 1 year\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Vaccine (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "981cf313f52cf7b250cfe6bb",
+  "name": "Vaccine (Lesser)",
+  "why": "\"a +2 item bonus on all saving throws against other strains of the same disease\"; \"The duration is 24 hours\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Vaccine (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3444001fcc9919d3a1f6dd2f",
+  "name": "Vaccine (Major)",
+  "why": "\"a +2 item bonus on all saving throws against other strains of the same disease\"; \"The duration is permanent\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Vaccine (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8b41460c1d8bfaa2bcf9c1a6",
+  "name": "Vaccine (Minor)",
+  "why": "\"a +2 item bonus on all saving throws against other strains of the same disease\"; \"The duration is 1 hour\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Vaccine (Minor)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9e134806d7efaa4574240b77",
+  "name": "Vaccine (Moderate)",
+  "why": "\"a +2 item bonus on all saving throws against other strains of the same disease\"; \"The duration is 1 week\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Vaccine (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e4164eaeacd0c981b116d0e6",
+  "name": "Vampire-Fang Morningstar",
+  "why": "\"healing the wielder for 10 Hit Points\"; It has an activation to Use",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "10 Hit Points",
+    "kind": "heal",
+    "formula": "10"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "2ca62fcf5b10201113c290f3",
+  "name": "Vaultbreaker's Harness",
+  "why": "\"a +1 item bonus to Stealth checks and a +10-foot item bonus to your Speed for 1 minute\"; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Vaultbreaker's Harness"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b4b99bfc3a55793dc095f9fc",
+  "name": "Verdant Branch",
+  "why": "\"to regain 2d6+5 Hit Points\"; It has an activation to Use",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "2d6+5 Hit Points",
+    "kind": "heal",
+    "formula": "2d6+5"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "0fc284264792c2cf1687cee4",
+  "name": "Vine Whip",
+  "why": "\"an attack modifier of +22 plus its item bonus to attack rolls (normally +24 total)\"; \"attempt a DC 6 flat check\"; It has an activation to Use",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+24 total",
+    "kind": "roll",
+    "formula": "1d20+24"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 6 flat check",
+    "kind": "flat",
+    "dc": 6
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "90e6b1348ca3af1019017dc0",
+  "name": "Violet Venom",
+  "why": "\"Stage 1 1d6 poison ... Stage 2 1d6 poison ... Stage 3 2d6 poison\": the stages dealt no damage",
+  "ops": [
+   {
+    "set": "data.affliction.stages[0].damage",
+    "to": [
+     "1d6 poison"
+    ]
+   },
+   {
+    "set": "data.affliction.stages[1].damage",
+    "to": [
+     "1d6 poison"
+    ]
+   },
+   {
+    "set": "data.affliction.stages[2].damage",
+    "to": [
+     "2d6 poison"
+    ]
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 poison",
+    "kind": "damage",
+    "formula": "1d6 poison",
+    "nth": 2
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 poison",
+    "kind": "damage",
+    "formula": "1d6 poison",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "2d6 poison",
+    "kind": "damage",
+    "formula": "2d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "5385a39b61bdbb531dddaa24",
+  "name": "Violin of the Waves",
+  "why": "\"When you make a Performance check using the violin\" and \"aboard a ship, walking on the ocean, or otherwise immediately adjacent to ocean water\": nothing turned either on; the crew's penalty lasts a day; It has an activation to Use",
+  "ops": [
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "playing"
+    }
+   },
+   {
+    "set": "data.toggleOptions[0].name",
+    "to": "Playing"
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "terrain:ocean"
+    }
+   },
+   {
+    "set": "data.toggleOptions[1].name",
+    "to": "On or by the ocean"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Violin of the Waves"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6f1775c6e87c93a21ae11267",
+  "name": "Viper Rapier",
+  "why": "\"You're concealed for 1 minute\"; \"cave worm venom (DC 43)\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 43",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 43
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Viper Rapier"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2169dfdd10153a59b1e1bb34",
+  "name": "Voice from the Grave",
+  "why": "\"casts a DC 27 charm spell\"; It has an activation to Use",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 27",
+    "kind": "save",
+    "save": "will",
+    "dc": 27
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "0d98254094d0196fe4812cea",
+  "name": "Wand Cane",
+  "why": "A cane that holds a wand: it isn't a consumable and has no spell or uses of its own",
+  "ops": [
+   {
+    "set": "data.type",
+    "to": "equipment"
+   },
+   {
+    "set": "data.itemCategory",
+    "to": "Equipment"
+   },
+   {
+    "remove": "data.uses"
+   }
+  ]
+ },
+ {
+  "id": "591cceca9f235af868910e54",
+  "name": "Wand of Chromatic Burst (7th-Rank Spell)",
+  "why": "\"7th-rank spell\": it cast at 4th rank",
+  "ops": [
+   {
+    "set": "data.spellLevel",
+    "to": 7
+   }
+  ]
+ },
+ {
+  "id": "875abce13a5b5741337a2765",
+  "name": "Spell Duelist's Siphon",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "88c06dbd200d9adfc004eb08",
+  "name": "Splatrope Extruder",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e39bdf2368f99d9b34e94cea",
+  "name": "Spring Heel",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b746b39ed5c2f105ec3ae748",
+  "name": "Standard of the Primeval Howl",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "4d81065bc6ee4734414db320",
+  "name": "Starfaring Cloak",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "9b637b72b6e71e8b3475f382",
+  "name": "Sun Dazzler",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "545556cbbcbb667b4ae10ad2",
+  "name": "Sun Sight",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "62e3aed7027b6ddf6bee0c04",
+  "name": "Swarming",
+  "why": "\"Basic Reflex Save (DC 27)\": a basic save; It has an activation to Use",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 27)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 27)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 27,
+    "basic": true
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d2a6d918bbf1721481542c8f",
+  "name": "Thrasher Tail",
+  "why": "\"Basic Reflex Save (DC 25)\": a basic save; It has an activation to Use",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 25)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 25)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 25,
+    "basic": true
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "04e972105fc06c014c154f89",
+  "name": "Thrower's Bandolier",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "a3c6662fbcb929861a9a6cc2",
+  "name": "Thunderblast Slippers",
+  "why": "\"Basic Fortitude Save (DC 25)\": a basic save; It has an activation to Use",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Basic Fortitude Save (DC 25)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Fortitude Save (DC 25)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 25,
+    "basic": true
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c796575522890e471df5ddb9",
+  "name": "Tome of Scintillating Sleet",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d1708988e1d284bee8cbf6f0",
+  "name": "Toshigami Blossom",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "993532836babc96602a74e68",
+  "name": "Trackless (Greater)",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "5aadb67869ac32e4766b9134",
+  "name": "Tradecraft Tattoo",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "1bee621c6b9f4c7a7ef30e53",
+  "name": "Tradecraft Tattoo (Greater)",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "488f8df3625086e02ac6b5c9",
+  "name": "Troubadour's Cap",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "40cb59bf824f0c50668e5b3c",
+  "name": "Undertaker's Manifest",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d9515e0a7aa5a5d46c7510b1",
+  "name": "Vaporous Pipe",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "76d6b2746c1d1b7ff29ef1ce",
+  "name": "Vigilant Eye",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "cfaefae9451d9f1a7e71edc4",
+  "name": "Vigilant Eye (Greater)",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "78c560fd2b13cca24b301a74",
+  "name": "Vigilant Eye (Major)",
+  "why": "It has an activation to Use",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ }
+]

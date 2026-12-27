@@ -1,0 +1,3688 @@
+[
+ {
+  "new": "effects",
+  "name": "Fundamental Oil",
+  "from": "8ad7b46f797a1f73cd6b6f4d",
+  "why": "'A weapon anointed with this oil acts as bane oil to elementals ... These effects last 1 minute'",
+  "record": {
+   "description": "<p>The weapon deals 1d6 additional damage to elementals, of the type of the target's greatest weakness if it is weak to acid, cold, electricity, fire, or sonic damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.fundamentalOilWeapon",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.fundamentalOil",
+     "value": {
+      "prompt": "Select the target's greatest weakness.",
+      "choices": [
+       {
+        "label": "None (the weapon's damage type)",
+        "value": "1d6"
+       },
+       {
+        "label": "Acid",
+        "value": "1d6 acid"
+       },
+       {
+        "label": "Cold",
+        "value": "1d6 cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "1d6 electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "1d6 fire"
+       },
+       {
+        "label": "Sonic",
+        "value": "1d6 sonic"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "@record.data.effects.fundamentalOil",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.fundamentalOilWeapon",
+       "target:trait:elemental"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Eidolon Cape",
+  "from": "450b68e3abf77595ca9894ca",
+  "why": "'a +2 item bonus to the skill that matches your eidolon's tradition': an item's own choices are never asked, so its equip effect asks",
+  "record": {
+   "description": "<p>You gain a +2 item bonus to the skill that matches your eidolon's tradition.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.eidolonCape",
+     "value": {
+      "prompt": "Select your eidolon's tradition.",
+      "choices": [
+       {
+        "label": "Arcane (Arcana)",
+        "value": "arcana"
+       },
+       {
+        "label": "Divine (Religion)",
+        "value": "religion"
+       },
+       {
+        "label": "Occult (Occultism)",
+        "value": "occultism"
+       },
+       {
+        "label": "Primal (Nature)",
+        "value": "nature"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "@record.data.effects.eidolonCape",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Druid's Crown",
+  "from": "93887e8fee3f46c1cde7c895",
+  "why": "'The crown grants you a +1 item bonus to a skill ... depending on the material used to build the crown'",
+  "record": {
+   "description": "<p>The crown grants you a +1 item bonus to a skill, depending on the material used to build it.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.druidsCrown",
+     "value": {
+      "prompt": "Select the crown's material.",
+      "choices": [
+       {
+        "label": "Antlers (Intimidation)",
+        "value": "intimidation"
+       },
+       {
+        "label": "Flowers (Diplomacy)",
+        "value": "diplomacy"
+       },
+       {
+        "label": "Leaves (Stealth)",
+        "value": "stealth"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "@record.data.effects.druidsCrown",
+     "value": 1,
+     "slug": "druids-crown"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Colorful Coating (Violet)",
+  "from": "1f53604a0f1159e8e1d6a803",
+  "why": "'take a -15-foot penalty to its Speeds until the end of its next turn'",
+  "record": {
+   "description": "<p>You take a -15-foot penalty to your Speeds. You can end this by Escaping (DC 20) or spending 2 Interact actions.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "value": 15
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Cooperative Waffles",
+  "from": "8ea82330f531ae19a1f472df",
+  "why": "'the circumstance bonus granted is 1 higher. The waffles' bonus lasts 24 hours'",
+  "record": {
+   "description": "<p>When you use Follow the Expert to follow the creature you shared the waffles with, or it follows you, the circumstance bonus granted is 1 higher.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "trigger:following-the-expert"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Cooperative Waffles (Greater)",
+  "from": "479ded5415eefb0fd219425a",
+  "why": "'The benefit of the waffles also applies when one of you successfully Aids a skill check the other attempts'",
+  "record": {
+   "description": "<p>When you use Follow the Expert to follow the creature you shared the waffles with, or successfully Aid its skill check, or it does so for you, the circumstance bonus granted is 1 higher.</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "trigger:following-the-expert-or-aid"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Corpseward Pendant",
+  "from": "f74eb494e95d25c34b8ac37b",
+  "why": "'You become undetectable to undead creatures for 10 minutes'",
+  "record": {
+   "description": "<p>You are undetectable to undead creatures. The effect ends if you use a vitality spell to damage undead, touch or damage an undead creature, or attack any creature.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Courtier's Pillow Book",
+  "from": "35316ce26a6aee4f157a3504",
+  "why": "'give the target a -1 circumstance penalty to their saving throw against the spell'",
+  "record": {
+   "description": "<p>You take a -1 circumstance penalty to your saving throw against the mental spell.</p>",
+   "duration": 0,
+   "durationUnit": "end_applier_turn",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:mental"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dragon Handwraps",
+  "from": "d8c4f8e67231dae5768251f0",
+  "why": "'You gain a +2 status bonus to your Athletics DC against any checks made to Escape your grapple until the end of your next turn'",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to your Athletics DC against any checks made to Escape your grapple.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dragonclaw Scutcheon",
+  "from": "571b82585dad7f31bab24679",
+  "why": "'you and all of your carried, wielded, or worn items gain immunity to all damage of that type until the end of your next turn'",
+  "record": {
+   "description": "<p>You and all of your carried, wielded, or worn items gain immunity to all damage of the chosen type.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dragonclawScutcheon",
+     "value": {
+      "prompt": "Select the dragon's damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Bludgeoning",
+        "value": "bludgeoning"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Force",
+        "value": "force"
+       },
+       {
+        "label": "Mental",
+        "value": "mental"
+       },
+       {
+        "label": "Piercing",
+        "value": "piercing"
+       },
+       {
+        "label": "Poison",
+        "value": "poison"
+       },
+       {
+        "label": "Slashing",
+        "value": "slashing"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Spirit",
+        "value": "spirit"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "immunity",
+     "field": "@record.data.effects.dragonclawScutcheon"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dragonscale Bo Staff",
+  "from": "06fb964105044e061c5c26dd",
+  "why": "'When benefiting from the circumstance bonus to AC granted by the bo staff's parry trait, you also gain a +1 circumstance bonus to saving throws ... plus resistance 5'",
+  "record": {
+   "description": "<p>While you benefit from the bo staff's parry trait, you gain a +1 circumstance bonus to saving throws against magical effects of the dragon's tradition and resistance 5 to the matching damage type.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dragonscaleBoStaff",
+     "value": {
+      "prompt": "Select the dragon's tradition.",
+      "choices": [
+       {
+        "label": "Arcane (force)",
+        "value": "{\"tradition\": \"item:trait:arcane\", \"damage\": \"force\"}"
+       },
+       {
+        "label": "Divine (spirit)",
+        "value": "{\"tradition\": \"item:trait:divine\", \"damage\": \"spirit\"}"
+       },
+       {
+        "label": "Occult (mental)",
+        "value": "{\"tradition\": \"item:trait:occult\", \"damage\": \"mental\"}"
+       },
+       {
+        "label": "Primal (fire)",
+        "value": "{\"tradition\": \"item:trait:primal\", \"damage\": \"fire\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "self:effect:parry",
+       "@record.data.effects.dragonscaleBoStaff.tradition"
+      ]
+     }
+    },
+    {
+     "type": "resistance",
+     "value": "@record.data.effects.dragonscaleBoStaff.damage 5",
+     "data": {
+      "predicate": [
+       "self:effect:parry"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dragonscale Cameo",
+  "from": "d90f34b1c35b7874d61cc925",
+  "why": "'granting you a fly Speed of 50 feet for 5 minutes'",
+  "record": {
+   "description": "<p>A pair of draconic wings grants you a fly Speed of 50 feet.</p>",
+   "duration": 5,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": 50
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dragontooth Leiomano",
+  "from": "d1aea82e8445e6af5d2fdbfd",
+  "why": "'deals an additional 1d6 damage of a type determined by the tradition of the dragon'",
+  "record": {
+   "description": "<p>The leiomano deals an additional 1d6 damage of a type determined by the tradition of the dragon from which the teeth were taken.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dragontoothLeiomano",
+     "value": {
+      "prompt": "Select the dragon's tradition.",
+      "choices": [
+       {
+        "label": "Arcane (force)",
+        "value": "force"
+       },
+       {
+        "label": "Divine (spirit)",
+        "value": "spirit"
+       },
+       {
+        "label": "Occult (mental)",
+        "value": "mental"
+       },
+       {
+        "label": "Primal (fire)",
+        "value": "fire"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d6 @record.data.effects.dragontoothLeiomano",
+     "data": {
+      "predicate": [
+       "item:slug:dragontooth-leiomano"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dragontooth Trophy",
+  "from": "064ebb4139f9000599935b6b",
+  "why": "'until the end of your next turn, the damage type of the affixed weapon changes to the type matching the dragon'",
+  "record": {
+   "description": "<p>The damage type of the affixed weapon changes to the type matching the dragon.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dragontoothTrophyWeapon",
+     "value": {
+      "prompt": "Select a weapon.",
+      "valueType": "fromData",
+      "dataPath": "inventory",
+      "labelPath": "name",
+      "valuePath": "_id",
+      "filter": "data.type === \"weapon\""
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dragontoothTrophy",
+     "value": {
+      "prompt": "Select the dragon's damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Bludgeoning",
+        "value": "bludgeoning"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Force",
+        "value": "force"
+       },
+       {
+        "label": "Mental",
+        "value": "mental"
+       },
+       {
+        "label": "Piercing",
+        "value": "piercing"
+       },
+       {
+        "label": "Poison",
+        "value": "poison"
+       },
+       {
+        "label": "Slashing",
+        "value": "slashing"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Spirit",
+        "value": "spirit"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "weaponDamageType",
+     "value": "@record.data.effects.dragontoothTrophy",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.dragontoothTrophyWeapon"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Draxie's Recipe Book",
+  "from": "b6adccef7f6aa7d0ff35de6e",
+  "why": "'covered with a spicy red powder' until cleaned",
+  "record": {
+   "description": "<p>You are covered with a spicy red powder. Any attempt to grab or grapple you, or to swallow you whole, gains a +1 circumstance bonus, or +2 if made using a jaws or similar mouth-based attack. You can remove the powder by thoroughly cleaning yourself or immersing yourself in water.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Dread Helm",
+  "from": "b557b1b3b4ac6a558869e543",
+  "why": "'a fear-inducing mist that hangs around your face for 3 rounds. The mist grants an item bonus to Intimidation checks equal to the dread ampoule's item bonus'",
+  "record": {
+   "description": "<p>The mist grants an item bonus to Intimidation checks equal to the dread ampoule's item bonus, and deals mental damage equal to its splash damage to all creatures within a 5-foot emanation other than you.</p>",
+   "duration": 3,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dreadHelm",
+     "value": {
+      "prompt": "Select the installed dread ampoule.",
+      "choices": [
+       {
+        "label": "Dread Ampoule (Lesser)",
+        "value": "0"
+       },
+       {
+        "label": "Dread Ampoule (Moderate)",
+        "value": "1"
+       },
+       {
+        "label": "Dread Ampoule (Greater)",
+        "value": "2"
+       },
+       {
+        "label": "Dread Ampoule (Major)",
+        "value": "3"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "skillBonus-item",
+     "field": "intimidation",
+     "value": "@record.data.effects.dreadHelm"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Eidetic Potion",
+  "from": "caa8817bc82bf3c5fb977461",
+  "why": "'gain a +2 status bonus to create representations of that memory ... The memory remains locked for 1 week'",
+  "record": {
+   "description": "<p>You have a memory locked in your mind and gain a +2 status bonus to create representations of it, whether using Crafting to create an artistic rendition or Society to Create a Forgery.</p>",
+   "duration": 7,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "skillBonus-status",
+     "field": "crafting",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "trigger:locked-memory"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "society",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "trigger:locked-memory"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Elder Seed (Stage 1)",
+  "from": "e8e6b3c2adf0cadd4778a234",
+  "why": "'Stage 1 (9 Days)': resistance to bludgeoning and piercing equal to your level, tremorsense 30 feet",
+  "record": {
+   "description": "<p>You gain resistance to bludgeoning damage and piercing damage equal to your level, and you have tremorsense out to a range of 30 feet.</p>",
+   "duration": 9,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "bludgeoning @actor.level"
+    },
+    {
+     "type": "resistance",
+     "value": "piercing @actor.level"
+    },
+    {
+     "type": "sense",
+     "value": "Tremorsense (Imprecise) 30 feet"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Elder Seed (Stage 2)",
+  "from": "e8e6b3c2adf0cadd4778a234",
+  "why": "'Stage 2 (1 Month)': low-light vision, clumsy 1, -1 status penalty to initiative, weakness to fire equal to half your level",
+  "record": {
+   "description": "<p>As stage 1, plus you gain low-light vision, become clumsy 1, take a -1 status penalty to initiative rolls, and gain weakness to fire damage equal to half your level. You take the same amount of additional damage from axes.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "bludgeoning @actor.level"
+    },
+    {
+     "type": "resistance",
+     "value": "piercing @actor.level"
+    },
+    {
+     "type": "sense",
+     "value": "Tremorsense (Imprecise) 30 feet"
+    },
+    {
+     "type": "lowLightDarkvision",
+     "field": "Low-Light Vision (or Darkvision)",
+     "value": ""
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ab20e046ce336fc42c227445"
+     }
+    },
+    {
+     "type": "initiativePenalty-status",
+     "value": 1
+    },
+    {
+     "type": "weakness",
+     "value": "fire {floor(@actor.level/2)}"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Elder Seed (Stage 3)",
+  "from": "e8e6b3c2adf0cadd4778a234",
+  "why": "'Stage 3 (1 Month)': clumsy 2, -2 to initiative, weakness to fire equal to your level",
+  "record": {
+   "description": "<p>As stage 2, but you are clumsy 2, the penalty to initiative rolls is -2, and your weakness to fire and vulnerability to axes equal your level. Whenever you roll initiative, you become slowed 1, slowed 2 if the d20 roll is 10 or lower, or slowed 3 if the d20 shows a 1.</p>",
+   "duration": 30,
+   "durationUnit": "days",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "bludgeoning @actor.level"
+    },
+    {
+     "type": "resistance",
+     "value": "piercing @actor.level"
+    },
+    {
+     "type": "sense",
+     "value": "Tremorsense (Imprecise) 30 feet"
+    },
+    {
+     "type": "lowLightDarkvision",
+     "field": "Low-Light Vision (or Darkvision)",
+     "value": ""
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "2",
+      "effectId": "ab20e046ce336fc42c227445"
+     }
+    },
+    {
+     "type": "initiativePenalty-status",
+     "value": 2
+    },
+    {
+     "type": "weakness",
+     "value": "fire @actor.level"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Elemental Ammunition (Greater)",
+  "from": "ee28f86557b225bbb35550f1",
+  "why": "'The ammunition deals 3d4 persistent damage and 3 splash damage' of a type that has to be asked",
+  "record": {
+   "description": "<p>The activated ammunition deals 3d4 persistent damage and 3 splash damage of the chosen type in addition to the damage the attack normally deals.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.elementalAmmunition",
+     "value": {
+      "prompt": "Select the damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "{\"persistent\": \"3d4 acid-persistent\", \"splash\": \"3 acid-splash\"}"
+       },
+       {
+        "label": "Cold",
+        "value": "{\"persistent\": \"3d4 cold-persistent\", \"splash\": \"3 cold-splash\"}"
+       },
+       {
+        "label": "Electricity",
+        "value": "{\"persistent\": \"3d4 electricity-persistent\", \"splash\": \"3 electricity-splash\"}"
+       },
+       {
+        "label": "Fire",
+        "value": "{\"persistent\": \"3d4 fire-persistent\", \"splash\": \"3 fire-splash\"}"
+       },
+       {
+        "label": "Poison",
+        "value": "{\"persistent\": \"3d4 poison-persistent\", \"splash\": \"3 poison-splash\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "ranged",
+     "value": "@record.data.effects.elementalAmmunition.persistent"
+    },
+    {
+     "type": "damageBonus",
+     "field": "ranged",
+     "value": "@record.data.effects.elementalAmmunition.splash"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Elemental Ammunition (Lesser)",
+  "from": "a66fd34a4a59784a17bfe5ca",
+  "why": "'The ammunition deals 1 persistent damage and 1 splash damage' of a type that has to be asked",
+  "record": {
+   "description": "<p>The activated ammunition deals 1 persistent damage and 1 splash damage of the chosen type in addition to the damage the attack normally deals.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.elementalAmmunition",
+     "value": {
+      "prompt": "Select the damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "{\"persistent\": \"1 acid-persistent\", \"splash\": \"1 acid-splash\"}"
+       },
+       {
+        "label": "Cold",
+        "value": "{\"persistent\": \"1 cold-persistent\", \"splash\": \"1 cold-splash\"}"
+       },
+       {
+        "label": "Electricity",
+        "value": "{\"persistent\": \"1 electricity-persistent\", \"splash\": \"1 electricity-splash\"}"
+       },
+       {
+        "label": "Fire",
+        "value": "{\"persistent\": \"1 fire-persistent\", \"splash\": \"1 fire-splash\"}"
+       },
+       {
+        "label": "Poison",
+        "value": "{\"persistent\": \"1 poison-persistent\", \"splash\": \"1 poison-splash\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "ranged",
+     "value": "@record.data.effects.elementalAmmunition.persistent"
+    },
+    {
+     "type": "damageBonus",
+     "field": "ranged",
+     "value": "@record.data.effects.elementalAmmunition.splash"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Elemental Ammunition (Moderate)",
+  "from": "f5cb04f1fc0e891840311312",
+  "why": "'The ammunition deals 2d4 persistent damage and 2 splash damage' of a type that has to be asked",
+  "record": {
+   "description": "<p>The activated ammunition deals 2d4 persistent damage and 2 splash damage of the chosen type in addition to the damage the attack normally deals.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.elementalAmmunition",
+     "value": {
+      "prompt": "Select the damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "{\"persistent\": \"2d4 acid-persistent\", \"splash\": \"2 acid-splash\"}"
+       },
+       {
+        "label": "Cold",
+        "value": "{\"persistent\": \"2d4 cold-persistent\", \"splash\": \"2 cold-splash\"}"
+       },
+       {
+        "label": "Electricity",
+        "value": "{\"persistent\": \"2d4 electricity-persistent\", \"splash\": \"2 electricity-splash\"}"
+       },
+       {
+        "label": "Fire",
+        "value": "{\"persistent\": \"2d4 fire-persistent\", \"splash\": \"2 fire-splash\"}"
+       },
+       {
+        "label": "Poison",
+        "value": "{\"persistent\": \"2d4 poison-persistent\", \"splash\": \"2 poison-splash\"}"
+       }
+      ],
+      "valueType": "object"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "ranged",
+     "value": "@record.data.effects.elementalAmmunition.persistent"
+    },
+    {
+     "type": "damageBonus",
+     "field": "ranged",
+     "value": "@record.data.effects.elementalAmmunition.splash"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Empath's Cordial",
+  "from": "43d99040af7c9e9a7ba4a76c",
+  "why": "'For 1 hour after you drink this potion ... a +1 item bonus to Perception checks to Sense Motive', +2 to discern emotions",
+  "record": {
+   "description": "<p>You can sense the presence of general emotions within 30 feet. You gain a +1 item bonus to Perception checks to Sense Motive against creatures whose emotions you can sense, and a +2 item bonus to Perception checks to discern what emotions a creature is experiencing.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "perceptionBonus-item",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:sense-motive"
+      ]
+     }
+    },
+    {
+     "type": "perceptionBonus-item",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "trigger:discerning-emotions"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Empathy Charm",
+  "from": "abef0b3c02b16ca56eb402e3",
+  "why": "'You gain a +1 circumstance bonus against the triggering save'",
+  "record": {
+   "description": "<p>You gain a +1 circumstance bonus to the triggering saving throw against an emotion effect.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "saveBonus-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:emotion"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Ensnaring Disk",
+  "from": "b2178e5eef20efe883e41ff0",
+  "why": "'attempt to Disarm it from its wielder with a +2 item bonus. If you roll a critical failure on this check, you get a failure instead'",
+  "record": {
+   "description": "<p>You gain a +2 item bonus to the check to Disarm the triggering weapon. If you roll a critical failure on this check, you get a failure instead.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "skillBonus-item",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:disarm"
+      ]
+     }
+    },
+    {
+     "type": "adjustDegreeOfSuccess",
+     "field": "athletics",
+     "value": {
+      "all": "none",
+      "success": "none",
+      "failure": "none",
+      "criticalFailure": "to-failure"
+     },
+     "data": {
+      "predicate": [
+       "action:disarm"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Execution Powder (Last Breath)",
+  "from": "dcf9761f77489247cd536852",
+  "why": "'granting that creature 20 temporary Hit Points and a +1 status bonus to attack and damage rolls for 10 minutes'",
+  "record": {
+   "description": "<p>You gain 20 temporary Hit Points and a +1 status bonus to attack and damage rolls.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "all",
+     "value": 1
+    },
+    {
+     "type": "override",
+     "value": {
+      "tempHp": "20"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Faith Tattoo (Sanctification)",
+  "from": "b78e04aacb39abafba4e5530",
+  "why": "'When you get the tattoo and aren't sanctified, you can choose to sanctify yourself to your deity': an item's own choices are never asked",
+  "record": {
+   "description": "<p>You sanctify yourself to your deity, gaining the holy or unholy trait.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.faithTattoo",
+     "value": {
+      "prompt": "Select a sanctification.",
+      "choices": [
+       {
+        "label": "Holy",
+        "value": "Holy"
+       },
+       {
+        "label": "Unholy",
+        "value": "Unholy"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "trait",
+     "value": "@record.data.effects.faithTattoo"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Falconsight Eye",
+  "from": "a07f11579d7b950b1ae98ea5",
+  "why": "'For 1 minute ... reduces the penalty for firing into your weapon's second range increment from -2 to 0'",
+  "record": {
+   "description": "<p>The penalty for firing into your ranged weapon's second range increment is 0 instead of -2.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "ignoreRangePenalty",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fey Dragonet Liqueur",
+  "from": "ef485e6587c306dd45e3c0a4",
+  "why": "'For 1 hour after you drink it, you can use a single action to breathe out a 15-foot cone of euphoric gas'",
+  "record": {
+   "description": "<p>You can use a single action to breathe out a 15-foot cone of euphoric gas. After you expel this magical breath, you can't do so again for 1d4 rounds.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Firefoot Popcorn",
+  "from": "232c6bfcf2a752c9bd777e39",
+  "why": "'for 1 minute, you can Leap double the normal distance'",
+  "record": {
+   "description": "<p>You can Leap double the normal distance, and you can High Jump or Long Jump as a single action. The space you left when you Leap 10 feet or more is hazardous terrain that deals 1d6 fire damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Frostwalker Pattern",
+  "from": "cd08e5cd7b1fc6ec65467198",
+  "why": "'Until the end of your next turn, you ignore difficult terrain and greater difficult terrain from ice and snow'",
+  "record": {
+   "description": "<p>You ignore difficult terrain and greater difficult terrain from ice and snow and don't risk falling when crossing ice.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": []
+  }
+ },
+ {
+  "id": "37d3b481349e5fa5930c5355",
+  "name": "Cloister Robe (Lesser)",
+  "why": "The effect \"Cloister Robe\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Cloister Robe"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5d9a6979a692df0786f9e81",
+  "name": "Cloister Robe (Major)",
+  "why": "The effect \"Cloister Robe\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Cloister Robe"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9bdde8c7d877f91657dcf4b6",
+  "name": "Cloister Robe (Moderate)",
+  "why": "The effect \"Cloister Robe\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Cloister Robe"
+    }
+   }
+  ]
+ },
+ {
+  "id": "28c26d2ca82bdb6b4741b842",
+  "name": "Clown Monarch",
+  "why": "The flat checks had no buttons, and stages 2 and 3 are \"as stage 1\" (prone)",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 5 flat check",
+    "kind": "flat",
+    "dc": 5
+   },
+   {
+    "button": "data.description",
+    "find": "DC is 10",
+    "kind": "flat",
+    "dc": 10
+   },
+   {
+    "button": "data.description",
+    "find": "DC is 15",
+    "kind": "flat",
+    "dc": 15
+   },
+   {
+    "set": "data.affliction.stages[1].conditions",
+    "to": [
+     {
+      "name": "Prone",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "set": "data.affliction.stages[2].conditions",
+    "to": [
+     {
+      "name": "Prone",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5c5f63bf4aaad9366f9cf86e",
+  "name": "Codex of Destruction and Renewal",
+  "why": "The effect \"Codex of Destruction and Renewal\" exists but Use didn't offer it: it was only named inside the text or not at all; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Codex of Destruction and Renewal"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "92de4b2dde353a37ea468a52",
+  "name": "Coldstar Pistols",
+  "why": "'Attempt a Deception check to Feint with a +4 circumstance bonus' when switching forms: offered unticked",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "deception",
+     "fieldSkill": "deception",
+     "modifierType": "circumstance",
+     "value": 4,
+     "active": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "6f888bdd4a2dfb6a2373b541",
+  "name": "Collar of the Shifting Spider",
+  "why": "Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "1f53604a0f1159e8e1d6a803",
+  "name": "Colorful Coating (Violet)",
+  "why": "'take a -15-foot penalty to its Speeds until the end of its next turn'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Colorful Coating (Violet)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6982a442a18ae082cb161802",
+  "name": "Combat Lure",
+  "why": "The same trait was listed twice: Thrown-20",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Uncommon",
+     "Finesse",
+     "Tethered",
+     "Training",
+     "Thrown 20"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "9e137248-646f-465d-bdf9-c54167866d40",
+      "name": "Uncommon",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "4995b199-aad0-4ff3-9381-db9b828e3b90",
+      "name": "Finesse",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "fd0fa4c4-f8a2-4e65-80b7-b128d53a627a",
+      "name": "Tethered",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "b642a44e-053d-433a-a177-8ba6584a3095",
+      "name": "Training",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "dd6b870f0936e739bba65508",
+      "name": "Thrown 20",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "5bc634396ce4301cb2904f83",
+  "name": "Conduit Shot (Greater)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   }
+  ]
+ },
+ {
+  "id": "f98f7274d0306bdf81123326",
+  "name": "Conduit Shot (Lesser)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   }
+  ]
+ },
+ {
+  "id": "792ad9146bdab1da2bb9f8c6",
+  "name": "Conduit Shot (Moderate)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   }
+  ]
+ },
+ {
+  "id": "8ea82330f531ae19a1f472df",
+  "name": "Cooperative Waffles",
+  "why": "'the circumstance bonus granted is 1 higher. The waffles' bonus lasts 24 hours'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Cooperative Waffles"
+    }
+   }
+  ]
+ },
+ {
+  "id": "479ded5415eefb0fd219425a",
+  "name": "Cooperative Waffles (Greater)",
+  "why": "'The benefit of the waffles also applies when one of you successfully Aids a skill check the other attempts'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Cooperative Waffles (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f74eb494e95d25c34b8ac37b",
+  "name": "Corpseward Pendant",
+  "why": "'You become undetectable to undead creatures for 10 minutes'; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Corpseward Pendant"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ddfda04f10b543789a891176",
+  "name": "Corruption Cassock",
+  "why": "Some of its printed modifiers had no roll button; 'you believe the cassock grants you a +2 item bonus ... It does neither' unless you convert: offered unticked; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Religion +19",
+    "kind": "roll",
+    "formula": "1d20+19"
+   },
+   {
+    "button": "data.description",
+    "find": "+20",
+    "kind": "roll",
+    "formula": "1d20+20"
+   },
+   {
+    "set": "data.modifiers[0].data.active",
+    "to": false
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "e1372de7b4618eec2ad1a525",
+  "name": "Corset Knife",
+  "why": "The same trait was listed twice: Thrown-10",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Agile",
+     "Concealable",
+     "Finesse",
+     "Thrown 10"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "02d2cd66-304a-4a2c-b54c-4047557483a9",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "68e9e238-7317-4b0b-821c-fc1508c1dc4d",
+      "name": "Agile",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "535639aa-21a3-4b50-a029-9c0bd8f1222b",
+      "name": "Concealable",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "ff616942-4b11-48a9-95ac-68398e6f7e18",
+      "name": "Finesse",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "137472b5a585d38f499c97d9",
+      "name": "Thrown 10",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "35316ce26a6aee4f157a3504",
+  "name": "Courtier's Pillow Book",
+  "why": "'give the target a -1 circumstance penalty to their saving throw against the spell'; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Courtier's Pillow Book"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "a4a6521ba07949ddd22398da",
+  "name": "Crackling Bubble Gum (Greater)",
+  "why": "The effect \"Crackling Bubble Gum\" exists but Use didn't offer it: it was only named inside the text or not at all; The Fortitude save at DC 30 had no button; The sonic damage had no button",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Crackling Bubble Gum"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Crackling Bubble Gum (Failure)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 30,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "8d4",
+    "kind": "damage",
+    "formula": "8d4 sonic"
+   }
+  ]
+ },
+ {
+  "id": "2d3db1eff3512296317c0022",
+  "name": "Crackling Bubble Gum (Lesser)",
+  "why": "The effect \"Crackling Bubble Gum\" exists but Use didn't offer it: it was only named inside the text or not at all; The Fortitude save at DC 19 had no button; The sonic damage had no button",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Crackling Bubble Gum"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Crackling Bubble Gum (Failure)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 19,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "4d4",
+    "kind": "damage",
+    "formula": "4d4 sonic"
+   }
+  ]
+ },
+ {
+  "id": "7d4a9216e562322f4779b5ee",
+  "name": "Crackling Bubble Gum (Major)",
+  "why": "The effect \"Crackling Bubble Gum\" exists but Use didn't offer it: it was only named inside the text or not at all; The Fortitude save at DC 34 had no button; The sonic damage had no button",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Crackling Bubble Gum"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Crackling Bubble Gum (Failure)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 34,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "9d4",
+    "kind": "damage",
+    "formula": "9d4 sonic"
+   }
+  ]
+ },
+ {
+  "id": "43a271d81281e6f21e62a7c1",
+  "name": "Crackling Bubble Gum (Moderate)",
+  "why": "The effect \"Crackling Bubble Gum\" exists but Use didn't offer it: it was only named inside the text or not at all; The Fortitude save at DC 25 had no button; The sonic damage had no button",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Crackling Bubble Gum"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Crackling Bubble Gum (Failure)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 25,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "6d4",
+    "kind": "damage",
+    "formula": "6d4 sonic"
+   }
+  ]
+ },
+ {
+  "id": "47d58fb378cfade670c0b27a",
+  "name": "Crescent Cross",
+  "why": "The same trait was listed twice: Capacity-3",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Uncommon",
+     "Combination",
+     "Parry",
+     "Capacity 3"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "2641c0c0-48d7-490f-9dad-61fa8006f6c8",
+      "name": "Uncommon",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "1fb52f22-0ca8-4dce-9390-c2b26c46b0c3",
+      "name": "Combination",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "b8b294e6-719e-4620-92a4-c24e2f3e60ff",
+      "name": "Parry",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "c9c7a68f7c6823715053b217",
+      "name": "Capacity 3",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2e4b33e2414cf140f53d1fb5",
+  "name": "Crown of the Companion",
+  "why": "The healing had no button; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "4d8 Hit Points",
+    "kind": "heal",
+    "formula": "4d8"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b6e679d859f34b30006b5d2a",
+  "name": "Dancer's Spear",
+  "why": "The same trait was listed twice: Versatile-B",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Backswing",
+     "Finesse",
+     "Reach",
+     "Sweep",
+     "Versatile B"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "d8c3695c-e2cc-4f90-a05a-27de79d4f8ec",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "08cde8df-bc98-48c9-9628-1c573ebf8baf",
+      "name": "Backswing",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "3c5ec4fd-73a8-4de6-8b4e-e9397c7af685",
+      "name": "Finesse",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "2fca3caf-aa5c-436f-8437-d9b19899a344",
+      "name": "Reach",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "34fbbd62-d69e-45a8-96d5-d4a0f9a6faef",
+      "name": "Sweep",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "3512b98cd81510d82da03594",
+      "name": "Versatile B",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "06a852240b170af305311610",
+  "name": "Dawnflower Beads",
+  "why": "Some of its printed modifiers had no roll button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "+20",
+    "kind": "roll",
+    "formula": "1d20+20"
+   }
+  ]
+ },
+ {
+  "id": "a109a4a00abec0608c916ddd",
+  "name": "Deadlock Mint",
+  "why": "The save against your spell DC had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   }
+  ]
+ },
+ {
+  "id": "4f2c4115ea2750b2358619a1",
+  "name": "Deadlock Mint (Greater)",
+  "why": "The save against your spell DC had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Fortitude save",
+    "kind": "save",
+    "save": "fortitude"
+   }
+  ]
+ },
+ {
+  "id": "143cc3d70d64ce00840a66f8",
+  "name": "Deadweight Mutagen (Greater)",
+  "why": "The effect \"Deadweight Mutagen (Greater)\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deadweight Mutagen (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e617605d6f7c7f8ff74be2af",
+  "name": "Deadweight Mutagen (Lesser)",
+  "why": "The effect \"Deadweight Mutagen (Lesser)\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deadweight Mutagen (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "35ff9748d8bb59deb7f0dbec",
+  "name": "Deadweight Mutagen (Major)",
+  "why": "The effect \"Deadweight Mutagen (Major)\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deadweight Mutagen (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7453b554760e355ddec7ae83",
+  "name": "Deadweight Mutagen (Moderate)",
+  "why": "The effect \"Deadweight Mutagen (Moderate)\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deadweight Mutagen (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2d5da9561317a95beebfac8f",
+  "name": "Delve Scale",
+  "why": "The effect \"Delve Scale\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Delve Scale"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4e80b7fd331bcee6745805c1",
+  "name": "Depth Charge (I)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; The Fortitude save at DC 20 had no button",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 20,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "1262f3f433b88d0ff987dad5",
+  "name": "Depth Charge (Ii)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; The Fortitude save at DC 24 had no button; Printed 'depth charge II'",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 24,
+    "basic": true
+   },
+   {
+    "set": "name",
+    "to": "Depth Charge (II)"
+   }
+  ]
+ },
+ {
+  "id": "0ce2ad1abfc9c67f45634e94",
+  "name": "Depth Charge (Iii)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; The Fortitude save at DC 28 had no button; Printed 'depth charge III'",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 28,
+    "basic": true
+   },
+   {
+    "set": "name",
+    "to": "Depth Charge (III)"
+   }
+  ]
+ },
+ {
+  "id": "611d7382db63e2d372d57199",
+  "name": "Depth Charge (Iv)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; The Fortitude save at DC 30 had no button; Printed 'depth charge IV'",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 30,
+    "basic": true
+   },
+   {
+    "set": "name",
+    "to": "Depth Charge (IV)"
+   }
+  ]
+ },
+ {
+  "id": "3aef1cb3a79974ba8be6131e",
+  "name": "Depth Charge (V)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; The Fortitude save at DC 32 had no button",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 32,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "66e587485ec57b63ac10c625",
+  "name": "Depth Charge (Vi)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; The Fortitude save at DC 36 had no button; Printed 'depth charge VI'",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 36,
+    "basic": true
+   },
+   {
+    "set": "name",
+    "to": "Depth Charge (VI)"
+   }
+  ]
+ },
+ {
+  "id": "cd93406e5e433938855c8fc7",
+  "name": "Depth Charge (Vii)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; The Fortitude save at DC 39 had no button; Printed 'depth charge VII'",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 39,
+    "basic": true
+   },
+   {
+    "set": "name",
+    "to": "Depth Charge (VII)"
+   }
+  ]
+ },
+ {
+  "id": "76ddbf565311337fb8c9d1aa",
+  "name": "Desolation Locket",
+  "why": "The effect \"Desolation Locket - Armor\" exists but Use didn't offer it: it was only named inside the text or not at all; The Will save at DC 24 had no button",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Desolation Locket - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Desolation Locket - Weapon"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Will saving throw",
+    "kind": "save",
+    "save": "will",
+    "dc": 24
+   }
+  ]
+ },
+ {
+  "id": "b95d3bbbacc8f0128cc60bfb",
+  "name": "Desolation Locket (Greater)",
+  "why": "The effect \"Desolation Locket - Armor\" exists but Use didn't offer it: it was only named inside the text or not at all; The Will save at DC 30 had no button",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Desolation Locket - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Desolation Locket - Weapon"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Will saving throw",
+    "kind": "save",
+    "save": "will",
+    "dc": 30
+   }
+  ]
+ },
+ {
+  "id": "c16d0bdcb391830cd3a10269",
+  "name": "Desolation Locket (Major)",
+  "why": "The effect \"Desolation Locket - Armor\" exists but Use didn't offer it: it was only named inside the text or not at all; The Will save at DC 41 had no button",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Desolation Locket - Armor"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Desolation Locket - Weapon"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "Will saving throw",
+    "kind": "save",
+    "save": "will",
+    "dc": 41
+   }
+  ]
+ },
+ {
+  "id": "148e5710f79424e47d84e662",
+  "name": "Dezullon Fountain",
+  "why": "Printed usage is held in 2 hands; the venom is a poison and is exposed from the Use card",
+  "ops": [
+   {
+    "set": "data.usage",
+    "to": "held-in-two-hands"
+   },
+   {
+    "set": "data.hands",
+    "to": "2"
+   },
+   {
+    "set": "data.affliction.kind",
+    "to": "poison"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "4fd40231cd27882791e16d58",
+  "name": "Dimension Shot",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   }
+  ]
+ },
+ {
+  "id": "41167125fe2e2e95b9505f52",
+  "name": "Diplomat's Charcuterie",
+  "why": "The effect \"Diplomat's Charcuterie\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Diplomat's Charcuterie"
+    }
+   }
+  ]
+ },
+ {
+  "id": "362769e916da6adcb2c349bd",
+  "name": "Discord Fulu",
+  "why": "The effect \"Discord Fulu\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Discord Fulu"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d13922dade330d85303ece82",
+  "name": "Dragon Breath Scale",
+  "why": "An item's choices are never asked, and these granted nothing: the damage type is picked when it's used",
+  "ops": [
+   {
+    "set": "data.choices",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "d8c4f8e67231dae5768251f0",
+  "name": "Dragon Handwraps",
+  "why": "7th-rank breathe fire (DC 41), a basic Reflex save, had no button; 'You gain a +2 status bonus to your Athletics DC against any checks made to Escape your grapple until the end of your next turn'; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 41",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 41,
+    "basic": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dragon Handwraps"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "61447ae16eb952e4cfa2924e",
+  "name": "Dragon Rune Bracelet",
+  "why": "Nothing produces 'same-scale-type', so the bonus with 'dragons of the same type as the bracelet's scale' was never offered; now unticked on Diplomacy",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[1].data.active",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "571b82585dad7f31bab24679",
+  "name": "Dragonclaw Scutcheon",
+  "why": "'you and all of your carried, wielded, or worn items gain immunity to all damage of that type until the end of your next turn'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dragonclaw Scutcheon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a9e63fa8abbd32a564797f21",
+  "name": "Dragonfly Fulu",
+  "why": "The effect \"Dragonfly Fulu\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dragonfly Fulu"
+    }
+   }
+  ]
+ },
+ {
+  "id": "480cf607a2cd38305a7ad784",
+  "name": "Dragonprism Staff",
+  "why": "A staff's list is read from its spell links; these spells of the list had none",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "fear",
+    "kind": "link",
+    "type": "spells",
+    "name": "fear"
+   },
+   {
+    "button": "data.description",
+    "find": "summon dragon",
+    "kind": "link",
+    "type": "spells",
+    "name": "summon dragon"
+   }
+  ]
+ },
+ {
+  "id": "1e2c17c77a984c9e63798c12",
+  "name": "Dragonprism Staff (Greater)",
+  "why": "A staff's list is read from its spell links; these spells of the list had none",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "summon dragon",
+    "kind": "link",
+    "type": "spells",
+    "name": "summon dragon",
+    "nth": 1
+   },
+   {
+    "button": "data.description",
+    "find": "summon draconic legion",
+    "kind": "link",
+    "type": "spells",
+    "name": "summon draconic legion"
+   },
+   {
+    "button": "data.description",
+    "find": "summon dragon",
+    "kind": "link",
+    "type": "spells",
+    "name": "summon dragon"
+   }
+  ]
+ },
+ {
+  "id": "06fb964105044e061c5c26dd",
+  "name": "Dragonscale Bo Staff",
+  "why": "'When benefiting from the circumstance bonus to AC granted by the bo staff's parry trait, you also gain a +1 circumstance bonus to saving throws ... plus resistance 5'; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dragonscale Bo Staff"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "d90f34b1c35b7874d61cc925",
+  "name": "Dragonscale Cameo",
+  "why": "'granting you a fly Speed of 50 feet for 5 minutes'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dragonscale Cameo"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d1aea82e8445e6af5d2fdbfd",
+  "name": "Dragontooth Leiomano",
+  "why": "Its save is basic: the button now says so, so damage can be applied by save; 'deals an additional 1d6 damage of a type determined by the tradition of the dragon'; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 29)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 29)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 29,
+    "basic": true
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dragontooth Leiomano"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "064ebb4139f9000599935b6b",
+  "name": "Dragontooth Trophy",
+  "why": "'until the end of your next turn, the damage type of the affixed weapon changes to the type matching the dragon'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dragontooth Trophy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b6adccef7f6aa7d0ff35de6e",
+  "name": "Draxie's Recipe Book",
+  "why": "'covered with a spicy red powder' until cleaned; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Draxie's Recipe Book"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b557b1b3b4ac6a558869e543",
+  "name": "Dread Helm",
+  "why": "'a fear-inducing mist that hangs around your face for 3 rounds. The mist grants an item bonus to Intimidation checks equal to the dread ampoule's item bonus'; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Dread Helm"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "93887e8fee3f46c1cde7c895",
+  "name": "Druid's Crown",
+  "why": "'The crown grants you a +1 item bonus to a skill ... depending on the material used to build the crown'; 'If you invest and wear a living mantle along with the crown, the crown's item bonus increases by 1'",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Druid's Crown"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "adjustModifier",
+     "targetSlug": "druids-crown",
+     "adjustMode": "add",
+     "value": 1,
+     "predicate": [
+      "living-mantle"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a0451ed4331c7ce29939355b",
+  "name": "Drums of War (Major)",
+  "why": "A staff's list is read from its spell links; these spells of the list had none",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "dispelling globe",
+    "kind": "link",
+    "type": "spells",
+    "name": "dispelling globe"
+   }
+  ]
+ },
+ {
+  "id": "32ba6de8d298cf1f6075d9f2",
+  "name": "Dullahan Codex",
+  "why": "The check to redirect the curse had no button; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 40 Arcana",
+    "kind": "skill",
+    "skill": "arcana",
+    "dc": 40
+   },
+   {
+    "button": "data.description",
+    "find": "Occultism check",
+    "kind": "skill",
+    "skill": "occultism",
+    "dc": 40
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "637c5ce5f2df9d8ad930b180",
+  "name": "Earthbreaker",
+  "why": "The same trait was listed twice: Versatile-P, Two-Hand-D10",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Razing",
+     "Shove",
+     "Two-Hand d10",
+     "Versatile P"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "a9cb6af6-0be7-49c8-a8c2-db86ba50f79e",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "bb8f585f-1e74-4f52-82a6-4f08741738e0",
+      "name": "Razing",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "545060e6-0789-4ef3-af5e-6f5847338db5",
+      "name": "Shove",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "c69f89cd5a3574d505ee1f3c",
+      "name": "Two-Hand d10",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "67ac960dcfe27bfc30024bb7",
+      "name": "Versatile P",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "45b8fcccc619fce1d3069d82",
+  "name": "Egg Cream Fizz",
+  "why": "The effect \"Egg Cream Fizz\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Egg Cream Fizz"
+    }
+   }
+  ]
+ },
+ {
+  "id": "caa8817bc82bf3c5fb977461",
+  "name": "Eidetic Potion",
+  "why": "'gain a +2 status bonus to create representations of that memory ... The memory remains locked for 1 week'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Eidetic Potion"
+    }
+   }
+  ]
+ },
+ {
+  "id": "450b68e3abf77595ca9894ca",
+  "name": "Eidolon Cape",
+  "why": "'a +2 item bonus to the skill that matches your eidolon's tradition': an item's own choices are never asked, so its equip effect asks",
+  "ops": [
+   {
+    "set": "data.equipEffect",
+    "to": {
+     "name": "Eidolon Cape"
+    }
+   },
+   {
+    "set": "data.choices",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "e8e6b3c2adf0cadd4778a234",
+  "name": "Elder Seed",
+  "why": "'Stage 1 (9 Days)': resistance to bludgeoning and piercing equal to your level, tremorsense 30 feet; 'Stage 2 (1 Month)': low-light vision, clumsy 1, -1 status penalty to initiative, weakness to fire equal to half your level; 'Stage 3 (1 Month)': clumsy 2, -2 to initiative, weakness to fire equal to your level",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Elder Seed (Stage 1)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Elder Seed (Stage 2)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Elder Seed (Stage 3)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cfb2e710de9512f09fe86c41",
+  "name": "Eldritch Flare",
+  "why": "'the poison still deals its poison damage': the stages' damage had no type",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "8d6"
+   },
+   {
+    "button": "data.description",
+    "find": "8d6",
+    "kind": "damage",
+    "formula": "8d6 poison"
+   },
+   {
+    "set": "data.affliction.stages[0].damage",
+    "to": [
+     "8d6 poison"
+    ]
+   },
+   {
+    "unlink": "data.description",
+    "find": "10d6"
+   },
+   {
+    "button": "data.description",
+    "find": "10d6",
+    "kind": "damage",
+    "formula": "10d6 poison"
+   },
+   {
+    "set": "data.affliction.stages[1].damage",
+    "to": [
+     "10d6 poison"
+    ]
+   },
+   {
+    "unlink": "data.description",
+    "find": "12d6"
+   },
+   {
+    "button": "data.description",
+    "find": "12d6",
+    "kind": "damage",
+    "formula": "12d6 poison"
+   },
+   {
+    "set": "data.affliction.stages[2].damage",
+    "to": [
+     "12d6 poison"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ee28f86557b225bbb35550f1",
+  "name": "Elemental Ammunition (Greater)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; 'The ammunition deals 3d4 persistent damage and 3 splash damage' of a type that has to be asked",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Elemental Ammunition (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a66fd34a4a59784a17bfe5ca",
+  "name": "Elemental Ammunition (Lesser)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; 'The ammunition deals 1 persistent damage and 1 splash damage' of a type that has to be asked",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Elemental Ammunition (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f5cb04f1fc0e891840311312",
+  "name": "Elemental Ammunition (Moderate)",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; 'The ammunition deals 2d4 persistent damage and 2 splash damage' of a type that has to be asked",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Elemental Ammunition (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6e2bbefbd420f94a5a3c9fd2",
+  "name": "Emetic Paste (Greater)",
+  "why": "The effect \"Emetic Paste\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Emetic Paste"
+    }
+   }
+  ]
+ },
+ {
+  "id": "08aba735edc48b065ecebabd",
+  "name": "Emetic Paste (Lesser)",
+  "why": "The effect \"Emetic Paste\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Emetic Paste"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b10440e8ba230dc8221e02a0",
+  "name": "Emetic Paste (Moderate)",
+  "why": "The effect \"Emetic Paste\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Emetic Paste"
+    }
+   }
+  ]
+ },
+ {
+  "id": "43d99040af7c9e9a7ba4a76c",
+  "name": "Empath's Cordial",
+  "why": "'blue for calm' is the mood, not the spell; 'For 1 hour after you drink this potion ... a +1 item bonus to Perception checks to Sense Motive', +2 to discern emotions",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Calm"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Empath's Cordial"
+    }
+   }
+  ]
+ },
+ {
+  "id": "abef0b3c02b16ca56eb402e3",
+  "name": "Empathy Charm",
+  "why": "'You gain a +1 circumstance bonus against the triggering save'; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Empathy Charm"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "4ed02a9eacc90dc8c0cbab71",
+  "name": "Energizing Lattice",
+  "why": "The effect \"Energizing Lattice\" exists but Use didn't offer it: it was only named inside the text or not at all; The force damage had no button",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energizing Lattice"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "6d6 additional force damage",
+    "kind": "damage",
+    "formula": "6d6 force"
+   }
+  ]
+ },
+ {
+  "id": "5fa7f0de05f29e1a0e745a34",
+  "name": "Energy Adaptive",
+  "why": "The effect \"Energy Adaptive\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Adaptive"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4c8b4387aabc7f87e7713ef7",
+  "name": "Energy Mutagen (Greater)",
+  "why": "The effect \"Energy Mutagen (Greater)\" exists but Use didn't offer it: it was only named inside the text or not at all; Its save is basic: the button now says so, so damage can be applied by save",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Mutagen (Greater)"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 25)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 25)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 25,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "ebb895e88a358675be5e6392",
+  "name": "Energy Mutagen (Lesser)",
+  "why": "The effect \"Energy Mutagen (Lesser)\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Mutagen (Lesser)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b93e9bbdb19d2db9be2f86e1",
+  "name": "Energy Mutagen (Major)",
+  "why": "The effect \"Energy Mutagen (Major)\" exists but Use didn't offer it: it was only named inside the text or not at all; Its save is basic: the button now says so, so damage can be applied by save",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Mutagen (Major)"
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 32)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 32)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 32,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "8f809d06670ca7d62da7da48",
+  "name": "Energy Mutagen (Moderate)",
+  "why": "The effect \"Energy Mutagen (Moderate)\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Energy Mutagen (Moderate)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b2178e5eef20efe883e41ff0",
+  "name": "Ensnaring Disk",
+  "why": "'attempt to Disarm it from its wielder with a +2 item bonus. If you roll a critical failure on this check, you get a failure instead'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Ensnaring Disk"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0d9ce7e67fff9af06599a547",
+  "name": "Escape Fulu",
+  "why": "The effect \"Escape Fulu\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Escape Fulu"
+    }
+   }
+  ]
+ },
+ {
+  "id": "09bd221057ce6bc932075eab",
+  "name": "Ethersight Ring",
+  "why": "'you can see clearly into the Ethereal Plane with a range of 60 feet'",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "sense",
+     "value": "Ethereal Plane 60 feet"
+    }
+   }
+  ]
+ },
+ {
+  "id": "77bffc80683369dcb272e255",
+  "name": "Euphoric Loop",
+  "why": "The save against your spell DC had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "9e45cc25090dc64726cde7b3",
+  "name": "Euphoric Loop (Greater)",
+  "why": "The save against your spell DC had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Will save",
+    "kind": "save",
+    "save": "will"
+   }
+  ]
+ },
+ {
+  "id": "dcf9761f77489247cd536852",
+  "name": "Execution Powder",
+  "why": "'granting that creature 20 temporary Hit Points and a +1 status bonus to attack and damage rolls for 10 minutes'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Execution Powder (Last Breath)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d3b65d89dede8dfb80728f8e",
+  "name": "Explosive Missive",
+  "why": "Its save is basic: the button now says so, so damage can be applied by save",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Basic Reflex Save (DC 18)"
+   },
+   {
+    "button": "data.description",
+    "find": "Basic Reflex Save (DC 18)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 18,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "1b64496491c1ef3a4b3eae3e",
+  "name": "Faerie Queen's Bower",
+  "why": "Some of its printed modifiers had no roll button; 'These leaves swirl in a 20-foot emanation for 1 minute. Creatures within the area are concealed'; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Religion +25",
+    "kind": "roll",
+    "formula": "1d20+25"
+   },
+   {
+    "button": "data.description",
+    "find": "+25",
+    "kind": "roll",
+    "formula": "1d20+25"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Autumn's Embrace"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b78e04aacb39abafba4e5530",
+  "name": "Faith Tattoo",
+  "why": "'When you get the tattoo and aren't sanctified, you can choose to sanctify yourself to your deity': an item's own choices are never asked; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Faith Tattoo (Sanctification)"
+    }
+   },
+   {
+    "set": "data.choices",
+    "to": []
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "b54f0a70716a3b389eebbcda",
+  "name": "Faith Tattoo (Greater)",
+  "why": "'When you get the tattoo and aren't sanctified, you can choose to sanctify yourself to your deity': an item's own choices are never asked; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Faith Tattoo (Sanctification)"
+    }
+   },
+   {
+    "set": "data.choices",
+    "to": []
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "16e490b762f0c22933602408",
+  "name": "Faith Tattoo (Major)",
+  "why": "'When you get the tattoo and aren't sanctified, you can choose to sanctify yourself to your deity': an item's own choices are never asked; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Faith Tattoo (Sanctification)"
+    }
+   },
+   {
+    "set": "data.choices",
+    "to": []
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ca5f325289f007b48545a46d",
+  "name": "Faith Tattoo (True)",
+  "why": "'When you get the tattoo and aren't sanctified, you can choose to sanctify yourself to your deity': an item's own choices are never asked; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Faith Tattoo (Sanctification)"
+    }
+   },
+   {
+    "set": "data.choices",
+    "to": []
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "643dae9ec7ea8ee964ebac1d",
+  "name": "Falcata",
+  "why": "The same trait was listed twice: Fatal-D12",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Fatal d12"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "5512f430-f4dc-4680-9b53-443c9904c9e7",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "acffd43c954bc8cfba1d65fe",
+      "name": "Fatal d12",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a07f11579d7b950b1ae98ea5",
+  "name": "Falconsight Eye",
+  "why": "'For 1 minute ... reduces the penalty for firing into your weapon's second range increment from -2 to 0'; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Falconsight Eye"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "f530a1e7a48081cc5fb01ad7",
+  "name": "Fate Shot",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; The flat check had no button",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 11 flat check",
+    "kind": "flat",
+    "dc": 11
+   }
+  ]
+ },
+ {
+  "id": "1dd31e609ab000726ae65088",
+  "name": "Feng Huo Lun",
+  "why": "The same trait was listed twice: Versatile-P",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Uncommon",
+     "Agile",
+     "Disarm",
+     "Finesse",
+     "Monk",
+     "Parry",
+     "Twin",
+     "Versatile P"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "25d5bc46-42f0-4da4-b35b-6226b972b286",
+      "name": "Uncommon",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "152bc368-4133-48d3-8257-70f4d0087e56",
+      "name": "Agile",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "cc06e1a1-e0e6-4c59-815e-5410ce5c89bd",
+      "name": "Disarm",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "1de1fa64-1df2-4cf1-8536-033f968e8d02",
+      "name": "Finesse",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "707e7c78-c076-40e1-9d47-11724fc15ab4",
+      "name": "Monk",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "3b9d213a-ef58-4c8d-8d52-084232f98f11",
+      "name": "Parry",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "3bb4f99f-9d98-4f1e-8a45-2c15240c1dc5",
+      "name": "Twin",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "a96cf3d175b8d3058e2b970c",
+      "name": "Versatile P",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ef485e6587c306dd45e3c0a4",
+  "name": "Fey Dragonet Liqueur",
+  "why": "'The save DC is 29', but its only button rolled against the lesser version's DC; 'For 1 hour after you drink it, you can use a single action to breathe out a 15-foot cone of euphoric gas'",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Will Save (DC 23)"
+   },
+   {
+    "button": "data.description",
+    "find": "save DC is 29",
+    "kind": "save",
+    "save": "will",
+    "dc": 29
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fey Dragonet Liqueur"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5cfa85fe9b3927c18e7f2e61",
+  "name": "Fey Dragonet Liqueur (Greater)",
+  "why": "'The save DC is 37', but its only button rolled against the lesser version's DC; 'For 1 hour after you drink it, you can use a single action to breathe out a 15-foot cone of euphoric gas'",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Will Save (DC 23)"
+   },
+   {
+    "button": "data.description",
+    "find": "save DC is 37",
+    "kind": "save",
+    "save": "will",
+    "dc": 37
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fey Dragonet Liqueur"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b2928d5f41ff084a56f20c39",
+  "name": "Fey Dragonet Liqueur (Lesser)",
+  "why": "'For 1 hour after you drink it, you can use a single action to breathe out a 15-foot cone of euphoric gas'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fey Dragonet Liqueur"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e9f1c60e19d49a99bdd40337",
+  "name": "Fiddle of the Maestro",
+  "why": "A staff's list is read from its spell links; these spells of the list had none",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "calm",
+    "kind": "link",
+    "type": "spells",
+    "name": "calm"
+   },
+   {
+    "button": "data.description",
+    "find": "dominate",
+    "kind": "link",
+    "type": "spells",
+    "name": "dominate"
+   },
+   {
+    "button": "data.description",
+    "find": "vibrant pattern",
+    "kind": "link",
+    "type": "spells",
+    "name": "vibrant pattern"
+   }
+  ]
+ },
+ {
+  "id": "88bacb5df18c5dbda4ca88ee",
+  "name": "Fighting Fan",
+  "why": "The same trait was listed twice: Deadly-D6",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Uncommon",
+     "Agile",
+     "Backstabber",
+     "Finesse",
+     "Monk",
+     "Deadly d6"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "079cdc7c-cf8c-4324-a35d-ba63b4ddd151",
+      "name": "Uncommon",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "a82d976b-ed77-49dd-bc3c-392ef17bb6f2",
+      "name": "Agile",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "eab4d3ac-0d91-44ef-abf8-a667a2ef47ac",
+      "name": "Backstabber",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "ba226b24-a7d7-466a-b1a6-7c04eb1ee6f7",
+      "name": "Finesse",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "0057813b-698d-4da9-8610-4ac88aea7ae7",
+      "name": "Monk",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "17d4811eb0f735a33089d9b4",
+      "name": "Deadly d6",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "232c6bfcf2a752c9bd777e39",
+  "name": "Firefoot Popcorn",
+  "why": "'for 1 minute, you can Leap double the normal distance'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Firefoot Popcorn"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e4665c15567119d52671497b",
+  "name": "Flyssa",
+  "why": "The same trait was listed twice: Versatile-P",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Agile",
+     "Finesse",
+     "Versatile P"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "f7bef817-d1cd-478b-acf5-fd3efaf95638",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "3aabd0ec-5ad2-4c71-a3df-105c3cb37957",
+      "name": "Agile",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "2718fb2a-a4b0-448f-a313-f4019e118220",
+      "name": "Finesse",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "d3e11e28dc9750d417ef5c7e",
+      "name": "Versatile P",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bcc079e4331a6904f9c53b1b",
+  "name": "Forgotten Signet",
+  "why": "Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ad6554bed5ea8e07f46e34b7",
+  "name": "Fortress Plate",
+  "why": "The same trait was listed twice: Entrench-Ranged",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Bulwark",
+     "Ponderous",
+     "Entrench Ranged"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "0f875c83-aeac-431b-863a-871f5a5487f3",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "66b9a016-b1c6-478e-870f-05d3d2b1a0b9",
+      "name": "Bulwark",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "160a98e6-b090-483e-996b-aae890f9c70c",
+      "name": "Ponderous",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "b37bebf676ea6f66e910c264",
+      "name": "Entrench Ranged",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "25e3b42144e6a4f374908f7a",
+  "name": "Fortress Shield",
+  "why": "The same trait was listed twice: Hefty-2",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Hefty 2"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "7c232813-9206-4286-97fa-c60a6f98a4d9",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "650b2ae0d3eaf5baf2fd1fe7",
+      "name": "Hefty 2",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "35861628c480247f456b4f00",
+  "name": "Fortune's Coin",
+  "why": "Nothing reads its switch; it is used from the Use card",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "119cba3140d7c686eed22b36",
+  "name": "Fortune's Coin (Platinum)",
+  "why": "Nothing reads its switch; it is used from the Use card",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "c720b9347f5379d655e05e30",
+  "name": "Fortune's Favor",
+  "why": "'a +1 item bonus on Deception checks made to Feint and on Games Lore checks made to gamble'",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "deception",
+     "fieldSkill": "deception",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      "action:feint"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "skillBonus",
+     "field": "lore-skill-check",
+     "modifierType": "item",
+     "value": 1,
+     "predicate": [
+      {
+       "or": [
+        "check:statistic:games",
+        "check:statistic:games-lore"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4f8401e1b59e083200679640",
+  "name": "Freeze Ammunition",
+  "why": "'Ammunition any': only the category Ammo can be loaded in a weapon; 'takes cold damage instead of the weapon's normal damage type'",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Ammo"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDamageType",
+     "value": "cold",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd08e5cd7b1fc6ec65467198",
+  "name": "Frostwalker Pattern",
+  "why": "'Until the end of your next turn, you ignore difficult terrain and greater difficult terrain from ice and snow'; Its save, damage or effect is used from the Use card",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Frostwalker Pattern"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "43f5a8dc095a6da303dc4751",
+  "name": "Frying Pan",
+  "why": "The same trait was listed twice: Fatal-D8",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Halfling",
+     "Fatal d8"
+    ]
+   },
+   {
+    "set": "data.traitsList",
+    "to": [
+     {
+      "_id": "e86c205d-0df9-4ef1-8b2f-25f600275ae1",
+      "name": "Common",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "4f618367-bf4d-4dd6-8c44-7728490e76f7",
+      "name": "Halfling",
+      "identified": true,
+      "data": {}
+     },
+     {
+      "_id": "863182383b08d1faeda14dc6",
+      "name": "Fatal d8",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8ad7b46f797a1f73cd6b6f4d",
+  "name": "Fundamental Oil",
+  "why": "'A weapon anointed with this oil acts as bane oil to elementals ... These effects last 1 minute'",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fundamental Oil"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ea9716f7ce1d4b7eb2316edc",
+  "name": "Fury Cocktail (Greater)",
+  "why": "The effect \"Fury Cocktail (Greater)\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fury Cocktail (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b047dbed572d918dd1712945",
+  "name": "Fury Cocktail (Lesser)",
+  "why": "The effect \"Fury Cocktail (Lesser)\" exists but Use didn't offer it: it was only named inside the text or not at all",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Fury Cocktail (Lesser)"
+    }
+   }
+  ]
+ }
+]

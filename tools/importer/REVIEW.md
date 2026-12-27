@@ -34,6 +34,10 @@ is missing, a rule that applies when it shouldn't.
    flat check a button; every condition and named spell, effect and item a link.
 5. **Dead or doubled automation**: a predicate nothing produces, a rule the
    effect and the item both give, an effect no one can apply.
+   Errors found again and again: a feat, feature or action whose effect exists
+   but isn't in its `effects`; a sense, resistance or bonus that needs a form,
+   stance or toggle and has no predicate; a "you become an expert/master" with
+   no proficiency row; a version of an item missing what its smaller one has.
 6. **Auras** are an aura effect plus the effect it gives, not a plain effect.
 
 Not wanted: any change to the printed words; regeneration that heals by itself;
@@ -55,6 +59,10 @@ text says when nothing about it lasts or shows on a token.
   `modifiers` and `effects`.
 - Poisons, diseases and curses run from `data.affliction`, already filled.
   Check its numbers; don't add effects for its stages.
+- Spells roll from `data.damage`, `data.defense` and `data.heightening`; what a
+  spell leaves on a creature is an effect named "Spell Effect: <Spell>", linked
+  alone in the last paragraph of its text. If one exists and isn't linked, say
+  so in your report (a script links them); if none exists and it lasts, add it.
 - Values can use `@actor.level`, `@item.level`, `ternary(gte(@actor.level,5),2,1)`,
   `{floor(@actor.level/2)}`. A value that isn't a number needs quotes.
 
@@ -90,6 +98,7 @@ One file per review file, `audited/<slug>/NN-<type>.json`: an array.
   (`skill`, `dc`), `flat` (`dc`), `roll`, `link` (`type`, `name`, `value`). Text
   that occurs more than once needs `"nth": 2`. A save with no `dc` is the
   user's own.
+- `set` on `data.traits` is enough; its rows (`traitsList`) follow by themselves.
 - Rows by number or by name: `data.actions[Rend].data.modifiers`.
 - A new effect's name is the item's or ability's own name. Its description is
   one short paragraph from the text. Then name it in a `useEffects` or `effects`

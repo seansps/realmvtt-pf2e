@@ -214,6 +214,11 @@ for (const fix of fixes.filter((f) => !f.new)) {
     refuse(fix, error.message);
     continue;
   }
+  // The sheet shows the traits from their rows
+  const traits = next.data?.traits;
+  if (Array.isArray(traits) && JSON.stringify(traits) !== JSON.stringify(target.record.data.traits)) {
+    next.data.traitsList = traits.map((name) => (next.data.traitsList || []).find((t) => t.name === name) || { _id: id("trait", fix.id, name), name, identified: true, data: {} });
+  }
   const keys = Object.keys({ ...next.data, ...target.record.data }).filter((k) => JSON.stringify(next.data?.[k]) !== JSON.stringify(target.record.data?.[k]));
   changed.set(fix.id, new Set([...(changed.get(fix.id) || []), ...keys]));
   for (const k of new Set([...Object.keys(next), ...Object.keys(target.record)])) target.record[k] = next[k];
