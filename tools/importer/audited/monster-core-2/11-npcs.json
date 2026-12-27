@@ -1,0 +1,1330 @@
+[
+ {
+  "id": "f0b01df2bf2fdf8f716691d1",
+  "name": "Shade (Outer Rifts)",
+  "why": "Its Planar Incarnation was there twice, once under the plane's old name",
+  "ops": [
+   {
+    "remove": "data.actions[Planar Incarnation - Abyss (The Larvae)]"
+   }
+  ]
+ },
+ {
+  "id": "35c7336944f15a53aae473d2",
+  "name": "Shade (Plane of Fire)",
+  "why": "\"cinder +7 (fire)\"",
+  "ops": [
+   {
+    "set": "data.attacks[Cinder].data.traits",
+    "to": [
+     "Fire"
+    ]
+   },
+   {
+    "set": "data.attacks[Cinder].data.traitsList",
+    "to": [
+     {
+      "_id": "3918cf355ee5f1d9169d60e2",
+      "name": "Fire",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eaeb659d15c24ca49525c6ec",
+  "name": "Shade (Plane of Wood)",
+  "why": "The plane of wood's ability had the metal trait",
+  "ops": [
+   {
+    "set": "data.actions[Planar Incarnation - Plane of Wood (Wood Pneuma)].data.traits",
+    "to": [
+     "Wood"
+    ]
+   },
+   {
+    "set": "data.actions[Planar Incarnation - Plane of Wood (Wood Pneuma)].data.traitsList",
+    "to": [
+     {
+      "_id": "b07fbfb33b8ee06b86ae4091",
+      "name": "Wood",
+      "identified": true,
+      "data": {}
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "67692c70f3d9c6173d037d99",
+  "name": "Shade (Universe)",
+  "why": "\"Additional Ability ferocity\" lost its link's label",
+  "ops": [
+   {
+    "mend": "data.actions[Planar Incarnation - Universe (The Remnants)].data.description",
+    "find": "<strong>Additional Ability</strong> </li>",
+    "to": "<strong>Additional Ability</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;28578e947531b00c4e2bb3c1&quot;,&quot;name&quot;:&quot;Ferocity&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Ferocity&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/Reaction.webp&quot;},&quot;tooltip&quot;:&quot;Ferocity&quot;,&quot;type&quot;:&quot;actions&quot;}\">Ferocity</record-link></li>",
+    "reason": "a link lost its label"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Flatten",
+  "why": "\"gaining a 20-foot fly Speed ... however, they become clumsy 2\"",
+  "record": {
+   "description": "<p>You're as flat as a sheet of paper: you have a 20-foot fly Speed, you can slip through small cracks and gaps without Squeezing, and you're clumsy 2.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": 20
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "2",
+      "effectId": "ab20e046ce336fc42c227445"
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/documents/paper-plain-white.webp"
+  }
+ },
+ {
+  "id": "a479181dd6a5cbbd93655130",
+  "name": "Shikigami",
+  "why": "While Flattened it has a fly Speed of 20 feet and is clumsy 2: nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Flatten].data.effects",
+    "row": {
+     "name": "Flatten"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b4ee9e20c03409c56b6c93b1",
+  "name": "Shoggoth",
+  "why": "\"or become confused for 1 round\"",
+  "ops": [
+   {
+    "button": "data.actions[Maddening Cacophony].data.description",
+    "find": "confused",
+    "kind": "link",
+    "type": "effects",
+    "name": "Confused"
+   }
+  ]
+ },
+ {
+  "id": "cb8e75940064817248392c71",
+  "name": "Shokasura",
+  "why": "Its thorn named another creature's venom; \"modifiers\" and \"specific\" lost letters",
+  "ops": [
+   {
+    "set": "data.attacks[Thorn].data.attackEffects",
+    "to": [
+     "Grieving Venom"
+    ]
+   },
+   {
+    "set": "data.attacks[Thorn].data.attackEffectsLabel",
+    "to": "(plus Grieving Venom)"
+   },
+   {
+    "mend": "data.actions[Change Shape].data.description",
+    "find": "damage modifers with",
+    "to": "damage modifiers with",
+    "reason": "a lost \"fi\" ligature"
+   },
+   {
+    "mend": "data.actions[Change Shape].data.description",
+    "find": "a specifc, persistent",
+    "to": "a specific, persistent",
+    "reason": "a lost \"fi\" ligature"
+   }
+  ]
+ },
+ {
+  "id": "4848e8d6874fa157c7b648c3",
+  "name": "Shoki",
+  "why": "\"affect incorporeal creatures with the effects of a Ghost Touch property rune\"; its staff \"is treated as if it were adamantine\"",
+  "ops": [
+   {
+    "push": "data.actions[Shepherd's Touch].data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "field": "",
+     "modifierType": "none",
+     "value": "Ghost Touch"
+    }
+   },
+   {
+    "set": "data.attacks[Staff].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Feast on Fear (Creature)",
+  "why": "\"takes a –5-foot [–10-foot] status penalty to its Speed ... until the end of their next turn\"",
+  "record": {
+   "description": "<p>You take a status penalty to your Speed.</p>",
+   "duration": 2,
+   "durationUnit": "end_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.feastOnFear",
+     "value": {
+      "prompt": "Result of the save",
+      "choices": [
+       {
+        "label": "Success",
+        "value": "5"
+       },
+       {
+        "label": "Failure",
+        "value": "10"
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "speedPenalty-status",
+     "field": "",
+     "value": "@record.data.effects.feastOnFear"
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/death/ripped-flesh-piece.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Feast on Fear (Skaveling)",
+  "why": "\"the skaveling gains a +5-foot [+10-foot] status bonus to their Speeds until the end of their next turn\"",
+  "record": {
+   "description": "<p>You gain a status bonus to your Speeds.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.feastOnFearSkaveling",
+     "value": {
+      "prompt": "Result of the creature's save",
+      "choices": [
+       {
+        "label": "Success",
+        "value": "5"
+       },
+       {
+        "label": "Failure",
+        "value": "10"
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "speedBonus-status",
+     "field": "all-speeds",
+     "value": "@record.data.effects.feastOnFearSkaveling"
+    }
+   ],
+   "portrait": "/icons/fantasy/sundries/death/ripped-flesh-piece.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Ghoul Fever",
+  "why": "The disease the skaveling carries (copied from the legacy book its creature linked)",
+  "record": {
+   "description": "<p><strong>Saving Throw</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('fortitude', 16);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Fortitude Save (DC 16)&quot;},&quot;tooltip&quot;:&quot;Fortitude Save (DC 16)&quot;,&quot;type&quot;:&quot;macro&quot;}\">Fortitude Save (DC 16)</record-link></p><p><strong>Stage 1</strong> carrier with no ill effect (1 day)</p><p><strong>Stage 2</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 void', 'standard', '2d6 void Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 void&quot;},&quot;tooltip&quot;:&quot;2d6 void&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 void</record-link> damage and regains half as many Hit Points from all healing (1 day)</p><p><strong>Stage 3</strong> as stage 2 (1 day)</p><p><strong>Stage 4</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 void', 'standard', '2d6 void Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 void&quot;},&quot;tooltip&quot;:&quot;2d6 void&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 void</record-link> damage and gains no benefit from healing (1 day)</p><p><strong>Stage 5</strong> as stage 4 (1 day)</p><p><strong>Stage 6</strong> dead, and rises as a <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;56ae9035926175abd9caf2bb&quot;,&quot;name&quot;:&quot;Ghoul&quot;,&quot;recordType&quot;:&quot;npcs&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Ghoul&quot;},&quot;tooltip&quot;:&quot;Ghoul&quot;,&quot;type&quot;:&quot;npcs&quot;}\">Ghoul</record-link> the next midnight.</p><p><em>The stacks are the stage (6 stages).</em></p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/default-icons/affliction.svg",
+   "stackable": true
+  }
+ },
+ {
+  "id": "ea93ac1abaf7df99cb5e4188",
+  "name": "Skaveling",
+  "why": "\"Any creature hit by the skaveling's Strikes\" saves against Paralysis; stages 3 and 5 are \"as stage 2\" and \"as stage 4\" (2d6 void); it heals 1d6 plus 1d6 for every 2 levels (3d6); the speeds had nothing to apply",
+  "ops": [
+   {
+    "set": "data.attacks[Fangs].data.attackEffects",
+    "to": [
+     "Ghoul Fever",
+     "Paralysis"
+    ]
+   },
+   {
+    "set": "data.attacks[Fangs].data.attackEffectsLabel",
+    "to": "(plus Ghoul Fever and Paralysis)"
+   },
+   {
+    "set": "data.attacks[Wing].data.attackEffects",
+    "to": [
+     "Paralysis"
+    ]
+   },
+   {
+    "set": "data.attacks[Wing].data.attackEffectsLabel",
+    "to": "(plus Paralysis)"
+   },
+   {
+    "set": "data.actions[Ghoul Fever].data.affliction.stages[2].damage",
+    "to": [
+     "2d6 void"
+    ]
+   },
+   {
+    "set": "data.actions[Ghoul Fever].data.affliction.stages[4].damage",
+    "to": [
+     "2d6 void"
+    ]
+   },
+   {
+    "set": "data.actions[Ghoul Fever].data.affliction.effectId",
+    "to": "0962286a594dc150e5d5cbd9"
+   },
+   {
+    "button": "data.actions[Consume Flesh].data.description",
+    "find": "1d6 Hit Points plus 1d6 for every 2 levels the skaveling has",
+    "kind": "heal",
+    "formula": "3d6"
+   },
+   {
+    "push": "data.actions[Feast on Fear].data.effects",
+    "row": {
+     "name": "Feast on Fear (Creature)"
+    }
+   },
+   {
+    "push": "data.actions[Feast on Fear].data.effects",
+    "row": {
+     "name": "Feast on Fear (Skaveling)"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Form a Phalanx",
+  "why": "\"The infantry gain a +2 circumstance bonus to AC until the start of their next turn\" (copied from the legacy book its creature linked)",
+  "record": {
+   "description": "<p>The creature gains a +2 circumstance bonus to AC.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "valueType": "number",
+     "value": "2"
+    }
+   ],
+   "portrait": "/icons/fantasy/equipment/shield/heater-steel-boss-red.webp",
+   "stackable": false
+  }
+ },
+ {
+  "id": "2b93491cfad4ad1b8c246b21",
+  "name": "Skeleton Infantry",
+  "why": "The linked effect was a legacy book's",
+  "ops": [
+   {
+    "set": "data.actions[Form a Phalanx].data.effects",
+    "to": [
+     {
+      "name": "Form a Phalanx"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "22212a5942469fc7419d066e",
+  "name": "Skittering Slayer",
+  "why": "\"gaining a +2 circumstance bonus to AC and Reflex saves against the triggering effect\"; \"They regain 10 HP\" dealt damage; \"melee Strikes and ranged Strikes made against targets within their weapon's first range increment\": a creature's Strike has no item:melee, so it never applied",
+  "ops": [
+   {
+    "set": "data.actions[Scatter].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Scatter].data.predicateValue",
+    "to": "scatter"
+   },
+   {
+    "push": "data.actions[Scatter].data.modifiers",
+    "row": {
+     "type": "armorClassBonus",
+     "field": "ac",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "scatter"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Scatter].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "field": "reflex",
+     "modifierType": "circumstance",
+     "value": 2,
+     "predicate": [
+      "scatter"
+     ]
+    }
+   },
+   {
+    "mend": "data.actions[Draw Bugs].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('10', 'standard', '10 Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;10 Damage&quot;},&quot;tooltip&quot;:&quot;10 Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">10 Damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;api.promptRoll('10 Hit Points', '10', [], { rollName: '10 Hit Points', damageType: 'healing' }, 'healing');&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;10&quot;},&quot;tooltip&quot;:&quot;10&quot;,&quot;type&quot;:&quot;macro&quot;}\">10</record-link>",
+    "reason": "the healing was a damage button"
+   },
+   {
+    "set": "data.actions[Clinging Remnants].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       {
+        "not": "item:trait:thrown"
+       },
+       "target:range-increment:1"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "abdc01443411eca7deb14341",
+  "name": "Slime Mold",
+  "why": "Stages 2 and 4 are \"as stage 1\" and \"as stage 3\": they took the conditions away",
+  "ops": [
+   {
+    "set": "data.actions[Slime Rot].data.affliction.stages[1].conditions",
+    "to": [
+     {
+      "name": "Enfeebled",
+      "value": 1
+     },
+     {
+      "name": "Sickened",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Slime Rot].data.affliction.stages[3].conditions",
+    "to": [
+     {
+      "name": "Drained",
+      "value": 1
+     },
+     {
+      "name": "Enfeebled",
+      "value": 2
+     },
+     {
+      "name": "Sickened",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a2b4357fc54f42832418e5c7",
+  "name": "Smoke Creeper",
+  "why": "Alignment traits are gone from this book",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Large",
+     "Common",
+     "Air",
+     "Elemental"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Pollution Infusion (Adjacent)",
+  "why": "\"Non-fiend creatures adjacent to the afflicted creature take a -1 circumstance penalty to saving throws against disease\"",
+  "record": {
+   "description": "<p>You take a –1 circumstance penalty to saving throws against disease while you're adjacent to the afflicted creature.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "disease",
+       {
+        "not": "self:trait:fiend"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "from": "ce78a1237defbdd5149d76ed"
+ },
+ {
+  "id": "ce78a1237defbdd5149d76ed",
+  "name": "Pollution Infusion",
+  "why": "The disease's own effect gave the afflicted creature the penalty that \"non-fiend creatures adjacent to the afflicted creature take\", and couldn't hold a stage: its stacks are the stage (5 stages)",
+  "ops": [
+   {
+    "set": "stackable",
+    "to": true
+   },
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "aura",
+      "value": {
+       "range": "5",
+       "color": "#26D88E",
+       "faction": "all",
+       "effectId": "cce22007833314be920c183c"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a69cba1065d65051ca64ffcf",
+  "name": "Sorvuth-Ka",
+  "why": "\"absolute regeneration 25\" was misspelled, so it never healed; \"dazzling the target\"",
+  "ops": [
+   {
+    "set": "data.hpDetails",
+    "to": "absolute regeneration 25"
+   },
+   {
+    "button": "data.actions[Amber Strikes].data.description",
+    "find": "dazzling",
+    "kind": "link",
+    "type": "effects",
+    "name": "Dazzled"
+   }
+  ]
+ },
+ {
+  "id": "ec979dd57e21e4ec1da5b6fd",
+  "name": "Spear Frog",
+  "why": "Three of its skills were pieces of \"Athletics ... (to Climb, High Jump, Long Jump, and Swim)\"; its +4 to Reflex saves \"to avoid falling\" waited for an option nothing sets",
+  "ops": [
+   {
+    "remove": "data.skills[And swim)]"
+   },
+   {
+    "remove": "data.skills[High jump]"
+   },
+   {
+    "remove": "data.skills[Long jump]"
+   },
+   {
+    "set": "data.actions[Sticky Feet].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Sticky Feet].data.predicateValue",
+    "to": "avoid-fall"
+   }
+  ]
+ },
+ {
+  "id": "da4b138ce02dace09cb28eff",
+  "name": "Spiral Centurion",
+  "why": "\"The DC of any attempt to knock the spiral centurion prone is reduced by 5 ... it takes a –5 status penalty\"",
+  "ops": [
+   {
+    "push": "data.actions[Top-Heavy].data.modifiers",
+    "row": {
+     "type": "saveDCPenalty",
+     "field": "reflex",
+     "modifierType": "none",
+     "value": 5,
+     "predicate": [
+      "action:trip"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Top-Heavy].data.modifiers",
+    "row": {
+     "type": "savePenalty",
+     "field": "all",
+     "modifierType": "status",
+     "value": 5,
+     "predicate": [
+      "inflicts:prone"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Sportlebore Infestation",
+  "why": "The disease a sportlebore carries (copied from the legacy book its creature linked)",
+  "record": {
+   "description": "<p><strong>Saving Throw</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('fortitude', 22);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Fortitude Save (DC 22)&quot;},&quot;tooltip&quot;:&quot;Fortitude Save (DC 22)&quot;,&quot;type&quot;:&quot;macro&quot;}\">Fortitude Save (DC 22)</record-link></p><p><strong>Stage 1</strong> carrier with no ill effect (1 day)</p><p><strong>Stage 2</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8b925989d7f23bd9a9e5334c&quot;,&quot;name&quot;:&quot;Enfeebled 1&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Enfeebled&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/enfeebled.webp&quot;},&quot;tooltip&quot;:&quot;Enfeebled 1&quot;,&quot;type&quot;:&quot;effects&quot;}\">Enfeebled 1</record-link> (1 hour)</p><p><strong>Stage 3</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8b925989d7f23bd9a9e5334c&quot;,&quot;name&quot;:&quot;Enfeebled 2&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Enfeebled&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/enfeebled.webp&quot;},&quot;tooltip&quot;:&quot;Enfeebled 2&quot;,&quot;type&quot;:&quot;effects&quot;}\">Enfeebled 2</record-link> (1 hour)</p><p><strong>Stage 4</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('4d6 bludgeoning', 'standard', '4d6 bludgeoning Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;4d6 bludgeoning&quot;},&quot;tooltip&quot;:&quot;4d6 bludgeoning&quot;,&quot;type&quot;:&quot;macro&quot;}\">4d6 bludgeoning</record-link> damage (<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;rollSavingThrow('fortitude', 25);&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Fortitude (DC 25)&quot;},&quot;tooltip&quot;:&quot;Fortitude (DC 25)&quot;,&quot;type&quot;:&quot;macro&quot;}\">Fortitude (DC 25)</record-link> save) as the host painfully vomits out a sportlebore swarm and returns to stage 1</p><p><em>The stacks are the stage (4 stages).</em></p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/default-icons/affliction.svg",
+   "stackable": true
+  }
+ },
+ {
+  "id": "1ebad1d8fd231ec3645de37a",
+  "name": "Sportlebore Swarm",
+  "why": "The disease's effect was a legacy book's",
+  "ops": [
+   {
+    "set": "data.actions[Sportlebore Infestation].data.affliction.effectId",
+    "to": "342a5de6810baec584d677aa"
+   }
+  ]
+ },
+ {
+  "id": "cdff60461a5c5da17aa3a122",
+  "name": "Sportlebore",
+  "why": "The disease's effect was a legacy book's",
+  "ops": [
+   {
+    "set": "data.actions[Sportlebore Infestation].data.affliction.effectId",
+    "to": "342a5de6810baec584d677aa"
+   }
+  ]
+ },
+ {
+  "id": "d82f5c92c7c036a847e02b59",
+  "name": "Sramana",
+  "why": "Words lost their \"ff\", \"fe\" and \"fi\" letters; \"the field of life spell\"",
+  "ops": [
+   {
+    "mend": "data.actions[Aura of Renunciation].data.description",
+    "find": "are afected by",
+    "to": "are affected by",
+    "reason": "a lost \"ff\" ligature"
+   },
+   {
+    "mend": "data.actions[Shelter the Sufering].data.description",
+    "find": "protect the sufering",
+    "to": "protect the suffering",
+    "reason": "a lost \"ff\" ligature"
+   },
+   {
+    "mend": "data.actions[Shelter the Sufering].data.description",
+    "find": "is afected by an",
+    "to": "is affected by an",
+    "reason": "a lost \"ff\" ligature"
+   },
+   {
+    "mend": "data.actions[Shelter the Sufering].data.description",
+    "find": "area is afected by the feld of life spell, though it afects",
+    "to": "area is affected by the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d02bebef242a5379171a229d&quot;,&quot;name&quot;:&quot;Field of Life&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Field of Life&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/life/heart-area-circle-red-green.webp&quot;},&quot;tooltip&quot;:&quot;Field of Life&quot;,&quot;type&quot;:&quot;spells&quot;}\">field of life</record-link> spell, though it affects",
+    "reason": "a lost \"ff\" ligature"
+   },
+   {
+    "mend": "data.actions[Shelter the Sufering].data.description",
+    "find": "These efects",
+    "to": "These effects",
+    "reason": "a lost \"ff\" ligature"
+   },
+   {
+    "set": "data.actions[Shelter the Sufering].name",
+    "to": "Shelter the Suffering"
+   }
+  ]
+ },
+ {
+  "id": "9099bc4f1b01bfbabf17a315",
+  "name": "Stone Lion",
+  "why": "\"While Inhabiting the Vessel, it loses its fly Speed and gains\" its immunities, resistances (except bludgeoning) and Strikes: the immunities were always on, the Strikes and fly Speed were missing; Spirit Body's resistance excepts force and ghost touch, \"double resistance against non-magical\"",
+  "ops": [
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[0].data.predicate",
+    "to": [
+     "inhabit-vessel"
+    ]
+   },
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[1].data.predicate",
+    "to": [
+     "inhabit-vessel"
+    ]
+   },
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[2].data.exceptions",
+    "to": "bludgeoning"
+   },
+   {
+    "set": "data.actions[Spirit Body].data.modifiers[0].data.exceptions",
+    "to": [
+     "force",
+     "ghost-touch"
+    ]
+   },
+   {
+    "set": "data.actions[Spirit Body].data.modifiers[0].data.doubleVs",
+    "to": [
+     "non-magical"
+    ]
+   },
+   {
+    "set": "data.speeds",
+    "to": [
+     {
+      "_id": "12b60e5fbdf7214546c53bd5",
+      "name": "Speed",
+      "unidentifiedName": "Speed",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "value": 40,
+       "type": "fly"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.speed",
+    "to": {
+     "value": 0,
+     "details": "feet (30 feet while Inhabiting its Vessel)"
+    }
+   },
+   {
+    "set": "data.attacks",
+    "to": []
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "e2f6d976a96dc7955fc8650c",
+     "name": "Jaws",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/creatures/slimes/slime-movement-dripping-pseudopods-green.webp",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Grab)",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+9 (MAP -5)",
+      "strike3": "+4 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "7ad544c54641ab2618532ac5",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6+7",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6+7 bludgeoning) damage",
+      "damage": "2d6+7 bludgeoning",
+      "damageTooltip": "Roll 2d6+7 bludgeoning damage",
+      "traits": [],
+      "attackEffects": [
+       "Grab"
+      ],
+      "traitsList": [],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "24850dbf9873187695c89589",
+     "name": "Stone Ball",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/unarmed-attacks/tusk.webp",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 13,
+      "strike1": "Strike +13",
+      "strike2": "+8 (MAP -5)",
+      "strike3": "+3 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "085429d73aa1fce9cc4e9e92",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d4+7",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d4+7 bludgeoning) damage",
+      "damage": "2d4+7 bludgeoning",
+      "damageTooltip": "Roll 2d4+7 bludgeoning damage",
+      "traits": [
+       "Range Increment 30"
+      ],
+      "attackEffects": [],
+      "traitsList": [
+       {
+        "_id": "7d5c3ee8c38c9089df36d257",
+        "name": "Range Increment 30",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Grab and choose one creature it's grabbing or restraining with an appendage that has Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [],
+      "traitsList": []
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "d52abb5e0afe1fc62c7c3d77"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1aa7da431dded69062cd3b94",
+  "name": "Stone Lion Cub",
+  "why": "\"While Inhabiting the Vessel, it loses its fly Speed and gains\" its immunities, resistances (except bludgeoning) and Strikes: the immunities were always on, the Strikes and fly Speed were missing; Spirit Body's resistance excepts force and ghost touch, \"double resistance against non-magical\"",
+  "ops": [
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[0].data.predicate",
+    "to": [
+     "inhabit-vessel"
+    ]
+   },
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[1].data.predicate",
+    "to": [
+     "inhabit-vessel"
+    ]
+   },
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[2].data.exceptions",
+    "to": "bludgeoning"
+   },
+   {
+    "set": "data.actions[Spirit Body].data.modifiers[0].data.exceptions",
+    "to": [
+     "force",
+     "ghost-touch"
+    ]
+   },
+   {
+    "set": "data.actions[Spirit Body].data.modifiers[0].data.doubleVs",
+    "to": [
+     "non-magical"
+    ]
+   },
+   {
+    "set": "data.speeds",
+    "to": [
+     {
+      "_id": "0585daf8adf1b2b2b63d3d94",
+      "name": "Speed",
+      "unidentifiedName": "Speed",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "value": 25,
+       "type": "fly"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.speed",
+    "to": {
+     "value": 0,
+     "details": "feet (20 feet while Inhabiting its Vessel)"
+    }
+   },
+   {
+    "set": "data.attacks",
+    "to": []
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "e2f6d976a96dc7955fc8650c",
+     "name": "Jaws",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/creatures/slimes/slime-movement-dripping-pseudopods-green.webp",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Grab)",
+      "bonus": 10,
+      "strike1": "Strike +10",
+      "strike2": "+6 (MAP -4)",
+      "strike3": "+2 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "7ad544c54641ab2618532ac5",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6+5",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d6+5 bludgeoning) damage",
+      "damage": "1d6+5 bludgeoning",
+      "damageTooltip": "Roll 1d6+5 bludgeoning damage",
+      "traits": [
+       "Agile"
+      ],
+      "attackEffects": [
+       "Grab"
+      ],
+      "traitsList": [
+       {
+        "_id": "4a61240266a78c29e3e8f52b",
+        "name": "Agile",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "description": ""
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Grab and choose one creature it's grabbing or restraining with an appendage that has Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [],
+      "traitsList": []
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "d52abb5e0afe1fc62c7c3d77"
+    }
+   }
+  ]
+ },
+ {
+  "id": "530a815f927b211df18066fa",
+  "name": "Storm Hag",
+  "why": "Cutting Gale deals slashing damage (reference); the coven's spells; \"Wind Mastery\" was an immunity named \"Custom\"",
+  "ops": [
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "up to 5th: , , , , , , , , and . Individual",
+    "to": "up to 5th: <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6645192348fb3d8b75cc86a&quot;,&quot;name&quot;:&quot;Augury&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Augury&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/augury.webp&quot;},&quot;tooltip&quot;:&quot;Augury&quot;,&quot;type&quot;:&quot;spells&quot;}\">augury</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;46f712ecb1de0af339dd793e&quot;,&quot;name&quot;:&quot;Charm&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Charm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/charm.webp&quot;},&quot;tooltip&quot;:&quot;Charm&quot;,&quot;type&quot;:&quot;spells&quot;}\">charm</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d80c5575b9a7e2453e2fb42e&quot;,&quot;name&quot;:&quot;Clairaudience&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairaudience&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/orb-hand-green.webp&quot;},&quot;tooltip&quot;:&quot;Clairaudience&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairaudience</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0a980eadbc6ccf665a9a3665&quot;,&quot;name&quot;:&quot;Clairvoyance&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairvoyance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/clairvoyance.webp&quot;},&quot;tooltip&quot;:&quot;Clairvoyance&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairvoyance</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f2e947bb9917b849502638d1&quot;,&quot;name&quot;:&quot;Dream Message&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dream Message&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/trades/music-singing-voice-blue.webp&quot;},&quot;tooltip&quot;:&quot;Dream Message&quot;,&quot;type&quot;:&quot;spells&quot;}\">dream message</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8941b7a86d75ce87f2bc612d&quot;,&quot;name&quot;:&quot;Illusory Disguise&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Disguise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/illusory-disguise.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Disguise&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory disguise</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d06db9937d258e39e8ce2058&quot;,&quot;name&quot;:&quot;Illusory Scene&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Scene&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/environment/wilderness/cave-entrance-vulcano.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Scene&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory scene</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;998e18ddfe1403b21b88c3c6&quot;,&quot;name&quot;:&quot;Scouting Eye&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Scouting Eye&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/prying-eye.webp&quot;},&quot;tooltip&quot;:&quot;Scouting Eye&quot;,&quot;type&quot;:&quot;spells&quot;}\">scouting eye</record-link></em>, and <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8631ebbc6ff79bce72a97b3b&quot;,&quot;name&quot;:&quot;Talking Corpse&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Talking Corpse&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/talking-corpse.webp&quot;},&quot;tooltip&quot;:&quot;Talking Corpse&quot;,&quot;type&quot;:&quot;spells&quot;}\">talking corpse</record-link></em>. Individual",
+    "reason": "the nine links lost their labels"
+   },
+   {
+    "set": "data.attacks[Cutting Gale].data.damageRolls[0].data.type",
+    "to": "slashing"
+   },
+   {
+    "set": "data.attacks[Cutting Gale].data.damage",
+    "to": "4d6 slashing"
+   },
+   {
+    "set": "data.attacks[Cutting Gale].data.damageTooltip",
+    "to": "Roll 4d6 slashing damage"
+   },
+   {
+    "set": "data.attacks[Cutting Gale].data.criticalTooltip",
+    "to": "Roll 2 * (4d6 slashing) damage"
+   },
+   {
+    "remove": "data.actions[Wind Mastery].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "d4be65f1d8368149bf07bd5b",
+  "name": "Strix Kinmate",
+  "why": "A level 2 creature whose Strikes add 4 has Strength +2, not +8; \"a +1d6 status bonus to damage rolls\"",
+  "ops": [
+   {
+    "set": "data.str",
+    "to": 2
+   },
+   {
+    "set": "data.actions[Strix Vengeance].data.modifiers[0].data.modifierType",
+    "to": "status"
+   }
+  ]
+ },
+ {
+  "id": "99d0f6a654e6a7a023761852",
+  "name": "Stygira",
+  "why": "\"it's petrified\"",
+  "ops": [
+   {
+    "button": "data.actions[Stone Curse].data.description",
+    "find": "petrified",
+    "kind": "link",
+    "type": "effects",
+    "name": "Petrified",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Distracting Dance",
+  "why": "\"The target is Off-Guard and takes a –2 circumstance [penalty] to Perception checks until the end of the dune dancer's next turn\"",
+  "record": {
+   "description": "<p>You're off-guard and take a –2 circumstance penalty to Perception checks.</p>",
+   "duration": 2,
+   "durationUnit": "end_applier_turn",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "76f40be87177d3df8fe60ff5"
+     }
+    },
+    {
+     "type": "perceptionPenalty-circumstance",
+     "field": "",
+     "value": 2
+    }
+   ],
+   "portrait": "/icons/fantasy/skills/fey/fey-dancer-with-glowing-energy.webp"
+  }
+ },
+ {
+  "id": "57565f9e16c9c7a2fdff65e8",
+  "name": "Suli Dune Dancer",
+  "why": "\"chooses one element and makes a melee Strike. The Strike deals an additional 1d4 damage\": nothing chose the element; \"gain resistance 2 against the triggering damage\"",
+  "ops": [
+   {
+    "set": "data.actions[Elemental Assault].data.predicateValue",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Elemental Assault].data.toggleOptions",
+    "to": [
+     {
+      "_id": "d9b2c0d6f8ff05a65dc0a49a",
+      "name": "Air",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "elemental-assault:air",
+       "group": "element"
+      }
+     },
+     {
+      "_id": "0d90f7fe86a3c38dea51d87e",
+      "name": "Earth",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "elemental-assault:earth",
+       "group": "element"
+      }
+     },
+     {
+      "_id": "85a2d30364e371ddea02b113",
+      "name": "Fire",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "elemental-assault:fire",
+       "group": "element"
+      }
+     },
+     {
+      "_id": "f0bfe64723f3624d391d3bfa",
+      "name": "Metal",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "elemental-assault:metal",
+       "group": "element"
+      }
+     },
+     {
+      "_id": "5a0322a73df7440899c8bc7a",
+      "name": "Water",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "elemental-assault:water",
+       "group": "element"
+      }
+     },
+     {
+      "_id": "4d5541bfaa3d2235b2fd0ac4",
+      "name": "Wood",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "elemental-assault:wood",
+       "group": "element"
+      }
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Distracting Dance].data.effects",
+    "row": {
+     "name": "Distracting Dance"
+    }
+   },
+   {
+    "set": "data.actions[Elemental Bulwark].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Elemental Bulwark].data.predicateValue",
+    "to": "elemental-bulwark"
+   },
+   {
+    "push": "data.actions[Elemental Bulwark].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "field": "All Damage",
+     "modifierType": "none",
+     "value": 2,
+     "predicate": [
+      "elemental-bulwark"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a9a5507417e59df96139681d",
+  "name": "Sumbreiva",
+  "why": "\"The sumbreiva's huntblade deals an additional 2d8 precision damage\": it was untyped, and on its whip too",
+  "ops": [
+   {
+    "set": "data.actions[Huntblade Brutality].data.modifiers[0].data.value",
+    "to": "2d8 precision"
+   },
+   {
+    "set": "data.actions[Huntblade Brutality].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:sumbreiva-huntblade",
+     {
+      "or": [
+       "target:condition:drained",
+       "target:condition:frightened",
+       "target:condition:off-guard"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Raise Guard",
+  "why": "\"gaining a +2 circumstance bonus to AC until the start of its next turn\" (copied from the legacy book its creature linked)",
+  "record": {
+   "description": "<p>The creature gains a +2 circumstance bonus to AC.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "field": "",
+     "valueType": "number",
+     "value": "2"
+    }
+   ],
+   "portrait": "/icons/fantasy/spells/imaginary-weapon.webp",
+   "stackable": false
+  }
+ },
+ {
+  "id": "b1579c64c3ba063746c38efd",
+  "name": "Swordkeeper",
+  "why": "\"DC 32 Thievery\"; the linked effect was a legacy book's",
+  "ops": [
+   {
+    "button": "data.actions[Central Weapon].data.description",
+    "find": "DC 32 Thievery",
+    "kind": "skill",
+    "skill": "thievery",
+    "dc": 32
+   },
+   {
+    "mend": "data.actions[Raise Guard].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;e12888f7b3fb1715b0ce31cd&quot;,&quot;name&quot;:&quot;Effect: Raise Guard&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Effect: Raise Guard&quot;},&quot;tooltip&quot;:&quot;Effect: Raise Guard&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Raise Guard</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;36a5fb5458bb45d33e1b9de3&quot;,&quot;name&quot;:&quot;Raise Guard&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Raise Guard&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/imaginary-weapon.webp&quot;},&quot;tooltip&quot;:&quot;Raise Guard&quot;,&quot;type&quot;:&quot;effects&quot;}\">Effect: Raise Guard</record-link>",
+    "reason": "the linked effect is another book's, which may not be imported"
+   }
+  ]
+ },
+ {
+  "id": "e552844f3d2efd72b8a2ec43",
+  "name": "Sykever",
+  "why": "\"In their quadrupedal stance, the sykever has a Speed of 80 feet\": it waited for an option nothing sets; the 1d10 cold is its arm spikes', and was added to its horn, which has its own",
+  "ops": [
+   {
+    "set": "data.actions[Change Posture].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Change Posture].data.predicateValue",
+    "to": "change-posture:quadrupedal"
+   },
+   {
+    "set": "data.actions[Change Posture].data.modifiers[0].data.field",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Change Posture].data.modifiers[1].data.predicate",
+    "to": [
+     "item:slug:arm-spike"
+    ]
+   }
+  ]
+ }
+]

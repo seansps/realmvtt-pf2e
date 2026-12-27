@@ -1,0 +1,938 @@
+[
+ {
+  "id": "bae48cf7ade80141a7561589",
+  "name": "Stone Lion",
+  "why": "\"While Inhabiting the Vessel, it loses its fly Speed and gains immunities healing, nonlethal; resistances physical 5 (except bludgeoning) ... the following Strike\": the immunities were always on, the exceptions were only a note, and the Strikes and fly Speed were missing",
+  "ops": [
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[0].data.predicate",
+    "to": [
+     "inhabit-vessel"
+    ]
+   },
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[1].data.predicate",
+    "to": [
+     "inhabit-vessel"
+    ]
+   },
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[2].data.exceptions",
+    "to": [
+     "bludgeoning"
+    ]
+   },
+   {
+    "set": "data.actions[Spirit Body].data.modifiers[0].data.exceptions",
+    "to": [
+     "force",
+     "ghost-touch"
+    ]
+   },
+   {
+    "set": "data.actions[Spirit Body].data.modifiers[0].data.doubleVs",
+    "to": [
+     "non-magical"
+    ]
+   },
+   {
+    "set": "data.actions[+1 Status to All Saves vs. Evil].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "origin:trait:evil",
+       "origin:trait:unholy",
+       "evil",
+       "unholy"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "a6a921076d3d71de040af91f",
+     "name": "Jaws",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Grab)",
+      "bonus": 14,
+      "strike1": "Strike +14",
+      "strike2": "+9 (MAP -5)",
+      "strike3": "+4 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "853599346da1b7673f86ff9a",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6+7",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6+7 bludgeoning) damage",
+      "damage": "2d6+7 bludgeoning",
+      "damageTooltip": "Roll 2d6+7 bludgeoning damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": [
+       "Grab"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "244935489db4b212c1bc0008",
+     "name": "Stone Ball",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Ranged",
+      "attackEffectsLabel": "",
+      "bonus": 13,
+      "strike1": "Strike +13",
+      "strike2": "+8 (MAP -5)",
+      "strike3": "+3 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "1a2aeb3dd0fff9002e0e5106",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d4+7",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d4+7 bludgeoning) damage",
+      "damage": "2d4+7 bludgeoning",
+      "damageTooltip": "Roll 2d4+7 bludgeoning damage",
+      "traits": [
+       "Range Increment 30"
+      ],
+      "attackEffects": []
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Grab and choose one creature it's grabbing or restraining with an appendage that has Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "089b3ccf-e873-4042-bc1d-27f0e16d4f59",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ]
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Bestiary",
+     "_id": "f31db0e78f98b3cd38a39eb0"
+    }
+   },
+   {
+    "push": "data.speeds",
+    "row": {
+     "_id": "6856174cf375954ba57621bd",
+     "name": "Speed",
+     "unidentifiedName": "Speed",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "value": 40,
+      "type": "fly"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "3ae8b20794436383648332db",
+  "name": "Stone Lion Cub",
+  "why": "\"While Inhabiting the Vessel, it loses its fly Speed and gains immunities healing, nonlethal; resistances physical 3 (except bludgeoning) ... the following Strike\": the immunities were always on, the exceptions were only a note, and the Strikes and fly Speed were missing",
+  "ops": [
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[0].data.predicate",
+    "to": [
+     "inhabit-vessel"
+    ]
+   },
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[1].data.predicate",
+    "to": [
+     "inhabit-vessel"
+    ]
+   },
+   {
+    "set": "data.actions[Inhabit Vessel].data.modifiers[2].data.exceptions",
+    "to": [
+     "bludgeoning"
+    ]
+   },
+   {
+    "set": "data.actions[Spirit Body].data.modifiers[0].data.exceptions",
+    "to": [
+     "force",
+     "ghost-touch"
+    ]
+   },
+   {
+    "set": "data.actions[Spirit Body].data.modifiers[0].data.doubleVs",
+    "to": [
+     "non-magical"
+    ]
+   },
+   {
+    "set": "data.actions[+1 Status to All Saves vs. Evil].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "origin:trait:evil",
+       "origin:trait:unholy",
+       "evil",
+       "unholy"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "49aaae27f6db8b556b9ac1fa",
+     "name": "Jaws",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Grab)",
+      "bonus": 10,
+      "strike1": "Strike +10",
+      "strike2": "+6 (MAP -4)",
+      "strike3": "+2 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "48547cf789835d4bbf62d6b1",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "1d6+5",
+         "type": "bludgeoning",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (1d6+5 bludgeoning) damage",
+      "damage": "1d6+5 bludgeoning",
+      "damageTooltip": "Roll 1d6+5 bludgeoning damage",
+      "traits": [
+       "Agile",
+       "Unarmed"
+      ],
+      "attackEffects": [
+       "Grab"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Grab",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Grab in its damage entry, or the monster has a creature <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;08dcdcab86c47dd4b92d6217&quot;,&quot;name&quot;:&quot;Grabbed&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;kWc1fhmv9LBiTuei&quot;},&quot;tooltip&quot;:&quot;Grabbed&quot;,&quot;type&quot;:&quot;effects&quot;}\">Grabbed</record-link> or <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;6cd2231cc345d2670952f451&quot;,&quot;name&quot;:&quot;Restrained&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;VcDeM8A5oI6VqhbM&quot;},&quot;tooltip&quot;:&quot;Restrained&quot;,&quot;type&quot;:&quot;effects&quot;}\">Restrained</record-link></p><hr /><p><strong>Effect</strong> If used after a Strike, the monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;fa4aaafb84103a08be32200a&quot;,&quot;name&quot;:&quot;Grapple&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Grapple&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Grapple&quot;,&quot;type&quot;:&quot;actions&quot;}\">Grapple</record-link> the creature using the body part it attacked with. This attempt neither applies nor counts toward the creature's multiple attack penalty.</p><p>The monster can instead use Grab and choose one creature it's grabbing or restraining with an appendage that has Grab to automatically extend that condition to the end of the monster's next turn.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "089b3ccf-e873-4042-bc1d-27f0e16d4f59",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ]
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Bestiary",
+     "_id": "66ed8cfbed6e7a8ae3b49211"
+    }
+   },
+   {
+    "push": "data.speeds",
+    "row": {
+     "_id": "0112e61603655eb4ed69cfa6",
+     "name": "Speed",
+     "unidentifiedName": "Speed",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "value": 25,
+      "type": "fly"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "bd71bf2f90ae9d29a3815d2b",
+  "name": "Storm Hag",
+  "why": "\"All covens grant ... all the following spells\": the nine names were lost; Wind Mastery showed an empty \"Custom\" immunity",
+  "ops": [
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "up to 5th: , , , , , , , , and . Individual",
+    "to": "up to 5th: <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6645192348fb3d8b75cc86a&quot;,&quot;name&quot;:&quot;Augury&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Augury&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/augury.webp&quot;},&quot;tooltip&quot;:&quot;Augury&quot;,&quot;type&quot;:&quot;spells&quot;}\">augury</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;46f712ecb1de0af339dd793e&quot;,&quot;name&quot;:&quot;Charm&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Charm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/charm.webp&quot;},&quot;tooltip&quot;:&quot;Charm&quot;,&quot;type&quot;:&quot;spells&quot;}\">charm</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d80c5575b9a7e2453e2fb42e&quot;,&quot;name&quot;:&quot;Clairaudience&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairaudience&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/orb-hand-green.webp&quot;},&quot;tooltip&quot;:&quot;Clairaudience&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairaudience</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0a980eadbc6ccf665a9a3665&quot;,&quot;name&quot;:&quot;Clairvoyance&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairvoyance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/clairvoyance.webp&quot;},&quot;tooltip&quot;:&quot;Clairvoyance&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairvoyance</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f2e947bb9917b849502638d1&quot;,&quot;name&quot;:&quot;Dream Message&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dream Message&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/trades/music-singing-voice-blue.webp&quot;},&quot;tooltip&quot;:&quot;Dream Message&quot;,&quot;type&quot;:&quot;spells&quot;}\">dream message</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8941b7a86d75ce87f2bc612d&quot;,&quot;name&quot;:&quot;Illusory Disguise&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Disguise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/illusory-disguise.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Disguise&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory disguise</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d06db9937d258e39e8ce2058&quot;,&quot;name&quot;:&quot;Illusory Scene&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Scene&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/environment/wilderness/cave-entrance-vulcano.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Scene&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory scene</record-link></em>, prying eye, and <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8631ebbc6ff79bce72a97b3b&quot;,&quot;name&quot;:&quot;Talking Corpse&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Talking Corpse&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/talking-corpse.webp&quot;},&quot;tooltip&quot;:&quot;Talking Corpse&quot;,&quot;type&quot;:&quot;spells&quot;}\">talking corpse</record-link></em>. Individual",
+    "reason": "Links the conversion lost, name and all"
+   },
+   {
+    "remove": "data.actions[Wind Mastery].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Frightening Rant",
+  "why": "\"While frightened by this rant, creatures take a -2 status penalty to Strength-based damage rolls against the skelm, but gain a +2 status bonus to those rolls against other creatures\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/sonic/scream-wail-shout-teal.webp",
+   "description": "<p>While you're frightened by the skelm's rant, you take a -2 status penalty to Strength-based damage rolls against the skelm, but gain a +2 status bonus to those rolls against other creatures.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "damagePenalty-status",
+     "field": "str",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "self:condition:frightened",
+       "target:trait:skelm"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "field": "str",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "self:condition:frightened",
+       {
+        "not": "target:trait:skelm"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "6e61dbe85e6c400416478c66",
+  "name": "Street Skelm",
+  "why": "\"he increases the number of damage dice by one\": the extra die never resolved on a creature's Strike; Frightening Rant's damage changes had nothing to apply",
+  "ops": [
+   {
+    "remove": "data.actions[Punishing Strike].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Punishing Strike].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6",
+     "predicate": [
+      "punishing-strike",
+      {
+       "or": [
+        "item:slug:fist",
+        "item:slug:rock"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Punishing Strike].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d10",
+     "predicate": [
+      "punishing-strike",
+      "item:slug:antler"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Punishing Strike].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d4",
+     "predicate": [
+      "punishing-strike",
+      "item:slug:staff"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Frightening Rant].data.effects",
+    "row": {
+     "name": "Frightening Rant"
+    }
+   }
+  ]
+ },
+ {
+  "id": "44f4bcc74ca7006512266464",
+  "name": "Strix Kinmate",
+  "why": "\"a +1d6 status bonus to damage rolls\": it was untyped",
+  "ops": [
+   {
+    "set": "data.actions[Strix Vengeance].data.modifiers[0].data.modifierType",
+    "to": "status"
+   }
+  ]
+ },
+ {
+  "id": "5f43785538f9a4ace7c88935",
+  "name": "Sumbreiva",
+  "why": "\"The sumbreiva's huntblade deals an additional 2d8 damage\": the shadow whip did too",
+  "ops": [
+   {
+    "set": "data.actions[Huntblade Brutality].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:sumbreiva-huntblade",
+     {
+      "or": [
+       "target:condition:drained",
+       "target:condition:off-guard",
+       "target:condition:frightened"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Raise Shields",
+  "why": "\"The troop raises steel shields, with the effects of Raise a Shield\"; AC 29 with shields raised",
+  "record": {
+   "portrait": "/icons/fantasy/equipment/shield/heater-steel-gray.webp",
+   "description": "<p>You gain a +2 circumstance bonus to AC until the start of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "af7ac4eeb3550b80f264b25d",
+  "name": "Terra-Cotta Garrison",
+  "why": "\"29 with shields raised\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Raise Shields].data.effects",
+    "row": {
+     "name": "Raise Shields"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Raise a Shield (Steel Shield)",
+  "why": "\"you gain its listed circumstance bonus to AC\"; AC 26 with its shield raised",
+  "record": {
+   "portrait": "/icons/fantasy/equipment/shield/heater-steel-grey.webp",
+   "description": "<p>You gain a +2 circumstance bonus to AC until the start of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "0c760a76d3fb803f6e26184a",
+  "name": "Terra-Cotta Soldier",
+  "why": "\"26 with shield raised\": the effect it linked is a character's and gives a creature nothing",
+  "ops": [
+   {
+    "unlink": "data.actions[Raise a Shield].data.description",
+    "find": "Effect: Raise a Shield"
+   },
+   {
+    "button": "data.actions[Raise a Shield].data.description",
+    "find": "Effect: Raise a Shield",
+    "kind": "link",
+    "type": "effects",
+    "name": "Raise a Shield (Steel Shield)"
+   }
+  ]
+ },
+ {
+  "id": "00fb8d1b9e170d17d09861aa",
+  "name": "Terror Bird",
+  "why": "\"the target takes 1 bleed damage. This bleed damage increases to 1d4 bleed on a critical hit\" and only \"On a successful beak Strike\": every Strike dealt 1d4",
+  "ops": [
+   {
+    "set": "data.actions[Tearing Clutch].data.modifiers[0].data.value",
+    "to": "1 bleed-persistent"
+   },
+   {
+    "set": "data.actions[Tearing Clutch].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:beak",
+     {
+      "not": "check:outcome:critical-success"
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Tearing Clutch].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d4 bleed-persistent",
+     "critical": true,
+     "predicate": [
+      "item:slug:beak"
+     ]
+    }
+   },
+   {
+    "button": "data.actions[Tearing Clutch].data.description",
+    "find": "1 bleed",
+    "kind": "damage",
+    "damageKind": "persistent",
+    "formula": "1 bleed"
+   },
+   {
+    "button": "data.actions[Tearing Clutch].data.description",
+    "find": "1d4 bleed",
+    "kind": "damage",
+    "damageKind": "persistent",
+    "formula": "1d4 bleed"
+   }
+  ]
+ },
+ {
+  "id": "524073445abb02432658fbac",
+  "name": "Thanatotic Titan",
+  "why": "\"throws it, making a ranged Strike\"",
+  "ops": [
+   {
+    "set": "data.attacks[Rock].data.weaponType",
+    "to": "Ranged"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Drink Abundance",
+  "why": "\"becomes waterlogged ... its Speed is reduced to 10 feet\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/water/water-drop-swirl-blue.webp",
+   "description": "<p>You're waterlogged: you can use your spit Strike, Expel Wave, and Deluge, but your Speed is reduced to 10 feet.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "value": 15
+    }
+   ]
+  }
+ },
+ {
+  "id": "db2a1bb9223fba3bd00fb3b2",
+  "name": "Tiddalik",
+  "why": "\"While waterlogged ... its Speed is reduced to 10 feet\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Drink Abundance].data.effects",
+    "row": {
+     "name": "Drink Abundance"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8ec4abc62f6c08b20a846864",
+  "name": "Tikbalang",
+  "why": "\"a -2 circumstance penalty to ... their Will DC against checks to Lie to them\": only the saves were there (Lie is rolled against Perception)",
+  "ops": [
+   {
+    "push": "data.actions[Believe the Lie].data.modifiers",
+    "row": {
+     "type": "saveDCPenalty",
+     "modifierType": "circumstance",
+     "field": "perception",
+     "value": 2,
+     "predicate": [
+      "action:lie"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "d7e06b7d91526851f194f79d",
+  "name": "Tomb Giant",
+  "why": "\"+4 circumstance bonus to its AC against the triggering attack or to any defense against the falling rock\" covers saves too",
+  "ops": [
+   {
+    "push": "data.actions[Catch Rock].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 4,
+     "predicate": [
+      "catch-rock"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "1a95c451ab6d30b935f89340",
+  "name": "Triumph Siktempora",
+  "why": "\"can always roll Dimension of Time Lore for initiative. When it does, it gains a +2 circumstance bonus\": it waited on an option nothing sets",
+  "ops": [
+   {
+    "set": "data.actions[Temporal Sense].data.modifiers[0].data.predicate",
+    "to": [
+     "check:statistic:dimension-of-time-lore"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "75290972159cc22e34a2279b",
+  "name": "Tzitzimitl",
+  "why": "\"the tzitzimitl gains 20 temporary Hit Points\" had no roll",
+  "ops": [
+   {
+    "button": "data.actions[Drain Life].data.description",
+    "find": "20 temporary Hit Points",
+    "kind": "heal",
+    "formula": "20 temp"
+   }
+  ]
+ },
+ {
+  "id": "eae5ad2da46e3befb1909ee5",
+  "name": "Umasi",
+  "why": "\"they don't take damage from either vitality or void damage\" gave nothing",
+  "ops": [
+   {
+    "push": "data.actions[Immortal Flesh].data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Vitality",
+     "value": ""
+    }
+   },
+   {
+    "push": "data.actions[Immortal Flesh].data.modifiers",
+    "row": {
+     "type": "immunity",
+     "modifierType": "none",
+     "field": "Void",
+     "value": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "3bb1a9504b29e977db5a4c72",
+  "name": "Underworld Dragon (Adult, Spellcaster)",
+  "why": "The jaws deal \"2d6 fire damage if not Countered by Water\": they never did; \"The dragon's claws are infused with adamantine\"",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Water].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 fire",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-water"
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd97695a6e96862af3b7a7a0",
+  "name": "Underworld Dragon (Adult)",
+  "why": "The jaws deal \"2d6 fire damage if not Countered by Water\": they never did; \"The dragon's claws are infused with adamantine\"",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Water].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "2d6 fire",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-water"
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   }
+  ]
+ },
+ {
+  "id": "663355cfd36d108234bf4a17",
+  "name": "Underworld Dragon (Ancient, Spellcaster)",
+  "why": "The jaws deal \"3d6 fire damage if not Countered by Water\": they never did; \"The dragon's claws are infused with adamantine\"",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Water].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "3d6 fire",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-water"
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8f4272aeae92760d8241f363",
+  "name": "Underworld Dragon (Ancient)",
+  "why": "The jaws deal \"3d6 fire damage if not Countered by Water\": they never did; \"The dragon's claws are infused with adamantine\"",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Water].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "3d6 fire",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-water"
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   }
+  ]
+ },
+ {
+  "id": "e71d7ddb699adb2a020206f4",
+  "name": "Underworld Dragon (Young, Spellcaster)",
+  "why": "The jaws deal \"1d6 fire damage if not Countered by Water\": they never did; \"The dragon's claws are infused with adamantine\"",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Water].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6 fire",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-water"
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   }
+  ]
+ },
+ {
+  "id": "254f0b2100b08930b9afd69a",
+  "name": "Underworld Dragon (Young)",
+  "why": "The jaws deal \"1d6 fire damage if not Countered by Water\": they never did; \"The dragon's claws are infused with adamantine\"",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Water].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6 fire",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-water"
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.attacks[Claw].data.material",
+    "to": {
+     "type": "adamantine"
+    }
+   }
+  ]
+ }
+]

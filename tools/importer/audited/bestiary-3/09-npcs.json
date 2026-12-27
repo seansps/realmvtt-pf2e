@@ -1,0 +1,709 @@
+[
+ {
+  "new": "effects",
+  "name": "Extend Vines",
+  "why": "\"With limbs extended, the vine leshy has a 10-foot reach. The leshy can't use weapons that already have reach in this way\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/nature/plant-sprout-hands-vines.webp",
+   "description": "<p>Your arms are extended: you have a 10-foot reach.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "weaponTrait",
+     "value": "Reach-10",
+     "data": {
+      "predicate": [
+       {
+        "nor": [
+         "item:trait:reach",
+         "item:trait:thrown"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "53d3fc01441151284aef960f",
+  "name": "Vine Leshy",
+  "why": "\"With limbs extended, the vine leshy has a 10-foot reach\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Extend Vines].data.effects",
+    "row": {
+     "name": "Extend Vines"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Resonance (Water)",
+  "why": "\"a +1 status bonus to attack and damage rolls for effects with the water trait\": the aura gave nothing",
+  "from": "578d58b19a75f50a523e71c8",
+  "record": {
+   "description": "<p>A creature in the area gains a +1 status bonus to attack and damage rolls for effects with the water trait; a creature with the elemental and water traits gains this bonus to all attack and damage rolls.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           "self:trait:water"
+          ]
+         },
+         "item:trait:water"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-status",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         {
+          "and": [
+           "self:trait:elemental",
+           "self:trait:water"
+          ]
+         },
+         "item:trait:water"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Resonance (Water)",
+  "why": "Each wisp's resonance is its own element's",
+  "from": "578d58b19a75f50a523e71c8",
+  "record": {
+   "description": "<p><strong>Aura</strong> 30 feet; affects all creatures</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#2CD826",
+      "faction": "all",
+      "effectId": "e4c0b095bb5d7a15f79202f9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "db56558b0bdef418d1fbd007",
+  "name": "Water Wisp",
+  "why": "\"effects with the water trait\": the aura gave nothing; \"a critical failure on a check to Aid\": it changed every check",
+  "ops": [
+   {
+    "mend": "data.actions[Resonance].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;578d58b19a75f50a523e71c8&quot;,&quot;name&quot;:&quot;Aura: Resonance&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;3d545fac997d09f5e5b89bc5&quot;,&quot;name&quot;:&quot;Aura: Resonance (Water)&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Aura: Resonance (Water)&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/symbols/elements-air-earth-fire-water.webp&quot;},&quot;tooltip&quot;:&quot;Aura: Resonance (Water)&quot;,&quot;type&quot;:&quot;effects&quot;}\">Aura: Resonance (Water)</record-link>",
+    "reason": "The aura's own effect for this element"
+   },
+   {
+    "set": "data.actions[In Concert].data.modifiers[0].data.predicate",
+    "to": [
+     "action:aid"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Change Shape (Giant Bat)",
+  "why": "\"Giant Bat: Speed 15 feet, fly 30 feet\"",
+  "record": {
+   "portrait": "/icons/fantasy/creatures/mammals/bat-giant-tattered-purple.webp",
+   "description": "<p>You're a giant bat: your Speed is 15 feet and your fly Speed is 30 feet, and you lose your weapon Strikes.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty",
+     "value": 10
+    },
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": 30
+    }
+   ]
+  }
+ },
+ {
+  "id": "2c1ec7adca413f0eae4485ed",
+  "name": "Werebat",
+  "why": "\"Giant Bat: Speed 15 feet, fly 30 feet\" waited on an option nothing sets; \"no fly Speed\" in human shape alone: its own fly Speed was missing (25 feet in the other conversion)",
+  "ops": [
+   {
+    "set": "data.actions[Change Shape].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Change Shape].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Change Shape].data.effects",
+    "row": {
+     "name": "Change Shape (Giant Bat)"
+    }
+   },
+   {
+    "push": "data.speeds",
+    "row": {
+     "_id": "6bcfa070a585a87fef2449aa",
+     "name": "Speed",
+     "unidentifiedName": "Speed",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "value": 25,
+      "type": "fly"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "bbc0cff75e9dc83affa7dc0d",
+  "name": "Werecrocodile",
+  "why": "\"makes a jaws Strike with a +2 circumstance bonus to the attack roll\" had no modifier, and no jaws Strike (\"jaws +10/+5/+0, Damage 2d6+4 piercing\"); Aquatic Ambush uses \"its swim Speed\", which was missing (25 feet in the other conversion)",
+  "ops": [
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "78b324568d768cee9e268ec8",
+     "name": "Jaws",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Grab)",
+      "bonus": 10,
+      "strike1": "Strike +10",
+      "strike2": "+5 (MAP -5)",
+      "strike3": "+0 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "0ba34e827abbc0ee04dab7f2",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "2d6+4",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (2d6+4 piercing) damage",
+      "damage": "2d6+4 piercing",
+      "damageTooltip": "Roll 2d6+4 piercing damage",
+      "traits": [
+       "Unarmed"
+      ],
+      "attackEffects": [
+       "Grab"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.actions[Twisting Thrash].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "twisting-thrash",
+      "item:slug:jaws"
+     ]
+    }
+   },
+   {
+    "push": "data.speeds",
+    "row": {
+     "_id": "f12b03c877d8796826e2d938",
+     "name": "Speed",
+     "unidentifiedName": "Speed",
+     "recordType": "records",
+     "identified": true,
+     "data": {
+      "value": 25,
+      "type": "swim"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "6e1f4ca42e39385518649cd3",
+  "name": "Wihsaak",
+  "why": "\"with the effects of ethereal jaunt except that\"",
+  "ops": [
+   {
+    "mend": "data.actions[Skip Between].data.description",
+    "find": "effects of  except",
+    "to": "effects of <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;80d3040b72fa5f9f0620d839&quot;,&quot;name&quot;:&quot;Ethereal Jaunt&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Ethereal Jaunt&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/etheral-jaunt.webp&quot;},&quot;tooltip&quot;:&quot;Ethereal Jaunt&quot;,&quot;type&quot;:&quot;spells&quot;}\">ethereal jaunt</record-link></em> except",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "f923bae5af6057f38b38873b",
+  "name": "Winter Hag",
+  "why": "\"All covens grant ... all the following spells\": the nine names were lost; so was solid fog, which her coven spells list",
+  "ops": [
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "up to 5th: , , , , , , , , and . Individual",
+    "to": "up to 5th: <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;a6645192348fb3d8b75cc86a&quot;,&quot;name&quot;:&quot;Augury&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Augury&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/augury.webp&quot;},&quot;tooltip&quot;:&quot;Augury&quot;,&quot;type&quot;:&quot;spells&quot;}\">augury</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;46f712ecb1de0af339dd793e&quot;,&quot;name&quot;:&quot;Charm&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Charm&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/charm.webp&quot;},&quot;tooltip&quot;:&quot;Charm&quot;,&quot;type&quot;:&quot;spells&quot;}\">charm</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d80c5575b9a7e2453e2fb42e&quot;,&quot;name&quot;:&quot;Clairaudience&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairaudience&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/magic/light/orb-hand-green.webp&quot;},&quot;tooltip&quot;:&quot;Clairaudience&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairaudience</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;0a980eadbc6ccf665a9a3665&quot;,&quot;name&quot;:&quot;Clairvoyance&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Clairvoyance&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/clairvoyance.webp&quot;},&quot;tooltip&quot;:&quot;Clairvoyance&quot;,&quot;type&quot;:&quot;spells&quot;}\">clairvoyance</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f2e947bb9917b849502638d1&quot;,&quot;name&quot;:&quot;Dream Message&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Dream Message&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/skills/trades/music-singing-voice-blue.webp&quot;},&quot;tooltip&quot;:&quot;Dream Message&quot;,&quot;type&quot;:&quot;spells&quot;}\">dream message</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8941b7a86d75ce87f2bc612d&quot;,&quot;name&quot;:&quot;Illusory Disguise&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Disguise&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/illusory-disguise.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Disguise&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory disguise</record-link></em>, <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;d06db9937d258e39e8ce2058&quot;,&quot;name&quot;:&quot;Illusory Scene&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Illusory Scene&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/environment/wilderness/cave-entrance-vulcano.webp&quot;},&quot;tooltip&quot;:&quot;Illusory Scene&quot;,&quot;type&quot;:&quot;spells&quot;}\">illusory scene</record-link></em>, prying eye, and <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;8631ebbc6ff79bce72a97b3b&quot;,&quot;name&quot;:&quot;Talking Corpse&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Talking Corpse&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/talking-corpse.webp&quot;},&quot;tooltip&quot;:&quot;Talking Corpse&quot;,&quot;type&quot;:&quot;spells&quot;}\">talking corpse</record-link></em>. Individual",
+    "reason": "Links the conversion lost, name and all"
+   },
+   {
+    "mend": "data.actions[Coven].data.description",
+    "find": "Howling Blizzard, , and",
+    "to": "Howling Blizzard, <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;98a7db8685d5dc61ec58899b&quot;,&quot;name&quot;:&quot;Solid Fog&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Solid Fog&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/solid-fog.webp&quot;},&quot;tooltip&quot;:&quot;Solid Fog&quot;,&quot;type&quot;:&quot;spells&quot;}\">Solid Fog</record-link>, and",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "0b0000eae208c330a26ad2cd",
+  "name": "Wizard Sponge (Toxic Lair)",
+  "why": "\"it deals 1d6 persistent damage\": the button looked for an effect that doesn't exist",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "1d6 Persistent Damage"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6 Persistent Damage",
+    "kind": "damage",
+    "damageKind": "persistent",
+    "formula": "1d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "98e6abe2ce6b562ec43fdbfb",
+  "name": "Wolliped",
+  "why": "\"+2 Circumstance to All Saves vs. Shove and Trip\": it asked for both at once, on a save; both are rolled against its DC",
+  "ops": [
+   {
+    "set": "data.actions[+2 Circumstance to All Saves vs. Shove and Trip].data.modifiers[0].data.type",
+    "to": "saveDCBonus"
+   },
+   {
+    "set": "data.actions[+2 Circumstance to All Saves vs. Shove and Trip].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:shove",
+       "action:trip"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3015a16da21c135c8cab7de7",
+  "name": "Wyrmwraith",
+  "why": "\"the wyrmwraith's AC increases to 43 and they gain 100 temporary Hit Points. They lose their immunity to precision damage\"; \"Their melee Strikes deal slashing and piercing damage, respectively, instead of void damage\"; \"gains 18 temporary Hit Points\"",
+  "ops": [
+   {
+    "set": "data.actions[Ectoplasmic Form].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "self:effect:ectoplasmic-form-physical"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Ectoplasmic Form].data.modifiers[1].data.exceptions",
+    "to": [
+     "force",
+     "ghost-touch",
+     "vitality"
+    ]
+   },
+   {
+    "set": "data.actions[Ectoplasmic Form].data.modifiers[1].data.doubleVs",
+    "to": [
+     "non-magical"
+    ]
+   },
+   {
+    "push": "data.actions[Ectoplasmic Form].data.modifiers",
+    "row": {
+     "type": "armorClassBonus",
+     "modifierType": "none",
+     "field": "ac",
+     "value": 4,
+     "predicate": [
+      "self:effect:ectoplasmic-form-physical"
+     ]
+    }
+   },
+   {
+    "button": "data.actions[Ectoplasmic Form].data.description",
+    "find": "100 temporary Hit Points",
+    "kind": "heal",
+    "formula": "100 temp"
+   },
+   {
+    "button": "data.actions[Drain Life].data.description",
+    "find": "18 temporary Hit Points",
+    "kind": "heal",
+    "formula": "18 temp"
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "3927f810fe4c58b92c66a70e",
+     "name": "Spectral Jaws (Ectoplasmic)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Drain Life)",
+      "bonus": 34,
+      "strike1": "Strike +34",
+      "strike2": "+29 (MAP -5)",
+      "strike3": "+24 (MAP -10)",
+      "damageRolls": [
+       {
+        "_id": "db8d4c2c2be545d455cbbd4c",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "3d12+17",
+         "type": "piercing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (3d12+17 piercing) damage",
+      "damage": "3d12+17 piercing",
+      "damageTooltip": "Roll 3d12+17 piercing damage",
+      "traits": [
+       "Reach-20"
+      ],
+      "attackEffects": [
+       "Drain Life"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   },
+   {
+    "push": "data.attacks",
+    "row": {
+     "_id": "9d0795f853745d82e592ddb2",
+     "name": "Spectral Claw (Ectoplasmic)",
+     "unidentifiedName": "Attack",
+     "recordType": "npc_attacks",
+     "identified": true,
+     "icon": "GiBarbedNails",
+     "portrait": "/icons/fantasy/default-icons/melee.svg",
+     "data": {
+      "weaponType": "Melee",
+      "attackEffectsLabel": "(plus Divine Dispelling and Drain Life)",
+      "bonus": 34,
+      "strike1": "Strike +34",
+      "strike2": "+30 (MAP -4)",
+      "strike3": "+26 (MAP -8)",
+      "damageRolls": [
+       {
+        "_id": "bab65c4d3bf004dbe16f3a3f",
+        "name": "Damage",
+        "unidentifiedName": "Damage",
+        "recordType": "damageRolls",
+        "identified": true,
+        "data": {
+         "formula": "3d8+17",
+         "type": "slashing",
+         "category": ""
+        }
+       }
+      ],
+      "critical": "Critical",
+      "criticalTooltip": "Roll 2 * (3d8+17 slashing) damage",
+      "damage": "3d8+17 slashing",
+      "damageTooltip": "Roll 3d8+17 slashing damage",
+      "traits": [
+       "Agile",
+       "Reach-15"
+      ],
+      "attackEffects": [
+       "Divine Dispelling",
+       "Drain Life"
+      ]
+     },
+     "fields": {
+      "strike1": {
+       "hidden": false
+      },
+      "strike2": {
+       "hidden": false
+      },
+      "strike3": {
+       "hidden": false
+      },
+      "critical": {
+       "hidden": false
+      },
+      "damage": {
+       "hidden": false
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "60ce436481c363e9b1fcb38b",
+  "name": "Ximtal",
+  "why": "\"Stage 1 creature loses one sense determined randomly\" was missing, so every stage was one too far; \"with the effects of ethereal jaunt except that\"",
+  "ops": [
+   {
+    "set": "data.actions[Sensory Fever].data.affliction.stages",
+    "to": [
+     {
+      "text": "creature loses one sense determined randomly: taste, smell, hearing, or sight (1 day)",
+      "damage": [],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "creature loses an additional sense from the stage 1 list (1 day)",
+      "damage": [],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "creature loses an additional sense from the stage 1 list (1 day)",
+      "damage": [],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "creature loses the last sense from the stage 1 list and any special senses, such as tremorsense or lifesense (1 day)",
+      "damage": [],
+      "conditions": [],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "all lost senses are permanent unless restored via Sound Body or a similar effect.",
+      "damage": [],
+      "conditions": [],
+      "interval": null
+     }
+    ]
+   },
+   {
+    "mend": "data.actions[Skip Between].data.description",
+    "find": "effects of  except",
+    "to": "effects of <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;80d3040b72fa5f9f0620d839&quot;,&quot;name&quot;:&quot;Ethereal Jaunt&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Ethereal Jaunt&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/etheral-jaunt.webp&quot;},&quot;tooltip&quot;:&quot;Ethereal Jaunt&quot;,&quot;type&quot;:&quot;spells&quot;}\">ethereal jaunt</record-link></em> except",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "b39a253bfe9810b04c267cda",
+  "name": "Xiuh Couatl",
+  "why": "\"a gout of flame and lightning\": the breath's button had raw code",
+  "ops": [
+   {
+    "unlink": "data.actions[Breath Weapon].data.description",
+    "find": "5d8[electricity],5d8 fire"
+   },
+   {
+    "mend": "data.actions[Breath Weapon].data.description",
+    "find": "5d8[electricity],5d8 fire",
+    "to": "5d8 electricity and 5d8 fire",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Breath Weapon].data.description",
+    "find": "5d8 electricity and 5d8 fire",
+    "kind": "damage",
+    "formula": "5d8 electricity + 5d8 fire"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Tilt Scales",
+  "why": "\"gains resistance 10 to physical damage, but its Speeds are reduced to 10 feet\"",
+  "record": {
+   "portrait": "/icons/fantasy/commodities/leather/scales-brown.webp",
+   "description": "<p>You have resistance 10 to physical damage, but your Speeds are reduced to 10 feet.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "physical 10"
+    },
+    {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "value": 25
+    }
+   ]
+  }
+ },
+ {
+  "id": "649bcd9cdb7ef747bd5feada",
+  "name": "Zetogeki",
+  "why": "\"its Speeds are reduced to 10 feet\" was missing; \"it channels any stored kinetic energy into the next Strike ... an additional 2d8 damage\" waited on an option nothing sets",
+  "ops": [
+   {
+    "remove": "data.actions[Tilt Scales].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Tilt Scales].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Tilt Scales].data.predicateValue",
+    "to": "tilt-scales-channel-energy"
+   },
+   {
+    "push": "data.actions[Tilt Scales].data.effects",
+    "row": {
+     "name": "Tilt Scales"
+    }
+   }
+  ]
+ },
+ {
+  "id": "52d37fae25c03f4274548def",
+  "name": "Zombie Dragon",
+  "why": "\"a wave of fetid viscera\": the breath's button had raw code",
+  "ops": [
+   {
+    "unlink": "data.actions[Breath Weapon].data.description",
+    "find": "5d6[bludgeoning],5d6 poison"
+   },
+   {
+    "mend": "data.actions[Breath Weapon].data.description",
+    "find": "5d6[bludgeoning],5d6 poison",
+    "to": "5d6 bludgeoning and 5d6 poison",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Breath Weapon].data.description",
+    "find": "5d6 bludgeoning and 5d6 poison",
+    "kind": "damage",
+    "formula": "5d6 bludgeoning + 5d6 poison"
+   }
+  ]
+ },
+ {
+  "id": "809f0118e64d7697b15bd72f",
+  "name": "Zuishin",
+  "why": "Its longbow was a melee Strike with no range",
+  "ops": [
+   {
+    "set": "data.attacks[Composite Longbow].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.attacks[Composite Longbow].data.traits",
+    "to": [
+     "Deadly-d10",
+     "Magical",
+     "Reload-0",
+     "Volley-30",
+     "Range Increment 100"
+    ]
+   }
+  ]
+ }
+]

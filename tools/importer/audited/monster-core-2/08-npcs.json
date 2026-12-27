@@ -246,7 +246,7 @@
  {
   "id": "d6596e49e7125105b792cc5c",
   "name": "Jyoti",
-  "why": "Its innate spells had DC 0 and attack +0; Breath of Burning Life gives its DC, 28",
+  "why": "Its innate spells had DC 0 and attack +0; Breath of Burning Life gives its DC, 28; \"Any weapon a jyoti wields becomes a Flaming Ghost Touch weapon\" gave nothing",
   "ops": [
    {
     "set": "data.spells[0].data.dc",
@@ -255,6 +255,30 @@
    {
     "set": "data.spells[0].data.mod",
     "to": 20
+   },
+   {
+    "push": "data.actions[Infuse Weapons].data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "field": "",
+     "modifierType": "none",
+     "value": "Flaming",
+     "predicate": [
+      "item:slug:flaming-ghost-touch-longspear"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Infuse Weapons].data.modifiers",
+    "row": {
+     "type": "weaponRune",
+     "field": "",
+     "modifierType": "none",
+     "value": "Ghost Touch",
+     "predicate": [
+      "item:slug:flaming-ghost-touch-longspear"
+     ]
+    }
    }
   ]
  },

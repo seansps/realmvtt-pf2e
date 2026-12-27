@@ -533,8 +533,15 @@
  {
   "id": "f1943f96f938227f36b541b7",
   "name": "Sabosan",
-  "why": "The jaws' bleed damage is persistent",
+  "why": "The jaws' bleed damage is persistent; Powerful Charge makes a claw Strike",
   "ops": [
+   {
+    "set": "data.actions[Powerful Charge].data.modifiers[0].data.predicate",
+    "to": [
+     "powerful-charge",
+     "item:slug:claw"
+    ]
+   },
    {
     "set": "data.attacks[Jaws].data.damageRolls[1].data.category",
     "to": "persistent"
@@ -617,6 +624,33 @@
       "action:drain-life"
      ]
     }
+   }
+  ]
+ },
+ {
+  "id": "9398b6e6c5f56f323bb7d5ee",
+  "name": "Sakugami",
+  "why": "\"A sakugami's staff Strikes\"",
+  "ops": [
+   {
+    "set": "data.actions[Fleeting Blossoms].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:staff"
+    ]
+   },
+   {
+    "set": "data.actions[Fleeting Blossoms].data.modifiers[1].data.predicate",
+    "to": [
+     "item:slug:staff",
+     "target:mode:living"
+    ]
+   },
+   {
+    "set": "data.actions[Fleeting Blossoms].data.modifiers[2].data.predicate",
+    "to": [
+     "item:slug:staff",
+     "target:mode:undead"
+    ]
    }
   ]
  },

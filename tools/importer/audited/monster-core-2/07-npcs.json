@@ -1,0 +1,1640 @@
+[
+ {
+  "id": "65094abc90f6983cfbbd0b0b",
+  "name": "Giant Dragonfly",
+  "why": "\"The giant dragonfly attempts an Athletics check against the creature's Reflex DC\"",
+  "ops": [
+   {
+    "button": "data.actions[Clutch].data.description",
+    "find": "Athletics check",
+    "kind": "skill",
+    "skill": "athletics"
+   }
+  ]
+ },
+ {
+  "id": "d0806087586bd7bd83c22843",
+  "name": "Giant Dragonfly Nymph",
+  "why": "\"makes a mandibles Strike with a reach of 10 feet, but the mandibles lose the agile trait\" had no switch",
+  "ops": [
+   {
+    "set": "data.actions[Extend Mandibles].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Extend Mandibles].data.predicateValue",
+    "to": "extend-mandibles"
+   },
+   {
+    "push": "data.actions[Extend Mandibles].data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "Reach-10",
+     "predicate": [
+      "extend-mandibles",
+      "item:slug:mandibles"
+     ],
+     "modifierType": "none"
+    }
+   },
+   {
+    "push": "data.actions[Extend Mandibles].data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "-Agile",
+     "predicate": [
+      "extend-mandibles",
+      "item:slug:mandibles"
+     ],
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1daa81d4424334edc9ee93a8",
+  "name": "Giant Fly",
+  "why": "\"Stage 2 as stage 1\" and \"Stage 4 as stage 3\" had no conditions",
+  "ops": [
+   {
+    "set": "data.actions[Fly Pox].data.affliction.stages[1].conditions",
+    "to": [
+     {
+      "name": "Enfeebled",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Fly Pox].data.affliction.stages[3].conditions",
+    "to": [
+     {
+      "name": "Enfeebled",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "90d17abf39a505220323991d",
+  "name": "Giant Frog",
+  "why": "\"a +4 circumstance bonus to Reflex saves to avoid falling\" waited on an option nothing sets",
+  "ops": [
+   {
+    "set": "data.actions[Sticky Feet].data.modifiers[0].data.predicate",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Sticky Feet].data.modifiers[0].data.active",
+    "to": false
+   }
+  ]
+ },
+ {
+  "id": "ca0e2bb7394d3a82c1a79321",
+  "name": "Giant Mosquito",
+  "why": "\"Stage 3 as stage 2\" had no conditions; the text had raw code",
+  "ops": [
+   {
+    "set": "data.actions[Septic Malaria].data.affliction.stages",
+    "to": [
+     {
+      "text": "Sickened 1 (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Sickened",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "Drained 1 and Sickened 1 (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Drained",
+        "value": 1
+       },
+       {
+        "name": "Sickened",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "as stage 2 (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Drained",
+        "value": 1
+       },
+       {
+        "name": "Sickened",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "Unconscious (1 day)",
+      "damage": [],
+      "conditions": [
+       {
+        "name": "Unconscious",
+        "value": 1
+       }
+      ],
+      "interval": {
+       "value": 1,
+       "unit": "day"
+      }
+     },
+     {
+      "text": "dead",
+      "damage": [],
+      "conditions": [],
+      "interval": null
+     }
+    ]
+   },
+   {
+    "mend": "data.actions[Septic Malaria].data.description",
+    "find": "<strong>Stage 1</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened</record-link>{<record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened 1</record-link>}",
+    "to": "<strong>Stage 1</strong> <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened 1</record-link>",
+    "reason": "raw code after the condition"
+   },
+   {
+    "mend": "data.actions[Septic Malaria].data.description",
+    "find": " and <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened</record-link>{Sickened 1}",
+    "to": " and <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;aef386d8fd3eba9378b6bf78&quot;,&quot;name&quot;:&quot;Sickened&quot;,&quot;recordType&quot;:&quot;effects&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Sickened&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/conditions/sickened.webp&quot;},&quot;tooltip&quot;:&quot;Sickened&quot;,&quot;type&quot;:&quot;effects&quot;}\">Sickened 1</record-link>",
+    "reason": "raw code after the condition"
+   }
+  ]
+ },
+ {
+  "id": "aa67a06501a2349b61e0704a",
+  "name": "Girtablilu Seer",
+  "why": "\"a +1 circumstance bonus to saving throws against non-divine magical effects and a -1 circumstance penalty to saves against divine effects\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Divine Aegis].data.effects",
+    "row": {
+     "name": "Divine Aegis"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Archon's Protection (Resistance 5)",
+  "why": "\"The ally gains resistance 5 to all damage against the triggering damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/skills/cleric/holy-barrier.webp",
+   "description": "<p>You gain resistance 5 to all damage against the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "all-damage 5"
+    }
+   ]
+  }
+ },
+ {
+  "id": "1153bc7640e0841e21b0032a",
+  "name": "Gnokesh",
+  "why": "\"The ally gains resistance 5 to all damage\": the effect's value never worked out; Alluring Knowledge's \"Frequency once per hour\" wasn't counted",
+  "ops": [
+   {
+    "unlink": "data.actions[Archon's Protection].data.description",
+    "find": "Effect: Archon's Protection"
+   },
+   {
+    "button": "data.actions[Archon's Protection].data.description",
+    "find": "Effect: Archon's Protection",
+    "kind": "link",
+    "type": "effects",
+    "name": "Archon's Protection (Resistance 5)"
+   },
+   {
+    "set": "data.actions[Alluring Knowledge].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "PT1H",
+     "value": 1
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Incessant Yammering",
+  "why": "\"On a failure, it takes a -1 status penalty to Perception checks and Will saves for 1 round\"",
+  "record": {
+   "portrait": "/icons/fantasy/spells/distracting-chatter.webp",
+   "description": "<p>You take a –1 status penalty to Perception checks and Will saves.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "perceptionPenalty-status",
+     "value": 1
+    },
+    {
+     "type": "savePenalty-status",
+     "field": "will",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Incessant Yammering",
+  "why": "\"15 feet. A gobmob snake's heads constantly bicker and snipe at one another\"",
+  "record": {
+   "portrait": "/icons/fantasy/spells/distracting-chatter.webp",
+   "description": "<p>15 feet. A non-goblin creature that begins its turn in the aura must attempt a DC 21 Will save.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "15",
+      "color": "#5FA04E",
+      "faction": "all",
+      "effectId": ""
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "d0e9a6bc4ba552e67c52688f",
+  "name": "Gobmob Snake",
+  "why": "\"15 feet\": Incessant Yammering showed no range; \"a -1 status penalty to Perception checks and Will saves for 1 round\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Incessant Yammering].data.effects",
+    "row": {
+     "name": "Aura: Incessant Yammering"
+    }
+   },
+   {
+    "push": "data.actions[Incessant Yammering].data.effects",
+    "row": {
+     "name": "Incessant Yammering"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bb63c7bcd77ec964abe99d34",
+  "name": "Golem",
+  "why": "\"a -2 circumstance penalty to checks made using Wisdom, including Will saves. While uncontrollable, the golem loses its immunity to sleep\" had no switch, and it stayed immune to confused and controlled",
+  "ops": [
+   {
+    "set": "data.actions[Day of Rest].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Day of Rest].data.predicateValue",
+    "to": "uncontrollable"
+   },
+   {
+    "set": "data.actions[Day of Rest].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "uncontrollable"
+     }
+    ]
+   },
+   {
+    "push": "data.actions[Day of Rest].data.modifiers",
+    "row": {
+     "type": "allPenalty",
+     "modifierType": "circumstance",
+     "field": "wis",
+     "value": 2,
+     "predicate": [
+      "uncontrollable"
+     ]
+    }
+   },
+   {
+    "set": "data.actions[Faithful].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "uncontrollable"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Faithful].data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "not": "uncontrollable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "961edaf7a5afa8f8a99b4c51",
+  "name": "Graveknight Captain",
+  "why": "\"access to the critical specialization effects of any weapons it wields\" needs the weapons' groups",
+  "ops": [
+   {
+    "set": "data.attacks[Warhammer].data.group",
+    "to": "hammer"
+   },
+   {
+    "set": "data.attacks[Fist].data.group",
+    "to": "brawling"
+   }
+  ]
+ },
+ {
+  "id": "5d4f983e8a79a4f878fc5a8d",
+  "name": "Graveknight Champion",
+  "why": "\"access to the critical specialization effects of any weapons it wields\" needs the weapons' groups; \"gains the effects of ... a greater flaming weapon rune\": only its fist dealt fire damage",
+  "ops": [
+   {
+    "set": "data.attacks[Greatpick].data.group",
+    "to": "pick"
+   },
+   {
+    "set": "data.attacks[Fist].data.group",
+    "to": "brawling"
+   },
+   {
+    "set": "data.attacks[Composite Shortbow].data.group",
+    "to": "bow"
+   },
+   {
+    "push": "data.actions[Ruinous Weapons].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "value": "1d6 fire",
+     "predicate": [
+      {
+       "not": "item:slug:fist"
+      }
+     ],
+     "modifierType": "none",
+     "field": "all"
+    }
+   },
+   {
+    "push": "data.actions[Ruinous Weapons].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "value": "2d10 fire-persistent",
+     "predicate": [
+      "check:outcome:critical-success"
+     ],
+     "modifierType": "none",
+     "field": "all"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4f5190cf2ae350d8d2276000",
+  "name": "Graveknight Warmaster",
+  "why": "\"access to the critical specialization effects of any weapons it wields\" needs the weapons' groups; \"gains the effects of the ... greater shock weapon runes\": no Strike dealt electricity damage",
+  "ops": [
+   {
+    "set": "data.attacks[War Flail].data.group",
+    "to": "flail"
+   },
+   {
+    "set": "data.attacks[Fist].data.group",
+    "to": "brawling"
+   },
+   {
+    "set": "data.attacks[Heavy Crossbow].data.group",
+    "to": "crossbow"
+   },
+   {
+    "push": "data.actions[Ruinous Weapons].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "value": "1d6 electricity",
+     "modifierType": "none",
+     "field": "all"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7fcb28e823366498e245731f",
+  "name": "Green Man",
+  "why": "\"30 temporary Hit Points\": its button gave none",
+  "ops": [
+   {
+    "unlink": "data.actions[Absorb Magic].data.description",
+    "find": "30 temporary Hit Points"
+   },
+   {
+    "button": "data.actions[Absorb Magic].data.description",
+    "find": "30 temporary Hit Points",
+    "kind": "heal",
+    "formula": "30 temp"
+   }
+  ]
+ },
+ {
+  "id": "d0da50b9f0faf4fd09265190",
+  "name": "Grimple",
+  "why": "Its rock listed itself as an extra effect",
+  "ops": [
+   {
+    "set": "data.attacks[Rock].data.attackEffects",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Rock].data.attackEffectsLabel",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "964de425d4e57cb9fd304683",
+  "name": "Grodair",
+  "why": "Its tentacle lists Knockdown, which it didn't have",
+  "ops": [
+   {
+    "push": "data.actions",
+    "row": {
+     "name": "Knockdown",
+     "recordType": "actions",
+     "identified": true,
+     "unidentifiedName": "Unidentified Action",
+     "data": {
+      "type": "action",
+      "actions": "oneAction",
+      "actionType": "action",
+      "actionCategory": "offensive",
+      "description": "<p><strong>Requirements</strong> The monster's last action was a successful Strike that lists Knockdown in its damage entry</p><hr /><p><strong>Effect</strong> The monster attempts to <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;f7051d7775e62bc7d2f69353&quot;,&quot;name&quot;:&quot;Trip&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Trip&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/default-icons/action.svg&quot;},&quot;tooltip&quot;:&quot;Trip&quot;,&quot;type&quot;:&quot;actions&quot;}\">Trip</record-link> the creature. This attempt neither applies nor counts toward the monster's multiple attack penalty.</p>",
+      "traits": [],
+      "traitsList": []
+     },
+     "portrait": "/icons/fantasy/actions/OneAction.webp",
+     "fields": {
+      "actions": {
+       "hidden": false
+      }
+     },
+     "category": "Pathfinder Monster Core",
+     "_id": "a41b8add40521c4d4c764d81"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Rapid Evolution",
+  "why": "\"changes both the hadrinnex's energy damage resistance and the damage of its energy ray to that type\"; \"The hadrinnex's physical damage resistance ... change to the triggering type\"",
+  "record": {
+   "portrait": "/icons/fantasy/unarmed-attacks/pincer.webp",
+   "description": "<p>Your husk and energy gland are configured to these damage types: you gain resistance 15 to each, and use your weapon arm and energy ray Strikes of those types.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.rapidEvolutionHusk",
+     "valueType": "object",
+     "value": {
+      "prompt": "Husk (physical damage)",
+      "choices": [
+       {
+        "label": "Bludgeoning",
+        "value": "bludgeoning"
+       },
+       {
+        "label": "Piercing",
+        "value": "piercing"
+       },
+       {
+        "label": "Slashing",
+        "value": "slashing"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.rapidEvolutionGland",
+     "valueType": "object",
+     "value": {
+      "prompt": "Energy gland",
+      "choices": [
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Force",
+        "value": "force"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "value": "@record.data.effects.rapidEvolutionHusk 15"
+    },
+    {
+     "type": "resistance",
+     "value": "@record.data.effects.rapidEvolutionGland 15"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Vent Energy",
+  "why": "\"making its weapon arm Strikes deal an extra 2d6 energy damage for 1 minute\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/lightning/arcane-lightning-orbs.webp",
+   "description": "<p>Your weapon arm Strikes deal an extra 2d6 energy damage.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.ventEnergyType",
+     "valueType": "object",
+     "value": {
+      "prompt": "Energy gland's damage type?",
+      "choices": [
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       },
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Force",
+        "value": "force"
+       },
+       {
+        "label": "Void",
+        "value": "void"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "value": "2d6 @record.data.effects.ventEnergyType",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "item:slug:weapon-arm-bludgeoning",
+         "item:slug:weapon-arm-piercing",
+         "item:slug:weapon-arm-slashing"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "b11d471aa5d9dbf8b3feb863",
+  "name": "Hadrinnex",
+  "why": "\"changes ... the damage of its energy ray to that type\", \"Weapon arm Strikes gain an additional trait depending on the current damage type\": its Strikes had no type, its resistances were raw code, and every Strike rolled an extra die",
+  "ops": [
+   {
+    "remove": "data.actions[Rapid Evolution].data.modifiers[3]"
+   },
+   {
+    "remove": "data.actions[Rapid Evolution].data.modifiers[2]"
+   },
+   {
+    "remove": "data.actions[Rapid Evolution].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Rapid Evolution].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Rapid Evolution].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Rapid Evolution].data.effects",
+    "row": {
+     "name": "Rapid Evolution"
+    }
+   },
+   {
+    "push": "data.actions[Rapid Evolution].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "",
+     "value": "bludgeoning 15",
+     "predicate": [
+      {
+       "not": "self:effect:rapid-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Rapid Evolution].data.modifiers",
+    "row": {
+     "type": "resistance",
+     "modifierType": "none",
+     "field": "",
+     "value": "sonic 15",
+     "predicate": [
+      {
+       "not": "self:effect:rapid-evolution"
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.attacks",
+    "to": [
+     {
+      "_id": "f95afa72ae6355c9238431cb",
+      "name": "Weapon Arm (Bludgeoning)",
+      "unidentifiedName": "Attack",
+      "recordType": "npc_attacks",
+      "identified": true,
+      "icon": "GiBarbedNails",
+      "portrait": "/icons/fantasy/features/classes/gymnast-style.webp",
+      "data": {
+       "weaponType": "Melee",
+       "attackEffectsLabel": "",
+       "bonus": 20,
+       "strike1": "Strike +20",
+       "strike2": "+15 (MAP -5)",
+       "strike3": "+10 (MAP -10)",
+       "damageRolls": [
+        {
+         "_id": "f869dfeaec4ee6ff6a1ba004",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "damageRolls",
+         "identified": true,
+         "data": {
+          "formula": "2d8 + 9",
+          "type": "bludgeoning",
+          "category": ""
+         }
+        }
+       ],
+       "critical": "Critical",
+       "criticalTooltip": "Roll 2 * (2d8 + 9 bludgeoning) damage",
+       "damage": "2d8 + 9 bludgeoning",
+       "damageTooltip": "Roll 2d8 + 9 bludgeoning damage",
+       "traits": [
+        "Reach-10",
+        "Shove"
+       ],
+       "attackEffects": [],
+       "description": "<p>See Rapid Evolution</p>"
+      },
+      "fields": {
+       "strike1": {
+        "hidden": false
+       },
+       "strike2": {
+        "hidden": false
+       },
+       "strike3": {
+        "hidden": false
+       },
+       "critical": {
+        "hidden": false
+       },
+       "damage": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "a8598afd92a498e2b8c99306",
+      "name": "Weapon Arm (Piercing)",
+      "unidentifiedName": "Attack",
+      "recordType": "npc_attacks",
+      "identified": true,
+      "icon": "GiBarbedNails",
+      "portrait": "/icons/fantasy/features/classes/gymnast-style.webp",
+      "data": {
+       "weaponType": "Melee",
+       "attackEffectsLabel": "",
+       "bonus": 20,
+       "strike1": "Strike +20",
+       "strike2": "+15 (MAP -5)",
+       "strike3": "+10 (MAP -10)",
+       "damageRolls": [
+        {
+         "_id": "18bd11a61899fd5a338af4e9",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "damageRolls",
+         "identified": true,
+         "data": {
+          "formula": "2d8 + 9",
+          "type": "piercing",
+          "category": ""
+         }
+        }
+       ],
+       "critical": "Critical",
+       "criticalTooltip": "Roll 2 * (2d8 + 9 piercing) damage",
+       "damage": "2d8 + 9 piercing",
+       "damageTooltip": "Roll 2d8 + 9 piercing damage",
+       "traits": [
+        "Deadly-d8",
+        "Reach-10"
+       ],
+       "attackEffects": [],
+       "description": "<p>See Rapid Evolution</p>"
+      },
+      "fields": {
+       "strike1": {
+        "hidden": false
+       },
+       "strike2": {
+        "hidden": false
+       },
+       "strike3": {
+        "hidden": false
+       },
+       "critical": {
+        "hidden": false
+       },
+       "damage": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "1d9d0ac9c4c1b38ad0fa1c3d",
+      "name": "Weapon Arm (Slashing)",
+      "unidentifiedName": "Attack",
+      "recordType": "npc_attacks",
+      "identified": true,
+      "icon": "GiBarbedNails",
+      "portrait": "/icons/fantasy/features/classes/gymnast-style.webp",
+      "data": {
+       "weaponType": "Melee",
+       "attackEffectsLabel": "",
+       "bonus": 20,
+       "strike1": "Strike +20",
+       "strike2": "+15 (MAP -5)",
+       "strike3": "+10 (MAP -10)",
+       "damageRolls": [
+        {
+         "_id": "613b56c83b90541344fd0deb",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "damageRolls",
+         "identified": true,
+         "data": {
+          "formula": "2d8 + 9",
+          "type": "slashing",
+          "category": ""
+         }
+        }
+       ],
+       "critical": "Critical",
+       "criticalTooltip": "Roll 2 * (2d8 + 9 slashing) damage",
+       "damage": "2d8 + 9 slashing",
+       "damageTooltip": "Roll 2d8 + 9 slashing damage",
+       "traits": [
+        "Reach-10",
+        "Sweep"
+       ],
+       "attackEffects": [],
+       "description": "<p>See Rapid Evolution</p>"
+      },
+      "fields": {
+       "strike1": {
+        "hidden": false
+       },
+       "strike2": {
+        "hidden": false
+       },
+       "strike3": {
+        "hidden": false
+       },
+       "critical": {
+        "hidden": false
+       },
+       "damage": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "33afd16a5b82d82ccf339f58",
+      "name": "Energy Ray (Acid)",
+      "unidentifiedName": "Attack",
+      "recordType": "npc_attacks",
+      "identified": true,
+      "icon": "GiBarbedNails",
+      "portrait": "/icons/fantasy/spells/moonlight-bridge.webp",
+      "data": {
+       "weaponType": "Ranged",
+       "attackEffectsLabel": "",
+       "bonus": 18,
+       "strike1": "Strike +18",
+       "strike2": "+13 (MAP -5)",
+       "strike3": "+8 (MAP -10)",
+       "damageRolls": [
+        {
+         "_id": "8ba96d548029f7272b889033",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "damageRolls",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "acid",
+          "category": ""
+         }
+        }
+       ],
+       "critical": "Critical",
+       "criticalTooltip": "Roll 2 * (5d6 acid) damage",
+       "damage": "5d6 acid",
+       "damageTooltip": "Roll 5d6 acid damage",
+       "traits": [
+        "Occult",
+        "Range 120"
+       ],
+       "attackEffects": [],
+       "description": "<p>See Rapid Evolution</p>"
+      },
+      "fields": {
+       "strike1": {
+        "hidden": false
+       },
+       "strike2": {
+        "hidden": false
+       },
+       "strike3": {
+        "hidden": false
+       },
+       "critical": {
+        "hidden": false
+       },
+       "damage": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "e37728c02cd81de37a37fc42",
+      "name": "Energy Ray (Cold)",
+      "unidentifiedName": "Attack",
+      "recordType": "npc_attacks",
+      "identified": true,
+      "icon": "GiBarbedNails",
+      "portrait": "/icons/fantasy/spells/moonlight-bridge.webp",
+      "data": {
+       "weaponType": "Ranged",
+       "attackEffectsLabel": "",
+       "bonus": 18,
+       "strike1": "Strike +18",
+       "strike2": "+13 (MAP -5)",
+       "strike3": "+8 (MAP -10)",
+       "damageRolls": [
+        {
+         "_id": "a7364c060390cf20e410288a",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "damageRolls",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "cold",
+          "category": ""
+         }
+        }
+       ],
+       "critical": "Critical",
+       "criticalTooltip": "Roll 2 * (5d6 cold) damage",
+       "damage": "5d6 cold",
+       "damageTooltip": "Roll 5d6 cold damage",
+       "traits": [
+        "Occult",
+        "Range 120"
+       ],
+       "attackEffects": [],
+       "description": "<p>See Rapid Evolution</p>"
+      },
+      "fields": {
+       "strike1": {
+        "hidden": false
+       },
+       "strike2": {
+        "hidden": false
+       },
+       "strike3": {
+        "hidden": false
+       },
+       "critical": {
+        "hidden": false
+       },
+       "damage": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "d17865b44844d8e514f0f013",
+      "name": "Energy Ray (Electricity)",
+      "unidentifiedName": "Attack",
+      "recordType": "npc_attacks",
+      "identified": true,
+      "icon": "GiBarbedNails",
+      "portrait": "/icons/fantasy/spells/moonlight-bridge.webp",
+      "data": {
+       "weaponType": "Ranged",
+       "attackEffectsLabel": "",
+       "bonus": 18,
+       "strike1": "Strike +18",
+       "strike2": "+13 (MAP -5)",
+       "strike3": "+8 (MAP -10)",
+       "damageRolls": [
+        {
+         "_id": "b6567ed31b11d675b71851bd",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "damageRolls",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "electricity",
+          "category": ""
+         }
+        }
+       ],
+       "critical": "Critical",
+       "criticalTooltip": "Roll 2 * (5d6 electricity) damage",
+       "damage": "5d6 electricity",
+       "damageTooltip": "Roll 5d6 electricity damage",
+       "traits": [
+        "Occult",
+        "Range 120"
+       ],
+       "attackEffects": [],
+       "description": "<p>See Rapid Evolution</p>"
+      },
+      "fields": {
+       "strike1": {
+        "hidden": false
+       },
+       "strike2": {
+        "hidden": false
+       },
+       "strike3": {
+        "hidden": false
+       },
+       "critical": {
+        "hidden": false
+       },
+       "damage": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "2aa047ff7ff3758ea1d4af93",
+      "name": "Energy Ray (Fire)",
+      "unidentifiedName": "Attack",
+      "recordType": "npc_attacks",
+      "identified": true,
+      "icon": "GiBarbedNails",
+      "portrait": "/icons/fantasy/spells/moonlight-bridge.webp",
+      "data": {
+       "weaponType": "Ranged",
+       "attackEffectsLabel": "",
+       "bonus": 18,
+       "strike1": "Strike +18",
+       "strike2": "+13 (MAP -5)",
+       "strike3": "+8 (MAP -10)",
+       "damageRolls": [
+        {
+         "_id": "636818935e620ebf7618fd7d",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "damageRolls",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "fire",
+          "category": ""
+         }
+        }
+       ],
+       "critical": "Critical",
+       "criticalTooltip": "Roll 2 * (5d6 fire) damage",
+       "damage": "5d6 fire",
+       "damageTooltip": "Roll 5d6 fire damage",
+       "traits": [
+        "Occult",
+        "Range 120"
+       ],
+       "attackEffects": [],
+       "description": "<p>See Rapid Evolution</p>"
+      },
+      "fields": {
+       "strike1": {
+        "hidden": false
+       },
+       "strike2": {
+        "hidden": false
+       },
+       "strike3": {
+        "hidden": false
+       },
+       "critical": {
+        "hidden": false
+       },
+       "damage": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "815c35cc6177229f273d4989",
+      "name": "Energy Ray (Force)",
+      "unidentifiedName": "Attack",
+      "recordType": "npc_attacks",
+      "identified": true,
+      "icon": "GiBarbedNails",
+      "portrait": "/icons/fantasy/spells/moonlight-bridge.webp",
+      "data": {
+       "weaponType": "Ranged",
+       "attackEffectsLabel": "",
+       "bonus": 18,
+       "strike1": "Strike +18",
+       "strike2": "+13 (MAP -5)",
+       "strike3": "+8 (MAP -10)",
+       "damageRolls": [
+        {
+         "_id": "2ffb7ff49fe735697445533d",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "damageRolls",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "force",
+          "category": ""
+         }
+        }
+       ],
+       "critical": "Critical",
+       "criticalTooltip": "Roll 2 * (5d6 force) damage",
+       "damage": "5d6 force",
+       "damageTooltip": "Roll 5d6 force damage",
+       "traits": [
+        "Occult",
+        "Range 120"
+       ],
+       "attackEffects": [],
+       "description": "<p>See Rapid Evolution</p>"
+      },
+      "fields": {
+       "strike1": {
+        "hidden": false
+       },
+       "strike2": {
+        "hidden": false
+       },
+       "strike3": {
+        "hidden": false
+       },
+       "critical": {
+        "hidden": false
+       },
+       "damage": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "b65566cb1f29ed42f5fa2cd4",
+      "name": "Energy Ray (Sonic)",
+      "unidentifiedName": "Attack",
+      "recordType": "npc_attacks",
+      "identified": true,
+      "icon": "GiBarbedNails",
+      "portrait": "/icons/fantasy/spells/moonlight-bridge.webp",
+      "data": {
+       "weaponType": "Ranged",
+       "attackEffectsLabel": "",
+       "bonus": 18,
+       "strike1": "Strike +18",
+       "strike2": "+13 (MAP -5)",
+       "strike3": "+8 (MAP -10)",
+       "damageRolls": [
+        {
+         "_id": "ada6fc1d5099f028dc36ce94",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "damageRolls",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "sonic",
+          "category": ""
+         }
+        }
+       ],
+       "critical": "Critical",
+       "criticalTooltip": "Roll 2 * (5d6 sonic) damage",
+       "damage": "5d6 sonic",
+       "damageTooltip": "Roll 5d6 sonic damage",
+       "traits": [
+        "Occult",
+        "Range 120"
+       ],
+       "attackEffects": [],
+       "description": "<p>See Rapid Evolution</p>"
+      },
+      "fields": {
+       "strike1": {
+        "hidden": false
+       },
+       "strike2": {
+        "hidden": false
+       },
+       "strike3": {
+        "hidden": false
+       },
+       "critical": {
+        "hidden": false
+       },
+       "damage": {
+        "hidden": false
+       }
+      }
+     },
+     {
+      "_id": "c2574538c0332cfac1f199a6",
+      "name": "Energy Ray (Void)",
+      "unidentifiedName": "Attack",
+      "recordType": "npc_attacks",
+      "identified": true,
+      "icon": "GiBarbedNails",
+      "portrait": "/icons/fantasy/spells/moonlight-bridge.webp",
+      "data": {
+       "weaponType": "Ranged",
+       "attackEffectsLabel": "",
+       "bonus": 18,
+       "strike1": "Strike +18",
+       "strike2": "+13 (MAP -5)",
+       "strike3": "+8 (MAP -10)",
+       "damageRolls": [
+        {
+         "_id": "48aa3c7ec224f7cb231e2bd0",
+         "name": "Damage",
+         "unidentifiedName": "Damage",
+         "recordType": "damageRolls",
+         "identified": true,
+         "data": {
+          "formula": "5d6",
+          "type": "void",
+          "category": ""
+         }
+        }
+       ],
+       "critical": "Critical",
+       "criticalTooltip": "Roll 2 * (5d6 void) damage",
+       "damage": "5d6 void",
+       "damageTooltip": "Roll 5d6 void damage",
+       "traits": [
+        "Occult",
+        "Range 120"
+       ],
+       "attackEffects": [],
+       "description": "<p>See Rapid Evolution</p>"
+      },
+      "fields": {
+       "strike1": {
+        "hidden": false
+       },
+       "strike2": {
+        "hidden": false
+       },
+       "strike3": {
+        "hidden": false
+       },
+       "critical": {
+        "hidden": false
+       },
+       "damage": {
+        "hidden": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Extend Limbs].data.modifiers[0].data.predicate",
+    "to": [
+     "extend-limbs",
+     {
+      "or": [
+       "item:slug:weapon-arm-bludgeoning",
+       "item:slug:weapon-arm-piercing",
+       "item:slug:weapon-arm-slashing"
+      ]
+     }
+    ]
+   },
+   {
+    "mend": "data.actions[Vent Energy].data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('7d6 @actor.flags.pf2e.energyGland.type', 'standard', '7d6 @actor.flags.pf2e.energyGland.type Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;7d6 @actor.flags.pf2e.energyGland.type Damage&quot;},&quot;tooltip&quot;:&quot;7d6 @actor.flags.pf2e.energyGland.type Damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">7d6 @actor.flags.pf2e.energyGland.type</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const gland = (api.getToken()?.data?.effects || {}).rapidEvolutionGland || 'sonic'; executeDamageMacro('7d6 ' + gland, 'standard', '7d6 ' + gland, { basicSave: { saveType: 'reflex' } });&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;7d6&quot;},&quot;tooltip&quot;:&quot;7d6&quot;,&quot;type&quot;:&quot;macro&quot;}\">7d6</record-link>",
+    "reason": "raw code in place of the gland's damage type"
+   },
+   {
+    "unlink": "data.actions[Vent Energy].data.description",
+    "find": "Effect: Vent Energy"
+   },
+   {
+    "button": "data.actions[Vent Energy].data.description",
+    "find": "Effect: Vent Energy",
+    "kind": "link",
+    "type": "effects",
+    "name": "Vent Energy"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Glorious Visage (Weakness 5)",
+  "why": "\"gaining the trait corresponding to their choice ... also gains weakness 5 to the opposing sanctification\": both weaknesses were always on",
+  "record": {
+   "portrait": "/icons/fantasy/skills/cleric/divine-guardian.webp",
+   "description": "<p>You sanctify yourself as holy or unholy. You and your Strikes gain that trait, and you gain weakness 5 to the opposing one.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.gloriousVisage",
+     "valueType": "object",
+     "value": {
+      "prompt": "Sanctify as holy or unholy?",
+      "valueType": "object",
+      "choices": [
+       {
+        "label": "Holy",
+        "value": "{\"trait\":\"Holy\",\"weakness\":\"unholy\"}"
+       },
+       {
+        "label": "Unholy",
+        "value": "{\"trait\":\"Unholy\",\"weakness\":\"holy\"}"
+       }
+      ]
+     }
+    },
+    {
+     "type": "weakness",
+     "value": "@record.data.effects.gloriousVisage.weakness 5"
+    },
+    {
+     "type": "trait",
+     "field": "",
+     "value": "@record.data.effects.gloriousVisage.trait"
+    },
+    {
+     "type": "weaponTrait",
+     "field": "",
+     "value": "@record.data.effects.gloriousVisage.trait"
+    }
+   ]
+  }
+ },
+ {
+  "id": "61dbe7bd05df2d1f7548027a",
+  "name": "Dual Mind",
+  "why": "\"the harakasura is clumsy 2\": it was clumsy 1",
+  "ops": [
+   {
+    "set": "rules[0].value.count",
+    "to": "2"
+   }
+  ]
+ },
+ {
+  "id": "bb0cbd91f15ac5be5fa11e1c",
+  "name": "Hārakasura",
+  "why": "\"weakness 5 to the opposing sanctification\": it had both weaknesses at all times; \"restores 2d6 Hit Points\"",
+  "ops": [
+   {
+    "remove": "data.actions[Glorious Visage].data.modifiers[1]"
+   },
+   {
+    "remove": "data.actions[Glorious Visage].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Glorious Visage].data.effects",
+    "row": {
+     "name": "Glorious Visage (Weakness 5)"
+    }
+   },
+   {
+    "button": "data.actions[Wound Thief].data.description",
+    "find": "2d6 Hit Points",
+    "kind": "heal",
+    "formula": "2d6"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Opening Statement",
+  "why": "\"the attorney's Strikes deal an additional 2d6 precision damage (4d6 precision damage on a critical success) to the creature until the end of the attorney's turn\"",
+  "record": {
+   "portrait": "/icons/fantasy/features/feats/harsh-judgement.webp",
+   "description": "<p>Your Strikes deal additional precision damage to the creature you accused.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.openingStatement",
+     "valueType": "object",
+     "value": {
+      "prompt": "Result of the check?",
+      "choices": [
+       {
+        "label": "Success (2d6)",
+        "value": "2d6"
+       },
+       {
+        "label": "Critical Success (4d6)",
+        "value": "4d6"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "value": "@record.data.effects.openingStatement precision"
+    }
+   ]
+  }
+ },
+ {
+  "id": "0ddfe2e73eae87cdb516dec5",
+  "name": "Hellbound Attorney",
+  "why": "\"an additional 2d6 precision damage (4d6 precision damage on a critical success)\": the damage was raw code",
+  "ops": [
+   {
+    "remove": "data.actions[Opening Statement].data.modifiers[0]"
+   },
+   {
+    "set": "data.actions[Opening Statement].data.toggleable",
+    "to": false
+   },
+   {
+    "push": "data.actions[Opening Statement].data.effects",
+    "row": {
+     "name": "Opening Statement"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cf125bf50a63c08c341520ba",
+  "name": "Hellcat",
+  "why": "\"While linked to at least one ally, the hellcat can't be flanked\"; its languages were listed as a skill",
+  "ops": [
+   {
+    "remove": "data.skills[2]"
+   },
+   {
+    "push": "data.actions[Hell Pack Mindlink].data.modifiers",
+    "row": {
+     "type": "offGuardPrevention",
+     "field": "flanking",
+     "value": 99,
+     "predicate": [
+      "hell-pack-mindlink"
+     ],
+     "modifierType": "none"
+    }
+   }
+  ]
+ },
+ {
+  "id": "87caa817efe3c9276ff23d61",
+  "name": "Hippopotamus",
+  "why": "\"must succeed at an Athletics check with a DC of 25\"",
+  "ops": [
+   {
+    "button": "data.actions[Capsize].data.description",
+    "find": "Athletics check",
+    "kind": "skill",
+    "skill": "athletics",
+    "dc": 25
+   }
+  ]
+ },
+ {
+  "id": "e882ad64af8e50bf8211f0a1",
+  "name": "Hippopotamus Topiary",
+  "why": "\"When in water ... the hippopotamus loses its weakness to fire\" had no switch; stages 3 and 4 deal persistent bleed damage",
+  "ops": [
+   {
+    "set": "data.actions[Absorb Water].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Absorb Water].data.predicateValue",
+    "to": "absorb-water"
+   },
+   {
+    "set": "data.actions[Absorb Water].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": "absorb-water"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Swamp Fever].data.affliction.stages[2].damage",
+    "to": [
+     "1d8 persistent bleed"
+    ]
+   },
+   {
+    "set": "data.actions[Swamp Fever].data.affliction.stages[2].text",
+    "to": "sickened 2 and 1d8 persistent bleed damage (1 day)"
+   },
+   {
+    "set": "data.actions[Swamp Fever].data.affliction.stages[3].damage",
+    "to": [
+     "2d8 persistent bleed"
+    ]
+   },
+   {
+    "set": "data.actions[Swamp Fever].data.affliction.stages[3].text",
+    "to": "sickened 2, Drained 1, and 2d8 persistent bleed damage (1 day)"
+   }
+  ]
+ },
+ {
+  "id": "3e94b9553e07e014536a119d",
+  "name": "Hodag",
+  "why": "\"attempts an Athletics check against the creature's Fortitude DC\"",
+  "ops": [
+   {
+    "button": "data.actions[Toss].data.description",
+    "find": "Athletics check",
+    "kind": "skill",
+    "skill": "athletics"
+   }
+  ]
+ },
+ {
+  "id": "44f0448317570e948b5d286d",
+  "name": "Vulnerable to Curved Space",
+  "why": "\"its resistance to physical damage is suppressed and it becomes sickened 1\": the effect gave neither",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "aef386d8fd3eba9378b6bf78"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "suppressIWR",
+     "field": "resistance",
+     "value": "physical"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1535b948b40408f2ba937699",
+  "name": "Hound of Tindalos",
+  "why": "Its physical resistance was given twice, so the effect never took it away",
+  "ops": [
+   {
+    "remove": "data.actions[Vulnerable to Curved Space].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "2d21adb635e8347e95e759a8",
+  "name": "Hyakume",
+  "why": "\"can use Steal Memories\" is its own ability, not the Steal action",
+  "ops": [
+   {
+    "unlink": "data.actions[Scatterbrain Palm].data.description",
+    "find": "Steal"
+   }
+  ]
+ },
+ {
+  "id": "11830f4b11e44d387da58e57",
+  "name": "Ice Troll",
+  "why": "\"a -4 circumstance penalty to their Perception DC against Deception checks\" waited on an option a DC never gets",
+  "ops": [
+   {
+    "set": "data.actions[Easily Misled].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "action:create-a-diversion",
+       "action:feint",
+       "action:impersonate",
+       "action:lie"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8b41aa876497b7762bffb986",
+  "name": "Iceberg Clam",
+  "why": "Boil's \"Frequency once per round\" wasn't counted",
+  "ops": [
+   {
+    "set": "data.actions[Boil].data.frequency",
+    "to": {
+     "max": 1,
+     "per": "round",
+     "value": 1
+    }
+   }
+  ]
+ }
+]

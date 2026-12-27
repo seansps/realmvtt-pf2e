@@ -15,6 +15,13 @@
       "kick-back"
      ]
     }
+   },
+   {
+    "set": "data.actions[Kick Back].data.modifiers[0].data.predicate",
+    "to": [
+     "kick-back",
+     "item:slug:hoof"
+    ]
    }
   ]
  },
@@ -57,8 +64,20 @@
  {
   "id": "219ade15eb51a042892076b6",
   "name": "Munavri Spellblade",
-  "why": "Rolling twice with the intuited object had nothing to apply",
+  "why": "\"This Strike gains the occult trait\"; rolling twice with the intuited object had nothing to apply",
   "ops": [
+   {
+    "push": "data.actions[Addling Strike].data.modifiers",
+    "row": {
+     "type": "weaponTrait",
+     "field": "",
+     "modifierType": "none",
+     "value": "Occult",
+     "predicate": [
+      "addling-strike"
+     ]
+    }
+   },
    {
     "push": "data.actions[Intuit Object].data.effects",
     "row": {
@@ -76,8 +95,20 @@
  {
   "id": "9f1888fd3f0a96e473565feb",
   "name": "Narrik",
-  "why": "\"A monster with greater darkvision, however, can see through\": the link lost its label",
+  "why": "\"A monster with greater darkvision, however, can see through\": the link lost its label; \"automatically succeeds at flat checks to recover from persistent bleed damage\": the engine reads persistentRecoveryDC",
   "ops": [
+   {
+    "remove": "data.actions[Quick Congeal].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Quick Congeal].data.modifiers",
+    "row": {
+     "type": "persistentRecoveryDC",
+     "field": "bleed",
+     "modifierType": "none",
+     "value": "1"
+    }
+   },
    {
     "mend": "data.actions[Darkvision].data.description",
     "find": "A monster with , however",

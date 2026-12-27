@@ -1,0 +1,785 @@
+[
+ {
+  "id": "079b600ca7c05a9c5a76ba32",
+  "name": "Barbed Net",
+  "why": "\"If the Strike was a critical success, the target is also immobilized\": every hit immobilized (a choice can't gate addEffect); the ability's text links Immobilized",
+  "ops": [
+   {
+    "remove": "rules[3]"
+   },
+   {
+    "remove": "rules[0]"
+   }
+  ]
+ },
+ {
+  "id": "eede78cff963bcefdef6e559",
+  "name": "Bittersweet Dreams",
+  "why": "\"For 1 round, the creature takes a -1 status penalty\"; a critical failure's -2 lasts 1 minute, so it is its own effect",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "attackPenalty-status",
+      "field": "all",
+      "value": 1
+     },
+     {
+      "type": "savePenalty-status",
+      "field": "all",
+      "value": 1
+     },
+     {
+      "type": "skillPenalty-status",
+      "field": "all",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Bittersweet Dreams (Critical Failure)",
+  "why": "\"the status penalty is -2, and the duration is 1 minute\"",
+  "from": "eede78cff963bcefdef6e559",
+  "record": {
+   "description": "<p>You take a -2 status penalty to attack rolls, saving throws, and skill checks, and all other emotion effects on you are suppressed.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackPenalty-status",
+     "field": "all",
+     "value": 2
+    },
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": 2
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "all",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "8badfbdcea043e15fe637520",
+  "name": "Dramofir",
+  "why": "\"the status penalty is -2, and the duration is 1 minute\"",
+  "ops": [
+   {
+    "push": "data.actions[Bittersweet Dreams].data.effects",
+    "row": {
+     "name": "Bittersweet Dreams (Critical Failure)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "779b29e4d893933709530036",
+  "name": "Bond in Light",
+  "why": "\"the target has fast healing 10\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "fastHealing",
+     "value": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "65780c7090029dc4d543c4be",
+  "name": "Bully the Departed",
+  "why": "\"Until the end of his next turn\", from an action of his own; \"gains regeneration 15\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "fastHealing",
+     "value": 15
+    }
+   }
+  ]
+ },
+ {
+  "id": "5a29ac44ad77a5c3e91ca774",
+  "name": "Drain Life",
+  "why": "24, 20, and 18 temporary Hit Points for the elder wyrmwraith (level 23), tzitzimitl (19), and wyrmwraith (17): the value read a field that doesn't exist",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": {
+     "tempHp": "{ternary(gte(@record.data.level,21),24,ternary(gte(@record.data.level,19),20,18))}"
+    }
+   }
+  ]
+ },
+ {
+  "id": "8d2643eceb6b0ec48b1eb3c9",
+  "name": "Ectoplasmic Form (Physical)",
+  "why": "125 temporary Hit Points for the elder wyrmwraith, 100 for the wyrmwraith: the value read a field that doesn't exist; \"instead of void damage\" changes the Strikes' damage type and adds no die",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "tempHp": "{ternary(gte(@record.data.level,20),125,100)}"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3b00547968cf8c60da77b45a",
+  "name": "Entangling Train",
+  "why": "\"until the end of its next turn\", on a creature that moved on its own turn",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   }
+  ]
+ },
+ {
+  "id": "a8ecd2f6740fad7566563e2b",
+  "name": "Extend Neck",
+  "why": "\"increasing the reach of their jaws Strike from 10 feet to 20 feet until the end of their next turn\": the effect had no rule and ended with the turn it began",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponTrait",
+     "value": "-Reach-10",
+     "data": {
+      "predicate": [
+       "item:slug:jaws"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponTrait",
+     "value": "Reach-20",
+     "data": {
+      "predicate": [
+       "item:slug:jaws"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "ab3060c6f280c789b19c0307",
+  "name": "Furious Possession",
+  "why": "Pulse of Rage has a save first (\"A creature can attempt a Will save when it enters the aura to avoid the effect\"), so the aura shows its range and the linked effect goes on whoever fails",
+  "ops": [
+   {
+    "set": "rules[1].value.effectId",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "2bd7bb4fe460291806e9f674",
+  "name": "Pulse of Rage",
+  "why": "\"gains a +2 status bonus to melee damage rolls against the spirit's enemies\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus-status",
+     "field": "melee",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "inflicts:the-spirits-enemies"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "1c9861379b09ea5aa3b46fd6",
+  "name": "Ganzi Resistance",
+  "why": "\"resistance 1 to acid, electricity, or sonic (chosen randomly each day)\": both its values read fields that don't exist",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.ganziResistance",
+      "value": {
+       "prompt": "Select an option",
+       "choices": [
+        {
+         "label": "Acid",
+         "value": "acid"
+        },
+        {
+         "label": "Electricity",
+         "value": "electricity"
+        },
+        {
+         "label": "Sonic",
+         "value": "sonic"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "resistance",
+      "value": "@record.data.effects.ganziResistance 1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b7745df42947c517e705139f",
+  "name": "Gleaming Armor",
+  "why": "\"resistance 15 to energy damage\" (10 young, 20 ancient): it read a field that doesn't exist; \"until the end of the dragon's next turn\", from an action of its own",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "rules[1].value",
+    "to": "energy {ternary(gte(@actor.level,18),20,ternary(gte(@actor.level,13),15,10))}"
+   }
+  ]
+ },
+ {
+  "id": "86ba54cfaf59249f34b67884",
+  "name": "Inspire Courage (Love Siktempora)",
+  "why": "Inspire courage lasts 1 round, as the siktempora's inspire defense does",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "337656dc09c959d24b2110c1",
+  "name": "Inspire Envoy",
+  "why": "\"the dragon's choice of attack rolls, AC, or all of the following: Perception, Will saves, and Charisma-based skill checks\": the bonuses waited on options the choice never set",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.inspireEnvoy",
+      "value": {
+       "prompt": "Dragon Granting the Effect",
+       "choices": [
+        {
+         "label": "Adult Sovereign Dragon",
+         "value": "1"
+        },
+        {
+         "label": "Ancient Sovereign Dragon",
+         "value": "2"
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "choiceSet",
+      "field": "data.effects.inspireEnvoyStatistic",
+      "value": {
+       "prompt": "Granted Effect",
+       "choices": [
+        {
+         "label": "Bonus to Attack",
+         "value": {
+          "isAttack": "self:effect:inspire-envoy"
+         }
+        },
+        {
+         "label": "Bonus to AC",
+         "value": {
+          "isArmorClass": "self:effect:inspire-envoy"
+         }
+        },
+        {
+         "label": "Bonus to Will, Perception and Charisma-based skill checks",
+         "value": {
+          "isPresence": "self:effect:inspire-envoy"
+         }
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "attackBonus-status",
+      "field": "all",
+      "value": "@record.data.effects.inspireEnvoy",
+      "data": {
+       "predicate": [
+        "@record.data.effects.inspireEnvoyStatistic.isAttack"
+       ]
+      }
+     },
+     {
+      "type": "armorClassBonus-status",
+      "value": "@record.data.effects.inspireEnvoy",
+      "data": {
+       "predicate": [
+        "@record.data.effects.inspireEnvoyStatistic.isArmorClass"
+       ]
+      }
+     },
+     {
+      "type": "skillBonus-status",
+      "field": "cha",
+      "value": "@record.data.effects.inspireEnvoy",
+      "data": {
+       "predicate": [
+        "@record.data.effects.inspireEnvoyStatistic.isPresence"
+       ]
+      }
+     },
+     {
+      "type": "perceptionBonus-status",
+      "value": "@record.data.effects.inspireEnvoy",
+      "data": {
+       "predicate": [
+        "@record.data.effects.inspireEnvoyStatistic.isPresence"
+       ]
+      }
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "will",
+      "value": "@record.data.effects.inspireEnvoy",
+      "data": {
+       "predicate": [
+        "@record.data.effects.inspireEnvoyStatistic.isPresence"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "46251349f5304ff2af20cd52",
+  "name": "Manipulate Luck (Bad)",
+  "why": "\"must roll twice and use the lower result on its next d20 roll\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "value": "keep-lower"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f7db25b3ce68a9f11ad295d6",
+  "name": "Manipulate Luck (Good)",
+  "why": "\"can roll twice on one d20 roll within the next minute and use the higher result\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "rollTwice",
+     "value": "keep-higher"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6bb7593f967527ad4cdd28c0",
+  "name": "Pest Haven",
+  "why": "\"gains fast healing 3\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "fastHealing",
+     "value": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "064097bc667c7422bd425df5",
+  "name": "Praise Adachros",
+  "why": "\"for 1 round\": on the adachros's own turn it ended with that turn",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "start_turn"
+   }
+  ]
+ },
+ {
+  "id": "29b99438ea6a8e00f26bd012",
+  "name": "Rapid Evolution - Energy Gland",
+  "why": "\"changes ... the hadrinnex's energy damage resistance ... to that type\": the choice is the type itself, not a \".type\" of it; it adds no die",
+  "ops": [
+   {
+    "remove": "rules[2]"
+   },
+   {
+    "set": "rules[1].value",
+    "to": "@record.data.effects.rapidEvolutionEnergyGland 15"
+   }
+  ]
+ },
+ {
+  "id": "6e8af99ceabb96a1e6a6dc21",
+  "name": "Rapid Evolution - Husk",
+  "why": "\"The hadrinnex's physical damage resistance ... change[s] to the triggering type. ... bludgeoning adds shove, piercing adds deadly d8, and slashing adds sweep\"",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.rapidEvolutionHusk",
+      "value": {
+       "prompt": "Select an option",
+       "choices": [
+        {
+         "label": "Bludgeoning",
+         "value": {
+          "type": "bludgeoning",
+          "trait": "Shove"
+         }
+        },
+        {
+         "label": "Piercing",
+         "value": {
+          "type": "piercing",
+          "trait": "Deadly-d8"
+         }
+        },
+        {
+         "label": "Slashing",
+         "value": {
+          "type": "slashing",
+          "trait": "Sweep"
+         }
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "resistance",
+      "value": "@record.data.effects.rapidEvolutionHusk.type 15"
+     },
+     {
+      "type": "weaponTrait",
+      "value": "@record.data.effects.rapidEvolutionHusk.trait",
+      "data": {
+       "predicate": [
+        "item:slug:weapon-arm"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "15b6d9d777a008c2ccf53cfa",
+  "name": "Regression",
+  "why": "\"The target shrinks one size\": every target became Medium",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.regression",
+      "value": {
+       "prompt": "Select the size it shrinks to.",
+       "choices": [
+        {
+         "label": "Tiny (from Small)",
+         "value": "tiny"
+        },
+        {
+         "label": "Small (from Medium)",
+         "value": "small"
+        },
+        {
+         "label": "Medium (from Large)",
+         "value": "medium"
+        },
+        {
+         "label": "Large (from Huge)",
+         "value": "large"
+        },
+        {
+         "label": "Huge (from Gargantuan)",
+         "value": "huge"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "override",
+      "value": {
+       "size": "@record.data.effects.regression"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "587c20746cf942cfabd1c7c8",
+  "name": "Runic Resistance",
+  "why": "\"resistance 5 to one damage type\": the choice is the type itself, not a \".type\" of it",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": "@record.data.effects.runicResistance 5"
+   }
+  ]
+ },
+ {
+  "id": "2958de470ca386bbf0a58895",
+  "name": "Share Pain",
+  "why": "\"taking a -10-foot status penalty to its Speeds, or a -20-foot status penalty on a critical failure\": a rule of value type \"object\" is never counted",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.sharePain",
+      "value": {
+       "prompt": "Select an option",
+       "choices": [
+        {
+         "label": "Failure",
+         "value": "10"
+        },
+        {
+         "label": "Critical Failure",
+         "value": "20"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "speedPenalty-status",
+      "field": "all-speeds",
+      "value": "@record.data.effects.sharePain"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a6b2e0de3ab858facfa14903",
+  "name": "Song of the Swamp",
+  "why": "\"a +2 status bonus to damage rolls and saves against fear for 1 round\": the saves had +1 and it never ended",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": "2"
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "74c7d0d5dc773eabd70615e1",
+  "name": "Towering Stance (Disbelieved)",
+  "why": "\"becomes Medium and enfeebled 2 for as long as everyone sees their true form\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "addEffect",
+     "value": {
+      "count": "2",
+      "effectId": "8b925989d7f23bd9a9e5334c"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "0f64d42b94fd614f375b3a1f",
+  "name": "Vent Energy",
+  "why": "\"making its weapon arm Strikes deal an extra 2d6 energy damage\": the field reached no Strike",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "weapon-arm-damage"
+   }
+  ]
+ },
+ {
+  "id": "ebb99ca34e64604ca0206042",
+  "name": "Winning Smile",
+  "why": "\"the target's attacks against the triumph siktempora also become nonlethal\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "weaponTrait",
+     "value": "nonlethal",
+     "data": {
+      "predicate": [
+       "target:trait:siktempora"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "0294b355ff79cb7aefb0606b",
+  "name": "Wrath of Spurned Hospitality",
+  "why": "\"a +2 status bonus to attack and damage rolls for their fist Strikes\": the ultrasonic pulse had it too",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "item:slug:fist"
+     ]
+    }
+   },
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "item:slug:fist"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Heartless Furnace (In the Aura)",
+  "why": "\"makes all creatures inside it concealed, and all creatures outside the smoke are concealed to creatures within it\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/air/fog-gas-smoke-dense-gray.webp",
+   "description": "<p>You're in the tolokand's smoke: you're concealed, and creatures outside the smoke are concealed to you.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "e4ec57876fd1260f135550a5",
+  "name": "Aura: Heartless Furnace",
+  "why": "\"makes all creatures inside it concealed\": the aura gave nothing",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "5d25b8e201aa2f11a57767ad"
+   }
+  ]
+ },
+ {
+  "id": "578d58b19a75f50a523e71c8",
+  "name": "Aura: Resonance",
+  "why": "Each wisp has an aura of its own element now; this one gave an id that doesn't exist",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Sandstorm",
+  "why": "\"a temporary sandstorm in a 30-foot emanation that lasts for 1 minute. Creatures within the emanation take a -4 circumstance penalty to Perception checks\"",
+  "from": "cab89a7d67bec328340521f2",
+  "record": {
+   "description": "<p><strong>Aura</strong> 30 feet; affects all creatures</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "value": {
+      "range": "30",
+      "color": "#D8A126",
+      "faction": "all",
+      "effectId": "cab89a7d67bec328340521f2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "ed336d143f8f44a08e4f3668",
+  "name": "Aghash",
+  "why": "\"creates a temporary sandstorm in a 30-foot emanation that lasts for 1 minute\": only the penalty inside had an effect",
+  "ops": [
+   {
+    "push": "data.actions[Sandstorm].data.effects",
+    "row": {
+     "name": "Aura: Sandstorm"
+    }
+   }
+  ]
+ }
+]

@@ -144,33 +144,6 @@
   ]
  },
  {
-  "id": "c21c6efaa66f285a58500258",
-  "name": "Pale Sovereign",
-  "why": "Bleed damage is always persistent; \"-2 to All Saves vs. Curses\" is untyped",
-  "ops": [
-   {
-    "set": "data.attacks[0].data.damageRolls[1].data.category",
-    "to": "persistent"
-   },
-   {
-    "set": "data.attacks[0].data.damage",
-    "to": "4d8+8 slashing + 2d6 persistent bleed"
-   },
-   {
-    "set": "data.attacks[0].data.damageTooltip",
-    "to": "Roll 4d8+8 slashing + 2d6 persistent bleed damage"
-   },
-   {
-    "set": "data.attacks[0].data.criticalTooltip",
-    "to": "Roll 2 * (4d8+8 slashing + 2d6 persistent bleed) damage"
-   },
-   {
-    "set": "data.actions[-2 to All Saves vs. Curses].data.modifiers[0].data.modifierType",
-    "to": "none"
-   }
-  ]
- },
- {
   "id": "e032ed5cf7c71c4755da32c3",
   "name": "Priest Of Kabriri",
   "why": "An affliction has its creature's level (5); Ghoul Fever had 0; \"as stage 2 (1 day)\"; \"as stage 4 (1 day)\"",
@@ -335,6 +308,17 @@
       "change-shape:humanoid"
      ]
     }
+   }
+  ]
+ },
+ {
+  "id": "c21c6efaa66f285a58500258",
+  "name": "Pale Sovereign",
+  "why": "\"-2 to All Saves vs. Curses\" is untyped",
+  "ops": [
+   {
+    "set": "data.actions[-2 to All Saves vs. Curses].data.modifiers[0].data.modifierType",
+    "to": "none"
    }
   ]
  },

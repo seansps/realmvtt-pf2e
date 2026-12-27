@@ -1,0 +1,498 @@
+[
+ {
+  "id": "3303511d8cf939af667995d6",
+  "name": "Severed Head",
+  "why": "\"an additional 1d4 slashing damage and 1 persistent bleed damage\": the bleed was missing",
+  "ops": [
+   {
+    "push": "data.actions[Gnash].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1 bleed-persistent",
+     "predicate": [
+      "gnash"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Glimpse of Redemption (Resistance 6)",
+  "why": "\"The ally gains resistance 6 to the triggering damage\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/holy/barrier-shield-winged-cross.webp",
+   "description": "<p>You gain resistance 6 to the triggering damage.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "resistance",
+     "value": "all-damage 6"
+    }
+   ]
+  }
+ },
+ {
+  "id": "fc550c8f4c937fdcedd17c21",
+  "name": "Shabti Redeemer",
+  "why": "\"The shabti's staff gains the benefits of the Vitalizing rune\": it dealt nothing extra; \"reduce the frightened value they would gain by 1\"; \"The ally gains resistance 6 to the triggering damage\"",
+  "ops": [
+   {
+    "push": "data.actions[Blade Ally].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6 vitality-persistent",
+     "predicate": [
+      "item:slug:disrupting-staff",
+      "target:negative-healing"
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Aura of Courage].data.modifiers",
+    "row": {
+     "type": "conditionGain",
+     "modifierType": "none",
+     "field": "Frightened",
+     "value": -1
+    }
+   },
+   {
+    "push": "data.actions[Glimpse of Redemption].data.effects",
+    "row": {
+     "name": "Glimpse of Redemption (Resistance 6)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "038fd5432f747dd24ffd25e3",
+  "name": "Shae",
+  "why": "\"Being made partially of shadow themselves\"",
+  "ops": [
+   {
+    "mend": "data.actions[Shadow Shift].data.description",
+    "find": "Beingmade",
+    "to": "Being made",
+    "reason": "A space the conversion lost"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Disk Rider",
+  "why": "\"While mounted on a floating disk, a shulsaga gains a +10-foot enhancement bonus to their fly Speed\"",
+  "record": {
+   "portrait": "/icons/fantasy/spells/floating-disc.webp",
+   "description": "<p>While you're mounted on your floating disk, you gain a +10-foot enhancement bonus to your fly Speed.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedBonus-item",
+     "field": "fly",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "143f5f98e4665863b5962cb0",
+  "name": "Shulsaga",
+  "why": "\"gains a +10-foot enhancement bonus to their fly Speed\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Disk Rider].data.effects",
+    "row": {
+     "name": "Disk Rider"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Fed by Earth",
+  "why": "\"For 1 minute, the dragon is concealed while flying\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/earth/magic-sand-manipulation.webp",
+   "description": "<p>You're concealed while flying.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "ff3d1a6bb3c0cca21e7455e9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "fa3560cad9fd18142d968a72",
+  "name": "Sky Dragon (Adult, Spellcaster)",
+  "why": "The jaws deal \"1d12 electricity damage if not Countered by Fire\": they never did; \"Any electricity damage it deals becomes spirit damage against fiends or vitality damage against undead\" waited on the ability's own name and never applied; \"For 1 minute, the dragon is concealed while flying\"",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Fire].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d12 electricity",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-fire"
+      },
+      {
+       "nor": [
+        "target:trait:fiend",
+        "target:trait:undead"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Fed by Earth].data.effects",
+    "row": {
+     "name": "Fed by Earth"
+    }
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:jaws",
+     "target:trait:fiend",
+     {
+      "not": "self:effect:countered-by-fire"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.modifiers[1].data.predicate",
+    "to": [
+     "item:slug:jaws",
+     "target:mode:undead",
+     {
+      "not": "self:effect:countered-by-fire"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "2c61641b2d128417763cdc2a",
+  "name": "Sky Dragon (Adult)",
+  "why": "The jaws deal \"1d12 electricity damage if not Countered by Fire\": they never did; \"Any electricity damage it deals becomes spirit damage against fiends or vitality damage against undead\" waited on the ability's own name and never applied; \"For 1 minute, the dragon is concealed while flying\"",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Fire].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d12 electricity",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-fire"
+      },
+      {
+       "nor": [
+        "target:trait:fiend",
+        "target:trait:undead"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Fed by Earth].data.effects",
+    "row": {
+     "name": "Fed by Earth"
+    }
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:jaws",
+     "target:trait:fiend",
+     {
+      "not": "self:effect:countered-by-fire"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.modifiers[1].data.predicate",
+    "to": [
+     "item:slug:jaws",
+     "target:mode:undead",
+     {
+      "not": "self:effect:countered-by-fire"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "0e3a489726a8ad8bc8c66ada",
+  "name": "Sky Dragon (Ancient, Spellcaster)",
+  "why": "The jaws deal \"1d12 electricity damage if not Countered by Fire\": they never did; \"Any electricity damage it deals becomes spirit damage against fiends or vitality damage against undead\" waited on the ability's own name and never applied; \"For 1 minute, the dragon is concealed while flying\"; the breath's button had raw code",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Fire].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d12 electricity",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-fire"
+      },
+      {
+       "nor": [
+        "target:trait:fiend",
+        "target:trait:undead"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Fed by Earth].data.effects",
+    "row": {
+     "name": "Fed by Earth"
+    }
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:jaws",
+     "target:trait:fiend",
+     {
+      "not": "self:effect:countered-by-fire"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.modifiers[1].data.predicate",
+    "to": [
+     "item:slug:jaws",
+     "target:mode:undead",
+     {
+      "not": "self:effect:countered-by-fire"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.predicateValue",
+    "to": ""
+   },
+   {
+    "unlink": "data.actions[Breath Weapon].data.description",
+    "find": "9d12[electricity],2d12 sonic Damage"
+   },
+   {
+    "mend": "data.actions[Breath Weapon].data.description",
+    "find": "9d12[electricity],2d12 sonic Damage",
+    "to": "9d12 electricity damage and 2d12 sonic damage",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Breath Weapon].data.description",
+    "find": "9d12 electricity damage and 2d12 sonic damage",
+    "kind": "damage",
+    "formula": "9d12 electricity + 2d12 sonic"
+   }
+  ]
+ },
+ {
+  "id": "0f6f8b5e189fde9326c25027",
+  "name": "Sky Dragon (Ancient)",
+  "why": "The jaws deal \"1d12 electricity damage if not Countered by Fire\": they never did; \"Any electricity damage it deals becomes spirit damage against fiends or vitality damage against undead\" waited on the ability's own name and never applied; \"For 1 minute, the dragon is concealed while flying\"; the breath's button had raw code",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Fire].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d12 electricity",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-fire"
+      },
+      {
+       "nor": [
+        "target:trait:fiend",
+        "target:trait:undead"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Fed by Earth].data.effects",
+    "row": {
+     "name": "Fed by Earth"
+    }
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.modifiers[0].data.predicate",
+    "to": [
+     "item:slug:jaws",
+     "target:trait:fiend",
+     {
+      "not": "self:effect:countered-by-fire"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.modifiers[1].data.predicate",
+    "to": [
+     "item:slug:jaws",
+     "target:mode:undead",
+     {
+      "not": "self:effect:countered-by-fire"
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Divine Lightning].data.predicateValue",
+    "to": ""
+   },
+   {
+    "unlink": "data.actions[Breath Weapon].data.description",
+    "find": "9d12[electricity],2d12 sonic Damage"
+   },
+   {
+    "mend": "data.actions[Breath Weapon].data.description",
+    "find": "9d12[electricity],2d12 sonic Damage",
+    "to": "9d12 electricity damage and 2d12 sonic damage",
+    "reason": "raw damage code"
+   },
+   {
+    "button": "data.actions[Breath Weapon].data.description",
+    "find": "9d12 electricity damage and 2d12 sonic damage",
+    "kind": "damage",
+    "formula": "9d12 electricity + 2d12 sonic"
+   }
+  ]
+ },
+ {
+  "id": "dc4986ac4795c0d4dea985e7",
+  "name": "Sky Dragon (Young, Spellcaster)",
+  "why": "The jaws deal \"1d12 electricity damage if not Countered by Fire\": they never did; \"For 1 minute, the dragon is concealed while flying\"",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Fire].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d12 electricity",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-fire"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Fed by Earth].data.effects",
+    "row": {
+     "name": "Fed by Earth"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6d99c6ce378e59fab476b380",
+  "name": "Sky Dragon (Young)",
+  "why": "The jaws deal \"1d12 electricity damage if not Countered by Fire\": they never did; \"For 1 minute, the dragon is concealed while flying\"",
+  "ops": [
+   {
+    "push": "data.actions[Countered by Fire].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d12 electricity",
+     "predicate": [
+      "item:slug:jaws",
+      {
+       "not": "self:effect:countered-by-fire"
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Fed by Earth].data.effects",
+    "row": {
+     "name": "Fed by Earth"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9ca7c8e3c1d53f3a5d1cd9e6",
+  "name": "Soul Skelm",
+  "why": "\"the skelm increases the number of damage dice by one\": the extra die never resolved on a creature's Strike",
+  "ops": [
+   {
+    "remove": "data.actions[Isolating Lash].data.modifiers[0]"
+   },
+   {
+    "push": "data.actions[Isolating Lash].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d8",
+     "predicate": [
+      "isolating-lash",
+      {
+       "or": [
+        "item:slug:fist",
+        "item:slug:spiked-chain"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Isolating Lash].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d12",
+     "predicate": [
+      "isolating-lash",
+      "item:slug:antler"
+     ]
+    }
+   }
+  ]
+ }
+]

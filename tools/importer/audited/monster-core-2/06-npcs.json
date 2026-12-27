@@ -1110,82 +1110,32 @@
      "valueType": "object",
      "value": {
       "prompt": "Sanctify as holy or unholy?",
+      "valueType": "object",
       "choices": [
        {
         "label": "Holy",
-        "value": "unholy"
+        "value": "{\"trait\":\"Holy\",\"weakness\":\"unholy\"}"
        },
        {
         "label": "Unholy",
-        "value": "holy"
+        "value": "{\"trait\":\"Unholy\",\"weakness\":\"holy\"}"
        }
-      ],
-      "valueType": "string"
+      ]
      }
     },
     {
      "type": "weakness",
-     "value": "@record.data.effects.gloriousVisage 10"
+     "value": "@record.data.effects.gloriousVisage.weakness 10"
     },
     {
      "type": "trait",
      "field": "",
-     "value": "Holy",
-     "data": {
-      "predicate": [
-       {
-        "eq": [
-         "@record.data.effects.gloriousVisage",
-         "unholy"
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "type": "trait",
-     "field": "",
-     "value": "Unholy",
-     "data": {
-      "predicate": [
-       {
-        "eq": [
-         "@record.data.effects.gloriousVisage",
-         "holy"
-        ]
-       }
-      ]
-     }
+     "value": "@record.data.effects.gloriousVisage.trait"
     },
     {
      "type": "weaponTrait",
      "field": "",
-     "value": "Holy",
-     "data": {
-      "predicate": [
-       {
-        "eq": [
-         "@record.data.effects.gloriousVisage",
-         "unholy"
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "type": "weaponTrait",
-     "field": "",
-     "value": "Unholy",
-     "data": {
-      "predicate": [
-       {
-        "eq": [
-         "@record.data.effects.gloriousVisage",
-         "holy"
-        ]
-       }
-      ]
-     }
+     "value": "@record.data.effects.gloriousVisage.trait"
     }
    ]
   }

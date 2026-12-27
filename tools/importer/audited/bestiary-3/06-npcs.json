@@ -1,0 +1,811 @@
+[
+ {
+  "new": "effects",
+  "name": "Flight Commander of Dis",
+  "why": "\"granting themself and evil allies with fly Speeds a +20-foot status bonus to their fly Speeds for 1 round\"",
+  "record": {
+   "portrait": "/icons/fantasy/sundries/wings/demonic-wings.webp",
+   "description": "<p>You gain a +20-foot status bonus to your fly Speed for 1 round.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "speedBonus-status",
+     "field": "fly",
+     "value": 20
+    }
+   ]
+  }
+ },
+ {
+  "id": "7c53bb70b0b52a18de08c43f",
+  "name": "Munagola",
+  "why": "\"Any weapon a munagola holds gains the effects of a Flaming rune\": its flaming weapons dealt no fire damage; \"gaining a +1 circumstance bonus to the Strike\"; \"a +20-foot status bonus to their fly Speeds for 1 round\"; its longbow was a melee Strike with no range",
+  "ops": [
+   {
+    "push": "data.actions[Flames of Fury].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d6 fire",
+     "predicate": [
+      {
+       "or": [
+        "item:slug:flaming-greataxe",
+        "item:slug:flaming-composite-longbow"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Flames of Fury].data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d10 fire-persistent",
+     "critical": true,
+     "predicate": [
+      {
+       "or": [
+        "item:slug:flaming-greataxe",
+        "item:slug:flaming-composite-longbow"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.actions[Flight Commander of Dis].data.effects",
+    "row": {
+     "name": "Flight Commander of Dis"
+    }
+   },
+   {
+    "set": "data.actions[Sudden Dive].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Sudden Dive].data.predicateValue",
+    "to": "sudden-dive"
+   },
+   {
+    "push": "data.actions[Sudden Dive].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "sudden-dive"
+     ]
+    }
+   },
+   {
+    "set": "data.attacks[Flaming Composite Longbow].data.weaponType",
+    "to": "Ranged"
+   },
+   {
+    "set": "data.attacks[Flaming Composite Longbow].data.traits",
+    "to": [
+     "Deadly-d10",
+     "Evil",
+     "Fire",
+     "Magical",
+     "Reload-0",
+     "Unholy",
+     "Volley-30",
+     "Range Increment 100"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7fb68f8aa71bcd13ff794439",
+  "name": "Nosferatu Malefactor",
+  "why": "Its physical resistance is on the sheet; the vulnerabilities, which print none, gave it again with the exception \"magical wood\"",
+  "ops": [
+   {
+    "remove": "data.actions[Nosferatu Vulnerabilities].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "351d6adbec9144871d37f666",
+  "name": "Nosferatu Overlord",
+  "why": "Its physical resistance is on the sheet; the vulnerabilities, which print none, gave it again with the exception \"magical wood\"",
+  "ops": [
+   {
+    "remove": "data.actions[Nosferatu Vulnerabilities].data.modifiers[0]"
+   }
+  ]
+ },
+ {
+  "id": "201b078114b2b93cce24f152",
+  "name": "Nucol",
+  "why": "\"with the effects of ethereal jaunt except that\"",
+  "ops": [
+   {
+    "mend": "data.actions[Skip Between].data.description",
+    "find": "effects of  except",
+    "to": "effects of <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;80d3040b72fa5f9f0620d839&quot;,&quot;name&quot;:&quot;Ethereal Jaunt&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Ethereal Jaunt&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/etheral-jaunt.webp&quot;},&quot;tooltip&quot;:&quot;Ethereal Jaunt&quot;,&quot;type&quot;:&quot;spells&quot;}\">ethereal jaunt</record-link></em> except",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "23f77a0d4d2a01dc5da0d2e6",
+  "name": "Pakalchi",
+  "why": "\"with the effects of ethereal jaunt except that\"",
+  "ops": [
+   {
+    "mend": "data.actions[Skip Between].data.description",
+    "find": "effects of  except",
+    "to": "effects of <em><record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;80d3040b72fa5f9f0620d839&quot;,&quot;name&quot;:&quot;Ethereal Jaunt&quot;,&quot;recordType&quot;:&quot;spells&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Ethereal Jaunt&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/spells/etheral-jaunt.webp&quot;},&quot;tooltip&quot;:&quot;Ethereal Jaunt&quot;,&quot;type&quot;:&quot;spells&quot;}\">ethereal jaunt</record-link></em> except",
+    "reason": "A link the conversion lost, name and all"
+   },
+   {
+    "mend": "data.actions[Easy to Call].data.description",
+    "find": "</record-link>ritual (and",
+    "to": "</record-link> ritual (and",
+    "reason": "A space the conversion lost"
+   }
+  ]
+ },
+ {
+  "id": "d52b3ed0c904f51925931a0c",
+  "name": "Ostovite",
+  "why": "\"Without the bone chariot, the ostovite loses its immunities ... It also gains weakness 5\": it had the immunities and the weaknesses at once; \"destroyed when the ostovite is reduced to less than half its Hit Points or immediately after it takes damage from a critical hit\"; its 1d4 bleed was ordinary damage",
+  "ops": [
+   {
+    "set": "data.actions[Bone Chariot].data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.predicateValue",
+    "to": ""
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.toggleOptions",
+    "to": [
+     {
+      "_id": "99a6202b6c67f8d599d17b3e",
+      "name": "Destroyed",
+      "unidentifiedName": "Toggle",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "bone-chariot-destroyed"
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[0].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[1].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[2].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[3].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[4].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[5].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[6].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[7].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[8].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[9].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[10].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[11].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[12].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[13].data.predicate",
+    "to": [
+     {
+      "not": {
+       "or": [
+        "bone-chariot-destroyed",
+        {
+         "lt": [
+          "hp-percent",
+          50
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[14].data.predicate",
+    "to": [
+     {
+      "or": [
+       "bone-chariot-destroyed",
+       {
+        "lt": [
+         "hp-percent",
+         50
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[15].data.predicate",
+    "to": [
+     {
+      "or": [
+       "bone-chariot-destroyed",
+       {
+        "lt": [
+         "hp-percent",
+         50
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.actions[Bone Chariot].data.modifiers[16].data.predicate",
+    "to": [
+     {
+      "or": [
+       "bone-chariot-destroyed",
+       {
+        "lt": [
+         "hp-percent",
+         50
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.attacks[Bone Spike].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[Bone Spike].data.damage",
+    "to": "1d12 piercing + 1d4 persistent bleed"
+   },
+   {
+    "set": "data.attacks[Bone Spike].data.damageTooltip",
+    "to": "Roll 1d12 piercing + 1d4 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[Bone Spike].data.criticalTooltip",
+    "to": "Roll 2 * (1d12 piercing + 1d4 persistent bleed) damage"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Devour Tail",
+  "why": "\"While the ouroboros is consuming itself ... it is immune to drained, enfeebled, fatigued, persistent damage, and sickened conditions ... its Speeds are 50 feet\"",
+  "record": {
+   "portrait": "/icons/fantasy/magic/symbols/circle-ouroboros.webp",
+   "description": "<p>While you consume yourself, your regeneration can't be suppressed, you're immune to drained, enfeebled, fatigued, persistent damage, and sickened, and your Speeds are 50 feet. You can't make maw or tail Strikes.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "immunity",
+     "value": "drained"
+    },
+    {
+     "type": "immunity",
+     "value": "enfeebled"
+    },
+    {
+     "type": "immunity",
+     "value": "fatigued"
+    },
+    {
+     "type": "immunity",
+     "value": "persistent damage"
+    },
+    {
+     "type": "immunity",
+     "value": "sickened"
+    },
+    {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "value": 50
+    }
+   ]
+  }
+ },
+ {
+  "id": "926e6d7c5d779b85ea4e2588",
+  "name": "Ouroboros",
+  "why": "\"While the ouroboros is consuming itself ... it is immune to\": the immunities were always on",
+  "ops": [
+   {
+    "set": "data.actions[Devour Tail].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.actions[Devour Tail].data.predicateValue",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Devour Tail].data.effects",
+    "row": {
+     "name": "Devour Tail"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d910850cd4dab44aab9f8b5d",
+  "name": "Ovinnik",
+  "why": "\"they gain a +4 status bonus to any fire damage they deal\": only the resistance was there",
+  "ops": [
+   {
+    "push": "data.actions[Raise Grain Cloud].data.modifiers",
+    "row": {
+     "type": "spellDamageBonus",
+     "modifierType": "status",
+     "field": "",
+     "value": 4,
+     "predicate": [
+      "grain-cloud",
+      "item:damage:type:fire"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "b5b19d74ebddce51b20088d0",
+  "name": "Owb Prophet",
+  "why": "\"Ability lifesense 120 feet\": the sense's name was lost",
+  "ops": [
+   {
+    "mend": "data.actions[Forsaken Patron].data.description",
+    "find": "<strong>Ability</strong>  120 feet",
+    "to": "<strong>Ability</strong> Lifesense 120 feet",
+    "reason": "A link the conversion lost, name and all"
+   }
+  ]
+ },
+ {
+  "id": "2719cafd6ed8b718643bf7dd",
+  "name": "Pairaka",
+  "why": "Stage 3 is \"1d6 persistent bleed damage every 1d20 minutes\": it was ordinary damage",
+  "ops": [
+   {
+    "set": "data.actions[Bubonic Plague].data.affliction.stages[2].damage",
+    "to": [
+     "1d6 persistent bleed"
+    ]
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Feeding Frenzy",
+  "why": "\"takes a -2 circumstance penalty to their Reflex saves against Feeding Frenzy while this damage continues\"",
+  "record": {
+   "portrait": "/icons/fantasy/creatures/fish/fish-fangtooth-skeletal-pink.webp",
+   "description": "<p>While you take the persistent bleed damage from Feeding Frenzy, you take a -2 circumstance penalty to Reflex saves against Feeding Frenzy.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "savePenalty-circumstance",
+     "field": "reflex",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "inflicts:feeding-frenzy"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "e69b820632b633f6db79bf64",
+  "name": "Piranha Swarm",
+  "why": "\"takes a -2 circumstance penalty to their Reflex saves against Feeding Frenzy while this damage continues\" had nothing to apply",
+  "ops": [
+   {
+    "push": "data.actions[Feeding Frenzy].data.effects",
+    "row": {
+     "name": "Feeding Frenzy"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0486e0b9954e0faaad25d8ad",
+  "name": "Plague Giant",
+  "why": "The rock Strike named an ability it doesn't have; \"+4 circumstance bonus to its AC against the triggering attack or to any defense against the falling rock\" covers saves too",
+  "ops": [
+   {
+    "set": "data.attacks[Rock].data.attackEffects",
+    "to": []
+   },
+   {
+    "set": "data.attacks[Rock].data.attackEffectsLabel",
+    "to": ""
+   },
+   {
+    "push": "data.actions[Catch Rock].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 4,
+     "predicate": [
+      "catch-rock"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c8d112bd429ea485498c9f9d",
+  "name": "Sasquatch",
+  "why": "\"+4 circumstance bonus to its AC against the triggering attack or to any defense against the falling rock\" covers saves too",
+  "ops": [
+   {
+    "push": "data.actions[Catch Rock].data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 4,
+     "predicate": [
+      "catch-rock"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "3d22a960439f9d58864e6550",
+  "name": "Popobawa",
+  "why": "\"for each enemy within 30 feet that has one of the following conditions\"",
+  "ops": [
+   {
+    "mend": "data.actions[Feed on Sorrow].data.description",
+    "find": "within 30 ft. Emanation feet that",
+    "to": "within 30 feet that",
+    "reason": "The conversion put its area template in the distance"
+   }
+  ]
+ },
+ {
+  "id": "4d22de483ec187998e9d97ff",
+  "name": "Ringhorn Ram",
+  "why": "\"makes a horn Strike with a +1 circumstance bonus to its attack roll\" had no modifier",
+  "ops": [
+   {
+    "set": "data.actions[Ram Charge].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Ram Charge].data.predicateValue",
+    "to": "ram-charge"
+   },
+   {
+    "push": "data.actions[Ram Charge].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "ram-charge",
+      "item:slug:horn"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "e3ee44f158f44c3e5f2c6ead",
+  "name": "Rosethorn Ram",
+  "why": "\"makes a horn Strike with a +1 circumstance bonus to its attack roll\" had no modifier",
+  "ops": [
+   {
+    "set": "data.actions[Ram Charge].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.actions[Ram Charge].data.predicateValue",
+    "to": "ram-charge"
+   },
+   {
+    "push": "data.actions[Ram Charge].data.modifiers",
+    "row": {
+     "type": "attackBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "ram-charge",
+      "item:slug:horn"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "07bc5533430f9c2d59d1aef1",
+  "name": "Rokurokubi",
+  "why": "\"They Extend their Neck\": Threatening Lunge didn't offer the effect; its 1d6 bleed was ordinary damage",
+  "ops": [
+   {
+    "push": "data.actions[Threatening Lunge].data.effects",
+    "row": {
+     "name": "Extend Neck"
+    }
+   },
+   {
+    "set": "data.attacks[Jaws].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[Jaws].data.damage",
+    "to": "1d8+3 piercing + 1d6 persistent bleed"
+   },
+   {
+    "set": "data.attacks[Jaws].data.damageTooltip",
+    "to": "Roll 1d8+3 piercing + 1d6 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[Jaws].data.criticalTooltip",
+    "to": "Roll 2 * (1d8+3 piercing + 1d6 persistent bleed) damage"
+   }
+  ]
+ },
+ {
+  "id": "b2c2069d3f9d6b7d6d6e2532",
+  "name": "Sabosan",
+  "why": "Its 1 bleed was ordinary damage",
+  "ops": [
+   {
+    "set": "data.attacks[Jaws].data.damageRolls[1].data.category",
+    "to": "persistent"
+   },
+   {
+    "set": "data.attacks[Jaws].data.damage",
+    "to": "2d10+4 piercing + 1 persistent bleed"
+   },
+   {
+    "set": "data.attacks[Jaws].data.damageTooltip",
+    "to": "Roll 2d10+4 piercing + 1 persistent bleed damage"
+   },
+   {
+    "set": "data.attacks[Jaws].data.criticalTooltip",
+    "to": "Roll 2 * (2d10+4 piercing + 1 persistent bleed) damage"
+   }
+  ]
+ }
+]
