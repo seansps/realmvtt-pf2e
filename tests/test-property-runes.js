@@ -458,4 +458,19 @@ section("Grievous");
   assertIncludes("by group: pick", card(19, { weaponGroup: "pick" }), "increases to 4 per weapon damage die");
 }
 
+section("a rune an effect gives");
+{
+  const sword = { _id: "sword", name: "Longsword", recordType: "items", data: { type: "weapon", carried: "equipped", itemCategory: "Martial", group: "Sword", damage: { dice: 1, die: "d8", damageType: "slashing" }, traits: [], runes: { potency: 0, striking: 0, property: [] } } };
+  const oiled = (rune) => ({ _id: "pc", recordType: "characters", data: { level: 5, inventory: [sword], feats: [], classes: [], actions: [] }, effects: rune ? [{ _id: "oil", name: "Oil", rules: [{ type: "weaponRune", field: "", valueType: "string", value: rune }] }] : [] });
+  const damage = (record) => {
+    const altered = ctx.getAlteredWeapon(record, sword);
+    return ctx.getEffectsAndModifiersForToken(record, ["damageBonus"], "all", "sword", undefined, { weapon: altered }).filter((mod) => mod.active).map((mod) => `${mod.name}: ${mod.value}`);
+  };
+  assertIncludes("flaming from an effect deals its damage", damage(oiled("Flaming")).join("; "), "1d6 fire");
+  assert("without it, nothing", damage(oiled("")), []);
+  const blessed = oiled("Flaming");
+  blessed.effects[0].rules.push({ type: "damageBonus", field: "all", valueType: "string", value: "1d6 fire" });
+  assert("an effect with the damage as a rule deals it once", damage(blessed).length, 1);
+}
+
 process.exitCode = summary();

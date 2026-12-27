@@ -2121,6 +2121,16 @@ function getWeaponDiceCount(weapon) {
 
 const WEAPON_DIE_STEPS = [4, 6, 8, 10, 12];
 
+// Whether an effect that gives a weapon a rune also has the rune's damage as
+// rules. "wholeRune" on its weaponRune rule says those are something else
+// (Conductive Weapon's 1d12 against metal).
+function hasOwnRuneDamage(record, effectName) {
+  const effects = Array.isArray(record?.effects) ? record.effects : record?.data?.effects || [];
+  const rules = effects.find((effect) => effect?.name === effectName)?.rules || [];
+  if (rules.some((rule) => rule?.type === "weaponRune" && rule.data?.wholeRune === true)) return false;
+  return rules.some((rule) => /^(?:crit)?damageBonus/i.test(String(rule?.type || "")));
+}
+
 /**
  * The weapon as feats and effects alter it for this Strike:
  *   weaponDieSize - value "d6"/"6" sets the damage die (the largest wins),
@@ -2247,7 +2257,15 @@ function getAlteredWeapon(record, weapon) {
           String(typeof r === "string" ? r : r?.name || "").toLowerCase() ===
           rune.toLowerCase(),
       );
-      if (rune && !has) property.push(rune);
+      if (rune && !has) {
+        property.push(rune);
+        // Its damage and critical effects come with it
+        // (getEffectsAndModifiersForToken), unless the effect has rules of
+        // its own for them (Blessed Armament)
+        if (!hasOwnRuneDamage(record, mod.name)) {
+          altered.data.grantedRunes = [...(altered.data.grantedRunes || []), rune];
+        }
+      }
     });
     runes.property = property;
     altered.data.runes = runes;
@@ -3653,6 +3671,16 @@ function getEffectsAndModifiersForToken(
   // Get and modifiers from runes; a broken item's runes grant nothing
   // (item-gear.js)
   const runeModifiers = getFeaturesFromRunes(getUnbrokenItems(equippedItems), target);
+  // A rune an effect or feat gave this Strike's weapon (weaponRune: Wounding
+  // Oil, Runic Impression) does what an etched one does, past the potency
+  const grantedRunes = context.weapon?.data?.grantedRunes;
+  if (Array.isArray(grantedRunes) && grantedRunes.length > 0 && itemId === context.weapon._id) {
+    runeModifiers.push(
+      ...getFeaturesFromRunes([
+        { _id: itemId, data: { type: "weapon", runes: { potency: 4, property: grantedRunes.map(getPropertyRuneKey) } } },
+      ]),
+    );
+  }
 
   // Determine if we're using a weapon that has ammo, and add effects for that ammo
   let ammoEffects = [];
