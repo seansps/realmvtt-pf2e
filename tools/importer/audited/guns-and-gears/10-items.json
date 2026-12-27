@@ -1,0 +1,941 @@
+[
+ {
+  "id": "d73f8ea93bd45aa457f7a3cc",
+  "name": "Magnifying Scope",
+  "why": "The bonus needed an option nothing sets; \"You increase the range increment of the weapon to which the scope is attached by 5 feet\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponRange",
+     "modifierType": "none",
+     "field": "",
+     "value": "+5",
+     "predicate": [
+      "magnifying-scope-zoom"
+     ]
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "seeking-through-scope"
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "eaf442d587ea1580852d623a",
+      "name": "Zoom In",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "magnifying-scope-zoom"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c817d3e57a06bf7c6d438aec",
+  "name": "Magnifying Scope (Greater)",
+  "why": "The bonus needed an option nothing sets; \"You increase the range increment of the weapon to which the scope is attached by 10 feet\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponRange",
+     "modifierType": "none",
+     "field": "",
+     "value": "+10",
+     "predicate": [
+      "magnifying-scope-zoom"
+     ]
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "seeking-through-scope"
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "022e2ae4af95ee0b2e67d3d8",
+      "name": "Zoom In",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "magnifying-scope-zoom"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1e0f058f64f632b78b4ac06c",
+  "name": "Magnifying Scope (Major)",
+  "why": "The bonus needed an option nothing sets; \"You increase the range increment of the weapon to which the scope is attached by 20 feet\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponRange",
+     "modifierType": "none",
+     "field": "",
+     "value": "+20",
+     "predicate": [
+      "magnifying-scope-zoom"
+     ]
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "seeking-through-scope"
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "aab711f1052e366490efa7d0",
+      "name": "Zoom In",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "magnifying-scope-zoom"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b4b20e3338813a7bf29e2e34",
+  "name": "Material Essence Disruptor (Lesser)",
+  "why": "\"+7 counteract modifier\": the roll's code was printed beside it, and there was no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "1d20+7 (+7)",
+    "to": "+7",
+    "reason": "raw roll code printed beside its label"
+   },
+   {
+    "button": "data.description",
+    "find": "+7",
+    "kind": "roll",
+    "formula": "1d20+7"
+   }
+  ]
+ },
+ {
+  "id": "dcf459549085296bfae34015",
+  "name": "Material Essence Disruptor (Moderate)",
+  "why": "\"+13 counteract modifier\": the roll's code was printed beside it, and there was no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "1d20+13 (+13)",
+    "to": "+13",
+    "reason": "raw roll code printed beside its label"
+   },
+   {
+    "button": "data.description",
+    "find": "+13",
+    "kind": "roll",
+    "formula": "1d20+13"
+   }
+  ]
+ },
+ {
+  "id": "75e8b783e77fc77b38eea436",
+  "name": "Material Essence Disruptor (Greater)",
+  "why": "\"+18 counteract modifier\": the roll's code was printed beside it, and there was no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "1d20+18 (+18)",
+    "to": "+18",
+    "reason": "raw roll code printed beside its label"
+   },
+   {
+    "button": "data.description",
+    "find": "+18",
+    "kind": "roll",
+    "formula": "1d20+18"
+   }
+  ]
+ },
+ {
+  "id": "f7673b0ff69d0022451f07c3",
+  "name": "Material Essence Disruptor (Major)",
+  "why": "\"+24 counteract modifier\": the roll's code was printed beside it, and there was no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "1d20+24 (+24)",
+    "to": "+24",
+    "reason": "raw roll code printed beside its label"
+   },
+   {
+    "button": "data.description",
+    "find": "+24",
+    "kind": "roll",
+    "formula": "1d20+24"
+   }
+  ]
+ },
+ {
+  "id": "c40e21401d4b608ed281cc0a",
+  "name": "Noisemaker Snare",
+  "why": "\"Success The creature takes half damage ... Critical Failure ... double damage\": the save is a basic one with more on it, so the damage can be applied by saves",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 18 Reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 18 Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 18,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "eec2025ed55008577038bad9",
+  "name": "Puff Dragon",
+  "why": "\"Success The creature takes half damage ... Critical Failure ... double damage\": the save is a basic one with more on it, so the damage can be applied by saves",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Fortitude Save (DC 25)"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude Save (DC 25)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 25,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "50b1b5305bdc5abd30fdaaa9",
+  "name": "Shrapnel Snare",
+  "why": "\"Success The creature takes half damage ... Critical Failure ... double damage\": the save is a basic one with more on it, so the damage can be applied by saves",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 31 Reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 31 Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 31,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "00386320887e7472e2ad724b",
+  "name": "Tin Cobra",
+  "why": "\"Success The creature takes half damage ... Critical Failure ... double damage\": the save is a basic one with more on it, so the damage can be applied by saves",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 21 Fortitude"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 21 Fortitude",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 21,
+    "basic": true
+   },
+   {
+    "unlink": "data.description",
+    "find": "Sickened"
+   },
+   {
+    "button": "data.description",
+    "find": "Sickened 1",
+    "kind": "link",
+    "type": "effects",
+    "name": "Sickened",
+    "value": 1
+   },
+   {
+    "unlink": "data.description",
+    "find": "Sickened"
+   },
+   {
+    "button": "data.description",
+    "find": "Sickened 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Sickened",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "id": "dc8c0203f0d29d3f00ebb071",
+  "name": "Petrification Cannon",
+  "why": "\"functions as a +2 greater striking double-barreled musket\": it had no runes; a leftover label in its save",
+  "ops": [
+   {
+    "set": "data.runes",
+    "to": {
+     "potency": 2,
+     "striking": 2,
+     "property": []
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Fortitude Save (DC 34)"
+   },
+   {
+    "unlink": "data.description",
+    "find": "DC 34"
+   },
+   {
+    "mend": "data.description",
+    "find": "Fortitude Save (DC 34){DC 34}",
+    "to": "DC 34",
+    "reason": "a button and its label both printed"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 34",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 34
+   }
+  ]
+ },
+ {
+  "id": "f12e28a7e4a3be754e0c32b0",
+  "name": "Pistol of Wonder",
+  "why": "\"roll a percentile die\"; \"casts vision of death\", \"a 4th-rank mist\": no links",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "percentile die",
+    "kind": "roll",
+    "formula": "1d100"
+   },
+   {
+    "button": "data.description",
+    "find": "vision of death",
+    "kind": "link",
+    "type": "spells",
+    "name": "Vision of Death"
+   },
+   {
+    "button": "data.description",
+    "find": "mist",
+    "kind": "link",
+    "type": "spells",
+    "name": "Mist"
+   }
+  ]
+ },
+ {
+  "id": "3818a61d3e23236b20b7467c",
+  "name": "Reaper's Grasp",
+  "why": "\"additional void damage equal to twice the level\", \"temporary Hit Points equal to three times the level of the creature whose soul you chose\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Reaper's Grasp (Soul Shot)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Reaper's Grasp (Devour Captured Soul)"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "556a0de1c12fb3a280286c8d",
+  "name": "Rounds (Dawnsilver Tree)",
+  "why": "Every other kind of round is a consumable",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Alchemical",
+     "Consumable"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fbc58fb6c9d579c7ee35f27f",
+  "name": "Rowan Rifle",
+  "why": "\"The Rowan Rifle's damage type changes ... to cold, electricity, fire, or sonic\"; \"–15-foot circumstance penalty to their Speeds\": no way to apply either",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rowan Rifle (Cold)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rowan Rifle (Electricity)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rowan Rifle (Sonic)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Rowan Rifle (Skymetal Shot)"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "72251c533a1815c3da6ac8a0",
+  "name": "Scope of Limning",
+  "why": "\"causing the creature to glow until the end of your next turn\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Scope of Limning"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "33215219bc49edbf4e56cc58",
+  "name": "Scope of Truth",
+  "why": "The bonus needed an option nothing sets",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "seeking-through-scope"
+   }
+  ]
+ },
+ {
+  "id": "5d59f49a0dddf2bb95b85db6",
+  "name": "Screech Shooter (Major)",
+  "why": "\"A screech shooter deals sonic damage\"",
+  "ops": [
+   {
+    "set": "data.damage.damageType",
+    "to": "sonic"
+   }
+  ]
+ },
+ {
+  "id": "12aaefdc60541b54c8fc5fe7",
+  "name": "Silver Tripod",
+  "why": "\"The effect lasts for 1 minute\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Silver Tripod"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ae2d6b53ac1c333eee46b3a0",
+  "name": "Spider Chair",
+  "why": "\"While using the chair, you gain a climb Speed equal to your Speed\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "speed",
+     "modifierType": "none",
+     "field": "climb",
+     "value": "land"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2fe3e0393b37bc3836d24af1",
+  "name": "Spider Gun",
+  "why": "\"On a critical hit ... persistent poison damage equal to\" 1d4 + the number of weapon damage dice: missing, with a broken button (the Strike rolls it now); leftover labels",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d4 poison-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount poison-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Persistent Damage"
+   },
+   {
+    "mend": "data.description",
+    "find": "equal to Persistent Damage",
+    "to": "equal to 1d4 + the number of weapon damage dice",
+    "reason": "the button's name replaced the amount, printed so on the drake rifles, whose formula it shares"
+   },
+   {
+    "unlink": "data.description",
+    "find": "Athletics Check (DC 20)"
+   },
+   {
+    "mend": "data.description",
+    "find": "Athletics Check (DC 20){Athletics}",
+    "to": "Athletics",
+    "reason": "a button and its label both printed"
+   },
+   {
+    "button": "data.description",
+    "find": "Athletics",
+    "kind": "skill",
+    "skill": "athletics",
+    "dc": 20
+   },
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save (DC 20)"
+   },
+   {
+    "mend": "data.description",
+    "find": "Reflex Save (DC 20){Reflex}",
+    "to": "Reflex",
+    "reason": "a button and its label both printed"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 20
+   },
+   {
+    "mend": "data.description",
+    "find": "Escapes (Escape (DC 20))",
+    "to": "Escapes (DC 20)",
+    "reason": "doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "17254df2e986391acf8fc3b6",
+  "name": "Spider Gun (Greater)",
+  "why": "\"On a critical hit ... persistent poison damage equal to\" 1d4 + the number of weapon damage dice: missing, with a broken button (the Strike rolls it now); leftover labels",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d4 poison-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount poison-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Persistent Damage"
+   },
+   {
+    "mend": "data.description",
+    "find": "equal to Persistent Damage",
+    "to": "equal to 1d4 + the number of weapon damage dice",
+    "reason": "the button's name replaced the amount, printed so on the drake rifles, whose formula it shares"
+   },
+   {
+    "unlink": "data.description",
+    "find": "Athletics Check (DC 25)"
+   },
+   {
+    "mend": "data.description",
+    "find": "Athletics Check (DC 25){Athletics}",
+    "to": "Athletics",
+    "reason": "a button and its label both printed"
+   },
+   {
+    "button": "data.description",
+    "find": "Athletics",
+    "kind": "skill",
+    "skill": "athletics",
+    "dc": 25
+   },
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save (DC 25)"
+   },
+   {
+    "mend": "data.description",
+    "find": "Reflex Save (DC 25){Reflex}",
+    "to": "Reflex",
+    "reason": "a button and its label both printed"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 25
+   },
+   {
+    "mend": "data.description",
+    "find": "Escapes (Escape (DC 25))",
+    "to": "Escapes (DC 25)",
+    "reason": "doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "430a64a7ab673f640bf2ba9b",
+  "name": "Spider Gun (Major)",
+  "why": "\"On a critical hit ... persistent poison damage equal to\" 1d4 + the number of weapon damage dice: missing, with a broken button (the Strike rolls it now); leftover labels",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "1d4 poison-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount poison-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "unlink": "data.description",
+    "find": "Persistent Damage"
+   },
+   {
+    "mend": "data.description",
+    "find": "equal to Persistent Damage",
+    "to": "equal to 1d4 + the number of weapon damage dice",
+    "reason": "the button's name replaced the amount, printed so on the drake rifles, whose formula it shares"
+   },
+   {
+    "unlink": "data.description",
+    "find": "Athletics Check (DC 34)"
+   },
+   {
+    "mend": "data.description",
+    "find": "Athletics Check (DC 34){Athletics}",
+    "to": "Athletics",
+    "reason": "a button and its label both printed"
+   },
+   {
+    "button": "data.description",
+    "find": "Athletics",
+    "kind": "skill",
+    "skill": "athletics",
+    "dc": 34
+   },
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save (DC 34)"
+   },
+   {
+    "mend": "data.description",
+    "find": "Reflex Save (DC 34){Reflex}",
+    "to": "Reflex",
+    "reason": "a button and its label both printed"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 34
+   },
+   {
+    "mend": "data.description",
+    "find": "Escapes (Escape (DC 34))",
+    "to": "Escapes (DC 34)",
+    "reason": "doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "4d95e32524ce5e2def17080f",
+  "name": "Spike Launcher",
+  "why": "A dead rule that would have granted critical specialization; \"a –5-foot status penalty to their Speed\"",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Spike Launcher (Spike Shot)"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "600ef06e25966cf8a4706626",
+  "name": "Spirit Snare",
+  "why": "\"Escape (DC 26)\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "(Escape (DC 26))",
+    "to": "(DC 26)",
+    "reason": "doubled by the conversion"
+   }
+  ]
+ },
+ {
+  "id": "891ae9c97a50091a52ca8ee3",
+  "name": "Spirit-Singer",
+  "why": "\"While playing a spirit-singer\": the bonuses needed an option nothing sets",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   }
+  ]
+ },
+ {
+  "id": "e34f41e8114b01f8daa4fb28",
+  "name": "Spirit-Singer (Handheld)",
+  "why": "\"While playing a spirit-singer\": the bonuses needed an option nothing sets",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   }
+  ]
+ },
+ {
+  "id": "0eaad4a070791f312f43ebc7",
+  "name": "Spirit-Singer (Incredible)",
+  "why": "\"While playing a spirit-singer\": the bonuses needed an option nothing sets",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   }
+  ]
+ },
+ {
+  "id": "d5cf5057c19eab8ef2087a2b",
+  "name": "Spirit-Singer (Incredible Handheld)",
+  "why": "\"While playing a spirit-singer\": the bonuses needed an option nothing sets",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "playing"
+   }
+  ]
+ },
+ {
+  "id": "8189c266d25811e65f1cd33a",
+  "name": "Steamflight Pack",
+  "why": "\"When active, the steamflight pack gives the user a fly Speed of 20 feet\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Steamflight Pack"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "7f440da701e3bef34001e03b",
+  "name": "Storm Chair",
+  "why": "\"a DC of 31\": a leftover label; its effect had no Use button",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save (DC 31)"
+   },
+   {
+    "mend": "data.description",
+    "find": "Reflex Save (DC 31){31}",
+    "to": "31",
+    "reason": "a button and its label both printed"
+   },
+   {
+    "button": "data.description",
+    "find": "DC of 31",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 31,
+    "basic": true
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "323da6902dc14198f583e8cb",
+  "name": "Sunken Pistol",
+  "why": "\"has the effects of a ghost touch rune\"; leftover code",
+  "ops": [
+   {
+    "set": "data.runes.property",
+    "to": [
+     "ghostTouch"
+    ]
+   },
+   {
+    "set": "data.propertyRunes",
+    "to": [
+     "ghostTouch"
+    ]
+   },
+   {
+    "mend": "data.description",
+    "find": "a em&gt;sunken pistol",
+    "to": "a sunken pistol",
+    "reason": "a broken tag printed as text"
+   },
+   {
+    "mend": "data.description",
+    "find": "A s<em>sunken pistol</em>",
+    "to": "A <em>sunken pistol</em>",
+    "reason": "a stray letter from a broken tag"
+   },
+   {
+    "button": "data.description",
+    "find": "water breathing",
+    "kind": "link",
+    "type": "spells",
+    "name": "Water Breathing",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "id": "6fbdb2424701f358e54f2b69",
+  "name": "Tiger's Claw",
+  "why": "\"add an additional 1d6 bleed Damage on a critical hit\": it was on every hit of every weapon",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.critical",
+    "to": true
+   }
+  ]
+ }
+]

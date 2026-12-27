@@ -1,0 +1,814 @@
+[
+ {
+  "id": "998699c09bf197ba6c7ef934",
+  "name": "Clockfighter",
+  "why": "\"the Gladiatorial Lore skill\"",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Crafting",
+     "Gladiatorial Lore"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "34a3efd027f3d42eb45deabc",
+  "name": "Discarded Duplicate",
+  "why": "\"The GM can keep this knowledge hidden even from you\" isn't the hidden condition",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Hidden"
+   }
+  ]
+ },
+ {
+  "id": "fde67492a3a66d0a57df7ce5",
+  "name": "Driver",
+  "why": "\"either the Driving Lore or Piloting Lore skill\": nothing asked",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Acrobatics",
+     "{flag:driverLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a Lore skill.",
+     "flag": "driverLore",
+     "options": [
+      {
+       "_id": "0b183549d42268cc3ed5bc0b",
+       "name": "Driving Lore",
+       "label": "Driving Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "driving-lore",
+        "value": []
+       }
+      },
+      {
+       "_id": "86fd9da94d5b247315c0eb11",
+       "name": "Piloting Lore",
+       "label": "Piloting Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "piloting-lore",
+        "value": []
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8ccbbfae2454165f7b0e2d5a",
+  "name": "Junk Collector",
+  "why": "\"your choice of either the Engineering Lore or Mining Lore skill\": nothing asked",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Crafting",
+     "{flag:junkCollectorLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a Lore skill.",
+     "flag": "junkCollectorLore",
+     "options": [
+      {
+       "_id": "5ee7ec20891d6e34fa2fbaba",
+       "name": "Engineering Lore",
+       "label": "Engineering Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "engineering-lore",
+        "value": []
+       }
+      },
+      {
+       "_id": "3eccc6ac402279c91572f443",
+       "name": "Mining Lore",
+       "label": "Mining Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "mining-lore",
+        "value": []
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "42bf5ce985a1d1bbb0a13984",
+  "name": "Mechanical Symbiosis",
+  "why": "\"an additional skill in which the clockwork entity is well-versed\": nothing asked; \"a +1 circumstance bonus to the check\" the GM can offer is a switch",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Arcana",
+     "{flag:entitySkill}"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the entity's skill (the GM decides).",
+     "flag": "entitySkill",
+     "options": [
+      {
+       "_id": "269f031c94a31cbc11641acf",
+       "name": "Acrobatics",
+       "label": "Acrobatics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acrobatics",
+        "value": []
+       }
+      },
+      {
+       "_id": "22124d44907e0ad492d48a89",
+       "name": "Athletics",
+       "label": "Athletics",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "athletics",
+        "value": []
+       }
+      },
+      {
+       "_id": "117eae7d7f5ec430378b278b",
+       "name": "Crafting",
+       "label": "Crafting",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "crafting",
+        "value": []
+       }
+      },
+      {
+       "_id": "9709f0cb50acf7278696bb8d",
+       "name": "Deception",
+       "label": "Deception",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "deception",
+        "value": []
+       }
+      },
+      {
+       "_id": "fd0f9fc8c9e726fc2bb7bd61",
+       "name": "Diplomacy",
+       "label": "Diplomacy",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "diplomacy",
+        "value": []
+       }
+      },
+      {
+       "_id": "deda1866f1ad60069b0b94d1",
+       "name": "Intimidation",
+       "label": "Intimidation",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "intimidation",
+        "value": []
+       }
+      },
+      {
+       "_id": "ebdd9d39871b3c90d85842b4",
+       "name": "Medicine",
+       "label": "Medicine",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "medicine",
+        "value": []
+       }
+      },
+      {
+       "_id": "a85c99b621144f779d13623b",
+       "name": "Nature",
+       "label": "Nature",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "nature",
+        "value": []
+       }
+      },
+      {
+       "_id": "e428e839c8d4fe40a0779299",
+       "name": "Occultism",
+       "label": "Occultism",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "occultism",
+        "value": []
+       }
+      },
+      {
+       "_id": "17f2a9c42c7f7df6595d338a",
+       "name": "Performance",
+       "label": "Performance",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "performance",
+        "value": []
+       }
+      },
+      {
+       "_id": "5d77655f77c4e82b68ebfd3f",
+       "name": "Religion",
+       "label": "Religion",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "religion",
+        "value": []
+       }
+      },
+      {
+       "_id": "44e125a7bc44a72f286cb231",
+       "name": "Society",
+       "label": "Society",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "society",
+        "value": []
+       }
+      },
+      {
+       "_id": "b3a7f2c5b92c66d32ee59856",
+       "name": "Stealth",
+       "label": "Stealth",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "stealth",
+        "value": []
+       }
+      },
+      {
+       "_id": "5baf403dceae20ed598853a6",
+       "name": "Survival",
+       "label": "Survival",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "survival",
+        "value": []
+       }
+      },
+      {
+       "_id": "d80a1e6a5401f2d4e0c67f93",
+       "name": "Thievery",
+       "label": "Thievery",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "thievery",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "set": "data.providesItems",
+    "to": []
+   },
+   {
+    "set": "data.providesItems.0",
+    "to": {
+     "_id": "f858c3ebb513b759657055e5",
+     "name": "Mechanical Symbiosis",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Any time you attempt a skill check for the entity's skill, the GM can offer you a +1 circumstance bonus to the check, as though the entity were Aiding you.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "d1d515b2fb0c010df3cec409",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Guns & Gears"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Guns & Gears"
+    }
+   },
+   {
+    "set": "data.providesItems[0].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.providesItems[0].data.predicateValue",
+    "to": "entity-aid"
+   },
+   {
+    "push": "data.providesItems[0].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "all",
+     "name": "Mechanical Symbiosis (entity's aid)",
+     "type": "skillBonus",
+     "fieldSkill": "all",
+     "value": 1,
+     "predicate": [
+      "entity-aid",
+      "check:statistic:@record.data.flags.entitySkill"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c452cbe27152c0f74e3c1a03",
+  "name": "Revenant",
+  "why": "\"you have the void healing ability\"",
+  "ops": [
+   {
+    "set": "data.providesItems",
+    "to": []
+   },
+   {
+    "set": "data.providesItems.0",
+    "to": {
+     "_id": "7cc9fa4c326dd527c11bf78c",
+     "name": "Revenant",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You're still alive, not undead, but you have the void healing ability, which means you're harmed by vitality damage and healed by void effects as if you were undead.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "43cb1afa41603887d78bb1d9",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Guns & Gears"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Guns & Gears"
+    }
+   },
+   {
+    "push": "data.providesItems[0].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Revenant (void healing)",
+     "type": "voidHealing",
+     "value": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "9dc44c8be216d1b053b71389",
+  "name": "Saloon Entertainer",
+  "why": "\"a lore skill of your choice\": the player names it",
+  "ops": [
+   {
+    "set": "data.trainedSkills",
+    "to": [
+     "Performance",
+     "{flag:backgroundLore} Lore"
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Name your Lore skill",
+     "isTextInput": true,
+     "flag": "backgroundLore"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3fbf1552cefb37c983a5f887",
+  "name": "Saved by Clockwork",
+  "why": "\"You gain a +2 circumstance bonus to initiative rolls\"",
+  "ops": [
+   {
+    "set": "data.providesItems",
+    "to": []
+   },
+   {
+    "set": "data.providesItems.0",
+    "to": {
+     "_id": "aa2a828d6aba21130dd5fd64",
+     "name": "Saved by Clockwork",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Your clockwork components allow you to react to danger with alacrity. You gain a +2 circumstance bonus to initiative rolls.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "94d92bda52e357b3eb52154c",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Guns & Gears"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Guns & Gears"
+    }
+   },
+   {
+    "push": "data.providesItems[0].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "",
+     "name": "Saved by Clockwork",
+     "type": "initiativeBonus",
+     "value": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "ca94ce9e549d7d9fb547715d",
+  "name": "Tech-Reliant",
+  "why": "\"a +1 circumstance bonus to saving throws against spells\"; Battle Medicine's immune link pointed nowhere",
+  "ops": [
+   {
+    "unlink": "data.providesItems[0].data.description",
+    "find": "immune"
+   },
+   {
+    "button": "data.providesItems[0].data.description",
+    "find": "immune",
+    "kind": "link",
+    "type": "effects",
+    "name": "Battle Medicine Immunity",
+    "nth": 1
+   },
+   {
+    "set": "data.providesItems.1",
+    "to": {
+     "_id": "65a45abcf4f2ee4d317f5909",
+     "name": "Tech-Reliant",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>You gain a +1 circumstance bonus to saving throws against spells. Healing spells, healing magic items, and magical effects with the healing trait have no effect on you.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "5a76658456c4adc75c02edbe",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Guns & Gears"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Guns & Gears"
+    }
+   },
+   {
+    "push": "data.providesItems[1].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "all",
+     "name": "Tech-Reliant (spells)",
+     "type": "saveBonus",
+     "fieldSave": "all",
+     "value": 1,
+     "predicate": [
+      "item:type:spell"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bf4c6181605ffac9f52c17ba",
+  "name": "Toymaker",
+  "why": "\"You gain the Specialty Crafting skill feat, choosing Artistry, Blacksmithing, Glassmaking, Leatherworking, Tailoring, or Woodworking\": the feat wasn't given",
+  "ops": [
+   {
+    "set": "data.providesItems",
+    "to": []
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "feats",
+     "name": "Specialty Crafting"
+    }
+   },
+   {
+    "remove": "data.providesItems[0].data.choices[0].data.options[Alchemy]"
+   },
+   {
+    "remove": "data.providesItems[0].data.choices[0].data.options[Bookmaking]"
+   },
+   {
+    "remove": "data.providesItems[0].data.choices[0].data.options[Pottery]"
+   },
+   {
+    "remove": "data.providesItems[0].data.choices[0].data.options[Shipbuilding]"
+   },
+   {
+    "remove": "data.providesItems[0].data.choices[0].data.options[Stonemasonry]"
+   },
+   {
+    "remove": "data.providesItems[0].data.choices[0].data.options[Weaving]"
+   }
+  ]
+ },
+ {
+  "id": "aced3f92d0708e5618f457f9",
+  "name": "Wished Alive",
+  "why": "\"Once per day ... you gain a +2 circumstance bonus on the first skill check you attempt\"",
+  "ops": [
+   {
+    "set": "data.providesItems",
+    "to": []
+   },
+   {
+    "set": "data.providesItems.0",
+    "to": {
+     "_id": "e2c105ecf56a72c179b125e2",
+     "name": "Wished Alive",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Once per day, you can fervently wish for something you could work towards achieving as a single action which has the concentrate trait. If you do, you gain a +2 circumstance bonus on the first skill check you attempt before the end of your turn to fulfill that wish.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "530e1d4708777e8f98b152c4",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Guns & Gears"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "portrait": "/icons/fantasy/default-icons/background.svg",
+     "category": "Pathfinder Guns & Gears"
+    }
+   },
+   {
+    "set": "data.providesItems[0].data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.providesItems[0].data.predicateValue",
+    "to": "make-a-wish"
+   },
+   {
+    "push": "data.providesItems[0].data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "all",
+     "name": "Wished Alive (wish)",
+     "type": "skillBonus",
+     "fieldSkill": "all",
+     "value": 2,
+     "predicate": [
+      "make-a-wish"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4379e06b1168a24ac50a9ca2",
+  "name": "Hired Killer",
+  "why": "The granted Terrain Stalker's links to Avoid Notice and Search pointed nowhere",
+  "ops": [
+   {
+    "unlink": "data.providesItems[0].data.description",
+    "find": "Avoiding their Notice"
+   },
+   {
+    "button": "data.providesItems[0].data.description",
+    "find": "Avoiding their Notice",
+    "kind": "link",
+    "type": "actions",
+    "name": "Avoid Notice",
+    "nth": 1
+   },
+   {
+    "unlink": "data.providesItems[0].data.description",
+    "find": "Searching"
+   },
+   {
+    "button": "data.providesItems[0].data.description",
+    "find": "Searching",
+    "kind": "link",
+    "type": "actions",
+    "name": "Search",
+    "nth": 1
+   }
+  ]
+ },
+ {
+  "id": "60bdf18e07ba1edfe74360e3",
+  "name": "Spotter",
+  "why": "The granted Terrain Stalker's links to Avoid Notice and Search pointed nowhere",
+  "ops": [
+   {
+    "unlink": "data.providesItems[0].data.description",
+    "find": "Avoiding their Notice"
+   },
+   {
+    "button": "data.providesItems[0].data.description",
+    "find": "Avoiding their Notice",
+    "kind": "link",
+    "type": "actions",
+    "name": "Avoid Notice",
+    "nth": 1
+   },
+   {
+    "unlink": "data.providesItems[0].data.description",
+    "find": "Searching"
+   },
+   {
+    "button": "data.providesItems[0].data.description",
+    "find": "Searching",
+    "kind": "link",
+    "type": "actions",
+    "name": "Search",
+    "nth": 1
+   }
+  ]
+ }
+]

@@ -1,0 +1,518 @@
+[
+ {
+  "new": "effects",
+  "name": "Restore the Mind",
+  "from": "421efba7207facb392414401",
+  "why": "You gain a +1 status bonus to saving throws against mental effects until the psychic's psyche subsides.",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to saving throws against mental effects until the psychic's psyche subsides.</p>",
+   "duration": 2,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:mental"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Assume a Role",
+  "from": "ef2dc428997bc6ee3133652e",
+  "why": "You gain a +1 circumstance bonus to any Deception checks you attempt in your impersonation, and to checks for the Lore skill you chose (if you're untrained in it, you can use your level as your proficiency bonus).",
+  "record": {
+   "description": "<p>You gain a +1 circumstance bonus to any Deception checks you attempt in your impersonation, and to checks for the Lore skill you chose (if you're untrained in it, you can use your level as your proficiency bonus).</p>",
+   "duration": 24,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "skillBonus-circumstance",
+     "field": "deception",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:impersonate"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-circumstance",
+     "field": "lore-skill-check",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "environment:your-role"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Intensify Vulnerability (Weapon)",
+  "from": "eb09044b830011c84eb80f65",
+  "why": "You gain a +2 status bonus to attack rolls against the target of your Exploit Vulnerability.",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to attack rolls against the target of your Exploit Vulnerability.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "target:mark:exploit-vulnerability"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Intensify Vulnerability (Regalia)",
+  "from": "0e1dc1517e91b4884a2325ca",
+  "why": "You gain a +1 circumstance bonus to your attack rolls against the target of the thaumaturge's Exploit Vulnerability, or +2 if the thaumaturge's Strike was a critical hit.",
+  "record": {
+   "description": "<p>You gain a +1 circumstance bonus to your attack rolls against the target of the thaumaturge's Exploit Vulnerability, or +2 if the thaumaturge's Strike was a critical hit.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.intensifyRegalia",
+     "value": {
+      "prompt": "Select the result of the Strike.",
+      "choices": [
+       {
+        "label": "Hit (+1)",
+        "value": 1
+       },
+       {
+        "label": "Critical hit (+2)",
+        "value": 2
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "attackBonus-circumstance",
+     "field": "all",
+     "value": "@record.data.effects.intensifyRegalia",
+     "data": {
+      "predicate": [
+       "target:effect:exploit-vulnerability"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Intensify Vulnerability (Mirror)",
+  "from": "074090f20dd01d7fd201b879",
+  "why": "You're concealed to the target of your Exploit Vulnerability. You can't use this concealment to Hide or Sneak.",
+  "record": {
+   "description": "<p>You're concealed to the target of your Exploit Vulnerability. You can't use this concealment to Hide or Sneak.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Intensify Vulnerability (Lantern, Target)",
+  "from": "4820f6c8d4621f4c763976a5",
+  "why": "You take a –2 status penalty to Deception checks and Stealth checks as long as you're within the lantern's aura, and you can't be concealed while you're in it.",
+  "record": {
+   "description": "<p>You take a –2 status penalty to Deception checks and Stealth checks as long as you're within the lantern's aura, and you can't be concealed while you're in it.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "skillPenalty-status",
+     "field": "deception",
+     "value": 2
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "stealth",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Intensify Vulnerability (Lantern)",
+  "from": "4820f6c8d4621f4c763976a5",
+  "why": "Against the target of the thaumaturge's Exploit Vulnerability, your status bonuses from the lantern to visual Perception checks and to checks to Recall Knowledge increase to +2.",
+  "record": {
+   "description": "<p>Against the target of the thaumaturge's Exploit Vulnerability, your status bonuses from the lantern to visual Perception checks and to checks to Recall Knowledge increase to +2.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "perceptionBonus-status",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "target:effect:exploit-vulnerability"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:recall-knowledge",
+       "target:effect:exploit-vulnerability"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Intensify Vulnerability (Bell)",
+  "from": "ce1173cde53a16f37515c29c",
+  "why": "You take a -2 status penalty on saves against the thaumaturge's Ring Bell, or a -3 status penalty if the Strike was a critical hit.",
+  "record": {
+   "description": "<p>You take a -2 status penalty on saves against the thaumaturge's Ring Bell, or a -3 status penalty if the Strike was a critical hit.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.intensifyBell",
+     "value": {
+      "prompt": "Select the result of the Strike.",
+      "choices": [
+       {
+        "label": "Hit (-2)",
+        "value": 2
+       },
+       {
+        "label": "Critical hit (-3)",
+        "value": 3
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "savePenalty-status",
+     "field": "all",
+     "value": "@record.data.effects.intensifyBell",
+     "data": {
+      "predicate": [
+       "trigger:ring-bell"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Intensify Vulnerability (Amulet)",
+  "from": "e34edce01161dc7f303e80fe",
+  "why": "You gain a +2 status bonus to AC and saves against the target of your Exploit Vulnerability.",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to AC and saves against the target of your Exploit Vulnerability.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "origin:mark:exploit-vulnerability"
+      ]
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "origin:mark:exploit-vulnerability"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "dca5a1cb48dd20c4919903ce",
+  "name": "Intensify Vulnerability",
+  "why": "\"You gain the intensified vulnerability benefit from one of the implements you're holding, which lasts until the beginning of your next turn\": no implement's benefit had an effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Intensify Vulnerability (Amulet)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Intensify Vulnerability (Bell)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Intensify Vulnerability (Lantern)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Intensify Vulnerability (Lantern, Target)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Intensify Vulnerability (Mirror)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Intensify Vulnerability (Regalia)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Intensify Vulnerability (Weapon)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f5e9cfcaad9208cadee51ef8",
+  "name": "Fling Magic",
+  "why": "\"The damage is of the type you selected when you gained your wand implement\": it rolled untyped; the adept and paragon types and Intensify Vulnerability's \"status bonus to its damage roll equal to your level\" weren't offered",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const formula = `${Math.ceil(level/2)+2}d4`; api.promptRoll('Damage', formula, [], { rollName: 'Damage', damageType: '', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Scaling&quot;},&quot;tooltip&quot;:&quot;Scaling&quot;,&quot;type&quot;:&quot;macro&quot;}\">Scaling</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const owned = [...(record.data?.classes || []).flatMap((c) =&gt; c?.data?.features || []), ...(record.data?.features || []), ...(record.data?.bonusFeats || [])]; const paragon = level &gt;= 17 &amp;&amp; owned.some((f) =&gt; f?.name === 'Paragon Benefit (Wand)'); const flags = record.data?.flags || {}; const types = paragon ? ['cold', 'electricity', 'fire'] : [...new Set([flags.wandDamageType, flags.wandAdeptDamageType].filter(Boolean))]; const modifiers = level &gt;= 9 ? [{ name: 'Intensify Vulnerability', value: level, active: false, type: 'status', valueType: 'number', modifierType: 'damageBonus' }] : []; const roll = (type) =&gt; api.promptRoll('Fling Magic', `${Math.ceil(level/2)+2}d4` + (type ? ' ' + type : ''), modifiers, { rollName: 'Fling Magic', damageType: type || '', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: type ? [type, 'magical'] : ['magical'], basicSave: { saveType: 'reflex', source: 'Fling Magic' } }, 'damage'); if (types.length &gt; 1) { api.showPrompt('Fling Magic', 'Which damage type?', 'Select...', types.map((type) =&gt; ({ label: type.charAt(0).toUpperCase() + type.slice(1), value: type })), null, (choice) =&gt; { const type = getPromptSelections(choice)[0]; if (type) roll(type); }, 'Roll', 'Cancel', 1); } else { roll(types[0]); } }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;Scaling&quot;},&quot;tooltip&quot;:&quot;Scaling&quot;,&quot;type&quot;:&quot;macro&quot;}\">Scaling</record-link>",
+    "reason": "The button rolled untyped damage"
+   },
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const formula = `${Math.ceil(level/2)+2}d6`; api.promptRoll('d6s of damage', formula, [], { rollName: 'd6s of damage', damageType: '', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;d6s of damage&quot;},&quot;tooltip&quot;:&quot;d6s of damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">d6s of damage</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const owned = [...(record.data?.classes || []).flatMap((c) =&gt; c?.data?.features || []), ...(record.data?.features || []), ...(record.data?.bonusFeats || [])]; const paragon = level &gt;= 17 &amp;&amp; owned.some((f) =&gt; f?.name === 'Paragon Benefit (Wand)'); const flags = record.data?.flags || {}; const types = paragon ? ['cold', 'electricity', 'fire'] : [...new Set([flags.wandDamageType, flags.wandAdeptDamageType].filter(Boolean))]; const modifiers = level &gt;= 9 ? [{ name: 'Intensify Vulnerability', value: level, active: false, type: 'status', valueType: 'number', modifierType: 'damageBonus' }] : []; const roll = (type) =&gt; api.promptRoll('Fling Magic', `${Math.ceil(level/2)+2}d6` + (type ? ' ' + type : ''), modifiers, { rollName: 'Fling Magic', damageType: type || '', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: type ? [type, 'magical'] : ['magical'], basicSave: { saveType: 'reflex', source: 'Fling Magic' } }, 'damage'); if (types.length &gt; 1) { api.showPrompt('Fling Magic', 'Which damage type?', 'Select...', types.map((type) =&gt; ({ label: type.charAt(0).toUpperCase() + type.slice(1), value: type })), null, (choice) =&gt; { const type = getPromptSelections(choice)[0]; if (type) roll(type); }, 'Roll', 'Cancel', 1); } else { roll(types[0]); } }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;d6s of damage&quot;},&quot;tooltip&quot;:&quot;d6s of damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">d6s of damage</record-link>",
+    "reason": "The button rolled untyped damage"
+   },
+   {
+    "set": "data.toggleable",
+    "to": false
+   },
+   {
+    "set": "data.predicateValue",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "970f504a52fac2a760880d62",
+  "name": "Amulet's Abeyance",
+  "why": "\"You or a target ally ... gain resistance to all damage\": the adept effect belongs to the adept benefit, which now has it",
+  "ops": [
+   {
+    "set": "data.effects",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "ef2dc428997bc6ee3133652e",
+  "name": "Assume a Role",
+  "why": "\"You stop assuming the role after 24 hours\": its bonuses had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Assume a Role"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7df7c0150d152700b21d5709",
+  "name": "Binding Vow",
+  "why": "\"When you make a Request or Coerce directly in service of fulfilling your vow, you gain a +1 circumstance bonus\": the vow is now a toggle with the bonus",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "binding-vow"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Binding Vow",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "diplomacy",
+     "value": 1,
+     "predicate": [
+      "binding-vow",
+      "action:request"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Binding Vow",
+     "type": "skillBonus",
+     "modifierType": "circumstance",
+     "field": "intimidation",
+     "value": 1,
+     "predicate": [
+      "binding-vow",
+      "action:coerce"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "421efba7207facb392414401",
+  "name": "Restore the Mind",
+  "why": "\"The ally gains a +1 status bonus to saving throws against mental effects until your psyche ends\" had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Restore the Mind"
+    }
+   }
+  ]
+ },
+ {
+  "id": "7ab257ec1443df01919a9965",
+  "name": "Thermal Eruption",
+  "why": "\"with a basic Reflex save\" had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "723dfbb7e86a9063621180f4",
+  "name": "(Cryptid, Primeval) Grasp for Life",
+  "why": "Its printed frequency wasn't counted",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "P1W"
+    }
+   }
+  ]
+ },
+ {
+  "id": "99fdce85f6b6f70853e2df51",
+  "name": "(Secret Society) Not Today!",
+  "why": "Its printed frequency wasn't counted",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "day"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6f026c43646f11d9e38f1317",
+  "name": "(Secret Society) Prepared Diversion",
+  "why": "Its printed frequency wasn't counted",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "PT1H"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9b901fac09b56195908dd91d",
+  "name": "(Secret Society) Prepared Trap",
+  "why": "Its printed frequency wasn't counted",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "PT1H"
+    }
+   }
+  ]
+ },
+ {
+  "id": "afad7272824805e623089545",
+  "name": "(Secret Society) Get out of Jail",
+  "why": "\"typically an expert simple DC of 20\": the check had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "a Society check",
+    "kind": "skill",
+    "skill": "society",
+    "dc": 20
+   }
+  ]
+ },
+ {
+  "id": "67e8a8b5f69709e8087ebd69",
+  "name": "(Secret Society) Connected",
+  "why": "The Society check had no button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Society check",
+    "kind": "skill",
+    "skill": "society"
+   }
+  ]
+ }
+]

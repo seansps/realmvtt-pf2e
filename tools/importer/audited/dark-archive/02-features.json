@@ -1,0 +1,774 @@
+[
+ {
+  "new": "effects",
+  "name": "Daze (Amped)",
+  "from": "34ede8b927f544afd9270ac9",
+  "why": "You take a –1 status penalty to Will saves and gain weakness to mental damage: 1 on a failure or 3 on a critical failure, plus 1 for every 2 ranks above 1st.",
+  "record": {
+   "description": "<p>You take a –1 status penalty to Will saves and gain weakness to mental damage: 1 on a failure or 3 on a critical failure, plus 1 for every 2 ranks above 1st.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dazeAmpedRank",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "choices": [
+       {
+        "label": "1",
+        "value": 1
+       },
+       {
+        "label": "2",
+        "value": 2
+       },
+       {
+        "label": "3",
+        "value": 3
+       },
+       {
+        "label": "4",
+        "value": 4
+       },
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "choiceSet",
+     "field": "data.effects.dazeAmpedResult",
+     "value": {
+      "prompt": "Select the result of your save.",
+      "choices": [
+       {
+        "label": "Failure",
+        "value": 1
+       },
+       {
+        "label": "Critical failure",
+        "value": 3
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "weakness",
+     "field": "",
+     "value": "mental {@record.data.effects.dazeAmpedResult + floor((@record.data.effects.dazeAmpedRank - 1)/2)}"
+    },
+    {
+     "type": "savePenalty-status",
+     "field": "will",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Thermal Stasis (Amped)",
+  "from": "c6f647aa5958c4e414c0a592",
+  "why": "You gain resistance to cold damage and fire damage equal to twice the spell's rank for 1 minute.",
+  "record": {
+   "description": "<p>You gain resistance to cold damage and fire damage equal to twice the spell's rank for 1 minute.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.thermalStasisAmped",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "choices": [
+       {
+        "label": "1",
+        "value": 1
+       },
+       {
+        "label": "2",
+        "value": 2
+       },
+       {
+        "label": "3",
+        "value": 3
+       },
+       {
+        "label": "4",
+        "value": 4
+       },
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "cold {@record.data.effects.thermalStasisAmped*2}"
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "fire {@record.data.effects.thermalStasisAmped*2}"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Omnidirectional Scan (Amped)",
+  "from": "4bb8366226788e3b81033f40",
+  "why": "Apply this to the target enemy and to you and all allies within 30 feet. The allies gain a +1 circumstance bonus to attacks and damage against the creature. The attack you Aid gains +2 on a success, or +3 on a critical success (+4 if you have legendary proficiency).",
+  "record": {
+   "description": "<p>Apply this to the target enemy and to you and all allies within 30 feet. The allies gain a +1 circumstance bonus to attacks and damage against the creature. The attack you Aid gains +2 on a success, or +3 on a critical success (+4 if you have legendary proficiency).</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.omnidirectionalScanAmped",
+     "value": {
+      "prompt": "Select the bonus.",
+      "choices": [
+       {
+        "label": "+1",
+        "value": 1
+       },
+       {
+        "label": "+2 (Aid success)",
+        "value": 2
+       },
+       {
+        "label": "+3 (Aid critical success)",
+        "value": 3
+       },
+       {
+        "label": "+4 (Aid critical success, legendary)",
+        "value": 4
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "attackBonus-circumstance",
+     "field": "all",
+     "value": "@record.data.effects.omnidirectionalScanAmped",
+     "data": {
+      "predicate": [
+       "target:effect:omnidirectional-scan-amped"
+      ]
+     }
+    },
+    {
+     "type": "damageBonus-circumstance",
+     "field": "all",
+     "value": "@record.data.effects.omnidirectionalScanAmped",
+     "data": {
+      "predicate": [
+       "target:effect:omnidirectional-scan-amped"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Guidance (Amped)",
+  "from": "f82a9ade1a7847eaad59399e",
+  "why": "You gain a status bonus to one attack roll, Perception check, saving throw, or skill check: +1, or +2 if the spell is 6th rank or higher. Remove this effect once used.",
+  "record": {
+   "description": "<p>You gain a status bonus to one attack roll, Perception check, saving throw, or skill check: +1, or +2 if the spell is 6th rank or higher. Remove this effect once used.</p>",
+   "duration": 1,
+   "durationUnit": "start_applier_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.guidanceAmped",
+     "value": {
+      "prompt": "Select the bonus.",
+      "choices": [
+       {
+        "label": "+1",
+        "value": 1
+       },
+       {
+        "label": "+2 (6th rank or higher)",
+        "value": 2
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "attackBonus-status",
+     "field": "all",
+     "value": "@record.data.effects.guidanceAmped"
+    },
+    {
+     "type": "perceptionBonus-status",
+     "field": "",
+     "value": "@record.data.effects.guidanceAmped"
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": "@record.data.effects.guidanceAmped"
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "all",
+     "value": "@record.data.effects.guidanceAmped"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Detect Magic (Amped)",
+  "from": "f82a9ade1a7847eaad59399e",
+  "why": "You gain a status bonus to saves against magic originating from the enemies or hazards on which you detected magic: +1, or +2 if the spell is 7th rank or higher.",
+  "record": {
+   "description": "<p>You gain a status bonus to saves against magic originating from the enemies or hazards on which you detected magic: +1, or +2 if the spell is 7th rank or higher.</p>",
+   "duration": 3,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.detectMagicAmped",
+     "value": {
+      "prompt": "Select the bonus.",
+      "choices": [
+       {
+        "label": "+1",
+        "value": 1
+       },
+       {
+        "label": "+2 (7th rank or higher)",
+        "value": 2
+       }
+      ],
+      "valueType": "number"
+     }
+    },
+    {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": "@record.data.effects.detectMagicAmped",
+     "data": {
+      "predicate": [
+       "item:trait:magical"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Telekinetic Hand (Amped)",
+  "from": "94057434df47d8f4f7331433",
+  "why": "You take a –10-foot circumstance penalty to your Speeds until the spell ends.",
+  "record": {
+   "description": "<p>You take a –10-foot circumstance penalty to your Speeds until the spell ends.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "id": "359d9ca1a0f277aac18819ba",
+  "name": "Adept Benefit (Amulet)",
+  "why": "\"gains resistance 5 against that damage type until the start of your next turn\": its effect wasn't offered",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Amulet's Abeyance (Adept)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "aef361bc62691026cfe5afb7",
+  "name": "Adept Benefit (Chalice)",
+  "why": "\"temporary Hit Points ... increase to twice your level\" had no effect offered; \"the chalice heals the creature 5 Hit Points for each level\" had no button",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Chalice Adept Benefit (Self)"
+    }
+   },
+   {
+    "mend": "data.description",
+    "find": "5 Hit Points for each level",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const formula = `${5*level}` + ' vitality'; api.promptRoll('5 Hit Points for each level', formula, [], { rollName: '5 Hit Points for each level', damageType: 'vitality', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'healing'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;5 Hit Points for each level&quot;},&quot;tooltip&quot;:&quot;5 Hit Points for each level&quot;,&quot;type&quot;:&quot;macro&quot;}\">5 Hit Points for each level</record-link>",
+    "reason": "The button needs the character's level; the words are unchanged"
+   }
+  ]
+ },
+ {
+  "id": "7e50141e1aee84c90dd9db55",
+  "name": "Adept Benefit (Regalia)",
+  "why": "\"increases to +2, as long as you have master proficiency in each skill\": copies in the class, Implement Adept, Second Adept and Intense Implement still raised a slug that no longer exists",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.field",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[1].data.field",
+    "to": ""
+   },
+   {
+    "set": "data.modifiers[2].data.field",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "6d2b012f8cc71dfb956f54d2",
+  "name": "Adept Benefit (Wand)",
+  "why": "\"Choose a second damage type from the list\": the pick was kept nowhere, so Fling Magic couldn't use it",
+  "ops": [
+   {
+    "set": "data.choices[0].data.flag",
+    "to": "wandAdeptDamageType"
+   }
+  ]
+ },
+ {
+  "id": "fb2fd554981464dca005897c",
+  "name": "Curse of Turbulent Moments",
+  "why": "The remastered curse is only the penalties to AC and saves; the effect it applied was the older printing's (enfeebled, initiative bonus)",
+  "ops": [
+   {
+    "set": "data.effects",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "16cf0fbece85a303a1628bc6",
+  "name": "Dragon Deviant Classification",
+  "why": "\"choose a type of damage, from cold, electricity, fire, or sonic\": acid was offered, and the pick was kept nowhere, so the deviant feats always dealt fire",
+  "ops": [
+   {
+    "remove": "data.choices[0].data.options[Acid]"
+   },
+   {
+    "set": "data.choices[0].data.flag",
+    "to": "deviantAbilities"
+   }
+  ]
+ },
+ {
+  "id": "0d638f657e063e0a9eef035b",
+  "name": "First Implement and Esoterica",
+  "why": "\"Shield\" is an option with a feature of its own",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Shield",
+    "kind": "link",
+    "type": "features",
+    "name": "Shield"
+   }
+  ]
+ },
+ {
+  "id": "fa8e117537c4107dcb492afc",
+  "name": "Fortress of Will",
+  "why": "\"When you fail a Will save against a damaging effect, you take half damage\" wasn't shown",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "rollNote",
+     "modifierType": "none",
+     "field": "will",
+     "value": "When you fail a Will save against a damaging effect, you take half damage.",
+     "outcome": "failure"
+    }
+   }
+  ]
+ },
+ {
+  "id": "b1859d6c73a95581ad2790e7",
+  "name": "Perfected Mind",
+  "why": "Its half damage note waited on roll options nothing sets",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "8e8024b46af2ba648bb82b9e",
+  "name": "Initiate Benefit (Lantern)",
+  "why": "\"the lantern emits an aura of light in a 20-foot emanation\": the light had an effect nobody could apply",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Light: Initiate Benefit (Lantern)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "60c2a1b8b184e6bb1ba6d976",
+  "name": "Lesson of Favors",
+  "why": "A named spell",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Mind of Menace",
+    "kind": "link",
+    "type": "spells",
+    "name": "Mind of Menace"
+   }
+  ]
+ },
+ {
+  "id": "94057434df47d8f4f7331433",
+  "name": "The Distant Grasp",
+  "why": "\"Increases by 2d6 instead of by 1d6\" missed the spell's bludgeoning, piercing and slashing versions; telekinetic rend's \"1d6 bludgeoning damage and 1d6 slashing damage\" amp wasn't there; the telekinetic hand amp's Speed penalty had no effect",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "amp-spell",
+     {
+      "not": "alternate-amp"
+     },
+     {
+      "or": [
+       "item:slug:telekinetic-projectile",
+       "item:slug:telekinetic-projectile-bludgeoning",
+       "item:slug:telekinetic-projectile-piercing",
+       "item:slug:telekinetic-projectile-slashing"
+      ]
+     },
+     {
+      "or": [
+       "class:psychic",
+       "selected-psi-cantrip:telekinetic-projectile"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "amp-spell",
+     {
+      "not": "alternate-amp"
+     },
+     {
+      "or": [
+       "item:slug:dancing-blade",
+       "item:slug:dancing-blade-bludgeoning",
+       "item:slug:dancing-blade-piercing",
+       "item:slug:dancing-blade-slashing"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Amp",
+     "type": "cantripDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "{ceil(@spell.rank / 2)}d6 slashing",
+     "predicate": [
+      "amp-spell",
+      {
+       "not": "alternate-amp"
+      },
+      "item:slug:telekinetic-rend-bludgeoning",
+      {
+       "or": [
+        "class:psychic",
+        "selected-psi-cantrip:telekinetic-rend"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "name": "Amp",
+     "type": "cantripDamageBonus",
+     "modifierType": "none",
+     "field": "",
+     "value": "{ceil(@spell.rank / 2)}d6 bludgeoning",
+     "predicate": [
+      "amp-spell",
+      {
+       "not": "alternate-amp"
+      },
+      "item:slug:telekinetic-rend-slashing",
+      {
+       "or": [
+        "class:psychic",
+        "selected-psi-cantrip:telekinetic-rend"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Telekinetic Hand (Amped)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f82a9ade1a7847eaad59399e",
+  "name": "The Infinite Eye",
+  "why": "The detect magic, guidance and omnidirectional scan amps give bonuses that last, and had no effects",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Detect Magic (Amped)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Guidance (Amped)"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Omnidirectional Scan (Amped)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0b5350a794ffc61d693010f8",
+  "name": "The Oscillating Wave",
+  "why": "Conservation of Energy applies to \"a granted spell from your conscious mind or a standard psi cantrip\": it still listed the older printing's granted spells (heat metal, fire shield, cone of cold, flame vortex, fiery body, polar ray); the ignition amp's damage and the thermal stasis amp's 1 minute had nothing",
+  "ops": [
+   {
+    "set": "data.modifiers[3].data.predicate",
+    "to": [
+     "class:psychic",
+     "conservation-of-energy:fire",
+     {
+      "or": [
+       "item:slug:breathe-fire",
+       "item:slug:blazing-bolt",
+       "item:slug:fireball",
+       "item:slug:ice-storm",
+       "item:slug:howling-blizzard",
+       "item:slug:frozen-fog",
+       "item:slug:volcanic-eruption",
+       "item:slug:arctic-rift",
+       "item:slug:falling-stars",
+       "item:slug:frostbite",
+       "item:slug:ignition",
+       "item:slug:ignition-melee"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[4].data.predicate",
+    "to": [
+     "class:psychic",
+     "conservation-of-energy:cold",
+     {
+      "or": [
+       "item:slug:breathe-fire",
+       "item:slug:blazing-bolt",
+       "item:slug:fireball",
+       "item:slug:ice-storm",
+       "item:slug:howling-blizzard",
+       "item:slug:frozen-fog",
+       "item:slug:volcanic-eruption",
+       "item:slug:arctic-rift",
+       "item:slug:falling-stars",
+       "item:slug:frostbite",
+       "item:slug:ignition",
+       "item:slug:ignition-melee"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "amp-spell",
+     {
+      "not": "alternate-amp"
+     },
+     {
+      "or": [
+       "item:slug:redistribute-potential",
+       "item:slug:redistribute-potential-cold",
+       "item:slug:redistribute-potential-fire"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[2].data.predicate",
+    "to": [
+     "amp-spell",
+     {
+      "not": "alternate-amp"
+     },
+     {
+      "or": [
+       "item:slug:redistribute-potential",
+       "item:slug:redistribute-potential-cold",
+       "item:slug:redistribute-potential-fire"
+      ]
+     }
+    ]
+   },
+   {
+    "mend": "data.description",
+    "find": "1d10 fire damage",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const formula = `${Math.ceil(level/2)}d10 fire`; api.promptRoll('Amped Ignition', formula, [], { rollName: 'Amped Ignition', damageType: 'fire', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1d10 fire damage&quot;},&quot;tooltip&quot;:&quot;1d10 fire damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1d10 fire damage</record-link>",
+    "reason": "The button needs the character's level; the words are unchanged"
+   },
+   {
+    "mend": "data.description",
+    "find": "1 fire splash damage",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; executeDamageMacro(`${Math.ceil(level/2)} fire`, 'splash', 'Amped Ignition Splash'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;1 fire splash damage&quot;},&quot;tooltip&quot;:&quot;1 fire splash damage&quot;,&quot;type&quot;:&quot;macro&quot;}\">1 fire splash damage</record-link>",
+    "reason": "The button needs the character's level; the words are unchanged"
+   },
+   {
+    "mend": "data.description",
+    "find": "d12s",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const formula = `${Math.ceil(level/2)}d12 fire`; api.promptRoll('Amped Ignition (Melee)', formula, [], { rollName: 'Amped Ignition (Melee)', damageType: 'fire', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;d12s&quot;},&quot;tooltip&quot;:&quot;d12s&quot;,&quot;type&quot;:&quot;macro&quot;}\">d12s</record-link>",
+    "reason": "The button needs the character's level; the words are unchanged"
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Thermal Stasis (Amped)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "34ede8b927f544afd9270ac9",
+  "name": "The Silent Whisper",
+  "why": "\"it gains weakness 1 to mental damage and takes a –1 status penalty to Will saves\": the daze amp had no effect",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Daze (Amped)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "809da8cdbf9cc1b71c0f4f41",
+  "name": "The Tangible Dream",
+  "why": "\"The damage increases by 2d6 instead of 1d6\": the amp still added the older printing's d8s; the amped shield's effect wasn't offered",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.value",
+    "to": "ternary(gte(@spell.rank, 2), {@spell.rank - 1}d6, 0)"
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Spell Effect: Shield (Amped)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cba8dd6682b2edac18e57c7e",
+  "name": "The Unbound Step",
+  "why": "The ghostly shift amp deals 2d6 force and \"Heightened (+2) Increase the damage ... by 1d6\": the button always rolled 2d6; its basic Fortitude save had no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;executeDamageMacro('2d6 force', 'standard', '2d6 force Damage')&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 force&quot;},&quot;tooltip&quot;:&quot;2d6 force&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 force</record-link>",
+    "to": "<record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0] || ourToken; if (record) { const level = record.data?.level || 1; const formula = `${2 + Math.max(0, Math.floor((Math.ceil(level/2) - 3)/2))}d6 force`; api.promptRoll('Ghostly Shift', formula, [], { rollName: 'Ghostly Shift', damageType: 'force', isSpell: false, tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 force&quot;},&quot;tooltip&quot;:&quot;2d6 force&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 force</record-link>",
+    "reason": "The button ignored the printed heightening"
+   },
+   {
+    "button": "data.description",
+    "find": "basic Fortitude save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   }
+  ]
+ }
+]

@@ -1707,7 +1707,7 @@ function castSpell(record, spell, dataPathToSpell, isOverlay = false) {
     ] = newUsedSpells;
   }
 
-  if (!isOverlay && isInnate && !isCantrip && !itemSpellCast) {
+  if (!isOverlay && isInnate && !isCantrip && !itemSpellCast && spell?.data?.atWill !== true) {
     const spellUses = spell?.data?.uses || 0;
 
     if (spellUses <= 0) {

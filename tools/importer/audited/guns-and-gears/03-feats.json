@@ -1,0 +1,2410 @@
+[
+ {
+  "id": "9b78e664c9d554f6ba11fab1",
+  "name": "Advanced Breakthrough",
+  "why": "\"You gain one inventor feat\": nothing asks which; half of 20th level caps it at 10th",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an inventor feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^inventor$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedBreakthrough"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2fdefbc22d04912c9081abe5",
+  "name": "Advanced Shooting",
+  "why": "\"You gain one gunslinger feat\": nothing asks which; half of 20th level caps it at 10th",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a gunslinger feat of a level no higher than half yours.",
+     "query": {
+      "type": "feats",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^gunslinger$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 10
+       },
+       "data.type": "class"
+      }
+     },
+     "flag": "advancedShooting"
+    }
+   }
+  ]
+ },
+ {
+  "id": "08902101564abf6c59c17c18",
+  "name": "Advanced Shooter",
+  "why": "\"Choose firearms or crossbows. You gain proficiency with all advanced firearms as if they were martial firearms\": it asked nothing and did nothing",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select firearms or crossbows.",
+     "flag": "advancedShooter",
+     "rollOption": "advanced-shooter",
+     "options": [
+      {
+       "_id": "b27af2a816339bb6bdeeaf47",
+       "name": "Firearms",
+       "label": "Firearms",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "firearm",
+        "value": []
+       }
+      },
+      {
+       "_id": "3222f73fe78922fbf8e60c8a",
+       "name": "Crossbows",
+       "label": "Crossbows",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "crossbow",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Advanced Shooter (expert)",
+     "type": "weaponProficiency",
+     "value": 2,
+     "predicate": [
+      "item:category:advanced",
+      {
+       "or": [
+        {
+         "and": [
+          "item:group:firearm",
+          "advanced-shooter:firearm"
+         ]
+        },
+        {
+         "and": [
+          "item:group:crossbow",
+          "advanced-shooter:crossbow"
+         ]
+        }
+       ]
+      },
+      "class:gunslinger"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Advanced Shooter (master)",
+     "type": "weaponProficiency",
+     "value": 3,
+     "predicate": [
+      "item:category:advanced",
+      {
+       "or": [
+        {
+         "and": [
+          "item:group:firearm",
+          "advanced-shooter:firearm"
+         ]
+        },
+        {
+         "and": [
+          "item:group:crossbow",
+          "advanced-shooter:crossbow"
+         ]
+        }
+       ]
+      },
+      "class:gunslinger",
+      {
+       "gte": [
+        "self:level",
+        5
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Advanced Shooter (legendary)",
+     "type": "weaponProficiency",
+     "value": 4,
+     "predicate": [
+      "item:category:advanced",
+      {
+       "or": [
+        {
+         "and": [
+          "item:group:firearm",
+          "advanced-shooter:firearm"
+         ]
+        },
+        {
+         "and": [
+          "item:group:crossbow",
+          "advanced-shooter:crossbow"
+         ]
+        }
+       ]
+      },
+      "class:gunslinger",
+      {
+       "gte": [
+        "self:level",
+        13
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Advanced Shooter (archetype)",
+     "type": "weaponProficiency",
+     "value": "@record.data.attackProficiencies.simple",
+     "predicate": [
+      "item:category:advanced",
+      {
+       "or": [
+        {
+         "and": [
+          "item:group:firearm",
+          "advanced-shooter:firearm"
+         ]
+        },
+        {
+         "and": [
+          "item:group:crossbow",
+          "advanced-shooter:crossbow"
+         ]
+        }
+       ]
+      },
+      "feat:gunslinger-dedication"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "370182f27f4f734562dd878a",
+  "name": "Arcane Slam",
+  "why": "\"takes damage equal to 2d6 plus your Strength modifier\": no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "and takes damage equal to 2d6 plus your Strength modifier.",
+    "to": "and takes damage equal to <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = parseInt(record.data?.level || 1, 10); const str = parseInt(record.data?.str || 0, 10); const damage = `2d6+${str}`; api.promptRoll('2d6 plus your Strength modifier', `${damage} `, [], { rollName: '2d6 plus your Strength modifier', damageType: '', tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;2d6 plus your Strength modifier&quot;},&quot;tooltip&quot;:&quot;2d6 plus your Strength modifier&quot;,&quot;type&quot;:&quot;macro&quot;}\">2d6 plus your Strength modifier</record-link>.",
+    "reason": "the damage had no button; the words are unchanged"
+   }
+  ]
+ },
+ {
+  "id": "44434b6b6b5c22f9b1a0af24",
+  "name": "Astral Blink",
+  "why": "\"once per hour\"",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 1,
+     "per": "PT1H"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fae0c91ae292f28f9585393b",
+  "name": "Axial Recall",
+  "why": "\"twice per week\"",
+  "ops": [
+   {
+    "set": "data.frequency",
+    "to": {
+     "max": 2,
+     "per": "P1W"
+    }
+   }
+  ]
+ },
+ {
+  "id": "17e22d9edd50fd7bf397af39",
+  "name": "Automaton Lore",
+  "why": "\"You also gain the Additional Lore feat for Automaton Lore\": its increases at 3rd, 7th and 15th were missing",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "automaton lore",
+     "rank": 2,
+     "predicate": "[{\"gte\":[\"self:level\",3]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "automaton lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "automaton lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5877ad0ae767953266d3e7f4",
+  "name": "Basic Modification",
+  "why": "\"You gain a basic modification of your choice for your innovation\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an initial modification.",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^armor-innovation-modification$",
+         "$options": "i"
+        }
+       },
+       "data.level": 1
+      }
+     },
+     "predicate": [
+      "feature:armor-innovation"
+     ],
+     "flag": "basicModification"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an initial modification.",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^weapon-innovation-modification$",
+         "$options": "i"
+        }
+       },
+       "data.level": 1
+      }
+     },
+     "predicate": [
+      "feature:weapon-innovation"
+     ],
+     "flag": "basicModification"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an initial modification.",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^construct-innovation-modification$",
+         "$options": "i"
+        }
+       },
+       "data.level": 1
+      }
+     },
+     "predicate": [
+      "feature:construct-innovation"
+     ],
+     "flag": "basicModification"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5b8c0a8fffe071ba317231e8",
+  "name": "Manifold Modifications",
+  "why": "\"an additional initial modification from the list for innovations of its type\": a construct was offered only armor and weapon ones",
+  "ops": [
+   {
+    "set": "data.choices[0].data.predicate",
+    "to": [
+     {
+      "or": [
+       "feature:armor-innovation",
+       "feature:weapon-innovation"
+      ]
+     }
+    ]
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an initial modification.",
+     "query": {
+      "type": "features",
+      "query": {
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^construct-innovation-modification$",
+         "$options": "i"
+        }
+       },
+       "data.level": 1
+      }
+     },
+     "predicate": [
+      "feature:construct-innovation"
+     ],
+     "flag": "modification"
+    }
+   }
+  ]
+ },
+ {
+  "id": "6c929a051d097c5558540624",
+  "name": "Beast Gunner Dedication",
+  "why": "\"You're trained in the spell attack modifier and spell DC\"; \"either the arcane or primal spell list\", \"either Charisma or Intelligence, chosen when you take this feat\": nothing asked",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your spell list.",
+     "flag": "beastGunnerTradition",
+     "options": [
+      {
+       "_id": "55669fc2afe1c60cbb7f67ce",
+       "name": "Arcane",
+       "label": "Arcane",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "arcane",
+        "value": []
+       }
+      },
+      {
+       "_id": "861da6152bb4a3d87d5fb8e2",
+       "name": "Primal",
+       "label": "Primal",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "primal",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select your key spellcasting attribute.",
+     "flag": "beastGunnerAttribute",
+     "options": [
+      {
+       "_id": "043ba8763204adb4ef479a4c",
+       "name": "Charisma",
+       "label": "Charisma",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cha",
+        "value": []
+       }
+      },
+      {
+       "_id": "61e62090055a69c8d50d0606",
+       "name": "Intelligence",
+       "label": "Intelligence",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "int",
+        "value": []
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "7128716a2bbfc753f6d672ce",
+  "name": "Expert Beast Gunner Spellcasting",
+  "why": "\"You gain the expert spellcasting benefits\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "cffba9268afa9426526065ca",
+  "name": "Master Beast Gunner Spellcasting",
+  "why": "\"You gain the master spellcasting benefits\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "1da88131234c9b08e78dc48f",
+  "name": "Black Powder Boost",
+  "why": "\"If you spend 2 actions for Black Powder Boost\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "oneToTwoActions"
+   }
+  ]
+ },
+ {
+  "id": "09296c988189712baf3f80a3",
+  "name": "Drive-By Attack",
+  "why": "\"the same number of actions you spent to Drive-By Attack\": Drive takes 1 to 3",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "oneToThreeActions"
+   }
+  ]
+ },
+ {
+  "id": "fcd9e544a880a27c0750a2a5",
+  "name": "Power Slide",
+  "why": "\"the same number of actions you spent to Power Slide\": Drive takes 1 to 3; \"You Drive with a –2 penalty\"",
+  "ops": [
+   {
+    "set": "data.actions",
+    "to": "oneToThreeActions"
+   }
+  ]
+ },
+ {
+  "id": "24b5ace5c299f346c173c8e9",
+  "name": "Bullet Dancer Burn",
+  "why": "\"the next melee attack ... deals an additional 1 fire damage and 1 persistent fire damage per weapon damage die\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "bullet-dancer-burn"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "all",
+     "name": "Bullet Dancer Burn",
+     "type": "damageBonus",
+     "value": "@weapon.system.damage.dice fire",
+     "predicate": [
+      "bullet-dancer-burn",
+      "item:melee"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "all",
+     "name": "Bullet Dancer Burn (persistent)",
+     "type": "damageBonus",
+     "value": "@weapon.system.damage.dice fire-persistent",
+     "predicate": [
+      "bullet-dancer-burn",
+      "item:melee"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "655eada62eb0b94992955f7a",
+  "name": "Cauterize",
+  "why": "\"an immediate flat check to end the bleed with the lower DC for particularly effective assistance\" (10)",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "immediate flat check",
+    "kind": "flat",
+    "dc": 10
+   }
+  ]
+ },
+ {
+  "id": "dee29a4acb0617ca769fb824",
+  "name": "Collapse Wall",
+  "why": "\"basic Reflex save; the DC for this save is equal to your class DC or spell DC\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "dd0e371ffdf1857e89d360d2",
+  "name": "Construct Dynamo",
+  "why": "\"your dynamo Strikes become magical\", whichever configuration Modular Dynamo gave it",
+  "ops": [
+   {
+    "set": "data.modifiers[1].data.predicate",
+    "to": [
+     "item:base:sterling-dynamo"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f5886082ef178b6b4e8f9d56",
+  "name": "Core Attunement",
+  "why": "\"Select one 1st-rank arcane spell and one 2nd-rank or lower arcane spell\", and two more with the enhancement: nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a 1st-rank arcane spell.",
+     "query": {
+      "type": "spells",
+      "query": {
+       "data.traditions": {
+        "$elemMatch": {
+         "$regex": "^arcane$",
+         "$options": "i"
+        }
+       },
+       "data.level": 1,
+       "data.traits": {
+        "$not": {
+         "$elemMatch": {
+          "$regex": "^cantrip$",
+          "$options": "i"
+         }
+        }
+       }
+      }
+     },
+     "flag": "coreAttunementOne"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select an arcane spell of 2nd rank or lower.",
+     "query": {
+      "type": "spells",
+      "query": {
+       "data.traditions": {
+        "$elemMatch": {
+         "$regex": "^arcane$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 2
+       },
+       "data.traits": {
+        "$not": {
+         "$elemMatch": {
+          "$regex": "^cantrip$",
+          "$options": "i"
+         }
+        }
+       }
+      }
+     },
+     "flag": "coreAttunementTwo"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Enhancement: select an arcane spell of 5th rank or lower.",
+     "query": {
+      "type": "spells",
+      "query": {
+       "data.traditions": {
+        "$elemMatch": {
+         "$regex": "^arcane$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 5
+       },
+       "data.traits": {
+        "$not": {
+         "$elemMatch": {
+          "$regex": "^cantrip$",
+          "$options": "i"
+         }
+        }
+       }
+      }
+     },
+     "predicate": [
+      "enhancement:core-attunement"
+     ],
+     "flag": "coreAttunementThree"
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Enhancement: select an arcane spell of 6th rank or lower.",
+     "query": {
+      "type": "spells",
+      "query": {
+       "data.traditions": {
+        "$elemMatch": {
+         "$regex": "^arcane$",
+         "$options": "i"
+        }
+       },
+       "data.level": {
+        "$lte": 6
+       },
+       "data.traits": {
+        "$not": {
+         "$elemMatch": {
+          "$regex": "^cantrip$",
+          "$options": "i"
+         }
+        }
+       }
+      }
+     },
+     "predicate": [
+      "enhancement:core-attunement"
+     ],
+     "flag": "coreAttunementFour"
+    }
+   }
+  ]
+ },
+ {
+  "id": "fba13741151023f078b5e47f",
+  "name": "Core Rejuvenation",
+  "why": "\"you also gain a number of temporary Hit Points equal to three times your level\" with the enhancement",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Core Rejuvenation (enhanced)",
+     "type": "actionTempHp",
+     "value": "{3*@actor.level}",
+     "predicate": [
+      "action:core-rejuvenation",
+      "enhancement:core-rejuvenation"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ad7e40916adde55b1f55ef3b",
+  "name": "Coughing Dragon Display",
+  "why": "\"You gain the Coughing Dragon fireworks display\": the action wasn't given",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Coughing Dragon"
+    }
+   }
+  ]
+ },
+ {
+  "id": "769789be842f0ebac4b40d4c",
+  "name": "Goblin Jubilee Display",
+  "why": "\"You gain the Goblin Jubilee fireworks display\": the action wasn't given",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Goblin Jubilee"
+    }
+   }
+  ]
+ },
+ {
+  "id": "cc1464f1d23d108b5a0a1aa6",
+  "name": "Jumping Jenny Display",
+  "why": "\"You gain the Jumping Jenny fireworks display\": the action wasn't given",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Jumping Jenny"
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Cover Fire",
+  "why": "\"It also takes a -2 circumstance penalty to ranged attack rolls until the end of its next turn\"",
+  "record": {
+   "description": "<p>You ducked out of the way of suppressive fire. You take a -2 circumstance penalty to ranged attack rolls until the end of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "portrait": "/icons/fantasy/skills/ranged/rifle-scoped-firing-yellow-green.webp",
+   "rules": [
+    {
+     "type": "attackPenalty-circumstance",
+     "field": "ranged",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "ed53126312b2d984db62f597",
+  "name": "Cover Fire",
+  "why": "\"a -2 circumstance penalty to ranged attack rolls\" if the target ducks; \"a +1 circumstance bonus to your attack roll for that Strike\" if it doesn't",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Cover Fire"
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "cover-fire-no-duck"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "ranged",
+     "name": "Cover Fire (the target didn't duck)",
+     "type": "attackBonus",
+     "value": 1,
+     "predicate": [
+      "cover-fire-no-duck",
+      {
+       "or": [
+        "item:group:firearm",
+        "item:group:crossbow"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Deadeye",
+  "why": "\"Until the start of your next turn, you can see invisible creatures and objects as silhouettes\"",
+  "record": {
+   "description": "<p>You can see invisible creatures and objects as silhouettes, which makes them merely concealed from you.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "portrait": "/icons/fantasy/skills/undead/undead-detection-eye.webp",
+   "rules": [
+    {
+     "type": "senses",
+     "value": "See Invisible (concealed)"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2de7bab4a0721ea608c8fb04",
+  "name": "Deadeye",
+  "why": "\"Until the start of your next turn, you can see invisible creatures\": an effect for it",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Deadeye"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a5bc90be692fdb481bd11d4b",
+  "name": "Deep Freeze",
+  "why": "Half, full and double damage by the Reflex save: it wasn't basic, so the damage couldn't be applied by saves",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "rollSavingThrow('reflex');",
+    "to": "rollSavingThrow('reflex', undefined, { basic: true });",
+    "reason": "only the button's code: the results are a basic save's"
+   },
+   {
+    "mend": "data.description",
+    "find": "traits: [] }, 'damage');",
+    "to": "traits: [], basicSave: { saveType: 'reflex' } }, 'damage');",
+    "reason": "only the button's code: the damage is against that save"
+   },
+   {
+    "mend": "data.description",
+    "find": "traits: [\\&quot;area-damage\\&quot;] }, 'damage');",
+    "to": "traits: [\\&quot;area-damage\\&quot;], basicSave: { saveType: 'reflex' } }, 'damage');",
+    "reason": "only the button's code: the damage is against that save"
+   }
+  ]
+ },
+ {
+  "id": "c737118042b6b6292698bce2",
+  "name": "Defensive Armaments",
+  "why": "\"If an appropriate weapon already has the parry trait, increase the circumstance bonus to AC ... from +1 to +2\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "defensive-armaments-parry"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "",
+     "name": "Defensive Armaments (weapon with parry)",
+     "type": "armorClassBonus",
+     "value": 2,
+     "predicate": [
+      "defensive-armaments-parry",
+      "self:effect:parry"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "63cdfd9c5193d0a7a3928f22",
+  "name": "Demolitionist Dedication",
+  "why": "\"You become trained in Engineering Lore\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "engineering lore",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ae661f9b97da1d4efe6e9e11",
+  "name": "Dongun Education",
+  "why": "\"Pick two of the following Lore skills\", expert at 2nd, master at 7th, legendary at 15th: it asked nothing and gave nothing",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the first Lore skill.",
+     "flag": "dongunEducationOne",
+     "rollOption": "dongun-education",
+     "options": [
+      {
+       "_id": "86bef1b95e040683a0e9792b",
+       "name": "Engineering Lore",
+       "label": "Engineering Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "engineering-lore",
+        "value": []
+       }
+      },
+      {
+       "_id": "a6b9d3ba10dfb9e1b02667f3",
+       "name": "Explosive Lore",
+       "label": "Explosive Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "explosive-lore",
+        "value": []
+       }
+      },
+      {
+       "_id": "573d8b75ca9e881a4c8c6b49",
+       "name": "Firearm Lore",
+       "label": "Firearm Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "firearm-lore",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the second Lore skill.",
+     "flag": "dongunEducationTwo",
+     "rollOption": "dongun-education",
+     "options": [
+      {
+       "_id": "8bb4d788286600f6d7431d1b",
+       "name": "Engineering Lore",
+       "label": "Engineering Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "engineering-lore",
+        "value": []
+       }
+      },
+      {
+       "_id": "ab270bcfa98a330c9951afa5",
+       "name": "Explosive Lore",
+       "label": "Explosive Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "explosive-lore",
+        "value": []
+       }
+      },
+      {
+       "_id": "e227d023e8381861d21612b9",
+       "name": "Firearm Lore",
+       "label": "Firearm Lore",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "firearm-lore",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "engineering lore",
+     "rank": 1,
+     "predicate": "[\"dongun-education:engineering-lore\"]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "engineering lore",
+     "rank": 2,
+     "predicate": "[\"dongun-education:engineering-lore\",{\"gte\":[\"self:level\",2]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "engineering lore",
+     "rank": 3,
+     "predicate": "[\"dongun-education:engineering-lore\",{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "engineering lore",
+     "rank": 4,
+     "predicate": "[\"dongun-education:engineering-lore\",{\"gte\":[\"self:level\",15]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "explosive lore",
+     "rank": 1,
+     "predicate": "[\"dongun-education:explosive-lore\"]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "explosive lore",
+     "rank": 2,
+     "predicate": "[\"dongun-education:explosive-lore\",{\"gte\":[\"self:level\",2]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "explosive lore",
+     "rank": 3,
+     "predicate": "[\"dongun-education:explosive-lore\",{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "explosive lore",
+     "rank": 4,
+     "predicate": "[\"dongun-education:explosive-lore\",{\"gte\":[\"self:level\",15]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "firearm lore",
+     "rank": 1,
+     "predicate": "[\"dongun-education:firearm-lore\"]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "firearm lore",
+     "rank": 2,
+     "predicate": "[\"dongun-education:firearm-lore\",{\"gte\":[\"self:level\",2]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "firearm lore",
+     "rank": 3,
+     "predicate": "[\"dongun-education:firearm-lore\",{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "firearm lore",
+     "rank": 4,
+     "predicate": "[\"dongun-education:firearm-lore\",{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "493412e09e8096381fbd2c57",
+  "name": "Drain Vitality",
+  "why": "\"You gain temporary Hit Points equal to your level and attempt a flat check ... the DC appropriate for particularly effective assistance\" (10)",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Drain Vitality",
+     "type": "actionTempHp",
+     "value": "@actor.level",
+     "predicate": [
+      "action:drain-vitality"
+     ]
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "flat check",
+    "kind": "flat",
+    "dc": 10
+   }
+  ]
+ },
+ {
+  "id": "da9a028425b7516d2d2ec5b3",
+  "name": "Dual-Form Weapon",
+  "why": "\"choose a level 0 weapon ... This weapon becomes your innovation's second configuration\": nothing asked, and its Strikes lost what the innovation gives",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the second configuration.",
+     "query": {
+      "type": "items",
+      "query": {
+       "data.traits": {
+        "$not": {
+         "$elemMatch": {
+          "$regex": "^consumable$",
+          "$options": "i"
+         }
+        }
+       },
+       "data.level": 0,
+       "data.itemCategory": {
+        "$in": [
+         "Advanced",
+         "Martial",
+         "Simple"
+        ]
+       }
+      }
+     },
+     "flag": "dualFormWeapon"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "all",
+     "name": "Offensive Boost",
+     "type": "damageBonus",
+     "value": "1d6 @record.data.flags.offensiveBoostDamage",
+     "predicate": [
+      "feature:offensive-boost",
+      "item:base:@record.data.flags.dualFormWeapon",
+      {
+       "nor": [
+        "boost-modulation:first",
+        "boost-modulation:second"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "all",
+     "name": "Persistent Boost",
+     "type": "damageBonus",
+     "value": "1d8 @record.data.flags.offensiveBoostDamage-persistent",
+     "predicate": [
+      "feature:offensive-boost",
+      "feat:persistent-boost",
+      "item:base:@record.data.flags.dualFormWeapon",
+      {
+       "nor": [
+        "boost-modulation:first",
+        "boost-modulation:second"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Weapon Innovation (critical specialization)",
+     "type": "criticalSpecialization",
+     "predicate": [
+      "feature:inventor-weapon-expertise",
+      "item:base:@record.data.flags.dualFormWeapon"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Electrify Armor",
+  "why": "\"For 1 round\"",
+  "record": {
+   "description": "<p>Any creature that touches you, or that hits you with a melee unarmed attack or a non-reach melee weapon attack, takes 1d4 electricity damage (2d4 with the revolutionary innovation class feature). The effect ends if you cease wearing your armor innovation.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "portrait": "/icons/fantasy/equipment/armor/tempest-armor.webp"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Electrify Armor (Unstable)",
+  "why": "\"The effects last for 1 minute instead of 1 round\"",
+  "record": {
+   "description": "<p>Any creature that touches you, or that hits you with a melee unarmed attack or a non-reach melee weapon attack, takes 1d12 electricity damage (2d12 with the revolutionary innovation class feature). The effect ends if you cease wearing your armor innovation.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "portrait": "/icons/fantasy/equipment/armor/tempest-armor.webp"
+  }
+ },
+ {
+  "id": "a9f0bbd3df2a79df2b3ab8d4",
+  "name": "Electrify Armor",
+  "why": "\"For 1 round\", \"The effects last for 1 minute\": effects for both; \"the damage increases to 2d4\" and \"the damage dice increase from d4s to d12s\" had no buttons",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Electrify Armor"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Electrify Armor (Unstable)"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "2d4",
+    "kind": "damage",
+    "formula": "2d4 electricity"
+   },
+   {
+    "mend": "data.description",
+    "find": "from d4s to d12s",
+    "to": "from d4s to <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = parseInt(record.data?.level || 1, 10); const str = parseInt(record.data?.str || 0, 10); const damage = `${level &gt;= 15 ? 2 : 1}d12`; api.promptRoll('d12s', `${damage} electricity`, [], { rollName: 'd12s', damageType: 'electricity', tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;d12s&quot;},&quot;tooltip&quot;:&quot;d12s&quot;,&quot;type&quot;:&quot;macro&quot;}\">d12s</record-link>",
+    "reason": "the damage had no button; the words are unchanged"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Enlarged Chassis",
+  "why": "\"granting you size and additional reach\"",
+  "record": {
+   "description": "<p>Your core supports a larger body: your reach is 10 feet.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "portrait": "/icons/fantasy/magic/earth/earth-golem-guardian.webp",
+   "rules": [
+    {
+     "type": "override",
+     "value": {
+      "reach": 10
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "40442feb6415f69ab0724d98",
+  "name": "Enlarged Chassis",
+  "why": "\"You gain the effects of enlarge constantly\": the reach and clumsy 1 were missing; \"You are no longer clumsy\" with the enhancement",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Enlarged Chassis"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "status",
+     "field": "dex",
+     "name": "Enlarged Chassis (clumsy 1)",
+     "type": "allPenalty",
+     "value": 1,
+     "predicate": [
+      {
+       "not": "enhancement:enlarged-chassis"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "dd5133c390ef7bd4bfe82b08",
+  "name": "Exploit Opening",
+  "why": "\"Make a ranged Strike with a +2 circumstance bonus\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "exploit-opening"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "ranged",
+     "name": "Exploit Opening",
+     "type": "attackBonus",
+     "value": 2,
+     "predicate": [
+      "exploit-opening",
+      {
+       "or": [
+        "item:group:firearm",
+        "item:group:crossbow"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "bd8eb82b5a843da7597170ea",
+  "name": "Fake Out",
+  "why": "\"If you dealt damage to that enemy with the same weapon ... you gain a +1 circumstance bonus to this roll\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "fake-out"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "circumstance",
+     "field": "ranged",
+     "name": "Fake Out",
+     "type": "attackBonus",
+     "value": 1,
+     "predicate": [
+      "fake-out",
+      {
+       "or": [
+        "item:group:firearm",
+        "item:group:crossbow"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "cd941c597ecfce55b5372f71",
+  "name": "Firework Technician Dedication",
+  "why": "\"You become trained in Fireworks Lore\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "fireworks lore",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "a6bb3a68008436d38cc277b5",
+  "name": "Gear Gnash",
+  "why": "\"bludgeoning damage to the creature equal to half your level\": no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "deal bludgeoning damage to the creature equal to half your level",
+    "to": "deal <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = parseInt(record.data?.level || 1, 10); const str = parseInt(record.data?.str || 0, 10); const damage = `${Math.floor(level / 2)}`; api.promptRoll('bludgeoning damage to the creature equal to half your level', `${damage} bludgeoning`, [], { rollName: 'bludgeoning damage to the creature equal to half your level', damageType: 'bludgeoning', tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;bludgeoning damage to the creature equal to half your level&quot;},&quot;tooltip&quot;:&quot;bludgeoning damage to the creature equal to half your level&quot;,&quot;type&quot;:&quot;macro&quot;}\">bludgeoning damage to the creature equal to half your level</record-link>",
+    "reason": "the damage had no button; the words are unchanged"
+   }
+  ]
+ },
+ {
+  "id": "268826d3cb1dc3849c2968fa",
+  "name": "Phalanx Breaker",
+  "why": "\"bludgeoning damage equal to half your level\": no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "takes bludgeoning damage equal to half your level",
+    "to": "takes <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = parseInt(record.data?.level || 1, 10); const str = parseInt(record.data?.str || 0, 10); const damage = `${Math.floor(level / 2)}`; api.promptRoll('bludgeoning damage equal to half your level', `${damage} bludgeoning`, [], { rollName: 'bludgeoning damage equal to half your level', damageType: 'bludgeoning', tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;bludgeoning damage equal to half your level&quot;},&quot;tooltip&quot;:&quot;bludgeoning damage equal to half your level&quot;,&quot;type&quot;:&quot;macro&quot;}\">bludgeoning damage equal to half your level</record-link>",
+    "reason": "the damage had no button; the words are unchanged"
+   }
+  ]
+ },
+ {
+  "id": "0c40e40ead3c6c355bab7f68",
+  "name": "Gunslinger Dedication",
+  "why": "\"You become trained in gunslinger class DC\"; the way of the spellshot (\"You must be a gunslinger\") was offered and gave its actions and dedication",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": 1
+    }
+   },
+   {
+    "set": "data.choices[0].data.query",
+    "to": "{\"type\":\"features\",\"query\":{\"data.traits\":{\"$elemMatch\":{\"$regex\":\"^gunslinger-way$\",\"$options\":\"i\"}},\"name\":{\"$ne\":\"Way of the Spellshot\"}}}"
+   }
+  ]
+ },
+ {
+  "id": "ffee3a8fca2e9a06dfd84a9c",
+  "name": "Inventor Dedication",
+  "why": "\"You become trained in Crafting and inventor class DC\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "classDC",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "c158a97f9e68a1c69cc0b1fb",
+  "name": "Arcane Locomotion",
+  "why": "An ancestry feat's pick was a class feature, so it was lost on a character without a class yet",
+  "ops": [
+   {
+    "set": "data.choices[0].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   }
+  ]
+ },
+ {
+  "id": "16870a2603495c913fa9eaf0",
+  "name": "Greater Augmentation",
+  "why": "An ancestry feat's pick was a class feature, so it was lost on a character without a class yet",
+  "ops": [
+   {
+    "set": "data.choices[2].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[2].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[2].data.options[2].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[2].data.options[3].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[3].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[3].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[4].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[4].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[4].data.options[2].data.value[0].data.type",
+    "to": "ancestryfeature"
+   }
+  ]
+ },
+ {
+  "id": "e8ec9fc59d6315a32c67531c",
+  "name": "Lesser Augmentation",
+  "why": "An ancestry feat's pick was a class feature, so it was lost on a character without a class yet",
+  "ops": [
+   {
+    "set": "data.choices[1].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[1].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[1].data.options[2].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[1].data.options[3].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[2].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[2].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   }
+  ]
+ },
+ {
+  "id": "48dc9e2d84e42fe9211178df",
+  "name": "Magical Resistance",
+  "why": "The picks carried a second resistance of value \"Half Level\", which the feat's own rows give as printed (1 + half your level); and were class features",
+  "ops": [
+   {
+    "set": "data.choices[0].data.options[0].data.value[0].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[1].data.value[0].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[2].data.value[0].data.modifiers",
+    "to": []
+   },
+   {
+    "set": "data.choices[0].data.options[0].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[1].data.value[0].data.type",
+    "to": "ancestryfeature"
+   },
+   {
+    "set": "data.choices[0].data.options[2].data.value[0].data.type",
+    "to": "ancestryfeature"
+   }
+  ]
+ },
+ {
+  "id": "331bf69d626d514d4d195711",
+  "name": "Master Spotter",
+  "why": "\"Your proficiency rank in Perception increases to master\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "perception",
+     "rank": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "9a8d2fdf10dc0777efb89dc1",
+  "name": "Megavolt",
+  "why": "\"the damage increases from d4s to d12s\": the unstable damage had no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "from d4s to d12s",
+    "to": "from d4s to <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = parseInt(record.data?.level || 1, 10); const str = parseInt(record.data?.str || 0, 10); const damage = `${Math.max(3, Math.floor(level / 2))}d12`; api.promptRoll('d12s', `${damage} electricity`, [], { rollName: 'd12s', damageType: 'electricity', tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;area-damage\\&quot;], basicSave: { saveType: 'reflex' } }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;d12s&quot;},&quot;tooltip&quot;:&quot;d12s&quot;,&quot;type&quot;:&quot;macro&quot;}\">d12s</record-link>",
+    "reason": "the damage had no button; the words are unchanged"
+   }
+  ]
+ },
+ {
+  "id": "95e63dffca97d170096cb2e6",
+  "name": "Modular Dynamo",
+  "why": "\"one of the following configurations of your choice\", \"Your dynamo attack gains the modular trait\", \"these damage dice increase by 1 size\" if manual: it asked nothing and gave nothing",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a configuration (the extendable baton needs a manually controlled dynamo).",
+     "flag": "modularDynamo",
+     "rollOption": "modular-dynamo",
+     "options": [
+      {
+       "_id": "78622849dc2d5972595e2ce7",
+       "name": "Power Driver",
+       "label": "Power Driver",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "power-driver",
+        "value": [
+         {
+          "_id": "8e0116cb4f22bd24bf7fd6a5",
+          "name": "Sterling Dynamo (Power Driver)",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Unarmed",
+            "Shove"
+           ],
+           "traitsList": [
+            {
+             "_id": "b77c70fdbbe129c33f10965e",
+             "name": "Unarmed",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "2b9dbd32bb833088984fcdc6",
+             "name": "Shove",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Unarmed attack from class feature</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d6",
+            "damageType": "bludgeoning"
+           },
+           "itemCategory": "Unarmed",
+           "group": "Brawling",
+           "range": "",
+           "materials": [
+            "silver"
+           ],
+           "baseItem": "sterling-dynamo"
+          },
+          "portrait": "/icons/fantasy/unarmed-attacks/fist-earth-elemental.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "1140481a6d5bfcdf05a88241",
+       "name": "Percussive Striker",
+       "label": "Percussive Striker",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "percussive-striker",
+        "value": [
+         {
+          "_id": "a40ae562659ac97ea352f555",
+          "name": "Sterling Dynamo (Percussive Striker)",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Unarmed",
+            "Agile",
+            "Finesse"
+           ],
+           "traitsList": [
+            {
+             "_id": "dd114c1277ec75bf3890f06e",
+             "name": "Unarmed",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "88a98c3d0f8effa7094e7367",
+             "name": "Agile",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "96e0ecb0fbaec2a0980479d1",
+             "name": "Finesse",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Unarmed attack from class feature</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d4",
+            "damageType": "bludgeoning"
+           },
+           "itemCategory": "Unarmed",
+           "group": "Brawling",
+           "range": "",
+           "materials": [
+            "silver"
+           ],
+           "baseItem": "sterling-dynamo"
+          },
+          "portrait": "/icons/fantasy/unarmed-attacks/fist-earth-elemental.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "4cb2d9d7d794733b96ef9b06",
+       "name": "Rotating Sickle",
+       "label": "Rotating Sickle",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "rotating-sickle",
+        "value": [
+         {
+          "_id": "21751f024f5397554dac168f",
+          "name": "Sterling Dynamo (Rotating Sickle)",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Unarmed",
+            "Trip"
+           ],
+           "traitsList": [
+            {
+             "_id": "e86514ae3d29816f6a3b306a",
+             "name": "Unarmed",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "a20804b59d17021720025020",
+             "name": "Trip",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Unarmed attack from class feature</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d6",
+            "damageType": "slashing"
+           },
+           "itemCategory": "Unarmed",
+           "group": "Brawling",
+           "range": "",
+           "materials": [
+            "silver"
+           ],
+           "baseItem": "sterling-dynamo"
+          },
+          "portrait": "/icons/fantasy/unarmed-attacks/fist-earth-elemental.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "9e58cf27295d737f0343b418",
+       "name": "Entangling Barbs",
+       "label": "Entangling Barbs",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "entangling-barbs",
+        "value": [
+         {
+          "_id": "155b8f52719fa5e39fc5b341",
+          "name": "Sterling Dynamo (Entangling Barbs)",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Unarmed",
+            "Grapple"
+           ],
+           "traitsList": [
+            {
+             "_id": "e3ec34d836135146f794f6dc",
+             "name": "Unarmed",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "b6123f9c314082337fdedc6a",
+             "name": "Grapple",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Unarmed attack from class feature</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d6",
+            "damageType": "piercing"
+           },
+           "itemCategory": "Unarmed",
+           "group": "Brawling",
+           "range": "",
+           "materials": [
+            "silver"
+           ],
+           "baseItem": "sterling-dynamo"
+          },
+          "portrait": "/icons/fantasy/unarmed-attacks/fist-earth-elemental.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "_id": "2a92ba2ae867aa2f9c52277a",
+       "name": "Extendable Baton",
+       "label": "Extendable Baton",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "extendable-baton",
+        "value": [
+         {
+          "_id": "fd52ee5c18efdfde25b9193a",
+          "name": "Sterling Dynamo (Extendable Baton)",
+          "recordType": "items",
+          "identified": true,
+          "unidentifiedName": "Unidentified Item",
+          "data": {
+           "type": "weapon",
+           "level": 0,
+           "traits": [
+            "Unarmed",
+            "Finesse",
+            "Reach"
+           ],
+           "traitsList": [
+            {
+             "_id": "22dcc7b2431b2b5b10f36618",
+             "name": "Unarmed",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "47f3a051a2aea04fbbfd3c9e",
+             "name": "Finesse",
+             "identified": true,
+             "data": {}
+            },
+            {
+             "_id": "b44852fca9a15d6f4545228f",
+             "name": "Reach",
+             "identified": true,
+             "data": {}
+            }
+           ],
+           "description": "<p>Unarmed attack from class feature</p>",
+           "damage": {
+            "dice": 1,
+            "die": "d4",
+            "damageType": "bludgeoning"
+           },
+           "itemCategory": "Unarmed",
+           "group": "Brawling",
+           "range": "",
+           "materials": [
+            "silver"
+           ],
+           "baseItem": "sterling-dynamo"
+          },
+          "portrait": "/icons/fantasy/unarmed-attacks/fist-earth-elemental.webp",
+          "fields": {
+           "actions": {
+            "hidden": true
+           },
+           "levelLabel": {
+            "hidden": true
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Modular Dynamo",
+     "type": "weaponTrait",
+     "value": "Modular",
+     "predicate": [
+      "item:base:sterling-dynamo"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Modular Dynamo (manual)",
+     "type": "weaponDieSize",
+     "value": "upgrade",
+     "predicate": [
+      {
+       "or": [
+        "dynamo:manual-power",
+        "dynamo:manual-percussive"
+       ]
+      },
+      {
+       "or": [
+        "item:slug:sterling-dynamo-power-driver",
+        "item:slug:sterling-dynamo-percussive-striker",
+        "item:slug:sterling-dynamo-rotating-sickle",
+        "item:slug:sterling-dynamo-entangling-barbs"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "19fd0e252f99505d6697c472",
+  "name": "No Hard Feelings",
+  "why": "\"You can choose to add the nonlethal trait to your ranged weapons\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "no-hard-feelings"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "No Hard Feelings",
+     "type": "weaponTrait",
+     "value": "Nonlethal",
+     "predicate": [
+      "no-hard-feelings",
+      "item:ranged"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "9949927195991e05e24f9407",
+  "name": "Overwatch Dedication",
+  "why": "Leftover aura data that points nowhere; the text's two effects are the aura",
+  "ops": [
+   {
+    "remove": "data.auraEffect"
+   }
+  ]
+ },
+ {
+  "id": "f208a24af813ab2deaa04dfe",
+  "name": "Phase Bullet",
+  "why": "\"It has a +4 status bonus to hit creatures wearing any type of armor\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "phase-bullet-armored-target"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "status",
+     "field": "ranged",
+     "name": "Phase Bullet (armored target)",
+     "type": "attackBonus",
+     "value": 4,
+     "predicate": [
+      "phase-bullet-armored-target",
+      {
+       "or": [
+        "item:group:firearm",
+        "item:group:crossbow"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "757f1183cb6f11b9ed42c6e2",
+  "name": "Practiced Reloads",
+  "why": "\"You gain the slinger's reload for the way you selected\": nothing gave it",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Reloading Strike",
+     "predicate": [
+      "feature:way-of-the-drifter"
+     ]
+    }
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Raconteur's Reload",
+     "predicate": [
+      "feature:way-of-the-pistolero"
+     ]
+    }
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Covered Reload",
+     "predicate": [
+      "feature:way-of-the-sniper"
+     ]
+    }
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Clear a Path",
+     "predicate": [
+      "feature:way-of-the-vanguard"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "55f81eb270479de2add39471",
+  "name": "Slinger's Readiness",
+  "why": "\"You gain the initial deed for the way you selected\": nothing gave it",
+  "ops": [
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Into the Fray",
+     "predicate": [
+      "feature:way-of-the-drifter"
+     ]
+    }
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Ten Paces",
+     "predicate": [
+      "feature:way-of-the-pistolero"
+     ]
+    }
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "One Shot, One Kill",
+     "predicate": [
+      "feature:way-of-the-sniper"
+     ]
+    }
+   },
+   {
+    "push": "data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Living Fortification",
+     "predicate": [
+      "feature:way-of-the-vanguard"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "958e01549d0b2b2c3870f2a5",
+  "name": "Rain of Bolts",
+  "why": "\"The damage increases to 12d6 ... At 20th level, the damage increases to 13d6\": no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "damage increases to 12d6",
+    "to": "damage increases to <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = parseInt(record.data?.level || 1, 10); const str = parseInt(record.data?.str || 0, 10); const damage = `${level &gt;= 20 ? 13 : 12}d6`; api.promptRoll('12d6', `${damage} piercing`, [], { rollName: '12d6', damageType: 'piercing', tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [\\&quot;area-damage\\&quot;], basicSave: { saveType: 'reflex' } }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;12d6&quot;},&quot;tooltip&quot;:&quot;12d6&quot;,&quot;type&quot;:&quot;macro&quot;}\">12d6</record-link>",
+    "reason": "the damage had no button; the words are unchanged"
+   }
+  ]
+ },
+ {
+  "id": "f2f5db3c23285a3a4aff8b4f",
+  "name": "Rebounding Assault",
+  "why": "\"add an additional 1d6 precision damage\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "rebounding-assault"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "all",
+     "name": "Rebounding Assault (both hit)",
+     "type": "damageBonus",
+     "value": "1d6 precision",
+     "predicate": [
+      "rebounding-assault",
+      {
+       "or": [
+        "item:group:firearm",
+        "item:group:crossbow"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c2231e725685cc632e57c445",
+  "name": "Scatter Blast",
+  "why": "\"The firearm's range increment increases by 20 feet\"; \"with a basic Reflex save against your class DC\"",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "basic Reflex save",
+    "kind": "save",
+    "save": "reflex",
+    "basic": true
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "scatter-blast"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Scatter Blast",
+     "type": "weaponRange",
+     "value": "+20",
+     "predicate": [
+      "scatter-blast",
+      "item:group:firearm"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "002a865d75860db1de3774bf",
+  "name": "Scrutinizing Gaze",
+  "why": "The +2 is for possession, undead disguises, and haunts or undead within 30 feet, not every Sense Motive and Seek",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "scrutinizing-gaze"
+   },
+   {
+    "set": "data.modifiers[0].data.predicate",
+    "to": [
+     "scrutinizing-gaze",
+     {
+      "or": [
+       "action:sense-motive",
+       "action:seek"
+      ]
+     }
+    ]
+   },
+   {
+    "set": "data.modifiers[0].name",
+    "to": "Scrutinizing Gaze (possession, haunts or undead)"
+   }
+  ]
+ },
+ {
+  "id": "7e99394ea56371271e6c34e0",
+  "name": "Searing Restoration",
+  "why": "\"an immediate flat check to recover ... with the DC reduction from appropriate assistance\" (10)",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "immediate flat check",
+    "kind": "flat",
+    "dc": 10
+   }
+  ]
+ },
+ {
+  "id": "bf469c041e6e0a54c952967c",
+  "name": "Shooter's Camouflage",
+  "why": "\"Choose either natural or urban terrain\": nothing asked",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select a terrain.",
+     "flag": "shootersCamouflage",
+     "rollOption": "shooters-camouflage",
+     "options": [
+      {
+       "_id": "8707507fc00f287740f1cef8",
+       "name": "Natural",
+       "label": "Natural",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "natural",
+        "value": []
+       }
+      },
+      {
+       "_id": "8ccffa060d1429cd6365229c",
+       "name": "Urban",
+       "label": "Urban",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "urban",
+        "value": []
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

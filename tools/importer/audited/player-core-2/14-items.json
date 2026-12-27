@@ -319,11 +319,11 @@
    },
    {
     "unlink": "data.description",
-    "find": "Reflex Save (DC 34)"
+    "find": "DC 34 Reflex"
    },
    {
     "button": "data.description",
-    "find": "Reflex Save (DC 34)",
+    "find": "DC 34 Reflex",
     "kind": "save",
     "save": "reflex",
     "dc": 34,
@@ -338,11 +338,11 @@
   "ops": [
    {
     "unlink": "data.description",
-    "find": "Reflex Save (DC 21)"
+    "find": "DC 21 Reflex"
    },
    {
     "button": "data.description",
-    "find": "Reflex Save (DC 21)",
+    "find": "DC 21 Reflex",
     "kind": "save",
     "save": "reflex",
     "dc": 21,
@@ -363,11 +363,11 @@
   "ops": [
    {
     "unlink": "data.description",
-    "find": "Reflex Save (DC 24)"
+    "find": "DC 24 Reflex"
    },
    {
     "button": "data.description",
-    "find": "Reflex Save (DC 24)",
+    "find": "DC 24 Reflex",
     "kind": "save",
     "save": "reflex",
     "dc": 24,
@@ -382,11 +382,11 @@
   "ops": [
    {
     "unlink": "data.description",
-    "find": "Reflex Save (DC 34)"
+    "find": "DC 34 Reflex"
    },
    {
     "button": "data.description",
-    "find": "Reflex Save (DC 34)",
+    "find": "DC 34 Reflex",
     "kind": "save",
     "save": "reflex",
     "dc": 34,
@@ -3214,7 +3214,7 @@
  {
   "id": "c988a399f2b6dabcfb045b1e",
   "name": "Crystal Shards (Moderate)",
-  "why": "the bleeding target's Speed penalty: its effect was never offered, nor said on a hit; the splash button rolled a \"damage\" type",
+  "why": "the bleeding target's Speed penalty: nothing said so on a hit; the splash button rolled a \"damage\" type",
   "ops": [
    {
     "push": "data.modifiers",
@@ -3226,12 +3226,6 @@
      "value": "The target takes 1 persistent bleed damage and, as long as it persists, a -5-foot penalty to its Speed.",
      "itemOnly": true,
      "outcome": "success,criticalSuccess"
-    }
-   },
-   {
-    "push": "data.useEffects",
-    "row": {
-     "name": "Crystal Shards"
     }
    },
    {
@@ -3250,7 +3244,7 @@
  {
   "id": "cc43a80bce8821ecbf7dcdc8",
   "name": "Crystal Shards (Greater)",
-  "why": "the bleeding target's Speed penalty: its effect was never offered, nor said on a hit; the splash button rolled a \"damage\" type",
+  "why": "the bleeding target's Speed penalty: nothing said so on a hit; the splash button rolled a \"damage\" type",
   "ops": [
    {
     "push": "data.modifiers",
@@ -3262,12 +3256,6 @@
      "value": "The target takes 1 persistent bleed damage and, as long as it persists, a -5-foot penalty to its Speed.",
      "itemOnly": true,
      "outcome": "success,criticalSuccess"
-    }
-   },
-   {
-    "push": "data.useEffects",
-    "row": {
-     "name": "Crystal Shards"
     }
    },
    {
@@ -3286,7 +3274,7 @@
  {
   "id": "962f401a3988a45596f80d20",
   "name": "Crystal Shards (Major)",
-  "why": "the bleeding target's Speed penalty: its effect was never offered, nor said on a hit; the splash button rolled a \"damage\" type",
+  "why": "the bleeding target's Speed penalty: nothing said so on a hit; the splash button rolled a \"damage\" type",
   "ops": [
    {
     "push": "data.modifiers",
@@ -3298,12 +3286,6 @@
      "value": "The target takes 1 persistent bleed damage and, as long as it persists, a -5-foot penalty to its Speed.",
      "itemOnly": true,
      "outcome": "success,criticalSuccess"
-    }
-   },
-   {
-    "push": "data.useEffects",
-    "row": {
-     "name": "Crystal Shards"
     }
    },
    {
@@ -3691,6 +3673,14 @@
     "row": {
      "name": "Slumber Arrow"
     }
+   },
+   {
+    "button": "data.description",
+    "find": "sleep",
+    "kind": "link",
+    "type": "spells",
+    "name": "Sleep",
+    "nth": 2
    }
   ]
  },

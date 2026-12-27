@@ -9446,7 +9446,15 @@ function onAddEditFeature(
 
   // Set provided items (feats, actions, items, features) from providesItems
   const setItemsCallback = () => {
-    setProvidedItems(record, () => {
+    setProvidedItems(record, (provided) => {
+      // Innate spells its feats, heritage and items give (innate-spells.js);
+      // a new entry's DC and attack need another pass
+      if (hasInnateSpells(provided || record)) {
+        syncInnateSpells(provided || record, (fresh, changed) => {
+          if (changed) onAddEditFeature(fresh, undefined, true);
+        });
+      }
+
       // Call the original callback first (if provided)
       if (callback) {
         callback();

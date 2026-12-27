@@ -1,0 +1,826 @@
+[
+ {
+  "id": "980078e4039afebcd6fbb935",
+  "name": "Aura: Initiate Benefit (Regalia)",
+  "why": "\"an inspiring aura affecting you and all allies\": the aura gives its effect to others only, so you had nothing",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "saveBonus-status",
+     "field": "all",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:fear"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "6796e57016cc3c0d2742bf7f",
+  "name": "Aura: Adept Benefit (Regalia)",
+  "why": "\"The +1 status bonus now applies to all saving throws against mental effects ... and you and allies in your aura gain a +2 status bonus to damage rolls\": it gave the initiate benefit, and you nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "aura",
+      "value": {
+       "range": "15",
+       "color": "#39c5bb",
+       "faction": "friend",
+       "effectId": "e4dab23c275a000993e6d6fc"
+      }
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "all",
+      "value": 1,
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "item:trait:fear",
+          "item:trait:mental"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "damageBonus-status",
+      "field": "",
+      "value": "ternary(gte(@record.data.level,17),4,ternary(gte(@record.data.level,11),3,2))"
+     },
+     {
+      "type": "spellDamageBonus-status",
+      "field": "",
+      "value": "ternary(gte(@record.data.level,17),4,ternary(gte(@record.data.level,11),3,2))"
+     },
+     {
+      "type": "cantripDamageBonus-status",
+      "field": "",
+      "value": "ternary(gte(@record.data.level,17),4,ternary(gte(@record.data.level,11),3,2))"
+     }
+    ]
+   },
+   {
+    "unlink": "description",
+    "find": "Regalia"
+   },
+   {
+    "button": "description",
+    "find": "Regalia",
+    "kind": "link",
+    "nth": 2,
+    "type": "effects",
+    "name": "Regalia (Adept)"
+   }
+  ]
+ },
+ {
+  "id": "1b166b0c9d115dd69da858b3",
+  "name": "Aura: Paragon Benefit (Regalia)",
+  "why": "\"The +1 status bonus now applies to all saving throws against mental effects ... and you and allies in your aura gain a +2 status bonus to damage rolls\": it gave the initiate benefit, and you nothing",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "aura",
+      "value": {
+       "range": "15",
+       "color": "#39c5bb",
+       "faction": "friend",
+       "effectId": "e4dab23c275a000993e6d6fc"
+      }
+     },
+     {
+      "type": "saveBonus-status",
+      "field": "all",
+      "value": 1,
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "item:trait:fear",
+          "item:trait:mental"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "damageBonus-status",
+      "field": "",
+      "value": "ternary(gte(@record.data.level,17),4,ternary(gte(@record.data.level,11),3,2))"
+     },
+     {
+      "type": "spellDamageBonus-status",
+      "field": "",
+      "value": "ternary(gte(@record.data.level,17),4,ternary(gte(@record.data.level,11),3,2))"
+     },
+     {
+      "type": "cantripDamageBonus-status",
+      "field": "",
+      "value": "ternary(gte(@record.data.level,17),4,ternary(gte(@record.data.level,11),3,2))"
+     }
+    ]
+   },
+   {
+    "unlink": "description",
+    "find": "Regalia"
+   },
+   {
+    "button": "description",
+    "find": "Regalia",
+    "kind": "link",
+    "nth": 2,
+    "type": "effects",
+    "name": "Regalia (Adept)"
+   }
+  ]
+ },
+ {
+  "id": "607088e309c611c637f681f8",
+  "name": "Aura: Initiate Benefit (Lantern)",
+  "why": "\"an aura of light in a 20-foot emanation\" (30 for an adept, 40 for a paragon): it was 10 feet, and \"You and your allies\" left you out",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "aura",
+      "value": {
+       "range": "{@record.data.flags.pf2e.thaumaturge.lantern}",
+       "color": "#39c5bb",
+       "faction": "friend",
+       "effectId": "f25fecb66399bff07c2b94a2"
+      }
+     },
+     {
+      "type": "perceptionBonus-status",
+      "field": "",
+      "value": 1,
+      "data": {
+       "predicate": [
+        {
+         "or": [
+          "action:seek",
+          "item:trait:visual"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "skillBonus-status",
+      "field": "all",
+      "value": 1,
+      "data": {
+       "predicate": [
+        "action:recall-knowledge"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "mend": "description",
+    "find": "Aura (10 feet)",
+    "to": "Aura (20 feet, or 30 feet for an adept and 40 feet for a paragon)",
+    "reason": "Our own note had the wrong radius"
+   }
+  ]
+ },
+ {
+  "id": "50c1141663f774234a38d277",
+  "name": "Aura: Lantern",
+  "why": "\"visual Perception checks to notice anything\": the bonus applied to every Perception check",
+  "ops": [
+   {
+    "set": "rules[1]",
+    "to": {
+     "type": "perceptionBonus-status",
+     "field": "",
+     "value": "1",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:seek",
+         "item:trait:visual"
+        ]
+       }
+      ]
+     },
+     "valueType": "number"
+    }
+   }
+  ]
+ },
+ {
+  "id": "f25fecb66399bff07c2b94a2",
+  "name": "Lantern",
+  "why": "\"visual Perception checks to notice anything\": the bonus applied to every Perception check",
+  "ops": [
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "perceptionBonus-status",
+     "field": "",
+     "value": "1",
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:seek",
+         "item:trait:visual"
+        ]
+       }
+      ]
+     },
+     "valueType": "number"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a67b8c3ab2a4a52472932b93",
+  "name": "Light: Initiate Benefit (Lantern)",
+  "why": "\"Everything in the aura is magically lit with bright light ... dim light extends beyond the aura an additional distance equal to the size of the aura\": 20 feet bright, 20 more dim",
+  "ops": [
+   {
+    "set": "rules[0].value.range",
+    "to": "40"
+   },
+   {
+    "set": "rules[0].value.intensity",
+    "to": 3
+   },
+   {
+    "mend": "description",
+    "find": "Light (0 ft. bright, 20 ft. dim)",
+    "to": "Light (20 ft. bright, 20 ft. more dim)",
+    "reason": "Our own note had the wrong light"
+   }
+  ]
+ },
+ {
+  "id": "b48c647777c778f0892ea1c4",
+  "name": "Drink from the Chalice",
+  "why": "\"temporary Hit Points equal to your level (minimum 3) that last until the end of your next turn\": it followed the older printing (2 + half level) and ended a turn early; adept and Intensify Vulnerability amounts are choices",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.drinkFromTheChalice",
+      "value": {
+       "prompt": "Select the chalice's benefits.",
+       "choices": [
+        {
+         "label": "Initiate (level)",
+         "value": 1
+        },
+        {
+         "label": "Adept (twice level)",
+         "value": 2
+        },
+        {
+         "label": "Initiate, intensified (twice level)",
+         "value": 2.0001
+        },
+        {
+         "label": "Adept, intensified (three times level)",
+         "value": 3
+        }
+       ],
+       "valueType": "number"
+      }
+     },
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "tempHp": "{max(3,floor(@record.data.effects.drinkFromTheChalice)*@caster.data.level)}"
+      }
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   },
+   {
+    "mend": "description",
+    "find": "equal to 2 + half the origin's level. If the origin is under the effects of the chalice's adept benefit, these temporary Hit Points increase to 2 + their Charisma modifier + their level.",
+    "to": "equal to the origin's level (minimum 3), or twice their level with the chalice's adept benefit. If the origin has intensified their vulnerability with the chalice, they increase by the origin's level.",
+    "reason": "Our own summary of the text, written for the older printing"
+   }
+  ]
+ },
+ {
+  "id": "b3189c099072a0706809680d",
+  "name": "Chalice Adept Benefit (Self)",
+  "why": "\"the temporary Hit Points granted to the creature increase to twice your level\": it followed the older printing (2 + Charisma + level)",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "override",
+      "field": "data",
+      "value": {
+       "tempHp": "{2*@caster.data.level}"
+      }
+     }
+    ]
+   },
+   {
+    "mend": "description",
+    "find": "increase to 2 + your Charisma modifier + your level",
+    "to": "increase to twice your level",
+    "reason": "Our own summary of the text, written for the older printing"
+   }
+  ]
+ },
+ {
+  "id": "91e1f55534519f43349bf601",
+  "name": "Amulet's Abeyance (Adept)",
+  "why": "The resistance read a value the choice doesn't set, so it had no damage type",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": "@record.data.effects.amuletsAbeyance {ternary(gte(@record.data.level,15),10,5)}"
+   }
+  ]
+ },
+ {
+  "id": "b9443106bdc923a71ae79944",
+  "name": "Consume Energy (Augment Strike)",
+  "why": "The damage read a value the choice doesn't set, so it had no type",
+  "ops": [
+   {
+    "set": "rules[1].value",
+    "to": "1d6 @record.data.effects.consumeEnergy"
+   }
+  ]
+ },
+ {
+  "id": "892e43dca399ff0869a0b5af",
+  "name": "Aura: Cryptid Primeval Stench",
+  "why": "The aura gave no effect",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "8b18df0b97ae55d0870c2a1c"
+   }
+  ]
+ },
+ {
+  "id": "096887860b00da87550dfa99",
+  "name": "Aura: Destabilized Form",
+  "why": "\"creating a 10-foot emanation\": the aura was 15 feet and gave no effect",
+  "ops": [
+   {
+    "set": "rules[0].value.range",
+    "to": "10"
+   },
+   {
+    "set": "rules[0].value.effectId",
+    "to": "733fd90431e3b6fd95768a5a"
+   },
+   {
+    "mend": "description",
+    "find": "15 feet",
+    "to": "10 feet",
+    "reason": "Our own note had the wrong radius"
+   }
+  ]
+ },
+ {
+  "id": "19e46c8d8478fa776fd26b5d",
+  "name": "Bone Spikes",
+  "why": "The unarmed attack was called Strike",
+  "ops": [
+   {
+    "set": "rules[0].value.granted_inventory[0].name",
+    "to": "Bone Spikes"
+   }
+  ]
+ },
+ {
+  "id": "df87eb312a9ccce0a3730abf",
+  "name": "Curse of Turbulent Moments",
+  "why": "The remastered curse gives no enfeebled, initiative bonus or untyped penalty; the feature has its penalties",
+  "ops": [
+   {
+    "set": "rules",
+    "to": []
+   }
+  ]
+ },
+ {
+  "id": "bad0adfbcb73facad440e1ac",
+  "name": "Distant Wandering",
+  "why": "The Speed and quickened are awakening benefits a character may not have; each now has its own effect",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "addEffect",
+      "value": {
+       "count": "1",
+       "effectId": "e2c98107f0c3479cfd259205"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7ef224b5ff1cf4c5104a3b32",
+  "name": "High-Speed Regeneration Speed Boost",
+  "why": "\"a +10-foot status bonus to your Speed until the end of your turn\": it wasn't a status bonus and lasted a turn too long",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedBonus-status",
+      "field": "",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 0
+   }
+  ]
+ },
+ {
+  "id": "251f989ebcca5047865fd028",
+  "name": "Spell Effect: Ray of Frost",
+  "why": "A –10-foot status penalty to all Speeds, not a change of the land Speed",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedPenalty-status",
+      "field": "all-speeds",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9713815dbbe36686422928ee",
+  "name": "Spell Effect: Cinder Gaze",
+  "why": "\"roll 1d4 for your prediction\": none of the four benefits did anything; New Life is \"6 temporary Hit Points\", 2 more per rank",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.cinderGaze",
+      "value": {
+       "prompt": "Select your prediction (1d4).",
+       "choices": [
+        {
+         "label": "1: Terrible Danger",
+         "value": "{\"danger\": \"self:effect:cinder-gaze\"}"
+        },
+        {
+         "label": "2: New Life",
+         "value": "{\"life\": \"self:effect:cinder-gaze\"}"
+        },
+        {
+         "label": "3: Vivid Insight",
+         "value": "{\"insight\": \"self:effect:cinder-gaze\"}"
+        },
+        {
+         "label": "4: Good Fortune",
+         "value": "{\"fortune\": \"self:effect:cinder-gaze\"}"
+        }
+       ],
+       "valueType": "object"
+      }
+     },
+     {
+      "type": "initiativeBonus-status",
+      "field": "",
+      "value": 2,
+      "data": {
+       "predicate": [
+        "@record.data.effects.cinderGaze.danger"
+       ]
+      }
+     },
+     {
+      "type": "rollTwice",
+      "field": "skill-check",
+      "value": "keep-higher",
+      "data": {
+       "predicate": [
+        "@record.data.effects.cinderGaze.insight",
+        "action:recall-knowledge"
+       ]
+      }
+     },
+     {
+      "type": "rollTwice",
+      "field": "saving-throw",
+      "value": "keep-higher",
+      "data": {
+       "predicate": [
+        "@record.data.effects.cinderGaze.fortune"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "mend": "description",
+    "find": "you gain temporary Hit Points equal to 1 plus your spellcasting ability modifier",
+    "to": "you gain 6 temporary Hit Points, plus 2 for each rank above 1st",
+    "reason": "Our own summary of the text, written for the older printing"
+   }
+  ]
+ },
+ {
+  "id": "8db36353613ec5a83f7dd04e",
+  "name": "Spell Effect: Entropic Wheel",
+  "why": "\"When you Cast a Spell that deals fire damage, the target also takes cold damage equal to the number of motes\": the rules only reached Strikes, and each mote gave the whole number again",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "spellDamageBonus",
+      "field": "",
+      "value": "1 fire",
+      "data": {
+       "predicate": [
+        "item:damage:type:cold"
+       ]
+      }
+     },
+     {
+      "type": "cantripDamageBonus",
+      "field": "",
+      "value": "1 fire",
+      "data": {
+       "predicate": [
+        "item:damage:type:cold"
+       ]
+      }
+     },
+     {
+      "type": "spellDamageBonus",
+      "field": "",
+      "value": "1 cold",
+      "data": {
+       "predicate": [
+        "item:damage:type:fire"
+       ]
+      }
+     },
+     {
+      "type": "cantripDamageBonus",
+      "field": "",
+      "value": "1 cold",
+      "data": {
+       "predicate": [
+        "item:damage:type:fire"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2782206b641d32000cc6c06f",
+  "name": "Spell Effect: Frenzied Revelry",
+  "why": "\"saving throws against mental effects\": it only reached Will saves",
+  "ops": [
+   {
+    "set": "rules[1].field",
+    "to": "all"
+   }
+  ]
+ },
+ {
+  "id": "9025a7df4d25c928ac8ae015",
+  "name": "Spell Effect: Ghostly Shift",
+  "why": "\"resistance 2 to all damage (except force)\"",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "exceptions": [
+      "force"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "8281cf4d7163d5c1028c09df",
+  "name": "Spell Effect: Glimpse Weakness",
+  "why": "The amp's \"additional precision damage is 1d4+1\", 1d4+1 more every 2 ranks, couldn't be chosen; the spell lasts 1 minute",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.glimpseWeakness",
+      "value": {
+       "prompt": "Select the spell's rank.",
+       "choices": [
+        {
+         "label": "1",
+         "value": "2 precision"
+        },
+        {
+         "label": "2",
+         "value": "3 precision"
+        },
+        {
+         "label": "3",
+         "value": "4 precision"
+        },
+        {
+         "label": "4",
+         "value": "5 precision"
+        },
+        {
+         "label": "5",
+         "value": "6 precision"
+        },
+        {
+         "label": "6",
+         "value": "7 precision"
+        },
+        {
+         "label": "7",
+         "value": "8 precision"
+        },
+        {
+         "label": "8",
+         "value": "9 precision"
+        },
+        {
+         "label": "9",
+         "value": "10 precision"
+        },
+        {
+         "label": "10",
+         "value": "11 precision"
+        },
+        {
+         "label": "1, amped",
+         "value": "1d4 precision + 1 precision"
+        },
+        {
+         "label": "2, amped",
+         "value": "1d4 precision + 1 precision"
+        },
+        {
+         "label": "3, amped",
+         "value": "2d4 precision + 2 precision"
+        },
+        {
+         "label": "4, amped",
+         "value": "2d4 precision + 2 precision"
+        },
+        {
+         "label": "5, amped",
+         "value": "3d4 precision + 3 precision"
+        },
+        {
+         "label": "6, amped",
+         "value": "3d4 precision + 3 precision"
+        },
+        {
+         "label": "7, amped",
+         "value": "4d4 precision + 4 precision"
+        },
+        {
+         "label": "8, amped",
+         "value": "4d4 precision + 4 precision"
+        },
+        {
+         "label": "9, amped",
+         "value": "5d4 precision + 5 precision"
+        },
+        {
+         "label": "10, amped",
+         "value": "5d4 precision + 5 precision"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "damageBonus",
+      "field": "",
+      "value": "@record.data.effects.glimpseWeakness"
+     }
+    ]
+   },
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "minutes"
+   }
+  ]
+ },
+ {
+  "id": "7db1cf4ca65d59498def712a",
+  "name": "Spell Effect: Contagious Idea (Pleasant Thought)",
+  "why": "The amp \"grants twice as many temporary Hit Points\"",
+  "ops": [
+   {
+    "set": "rules[0]",
+    "to": {
+     "type": "choiceSet",
+     "field": "data.effects.contagiousIdeaPleasantThought",
+     "value": {
+      "prompt": "Select the spell's rank.",
+      "choices": [
+       {
+        "label": "5",
+        "value": 5
+       },
+       {
+        "label": "6",
+        "value": 6
+       },
+       {
+        "label": "7",
+        "value": 7
+       },
+       {
+        "label": "8",
+        "value": 8
+       },
+       {
+        "label": "9",
+        "value": 9
+       },
+       {
+        "label": "10",
+        "value": 10
+       },
+       {
+        "label": "5, amped",
+        "value": 10
+       },
+       {
+        "label": "6, amped",
+        "value": 12
+       },
+       {
+        "label": "7, amped",
+        "value": 14
+       },
+       {
+        "label": "8, amped",
+        "value": 16
+       },
+       {
+        "label": "9, amped",
+        "value": 18
+       },
+       {
+        "label": "10, amped",
+        "value": 20
+       }
+      ],
+      "valueType": "number"
+     }
+    }
+   }
+  ]
+ }
+]

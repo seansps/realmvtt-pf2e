@@ -1,0 +1,1819 @@
+[
+ {
+  "id": "7fd8bb8d383a0d7350da967a",
+  "name": "Animate Dreamer",
+  "why": "\"casts telekinetic hand\", \"casts possession\": no links",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "telekinetic hand",
+    "kind": "link",
+    "type": "spells",
+    "name": "Telekinetic Hand"
+   },
+   {
+    "button": "data.description",
+    "find": "possession",
+    "kind": "link",
+    "type": "spells",
+    "name": "Possession",
+    "nth": 2
+   }
+  ]
+ },
+ {
+  "id": "0a348e8c0aba23d0ad74e0c6",
+  "name": "Arboreal's Revenge",
+  "why": "\"a +4 circumstance bonus to your Reflex DC when defending against checks to Disarm you\": it was a bonus to saves; \"the flat check for you to recover from persistent fire damage increases from 15 to 17\" was missing; its effects had no Use button",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.type",
+    "to": "saveDCBonus"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "persistentRecoveryDC",
+     "modifierType": "none",
+     "field": "fire",
+     "value": "+2"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "ed335703fb0c2f0d25209e21",
+  "name": "Awakened Adamantine Shot",
+  "why": "\"The shot is a high-grade adamantine bullet\"; \"ignores the first 20 resistance a creature has to physical damage\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponMaterial",
+     "modifierType": "none",
+     "field": "",
+     "value": "adamantine",
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "ignore up to 20 physical resistance",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "e7fe10bc3bcab615b0b4c9f0",
+  "name": "Awakened Cold Iron Shot",
+  "why": "\"The shot is a high-grade cold iron bullet\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponMaterial",
+     "modifierType": "none",
+     "field": "",
+     "value": "cold-iron",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "ccb809418762a5a5a7dc1e24",
+  "name": "Awakened Silver Shot",
+  "why": "\"The shot is a high-grade silver bullet\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponMaterial",
+     "modifierType": "none",
+     "field": "",
+     "value": "silver",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "20b01363abdaba7192b6e64c",
+  "name": "Backpack Catapult",
+  "why": "\"slide down and are concealed within the device\" isn't the condition",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Concealed"
+   }
+  ]
+ },
+ {
+  "id": "26ae787f0dd2b7ba4a2fc837",
+  "name": "Binding Snare",
+  "why": "\"Success The creature takes half damage ... Critical Failure ... double damage\": the save is a basic one with more on it, so the damage can be applied by saves",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "DC 28 Reflex"
+   },
+   {
+    "button": "data.description",
+    "find": "DC 28 Reflex",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 28,
+    "basic": true
+   },
+   {
+    "button": "data.description",
+    "find": "prone",
+    "kind": "link",
+    "type": "effects",
+    "name": "Prone"
+   }
+  ]
+ },
+ {
+  "id": "4441180b760d62878979da04",
+  "name": "Death Coil",
+  "why": "\"Success The creature takes half damage ... Critical Failure ... double damage\": the save is a basic one with more on it, so the damage can be applied by saves",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Fortitude Save (DC 43)"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude Save (DC 43)",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 43,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "37c339aad32a40e59f5bf37c",
+  "name": "Detonating Gears Snare",
+  "why": "\"Success The creature takes half damage ... Critical Failure ... double damage\": the save is a basic one with more on it, so the damage can be applied by saves",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Reflex Save (DC 19)"
+   },
+   {
+    "button": "data.description",
+    "find": "Reflex Save (DC 19)",
+    "kind": "save",
+    "save": "reflex",
+    "dc": 19,
+    "basic": true
+   }
+  ]
+ },
+ {
+  "id": "1b75bd9e746b025ab7010172",
+  "name": "Blast Boots (Greater)",
+  "why": "\"for 1 minute, the greater blast boots continue to boost your jumps\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Blast Boots (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3980a64279a6e2fa710aa400",
+  "name": "Boastful Hunter",
+  "why": "Its damage was on every weapon, the bleed on every hit (\"On a critical hit against an animal\"); the penalties needed an option nothing sets, and \"A bored boastful hunter ... –1 item penalty to attack rolls against non-animal targets\" was missing",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[1].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[1].data.critical",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "attackPenalty",
+     "modifierType": "item",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "bored-weapon",
+      {
+       "not": "target:trait:animal"
+      }
+     ],
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "0f3281bca290952fe8fe21a7",
+      "name": "Insulted",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "insulted-weapon"
+      }
+     },
+     {
+      "_id": "e03360177a2c445cd3542e00",
+      "name": "Bored",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "bored-weapon"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2053c93c9b23280eaec55e1e",
+  "name": "Bomb Launcher",
+  "why": "\"Bombs fired with a bomb launcher have a range increment of 60 feet\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponRange",
+     "modifierType": "none",
+     "field": "",
+     "value": "60",
+     "predicate": [
+      "item:base:alchemical-bomb",
+      "bomb-launcher"
+     ]
+    }
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "bomb-launcher"
+   }
+  ]
+ },
+ {
+  "id": "ff98213e9a9e166269268983",
+  "name": "Breath Blaster",
+  "why": "\"A breath blaster's Strikes deal either acid, cold, electricity, fire, or poison damage, depending on the dragon type\": nobody was asked and it dealt piercing",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the damage type.",
+     "flag": "breathBlaster",
+     "options": [
+      {
+       "_id": "dc3e0cebeffe09f5ba9b5d31",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acid",
+        "value": []
+       }
+      },
+      {
+       "_id": "b9456a13b5791a42a69d1f79",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      },
+      {
+       "_id": "b04ce5eb94058d74900877e6",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "electricity",
+        "value": []
+       }
+      },
+      {
+       "_id": "949a17069f7ec4fb2a06c667",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      },
+      {
+       "_id": "941a297e8adb677790c8e876",
+       "name": "Poison",
+       "label": "Poison",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "poison",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDamageType",
+     "modifierType": "none",
+     "field": "",
+     "value": "@record.data.flags.breathBlaster",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "a3c4014c41d8f1e1fce1259e",
+  "name": "Breath Blaster (Greater)",
+  "why": "\"A breath blaster's Strikes deal either acid, cold, electricity, fire, or poison damage, depending on the dragon type\": nobody was asked and it dealt piercing",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the damage type.",
+     "flag": "breathBlaster",
+     "options": [
+      {
+       "_id": "dc3e0cebeffe09f5ba9b5d31",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acid",
+        "value": []
+       }
+      },
+      {
+       "_id": "b9456a13b5791a42a69d1f79",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      },
+      {
+       "_id": "b04ce5eb94058d74900877e6",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "electricity",
+        "value": []
+       }
+      },
+      {
+       "_id": "949a17069f7ec4fb2a06c667",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      },
+      {
+       "_id": "941a297e8adb677790c8e876",
+       "name": "Poison",
+       "label": "Poison",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "poison",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDamageType",
+     "modifierType": "none",
+     "field": "",
+     "value": "@record.data.flags.breathBlaster",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "8a8885a2b16832034dcd61c1",
+  "name": "Breath Blaster (Major)",
+  "why": "\"A breath blaster's Strikes deal either acid, cold, electricity, fire, or poison damage, depending on the dragon type\": nobody was asked and it dealt piercing",
+  "ops": [
+   {
+    "push": "data.choices",
+    "row": {
+     "description": "Select the damage type.",
+     "flag": "breathBlaster",
+     "options": [
+      {
+       "_id": "dc3e0cebeffe09f5ba9b5d31",
+       "name": "Acid",
+       "label": "Acid",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "acid",
+        "value": []
+       }
+      },
+      {
+       "_id": "b9456a13b5791a42a69d1f79",
+       "name": "Cold",
+       "label": "Cold",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "cold",
+        "value": []
+       }
+      },
+      {
+       "_id": "b04ce5eb94058d74900877e6",
+       "name": "Electricity",
+       "label": "Electricity",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "electricity",
+        "value": []
+       }
+      },
+      {
+       "_id": "949a17069f7ec4fb2a06c667",
+       "name": "Fire",
+       "label": "Fire",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "fire",
+        "value": []
+       }
+      },
+      {
+       "_id": "941a297e8adb677790c8e876",
+       "name": "Poison",
+       "label": "Poison",
+       "unidentifiedName": "Option",
+       "recordType": "records",
+       "identified": true,
+       "data": {
+        "slug": "poison",
+        "value": []
+       }
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "weaponDamageType",
+     "modifierType": "none",
+     "field": "",
+     "value": "@record.data.flags.breathBlaster",
+     "itemOnly": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "d7632a536b70a15bc38f17a6",
+  "name": "Camouflage Suit",
+  "why": "\"A suit prepared in this manner grants you\" the bonus: its effect had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6ab7779bffba8b728df7c93f",
+  "name": "Camouflage Suit (Superb)",
+  "why": "\"A suit prepared in this manner grants you\" the bonus: its effect had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "9120f159d2a06a2f0c823110",
+  "name": "Cauterizing Torch",
+  "why": "\"an immediate flat check to end any persistent bleed effect with the lower DC for particularly effective assistance\": DC 10",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "flat check",
+    "kind": "flat",
+    "dc": 10
+   }
+  ]
+ },
+ {
+  "id": "8636742f0307bf43e25fce44",
+  "name": "Chameleon Suit",
+  "why": "\"you can Hide without needing cover or concealment\" for a time",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Chameleon Suit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "01bf9443505b3979414427df",
+  "name": "Chameleon Suit (Greater)",
+  "why": "\"you can Hide without needing cover or concealment\" for a time",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Chameleon Suit (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4387db81734f0023ed36c0ad",
+  "name": "Chameleon Suit (Major)",
+  "why": "\"you can Hide without needing cover or concealment\" for a time",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Chameleon Suit (Major)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "aba0ef16c9af33214055dabd",
+  "name": "Clockwork Diving Suit",
+  "why": "\"The diving suit is a suit of medium armor\"",
+  "ops": [
+   {
+    "set": "data.itemCategory",
+    "to": "Medium"
+   }
+  ]
+ },
+ {
+  "id": "8247804c150360a7b3f42e7e",
+  "name": "Concealed Holster",
+  "why": "\"to hide or conceal a firearm or hand crossbow in this holster\": the bonus was on every Stealth check",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "concealed-holster"
+   }
+  ]
+ },
+ {
+  "id": "3a0356cf99f5326d58d3d5bd",
+  "name": "Darkvision Scope",
+  "why": "The bonus needed an option nothing sets; \"You gain darkvision until the beginning of your next turn\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "looking-through-sight"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Darkvision Scope"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "a1a2bde7aa5c9236a19eb0fc",
+  "name": "Darkvision Scope (Greater)",
+  "why": "The bonus needed an option nothing sets; \"You gain greater darkvision until the beginning of your next turn\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "looking-through-sight"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Darkvision Scope (Greater)"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "9f72fd3cad04b6717c30f678",
+  "name": "Day Goggles",
+  "why": "\"+1 item bonus to saving throws against visual light effects\" was missing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "item",
+     "field": "all",
+     "value": 1,
+     "predicate": [
+      "item:trait:visual",
+      "item:trait:light"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "faf19da787b41d78c1f7f231",
+  "name": "Deployable Cover (Ballistic Cover)",
+  "why": "\"it gains resistance 2 to piercing damage from ranged weapons and ranged unarmed attacks\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Deployable Cover (Ballistic Cover)"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "de979703d4c54379771ce5b4",
+  "name": "Drake Rifle (Acid)",
+  "why": "\"On a critical hit ... persistent damage ... equal to 1d4 + the number of weapon damage dice\": it was 1d4 on every hit of every weapon, and both buttons were broken (the Strike rolls them now); \"1 splash damage per weapon damage die\" on a Drake Shot; \"does not add critical specialization effects\"",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.critical",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount acid-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount acid-splash",
+     "predicate": [
+      "drake-shot"
+     ],
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "e1f169c8fbb8871b78233126",
+      "name": "Drake Shot",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "drake-shot"
+      }
+     }
+    ]
+   },
+   {
+    "unlink": "data.description",
+    "find": "1d4 + the number of weapon damage dice"
+   },
+   {
+    "unlink": "data.description",
+    "find": "1 splash damage per weapon damage die"
+   }
+  ]
+ },
+ {
+  "id": "0f45404168069e3a526519a1",
+  "name": "Drake Rifle (Cold)",
+  "why": "\"On a critical hit ... persistent damage ... equal to 1d4 + the number of weapon damage dice\": it was 1d4 on every hit of every weapon, and both buttons were broken (the Strike rolls them now); \"1 splash damage per weapon damage die\" on a Drake Shot; \"does not add critical specialization effects\"",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.critical",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount cold-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount cold-splash",
+     "predicate": [
+      "drake-shot"
+     ],
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "3170b2abb17a981f5da09cb0",
+      "name": "Drake Shot",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "drake-shot"
+      }
+     }
+    ]
+   },
+   {
+    "unlink": "data.description",
+    "find": "1d4 + the number of weapon damage dice"
+   },
+   {
+    "unlink": "data.description",
+    "find": "1 splash damage per weapon damage die"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "73c61b1139f031ce95b44b26",
+  "name": "Drake Rifle (Electricity)",
+  "why": "\"On a critical hit ... persistent damage ... equal to 1d4 + the number of weapon damage dice\": it was 1d4 on every hit of every weapon, and both buttons were broken (the Strike rolls them now); \"1 splash damage per weapon damage die\" on a Drake Shot; \"does not add critical specialization effects\"",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.critical",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount electricity-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount electricity-splash",
+     "predicate": [
+      "drake-shot"
+     ],
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "0f09ee0fe004a0f8eea4805a",
+      "name": "Drake Shot",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "drake-shot"
+      }
+     }
+    ]
+   },
+   {
+    "unlink": "data.description",
+    "find": "1d4 + the number of weapon damage dice"
+   },
+   {
+    "unlink": "data.description",
+    "find": "1 splash damage per weapon damage die"
+   }
+  ]
+ },
+ {
+  "id": "8f5da0a29a530cdcc3d811d3",
+  "name": "Drake Rifle (Fire)",
+  "why": "\"On a critical hit ... persistent damage ... equal to 1d4 + the number of weapon damage dice\": it was 1d4 on every hit of every weapon, and both buttons were broken (the Strike rolls them now); \"1 splash damage per weapon damage die\" on a Drake Shot; \"does not add critical specialization effects\"",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.critical",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount fire-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount fire-splash",
+     "predicate": [
+      "drake-shot"
+     ],
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "585d50d478a5caeee5a1220c",
+      "name": "Drake Shot",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "drake-shot"
+      }
+     }
+    ]
+   },
+   {
+    "unlink": "data.description",
+    "find": "1d4 + the number of weapon damage dice"
+   },
+   {
+    "unlink": "data.description",
+    "find": "1 splash damage per weapon damage die"
+   }
+  ]
+ },
+ {
+  "id": "2c153a27f43e8aeefd359904",
+  "name": "Drake Rifle (Poison)",
+  "why": "\"On a critical hit ... persistent damage ... equal to 1d4 + the number of weapon damage dice\": it was 1d4 on every hit of every weapon, and both buttons were broken (the Strike rolls them now); \"1 splash damage per weapon damage die\" on a Drake Shot; \"does not add critical specialization effects\"",
+  "ops": [
+   {
+    "remove": "data.modifiers[0]"
+   },
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[0].data.critical",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount poison-persistent",
+     "critical": true,
+     "itemOnly": true
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "@weaponDiceCount poison-splash",
+     "predicate": [
+      "drake-shot"
+     ],
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "d03a3ea9ee8750a84b2ad434",
+      "name": "Drake Shot",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "drake-shot"
+      }
+     }
+    ]
+   },
+   {
+    "unlink": "data.description",
+    "find": "1d4 + the number of weapon damage dice"
+   },
+   {
+    "unlink": "data.description",
+    "find": "1 splash damage per weapon damage die"
+   }
+  ]
+ },
+ {
+  "id": "150511a3211530369db3aac2",
+  "name": "Duchy Defender",
+  "why": "The 2d8 needed an option nothing sets and was on every weapon; \"a +2 circumstance bonus to their Reflex DC to resist being disarmed\" was a bonus to saves",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[1].data.type",
+    "to": "saveDCBonus"
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "alkenstar-criminal"
+   }
+  ]
+ },
+ {
+  "id": "aa404a2daed5a43498a78979",
+  "name": "Earplugs",
+  "why": "\"a +2 circumstance bonus to saving throws against auditory effects\" was missing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "saveBonus",
+     "modifierType": "circumstance",
+     "field": "all",
+     "value": 2,
+     "predicate": [
+      "item:trait:auditory"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "c16c570ac2bed271268e4b73",
+  "name": "Electromuscular Stimulator",
+  "why": "\"you also take 3 persistent electricity damage\": no buttons",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "3 persistent electricity",
+    "kind": "damage",
+    "nth": 1,
+    "formula": "3 electricity",
+    "damageKind": "persistent"
+   },
+   {
+    "button": "data.description",
+    "find": "3 persistent electricity",
+    "kind": "damage",
+    "formula": "3 electricity",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "47cb8e927215a9e65f486c30",
+  "name": "Etheric Essence Disruptor (Lesser)",
+  "why": "\"+7 counteract modifier\": the roll's code was printed beside it, and there was no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "1d20+7 (+7)",
+    "to": "+7",
+    "reason": "raw roll code printed beside its label"
+   },
+   {
+    "button": "data.description",
+    "find": "+7",
+    "kind": "roll",
+    "formula": "1d20+7"
+   }
+  ]
+ },
+ {
+  "id": "e4f9f000cf1fe79c373984b5",
+  "name": "Etheric Essence Disruptor (Moderate)",
+  "why": "\"+13 counteract modifier\": the roll's code was printed beside it, and there was no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "1d20+13 (+13)",
+    "to": "+13",
+    "reason": "raw roll code printed beside its label"
+   },
+   {
+    "button": "data.description",
+    "find": "+13",
+    "kind": "roll",
+    "formula": "1d20+13"
+   }
+  ]
+ },
+ {
+  "id": "26c4cc2fb99f491395131796",
+  "name": "Etheric Essence Disruptor (Greater)",
+  "why": "\"+18 counteract modifier\": the roll's code was printed beside it, and there was no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "1d20+18 (+18)",
+    "to": "+18",
+    "reason": "raw roll code printed beside its label"
+   },
+   {
+    "button": "data.description",
+    "find": "+18",
+    "kind": "roll",
+    "formula": "1d20+18"
+   }
+  ]
+ },
+ {
+  "id": "f8e3eb9c5a2b89ec5afe4de0",
+  "name": "Etheric Essence Disruptor (Major)",
+  "why": "\"+24 counteract modifier\": the roll's code was printed beside it, and there was no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "1d20+24 (+24)",
+    "to": "+24",
+    "reason": "raw roll code printed beside its label"
+   },
+   {
+    "button": "data.description",
+    "find": "+24",
+    "kind": "roll",
+    "formula": "1d20+24"
+   }
+  ]
+ },
+ {
+  "id": "976eefb880b58473ac8349ea",
+  "name": "Flare Beacon (Greater)",
+  "why": "\"be dazzled until ...\", \"also blinded for 1 round\": no links",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "dazzled",
+    "kind": "link",
+    "type": "effects",
+    "name": "Dazzled"
+   },
+   {
+    "button": "data.description",
+    "find": "blinded",
+    "kind": "link",
+    "type": "effects",
+    "name": "Blinded"
+   }
+  ]
+ },
+ {
+  "id": "7aac470046e2170a503e73be",
+  "name": "Flare Beacon (Major)",
+  "why": "\"be dazzled until ...\", \"also blinded for 1 round\": no links",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "dazzled",
+    "kind": "link",
+    "type": "effects",
+    "name": "Dazzled"
+   },
+   {
+    "button": "data.description",
+    "find": "blinded",
+    "kind": "link",
+    "type": "effects",
+    "name": "Blinded"
+   }
+  ]
+ },
+ {
+  "id": "8fddf47074b3184d6b3d00a6",
+  "name": "Flare Beacon (Moderate)",
+  "why": "\"be dazzled until ...\": no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "dazzled",
+    "kind": "link",
+    "type": "effects",
+    "name": "Dazzled"
+   }
+  ]
+ },
+ {
+  "id": "8ed67461873be89c9e4512ef",
+  "name": "Frog Chair",
+  "why": "\"For 1 minute, whenever you Leap with the wheelchair, you can jump 30 feet\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Frog Hop"
+    }
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "7b4cceeca599cc0e9a775c1e",
+  "name": "Galvasphere",
+  "why": "\"the statistics of a zombie shambler\": no link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "zombie shambler",
+    "kind": "link",
+    "type": "npcs",
+    "name": "Zombie Shambler"
+   }
+  ]
+ },
+ {
+  "id": "dc4eed938743ba46c4f0c3b0",
+  "name": "Gecko Pads",
+  "why": "\"The pads give you a climb Speed equal to your Speed\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Gecko Pads"
+    }
+   }
+  ]
+ },
+ {
+  "id": "30a35d4265abb075efb6f9bb",
+  "name": "Gecko Pads (Greater)",
+  "why": "\"The pads give you a climb Speed equal to your Speed\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Gecko Pads (Greater)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "c5e0feefaf4c63cfb8f15f7a",
+  "name": "Glue Bullet",
+  "why": "\"The target takes a –10-foot circumstance penalty to its Speeds\"",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "it Escape (Escapes)",
+    "to": "it Escapes",
+    "reason": "doubled by the conversion"
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Glue Bullet"
+    }
+   }
+  ]
+ },
+ {
+  "id": "47da591705b466943032f6c0",
+  "name": "Holy Steam Ball",
+  "why": "\"Each use of the holy steam ball lasts for 1 hour\": its effect had no Use button",
+  "ops": [
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "cdc6a77cfce9a2b353efe1f4",
+  "name": "Hyldarf's Fang",
+  "why": "\"plus 3d10 fire Persistent Damage on a critical hit\": on every hit, and both on every weapon; \"Fire damage dealt by this weapon ... ignores the target's fire resistance\" and the venom's stages were missing",
+  "ops": [
+   {
+    "set": "data.modifiers[0].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[1].data.itemOnly",
+    "to": true
+   },
+   {
+    "set": "data.modifiers[1].data.critical",
+    "to": true
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "type": "damageBonus",
+     "modifierType": "none",
+     "field": "all",
+     "value": "ignore fire resistance",
+     "itemOnly": true
+    }
+   },
+   {
+    "set": "data.affliction",
+    "to": {
+     "name": "Hyldarf's Venom",
+     "kind": "poison",
+     "virulent": false,
+     "level": 15,
+     "save": "fortitude",
+     "dc": 34,
+     "onset": null,
+     "maxDuration": {
+      "value": 3,
+      "unit": "round"
+     },
+     "stages": [
+      {
+       "text": "3d6 fire damage and Sickened 1",
+       "damage": [
+        "3d6 fire"
+       ],
+       "conditions": [
+        {
+         "name": "Sickened",
+         "value": 1
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      },
+      {
+       "text": "6d6 fire damage and Sickened 2",
+       "damage": [
+        "6d6 fire"
+       ],
+       "conditions": [
+        {
+         "name": "Sickened",
+         "value": 2
+        }
+       ],
+       "interval": {
+        "value": 1,
+        "unit": "round"
+       }
+      }
+     ],
+     "effectId": "ffbc74b47c18016a2c418bd9"
+    }
+   },
+   {
+    "button": "data.description",
+    "find": "DC 34",
+    "kind": "save",
+    "save": "fortitude",
+    "dc": 34
+   },
+   {
+    "button": "data.description",
+    "find": "unfettered movement",
+    "kind": "link",
+    "type": "spells",
+    "name": "Unfettered Movement"
+   },
+   {
+    "button": "data.description",
+    "find": "truesight",
+    "kind": "link",
+    "type": "spells",
+    "name": "Truesight"
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "6726f3bcba2f6f7cf4f685ab",
+  "name": "Immolation Clan Pistol",
+  "why": "\"the flat check to avoid a misfire is DC 7\"; its effect had no Use button",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "DC 7",
+    "kind": "flat",
+    "dc": 7
+   },
+   {
+    "set": "data.hasUseBtn",
+    "to": true
+   }
+  ]
+ },
+ {
+  "id": "813f0588ec4305d023d703ab",
+  "name": "Impact Foam Chassis (Lesser)",
+  "why": "\"it remains surrounding you for up to 1 minute\", \"you are Immobilized\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Impact Foam Chassis"
+    }
+   }
+  ]
+ },
+ {
+  "id": "051f4cb2b87b4732ae1baa2d",
+  "name": "Impact Foam Chassis (Moderate)",
+  "why": "\"it remains surrounding you for up to 1 minute\", \"you are Immobilized\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Impact Foam Chassis"
+    }
+   }
+  ]
+ },
+ {
+  "id": "4dc6e06200f965ee82be383c",
+  "name": "Impact Foam Chassis (Greater)",
+  "why": "\"it remains surrounding you for up to 1 minute\", \"you are Immobilized\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Impact Foam Chassis"
+    }
+   }
+  ]
+ },
+ {
+  "id": "1ccdb68e0dc615bc3ab5d184",
+  "name": "Impact Foam Chassis (Major)",
+  "why": "\"it remains surrounding you for up to 1 minute\", \"you are Immobilized\"",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Impact Foam Chassis"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2002fd47fbed85380d018aba",
+  "name": "Iris of the Sky",
+  "why": "\"All damage from this Strike is fire damage and the target takes an additional 1d6 fire Damage and 1d6 fire Persistent Damage\": the option had no switch, and it added a weapon die instead of the type and the persistent damage; \"rolling the attack roll twice and taking the better result\"",
+  "ops": [
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "damageBonus",
+      "modifierType": "none",
+      "field": "all",
+      "value": "1d6 fire",
+      "predicate": [
+       "solar-flame"
+      ],
+      "itemOnly": true
+     },
+     {
+      "type": "damageBonus",
+      "modifierType": "none",
+      "field": "all",
+      "value": "1d6 fire-persistent",
+      "predicate": [
+       "solar-flame"
+      ],
+      "itemOnly": true
+     },
+     {
+      "type": "weaponDamageType",
+      "modifierType": "none",
+      "field": "",
+      "value": "fire",
+      "predicate": [
+       "solar-flame"
+      ],
+      "itemOnly": true
+     },
+     {
+      "type": "rollTwice",
+      "modifierType": "none",
+      "field": "attack-roll",
+      "value": "keep-higher",
+      "predicate": [
+       "inevitable-fire"
+      ],
+      "itemOnly": true
+     }
+    ]
+   },
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "solar-flame"
+   },
+   {
+    "set": "data.toggleOptions",
+    "to": [
+     {
+      "_id": "53f6007439d4dc54d48a1019",
+      "name": "A Wish Granted With Inevitable Fire",
+      "unidentifiedName": "Record",
+      "recordType": "records",
+      "identified": true,
+      "data": {
+       "predicateValue": "inevitable-fire"
+      }
+     }
+    ]
+   },
+   {
+    "button": "data.description",
+    "find": "5 persistent fire",
+    "kind": "damage",
+    "formula": "5 fire",
+    "damageKind": "persistent"
+   }
+  ]
+ },
+ {
+  "id": "27c8be7c0ad60269170a3d8c",
+  "name": "Large Bore Modifications",
+  "why": "The Strength checks read an option nothing sets, so everyone took the penalties; \"the bonus to damage granted by the kickback trait increases from 1 to 2\"; \"the radius of the scatter effect increases by 5 feet\" was missing",
+  "ops": [
+   {
+    "set": "data.modifiers",
+    "to": [
+     {
+      "type": "damageBonus",
+      "modifierType": "none",
+      "field": "all",
+      "value": 1,
+      "predicate": [
+       "item:trait:kickback"
+      ]
+     },
+     {
+      "type": "attackPenalty",
+      "modifierType": "circumstance",
+      "field": "ranged",
+      "value": "ternary(lt(@actor.abilities.str.mod,4),2,0)",
+      "predicate": [
+       "item:trait:kickback"
+      ]
+     },
+     {
+      "type": "attackPenalty",
+      "modifierType": "none",
+      "field": "ranged",
+      "value": "ternary(lt(@actor.abilities.str.mod,2),2,0)",
+      "predicate": [
+       {
+        "or": [
+         "item:trait:scatter-5",
+         "item:trait:scatter-10"
+        ]
+       },
+       {
+        "not": "item:trait:kickback"
+       }
+      ]
+     },
+     {
+      "type": "weaponTrait",
+      "modifierType": "none",
+      "field": "",
+      "value": "-scatter-5",
+      "predicate": [
+       "item:trait:scatter-5"
+      ]
+     },
+     {
+      "type": "weaponTrait",
+      "modifierType": "none",
+      "field": "",
+      "value": "Scatter-10",
+      "predicate": [
+       "item:trait:scatter-5"
+      ]
+     },
+     {
+      "type": "weaponTrait",
+      "modifierType": "none",
+      "field": "",
+      "value": "-scatter-10",
+      "predicate": [
+       "item:trait:scatter-10"
+      ]
+     },
+     {
+      "type": "weaponTrait",
+      "modifierType": "none",
+      "field": "",
+      "value": "Scatter-15",
+      "predicate": [
+       "item:trait:scatter-10"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1814260c26f6a57cf1b2cd22",
+  "name": "Lucky Draw Bandolier",
+  "why": "The table's fifth ammunition was lost; the greater bandolier prints \"Terrifying ammunition\" there",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "<td>Wisdom (Star)</td><td></td>",
+    "to": "<td>Wisdom (Star)</td><td>Terrifying ammunition</td>",
+    "reason": "a link lost by the conversion"
+   },
+   {
+    "button": "data.description",
+    "find": "Terrifying ammunition",
+    "kind": "link",
+    "type": "items",
+    "name": "Terrifying Ammunition"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6",
+    "kind": "roll",
+    "formula": "1d6"
+   }
+  ]
+ },
+ {
+  "id": "a786cb643b4d1e0619a2f841",
+  "name": "Lucky Draw Bandolier (Greater)",
+  "why": "The table's ammunition had no links",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Meteor shot",
+    "kind": "link",
+    "type": "items",
+    "name": "Meteor Shot"
+   },
+   {
+    "button": "data.description",
+    "find": "Storm arrow",
+    "kind": "link",
+    "type": "items",
+    "name": "Storm Arrow"
+   },
+   {
+    "button": "data.description",
+    "find": "Corrosive ammunition",
+    "kind": "link",
+    "type": "items",
+    "name": "Corrosive Ammunition"
+   },
+   {
+    "button": "data.description",
+    "find": "Explosive shot",
+    "kind": "link",
+    "type": "items",
+    "name": "Explosive Ammunition"
+   },
+   {
+    "button": "data.description",
+    "find": "Terrifying ammunition",
+    "kind": "link",
+    "type": "items",
+    "name": "Terrifying Ammunition"
+   },
+   {
+    "button": "data.description",
+    "find": "Fairy bullet",
+    "kind": "link",
+    "type": "items",
+    "name": "Fairy Bullet"
+   },
+   {
+    "button": "data.description",
+    "find": "1d6",
+    "kind": "roll",
+    "formula": "1d6"
+   }
+  ]
+ },
+ {
+  "id": "430d2820bc24d09f6237996c",
+  "name": "Magnetic Suit",
+  "why": "\"you must choose whether to set it to attract or repel ... for 10 minutes\": it gave nothing",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Magnetic Suit (Attract)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Magnetic Suit (Repel)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "0c04b5da4d1b6919ec3de7b5",
+  "name": "Magnetic Suit (Greater)",
+  "why": "\"you must choose whether to set it to attract or repel ... for 10 minutes\": it gave nothing",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Magnetic Suit (Greater) (Attract)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Magnetic Suit (Greater) (Repel)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "3566f3acbd4f5802a84f5735",
+  "name": "Magnetic Suit (Major)",
+  "why": "\"you must choose whether to set it to attract or repel ... for 10 minutes\": it gave nothing",
+  "ops": [
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Aura: Magnetic Suit (Major) (Attract)"
+    }
+   },
+   {
+    "push": "data.useEffects",
+    "row": {
+     "name": "Magnetic Suit (Major) (Repel)"
+    }
+   }
+  ]
+ }
+]

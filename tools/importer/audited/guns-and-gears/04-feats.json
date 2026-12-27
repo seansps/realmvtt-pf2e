@@ -1,0 +1,159 @@
+[
+ {
+  "id": "0e9fe3fb926043d40b46d7ad",
+  "name": "Spellshot Dedication",
+  "why": "\"You're trained in the spell attack modifier and spell DC statistics\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "spellcasting",
+     "rank": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "d2b1e610b0d99b01637b0b20",
+  "name": "Superior Propulsion",
+  "why": "\"take acid damage equal to your level\": no button",
+  "ops": [
+   {
+    "mend": "data.description",
+    "find": "take acid damage equal to your level",
+    "to": "take <record-link recordlink=\"{&quot;value&quot;:{&quot;type&quot;:&quot;macro&quot;,&quot;code&quot;:&quot;const ourToken = api.getToken(); const records = api.getSelectedOrDroppedToken(); const record = records?.[0]; if (record) { const level = parseInt(record.data?.level || 1, 10); const str = parseInt(record.data?.str || 0, 10); const damage = `${level}`; api.promptRoll('acid damage equal to your level', `${damage} acid`, [], { rollName: 'acid damage equal to your level', damageType: 'acid', tokenId: ourToken?._id, tokenName: ourToken?.name, traits: [] }, 'damage'); }&quot;,&quot;dataPath&quot;:&quot;&quot;,&quot;name&quot;:&quot;acid damage equal to your level&quot;},&quot;tooltip&quot;:&quot;acid damage equal to your level&quot;,&quot;type&quot;:&quot;macro&quot;}\">acid damage equal to your level</record-link>",
+    "reason": "the damage had no button; the words are unchanged"
+   }
+  ]
+ },
+ {
+  "id": "d2d36c243089e88fff8d6c40",
+  "name": "Sword and Pistol",
+  "why": "\"that enemy is Off-Guard against your next melee attack with a one-handed melee weapon\": the toggle changed nothing",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Sword and Pistol",
+     "type": "offGuardTarget",
+     "predicate": [
+      "sword-and-pistol-reach",
+      "item:melee",
+      "item:hands-held:1"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "77d031e3fb13ad031703e336",
+  "name": "Tag Team",
+  "why": "\"make a ranged Strike against the same target with a -2 penalty\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "tag-team"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "",
+     "field": "ranged",
+     "name": "Tag Team",
+     "type": "attackPenalty",
+     "value": 2,
+     "predicate": [
+      "tag-team"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "a83023d23a5621f45846453b",
+  "name": "Trick Driver Dedication",
+  "why": "\"You become an expert in Driving Lore. At 7th level, you become a master ... at 15th level, you become legendary\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "driving lore",
+     "rank": 2
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "driving lore",
+     "rank": 3,
+     "predicate": "[{\"gte\":[\"self:level\",7]}]"
+    }
+   },
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "driving lore",
+     "rank": 4,
+     "predicate": "[{\"gte\":[\"self:level\",15]}]"
+    }
+   }
+  ]
+ },
+ {
+  "id": "d27936d3d53a56bcd3d53686",
+  "name": "Vehicle Mechanic Dedication",
+  "why": "\"You become an expert in Crafting\"",
+  "ops": [
+   {
+    "push": "data.proficiencies",
+    "row": {
+     "name": "crafting",
+     "rank": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "277eb0dedaaa14deef0980d0",
+  "name": "Visual Fidelity",
+  "why": "\"low-light vision, and you can see invisible creatures and objects as translucent shapes\"",
+  "ops": [
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Visual Fidelity (low-light vision)",
+     "type": "sense",
+     "value": "Low-Light Vision"
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Visual Fidelity (invisible creatures)",
+     "type": "sense",
+     "value": "See Invisible (concealed)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "56b1d521670cff70ba64bd36",
+  "name": "Wide Overwatch",
+  "why": "Leftover aura data that points nowhere; the text's linked effect is the aura",
+  "ops": [
+   {
+    "remove": "data.auraEffect"
+   }
+  ]
+ }
+]

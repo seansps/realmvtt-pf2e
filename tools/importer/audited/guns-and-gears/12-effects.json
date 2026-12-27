@@ -1,0 +1,1734 @@
+[
+ {
+  "id": "247152d05e5204e6f6ae4ed9",
+  "name": "Arboreal's Revenge (Speed Penalty)",
+  "why": "\"a –10-foot circumstance penalty to their Speeds\": it only changed the land Speed, untyped",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "speedPenalty-circumstance",
+      "field": "all-speeds",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dc6ea7387fa6898a59c343e3",
+  "name": "Armor Tampered With (Critical Success)",
+  "why": "\"a –10-foot penalty to its Speeds\": it only changed the land Speed",
+  "ops": [
+   {
+    "set": "rules[1]",
+    "to": {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "valueType": "number",
+     "value": "10"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2144063b5e4b4dd509dbdce4",
+  "name": "Armor Tampered With (Success)",
+  "why": "\"the effect ends at the start of your next turn\", the inventor's; \"a –10-foot penalty to its Speeds\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   },
+   {
+    "set": "rules[1]",
+    "to": {
+     "type": "speedPenalty",
+     "field": "all-speeds",
+     "valueType": "number",
+     "value": "10"
+    }
+   }
+  ]
+ },
+ {
+  "id": "5b839c4380f16b6d3e70f36a",
+  "name": "Weapon Tampered With (Success)",
+  "why": "\"the effect ends at the start of your next turn\", the inventor's: it ended before the target attacked",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "f67a27e2fa381bb62e96e10f",
+  "name": "Aromatic Ammunition",
+  "why": "\"all creatures gain a +1 item bonus to Track the affected creature\": the bonus sat on the creature that smells, behind an option nothing sets",
+  "ops": [
+   {
+    "remove": "rules[0]"
+   }
+  ]
+ },
+ {
+  "id": "44cd094df5a0e31a533223fe",
+  "name": "Aura: Overwatch Field",
+  "why": "\"When you roll Perception for initiative\": other skills got it too",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "check:statistic:perception"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "5fb83e9f1f769ddab00473c3",
+  "name": "Aura: Overwatch Field (Wide)",
+  "why": "\"When you roll Perception for initiative\"; \"Increase the size of your overwatch field from 30 feet to 60 feet\"",
+  "ops": [
+   {
+    "set": "rules[1].data",
+    "to": {
+     "predicate": [
+      "check:statistic:perception"
+     ]
+    }
+   },
+   {
+    "mend": "description",
+    "find": "30 feet",
+    "to": "60 feet",
+    "reason": "the note was copied from the 30-foot field; its rule is 60 feet"
+   }
+  ]
+ },
+ {
+  "id": "d442708beea0fbd5cd1fb9e5",
+  "name": "Overwatch Field",
+  "why": "\"When you roll Perception for initiative\": other skills got it too",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "check:statistic:perception"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Smog",
+  "from": "",
+  "why": "\"Creatures in the aura (including the pilot and passengers) take a -1 circumstance penalty to visual Perception checks\": the aura gave nothing",
+  "record": {
+   "description": "<p>Creatures in the haze take a –1 circumstance penalty to visual Perception checks.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "perceptionPenalty-circumstance",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "item:trait:visual"
+      ]
+     }
+    }
+   ],
+   "portrait": "/icons/fantasy/magic/air/fog-gas-smoke-brown.webp"
+  }
+ },
+ {
+  "id": "b63c01f6230641f0d944263f",
+  "name": "Aura: Smog",
+  "why": "It named no effect to give",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "f776b3b7bc43c7a09dfaf8fa"
+   },
+   {
+    "set": "portrait",
+    "to": "/icons/fantasy/magic/air/fog-gas-smoke-brown.webp"
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Captivating Wealth",
+  "from": "",
+  "why": "\"Each creature that begins its turn within the aura must attempt\" a save: the aura gave nothing",
+  "record": {
+   "description": "<p>When you begin your turn within the aura, you must attempt a DC 36 Will save; on a failure, you are fascinated and stupefied 2 for as long as you remain within the aura. If you succeed, you are temporarily immune for 1 hour.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "portrait": "/icons/fantasy/commodities/currency/coins-plain-stack-gold-yellow.webp"
+  }
+ },
+ {
+  "id": "7da382b6d62b2f6b77b08be5",
+  "name": "Aura: Captivating Wealth",
+  "why": "It named no effect to give",
+  "ops": [
+   {
+    "set": "rules[0].value.effectId",
+    "to": "d57a3c8c4c3ca33962ab6824"
+   },
+   {
+    "set": "portrait",
+    "to": "/icons/fantasy/commodities/currency/coins-plain-stack-gold-yellow.webp"
+   }
+  ]
+ },
+ {
+  "id": "d57a3c8c4c3ca33962ab6824",
+  "name": "Captivating Wealth",
+  "why": "\"must attempt a Will Save (DC 36)\", \"Fascinated and Stupefied 2\"",
+  "ops": [
+   {
+    "button": "description",
+    "find": "DC 36 Will",
+    "kind": "save",
+    "save": "will",
+    "dc": 36
+   },
+   {
+    "button": "description",
+    "find": "fascinated",
+    "kind": "link",
+    "type": "effects",
+    "name": "Fascinated"
+   },
+   {
+    "button": "description",
+    "find": "stupefied 2",
+    "kind": "link",
+    "type": "effects",
+    "name": "Stupefied",
+    "value": 2
+   }
+  ]
+ },
+ {
+  "id": "37488b89fde1a83f7364cdff",
+  "name": "Called Shot",
+  "why": "\"until the end of your next turn\" is the shooter's; \"Arms The target is Enfeebled 2\", \"Head ... Stupefied 2\" did nothing",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "str",
+     "value": "ternary(eq(@record.data.effects.calledShot,1),2,0)"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damagePenalty-status",
+     "field": "str",
+     "value": "ternary(eq(@record.data.effects.calledShot,1),2,0)"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "cha",
+     "value": "ternary(eq(@record.data.effects.calledShot,2),2,0)"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "int",
+     "value": "ternary(eq(@record.data.effects.calledShot,2),2,0)"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "wis",
+     "value": "ternary(eq(@record.data.effects.calledShot,2),2,0)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "aa812ba5c4deb6bbf9eca09b",
+  "name": "Called Shot (Critical)",
+  "why": "\"On a critical hit, it's also Enfeebled 1 for 1 minute\", \"Stupefied 1\"; \"it also takes a –5-foot penalty\", untyped, on top of the status penalty",
+  "ops": [
+   {
+    "set": "rules[1].type",
+    "to": "speedPenalty"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "str",
+     "value": "ternary(eq(@record.data.effects.calledShotCritical,1),1,0)"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damagePenalty-status",
+     "field": "str",
+     "value": "ternary(eq(@record.data.effects.calledShotCritical,1),1,0)"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "cha",
+     "value": "ternary(eq(@record.data.effects.calledShotCritical,2),1,0)"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "int",
+     "value": "ternary(eq(@record.data.effects.calledShotCritical,2),1,0)"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "allPenalty-status",
+     "field": "wis",
+     "value": "ternary(eq(@record.data.effects.calledShotCritical,2),1,0)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "52b9d8fb957fa2c7a7f3f7a9",
+  "name": "Clockwork Goggles",
+  "why": "Only the greater and major goggles grant darkvision: the plain ones gave it too",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "choiceSet",
+      "field": "data.effects.clockworkGoggles",
+      "valueType": "object",
+      "value": {
+       "prompt": "Select an item variety.",
+       "choices": [
+        {
+         "label": "Clockwork Goggles",
+         "value": "Low-light Vision"
+        },
+        {
+         "label": "Clockwork Goggles (Greater)",
+         "value": "Darkvision"
+        },
+        {
+         "label": "Clockwork Goggles (Major)",
+         "value": "Darkvision"
+        }
+       ],
+       "valueType": "string"
+      }
+     },
+     {
+      "type": "senses",
+      "field": "",
+      "value": "@record.data.effects.clockworkGoggles"
+     },
+     {
+      "type": "sense",
+      "field": "",
+      "value": "@record.data.effects.clockworkGoggles"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2dc4a3aecb1154cdb66cbaf4",
+  "name": "Core Cannon",
+  "why": "\"the item bonus to attack rolls with your energy blasts from the highest potency rune\": its question was broken and changed nothing",
+  "ops": [
+   {
+    "set": "rules[1]",
+    "to": {
+     "type": "choiceSet",
+     "field": "data.effects.coreCannonPotency",
+     "valueType": "object",
+     "value": {
+      "prompt": "Highest potency rune on your handwraps or wielded weapons.",
+      "choices": [
+       {
+        "label": "None",
+        "value": 0
+       },
+       {
+        "label": "+1",
+        "value": 1
+       },
+       {
+        "label": "+2",
+        "value": 2
+       },
+       {
+        "label": "+3",
+        "value": 3
+       }
+      ],
+      "valueType": "number"
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "attackBonus-item",
+     "field": "all",
+     "value": "@record.data.effects.coreCannonPotency",
+     "data": {
+      "predicate": [
+       "item:slug:energy-blast"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "8488d505f7f3550fbda6c093",
+  "name": "Deep Freeze",
+  "why": "\"for 1 round\" from the inventor's turn: it ended when the target's turn began, before it moved",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "778299feb58c4424a861c46d",
+  "name": "Electromuscular Stimulator",
+  "why": "Its question changed nothing: both results give the same quickened",
+  "ops": [
+   {
+    "remove": "rules[0]"
+   }
+  ]
+ },
+ {
+  "id": "7a1c830b5a25ae99141288b7",
+  "name": "Energized Cartridge",
+  "why": "\"dealing damage of the appropriate energy type instead of its usual damage as well as 1d6 persistent damage of the same type on a critical hit\": it added a die, and the persistent damage on every hit. It is for the one shot",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 0
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   },
+   {
+    "set": "rules[1].field",
+    "to": "data.effects.energizedCartridgeEnergy"
+   },
+   {
+    "set": "rules[2]",
+    "to": {
+     "type": "weaponDamageType",
+     "field": "",
+     "valueType": "string",
+     "value": "@record.data.effects.energizedCartridgeEnergy",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.energizedCartridge"
+      ]
+     }
+    }
+   },
+   {
+    "set": "rules[3]",
+    "to": {
+     "type": "damageBonus",
+     "field": "all",
+     "valueType": "string",
+     "value": "1d6 @record.data.effects.energizedCartridgeEnergy-persistent",
+     "data": {
+      "predicate": [
+       "item:id:@record.data.effects.energizedCartridge",
+       "check:outcome:critical-success"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "8c090398a5efd1df6d278f33",
+  "name": "Engine of Destruction",
+  "why": "The +2 is for the Strikes of this Command: it lasted until the construct's next turn",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "9b262f8db69506d8dfd964c2",
+  "name": "Exsanguinating Ammunition",
+  "why": "\"the DC of any flat checks to end persistent bleed damage increases from 15 to 17\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "persistentRecoveryDC",
+     "field": "bleed",
+     "valueType": "string",
+     "value": "+2"
+    }
+   }
+  ]
+ },
+ {
+  "id": "2ddd76907f2c049d69b4b44e",
+  "name": "Gunpowder Gauntlet",
+  "why": "\"until the beginning of your next turn\" is the gunslinger's: it ended before the target attacked",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "88140e33dc1bfa4478747d11",
+  "name": "Holy Steam Ball",
+  "why": "\"possession effects from fiends and undead and effects ... that cause the Controlled condition\": it was on every Will save against them",
+  "ops": [
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "origin:trait:fiend",
+        "origin:trait:undead"
+       ]
+      },
+      {
+       "or": [
+        "item:trait:possession",
+        "inflicts:controlled"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "584e6e28fe899f64a591b655",
+  "name": "Hyldarf's Fang",
+  "why": "\"you gain the effects of fly, unfettered movement, and truesight as well as fire resistance 20\"",
+  "ops": [
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "land"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "speed",
+     "field": "fly",
+     "value": "20"
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "sense",
+     "field": "",
+     "value": "Truesight 60 feet"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ba268669a8f0493b7c58f1a4",
+  "name": "Immolation Clan Pistol",
+  "why": "\"For 1 minute\", \"the immolation clan pistol becomes a +2 striking flaming clan pistol\": it never ended and the flaming rune was missing",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "minutes"
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d6 fire",
+     "data": {
+      "predicate": [
+       "item:slug:immolation-clan-pistol"
+      ]
+     }
+    }
+   },
+   {
+    "push": "rules",
+    "row": {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "1d10 fire-persistent",
+     "data": {
+      "predicate": [
+       "item:slug:immolation-clan-pistol",
+       "check:outcome:critical-success"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "9507ae9dbb258df6a987c06a",
+  "name": "Item Effect: Mechanical Torch",
+  "why": "\"bright light in either a 20-foot radius (and dim light to the next 40 feet)\": it was bright to 30 feet",
+  "ops": [
+   {
+    "set": "rules[0].value.falloff",
+    "to": 0.67
+   }
+  ]
+ },
+ {
+  "id": "a2f571cc1c1a4ba6b80974a2",
+  "name": "Living Fortification",
+  "why": "\"until the end of your first turn\": applied when initiative is rolled, before that turn",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   }
+  ]
+ },
+ {
+  "id": "6cae39abbe4f25584cedea20",
+  "name": "Living Fortification (Parry Trait)",
+  "why": "\"until the end of your first turn\": applied when initiative is rolled, before that turn",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   }
+  ]
+ },
+ {
+  "id": "82cfc82dfae35b2f8ccd2a82",
+  "name": "Lock On",
+  "why": "\"until the end of the turn\" is the inventor's",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "end_applier_turn"
+   }
+  ]
+ },
+ {
+  "id": "797d2be89986cf10f0a9933a",
+  "name": "Overdrive Ally",
+  "why": "\"Until the end of their next turn\": it ended when that turn began",
+  "ops": [
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   }
+  ]
+ },
+ {
+  "id": "6aad02b0fa29bd326f23bd7e",
+  "name": "Overdrive Ally (Shared Overdrive)",
+  "why": "It shared data.effects.overdriveAlly with Overdrive Ally, so one changed the other",
+  "ops": [
+   {
+    "set": "rules[0].field",
+    "to": "data.effects.sharedOverdrive"
+   },
+   {
+    "set": "rules[1].value",
+    "to": "@record.data.effects.sharedOverdrive"
+   }
+  ]
+ },
+ {
+  "id": "4db140475903982c209c4775",
+  "name": "Pistolero's Challenge",
+  "why": "\"the effect lasts until one of you is defeated, flees, or the encounter ends\"",
+  "ops": [
+   {
+    "set": "duration",
+    "to": -1
+   },
+   {
+    "set": "durationUnit",
+    "to": "rounds"
+   }
+  ]
+ },
+ {
+  "id": "013bd51664e7b0b29bb0a9bf",
+  "name": "Protective Barrier",
+  "why": "\"resistance 10 to all physical damage (except adamantine)\": it was to all damage",
+  "ops": [
+   {
+    "set": "rules[0].value",
+    "to": "physical 10"
+   },
+   {
+    "set": "rules[0].data",
+    "to": {
+     "exceptions": [
+      "adamantine"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "4b1a0c6925c679314469ac05",
+  "name": "Rowan Rifle (Cold)",
+  "why": "\"The Rowan Rifle's damage type changes ... to\" cold: its rule named an attack that doesn't exist",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "weaponDamageType",
+      "field": "",
+      "value": "cold",
+      "data": {
+       "predicate": [
+        "item:slug:rowan-rifle"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "404f1851226a676e7f3f8203",
+  "name": "Rowan Rifle (Electricity)",
+  "why": "\"The Rowan Rifle's damage type changes ... to\" electricity: its rule named an attack that doesn't exist",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "weaponDamageType",
+      "field": "",
+      "value": "electricity",
+      "data": {
+       "predicate": [
+        "item:slug:rowan-rifle"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8b9bb99c45d11b47664d262c",
+  "name": "Rowan Rifle (Sonic)",
+  "why": "\"The Rowan Rifle's damage type changes ... to\" sonic: its rule named an attack that doesn't exist",
+  "ops": [
+   {
+    "set": "rules",
+    "to": [
+     {
+      "type": "weaponDamageType",
+      "field": "",
+      "value": "sonic",
+      "data": {
+       "predicate": [
+        "item:slug:rowan-rifle"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "357e928a0d9b81cfbaa10beb",
+  "name": "Sniping Duo Dedication",
+  "why": "\"before the end of their next turn\": it never ended",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "end_turn"
+   }
+  ]
+ },
+ {
+  "id": "864e5ad195d0d1c2b191e8da",
+  "name": "Spark Fist",
+  "why": "\"Until the end of your next turn, your fist loses the nonlethal trait and deals an additional 1 fire damage\": it ended this turn, applied to every unarmed attack and added a nameless Strike instead",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 2
+   },
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      "item:slug:fist"
+     ]
+    }
+   },
+   {
+    "set": "rules[1]",
+    "to": {
+     "type": "weaponTrait",
+     "field": "",
+     "valueType": "string",
+     "value": "-nonlethal",
+     "data": {
+      "predicate": [
+       "item:slug:fist"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "6d8de16a5f0eb037f1d7ed5a",
+  "name": "Topple Giants",
+  "why": "\"the next Athletics check rolled by a different ally to attempt the same action\": it was on every Athletics check, and ended before that ally's turn",
+  "ops": [
+   {
+    "set": "duration",
+    "to": 1
+   },
+   {
+    "set": "durationUnit",
+    "to": "start_applier_turn"
+   },
+   {
+    "set": "rules[0].data",
+    "to": {
+     "predicate": [
+      {
+       "or": [
+        "action:disarm",
+        "action:shove",
+        "action:trip"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Chameleon Suit",
+  "from": "8636742f0307bf43e25fce44",
+  "why": "\"For 1 minute, you can Hide without needing cover or concealment\"",
+  "record": {
+   "description": "<p>For 1 minute, you can Hide without needing cover or concealment to do so. This doesn't allow you to Sneak without ending your movement in cover or concealment.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Chameleon Suit (Greater)",
+  "from": "01bf9443505b3979414427df",
+  "why": "\"For 10 minutes, you can Hide without needing cover or concealment\"",
+  "record": {
+   "description": "<p>For 10 minutes, you can Hide without needing cover or concealment to do so. This doesn't allow you to Sneak without ending your movement in cover or concealment.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Chameleon Suit (Major)",
+  "from": "4387db81734f0023ed36c0ad",
+  "why": "\"For 1 hour, you can Hide without needing cover or concealment\"",
+  "record": {
+   "description": "<p>For 1 hour, you can Hide without needing cover or concealment to do so. This doesn't allow you to Sneak without ending your movement in cover or concealment.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Blast Boots (Greater)",
+  "from": "1b75bd9e746b025ab7010172",
+  "why": "\"for 1 minute, the greater blast boots continue to boost your jumps\"",
+  "record": {
+   "description": "<p>Every time you Leap, you can move 30 feet in any direction, or your normal Leap distance, whichever is further.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Frog Hop",
+  "from": "8ed67461873be89c9e4512ef",
+  "why": "\"For 1 minute, whenever you Leap with the wheelchair, you can jump 30 feet\"",
+  "record": {
+   "description": "<p>Whenever you Leap with the wheelchair, you can jump 30 feet in any direction without touching the ground. You must land on a space of solid ground within 30 feet of you, or else you fall after using your next action.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Darkvision Scope",
+  "from": "3a0356cf99f5326d58d3d5bd",
+  "why": "\"You gain darkvision until the beginning of your next turn\"",
+  "record": {
+   "description": "<p>You gain darkvision until the beginning of your next turn, as long as you continue to look through the scope.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "senses",
+     "field": "",
+     "value": "Darkvision"
+    },
+    {
+     "type": "sense",
+     "field": "",
+     "value": "Darkvision"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Darkvision Scope (Greater)",
+  "from": "a1a2bde7aa5c9236a19eb0fc",
+  "why": "\"You gain greater darkvision until the beginning of your next turn\"",
+  "record": {
+   "description": "<p>You gain greater darkvision until the beginning of your next turn, as long as you continue to look through the scope.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "rules": [
+    {
+     "type": "senses",
+     "field": "",
+     "value": "Greater Darkvision"
+    },
+    {
+     "type": "sense",
+     "field": "",
+     "value": "Greater Darkvision"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Gecko Pads",
+  "from": "dc4eed938743ba46c4f0c3b0",
+  "why": "\"a climb Speed equal to your Speed\", \"lasts for 10 minutes\"",
+  "record": {
+   "description": "<p>The pads give you a climb Speed equal to your Speed for 10 minutes, as long as your hands are free.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "climb",
+     "value": "land"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Gecko Pads (Greater)",
+  "from": "30a35d4265abb075efb6f9bb",
+  "why": "\"a climb Speed equal to your Speed\", \"lasts for 1 hour\"",
+  "record": {
+   "description": "<p>The pads give you a climb Speed equal to your Speed for 1 hour, as long as your hands are free.</p>",
+   "duration": 1,
+   "durationUnit": "hours",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "climb",
+     "value": "land"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Glue Bullet",
+  "from": "c5e0feefaf4c63cfb8f15f7a",
+  "why": "\"The target takes a –10-foot circumstance penalty to its Speeds for 2d4 rounds, or until it Escapes\"",
+  "record": {
+   "description": "<p>You take a –10-foot circumstance penalty to your Speeds for 2d4 rounds, or until you Escape against a DC of 18.</p>",
+   "duration": 8,
+   "durationUnit": "rounds",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ],
+   "durationRoll": "2d4"
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Rowan Rifle (Skymetal Shot)",
+  "from": "fbc58fb6c9d579c7ee35f27f",
+  "why": "\"A creature who fails the save takes a –15-foot circumstance penalty to their Speeds\", \"the djezet vines last for 10 minutes\"",
+  "record": {
+   "description": "<p>Djezet vines impede you: you take a –15-foot circumstance penalty to your Speeds. A successful Escape ends this effect. Otherwise, the vines last for 10 minutes.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speedPenalty-circumstance",
+     "field": "all-speeds",
+     "value": 15
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Spike Launcher (Spike Shot)",
+  "from": "4d95e32524ce5e2def17080f",
+  "why": "\"the spike causes the creature to take a –5-foot status penalty to their Speed\"",
+  "record": {
+   "description": "<p>You take a –5-foot status penalty to your Speed. You or an adjacent creature can use an Interact action to remove the spike and end the penalty.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "",
+     "value": 5
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Steamflight Pack",
+  "from": "8189c266d25811e65f1cd33a",
+  "why": "\"When active, the steamflight pack gives the user a fly Speed of 20 feet. It carries enough water for 20 minutes\"",
+  "record": {
+   "description": "<p>You gain a fly Speed of 20 feet while the pack is active. It carries enough water for 20 minutes of operation.</p>",
+   "duration": 20,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "speed",
+     "field": "fly",
+     "value": "20"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Scope of Limning",
+  "from": "72251c533a1815c3da6ac8a0",
+  "why": "\"causing the creature to glow until the end of your next turn\"",
+  "record": {
+   "description": "<p>You glow. While visible, you can't be concealed. If you're invisible, you're concealed while glowing, rather than being undetected.</p>",
+   "duration": 2,
+   "durationUnit": "end_applier_turn",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Silver Tripod",
+  "from": "12aaefdc60541b54c8fc5fe7",
+  "why": "\"The effect lasts for 1 minute or until you Dismiss it\"",
+  "record": {
+   "description": "<p>An invisible construct of magical force stabilizes the affixed weapon in any location. The weapon can't be moved while this lasts, and it ends if you let go of the weapon.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": []
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Deployable Cover (Ballistic Cover)",
+  "from": "faf19da787b41d78c1f7f231",
+  "why": "\"it gains resistance 2 to piercing damage from ranged weapons and ranged unarmed attacks\"",
+  "record": {
+   "description": "<p>While you have cover from Taking Cover behind the ballistic cover, you gain resistance 2 to piercing damage from ranged weapons and ranged unarmed attacks.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "piercing 2",
+     "data": {
+      "definition": [
+       "item:ranged"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Impact Foam Chassis",
+  "from": "813f0588ec4305d023d703ab",
+  "why": "\"it remains surrounding you for up to 1 minute\", \"While you're surrounded in foam, you are Immobilized\"",
+  "record": {
+   "description": "<p>You are surrounded in foam: you are immobilized and have standard cover against other creatures, and other creatures have standard cover against you. The foam has an Escape DC of 15 and an AC of 12, and three Interact actions remove it.</p>",
+   "duration": 1,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "addEffect",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "count": "1",
+      "effectId": "3654d1563b28a23954e35731"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Reaper's Grasp (Soul Shot)",
+  "from": "3818a61d3e23236b20b7467c",
+  "why": "\"The next Strike you make with the reaper's grasp before the end of your turn deals an additional void damage equal to twice the level of the creature\"",
+  "record": {
+   "description": "<p>The next Strike you make with the reaper's grasp before the end of your turn deals additional void damage equal to twice the level of the creature whose soul you chose.</p>",
+   "duration": 0,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "input",
+     "field": "data.effects.reapersGraspShot",
+     "valueType": "number",
+     "value": {
+      "prompt": "Level of the creature whose soul you chose",
+      "valueType": "number",
+      "placeholder": "e.g. 9"
+     }
+    },
+    {
+     "type": "damageBonus",
+     "field": "all",
+     "value": "{2 * @record.data.effects.reapersGraspShot} void",
+     "data": {
+      "predicate": [
+       "item:slug:reapers-grasp"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Reaper's Grasp (Devour Captured Soul)",
+  "from": "3818a61d3e23236b20b7467c",
+  "why": "\"temporary Hit Points equal to three times the level of the creature whose soul you chose, which last until the end of your next turn\"",
+  "record": {
+   "description": "<p>You gain temporary Hit Points equal to three times the level of the creature whose soul you chose, which last until the end of your next turn.</p>",
+   "duration": 2,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "input",
+     "field": "data.effects.reapersGraspDevour",
+     "valueType": "number",
+     "value": {
+      "prompt": "Level of the creature whose soul you chose",
+      "valueType": "number",
+      "placeholder": "e.g. 9"
+     }
+    },
+    {
+     "type": "override",
+     "field": "data",
+     "valueType": "object",
+     "value": {
+      "tempHp": "{3 * @record.data.effects.reapersGraspDevour}"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Ally)",
+  "from": "430d2820bc24d09f6237996c",
+  "why": "\"allies within a 10 ft. Emanation gain a +1 status bonus to their AC\"",
+  "record": {
+   "description": "<p>While near the attracting magnetic suit, you gain a +1 status bonus to your AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 1
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Magnetic Suit (Attract)",
+  "from": "430d2820bc24d09f6237996c",
+  "why": "\"While set to attract, you take a –1 status penalty to your AC against attacks made by metal weapons, while allies within a 10 ft. Emanation gain\" the bonus, for 10 minutes",
+  "record": {
+   "description": "<p>You take a –1 status penalty to your AC against attacks made by metal weapons, while allies within 10 feet gain a +1 status bonus to their AC. You gain a +1 status bonus to Athletics checks to Climb metal objects and Grapple metal creatures and a –1 status penalty to Athletics checks to Shove metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "10",
+      "color": "#8FA3B8",
+      "faction": "friend",
+      "effectId": "c3c6f5bdd0c4323f21de5b7e"
+     }
+    },
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Repel)",
+  "from": "430d2820bc24d09f6237996c",
+  "why": "\"If set to repel, you gain a +1 status bonus to AC against attacks made with metal weapons\", for 10 minutes",
+  "record": {
+   "description": "<p>You gain a +1 status bonus to AC against attacks made with metal weapons and to Athletics checks to Shove metal creatures, but you take a –1 status penalty to Climb metal objects and Grapple metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": -1,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 1,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 1,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Greater) (Ally)",
+  "from": "0c04b5da4d1b6919ec3de7b5",
+  "why": "\"allies within a 15 ft. Emanation gain a +2 status bonus to their AC\"",
+  "record": {
+   "description": "<p>While near the attracting magnetic suit, you gain a +2 status bonus to your AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 2
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Magnetic Suit (Greater) (Attract)",
+  "from": "0c04b5da4d1b6919ec3de7b5",
+  "why": "\"While set to attract, you take a –2 status penalty to your AC against attacks made by metal weapons, while allies within a 15 ft. Emanation gain\" the bonus, for 10 minutes",
+  "record": {
+   "description": "<p>You take a –2 status penalty to your AC against attacks made by metal weapons, while allies within 15 feet gain a +2 status bonus to their AC. You gain a +2 status bonus to Athletics checks to Climb metal objects and Grapple metal creatures and a –2 status penalty to Athletics checks to Shove metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "15",
+      "color": "#8FA3B8",
+      "faction": "friend",
+      "effectId": "cb2235e338ae501e384eaf00"
+     }
+    },
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Greater) (Repel)",
+  "from": "0c04b5da4d1b6919ec3de7b5",
+  "why": "\"If set to repel, you gain a +2 status bonus to AC against attacks made with metal weapons\", for 10 minutes",
+  "record": {
+   "description": "<p>You gain a +2 status bonus to AC against attacks made with metal weapons and to Athletics checks to Shove metal creatures, but you take a –2 status penalty to Climb metal objects and Grapple metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": -2,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 2,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Major) (Ally)",
+  "from": "3566f3acbd4f5802a84f5735",
+  "why": "\"allies within a 20 ft. Emanation gain a +3 status bonus to their AC\"",
+  "record": {
+   "description": "<p>While near the attracting magnetic suit, you gain a +3 status bonus to your AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassBonus-status",
+     "field": "",
+     "value": 3
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Aura: Magnetic Suit (Major) (Attract)",
+  "from": "3566f3acbd4f5802a84f5735",
+  "why": "\"While set to attract, you take a –3 status penalty to your AC against attacks made by metal weapons, while allies within a 20 ft. Emanation gain\" the bonus, for 10 minutes",
+  "record": {
+   "description": "<p>You take a –3 status penalty to your AC against attacks made by metal weapons, while allies within 20 feet gain a +3 status bonus to their AC. You gain a +3 status bonus to Athletics checks to Climb metal objects and Grapple metal creatures and a –3 status penalty to Athletics checks to Shove metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "aura",
+     "field": "",
+     "valueType": "object",
+     "value": {
+      "range": "20",
+      "color": "#8FA3B8",
+      "faction": "friend",
+      "effectId": "023b2acc0b37a99123b4e10f"
+     }
+    },
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": 3,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 3,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 3,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Magnetic Suit (Major) (Repel)",
+  "from": "3566f3acbd4f5802a84f5735",
+  "why": "\"If set to repel, you gain a +3 status bonus to AC against attacks made with metal weapons\", for 10 minutes",
+  "record": {
+   "description": "<p>You gain a +3 status bonus to AC against attacks made with metal weapons and to Athletics checks to Shove metal creatures, but you take a –3 status penalty to Climb metal objects and Grapple metal creatures.</p>",
+   "duration": 10,
+   "durationUnit": "minutes",
+   "rules": [
+    {
+     "type": "attackTargeting",
+     "field": "",
+     "value": -3,
+     "data": {
+      "predicate": [
+       "attacked-with-metal-weapon"
+      ]
+     }
+    },
+    {
+     "type": "skillBonus-status",
+     "field": "athletics",
+     "value": 3,
+     "data": {
+      "predicate": [
+       "action:shove",
+       "inflicts:metal"
+      ]
+     }
+    },
+    {
+     "type": "skillPenalty-status",
+     "field": "athletics",
+     "value": 3,
+     "data": {
+      "predicate": [
+       {
+        "or": [
+         "action:climb",
+         "action:grapple"
+        ]
+       },
+       "inflicts:metal"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Hyldarf's Venom",
+  "from": "cdc6a77cfce9a2b353efe1f4",
+  "why": "The venom's stages had no effect to track them",
+  "record": {
+   "description": "<p>Saving Throw DC 34; Maximum Duration 3 rounds. Stage 1 3d6 fire damage and sickened 1; Stage 2 6d6 fire damage and sickened 2. The stacks are the stage (2 stages).</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [],
+   "stackable": true
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Adhesive Secretions",
+  "from": "c5e0feefaf4c63cfb8f15f7a",
+  "why": "\"take a –10-foot status penalty to its Speeds for 1 round\"",
+  "record": {
+   "description": "<p>You take a –10-foot status penalty to your Speeds for 1 round.</p>",
+   "duration": 1,
+   "durationUnit": "end_turn",
+   "rules": [
+    {
+     "type": "speedPenalty-status",
+     "field": "all-speeds",
+     "value": 10
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Prismatic Defense",
+  "from": "013bd51664e7b0b29bb0a9bf",
+  "why": "\"resistance 20 to one of the following energy damage types\", until \"next activated\"",
+  "record": {
+   "description": "<p>This vehicle gains resistance 20 to one of the following energy damage types: acid, cold, electricity, fire, force, or sonic, until Prismatic Defense is next activated.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "choiceSet",
+     "field": "data.effects.prismaticDefense",
+     "valueType": "object",
+     "value": {
+      "prompt": "Select a damage type.",
+      "choices": [
+       {
+        "label": "Acid",
+        "value": "acid"
+       },
+       {
+        "label": "Cold",
+        "value": "cold"
+       },
+       {
+        "label": "Electricity",
+        "value": "electricity"
+       },
+       {
+        "label": "Fire",
+        "value": "fire"
+       },
+       {
+        "label": "Force",
+        "value": "force"
+       },
+       {
+        "label": "Sonic",
+        "value": "sonic"
+       }
+      ],
+      "valueType": "string"
+     }
+    },
+    {
+     "type": "resistance",
+     "field": "",
+     "value": "@record.data.effects.prismaticDefense 20"
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Fall Apart",
+  "from": "8c090398a5efd1df6d278f33",
+  "why": "\"the armored hull fractures and the vehicle loses its Hardness and takes a -4 circumstance penalty to AC\"",
+  "record": {
+   "description": "<p>The armored hull is fractured: the vehicle loses its Hardness and takes a –4 circumstance penalty to AC.</p>",
+   "duration": 0,
+   "durationUnit": "indefinite",
+   "rules": [
+    {
+     "type": "armorClassPenalty-circumstance",
+     "field": "",
+     "value": 4
+    }
+   ]
+  }
+ }
+]

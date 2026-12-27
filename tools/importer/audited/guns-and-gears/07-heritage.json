@@ -1,0 +1,261 @@
+[
+ {
+  "id": "a297b0be999e5a856c9ffafa",
+  "name": "Hunter Automaton",
+  "why": "\"you can increase your Speed to 30 feet as you run on all fours\": it gave 5 Hit Points instead",
+  "ops": [
+   {
+    "set": "data.features[0].data.modifiers",
+    "to": [
+     {
+      "type": "speedBonus",
+      "modifierType": "none",
+      "field": "",
+      "value": 5,
+      "predicate": [
+       "on-all-fours"
+      ],
+      "name": "Hunter Automaton (all fours Speed)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a630011cd5c3adc992dae749",
+  "name": "Mage Automaton",
+  "why": "\"You gain one cantrip from the arcane spell list\": nothing asked",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "_id": "994900d0e09b685192257014",
+     "name": "Mage Automaton Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>The chamber housing your core has a more direct connection to the rest of your humanoid shape, allowing you to tap into your core's magical energy. You gain one cantrip from the arcane spell list. You can cast this spell as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "8342ed867f0fb113c14444d4",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Guns & Gears"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "portrait": "/icons/fantasy/default-icons/heritage.svg",
+     "category": "Pathfinder Guns & Gears"
+    }
+   },
+   {
+    "push": "data.features[0].data.choices",
+    "row": {
+     "description": "Select an arcane cantrip.",
+     "query": {
+      "type": "spells",
+      "query": {
+       "data.traditions": {
+        "$elemMatch": {
+         "$regex": "^arcane$",
+         "$options": "i"
+        }
+       },
+       "data.traits": {
+        "$elemMatch": {
+         "$regex": "^cantrip$",
+         "$options": "i"
+        }
+       }
+      }
+     },
+     "flag": "mageAutomatonCantrip"
+    }
+   }
+  ]
+ },
+ {
+  "id": "a7d1effc6c1430883a62bd1c",
+  "name": "Sharpshooter Automaton",
+  "why": "\"You gain the Automaton Aim action\": nothing gave it",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "_id": "ab05f9e491a9324d31d11876",
+     "name": "Sharpshooter Automaton Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Your lithe, humanoid shape is designed for speed and accuracy suitable for ranged combat. You gain the <record-link recordlink=\"{&quot;value&quot;:{&quot;_id&quot;:&quot;2736d278c30a55033eced03d&quot;,&quot;name&quot;:&quot;Automaton Aim&quot;,&quot;recordType&quot;:&quot;actions&quot;,&quot;identified&quot;:true,&quot;unidentifiedName&quot;:&quot;Automaton Aim&quot;,&quot;portrait&quot;:&quot;/icons/fantasy/actions/OneAction.webp&quot;},&quot;tooltip&quot;:&quot;Automaton Aim&quot;,&quot;type&quot;:&quot;actions&quot;}\">Automaton Aim</record-link> action.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "321d64fbfa42b70eba556efd",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Guns & Gears"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "portrait": "/icons/fantasy/default-icons/heritage.svg",
+     "category": "Pathfinder Guns & Gears"
+    }
+   },
+   {
+    "push": "data.features[0].data.providesItems",
+    "row": {
+     "type": "actions",
+     "name": "Automaton Aim"
+    }
+   }
+  ]
+ },
+ {
+  "id": "40f29221098504889b6876e4",
+  "name": "Warrior Automaton",
+  "why": "\"The damage die for your fist increases to 1d6\"; \"You don't take a penalty when making a lethal attack with your fist or any other unarmed attack\"",
+  "ops": [
+   {
+    "set": "data.features",
+    "to": []
+   },
+   {
+    "set": "data.features.0",
+    "to": {
+     "_id": "65c8d611774774ce82454cc7",
+     "name": "Warrior Automaton Features",
+     "unidentifiedName": "Unidentified Feature",
+     "recordType": "features",
+     "identified": true,
+     "data": {
+      "level": 1,
+      "levelLabel": "Level 1",
+      "actionType": "passive",
+      "actions": "",
+      "type": "ancestryfeature",
+      "description": "<p>Sporting a bulkier, powerful design, your body has been designed for combat. You have a bulky, humanoid shape. The damage die for your fist increases to 1d6 instead of 1d4. You don't take a penalty when making a lethal attack with your fist or any other unarmed attack.</p>",
+      "traits": [
+       "Common"
+      ],
+      "traitsList": [
+       {
+        "_id": "3ab5ecd3e533f74aa9a15f20",
+        "name": "Common",
+        "identified": true,
+        "data": {}
+       }
+      ],
+      "publication": {
+       "license": "ORC",
+       "remaster": true,
+       "title": "Pathfinder Guns & Gears"
+      }
+     },
+     "fields": {
+      "actions": {
+       "hidden": true
+      },
+      "keyOptions": {
+       "hidden": true
+      },
+      "levelLabel": {
+       "hidden": false
+      }
+     },
+     "portrait": "/icons/fantasy/default-icons/heritage.svg",
+     "category": "Pathfinder Guns & Gears"
+    }
+   },
+   {
+    "push": "data.features[0].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Warrior Automaton (fist)",
+     "type": "weaponDieSize",
+     "value": "d6",
+     "predicate": [
+      {
+       "or": [
+        "item:slug:fist",
+        "item:slug:unarmed-strike",
+        "item:slug:strike"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "push": "data.features[0].data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Warrior Automaton (lethal unarmed attacks)",
+     "type": "weaponTrait",
+     "value": "-nonlethal",
+     "predicate": [
+      "item:category:unarmed"
+     ]
+    }
+   }
+  ]
+ }
+]

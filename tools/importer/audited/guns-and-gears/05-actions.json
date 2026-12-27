@@ -1,0 +1,199 @@
+[
+ {
+  "id": "c0aff0081322a9f8ad7918d6",
+  "name": "Accidental Shot",
+  "why": "\"rolling the attack and damage twice and using the better results\"",
+  "ops": [
+   {
+    "set": "data.toggleable",
+    "to": true
+   },
+   {
+    "set": "data.predicateValue",
+    "to": "accidental-shot"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "strike-attack-roll",
+     "name": "Accidental Shot",
+     "type": "rollTwice",
+     "value": "keep-higher",
+     "predicate": [
+      "accidental-shot",
+      "item:ranged"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2736d278c30a55033eced03d",
+  "name": "Automaton Aim",
+  "why": "\"reduce the penalty for firing into your weapon's second range increment from –2 to 0\", and the third's when used twice",
+  "ops": [
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "automaton-aim:once",
+     "group": "automaton-aim"
+    }
+   },
+   {
+    "set": "data.toggleOptions[0].name",
+    "to": "Automaton Aim"
+   },
+   {
+    "push": "data.toggleOptions",
+    "row": {
+     "predicateValue": "automaton-aim:twice",
+     "group": "automaton-aim"
+    }
+   },
+   {
+    "set": "data.toggleOptions[1].name",
+    "to": "Automaton Aim (used twice)"
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Automaton Aim",
+     "type": "ignoreRangePenalty",
+     "value": 2,
+     "predicate": [
+      "automaton-aim:once"
+     ]
+    }
+   },
+   {
+    "push": "data.modifiers",
+    "row": {
+     "modifierType": "none",
+     "field": "",
+     "name": "Automaton Aim (used twice)",
+     "type": "ignoreRangePenalty",
+     "value": 3,
+     "predicate": [
+      "automaton-aim:twice"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "932d0fbf76383434b66961a8",
+  "name": "Goblin Jubilee",
+  "why": "None, half, full and double damage by the Fortitude save: it wasn't basic, so the damage couldn't be applied by saves",
+  "ops": [
+   {
+    "unlink": "data.description",
+    "find": "Fortitude Save"
+   },
+   {
+    "button": "data.description",
+    "find": "Fortitude Save",
+    "kind": "save",
+    "save": "fortitude",
+    "basic": true
+   }
+  ]
+ },
+ {
+  "new": "effects",
+  "name": "Siegebreaker",
+  "why": "\"you become Immobilized ... a +1 circumstance bonus to AC ... until the start of your next turn\"",
+  "record": {
+   "description": "<p>You are immobilized and gain a +1 circumstance bonus to AC until the start of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "portrait": "/icons/fantasy/skills/ranged/cannon-barrel-firing-blue.webp",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 1
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "3654d1563b28a23954e35731"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "new": "effects",
+  "name": "Siegebreaker (Parry Trait)",
+  "why": "\"you become Immobilized ... or a +2 circumstance bonus if the chosen weapon has the parry trait ... until the start of your next turn\"",
+  "record": {
+   "description": "<p>You are immobilized and gain a +2 circumstance bonus to AC until the start of your next turn.</p>",
+   "duration": 1,
+   "durationUnit": "start_turn",
+   "portrait": "/icons/fantasy/skills/ranged/cannon-barrel-firing-blue.webp",
+   "rules": [
+    {
+     "type": "armorClassBonus-circumstance",
+     "value": 2
+    },
+    {
+     "type": "addEffect",
+     "value": {
+      "count": "1",
+      "effectId": "3654d1563b28a23954e35731"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "5aa16c7a613142afd45550ac",
+  "name": "Siegebreaker",
+  "why": "\"gaining a +1 circumstance bonus to AC, or a +2 circumstance bonus if the chosen weapon has the parry trait\": no effect for it",
+  "ops": [
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Siegebreaker"
+    }
+   },
+   {
+    "push": "data.effects",
+    "row": {
+     "name": "Siegebreaker (Parry Trait)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "9f3bf9142be4a16ed9c7b972",
+  "name": "Spinning Crush",
+  "why": "A gunslinger deed without the gunslinger trait",
+  "ops": [
+   {
+    "set": "data.traits",
+    "to": [
+     "Common",
+     "Gunslinger"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fe421e461eb7ffcf1c6d0567",
+  "name": "Thoughtful Reload",
+  "why": "\"Attempt a Recall Knowledge check\": a named action without its link",
+  "ops": [
+   {
+    "button": "data.description",
+    "find": "Recall Knowledge",
+    "kind": "link",
+    "type": "actions",
+    "name": "Recall Knowledge"
+   }
+  ]
+ }
+]
