@@ -106,20 +106,20 @@ function hasInnateSpells(record) {
   return getInnateSpellSources(record).length > 0 || (record?.data?.spells || []).some(isInnateGrantsEntry);
 }
 
-function isCantripSpell(spell) {
+function isInnateCantrip(spell) {
   return spell?.data?.isCantrip === true || getTraitNameList(spell?.data?.traits || []).includes("cantrip") || String(spell?.data?.type || "").toLowerCase() === "cantrip";
 }
 
 // The list a granted spell goes in
 function getInnateSpellList(grant, spell) {
-  if (isCantripSpell(spell)) return "cantrips";
+  if (isInnateCantrip(spell)) return "cantrips";
   const own = parseInt(spell?.data?.level, 10) || 1;
   return `spells${Math.min(10, Math.max(own, grant.rank || own))}`;
 }
 
 function buildInnateSpellRow(grant, spell, oldRow = null) {
   const atWill = grant.uses === 0;
-  const isCantrip = isCantripSpell(spell);
+  const isCantrip = isInnateCantrip(spell);
   const stored = parseInt(oldRow?.data?.uses, 10);
   const used = Number.isFinite(stored) && parseInt(oldRow?.data?.maxUses, 10) === grant.uses ? Math.min(stored, grant.uses) : grant.uses;
   return {
