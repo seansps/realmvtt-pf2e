@@ -1990,6 +1990,22 @@ section("creatures: construct armor, a Strike's die and type, words compared");
   assert("1d@dieSize is the Strike's die", ctx.checkForReplacements("1d@dieSize", {}, shooter, null, { weapon: strike }), "1d8");
   const same = (left, right, op = "eq") => ctx.evaluateEffectPredicate({ [op]: [left, right] }, new Set(), shooter);
   assert("words compare as words", [same("acid", "acid"), same("sonic", "acid"), same("sonic", "acid", "ne")].join(), "true,false,true");
+  shooter.data.effects = { anatomy: "acid" };
+  const readRecord = ctx.api.getValueOnRecord;
+  ctx.api.getValueOnRecord = (target, path) => path.split(".").reduce((at, key) => at?.[key], target);
+  assert("an effect's choice against a word", [same("@record.data.effects.anatomy", "acid"), same("@record.data.effects.anatomy", "sonic")].join(), "true,false");
+  ctx.api.getValueOnRecord = readRecord;
+  const rolled = [], promptRoll = ctx.api.promptRoll, roll = ctx.api.promptRollForToken;
+  ctx.api.promptRoll = (...args) => rolled.push(args);
+  ctx.api.promptRollForToken = (token, ...args) => rolled.push(args);
+  ctx.executeDamageMacro("2d4 fire + 1d4 persistent fire", "standard", "Breath");
+  ctx.executeDamageMacro("2d6 slashing and 1d4 persistent bleed", "standard", "Bite");
+  assert("persistent damage after a plus is kept apart", rolled.map((args) => JSON.stringify(args).match(/"persistentDamage":"([^"]*)"/)?.[1]).join(), "1d4 fire,1d4 bleed");
+  ctx.api.promptRoll = promptRoll;
+  ctx.api.promptRollForToken = roll;
+  const options = (attack) => ctx.collectTraitsAndProperties(shooter, { weapon: attack });
+  assert("a creature's Strike is melee or ranged", [options(strike).has("item:ranged"), options({ ...strike, data: { ...strike.data, weaponType: "melee" } }).has("item:melee")].join(), "true,true");
+  assert("an axe, for those weak to them", [{ recordType: "items", data: { group: "Axe" } }, { recordType: "npc_attacks", name: "Battle Axe" }, { recordType: "npc_attacks", name: "Fist" }].map(ctx.isAxe).join(), "true,true,false");
   assert("numbers as numbers", [same("self:level", 3), same("self:level", 4)].join(), "true,false");
 }
 

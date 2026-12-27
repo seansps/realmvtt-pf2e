@@ -614,7 +614,7 @@ function checkForReplacements(
 
   // Replace @weaponDie with the weapon's damage die
   if (value.includes("@weaponDie") && context?.weapon) {
-    let weaponDie = context.weapon.data?.damage?.die;
+    let weaponDie = context.weapon.data?.damage?.die || getCreatureStrikeDie(context.weapon);
     if (weaponDie) {
       // "2@weaponDie" / "ternary(...)@weaponDie" (imported without the d)
       // mean that many dice, not a number glued to the die size
@@ -1393,6 +1393,11 @@ function collectTraitsAndProperties(
         traits.add("item:melee");
       }
     }
+    // A creature's Strike says which it is
+    if (obj.recordType === "npc_attacks") {
+      const ranged = String(obj.data?.weaponType || "").toLowerCase() === "ranged";
+      traits.add(ranged ? "item:ranged" : "item:melee");
+    }
   });
 
   // Add "id:${item._id}" to the traits for each item in the context
@@ -2121,6 +2126,13 @@ function getWeaponDiceCount(weapon) {
 
 const WEAPON_DIE_STEPS = [4, 6, 8, 10, 12];
 
+// An axe, for the weakness arboreals and other plants have to them: the
+// weapon group, or a creature's Strike by its name
+function isAxe(weapon) {
+  if (weapon?.recordType === "npc_attacks") return /axe\b|\bhatchet\b/i.test(String(weapon.name || ""));
+  return weapon?.recordType === "items" && String(weapon.data?.group || "").toLowerCase() === "axe";
+}
+
 // The damage row a creature's Strike deals first (its weapon's or jaws'), or
 // null, and that row's die ("d8")
 function getCreatureStrikeRow(attack) {
@@ -2627,6 +2639,10 @@ function resolvePredicateValue(value, target, context, traits) {
   if (typeof value === "number") {
     return value;
   }
+  // A number kept on the creature (an effect's choice)
+  if (typeof value === "string" && value.startsWith("@record.")) {
+    return parseFloat(api.getValueOnRecord(target, value.replace("@record.", ""))) || 0;
+  }
 
   if (typeof value !== "string") {
     return 0;
@@ -3090,7 +3106,11 @@ function evaluateEffectPredicate(predicate, traits, target, context = {}) {
         // number, so both would be 0
         const isText = (value) => typeof value === "string" && !/^-?\d+(\.\d+)?$/.test(value.trim());
         if (["eq", "ne"].includes(op) && operands.every(isText) && leftValue === 0 && rightValue === 0) {
-          const same = operands[0].trim().toLowerCase() === operands[1].trim().toLowerCase();
+          const [left, right] = operands.map((word) => {
+            const found = word.startsWith("@record.") ? api.getValueOnRecord(target, word.replace("@record.", "")) : word;
+            return String(found ?? "").trim().toLowerCase();
+          });
+          const same = left === right;
           return op === "eq" ? same : !same;
         }
 
@@ -13784,6 +13804,7 @@ function performAttackRoll(record, weapon, weaponDataPath, attackNumber) {
       if (!damageCategories.includes(material)) damageCategories.push(material);
     },
   );
+  if (isAxe(weapon)) damageCategories.push("axe-vulnerability");
 
   let reach = getTokenReach(record, weapon);
 
@@ -15143,6 +15164,7 @@ function performDamageRoll(record, weapon, weaponDataPath, isCritical, options =
       if (!damageCategories.includes(material)) damageCategories.push(material);
     },
   );
+  if (isAxe(weapon)) damageCategories.push("axe-vulnerability");
 
   // Determine damage stat (for stat-based damage modifiers)
   let damageScore = "";
@@ -18103,7 +18125,7 @@ function executeDamageMacro(
   // Example: "5d6 bludgeoning and 2d8 persistent electricity damage"
   let persistentDamage = null;
   const persistentMatch = processedFormula.match(
-    /\s+and\s+([0-9d+\-*/.() ]+)\s+persistent\s+([a-z]+)(\s+damage)?/i,
+    /(?:\s+and|\s*,|\s+plus|(?<=[a-z])\s*\+)\s+([0-9d+\-*/.() ]+)\s+persistent\s+([a-z]+)(\s+damage)?/i,
   );
   if (persistentMatch) {
     // Extract persistent damage formula and type
