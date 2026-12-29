@@ -55,7 +55,8 @@ let damage = data?.roll?.metadata?.damage;
 let fatalDamageString = data?.roll?.metadata?.fatalDamageString;
 let autoCritical = data?.roll?.metadata?.autoCritical;
 
-const animation = data?.roll?.metadata?.animation;
+// One set to swing its weapon throws it when the attack is ranged (fx-picker.js)
+const animation = fxChosen(data?.roll?.metadata?.animation, data?.roll?.metadata?.isRanged);
 const tokenName = data?.roll?.metadata?.tokenName;
 const tokenId = data?.roll?.metadata?.tokenId;
 const targetId = data?.roll?.metadata?.targetId;
