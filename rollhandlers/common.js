@@ -11832,8 +11832,12 @@ function getWeaponAnimationFor({
       animation.animationName = isRanged ? "bullet_1" : "bludgeon_1";
       animation.sound = isRanged ? "bolt_1" : "bludgeon_1";
     } else if (isRanged) {
-      animation.animationName = bow ? "arrow_1" : "arrow_2";
-      animation.sound = "arrow_1";
+      // Thrown weapons fly as a bow's arrow (scale 0.5), but smaller; arrow_2
+      // is drawn as a glowing acid arrow
+      const shot = bow || /\barrows?\b/i.test(abilityName);
+      animation.animationName = "arrow_1";
+      animation.sound = shot ? "arrow_1" : "swing-blade";
+      if (!shot) animation.scale = 0.3;
     } else {
       animation.animationName = blow === "piercing" ? "pierce_1" : "slash_1";
       animation.sound = "slash_1";
