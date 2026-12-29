@@ -57,6 +57,7 @@ assert.equal(name("Longbow", "1d8 piercing + 1d6 cold", true), "arrow_1");
 assert.equal(name("Chakram", "1d8 slashing", true), "arrow_1", "a thrown blade isn't a magic missile");
 assert.equal(name("Blunderbuss", "1d8 piercing", true), "bullet_2");
 assert.equal(name("Dart", "1d4 piercing", true), "arrow_1");
+assert.equal(name("Dart", "1d4 Piercing", true), "arrow_1", "an imported weapon's capital letter");
 assert.equal(pick("Dart", "1d4 piercing", true).sound, "swing-blade");
 assert.equal(pick("Dart", "1d4 piercing", true).scale, 0.3, "smaller than a bow's arrow");
 assert.equal(pick("Longbow", "1d8 piercing", true).scale, undefined);

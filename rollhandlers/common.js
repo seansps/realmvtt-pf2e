@@ -11709,8 +11709,10 @@ function getSpellLookSchool(traits = []) {
 // (fx-picker.js), which also takes shape, scale, attack, hostile, school,
 // source and self.
 function getAnimationFor(options) {
-  const { abilityName, damage = "", healing = "", isRanged = false, isSpell = false, group = "" } = options;
+  const { abilityName, healing = "", isRanged = false, isSpell = false, group = "" } = options;
   if (!abilityName) return null;
+  // Imported weapons can write their type with a capital: "1d4 Piercing"
+  const damage = `${options.damage || ""}`.toLowerCase();
   const animation = fxFor(
     {
       ...options,
@@ -11725,7 +11727,7 @@ function getAnimationFor(options) {
           /laser/i.test(abilityName) ||
           (!isRanged && (isClawAttack(abilityName) || !!getBlowByName(abilityName)))),
     },
-    () => getWeaponAnimationFor(options),
+    () => getWeaponAnimationFor({ ...options, damage }),
   );
   // Lasers and plasma deal fire damage, but they scorch a spot: sparks, not a blaze
   if (animation?.fx?.weapon && animation.fx.energy === "fire" && (/^laser_/.test(animation.sound) || /laser/i.test(abilityName))) {
