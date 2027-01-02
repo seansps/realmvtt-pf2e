@@ -913,7 +913,7 @@ function promptStaffPreparation(recordId, next) {
       });
     };
     const coda = (item) => itemHasTrait(item, "coda") && !isBardCharacter(record);
-    api.showPrompt(
+    showSkippablePrompt(
       "Prepare a Staff",
       `A staff you prepare gains ${highest} charge${highest === 1 ? "" : "s"} (your highest spell slot's rank). Only one staff a day; charges from before are lost.`,
       "Select...",
@@ -933,7 +933,7 @@ function promptStaffPreparation(recordId, next) {
         const prepare = (expend) => getStaffSpells(staff, (spells) => write(staff._id, spells, expend));
         const options = getStaffExpendOptions(record);
         if (options.length === 0) return prepare(null);
-        api.showPrompt(
+        showSkippablePrompt(
           "Prepare a Staff",
           "A prepared spellcaster can expend one prepared spell to add charges equal to its rank.",
           "Select...",

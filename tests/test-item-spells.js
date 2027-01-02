@@ -8,7 +8,7 @@
 
 const fs = require("fs");
 const vm = require("vm");
-const { createSandbox } = require("./sandbox");
+const { createSandbox, answerPrompt } = require("./sandbox");
 const { assert, assertIncludes, assertNotIncludes, section, summary } = require("./test-helpers");
 
 const ctx = createSandbox();
@@ -549,7 +549,7 @@ let prompts = [];
 ctx.api.showPrompt = (title, text, placeholder, options, query, callback) => {
   prompts.push({ title, text, options });
   const answer = answers.shift();
-  if (answer !== undefined) callback(answer);
+  if (answer !== undefined) return answerPrompt(callback, answer);
 };
 const lookupByName = ctx.api.getRecordByTypeAndName;
 ctx.api.getRecordByTypeAndName = (type, name, cb) =>

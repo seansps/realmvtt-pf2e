@@ -3,7 +3,7 @@
 // Run: node tests/test-character-growth.js   (or via tests/run-all.js)
 
 const fs = require("fs");
-const { createSandbox } = require("./sandbox");
+const { createSandbox, answerPrompt } = require("./sandbox");
 const { assert, assertIncludes, section, summary } = require("./test-helpers");
 
 const ctx = createSandbox();
@@ -26,7 +26,7 @@ ctx.api.showNotification = (text) => notifications.push(text);
 ctx.api.showPrompt = (title, text, placeholder, options, query, callback) => {
   prompts.push({ title, text, options, query });
   const answer = answers.shift();
-  callback(answer === undefined ? [] : answer);
+  return answerPrompt(callback, answer === undefined ? null : answer);
 };
 ctx.api.setValuesOnRecord = (record, values, cb) => {
   calls.push(["set", record?._id, values]);
@@ -88,7 +88,7 @@ section("Intelligence increase (Q20)");
   ctx.promptIntIncreaseGains(before, before, () => (done = true));
   assert("no gain: no prompts", [prompts.length, done], [0, true]);
 
-  reset([[], []]);
+  reset([null, null]);
   done = false;
   ctx.promptIntIncreaseGains(before, after, () => (done = true));
   assert("both skipped: nothing written, the level up goes on", [calls, done], [[], true]);

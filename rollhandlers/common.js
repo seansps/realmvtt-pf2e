@@ -19393,6 +19393,51 @@ function getPromptSelections(selected) {
     .filter((item) => item !== undefined && item !== null && item !== "");
 }
 
+// api.showPrompt for a prompt whose cancel button goes on without a pick:
+// onAnswer gets the picks, or null for Skip. With a callback, api.showPrompt
+// never calls back on cancel; its promise resolves with null.
+function showSkippablePrompt(
+  name,
+  label,
+  text,
+  options,
+  optionsQuery,
+  onAnswer,
+  okButtonText = "OK",
+  skipButtonText = "Skip",
+  maxOptions = 1,
+  allowRepeats = false,
+) {
+  api
+    .showPrompt(
+      name,
+      label,
+      text,
+      options,
+      optionsQuery,
+      undefined,
+      okButtonText,
+      skipButtonText,
+      maxOptions,
+      allowRepeats,
+    )
+    .then((selected) => onAnswer(selected));
+}
+
+// A character fresh from the creation wizard starts at full Hit Points (and
+// Stamina and Resolve, stamina.js). updateAttribute sets the current value
+// once, at the ancestry step, before the class and Constitution add theirs.
+function fillNewCharacterHitPoints(recordId) {
+  api.getRecord("characters", recordId, (latestRecord) => {
+    const max = parseInt(latestRecord?.data?.hitpoints, 10);
+    if (!(max > 0)) return;
+    api.setValues({
+      "data.curhp": max,
+      ...getRestStaminaValues(latestRecord),
+    });
+  });
+}
+
 // Character Creation Wizard helpers (Player Core: Step 7 skills, languages)
 
 // Int modifier straight from the boosts, so it is right before the sheet recalculates
@@ -20028,7 +20073,7 @@ function promptAbpSkillPotency(recordId, level, pick, next) {
       next();
       return;
     }
-    api.showPrompt(
+    showSkippablePrompt(
       `Level ${level} Skill Potency`,
       pick.to === 1
         ? "Choose a skill to gain a +1 potency bonus (Automatic Bonus Progression)."
@@ -20061,7 +20106,7 @@ function promptAbpSkillPotency(recordId, level, pick, next) {
 
 function promptAbpApex(recordId, next) {
   api.getRecord("characters", recordId, (latestRecord) => {
-    api.showPrompt(
+    showSkippablePrompt(
       "Attribute Apex",
       "Choose an attribute. Its modifier increases by 1, or to +4 if that is higher (Automatic Bonus Progression).",
       "Choose an Attribute...",

@@ -111,7 +111,7 @@
     }
 
     // Options are extra items paid from leftover money, so any number can be taken
-    api.showPrompt(
+    showSkippablePrompt(
       kit.name,
       "Add any kit options you want. Each one costs extra. Skip to take the base kit.",
       "Choose options...",
@@ -248,8 +248,14 @@
 
       api.setValues(valuesToSet, (updatedRecord) => {
         updateTotalBulk(updatedRecord);
-        // Recalculate AC, Strikes and other gear-driven values
-        onAddEditFeature(updatedRecord, undefined, true);
+        // Recalculate AC, Strikes and other gear-driven values. This is the
+        // last step that changes them, so the new character starts at full
+        // Hit Points
+        onAddEditFeature(
+          updatedRecord,
+          () => fillNewCharacterHitPoints(record._id),
+          true,
+        );
       });
     });
   }

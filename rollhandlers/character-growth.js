@@ -64,7 +64,7 @@ function promptNewLanguages(record, count, title, text, next = () => {}) {
     next();
     return;
   }
-  api.showPrompt(
+  showSkippablePrompt(
     title,
     text,
     `Choose ${count === 1 ? "a Language" : `${count} Languages`}...`,
@@ -120,7 +120,7 @@ function promptIntIncreaseGains(before, after, next = () => {}) {
     askLanguages(after);
     return;
   }
-  api.showPrompt(
+  showSkippablePrompt(
     "Intelligence Increase: Skill",
     `Your Intelligence modifier went up, so you become trained in ${gain === 1 ? "one more skill" : `${gain} more skills`}.`,
     `Choose ${gain === 1 ? "a Skill" : `${gain} Skills`}...`,

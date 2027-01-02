@@ -7,7 +7,7 @@
 
 const fs = require("fs");
 const vm = require("vm");
-const { createSandbox } = require("./sandbox");
+const { createSandbox, answerPrompt } = require("./sandbox");
 const { assert, section, summary } = require("./test-helpers");
 
 const ctx = createSandbox();
@@ -64,6 +64,7 @@ const emptyCount = (entry, list) => (entry.data[list] || []).filter((row) => row
 
 // Runs promptSpellPicks against a record held here: getRecord reads it,
 // setValues writes into it, and answer(prompt) picks for each prompt
+// (null is the Skip button)
 function runPicks(record, answer, fontSpells = [], levelUp = false) {
   const state = { record, prompts: [], writes: 0, nextCalls: 0 };
   const saved = { ...ctx.api };
@@ -78,7 +79,7 @@ function runPicks(record, answer, fontSpells = [], levelUp = false) {
   ctx.api.showPrompt = (title, text, placeholder, options, query, cb, ok, skip, count, repeats) => {
     const prompt = { title, text, options, query, count, repeats };
     state.prompts.push(prompt);
-    cb(answer(prompt));
+    return answerPrompt(cb, answer(prompt));
   };
   try {
     ctx.promptSpellPicks(record._id, () => state.nextCalls++, levelUp);
@@ -180,7 +181,7 @@ section("Picking at Level Up");
   assert("the rank's own spells are left out", excluded("1st-Rank Spells"), { name: { $nin: ["Fear"] } });
   assert("other ranks' aren't: Fear again at 2nd", excluded("2nd-Rank Spells"), undefined);
 
-  const skipped = runPicks(sorcerer(), () => []);
+  const skipped = runPicks(sorcerer(), () => null);
   assert("skipping: every group asked once, nothing written", [skipped.prompts.length, skipped.writes, skipped.nextCalls], [2, 0, 1]);
   const partly = runPicks(sorcerer(), (p) => (p.title.endsWith("Cantrips") ? [] : [spell("Fear")]));
   assert("fewer picks than rows: asked once", partly.prompts.length, 2);
@@ -225,7 +226,7 @@ section("A wizard's spellbook at 1st level");
   assert("the book's spells are left out", rest[1].query.query.$and[2], { name: { $nin: ["Fear", "Force Barrage", "Shield", "Darkness"] } });
 
   // Skipped: the slots wait for the wand, never the compendium
-  const skipped = runPicks(synced(character("Wizard", 1)), () => []);
+  const skipped = runPicks(synced(character("Wizard", 1)), () => null);
   assert("an empty book: its slots aren't offered", skipped.prompts.map((p) => p.title), ["Wizard Spells: Spellbook", "Wizard Spells: Spellbook"]);
 
   const summary = ctx.getOpenSpellRowsSummary(synced(character("Wizard", 1)));

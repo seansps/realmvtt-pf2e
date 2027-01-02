@@ -87,4 +87,16 @@ function createSandbox() {
   return ctx;
 }
 
-module.exports = { createSandbox, getRulesetScriptFiles };
+// What api.showPrompt does with an answer, as Realm does it: the callback form
+// never hears about the cancel button (null); without a callback it returns a
+// promise, which resolves with null. The promise here settles at once, so
+// tests can read the result on the next line.
+function answerPrompt(callback, answer) {
+  if (typeof callback === "function") {
+    if (answer !== null) callback(answer);
+    return undefined;
+  }
+  return { then: (onAnswer) => void onAnswer(answer) };
+}
+
+module.exports = { createSandbox, getRulesetScriptFiles, answerPrompt };

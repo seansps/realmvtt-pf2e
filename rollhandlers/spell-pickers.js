@@ -406,7 +406,7 @@ function promptSpellPicks(recordId, next, levelUp = false, done = []) {
     // Prepared slots can hold the same spell more than once (picked again);
     // a repertoire, a book and cantrips hold each once
     const repeats = canRepeatSpellPicks(group);
-    api.showPrompt(
+    showSkippablePrompt(
       title,
       text,
       group.rank === 0 ? "Select Cantrips..." : "Select Spells...",
@@ -457,7 +457,7 @@ function promptDivineFontSpells(record, group, fill) {
       fillAll(null);
       return;
     }
-    api.showPrompt(
+    showSkippablePrompt(
       "Divine Font",
       `Your Divine Font's ${group.rowIndexes.length} ${getOrdinal(group.rank)}-rank slot${
         group.rowIndexes.length === 1 ? "" : "s"

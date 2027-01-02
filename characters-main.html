@@ -649,7 +649,7 @@ ${getLevelUpSummary(gains)}`,
   }
 
   function promptFirstLevelKeyAttribute(keyOptions, next) {
-    api.showPrompt(
+    showSkippablePrompt(
       "Key Attribute",
       "Choose your class's key attribute. It gains your class's attribute boost.",
       "Choose an Attribute...",
@@ -679,7 +679,7 @@ ${getLevelUpSummary(gains)}`,
         next();
         return;
       }
-      api.showPrompt(
+      showSkippablePrompt(
         "Class Skills",
         `Your class trains you in ${count} more skill${
           count === 1 ? "" : "s"
@@ -781,7 +781,7 @@ ${getLevelUpSummary(gains)}`,
 
       // Gradual Ability Boosts: one boost, not repeating one already in this set
       if (gains.boostCount === 1) {
-        api.showPrompt(
+        showSkippablePrompt(
           `Level ${newLevel} Attribute Boost`,
           `Choose 1 attribute. You can't boost the same attribute twice in this set (levels ${
             setLevel - 3
@@ -810,7 +810,7 @@ ${getLevelUpSummary(gains)}`,
         return;
       }
 
-      api.showPrompt(
+      showSkippablePrompt(
         `Level ${newLevel} Attribute Boosts`,
         "Choose 4 different attributes. Above +4, a boost is a partial boost: two partial boosts raise the modifier by 1.",
         "Choose 4 Attributes...",
@@ -840,7 +840,7 @@ ${getLevelUpSummary(gains)}`,
         next();
         return;
       }
-      api.showPrompt(
+      showSkippablePrompt(
         `Level ${newLevel} Skill Increase`,
         "Raise one skill by one rank. Master requires level 7 and Legendary requires level 15. To raise a Lore skill instead, skip this and set it on the Skills tab.",
         "Choose a Skill...",
@@ -877,7 +877,7 @@ ${getLevelUpSummary(gains)}`,
         return;
       }
 
-      api.showPrompt(
+      showSkippablePrompt(
         `Select a ${capitalize(featType)} Feat for Level ${newLevel}`,
         "Select Feat",
         "Select a Feat...",
